@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.25.0';
-import * as books from '../common/books.js?v=0.25.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.25.0';
-import * as classroom from '../common/classroom.js?v=0.25.0';
-import { showPicker } from '../common/book-picker.js?v=0.25.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.25.0';
+import * as store from '../common/store.js?v=0.26.0';
+import * as books from '../common/books.js?v=0.26.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.26.0';
+import * as classroom from '../common/classroom.js?v=0.26.0';
+import { showPicker } from '../common/book-picker.js?v=0.26.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.26.0';
 
-export const HOME_VERSION = '0.25.0';
+export const HOME_VERSION = '0.26.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -1344,6 +1344,7 @@ async function openMissions() {
 // ------------------------------------------------------------------ がっこう（しゅくだい・〇〇グランプリ。仕様書11-6）
 // しゅくだいの すすみは、この端末の 学習の きろく（learning/）から 数える。先生には 島から 送った 要約で つたわる
 let hwProg = {}; // id → 自分で 正解した 数
+let noteOpen = {}; // 教科 → まだ こえていない ノートの 数
 const homeworks = () => (cls && !cls.invalid ? (cls.homework || []) : []);
 const localYmd = (iso) => { const d = new Date(iso); if (isNaN(d)) return ''; return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 async function refreshHomework() {
@@ -1358,10 +1359,16 @@ async function refreshHomework() {
       const day = localYmd(x.at);
       if (!day || day < hw.start || day > hw.due) continue;
       if (hw.subject && (x.subject || '') !== hw.subject) continue;
-      for (const sk of x.skills || []) if (skillIn(sk.id, hw.skill)) n += Number(sk.self) || 0;
+      // チャレンジ ノートの 宿題（0.26.0）は、ノートの 問題を 自分で といた 数（review）を かぞえる
+      for (const sk of x.skills || []) if (hw.skill === '#note') n += Number(sk.review) || 0; else if (skillIn(sk.id, hw.skill)) n += Number(sk.self) || 0;
     }
     hwProg[hw.id] = n;
   }
+  // 教科ごとの いまの ノート（いちばん 新しい 学習の notes）。「どの 教科でも」の ノートの 宿題で、どの 島へ いくか きめる
+  noteOpen = {};
+  const last = {};
+  for (const x of sessions) if (Array.isArray(x.notes) && x.subject && (!last[x.subject] || String(x.at) > String(last[x.subject].at))) last[x.subject] = x;
+  for (const s of Object.keys(last)) noteOpen[s] = last[s].notes.filter((y) => y && !y.cleared).length;
   return hwProg;
 }
 // 技能ID が 単元に 入るか（math.g1.C.clock は clock2 を ふくまない。#1 や .xxx の ステージは ふくむ）。GAS の skillIn_ と おなじ
@@ -1378,14 +1385,23 @@ const hwOpenCount = () => homeworks().filter((hw) => !hwDone(hw) && (dueDiff(hw.
 function hwCard(hw) {
   const n = hwProg[hw.id] || 0, k = Math.min(1, n / hw.goal), done = hwDone(hw);
   const dl = dueLabel(hw.due);
-  const is = ISLANDS.find((x) => x.id !== 'test' && x.subject === hw.subject && islandOpen(x));
+  const note = hw.skill === '#note';
+  let is = ISLANDS.find((x) => x.id !== 'test' && x.subject === hw.subject && islandOpen(x));
+  if (note && !hw.subject) { // どの 教科でも：ノートが いちばん 多い 島（なければ 開いている さいしょの 島）
+    const open = ISLANDS.filter((x) => x.id !== 'test' && x.ready && islandOpen(x));
+    is = open.slice().sort((a, b) => (noteOpen[b.subject] || 0) - (noteOpen[a.subject] || 0))[0];
+  }
+  const left = Math.max(1, hw.goal - n);
   return h('div', { class: 'hw-card' + (done ? ' done' : ''), 'data-hw': hw.id },
     h('div', { class: 'hw-head' }, h('span', { class: 'hw-sub' }, SUBJECT_LABELS[hw.subject] || 'どの きょうかでも'), h('span', { class: 'todo-due ' + (done ? 'due-any' : dl.cls) }, done ? 'できた！' : dl.text)),
     h('h3', {}, (done ? '✅ ' : '📝 ') + hw.name),
     hw.desc ? h('p', { class: 'body small' }, hw.desc) : null,
     h('div', { class: 'ev-bar' }, h('div', { class: 'ev-fill', style: `width:${Math.round(k * 100)}%` })),
     h('p', { class: 'ev-num' }, done ? `${n}もん じぶんで とけたよ！` : `じぶんで とけた もんだい ${n} / ${hw.goal}`),
-    !done && is ? h('div', { class: 'row' }, h('button', { class: 'btn go', 'data-act': 'hwgo', onclick: () => { closeModal(); openIslands(is.id); } }, `🎈 ${is.name}へ`)) : null);
+    note && !done ? h('p', { class: 'body small' }, '📒 まちがえた ところを もう いちど。ノートが からっぽなら、ちょっと むずかしい もんだいに ちょうせん！') : null,
+    !done && is ? h('div', { class: 'row' }, note
+      ? h('button', { class: 'btn go', 'data-act': 'hwgo', onclick: () => { closeModal(); depart(is, { start: 'note', n: left, hw: hw.id }); } }, `📒 ${is.name}で ノートを はじめる`)
+      : h('button', { class: 'btn go', 'data-act': 'hwgo', onclick: () => { closeModal(); openIslands(is.id); } }, `🎈 ${is.name}へ`)) : null);
 }
 async function openSchool() {
   await refreshHomework();
@@ -1402,7 +1418,7 @@ async function openSchool() {
       m.append(h('p', { class: 'body small' }, 'ヒントなしで とけた もんだいを かぞえるよ。'));
     }
     m.append(h('h3', { class: 'sec' }, '🏆 グランプリ'),
-      h('p', { class: 'body small' }, 'せんせいが ひらいた ときに、クラスの みんなで あそべるよ。（じゅんびちゅう）'),
+      h('p', { class: 'body small' }, 'せんせいが ひらいた ときは、みぎうえの「🏆 グランプリ」から あそべるよ。'),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', 'data-default': '', onclick: closeModal }, 'とじる')));
   });
 }
@@ -1446,7 +1462,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.25.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.25.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.25.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.25.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.25.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.26.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.26.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.26.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.26.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.26.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2388,7 +2404,7 @@ function openIslands(prefer) {
   });
 }
 
-async function depart(is) {
+async function depart(is, query) { // query：島に わたす しるし（0.26.0。例 { start:'note', n:10, hw:'hw-xx' } → ?start=note&n=10&hw=hw-xx）
   // 戻ってきたときに気球のりばの前に立てるようにする
   const b = home.objects.find((o) => o.type === 'balloon');
   if (b) { player.x = b.x; player.y = b.y + OBJECT_TYPES.balloon.h; player.dir = 'up'; player.fx = player.x; player.fy = player.y; }
@@ -2401,7 +2417,8 @@ async function depart(is) {
   await Promise.all([fresh, new Promise((r) => setTimeout(r, 900))]);
   setTimeout(() => {
     if (PREVIEW) { layer.querySelector('.lift')?.classList.remove('lift'); closeModal(); message(`${is.name}へ`, 'ほんばんでは ここで しまへ いくよ。\n（アーティファクトの しさくばん なので、ここで とまります）'); return; }
-    location.href = new URL(is.url, location.href).href;
+    const u = new URL(is.url, location.href); if (query) for (const [k, v] of Object.entries(query)) u.searchParams.set(k, String(v));
+    location.href = u.href;
   }, 0);
 }
 
@@ -2996,7 +3013,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.25.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.26.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
