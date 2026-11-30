@@ -1,0 +1,619 @@
+// quiz-kit.js — ハテナリア 共通の「答え方」の部品（共通仕様書 14章）
+// 置いた人：ホームアイランド（2026-11-30）。どの島からも使える。使わなくてもよい。
+//
+//   import { mountQuestion } from '../common/quiz-kit.js';
+//   const q = mountQuestion(el, question, { onAnswer: (r) => { ... } });
+//   r = { id, tag, kind, correct, value, score, hintsUsed, tries }
+//   q.hint()   … つぎの ヒントを 出す（出した 文を 返す。もう ないときは null）
+//   q.retry()  … まちがえた あと、もう いちど 答えられる ように する
+//   q.reveal() … 正しい 答えを 見せる（答えを 見た 数＝reveal は 島で 数える）
+//   q.destroy()
+//
+// 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
+
+import { learnedUpTo } from './kanji-grade.js';
+
+export const QUIZ_KIT_VERSION = '0.2.0';
+
+/** 答え方の 種類（kind）と 名前 */
+export const KINDS = {
+  choice: '1つ えらぶ',
+  multi: 'ぜんぶ えらぶ',
+  tf: '○か ×か',
+  order: 'ならべかえ',
+  match: '線で むすぶ',
+  group: 'なかま分け',
+  number: '数を 入れる',
+  text: 'ことばを 入れる',
+  fill: 'あなうめ',
+  pick: '書きぬき（本文から えらぶ）',
+  tap: '図の 中を タップ',
+  write: '文で 書く（自分で たしかめる）',
+};
+
+const FLASH = 300; // 正解・不正解の 色を 見せる 時間（2-8）
+
+// ---------- 文字の あつかい ----------
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/** {漢字|かんじ} → ふりがな。ほかは すべて エスケープ */
+export function rich(s) {
+  return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>').replace(/\n/g, '<br>');
+}
+const plain = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+
+/** 数の 答えを そろえる（全角→半角、カンマ・空白を とる） */
+export function normNumber(s) {
+  return String(s ?? '').normalize('NFKC').replace(/[,\s]/g, '').replace(/[−ー―‐]/g, '-').replace(/÷/g, '/');
+}
+function sameNumber(a, b) {
+  const x = normNumber(a), y = normNumber(b);
+  if (x === y) return true;
+  if (x.includes('/') || y.includes('/')) return false; // 分数は 形も 見る（約分した 形かどうかは 問題で きめる）
+  if (x === '' || y === '' || isNaN(x) || isNaN(y)) return false;
+  return Math.abs(Number(x) - Number(y)) < 1e-9;
+}
+const kata2hira = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+/** ことばの 答えを そろえる。opt.kana で カタカナと ひらがなを 同じに、opt.caseSensitive で 大文字・小文字を 分ける */
+export function normText(s, opt = {}) {
+  let t = String(s ?? '').normalize('NFKC').replace(/\s+/g, ' ').trim().replace(/[。．.、，,!！?？]+$/, '');
+  if (!opt.space) t = t.replace(/ /g, '');
+  if (opt.kana) t = kata2hira(t);
+  if (!opt.caseSensitive) t = t.toLowerCase();
+  return t;
+}
+const asList = (a) => (Array.isArray(a) ? a : [a]);
+
+/** 問題の 中で、その 学年で まだ 習って いない 漢字を さがす（ふりがなを つけた 字は のぞく）。作る ときの たしかめ用 */
+export function checkKanji(question, grade) {
+  const ok = learnedUpTo(grade), found = new Set();
+  const look = (s) => { for (const ch of String(s ?? '').replace(/\{[^|{}]+\|[^{}]+\}/g, '')) if (/[一-鿿々]/.test(ch) && !ok.has(ch) && ch !== '々') found.add(ch); };
+  const walk = (v, key) => {
+    if (v == null) return;
+    if (typeof v === 'string') { if (!['id', 'tag', 'kind', 'src', 'lang'].includes(key)) look(v); return; }
+    if (Array.isArray(v)) { v.forEach((x) => walk(x, key)); return; }
+    if (typeof v === 'object') for (const k of Object.keys(v)) if (k !== 'answer' || question.kind === 'write') walk(v[k], k);
+  };
+  walk(question, '');
+  return [...found];
+}
+
+// ---------- 見た目（1回だけ 入れる） ----------
+const CSS = `
+.qk{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:#3a3226;text-align:center;max-width:760px;margin:0 auto}
+.qk *{box-sizing:border-box}
+.qk button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;font-family:inherit;color:#3a3226;cursor:pointer;border:none}
+.qk button:focus{outline:none}
+.qk button:focus-visible,.qk input:focus-visible,.qk textarea:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
+.qk-prompt{font-size:24px;line-height:1.7;margin:4px 0 14px}
+.qk-prompt rt,.qk rt{font-size:.5em}
+.qk-media{margin:0 auto 16px}
+.qk-media img{max-width:100%;max-height:320px;border-radius:12px}
+.qk-media table{border-collapse:collapse;margin:0 auto;font-size:19px;background:#fff}
+.qk-media th,.qk-media td{border:2px solid #c9bda6;padding:6px 14px}
+.qk-media th{background:#f3ead6}
+.qk-say{min-height:60px;padding:0 20px;font-size:20px;border-radius:16px;background:#cfe4ff;box-shadow:0 4px 0 #8fb3e0}
+.qk-note{font-size:17px;color:#7a6d56;margin:0 0 10px}
+.qk-opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.qk-b{min-width:96px;min-height:64px;padding:8px 18px;font-size:24px;border-radius:16px;background:#ffd66b;box-shadow:0 4px 0 #d9a93a;transition:transform .08s;line-height:1.35}
+.qk-b:active,.qk-b.press{transform:translateY(3px);box-shadow:0 1px 0 #d9a93a}
+.qk-b img{display:block;max-width:150px;max-height:110px;margin:0 auto 4px;pointer-events:none}
+.qk-b.on{background:#ffb347;box-shadow:0 4px 0 #c9771f}
+.qk-b.ok{background:#9be3a8;box-shadow:0 4px 0 #5fb06d}
+.qk-b.ng{background:#f3c1b8;box-shadow:0 4px 0 #c98a7e}
+.qk-b.ans{outline:4px dashed #2f9e44;outline-offset:3px}
+.qk-b.used{visibility:hidden}
+.qk-b .num{display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}
+.qk-tf .qk-b{min-width:140px;min-height:110px;font-size:64px}
+.qk-go{display:block;margin:18px auto 0;min-height:64px;min-width:200px;padding:0 28px;font-size:24px;border-radius:18px;background:#9be3a8;box-shadow:0 4px 0 #5fb06d}
+.qk-go:disabled{background:#e7e0d2;box-shadow:0 4px 0 #c9bda6;color:#a89c86;cursor:default}
+.qk-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:84px;padding:10px;border:3px dashed #d9cdb5;border-radius:16px;background:#fffdf7;margin-bottom:14px}
+.qk-row .qk-b{background:#fff1c4}
+.qk-match{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;max-width:620px;margin:0 auto}
+.qk-match .col{display:flex;flex-direction:column;gap:12px}
+.qk-match .qk-b{width:100%}
+.qk-p0{background:#ffd0e0!important}.qk-p1{background:#cfe4ff!important}.qk-p2{background:#d7f5c7!important}.qk-p3{background:#efdcff!important}.qk-p4{background:#ffe2c4!important}.qk-p5{background:#d0f2f0!important}.qk-p6{background:#fff3a6!important}.qk-p7{background:#e6e0d4!important}
+.qk-groups{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.qk-group{flex:1 1 200px;max-width:340px;min-height:150px;border-radius:18px;background:#f3ead6;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qk-group>.qk-gname{width:100%;min-height:60px;font-size:22px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #c9bda6}
+.qk-group .qk-b{font-size:20px;min-height:56px;background:#fff1c4}
+.qk-in{font-size:30px;min-height:64px;width:min(320px,90%);padding:6px 14px;text-align:center;border:3px solid #c9bda6;border-radius:14px;background:#fff;font-family:inherit;color:#3a3226}
+.qk-in.ok{border-color:#5fb06d;background:#e6f8e9}.qk-in.ng{border-color:#c98a7e;background:#fbe7e3}
+.qk-unit{font-size:26px;margin-left:8px}
+.qk-pad{display:grid;grid-template-columns:repeat(4,72px);gap:10px;justify-content:center;margin-top:14px}
+.qk-pad .qk-b{min-width:72px;min-height:64px;padding:0;font-size:28px;background:#fff1c4;box-shadow:0 4px 0 #d9c38a}
+.qk-fill{font-size:26px;line-height:2.4}
+.qk-blank{display:inline-block;min-width:110px;min-height:52px;padding:0 12px;margin:0 4px;font-size:24px;border-radius:12px;background:#fff;border:3px dashed #c9bda6!important;vertical-align:middle}
+.qk-blank.on{border-color:#3b82f6!important;border-style:solid!important}
+.qk-blank.ok{background:#e6f8e9;border-color:#5fb06d!important;border-style:solid!important}.qk-blank.ng{background:#fbe7e3;border-color:#c98a7e!important;border-style:solid!important}
+.qk-fill input.qk-in{font-size:24px;min-height:52px;width:140px;vertical-align:middle}
+.qk-tap{position:relative;display:block;width:min(100%,var(--qk-w,440px));margin:0 auto}
+.qk-tap img{display:block;width:100%;height:auto;border-radius:12px}
+.qk-area{position:absolute;border-radius:12px;background:transparent;border:3px solid transparent!important;min-width:0;min-height:0}
+.qk-area:hover{border-color:#3b82f688!important}
+.qk-area.on{border-color:#ff8a00!important;background:#ff8a0033}
+.qk-area.ok{border-color:#2f9e44!important;background:#2f9e4433}.qk-area.ng{border-color:#d9480f!important;background:#d9480f33}
+.qk-area.ans{border:4px dashed #2f9e44!important}
+.qk-write textarea{width:min(620px,96%);min-height:140px;font-size:22px;line-height:1.6;padding:10px 14px;border:3px solid #c9bda6;border-radius:14px;font-family:inherit;color:#3a3226}
+.qk-model{max-width:620px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#e6f8e9;text-align:left;font-size:20px;line-height:1.7}
+.qk-self{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.qk-text{max-width:680px;margin:0 auto;text-align:left;font-size:24px;line-height:2.3;padding:12px 18px;background:#fff;border-radius:14px;border:2px solid #e3d8c2}
+.qk-text.tate{writing-mode:vertical-rl;text-align:start;max-height:440px;overflow-x:auto;margin:0 auto}
+.qk-c{display:inline;padding:4px 1px;margin:0;font-size:inherit;line-height:inherit;border-radius:6px;background:transparent}
+.qk-c:hover{background:#fff3c4}
+.qk-c.s{background:#ffb347}
+.qk-c.in{background:#ffd66b}
+.qk-c.ok{background:#9be3a8}.qk-c.ng{background:#f3c1b8}
+.qk-c.ans{text-decoration:underline 4px #2f9e44;text-underline-offset:6px}
+.qk-sel{font-size:20px;margin-top:12px;min-height:1.6em}
+.qk-checks{list-style:none;padding:0;margin:8px 0 0}
+.qk-checks li{margin:4px 0}
+.qk-hint{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#fff3c4;text-align:left;font-size:19px;line-height:1.7}
+.qk-hint b{color:#b06b00}
+.qk-ans{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#e6f8e9;font-size:20px;line-height:1.7}
+.qk.lock .qk-opts,.qk.lock .qk-row,.qk.lock .qk-groups,.qk.lock .qk-match,.qk.lock .qk-pad,.qk.lock .qk-fill,.qk.lock .qk-tap,.qk.lock .qk-text{pointer-events:none}
+`;
+function injectCss() {
+  if (typeof document === 'undefined' || document.getElementById('qk-css')) return;
+  const st = document.createElement('style'); st.id = 'qk-css'; st.textContent = CSS; document.head.appendChild(st);
+}
+
+// ---------- 小さな 道具 ----------
+const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+function shuffle(a, avoidSame = true) {
+  const b = a.slice();
+  for (let t = 0; t < 8; t++) {
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    if (!avoidSame || b.length < 2 || b.some((x, i) => x !== a[i])) break;
+  }
+  return b;
+}
+/** 選択肢の 中身：'文字' か { label, img, alt } */
+function optHtml(o) {
+  if (o && typeof o === 'object') return (o.img ? `<img src="${esc(o.img)}" alt="${esc(o.alt || plain(o.label) || '')}">` : '') + (o.label != null ? `<span>${rich(o.label)}</span>` : '');
+  return rich(o);
+}
+const optKey = (o) => (o && typeof o === 'object' ? String(o.label ?? o.img) : String(o));
+function btn(cls, html, onTap) {
+  const b = h('button', 'qk-b ' + (cls || ''), html); b.type = 'button';
+  b.addEventListener('pointerdown', () => b.classList.add('press'));
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => b.addEventListener(ev, () => b.classList.remove('press')));
+  if (onTap) b.addEventListener('click', onTap);
+  return b;
+}
+
+function mediaEl(m) {
+  if (!m) return null;
+  const box = h('div', 'qk-media');
+  for (const x of asList(m)) {
+    if (x.img) { const i = h('img'); i.src = x.img; i.alt = x.alt || ''; box.appendChild(i); }
+    else if (x.table) {
+      const t = x.table;
+      box.insertAdjacentHTML('beforeend', '<table>' + (t.head ? '<tr>' + t.head.map((c) => '<th>' + rich(c) + '</th>').join('') + '</tr>' : '') +
+        (t.rows || []).map((r) => '<tr>' + r.map((c) => '<td>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</table>');
+    } else if (x.say || x.audio) {
+      // 読み上げは ボタンを おした ときだけ（録音が あれば 録音を つかう）
+      const b = h('button', 'qk-say', '🔊 ' + esc(x.label || 'きく')); b.type = 'button';
+      b.addEventListener('click', () => {
+        if (x.audio) { try { new Audio(x.audio).play(); } catch (e) { /* なにも しない */ } return; }
+        try { const u = new SpeechSynthesisUtterance(x.say); u.lang = x.lang || 'ja-JP'; u.rate = x.rate || 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { /* なにも しない */ }
+      });
+      box.appendChild(b);
+    } else if (x.html) box.insertAdjacentHTML('beforeend', x.html); // 島が 用意した 図（SVG など）
+  }
+  return box;
+}
+
+// ---------- 答え方ごとの 部品 ----------
+// それぞれ { el, value(), ready(), judge(v) → {correct, score}, mark(res), showAnswer(), clear(), key?(e) } を 返す
+const EMPTY = '<span style="font-size:16px;color:#a89c86">▼ えらぶ</span>';
+const BUILD = {
+  choice(q, done) {
+    const wrap = h('div', 'qk-opts'), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
+    let pick = -1; const bs = [];
+    opts.forEach((oi, n) => {
+      const b = btn('', (q.options.length <= 9 && !q.noNumbers ? `<span class="num">${n + 1}</span>` : '') + optHtml(q.options[oi]), () => { pick = oi; done(); });
+      b.dataset.i = oi; bs.push(b); wrap.appendChild(b);
+    });
+    return {
+      el: wrap, auto: true, value: () => pick, ready: () => pick >= 0,
+      judge: (v) => ({ correct: asList(q.answer).includes(v), score: asList(q.answer).includes(v) ? 1 : 0 }),
+      mark: (r) => bs.forEach((b) => { if (+b.dataset.i === pick) b.classList.add(r.correct ? 'ok' : 'ng'); }),
+      showAnswer: () => bs.forEach((b) => { if (asList(q.answer).includes(+b.dataset.i)) b.classList.add('ans'); }),
+      clear: () => { pick = -1; bs.forEach((b) => b.classList.remove('ok', 'ng', 'ans')); },
+      key: (e) => { const n = Number(e.key); if (n >= 1 && n <= bs.length && !q.noNumbers) { bs[n - 1].click(); return true; } return false; },
+      focus: () => bs[0]?.focus(),
+    };
+  },
+
+  tf(q, done) {
+    const wrap = h('div', 'qk-opts qk-tf'); let pick = null;
+    const mk = (v, label) => { const b = btn('', label, () => { pick = v; done(); }); b.dataset.v = v ? '1' : '0'; b.setAttribute('aria-label', v ? 'まる' : 'ばつ'); wrap.appendChild(b); return b; };
+    const bo = mk(true, '○'), bx = mk(false, '×');
+    return {
+      el: wrap, auto: true, value: () => pick, ready: () => pick !== null,
+      judge: (v) => ({ correct: v === !!q.answer, score: v === !!q.answer ? 1 : 0 }),
+      mark: (r) => (pick ? bo : bx).classList.add(r.correct ? 'ok' : 'ng'),
+      showAnswer: () => (q.answer ? bo : bx).classList.add('ans'),
+      clear: () => { pick = null; [bo, bx].forEach((b) => b.classList.remove('ok', 'ng', 'ans')); },
+      key: (e) => { const k = e.key.toLowerCase(); if (k === '1' || k === 'o') { bo.click(); return true; } if (k === '2' || k === 'x') { bx.click(); return true; } return false; },
+      focus: () => bo.focus(),
+    };
+  },
+
+  multi(q, done, kit) {
+    const wrap = h('div'), need = asList(q.answer).length;
+    if (q.showCount !== false) wrap.appendChild(h('p', 'qk-note', `${need}つ えらぼう`));
+    else wrap.appendChild(h('p', 'qk-note', 'あてはまる ものを ぜんぶ えらぼう'));
+    const opts = h('div', 'qk-opts'), on = new Set(), bs = [];
+    const order = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
+    order.forEach((oi) => {
+      const b = btn('', '<span class="num">　</span>' + optHtml(q.options[oi]), () => {
+        on.has(oi) ? on.delete(oi) : on.add(oi);
+        b.classList.toggle('on', on.has(oi)); b.querySelector('.num').textContent = on.has(oi) ? '✓' : '　';
+        b.setAttribute('aria-pressed', on.has(oi)); kit.update();
+      });
+      b.dataset.i = oi; b.setAttribute('aria-pressed', 'false'); bs.push(b); opts.appendChild(b);
+    });
+    wrap.appendChild(opts);
+    return {
+      el: wrap, value: () => [...on].sort((a, b) => a - b), ready: () => on.size > 0,
+      judge: (v) => {
+        const ans = new Set(asList(q.answer)); let hit = 0, miss = 0;
+        v.forEach((i) => (ans.has(i) ? hit++ : miss++));
+        return { correct: hit === ans.size && miss === 0, score: Math.max(0, (hit - miss) / ans.size) };
+      },
+      mark: () => bs.forEach((b) => { const i = +b.dataset.i; if (on.has(i)) b.classList.add(asList(q.answer).includes(i) ? 'ok' : 'ng'); }),
+      showAnswer: () => bs.forEach((b) => { if (asList(q.answer).includes(+b.dataset.i)) b.classList.add('ans'); }),
+      clear: () => bs.forEach((b) => b.classList.remove('ok', 'ng', 'ans')), // えらんだ ものは のこす（なおして 答えられる）
+      focus: () => bs[0]?.focus(),
+    };
+  },
+
+  order(q, done, kit) {
+    // q.items は 正しい じゅん。タップした じゅんに 上の 行に ならぶ。上の ものを タップすると もどる
+    const wrap = h('div'), row = h('div', 'qk-row'), pool = h('div', 'qk-opts');
+    row.setAttribute('aria-label', 'こたえの ならび');
+    wrap.append(h('p', 'qk-note', q.note || 'じゅんに タップしよう'), row, pool);
+    const idx = shuffle(q.items.map((x, i) => i)), placed = [], poolBtns = {};
+    const draw = () => {
+      row.innerHTML = '';
+      placed.forEach((i, n) => row.appendChild(btn('', `<span class="num">${n + 1}</span>` + optHtml(q.items[i]), () => { placed.splice(n, 1); poolBtns[i].classList.remove('used'); draw(); kit.update(); poolBtns[i].focus(); })));
+    };
+    idx.forEach((i) => {
+      const b = btn('', optHtml(q.items[i]), () => { if (placed.includes(i)) return; placed.push(i); b.classList.add('used'); draw(); kit.update(); const nx = pool.querySelector('.qk-b:not(.used)'); (nx || kit.goBtn)?.focus(); });
+      poolBtns[i] = b; pool.appendChild(b);
+    });
+    // 同じ 中身の ものは どちらでも よい（たとえば 同じ 数）
+    const same = (a, b) => optKey(q.items[a]) === optKey(q.items[b]);
+    return {
+      el: wrap, value: () => placed.slice(), ready: () => placed.length === q.items.length,
+      judge: (v) => { let ok = 0; v.forEach((i, n) => { if (same(i, n)) ok++; }); return { correct: ok === q.items.length, score: ok / q.items.length }; },
+      mark: () => [...row.children].forEach((b, n) => b.classList.add(same(placed[n], n) ? 'ok' : 'ng')),
+      showAnswer: () => { kit.note('ただしい じゅん：' + q.items.map((x) => (x && typeof x === 'object' ? rich(x.label ?? '') : rich(x))).join(' → ')); },
+      clear: () => { placed.length = 0; Object.values(poolBtns).forEach((b) => b.classList.remove('used')); draw(); },
+      key: (e) => { if (e.key === 'Backspace' && placed.length) { row.lastChild?.click(); return true; } return false; },
+      focus: () => pool.querySelector('.qk-b')?.focus(),
+    };
+  },
+
+  match(q, done, kit) {
+    // q.pairs = [[左, 右], ...]。左を タップ → 右を タップで 1組
+    const wrap = h('div'), grid = h('div', 'qk-match'), L = h('div', 'col'), R = h('div', 'col');
+    wrap.append(h('p', 'qk-note', q.note || 'ひだりと みぎを じゅんに タップして むすぼう'), grid); grid.append(L, R);
+    const n = q.pairs.length, link = new Array(n).fill(-1); // 左 i → 右 j
+    let sel = null; // { side, i }
+    const rOrder = shuffle(q.pairs.map((p, i) => i)), lb = [], rb = [];
+    const paint = () => {
+      lb.forEach((b, i) => { b.className = 'qk-b' + (link[i] >= 0 ? ' qk-p' + (i % 8) : '') + (sel && sel.side === 'L' && sel.i === i ? ' on' : ''); });
+      rb.forEach((b, j) => { const i = link.indexOf(j); b.className = 'qk-b' + (i >= 0 ? ' qk-p' + (i % 8) : '') + (sel && sel.side === 'R' && sel.i === j ? ' on' : ''); });
+      lb.forEach((b, i) => { b.querySelector('.num').textContent = link[i] >= 0 ? String(i + 1) : '　'; });
+      rb.forEach((b, j) => { const i = link.indexOf(j); b.querySelector('.num').textContent = i >= 0 ? String(i + 1) : '　'; });
+      kit.update();
+    };
+    const tap = (side, i) => {
+      const mine = side === 'L' ? link[i] >= 0 : link.includes(i);
+      if (mine && !sel) { if (side === 'L') link[i] = -1; else link[link.indexOf(i)] = -1; paint(); return; } // むすんだ ものを はずす
+      if (!sel || sel.side === side) { sel = { side, i }; paint(); return; }
+      const li = side === 'L' ? i : sel.i, rj = side === 'R' ? i : sel.i;
+      const old = link.indexOf(rj); if (old >= 0) link[old] = -1;
+      link[li] = rj; sel = null; paint();
+      const nx = lb.find((b, k) => link[k] < 0); (nx || kit.goBtn)?.focus();
+    };
+    q.pairs.forEach((p, i) => { const b = btn('', '<span class="num">　</span>' + optHtml(p[0]), () => tap('L', i)); lb.push(b); L.appendChild(b); });
+    rOrder.forEach((j) => { const b = btn('', '<span class="num">　</span>' + optHtml(q.pairs[j][1]), () => tap('R', j)); rb[j] = b; R.appendChild(b); });
+    const good = (i) => link[i] === i || (link[i] >= 0 && optKey(q.pairs[link[i]][1]) === optKey(q.pairs[i][1]));
+    return {
+      el: wrap, value: () => link.slice(), ready: () => link.every((x) => x >= 0),
+      judge: () => { let ok = 0; for (let i = 0; i < n; i++) if (good(i)) ok++; return { correct: ok === n, score: ok / n }; },
+      mark: () => { for (let i = 0; i < n; i++) { lb[i].classList.add(good(i) ? 'ok' : 'ng'); } },
+      showAnswer: () => kit.note(q.pairs.map((p) => optHtml(p[0]) + ' ― ' + optHtml(p[1])).join('<br>')),
+      clear: () => { for (let i = 0; i < n; i++) if (!good(i)) link[i] = -1; sel = null; paint(); }, // あって いる 組は のこす
+      focus: () => lb[0]?.focus(),
+      init: paint,
+    };
+  },
+
+  group(q, done, kit) {
+    // q.groups = ['なかまA', 'なかまB']、q.items = [{ label, group }]。ものを タップ → 入れる なかまを タップ
+    const wrap = h('div'), pool = h('div', 'qk-opts'), gs = h('div', 'qk-groups');
+    wrap.append(h('p', 'qk-note', q.note || 'ものを タップしてから、なかまの なまえを タップしよう'), pool, gs);
+    const where = q.items.map(() => -1), ib = []; let sel = -1;
+    const boxes = q.groups.map((g, gi) => {
+      const box = h('div', 'qk-group'), name = h('button', 'qk-gname', rich(g)); name.type = 'button';
+      name.addEventListener('click', () => { if (sel < 0) return; where[sel] = gi; sel = -1; draw(); const nx = ib.find((b, k) => where[k] < 0); (nx || kit.goBtn)?.focus(); });
+      box.appendChild(name); gs.appendChild(box); return box;
+    });
+    const order = shuffle(q.items.map((x, i) => i));
+    order.forEach((i) => { const b = btn('', optHtml(q.items[i]), () => { if (where[i] >= 0) { where[i] = -1; sel = i; } else sel = sel === i ? -1 : i; draw(); if (sel >= 0) boxes[0].firstChild.focus(); }); ib[i] = b; });
+    const draw = () => {
+      order.forEach((i) => { const b = ib[i]; b.classList.toggle('on', sel === i); (where[i] >= 0 ? boxes[where[i]] : pool).appendChild(b); });
+      kit.update();
+    };
+    return {
+      el: wrap, value: () => where.slice(), ready: () => where.every((x) => x >= 0),
+      judge: (v) => { let ok = 0; v.forEach((g, i) => { if (g === q.items[i].group) ok++; }); return { correct: ok === v.length, score: ok / v.length }; },
+      mark: () => ib.forEach((b, i) => b.classList.add(where[i] === q.items[i].group ? 'ok' : 'ng')),
+      showAnswer: () => kit.note(q.groups.map((g, gi) => '<b>' + rich(g) + '</b>：' + q.items.filter((x) => x.group === gi).map((x) => rich(x.label)).join('、')).join('<br>')),
+      clear: () => { ib.forEach((b, i) => { b.classList.remove('ok', 'ng'); if (where[i] !== q.items[i].group) where[i] = -1; }); draw(); },
+      focus: () => ib[order[0]]?.focus(),
+      init: draw,
+    };
+  },
+
+  number(q, done, kit) {
+    const wrap = h('div'), line = h('div'), inp = h('input', 'qk-in');
+    inp.inputMode = q.pad === false ? 'decimal' : 'none'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'こたえ');
+    line.appendChild(inp); if (q.unit) line.appendChild(h('span', 'qk-unit', rich(q.unit)));
+    wrap.appendChild(line);
+    inp.addEventListener('input', () => kit.update());
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); kit.submit(); } });
+    if (q.pad !== false) {
+      const pad = h('div', 'qk-pad'), keys = ['7', '8', '9', '⌫', '4', '5', '6', q.minus ? '-' : '', '1', '2', '3', q.fraction ? '/' : '', '0', q.decimal === false ? '' : '.', '', ''];
+      keys.forEach((k) => {
+        if (!k) { pad.appendChild(h('span')); return; }
+        const b = btn('', esc(k), () => { if (k === '⌫') inp.value = inp.value.slice(0, -1); else inp.value += k; kit.update(); });
+        b.tabIndex = -1; if (k === '⌫') b.setAttribute('aria-label', 'けす'); pad.appendChild(b);
+      });
+      wrap.appendChild(pad);
+    }
+    return {
+      el: wrap, value: () => normNumber(inp.value), ready: () => normNumber(inp.value) !== '',
+      judge: (v) => { const ok = asList(q.answer).some((a) => sameNumber(v, a)); return { correct: ok, score: ok ? 1 : 0 }; },
+      mark: (r) => inp.classList.add(r.correct ? 'ok' : 'ng'),
+      showAnswer: () => kit.note('こたえ：' + esc(asList(q.answer)[0]) + (q.unit ? ' ' + rich(q.unit) : '')),
+      clear: () => { inp.value = ''; inp.classList.remove('ok', 'ng'); },
+      lockInput: (on) => { inp.readOnly = on; },
+      focus: () => inp.focus(),
+    };
+  },
+
+  text(q, done, kit) {
+    const wrap = h('div'), inp = h('input', 'qk-in');
+    inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false; inp.setAttribute('aria-label', 'こたえ');
+    if (q.lang) inp.lang = q.lang;
+    wrap.appendChild(inp); if (q.unit) wrap.appendChild(h('span', 'qk-unit', rich(q.unit)));
+    inp.addEventListener('input', () => kit.update());
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); kit.submit(); } });
+    const o = { kana: !!q.kana, caseSensitive: !!q.caseSensitive, space: !!q.space };
+    return {
+      el: wrap, value: () => inp.value.trim(), ready: () => inp.value.trim() !== '',
+      judge: (v) => { const ok = asList(q.answer).some((a) => normText(a, o) === normText(v, o)); return { correct: ok, score: ok ? 1 : 0 }; },
+      mark: (r) => inp.classList.add(r.correct ? 'ok' : 'ng'),
+      showAnswer: () => kit.note('こたえ：' + rich(asList(q.answer)[0])),
+      clear: () => { inp.value = ''; inp.classList.remove('ok', 'ng'); },
+      lockInput: (on) => { inp.readOnly = on; },
+      focus: () => inp.focus(),
+    };
+  },
+
+  fill(q, done, kit) {
+    // q.text の [[0]] [[1]] … が あな。q.blanks[i] = { answer, options? }。options が あれば えらぶ、なければ 入れる
+    const wrap = h('div'), line = h('div', 'qk-fill'), chips = h('div', 'qk-opts');
+    wrap.append(line, chips);
+    const parts = String(q.text).split(/\[\[(\d+)\]\]/), vals = q.blanks.map(() => ''), els = [];
+    let act = -1;
+    const o = { kana: !!q.kana, caseSensitive: !!q.caseSensitive };
+    const showChips = () => {
+      chips.innerHTML = '';
+      const bl = q.blanks[act]; if (!bl || !bl.options) return;
+      bl.options.forEach((op) => chips.appendChild(btn('', optHtml(op), () => {
+        vals[act] = optKey(op); els[act].innerHTML = optHtml(op);
+        const nx = q.blanks.findIndex((b, k) => k > act && !vals[k]); activate(nx >= 0 ? nx : -1); kit.update();
+      })));
+    };
+    const activate = (i) => { act = i; els.forEach((e, k) => e.classList.toggle('on', k === i && !!q.blanks[k].options)); showChips(); if (i >= 0) (q.blanks[i].options ? chips.querySelector('.qk-b') : els[i])?.focus(); else kit.goBtn?.focus(); };
+    parts.forEach((p, k) => {
+      if (k % 2 === 0) { if (p) line.insertAdjacentHTML('beforeend', rich(p)); return; }
+      const i = Number(p), bl = q.blanks[i]; let e;
+      if (bl.options) { e = h('button', 'qk-blank', EMPTY); e.type = 'button'; e.addEventListener('click', () => activate(i)); e.setAttribute('aria-label', (i + 1) + 'ばんめの あな'); }
+      else {
+        e = h('input', 'qk-in'); e.autocomplete = 'off'; if (bl.number) e.inputMode = 'decimal'; e.setAttribute('aria-label', (i + 1) + 'ばんめの あな');
+        e.addEventListener('input', () => { vals[i] = e.value; kit.update(); }); e.addEventListener('focus', () => { act = i; chips.innerHTML = ''; els.forEach((x) => x.classList.remove('on')); });
+        e.addEventListener('keydown', (ev) => {
+          if (ev.key !== 'Enter' || ev.isComposing) return; ev.preventDefault();
+          const nx = vals.findIndex((v) => !String(v).trim()); if (nx >= 0 && nx !== i) activate(nx); else kit.submit();
+        });
+      }
+      els[i] = e; line.appendChild(e);
+    });
+    const good = (i) => { const bl = q.blanks[i], v = vals[i]; return asList(bl.answer).some((a) => (bl.number ? sameNumber(v, a) : bl.options ? optKey(a) === v : normText(a, o) === normText(v, o))); };
+    return {
+      el: wrap, value: () => vals.slice(), ready: () => vals.every((v) => String(v).trim() !== ''),
+      judge: () => { let ok = 0; q.blanks.forEach((b, i) => { if (good(i)) ok++; }); return { correct: ok === q.blanks.length, score: ok / q.blanks.length }; },
+      mark: () => els.forEach((e, i) => e.classList.add(good(i) ? 'ok' : 'ng')),
+      showAnswer: () => kit.note('こたえ：' + q.blanks.map((b, i) => (i + 1) + '. ' + rich(String(asList(b.answer)[0]))).join('　')),
+      clear: () => { els.forEach((e, i) => { e.classList.remove('ok', 'ng'); if (!good(i)) { vals[i] = ''; if (e.tagName === 'INPUT') e.value = ''; else e.innerHTML = EMPTY; } }); activate(-1); },
+      lockInput: (on) => els.forEach((e) => { if (e.tagName === 'INPUT') e.readOnly = on; }),
+      focus: () => { const f = q.blanks.findIndex((b, i) => !vals[i]); activate(f >= 0 ? f : 0); },
+    };
+  },
+
+  pick(q, done, kit) {
+    // 本文から 書きぬく。q.text を「/」で 区切った まとまり（区切りが なければ 1字ずつ）で 出す。
+    // はじめと おわりを タップして はんいを えらぶ。q.answer は 正しい 書きぬき（いくつか 可）。q.tate で たて書き
+    const wrap = h('div'), tx = h('div', 'qk-text' + (q.tate ? ' tate' : '')), sel = h('div', 'qk-sel');
+    wrap.append(h('p', 'qk-note', q.note || 'はじめと おわりを タップして えらぼう'), tx, sel);
+    const src = String(q.text), units = src.includes('/') ? src.split(/(\n)|\//).filter((x) => x !== undefined && x !== '') : (src.match(/\{[^|{}]+\|[^{}]+\}|\n|./gsu) || []);
+    const cs = []; // { el, t }
+    units.forEach((u) => {
+      if (u === '\n') { tx.appendChild(h('br')); return; }
+      const b = h('button', 'qk-c', rich(u)); b.type = 'button'; const i = cs.length;
+      b.addEventListener('click', () => tapAt(i)); cs.push({ el: b, t: plain(u) }); tx.appendChild(b);
+    });
+    let a = -1, z = -1;
+    const text = () => (a < 0 ? '' : cs.slice(Math.min(a, z < 0 ? a : z), Math.max(a, z < 0 ? a : z) + 1).map((c) => c.t).join(''));
+    const draw = () => {
+      const lo = Math.min(a, z < 0 ? a : z), hi = Math.max(a, z < 0 ? a : z);
+      cs.forEach((c, i) => { c.el.classList.toggle('in', a >= 0 && i >= lo && i <= hi); c.el.classList.toggle('s', i === a && z < 0); });
+      sel.innerHTML = a < 0 ? '' : (z < 0 ? 'おわりを タップしよう' : 'えらんだ ところ：「' + esc(text()) + '」');
+      kit.update();
+    };
+    function tapAt(i) { if (a < 0 || z >= 0) { a = i; z = -1; } else z = i; draw(); if (z >= 0) kit.goBtn?.focus(); }
+    const o = { kana: false, caseSensitive: !!q.caseSensitive };
+    const strip = (x) => normText(x, o).replace(/^[「『（(]+|[」』）)]+$/g, '');
+    return {
+      el: wrap, value: () => text(), ready: () => a >= 0 && z >= 0,
+      judge: (v) => { const ok = asList(q.answer).some((x) => strip(plain(x)) === strip(v)); return { correct: ok, score: ok ? 1 : 0 }; },
+      mark: (r) => cs.forEach((c) => { if (c.el.classList.contains('in')) c.el.classList.add(r.correct ? 'ok' : 'ng'); }),
+      showAnswer: () => {
+        // 本文の 中で 正しい ところに 下線を ひく（見つからなければ 文で 出す）
+        const ans = plain(asList(q.answer)[0]), all = cs.map((c) => c.t).join('');
+        const at = all.indexOf(ans);
+        if (at < 0) { kit.note('こたえ：「' + rich(asList(q.answer)[0]) + '」'); return; }
+        let pos = 0; cs.forEach((c) => { const s0 = pos, s1 = pos + c.t.length; pos = s1; if (s1 > at && s0 < at + ans.length) c.el.classList.add('ans'); });
+      },
+      clear: () => { a = z = -1; cs.forEach((c) => c.el.classList.remove('ok', 'ng', 'ans')); draw(); },
+      focus: () => cs[0]?.el.focus(),
+    };
+  },
+
+  tap(q, done, kit) {
+    // q.img と q.areas = [{ x, y, w, h, label }]（絵の 左上からの ％）。q.width で 絵の はば（px、ふつう 440）。答えは areas の 番号。タップすると すぐ 答える
+    const wrap = h('div', 'qk-tap'), img = h('img'); if (q.width) wrap.style.setProperty('--qk-w', q.width + 'px'); img.src = q.img; img.alt = q.alt || ''; wrap.appendChild(img);
+    const multi = Array.isArray(q.answer) && q.answer.length > 1; let pick = -1; const on = new Set(), as = [];
+    q.areas.forEach((a, i) => {
+      const b = h('button', 'qk-area'); b.type = 'button'; b.setAttribute('aria-label', plain(a.label || (i + 1) + 'ばん'));
+      Object.assign(b.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
+      b.addEventListener('click', () => { if (multi) { on.has(i) ? on.delete(i) : on.add(i); b.classList.toggle('on', on.has(i)); kit.update(); } else { pick = i; done(); } });
+      as.push(b); wrap.appendChild(b);
+    });
+    const box = h('div'); box.appendChild(wrap);
+    if (multi) box.prepend(h('p', 'qk-note', `${q.answer.length}つ えらぼう`));
+    return {
+      el: box, auto: !multi, value: () => (multi ? [...on].sort((a, b) => a - b) : pick), ready: () => (multi ? on.size > 0 : pick >= 0),
+      judge: (v) => {
+        if (!multi) { const ok = asList(q.answer).includes(v); return { correct: ok, score: ok ? 1 : 0 }; }
+        const ans = new Set(q.answer); let hit = 0, miss = 0; v.forEach((i) => (ans.has(i) ? hit++ : miss++));
+        return { correct: hit === ans.size && !miss, score: Math.max(0, (hit - miss) / ans.size) };
+      },
+      mark: (r) => { if (!multi) as[pick].classList.add(r.correct ? 'ok' : 'ng'); else on.forEach((i) => as[i].classList.add(q.answer.includes(i) ? 'ok' : 'ng')); },
+      showAnswer: () => asList(q.answer).forEach((i) => as[i].classList.add('ans')),
+      clear: () => { pick = -1; as.forEach((b) => b.classList.remove('ok', 'ng', 'ans')); },
+      focus: () => as[0]?.focus(),
+    };
+  },
+
+  write(q, done, kit) {
+    // 文で 書く。自動では 採点しない。見本と くらべて、自分で ○△× を えらぶ（成績・☆には 入れない）
+    const wrap = h('div', 'qk-write'), ta = h('textarea'); ta.setAttribute('aria-label', 'こたえを かく ところ');
+    if (q.placeholder) ta.placeholder = plain(q.placeholder);
+    wrap.appendChild(ta); ta.addEventListener('input', () => kit.update());
+    let rating = null;
+    return {
+      el: wrap, selfCheck: true, value: () => ta.value.trim(), ready: () => ta.value.trim().length >= (q.minLength || 1),
+      judge: () => ({ correct: null, score: null, self: rating }),
+      afterSubmit: () => {
+        ta.readOnly = true;
+        const m = h('div', 'qk-model', '<b>みほん</b><br>' + rich(q.model || ''));
+        // たしかめポイント：文字なら そのまま、{ label, any:[…] } なら 書いた 文に 入って いるかを ☑ で 見せる（採点には つかわない）
+        if (q.points && q.points.length) {
+          const mine = normText(ta.value, { kana: true, space: false });
+          const li = q.points.map((p) => {
+            if (typeof p === 'string') return '<li>・' + rich(p) + '</li>';
+            const has = asList(p.any || []).some((w) => mine.includes(normText(w, { kana: true })));
+            return '<li>' + (has ? '☑ ' : '☐ ') + rich(p.label) + '</li>';
+          }).join('');
+          m.insertAdjacentHTML('beforeend', '<br><b>たしかめよう</b><ul class="qk-checks">' + li + '</ul>');
+        }
+        const self = h('div', 'qk-self');
+        [['○', 'good', 'みほんと だいたい おなじ'], ['△', 'some', 'すこし ちがう'], ['×', 'redo', 'もう いちど かんがえる']].forEach(([s, v, lab]) => {
+          self.appendChild(btn('', `<b style="font-size:30px">${s}</b><br><span style="font-size:16px">${lab}</span>`, () => { rating = v; kit.finishSelf(v); }));
+        });
+        wrap.append(m, self); self.querySelector('.qk-b').focus();
+      },
+      mark: () => {}, showAnswer: () => {}, clear: () => {},
+      focus: () => ta.focus(),
+    };
+  },
+};
+
+/**
+ * 問題を 1つ 画面に 出す。
+ * question: { id, tag?, kind, prompt?, media?, hints?: [..], …（kind ごとの 中身。14章） }
+ * opts: { onAnswer(result), onReady?(ready), flash?: ms, goLabel?: 'こたえる' }
+ */
+export function mountQuestion(root, question, opts = {}) {
+  injectCss();
+  const q = question, maker = BUILD[q.kind];
+  if (!maker) throw new Error('quiz-kit：しらない kind ' + q.kind);
+  root.innerHTML = '';
+  const box = h('div', 'qk'); box.dataset.kind = q.kind; root.appendChild(box);
+  if (q.prompt) box.appendChild(h('div', 'qk-prompt', rich(q.prompt)));
+  const md = mediaEl(q.media); if (md) box.appendChild(md);
+  const area = h('div'); box.appendChild(area);
+  const notes = h('div'); box.appendChild(notes);
+  let locked = false, tries = 0, hintsUsed = 0, revealed = false, part;
+  const kit = {
+    goBtn: null,
+    update: () => { if (kit.goBtn) kit.goBtn.disabled = locked || !part.ready(); opts.onReady?.(!locked && part.ready()); },
+    submit: () => submit(),
+    note: (html) => { notes.appendChild(h('div', 'qk-ans', html)); },
+    finishSelf: (v) => { box.querySelectorAll('.qk-self .qk-b').forEach((b) => (b.disabled = true)); finish({ correct: null, score: null, self: v }); },
+  };
+  part = maker(q, () => submit(), kit);
+  area.appendChild(part.el);
+  if (!part.auto) {
+    const go = h('button', 'qk-go', esc(opts.goLabel || q.goLabel || (part.selfCheck ? 'みほんを みる' : 'こたえる'))); go.type = 'button';
+    go.addEventListener('click', () => submit()); box.appendChild(go); kit.goBtn = go;
+  }
+  part.init?.();
+  kit.update();
+
+  function finish(res) {
+    const r = { id: q.id, tag: q.tag, kind: q.kind, correct: res.correct, score: res.score, value: part.value(), hintsUsed, tries, revealed };
+    if (res.self) r.self = res.self;
+    opts.onAnswer?.(r);
+  }
+  function submit() {
+    if (locked || !part.ready()) return;
+    locked = true; tries++; box.classList.add('lock'); part.lockInput?.(true); kit.update();
+    if (part.selfCheck) { part.afterSubmit(); if (kit.goBtn) kit.goBtn.style.display = 'none'; return; }
+    const res = part.judge(part.value());
+    part.mark(res);
+    setTimeout(() => finish(res), opts.flash ?? FLASH);
+  }
+  const onKey = (e) => {
+    if (locked || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (part.key?.(e)) { e.preventDefault(); return; }
+    if (e.key === 'Enter' && kit.goBtn && !kit.goBtn.disabled && document.activeElement === document.body) { e.preventDefault(); submit(); }
+  };
+  document.addEventListener('keydown', onKey);
+  setTimeout(() => (part.focus ? part.focus() : null), 0);
+
+  return {
+    question: q,
+    /** つぎの ヒントを 出す */
+    hint() {
+      const hs = q.hints || []; if (hintsUsed >= hs.length) return null;
+      const s = hs[hintsUsed++]; notes.appendChild(h('div', 'qk-hint', `<b>ヒント${hs.length > 1 ? hintsUsed : ''}</b>　` + rich(s))); return s;
+    },
+    get hintsLeft() { return Math.max(0, (q.hints || []).length - hintsUsed); },
+    /** もう いちど 答える（まちがえた ところを けして、ロックを とく） */
+    retry() { locked = false; box.classList.remove('lock'); part.lockInput?.(false); part.clear(); kit.update(); part.focus?.(); },
+    /** 正しい 答えを 見せる */
+    reveal() { revealed = true; locked = true; box.classList.add('lock'); part.showAnswer(); kit.update(); },
+    focus() { part.focus?.(); },
+    destroy() { document.removeEventListener('keydown', onKey); root.innerHTML = ''; },
+  };
+}

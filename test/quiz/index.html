@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>答え方の 見本（quiz-kit）</title>
+<link rel="icon" href="data:,">
+<style>
+  body{margin:0;min-height:100vh;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;background:#fff7e6;color:#3a3226}
+  header{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px;background:#f3ead6}
+  header button{min-height:44px;padding:0 12px;font-size:15px;border:none;border-radius:12px;background:#fff;font-family:inherit;cursor:pointer;color:#3a3226}
+  header button.on{background:#ffb347}
+  main{max-width:820px;margin:0 auto;padding:20px 16px 120px}
+  .kind{font-size:15px;color:#8a7d66;text-align:center;margin-bottom:6px}
+  .tools{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .tools button{min-height:60px;padding:0 20px;font-size:20px;border:none;border-radius:16px;background:#e7e0d2;box-shadow:0 4px 0 #c9bda6;font-family:inherit;cursor:pointer;color:#3a3226}
+  .tools button:disabled{opacity:.4;cursor:default}
+  #msg{font-size:22px;min-height:1.6em;text-align:center;margin-top:16px}
+  pre{background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;white-space:pre-wrap;color:#5a5040}
+</style>
+</head>
+<body>
+<header id="nav"></header>
+<main>
+  <div class="kind" id="kind"></div>
+  <div id="q"></div>
+  <div id="msg"></div>
+  <div class="tools">
+    <button id="hint" type="button">💡 ヒント</button>
+    <button id="retry" type="button">もう いちど</button>
+    <button id="reveal" type="button">こたえを みる</button>
+    <button id="next" type="button">つぎへ ▶</button>
+  </div>
+  <pre id="log"></pre>
+</main>
+<script type="module">
+import { mountQuestion, KINDS, checkKanji, QUIZ_KIT_VERSION } from '../../common/quiz-kit.js';
+
+const svg = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const PLANT = svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<rect width="400" height="400" fill="#eaf6ff"/><rect y="250" width="400" height="150" fill="#c8a27a"/>
+<line x1="200" y1="110" x2="200" y2="255" stroke="#3f8f3f" stroke-width="12"/>
+<ellipse cx="150" cy="185" rx="48" ry="20" fill="#5cb85c" transform="rotate(-25 150 185)"/>
+<ellipse cx="250" cy="170" rx="48" ry="20" fill="#5cb85c" transform="rotate(25 250 170)"/>
+<g fill="#ff9ec7"><circle cx="200" cy="62" r="22"/><circle cx="170" cy="85" r="22"/><circle cx="230" cy="85" r="22"/><circle cx="182" cy="115" r="22"/><circle cx="218" cy="115" r="22"/></g><circle cx="200" cy="92" r="16" fill="#ffd34d"/>
+<g stroke="#f4f0e0" stroke-width="6" fill="none"><path d="M200 255 L200 330"/><path d="M200 270 L160 320"/><path d="M200 270 L240 322"/><path d="M200 295 L175 345"/><path d="M200 295 L228 350"/></g></svg>`);
+
+const QS = [
+  { id: 'demo:1', tag: 'rika.g3:konchu', kind: 'choice', prompt: 'こん虫の からだは、いくつの 部分に 分かれて いますか。', options: ['2つ', '3つ', '4つ', '6つ'], answer: 1,
+    hints: ['あたま・むね・…… と 数えて みよう。', 'あしが ついて いるのは「むね」だよ。'] },
+  { id: 'demo:2', kind: 'tf', prompt: '日本で いちばん 長い 川は {信濃川|しなのがわ} である。', answer: true, hints: ['およそ 367km あるよ。'] },
+  { id: 'demo:3', kind: 'multi', prompt: '植物の なかまを ぜんぶ えらぼう。', options: ['タンポポ', 'ダンゴムシ', 'ヒマワリ', 'メダカ', 'サクラ'], answer: [0, 2, 4], hints: ['土に 根を はって いる ものを さがそう。'] },
+  { id: 'demo:4', kind: 'order', prompt: '小さい じゅんに ならべよう。', items: ['305', '350', '503', '530'], hints: ['百の くらいから くらべよう。'] },
+  { id: 'demo:5', kind: 'order', prompt: 'モンシロチョウの 育つ じゅんに ならべよう。', items: ['たまご', 'よう虫', 'さなぎ', 'せい虫'] },
+  { id: 'demo:6', kind: 'match', prompt: 'えいごと にほんごを むすぼう。', media: { say: 'dog, cat, apple', lang: 'en-US', label: 'えいごを きく' },
+    pairs: [['dog', 'いぬ'], ['cat', 'ねこ'], ['apple', 'りんご']] },
+  { id: 'demo:7', kind: 'group', prompt: 'じしゃくに つく ものと、つかない ものに 分けよう。', groups: ['つく', 'つかない'],
+    items: [{ label: 'てつの くぎ', group: 0 }, { label: '10円玉', group: 1 }, { label: 'アルミかん', group: 1 }, { label: 'スチールかん', group: 0 }, { label: 'ガラスの びん', group: 1 }, { label: 'クリップ（てつ）', group: 0 }],
+    hints: ['てつで できて いる ものは どれかな。'] },
+  { id: 'demo:8', kind: 'number', prompt: '1こ 80円の パンを 3こ 買いました。\n代金は 何円ですか。', answer: 240, unit: '円', hints: ['80×3 の 計算だよ。'] },
+  { id: 'demo:9', kind: 'text', prompt: '「さくら」を カタカナで 書こう。', answer: 'サクラ', hints: ['「サ」は「さ」の カタカナ。'] },
+  { id: 'demo:10', kind: 'fill', prompt: '（　）に 入る ものを 書こう・えらぼう。', text: '水は [[0]] ℃で こおる。水が こおると、かさが [[1]]。',
+    blanks: [{ answer: '0', number: true }, { options: ['ふえる', 'へる', 'かわらない'], answer: 'ふえる' }] },
+  { id: 'demo:11', kind: 'tap', prompt: '根は どこですか。タップしよう。', img: PLANT, alt: '花・葉・くき・根の ある 植物の 図',
+    areas: [{ x: 38, y: 8, w: 24, h: 26, label: '花' }, { x: 22, y: 36, w: 56, h: 16, label: '葉' }, { x: 44, y: 54, w: 12, h: 10, label: 'くき' }, { x: 34, y: 66, w: 32, h: 24, label: '根' }],
+    answer: 3, hints: ['土の 中に ある ところだよ。'] },
+  { id: 'demo:12', kind: 'choice', prompt: '表を 見て 答えよう。いちばん 人数が 多い くだものは どれですか。',
+    media: { table: { head: ['くだもの', '人数（人）'], rows: [['りんご', '8'], ['みかん', '11'], ['ぶどう', '6']] } }, options: ['りんご', 'みかん', 'ぶどう'], answer: 1 },
+  { id: 'demo:13', kind: 'write', prompt: 'じしゃくに つく ものには、どんな きょうつうてんが ありますか。', model: 'てつで できて いる。',
+    points: [{ label: '「てつ」と いう ことばが 入って いるかな。', any: ['てつ', '鉄'] }, '「〜で できて いる」の ように、何で できて いるかを 書いたかな。'] },
+  { id: 'demo:14', kind: 'pick', prompt: 'メダカは、たまごを どこに うみつけますか。本文から 二字で 書きぬこう。',
+    text: 'メダカは、たまごを 水草に うみつけます。\nたまごの 中では、少しずつ メダカの からだが できて いきます。', answer: '水草', hints: ['「どこに」に あたる ことばを さがそう。'] },
+  { id: 'demo:15', kind: 'pick', prompt: 'たまごの 中で、何が できて いきますか。本文から 書きぬこう。', tate: true,
+    text: 'メダカは、/たまごを/水草に/うみつけます。/\n/たまごの/中では、/少しずつ/メダカの/からだ/が/できて/いきます。', answer: 'メダカのからだ' },
+];
+
+const nav = document.getElementById('nav'), qEl = document.getElementById('q'), msg = document.getElementById('msg'), log = document.getElementById('log');
+const hintB = document.getElementById('hint'), retryB = document.getElementById('retry'), revealB = document.getElementById('reveal'), nextB = document.getElementById('next');
+let cur = 0, ctl = null;
+QS.forEach((q, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (i + 1) + ' ' + KINDS[q.kind]; b.onclick = () => show(i); nav.appendChild(b); });
+
+function show(i) {
+  cur = i; ctl?.destroy(); msg.textContent = '';
+  [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i));
+  const q = QS[i];
+  document.getElementById('kind').textContent = `${KINDS[q.kind]}（kind: ${q.kind}）　quiz-kit ${QUIZ_KIT_VERSION}`;
+  ctl = mountQuestion(qEl, q, { onAnswer: (r) => {
+    window.__last = r;
+    log.textContent = JSON.stringify(r, null, 1);
+    msg.textContent = r.correct === null ? (r.self ? 'じぶんで たしかめたね' : '') : r.correct ? '⭕ せいかい！' : '❌ ざんねん';
+    retryB.disabled = !!r.correct || r.correct === null; revealB.disabled = !!r.correct || r.correct === null;
+  } });
+  hintB.disabled = !ctl.hintsLeft; retryB.disabled = true; revealB.disabled = false;
+  const bad = checkKanji(q, 3); if (bad.length) log.textContent = '3年までに 習って いない 漢字（ふりがな なし）：' + bad.join(' ');
+  else log.textContent = '';
+}
+hintB.onclick = () => { ctl.hint(); hintB.disabled = !ctl.hintsLeft; };
+retryB.onclick = () => { ctl.retry(); msg.textContent = ''; retryB.disabled = true; };
+revealB.onclick = () => { ctl.reveal(); revealB.disabled = true; retryB.disabled = true; };
+nextB.onclick = () => show((cur + 1) % QS.length);
+window.__show = show; window.__ctl = () => ctl; window.__QS = QS;
+show(Number(new URLSearchParams(location.search).get('q') || 1) - 1);
+</script>
+</body>
+</html>
