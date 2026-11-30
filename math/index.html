@@ -13,6 +13,7 @@ button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparen
 button:focus{outline:none}
 body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outline-offset:3px}
 ruby rt{font-size:.45em}
+#qText ruby,.num.ch ruby,#resList ruby{ruby-align:center}#qText rt,.num.ch rt,#resList rt{letter-spacing:-.06em;white-space:nowrap}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
   background:linear-gradient(#bfe6ff,#fff2cf);z-index:30;gap:26px}
@@ -387,7 +388,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.16.0</div>
+  <div id="proto">さんすう アイランド v0.16.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -856,11 +857,11 @@ const MARU='①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
 const FLUENCY=new Set(['add','sub','addcarry','subborrow']);   // 1ぷんチャレンジが ある 技能
 let _wcache={};
 function worldsOf(area){const ws=(WORLDS[GRADE]||{})[area];if(!ws)return null;const ck=GRADE+':'+area;if(_wcache[ck])return _wcache[ck];
-  const out=ws.filter(w=>w.st.length).map(w0=>{const w={id:w0.id,name:w0.name,area,skill:w0.st[0][1],stages:[]};
+  const out=ws.filter(w=>w.st.length).map(w0=>{const w={id:w0.id,name:kidText(w0.name),area,skill:w0.st[0][1],stages:[]};
     let st0=w0.st.map(x=>x.slice());const themed=st0.filter(x=>x[2]);if(themed.length>=3)st0=st0.filter(x=>x[0]!=='まぜて');
     st0.forEach((x,k)=>{if(x[0]==='まぜて'&&themed.length){const last=themed[themed.length-1];x[0]=last[0]+'（2）';x[2]=last[2];x[3]={i:1,n:2};last[3]={i:0,n:2};}});
     const nulls=st0.filter(x=>!x[2]);nulls.forEach((x,i)=>{x[3]={i,n:nulls.length};});
-    st0.forEach(([nm,play,pred,band],k)=>w.stages.push({id:`${w.id}#${k+1}`,name:`${MARU[k]} ${nm}`,short:nm,play,pred,band,world:w,k:k+1,area}));
+    st0.forEach(([nm0,play,pred,band],k)=>{const nm=kidText(nm0);w.stages.push({id:`${w.id}#${k+1}`,name:`${MARU[k]} ${nm}`,short:nm,play,pred,band,world:w,k:k+1,area});});
     const preds=w0.st.map(x=>x[2]);
     w.boss={id:`${w.id}#boss`,name:'まとめ',play:w.skill,pred:p=>preds.some(f=>!f||f(p)),world:w,k:0,boss:true,area};
     w.all=[...w.stages,w.boss];return w;});
@@ -1594,7 +1595,7 @@ function frameEl(states,checked,onTap){const f=document.createElement('div');f.c
     if(onTap)c.addEventListener('pointerdown',e=>{e.preventDefault();onTap(i);});f.appendChild(c);});return f;}
 function showFrames(...fs){const box=$('#hintFrame');box.innerHTML='';const w=document.createElement('div');w.className='frames';fs.forEach(f=>w.appendChild(f));box.appendChild(w);}
 const frame=(st,chk,tap)=>showFrames(frameEl(st,chk,tap));
-const setHint=t=>{$('#hintText').textContent=t;return t;};
+const setHint=t=>{$('#hintText').textContent=kidText(String(t??''));return t;};
 
 /* ---- よこ1れつの ブロックと さくらんぼ ---- */
 function rowEl(states,onTap){const f=document.createElement('div');f.className='brow'+(onTap?' tap':'');
@@ -2064,11 +2065,15 @@ function errTag(p,v){const k=p.skill;
   if(!p.choices&&Math.abs(v-p.ans)===1&&/^math\.g1\./.test(SKILLS[k]&&SKILLS[k].id||''))return 'count1';
   return 'kd.'+(p.kind||'all');} // それ以外は「おなじ しゅるいの もんだい（kind）」を ひとつの タグに する
 /* 子どもに 見せる 名まえ：その 学年で まだ 習って いない 漢字の ことばは ひらがなに（まぜ書き）。KG＝習う 学年（/common/kanji-grade.js と おなじ。7＝小学校で 習わない） */
-const KG={'式':3,'位':4,'辺':4,'頂':6,'模':6,'様':3,'関':4,'係':3,'面':3,'表':3,'盛':6,'単':4,'的':4,'求':4,'類':4,'積':4,'捨':6,'仮':5,'性':5,'質':5,'展':6,'割':6,'密':6,'称':7,'頻':7,'範':7,'囲':5,'値':6};
-const KID_W=[['四捨五入','四しゃ五入'],['切り捨て','切りすて'],['人口密度','人口みつ度'],['最頻値','さいひん値'],['仮分数','かぶん数'],['展開図','てん開図'],['積み上げ','つみ上げ'],['目盛り','目もり'],['表す','あらわす'],
+const KG={'式':3,'位':4,'辺':4,'頂':6,'模':6,'様':3,'関':4,'係':3,'面':3,'表':3,'盛':6,'単':4,'的':4,'求':4,'類':4,'積':4,'捨':6,'仮':5,'性':5,'質':5,'展':6,'割':6,'密':6,'称':7,'頻':7,'範':7,'囲':5,'値':6,'軸':7,'問':3,'題':3,'度':3,'厘':7};
+const KID_W=[['四捨五入','四しゃ五入'],['切り捨て','切りすて'],['人口密度','人口みつ度'],['最頻値','さいひん値'],['仮分数','かぶん数'],['展開図','てん開図'],['積み上げ','つみ上げ'],['目盛り','目もり'],['表す','あらわす'],['表し','あらわし'],['問題','もんだい'],['一度','一ど'],['軸','じく'],
   ['頂点','ちょう点'],['模様','もよう'],['関係','かんけい'],['単位','たんい'],['目的','もくてき'],['求める','もとめる'],['分類','分るい'],['性質','せいしつ'],['割合','わり合'],['対称','対しょう'],['範囲','はんい'],
-  ['式','しき'],['位','くらい'],['辺','へん'],['面','めん'],['表','ひょう']];
-function kidText(s,g){g=g||GRADE;for(const [w,k] of KID_W)if([...w].some(c=>(KG[c]||0)>g))s=s.split(w).join(k);return s;}
+  ['式','しき'],['位','くらい'],['辺','へん'],['面','めん'],['表','ひょう'],['割','わり'],['厘','りん']];
+/* 算数の ことば（用語）は、3年から 教科書と おなじように 漢字に ふりがな。それ以外と 2年までは ひらがな（まぜ書き） */
+const KID_R={'四捨五入':'ししゃごにゅう','切り捨て':'きりすて','人口密度':'じんこうみつど','最頻値':'さいひんち','仮分数':'かぶんすう','展開図':'てんかいず','頂点':'ちょうてん','単位':'たんい','分類':'ぶんるい','性質':'せいしつ','割合':'わりあい','対称':'たいしょう','範囲':'はんい',
+  '軸':'じく','式':'しき','位':'くらい','辺':'へん','面':'めん','割':'わり','厘':'りん'};
+function kidText(s,g,html){g=g||GRADE;const rb=[];for(const [w,k] of KID_W)if([...w].some(c=>(KG[c]||0)>g))s=s.split(w).join(html&&g>=3&&KID_R[w]?(rb.push(w),`\u0001${rb.length-1}\u0002`):k);
+  return rb.length?s.replace(/\u0001(\d+)\u0002/g,(m,i)=>`<ruby>${rb[i]}<rt>${KID_R[rb[i]]}</rt></ruby>`):s;}
 /* タグの なまえ（先生と 子どもに 見せる。40字まで）：1年の まちがいの しゅるい、それ以外は ワールドと ステージの 名まえ */
 function noteLabelFor(skill,tag,p){if(ERR_NOTE[tag])return ERR_NOTE[tag];
   for(const a of AREA_ORDER)for(const w of worldsOf(a)||[]){const ss=(w.stages||[]).filter(st=>st.play===skill);if(!ss.length)continue;
@@ -2136,7 +2141,7 @@ function startLesson(skill,stage,opt){opt=opt||{};
 }
 function buildPadFor(p){const pad=$('#pad'),D=SKILLS[p.skill];pad.classList.toggle('chs',!!p.choices);pad.classList.toggle('dig',!!(p.digits||D.digits));
   $('#kbTip').textContent=p.fin?'キーボード：分子 → エンター（または /）→ 分母 → エンター。帯分数は 整数 → スペース':p.rem?'キーボードでも こたえられるよ（すうじ → スペースで「あまり」→ すうじ → エンター）':p.choices?'キーボードでも こたえられるよ（← → で えらんで エンター）':(p.digits||D.digits)?'キーボードでも こたえられるよ（すうじを うって エンター）':'キーボードでも こたえられるよ（すうじを うつ）';L.sel=null;
-  if(p.choices){pad.innerHTML='';p.choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='num ch';b.innerHTML=c.label;
+  if(p.choices){pad.innerHTML='';p.choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='num ch';b.innerHTML=kidText(String(c.label),0,1);
       b.addEventListener('pointerdown',e=>{e.preventDefault();answer(c.v);});b.addEventListener('click',e=>{if(e.detail===0)answer(c.v);});pad.appendChild(b);});pad.dataset.k='';if(L){L.sel=0;pad.firstChild&&pad.firstChild.classList.add('sel');}return;}
   if(p.digits||D.digits){{const dk='dig'+(D.dec||p.dec?'d':'')+(p.rem?'r':'')+(p.fin?'f':'');if(pad.dataset.k===dk)return;pad.dataset.k=dk;}pad.innerHTML='';
     [...'1234567890'+(p.fin?'':(D.dec||p.dec?'.':''))+(p.rem?'r':'')+(p.fin?'_/':'')].forEach(d=>{const b=document.createElement('button');b.type='button';b.className='num'+(d==='r'?' wide':'');b.textContent=d==='r'?'あまり':d==='_'?'帯':d==='/'?'分母':d;if(d==='_'||d==='/'){b.style.fontSize='22px';}b.addEventListener('pointerdown',e=>{e.preventDefault();digIn(d);});pad.appendChild(b);});
@@ -2149,7 +2154,7 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?'done':i===L.i?'now':''}"></div>`).join('');};
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  drawDots();$('#qText').innerHTML=p.html;$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  drawDots();$('#qText').innerHTML=kidText(p.html,0,1);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2218,7 +2223,7 @@ $('#lQuit').addEventListener('click',()=>{if(!$('#lQuit').classList.contains('wa
 function clearNeed(n){return S.clearRule==='all'?n:Math.min(n,4);}
 async function showResult(){
   $('#learn').classList.remove('on');const R=L;
-  $('#resList').innerHTML=R.res.map(r=>`<div class="resitem"><div class="mark">${MARK[r.status]}</div>${r.p.html.replace('<span class="box"></span>',`<b>${r.p.choices?((r.p.choices.find(c=>c.v===r.p.ans)||{}).label||r.p.ans):String(r.p.ans).replace('r',' あまり ')}</b>`)}</div>`).join('');
+  $('#resList').innerHTML=kidText(R.res.map(r=>`<div class="resitem"><div class="mark">${MARK[r.status]}</div>${r.p.html.replace('<span class="box"></span>',`<b>${r.p.choices?((r.p.choices.find(c=>c.v===r.p.ans)||{}).label||r.p.ans):String(r.p.ans).replace('r',' あまり ')}</b>`)}</div>`).join(''),0,1);
   $('#resGain').innerHTML='';$('#lres').classList.add('on');$('#resBack').focus({preventScroll:true});
   const lines=[];
   // ☆：この5問で 4問いじょう 自分で。★：☆の日と ちがう日に もういちど 4問いじょう 自分で
@@ -4107,7 +4112,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
         else if(mode==='C'){const m={'＞':'>','＜':'<','＝':'='};p.ans=m[ans]||ans;p.choices=[{v:'>',label:'＞'},{v:'=',label:'＝'},{v:'<',label:'＜'}];}
         else{p.ans=ans;p.choices=(ch||[]).map(c=>({v:String(c),label:String(c)}));if(!p.choices.some(c=>c.v===ans))return;}
         qs.push(p);}));
-      SKILLS[sk]={id:wid,name:U.name,digits:true,all:()=>qs.map(p=>Object.assign({},p)),hint:(p,st)=>st<2?'図や 問題文を もう一度 よく 見よう。':'わかっている ことと、きかれている ことを 分けて 考えよう。',reveal:()=>''};
+      SKILLS[sk]={id:wid,name:U.name,digits:true,all:()=>qs.map(p=>Object.assign({},p)),hint:(p,st)=>kidText(st<2?'図や 問題文を もう一度 よく 見よう。':'わかっている ことと、きかれている ことを 分けて 考えよう。',G),reveal:()=>''};
       const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=5).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
       if(st.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,g19u:U.u});}}
   const KN={2:{add:4,sub:5,num1000:8,kufu:8.5,add3d:9,kuku1:12,kuku2:13,kuku3:14,num10000:17},3:{kake:1,div:3,add4:4,rem:8,mul1:10,big:11,dec:12,mul2:14,frac:15},4:{big:1,div0:3,div:6,rem:8,round:10,rule:11,dec:12,decmd:16,frac:17},5:{seisu:1,multiple:5,decmul:7,decdiv:8,frac:11,fdec:12},6:{moji:2,fint:3,fracmul:4,fracdiv:5,mixcalc:8,hi:11}};
@@ -4129,7 +4134,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
   return O[g]?{tosho:O[g].tosho.map(row),gakuto:O[g].gakuto.map(row)}:{tosho:L,gakuto:L};};for(const g of [2,3,4,5,6])ROAD[g]=mk(g);})();
 
 })();
-window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,SKILLS,skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
