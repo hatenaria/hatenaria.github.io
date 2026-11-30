@@ -78,6 +78,53 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   .title{font-size:40px}#dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}
   #act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}#hint{font-size:17px;top:calc(116px + env(safe-area-inset-top))}
 }
+/* いきものの もり・もんだい（v0.2.0） */
+.ov{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(30,60,80,.45);padding:12px;box-sizing:border-box}
+.ov.on{display:flex}
+.panel.wide{width:min(780px,100%)}
+.ulist{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.ubtn{min-height:64px;border:none;border-radius:18px;background:#e8f5df;box-shadow:0 5px 0 #a9cf93;font-size:23px;font-weight:bold;color:#2f5a22;
+  display:flex;align-items:center;justify-content:space-between;padding:8px 20px;text-align:left;gap:12px}
+.ubtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a9cf93}
+.ubtn:disabled{background:#eee9df;box-shadow:0 5px 0 #cfc6b6;color:#8a8170}
+.ubtn .st{font-size:26px;letter-spacing:2px;color:#d9a020;white-space:nowrap}
+.ubtn .lk{font-size:16px;font-weight:bold;color:#8a8170}
+.nbox{background:#fff4d9;border-radius:18px;padding:12px 16px;margin-top:12px;text-align:left}
+.nbox h3{margin:0 0 6px;font-size:21px;color:#8a5a00}
+.nbox ul{margin:4px 0 8px;padding-left:1.2em;font-size:18px;line-height:1.6;color:#5a4a2a}
+.nbtn{width:100%;min-height:64px;border:none;border-radius:18px;background:#ffd66b;box-shadow:0 5px 0 #d9a93a;font-size:23px;font-weight:bold;color:#3a3226}
+.nbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a93a}
+#qPanel{text-align:left;padding:18px 22px 20px}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:bold;color:#2f84a8;gap:10px;margin-bottom:6px}
+.qtop .tagl{color:#8a5a00;background:#fff4d9;border-radius:12px;padding:2px 10px;font-size:15px}
+#qPrompt{font-size:25px;line-height:1.6;font-weight:bold;margin:6px 0 12px;color:#3a3226}
+.opts{display:grid;gap:10px}
+.opt{min-height:62px;border:4px solid #d8cdb6;border-radius:16px;background:#fff;font-size:22px;font-weight:bold;color:#3a3226;text-align:left;padding:8px 16px;line-height:1.4}
+.opt[aria-pressed="true"]{border-color:#4fb3d9;background:#e3f4fb}
+.opt:disabled{opacity:.45;text-decoration:line-through}
+.opt.ok{border-color:#5bb04c;background:#e3f4e1;opacity:1;text-decoration:none}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tfrow .opt{text-align:center;font-size:40px;min-height:84px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;border:3px dashed #cbbd9f;border-radius:16px;padding:8px;margin-bottom:10px;align-items:center}
+.slot{min-height:48px;border:none;border-radius:12px;background:#4fb3d9;color:#fff;font-size:20px;font-weight:bold;padding:4px 14px}
+.slots .ph{color:#9a907f;font-size:18px;padding-left:6px}
+#qShort{width:100%;box-sizing:border-box;font-size:28px;padding:12px 16px;border:4px solid #cbbd9f;border-radius:16px;-webkit-user-select:text;user-select:text}
+#qShort:focus{border-color:#2f6fd6;outline:5px solid #2f6fd6;outline-offset:2px}
+.fb{border-radius:16px;padding:12px 16px;margin-top:12px;font-size:20px;line-height:1.7;display:none;white-space:pre-line}
+.fb.hint{display:block;background:#fff4d9;color:#6a4a00}
+.fb.ok{display:block;background:#e3f4e1;color:#2f5a22}
+.fb.miss{display:block;background:#eef3fb;color:#2a4a7a}
+.qbtns{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.flash-ok{animation:fok .3s}.flash-ng{animation:fng .3s}
+@keyframes fok{0%{box-shadow:0 0 0 0 rgba(91,176,76,.0)}50%{box-shadow:0 0 0 10px rgba(91,176,76,.55)}100%{box-shadow:0 0 0 0 rgba(91,176,76,0)}}
+@keyframes fng{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rbig{font-size:26px;font-weight:bold;text-align:center;line-height:1.7;margin:8px 0;white-space:pre-line}
+.rline{font-size:20px;text-align:center;line-height:1.7;white-space:pre-line}
+table.qtab{border-collapse:collapse;margin:0 0 12px;font-size:19px;background:#fff;width:100%}
+.qtab th,.qtab td{border:2px solid #cbbd9f;padding:6px 10px;text-align:center}
+.qtab th{background:#f3ead6}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-height:620px){#qPrompt{font-size:21px}.opt{min-height:54px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -93,7 +140,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   <div class="pill" id="place">りか アイランド</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
-  <div id="ver">りか アイランド v0.1.1</div>
+  <div id="ver">りか アイランド v0.2.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -105,7 +152,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 
 <div id="annai" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="panel" id="aPanel">
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.1.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.0" alt="">
     <h2 id="aTitle">りかの あんないじょ</h2>
     <p>りかクエストで もらった<br><b>ハテナリアコード</b>を はってね。</p>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
@@ -115,6 +162,37 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
     </div>
     <div class="res" id="aRes" role="status"></div>
     <p class="small">コードは もらった 日から 3日 つかえるよ。<br>いちど つかった コードは もう つかえないよ。</p>
+  </div>
+</div>
+
+<div id="mori" class="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="panel wide" id="mPanel">
+    <h2 id="mTitle">いきものの もり</h2>
+    <p class="small" id="mSub">3年「こん虫」　5もんの うち 4もん ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★</p>
+    <div class="ulist" id="mList"></div>
+    <div class="nbox" id="mNote"></div>
+    <div class="row"><button class="btn sub2" id="mClose" type="button">とじる</button></div>
+  </div>
+</div>
+
+<div id="quiz" class="ov" role="dialog" aria-modal="true" aria-labelledby="qPrompt">
+  <div class="panel wide" id="qPanel">
+    <div id="qMain">
+      <div class="qtop"><span id="qHead"></span><span id="qCount"></span></div>
+      <div id="qPrompt"></div>
+      <div id="qBody"></div>
+      <div class="fb" id="qFb" role="status"></div>
+      <div class="qbtns">
+        <button class="btn sub2" id="qQuit" type="button">やめる</button>
+        <button class="btn" id="qNext" type="button">つぎへ ▶</button>
+      </div>
+    </div>
+    <div id="qRes" hidden>
+      <h2 id="rTitle">おわり！</h2>
+      <div class="rbig" id="rBig"></div>
+      <div class="rline" id="rLine"></div>
+      <div class="row" id="rBtns"></div>
+    </div>
   </div>
 </div>
 
@@ -199,7 +277,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.1.1',APP_ID='rika-island';
+const APP_VERSION='0.2.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -223,7 +301,7 @@ function label(c,s,x,y,size,col){c.font=`bold ${size}px "Hiragino Maru Gothic Pr
    ========================================================= */
 const PLACES=[
   {id:'annai', name:'あんないじょ',        img:'bld_annai', x:7, y:8,w:3,h:3,door:[8,11],open:true},
-  {id:'mori',  name:'いきものの もり',     img:'lm_mori',   x:1, y:2,w:3,h:3,door:[2,5]},
+  {id:'mori',  name:'いきものの もり',     img:'lm_mori',   x:1, y:2,w:3,h:3,door:[2,5],open:true},
   {id:'oka',   name:'ほしぞらの おか',     img:'lm_oka',    x:7, y:0,w:3,h:3,door:[8,3]},
   {id:'misaki',name:'かざぐるまの みさき', img:'lm_misaki', x:14,y:0,w:3,h:3,door:[15,3]},
   {id:'jikken',name:'ふしぎ じっけんじょ', img:'lm_jikken', x:12,y:4,w:3,h:3,door:[13,7]},
@@ -293,12 +371,14 @@ function bfs(tx,ty){const st=key(P.x,P.y),prev={[st]:null},q=[[P.x,P.y]];
     for(const [dx,dy] of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev||!walkable(nx,ny))continue;prev[k]=[x,y];q.push([nx,ny]);}}
   if(!(key(tx,ty) in prev))return null;const out=[];let c=[tx,ty];while(c&&key(...c)!==st){out.unshift(c);c=prev[key(...c)];}return out;}
 function act(p){p=p||facing();if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
-function enter(p){if(p.id==='annai')openAnnai();}
+function enter(p){if(p.id==='annai')openAnnai();else if(p.id==='mori')openMori();}
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 addEventListener('keydown',e=>{document.body.classList.add('kb');
   if($('#annai').classList.contains('on')){if(e.key==='Escape'){e.preventDefault();closeAnnai();}return;}
+  if($('#mori').classList.contains('on')){if(e.key==='Escape'){e.preventDefault();closeMori();}return;}
+  if($('#quiz').classList.contains('on')){if(e.key==='Escape'&&!$('#qMain').hidden){e.preventDefault();$('#qQuit').click();}return;}
   if(!started){return;}
   const d=KEYD[e.key];if(d){e.preventDefault();held=d;if(!P.moving&&!locked())nextMove();return;}
   if((e.key==='Enter'||e.key===' ')&&!e.repeat){if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&document.activeElement.id!=='act')return;e.preventDefault();if(!P.moving)act();}});
@@ -385,7 +465,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);r
    あんないじょ：ハテナリアコードを うけとる
    ========================================================= */
 let lastFocus=null;
-function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;visitedAnnai=true;$('#hint').hidden=true;
+function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;visitedAnnai=true;$('#hint').textContent='いきものの もりへ いってみよう';
   $('#aRes').className='res';$('#aRes').textContent='';$('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>$('#code').focus(),50);}
 function closeAnnai(){$('#annai').classList.remove('on');busy=false;P.dir='down';
   if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}
@@ -417,6 +497,190 @@ $('#annai').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[$('#
 
 async function refreshWallet(){if(!Island.connected)return;try{const w=await Island.wallet();$('#wCoin').textContent=w.coin||0;$('#wMat').textContent=(w.materials&&w.materials.rika)||0;$('#wallet').classList.add('on');}catch(e){}}
 
+
+/* =========================================================
+   いきものの もり：3年「こん虫」と チャレンジ ノート（v0.2.0・仕様書 2-7、13章）
+   ・ヒントは 2だんかい。1かいめ まちがい→ヒント1、2かいめ→ヒント2（なければ かいせつ）、さいご→かいせつと こたえ
+   ・ヒントで せいかいした もんだいは ☆★に かぞえない
+   ・おなじ タグを 2しゅうかんの うちに 2かい まちがえたら ノートに 入る。3かい つづけて ヒントなしで せいかいしたら クリア
+   ========================================================= */
+let DATA=null,ST=null,closedU=new Set();
+const AREA='いきものの もり',DAY=864e5;
+const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadData(){if(DATA)return DATA;const r=await fetch('data/g3-insect.json?v='+APP_VERSION);DATA=await r.json();return DATA;}
+function blank(){return {v:2,units:{},seen:{},errs:[],notes:{},mem:{}};}
+async function loadST(){let s=null;try{if(Island.connected)s=await Island.loadState();}catch(e){}
+  ST=s&&typeof s==='object'?s:blank();for(const k of ['units','seen','notes','mem'])ST[k]=ST[k]||{};ST.errs=Array.isArray(ST.errs)?ST.errs:[];}
+async function saveST(){try{if(Island.connected)await Island.saveState(ST);}catch(e){}}
+const labelOf=t=>(DATA.tags.find(x=>x.tag===t)||{}).label||t;
+const activeNotes=()=>Object.entries(ST.notes).filter(([,n])=>!n.cleared).map(([tag,n])=>({tag,...n})).sort((a,b)=>a.since<b.since?-1:1);
+const starOf=u=>(ST.units[u.id]||{}).star||0;
+/* =========================================================
+   ふくしゅうの しくみ（間を あけた 思い出し練習）
+   ・タグ（つまずきの 種類）ごとに「安定度 S（日）」を もつ。思い出せる 見こみ R は
+     わすれる 曲線 R(t)=(1+19/81・t/S)^-0.5（FSRS-4.5 と 同じ 形。t=S の とき R=0.9）
+   ・R が 0.9 を 下回る 日（前回から S 日後）に「きょうの ふくしゅう」に 出す
+   ・ヒントなしで 思い出せたら S を のばす。間が あいて 思い出しにくく なって いたほど 大きく のばす
+     （のばし方：×(2＋2.5×(1−R))。同じ日に くりかえしても のびない。はじめて：ヒントなし 2日、それ以外 1日）
+   ・ヒントで できたら S は そのまま。まちがえたら S を ちぢめて（×0.3）、すぐ やりなおし（その場で もう1問）
+   ・同じ タグでも 毎回 ちがう 問題を 出す（答えを おぼえるのでは なく、考え方を 思い出す）
+   ========================================================= */
+const R_TARGET=0.9,S_MAX=120,S_CLEAR=7;
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/DAY);
+const recallP=(m,day=ymd())=>Math.pow(1+19/81*Math.max(0,daysBetween(m.lastDay,day))/Math.max(0.5,m.S),-0.5);
+const nextDay=m=>{const d=new Date(m.lastDay+'T00:00');d.setDate(d.getDate()+Math.max(1,Math.round(m.S)));return ymd(d);};
+const isDue=(m,day=ymd())=>nextDay(m)<=day;
+function updateMem(tag,r){const day=ymd();let m=ST.mem[tag];
+  if(!m){ST.mem[tag]={S:r==='self'?2:1,lastDay:day,reps:1,lapses:r==='miss'?1:0};return;}
+  if(m.lastDay===day){if(r==='miss'){m.S=Math.max(0.5,m.S*0.5);m.lapses++;}return;} // 同じ日の くりかえしでは のばさない
+  const R=recallP(m,day);
+  if(r==='self')m.S=Math.min(S_MAX,m.S*(2+2.5*(1-R)));
+  else if(r==='miss'){m.S=Math.max(0.5,m.S*0.3);m.lapses++;}
+  m.lastDay=day;m.reps++;}
+/* きょう ふくしゅうする タグ：ノートの タグを 先に、つぎに 思い出せる 見こみが ひくい じゅん */
+function dueTags(){const day=ymd();return Object.entries(ST.mem).filter(([t,m])=>isDue(m,day)&&DATA.tags.some(x=>x.tag===t))
+  .map(([t,m])=>({tag:t,R:recallP(m,day),note:!!(ST.notes[t]&&!ST.notes[t].cleared)})).sort((a,b)=>(b.note-a.note)||(a.R-b.R)).map(x=>x.tag);}
+function whenText(tag){const m=ST.mem[tag];if(!m)return '';const d=daysBetween(ymd(),nextDay(m));return d<=0?'きょう ふくしゅう':d===1?'つぎは あした':`つぎは ${d}日ご`;}
+const unitOpenAt=i=>i===0||starOf(DATA.units[i-1])>=1;
+function notesPayload(){const lim=ymd(new Date(Date.now()-60*DAY));
+  return Object.entries(ST.notes).filter(([,n])=>!n.cleared||(n.clearedAt||'')>=lim)
+    .map(([tag,n])=>({tag:tag.slice(0,60),label:labelOf(tag).slice(0,40),since:n.since,cleared:!!n.cleared}))
+    .sort((a,b)=>(a.cleared-b.cleared)||(a.since<b.since?-1:1)).slice(0,50);}
+async function refreshClosed(){closedU=new Set();if(!Island.connected)return;
+  for(const u of DATA.units){const sk=[...new Set(DATA.questions.filter(q=>q.set===u.key).map(q=>q.skill))];
+    for(const s of sk){try{if(!(await Island.isUnitOpen(s))){closedU.add(u.key);break;}}catch(e){}}}}
+function sendProgress(){if(!Island.connected||typeof Island.progress!=='function')return;
+  for(const u of DATA.units){const s=starOf(u);if(s)Island.progress({id:u.id,name:u.name,star:s,area:AREA}).catch(()=>{});}}
+
+/* ---- もりの メニュー ---- */
+let mLast=null;
+async function openMori(){busy=true;held=null;path=[];mLast=document.activeElement;$('#hint').hidden=true;
+  await loadData();if(!ST)await loadST();await refreshClosed();renderMori();$('#mori').classList.add('on');tone([392,523],0.15);
+  setTimeout(()=>{const b=$('#mList button:not([disabled])');(b||$('#mClose')).focus();},50);}
+function closeMori(){$('#mori').classList.remove('on');busy=false;stepOffDoor();if(mLast&&document.body.contains(mLast))mLast.focus({preventScroll:true});}
+function stepOffDoor(){P.dir='down';if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}}
+function renderMori(){const L=$('#mList');L.innerHTML='';
+  if(Island.grade&&Island.grade<3)$('#mSub').textContent='3年生で ならう こん虫の もんだいだよ。'+$('#mSub').textContent.replace(/^3年「こん虫」/,'');
+  DATA.units.forEach((u,i)=>{const s=starOf(u),open=unitOpenAt(i),cl=closedU.has(u.key);
+    const b=document.createElement('button');b.type='button';b.className='ubtn';
+    b.innerHTML=`<span>${esc(u.name)}${!open?'<br><span class="lk">🔒 まえの ☆を とると ひらくよ</span>':cl?'<br><span class="lk">🔒 せんせいが まだ ひらいて いないよ</span>':''}</span><span class="st" aria-label="${s===2?'★':s===1?'☆':'まだ'}">${s===2?'★':s===1?'☆':'・'}</span>`;
+    b.disabled=!open||cl;b.addEventListener('click',()=>{closeOv('#mori');startSet({mode:'unit',unit:u});});L.appendChild(b);});
+  const N=activeNotes(),D=dueTags(),box=$('#mNote');
+  box.innerHTML=`<h3>🔁 きょうの ふくしゅう</h3>`+(D.length?`<p class="small" style="margin:2px 0 6px">わすれかけた ころに 思い出すと、ながく おぼえて いられるよ。</p>`
+      :`<p class="small" style="margin:2px 0 6px">きょうの ふくしゅうは おわり！${Object.keys(ST.mem).length?'　つぎの ふくしゅうの 日に また きてね。':''}</p>`)
+    +`<h3 style="margin-top:8px">📒 チャレンジ ノート</h3>`+(N.length?`<ul>${N.map(n=>`<li>${esc(labelOf(n.tag))}　<small>（${whenText(n.tag)}）</small></li>`).join('')}</ul>`
+      :`<p class="small" style="margin:4px 0 8px">ノートは からっぽ！</p>`);
+  const nb=document.createElement('button');nb.type='button';nb.className='nbtn';
+  nb.textContent=D.length?`🔁 ふくしゅうする（${Math.min(D.length,6)}こ）`:'🌟 はってん もんだいに ちょうせん（5もん）';
+  nb.addEventListener('click',()=>{closeOv('#mori');startSet(D.length?{mode:'review'}:{mode:'note',n:5});});box.appendChild(nb);}
+function closeOv(sel){$(sel).classList.remove('on');}
+$('#mClose').addEventListener('click',closeMori);
+$('#mori').addEventListener('pointerdown',e=>{if(e.target.id==='mori')closeMori();});
+
+/* ---- もんだいの えらび方 ---- */
+const seenAt=q=>ST.seen[q.id]||0;
+function bySeen(list){return shuffle(list).sort((a,b)=>seenAt(a)-seenAt(b));}
+function pickUnit(u){return shuffle(bySeen(DATA.questions.filter(q=>q.set===u.key&&q.level==='basic'&&!q.hold)).slice(0,5));}
+function pickTag(tag,avoid){const c=DATA.questions.filter(q=>q.tag===tag&&q.level==='basic'&&!q.hold&&!avoid.has(q.id));return bySeen(c)[0]||null;}
+/* ふくしゅう：きょうの タグ 1つにつき 1問（さいだい 6） */
+function pickReview(max=6){const used=new Set(),out=[];for(const t of dueTags().slice(0,max)){const q=pickTag(t,used);if(q){out.push(q);used.add(q.id);}}return out;}
+/* 宿題（?start=note）：ノートの タグ → きょうの ふくしゅう → ノートの のこり → はってん の じゅんで n問 */
+function pickNote(n){const used=new Set(),out=[],N=activeNotes().map(x=>x.tag),D=dueTags();
+  const order=[...D.filter(t=>N.includes(t)),...D.filter(t=>!N.includes(t)),...N.filter(t=>!D.includes(t))];
+  for(let k=0;out.length<n&&order.length&&k<n*3;k++){const q=pickTag(order[k%order.length],used);if(q){out.push(q);used.add(q.id);}}
+  const adv=bySeen(DATA.questions.filter(q=>q.level==='adv'));for(let i=0;out.length<n;i++)out.push(adv[i%adv.length]);
+  return out;}
+
+/* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js',location.href).href);return KIT;}
+let S=null,Q=null,CTL=null;
+async function startSet(o){await loadData();if(!ST)await loadST();
+  try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
+  const list=o.mode==='unit'?pickUnit(o.unit):o.mode==='review'?pickReview():pickNote(Math.max(1,Math.min(20,o.n||5)));
+  if(!list.length){toast('きょうの ふくしゅうは おわりだよ');busy=false;return;}
+  const adv=list.every(q=>q.level==='adv');
+  S={...o,adv,list,i:0,res:[],t0:Date.now(),events:[],extra:0};busy=true;held=null;path=[];
+  $('#qMain').hidden=false;$('#qRes').hidden=true;$('#quiz').classList.add('on');showQ();}
+function headText(){return S.mode==='unit'?`🌳 ${S.unit.name}`:S.adv?'🌟 はってん もんだい':S.mode==='review'?'🔁 きょうの ふくしゅう':'📒 チャレンジ ノート';}
+function showQ(){const q=S.list[S.i];Q={q,done:false};
+  $('#qHead').textContent=headText();$('#qCount').innerHTML=`${S.i+1} / ${S.list.length}`+(S.mode!=='unit'&&q.tag?`　<span class="tagl">${esc(labelOf(q.tag))}</span>`:'')+(q._again?'　<span class="tagl">もう一ど</span>':'');
+  $('#qFb').className='fb';$('#qFb').textContent='';$('#qNext').hidden=true;
+  if(CTL){CTL.destroy();CTL=null;}
+  CTL=KIT.mountQuestion($('#qBody'),q,{onAnswer:onAns});
+  $('#qPanel').scrollTop=0;}
+/* 13-1 の じゅん：ヒント → もう一ど → かいせつと こたえ。○×は 1かい まちがえたら かいせつ */
+function onAns(r){const q=Q.q,f=$('#qFb'),P2=$('#qPanel');
+  if(r.correct){const res=(r.tries===1&&!r.hintsUsed)?'self':'hint';tone(res==='self'?[659,880]:[587,784],0.16);
+    f.className='fb ok';f.textContent=(res==='self'?'⭕ せいかい！':'⭕ せいかい！（ヒントで できたね）')+'\n'+(q.explain||'');finishQ(res);return;}
+  tone([330,262],0.14);P2.classList.remove('flash-ng');void P2.offsetWidth;P2.classList.add('flash-ng');
+  if(q.kind!=='tf'&&CTL.hintsLeft){CTL.hint();CTL.retry();
+    /* 1つ えらぶ もんだいは、まちがえた 答えを えらべなく する（同じ 答えを えらびなおさない） */
+    if(q.kind==='choice'){const b=$(`#qBody .qk-b[data-i="${r.value}"]`);if(b){b.disabled=true;b.style.opacity='.4';}}f.className='fb hint';f.textContent='もう一ど かんがえてみよう。';return;}
+  CTL.reveal();f.className='fb miss';f.textContent=q.explain||'';finishQ('miss');}
+function finishQ(r){const q=Q.q;Q.done=true;S.res.push({q,r});ST.seen[q.id]=Date.now();const rev=applyNote(q,r)||(S.mode!=='unit'&&r==='self'?1:0);S.res[S.res.length-1].review=rev;
+  if(q.tag)updateMem(q.tag,r);
+  /* その場で やりなおし：まちがえた タグは、ちがう 問題で もう1問（1セット さいだい 2問）。正しく 思い出せるまで くりかえす */
+  if(q.tag&&r!=='self'&&S.extra<2){const used=new Set(S.list.map(x=>x.id)),q2=pickTag(q.tag,used);if(q2){S.list.push({...q2,_again:true});S.extra++;}}
+  const nx=$('#qNext');nx.hidden=false;nx.textContent=S.i+1<S.list.length?'つぎへ ▶':'けっかを みる ▶';setTimeout(()=>nx.focus({preventScroll:true}),50);saveST();}
+/* もどりちは「ノートの もんだいを ヒントなしで といた」なら 1（宿題の やった数＝review）。ノートの セットでは ぜんぶ かぞえる（とちゅうで クリアしても・はってん もんだいも） */
+/* チャレンジ ノート：同じ タグを 2しゅうかんに 2かい まちがえたら 入る。
+   クリアは「間を あけた ふくしゅうで、ヒントなしで 思い出せた」とき（安定度 S が 7日 以上に なったら）。
+   同じ日に 3かい つづけて できても、それだけでは クリアに しない（すぐ わすれる ことが あるため） */
+function applyNote(q,r){if(!q.tag)return 0;const now=Date.now(),N=ST.notes;let n=N[q.tag];const active=n&&!n.cleared;
+  ST.errs=ST.errs.filter(e=>now-e.at<14*DAY);
+  if(r==='self'){if(active){const m=ST.mem[q.tag],day=ymd();
+      const S2=m&&m.lastDay!==day?Math.min(S_MAX,m.S*(2+2.5*(1-recallP(m,day)))):(m?m.S:0);
+      if(S2>=S_CLEAR){n.cleared=true;n.clearedAt=ymd();S.events.push({done:q.tag});}}
+    return active?1:0;}
+  ST.errs.push({tag:q.tag,at:now});
+  if(active)return 0;
+  if(ST.errs.filter(e=>e.tag===q.tag).length>=2){N[q.tag]={since:ymd(),cleared:false};ST.errs=ST.errs.filter(e=>e.tag!==q.tag);S.events.push({add:q.tag});}
+  return 0;}
+let qN=0;$('#qNext').addEventListener('click',()=>{const n=performance.now();if(n-qN<250)return;qN=n;if(S.i+1<S.list.length){S.i++;showQ();}else endSet(false);});
+$('#qQuit').addEventListener('click',()=>{if(S.res.length)endSet(true);else closeQuiz();});
+function closeQuiz(){if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
+
+async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),selfN=main.filter(x=>x.r==='self').length,total=main.length;
+  let starMsg='';
+  if(!partial&&S.mode==='unit'&&total>=5){const u=S.unit,o=ST.units[u.id]||{star:0};
+    if(selfN>=4){if(!o.star){o.star=1;o.starDay=ymd();starMsg='☆ クリア！';const i=DATA.units.indexOf(u);if(DATA.units[i+1])starMsg+=`\n「${DATA.units[i+1].name}」が ひらいたよ`;}
+      else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();starMsg='★ ていちゃく！　すごい！';}
+      else if(o.star===1)starMsg='☆ クリア！（★は、べつの 日に もう一ど できたら もらえるよ）';
+      else starMsg='★ ていちゃく ずみ！';}
+    else starMsg='5もんの うち 4もん ヒントなしで できたら ☆ だよ';
+    ST.units[u.id]=o;if(o.star&&typeof Island.progress==='function'&&Island.connected)Island.progress({id:u.id,name:u.name,star:o.star,area:AREA}).catch(()=>{});}
+  await saveST();
+  const by={};for(const x of res){const k=x.q.skill,b=by[k]=by[k]||{id:k,self:0,hint:0,miss:0,review:0,correct:0,total:0};
+    b[x.r]++;b.total++;if(x.r!=='miss')b.correct++;b.review+=x.review||0;}
+  let g=null;
+  if(Island.connected){try{g=await Island.reward(res.length);}catch(e){}
+    try{await Island.record({minutes:Math.max(1,Math.round((Date.now()-S.t0)/60000)),mode:S.mode==='unit'?'unit':S.mode==='review'?'review':(S.adv?'advanced':'note'),
+      unit:S.unit?S.unit.id:undefined,hw:S.hw||undefined,skills:Object.values(by),notes:notesPayload()});}catch(e){}
+    refreshWallet();}
+  const tags=[...new Set(res.map(x=>x.q.tag).filter(Boolean))],nd=tags.map(t=>ST.mem[t]&&nextDay(ST.mem[t])).filter(Boolean).sort()[0];
+  const again=res.filter(x=>x.q._again).length;
+  const ev=S.events.map(e=>e.add?`📒 ノートに「${labelOf(e.add)}」を かいたよ`:`🎉 ノートの「${labelOf(e.done)}」を クリア！`);
+  if(CTL){CTL.destroy();CTL=null;}$('#qMain').hidden=true;$('#qRes').hidden=false;$('#rTitle').textContent=partial?'ここまで できたよ':'おわり！';
+  $('#rBig').textContent=`${total}もん ちゅう ${selfN}もん ヒントなしで できたよ`+(starMsg?`\n${starMsg}`:'');
+  $('#rLine').textContent=[again?`🔁 その場で もう一ど ちょうせん：${again}もん`:'',...ev,nd?`📅 つぎの ふくしゅう：${nd===ymd()?'きょう':daysBetween(ymd(),nd)===1?'あした':daysBetween(ymd(),nd)+'日ご'}`:'',g?`🪙 コイン ＋${g.coin}　💧 りかの そざい ＋${g.material}`:''].filter(Boolean).join('\n');
+  if(!partial&&selfN===total)tone([523,659,784,1047],0.25);
+  const R=$('#rBtns');R.innerHTML='';const mk=(t,cls,fn)=>{const b=document.createElement(fn?'button':'a');if(fn){b.type='button';b.addEventListener('click',fn);}b.className='btn '+cls;b.textContent=t;R.appendChild(b);return b;};
+  let first;
+  if(S.hw&&Island.homeUrl){first=mk('🏝 ホームに もどる','',null);first.href=Island.homeUrl;mk('しまで あそぶ','sub2',()=>{closeQuiz();start();});}
+  else{if(S.mode==='unit')first=mk('🔁 もう一ど','',()=>startSet({mode:'unit',unit:S.unit}));
+    else if(dueTags().length)first=mk('🔁 ふくしゅうを つづける','',()=>startSet({mode:'review'}));
+    else first=mk('🌟 はってん もんだい','',()=>startSet({mode:'note',n:5}));
+    mk('🌳 もりに もどる','sub2',()=>{closeQuiz();openMori();});}
+  setTimeout(()=>first.focus({preventScroll:true}),60);}
+
+/* 宿題から：?start=note&n=&hw= のとき、地図を とおらずに ノートの もんだいへ（13-4） */
+const QP=new URLSearchParams(location.search);
+async function startFromHomework(){if(QP.get('start')!=='note')return false;
+  const n=Math.max(1,Math.min(20,parseInt(QP.get('n'),10)||5)),hw=(QP.get('hw')||'').slice(0,60);
+  $('#sTitle').classList.remove('on');await startSet({mode:'note',n,hw});return true;}
+
 /* =========================================================
    はじめる
    ========================================================= */
@@ -430,6 +694,8 @@ $('#tGo').addEventListener('click',start);
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else await loadHero({gender:'boy'});
+  try{await loadData();await loadST();sendProgress();const d=dueTags().length;if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（いきものの もり）`;visitedAnnai=true;}}catch(e){}
+  if(await startFromHomework())return;
   $('#tGo').focus({preventScroll:true});
 })();
 })();
