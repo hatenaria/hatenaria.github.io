@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.26.0';
-import * as books from '../common/books.js?v=0.26.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.26.0';
-import * as classroom from '../common/classroom.js?v=0.26.0';
-import { showPicker } from '../common/book-picker.js?v=0.26.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.26.0';
+import * as store from '../common/store.js?v=0.27.0';
+import * as books from '../common/books.js?v=0.27.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.27.0';
+import * as classroom from '../common/classroom.js?v=0.27.0';
+import { showPicker } from '../common/book-picker.js?v=0.27.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.27.0';
 
-export const HOME_VERSION = '0.26.0';
+export const HOME_VERSION = '0.27.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -1462,7 +1462,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.26.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.26.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.26.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.26.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.26.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.27.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.27.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.27.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.27.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.27.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2334,10 +2334,13 @@ function openHeroEditor(first) {
 }
 
 // ------------------------------------------------------------------ 島めぐり（気球）
-function islandOpen(is) {
-  if (!is.ready) return false;
+function islandOpen(is) { return !islandWhy(is); }
+/** 島に いけない わけ：'soon'（じゅんびちゅう）・'grade'（〇年生から。0.27.0）・'closed'（先生が とじた）・''（いける） */
+function islandWhy(is) {
+  if (!is.ready) return 'soon';
+  if (is.minGrade && !cls?.teacher && (Number(cls?.settings?.grade || profile?.grade || book?.grade) || 0) < is.minGrade) return 'grade';
   const closed = cls?.settings?.closedIslands || [];
-  return !closed.includes(is.id);
+  return closed.includes(is.id) ? 'closed' : '';
 }
 
 function openIslands(prefer) {
@@ -2358,7 +2361,7 @@ function openIslands(prefer) {
         is.img ? h('img', { class: 'isle-img', src: is.img, alt: '' })
           : h('div', { class: 'land', style: `--c:${is.color}` }, h('span', { class: 'icon' }, is.icon)),
         h('div', { class: 'iname' }, is.name),
-        open ? null : h('div', { class: 'soon' }, 'じゅんびちゅう'));
+        open ? null : h('div', { class: 'soon' }, islandWhy(is) === 'grade' ? `${is.minGrade}年生から` : 'じゅんびちゅう'));
       track.append(el);
       return el;
     });
@@ -2379,7 +2382,8 @@ function openIslands(prefer) {
       track.style.transform = `translateX(${sea.clientWidth / 2 - cw / 2 - idx * cw}px)`;
       const mat = wallet?.materials?.[is.subject] || 0;
       info.replaceChildren(h('div', { class: 'title' }, `${is.icon} ${is.name}`),
-        h('div', { class: 'sub' }, open ? `${MATERIALS[is.subject]?.icon || ''} ${MATERIALS[is.subject]?.name || ''}：${mat}こ` : 'まだ いけないよ（じゅんびちゅう）'));
+        h('div', { class: 'sub' }, open ? `${MATERIALS[is.subject]?.icon || ''} ${MATERIALS[is.subject]?.name || ''}：${mat}こ`
+          : islandWhy(is) === 'grade' ? `${is.minGrade}年生に なったら いけるよ。${MATERIALS[is.subject]?.name || ''}は こうかんじょで こうかんできるよ。` : 'まだ いけないよ（じゅんびちゅう）'));
       go.disabled = !open;
       if (!open && document.activeElement === go) focusButton(back);
     }
@@ -3013,7 +3017,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.26.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.27.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
