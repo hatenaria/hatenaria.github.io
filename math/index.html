@@ -387,7 +387,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.15.9</div>
+  <div id="proto">さんすう アイランド v0.16.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1226,7 +1226,7 @@ function stepSwitch(){const m=map;if(!m.switches||!m.switches.length||!(m.objs.s
 /* ---------- ふくしゅうの たからばこ：もう ☆を とった 技能の 2もんで ひらく（1日1回） ---------- */
 const chestKey=o=>`${map.id}:${o.x},${o.y}`;
 const chestOpened=o=>o.dg?!!o.done:(S.chests||{})[chestKey(o)]===dayKey();
-function gradeSkills(){const o=new Set();for(const ar of AREA_ORDER)for(const w of worldsOf(ar)||[])for(const st of w.st||[])o.add(st[1]);return o;}
+function gradeSkills(){const o=new Set();for(const ar of AREA_ORDER)for(const w of worldsOf(ar)||[]){o.add(w.skill);for(const st of w.stages||[])if(st.play)o.add(st.play);}return o;}
 function reviewSkill(){const gs=gradeSkills();const ks=Object.keys(SKILLS).filter(k=>gs.has(k)&&(S.cleared.includes(skillId(k))||S.cleared.some(c=>c.startsWith(skillId(k)))));if(!ks.length)return null;
   const due=ks.filter(k=>!S.mastered.includes(skillId(k))&&S.clearDay[skillId(k)]!==dayKey());return pick(due.length?due:ks);}
 function chestTalk(o){const N='ふくしゅうの たからばこ';
@@ -2061,18 +2061,39 @@ function errTag(p,v){const k=p.skill;
   if(k==='subborrow'){if(v===p.b-p.ones)return 'swap';if(v===p.left)return 'addback';}
   if(k==='add'&&p.b>0&&v===Math.abs(p.a-p.b))return 'op';
   if(k==='sub'&&p.b>0&&v===p.a+p.b)return 'op';
-  if(!p.choices&&Math.abs(v-p.ans)===1)return 'count1';return null;}
+  if(!p.choices&&Math.abs(v-p.ans)===1&&/^math\.g1\./.test(SKILLS[k]&&SKILLS[k].id||''))return 'count1';
+  return 'kd.'+(p.kind||'all');} // それ以外は「おなじ しゅるいの もんだい（kind）」を ひとつの タグに する
+/* 子どもに 見せる 名まえ：その 学年で まだ 習って いない 漢字の ことばは ひらがなに（まぜ書き）。KG＝習う 学年（/common/kanji-grade.js と おなじ。7＝小学校で 習わない） */
+const KG={'式':3,'位':4,'辺':4,'頂':6,'模':6,'様':3,'関':4,'係':3,'面':3,'表':3,'盛':6,'単':4,'的':4,'求':4,'類':4,'積':4,'捨':6,'仮':5,'性':5,'質':5,'展':6,'割':6,'密':6,'称':7,'頻':7,'範':7,'囲':5,'値':6};
+const KID_W=[['四捨五入','四しゃ五入'],['切り捨て','切りすて'],['人口密度','人口みつ度'],['最頻値','さいひん値'],['仮分数','かぶん数'],['展開図','てん開図'],['積み上げ','つみ上げ'],['目盛り','目もり'],['表す','あらわす'],
+  ['頂点','ちょう点'],['模様','もよう'],['関係','かんけい'],['単位','たんい'],['目的','もくてき'],['求める','もとめる'],['分類','分るい'],['性質','せいしつ'],['割合','わり合'],['対称','対しょう'],['範囲','はんい'],
+  ['式','しき'],['位','くらい'],['辺','へん'],['面','めん'],['表','ひょう']];
+function kidText(s,g){g=g||GRADE;for(const [w,k] of KID_W)if([...w].some(c=>(KG[c]||0)>g))s=s.split(w).join(k);return s;}
+/* タグの なまえ（先生と 子どもに 見せる。40字まで）：1年の まちがいの しゅるい、それ以外は ワールドと ステージの 名まえ */
+function noteLabelFor(skill,tag,p){if(ERR_NOTE[tag])return ERR_NOTE[tag];
+  for(const a of AREA_ORDER)for(const w of worldsOf(a)||[]){const ss=(w.stages||[]).filter(st=>st.play===skill);if(!ss.length)continue;
+    const kp=tag.startsWith('kd.')?(poolOf(skill,null)||[]).filter(q=>'kd.'+(q.kind||'all')===tag).slice(0,80):(p?[p]:[]);const m=ss.filter(st=>st.pred&&kp.some(q=>st.pred(q)));if(m.length&&new Set(m.map(x=>x.short)).size===1&&m.length<ss.length){let sfx='';
+      if(tag.startsWith('kd.')){const ks=[...new Set((poolOf(skill,m[0].pred)||[]).map(q=>'kd.'+(q.kind||'all')))];if(ks.length>1)sfx=`（${ks.indexOf(tag)+1}）`;} // ひとつの ステージに 2しゅるい あるとき
+      return kidText(`${w.name}　${m[0].short}${sfx}`).slice(0,40);}
+    if(w.skill===skill||m.length)return kidText(w.name).slice(0,40);}
+  return kidText(SKILLS[skill]&&SKILLS[skill].name||'').slice(0,40);}
 /* にた もんだい：おなじ かたち（くりあがり＝おなじ おおきい かず、くりさがり＝おなじ ひく かず、ほか＝おなじ こたえ） */
 function similarP(p,avoid){const pool=poolOf(p.skill,null);if(!pool)return null;
   const same={addcarry:q=>Math.max(q.a,q.b)===Math.max(p.a,p.b),subborrow:q=>q.b===p.b,compose:q=>q.n===p.n}[p.skill]||(p.kind?(q=>q.kind===p.kind):(q=>q.ans===p.ans));
   const c=pool.filter(q=>q.key!==p.key&&same(q)&&!(avoid||[]).includes(q.key));return c.length?pick(c):null;}
 function noteKey(skill,tag){return `${skill}:${tag}`;}
-function activeNotes(){return Object.entries(S.cnote||{}).map(([k,v])=>{const [skill,tag]=k.split(':');return {k,skill,tag,...v};}).filter(n=>SKILLS[n.skill]&&ERR_NOTE[n.tag]&&gradeSkills().has(n.skill));}
+function allNotes(){return Object.entries(S.cnote||{}).map(([k,v])=>{const i=k.indexOf(':');return {k,skill:k.slice(0,i),tag:k.slice(i+1),...v};}).filter(n=>SKILLS[n.skill]&&(ERR_NOTE[n.tag]||n.label));}
+function activeNotes(){return allNotes().filter(n=>!n.cleared&&gradeSkills().has(n.skill));}
+const ymd=t=>{const d=new Date(t||Date.now());return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const noteLabel=n=>n.label||ERR_NOTE[n.tag]||'';
+/* ホームへ おくる ノート（いまの ぜんぶ。こえた ものは 30日 のこす。最大50） */
+function notesForRecord(){const lim=Date.now()-30*864e5;return allNotes().filter(n=>!n.cleared||(n.clearedTs||0)>=lim).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,50)
+  .map(n=>({tag:`${skillId(n.skill)}:${n.tag}`.slice(0,60),label:noteLabel(n).slice(0,40),since:n.since||ymd(n.ts),cleared:!!n.cleared}));}
 /* 2しゅうかんで おなじ まちがいが 2かい → ノートに のる */
-function noteOnErr(skill,tag){if(!tag)return null;const k=noteKey(skill,tag),N=(S.cnote=S.cnote||{});if(N[k])return null;
-  const since=Date.now()-14*864e5,n=REC.errs.filter(e=>e.skill===skill&&e.tag===tag&&e.ts>=since).length;if(n>=2){N[k]={streak:0,ts:Date.now()};return k;}return null;}
+function noteOnErr(skill,tag,p){if(!tag)return null;const k=noteKey(skill,tag),N=(S.cnote=S.cnote||{});if(N[k]&&!N[k].cleared)return null;
+  const since=Date.now()-14*864e5,n=new Set(REC.errs.filter(e=>e.skill===skill&&e.tag===tag&&e.ts>=since).map(e=>e.key+'@'+ymd(e.ts))).size;if(n>=2){N[k]={streak:0,ts:Date.now(),since:dayKey(),label:noteLabelFor(skill,tag,p)};return k;}return null;}
 /* ノートに ある 技能を 3もん つづけて じぶんで とけたら 「こえた！」 */
-function noteOnOk(skill,status,skip){const out=[];for(const n of activeNotes()){if(n.skill!==skill||(skip||[]).includes(n.k))continue;const N=S.cnote[n.k];N.streak=status==='self'?N.streak+1:0;if(N.streak>=3){delete S.cnote[n.k];out.push(n);}}return out;}
+function noteOnOk(skill,status,skip){const out=[];for(const n of activeNotes()){if(n.skill!==skill||(skip||[]).includes(n.k))continue;const N=S.cnote[n.k];N.streak=status==='self'?N.streak+1:0;if(N.streak>=3){N.cleared=dayKey();N.clearedTs=Date.now();out.push(n);}}return out;}
 const PREREQ={addcarry:'compose',subborrow:'compose',add:'compose',sub:'compose'};
 function mastery(skill){const at=REC.attempts.filter(a=>a.skill===skill),l5=at.slice(-5),self=l5.filter(a=>a.status==='self').length;
   let st='new';if(l5.length>=5)st=self>=4?'ok':self<=2?'review':'mid';return {st,self,n:l5.length,total:at.length};}
@@ -2109,7 +2130,7 @@ function startLesson(skill,stage,opt){opt=opt||{};
   if(overLimit()){startDialog([{n:HK,t:'きょうの さんすうは ここまでじゃ。\nまた あした ちょうせんしよう。'}]);return;}
   if(skill==='auto')skill=chooseAuto();if(!skill||!SKILLS[skill])return;
   const n=opt.n||5,ss=stage&&stage.world&&opt.mode!=='chest'?genStageSet(skill,stage,n):null;
-  L={skill,stone:stage,set:opt.set||ss||genSet(skill).slice(0,n),i:0,res:[],t0:performance.now(),mode:opt.mode||null,chest:opt.chest||null};
+  L={skill,stone:stage,set:opt.set||ss||genSet(skill).slice(0,n),i:0,res:[],t0:performance.now(),mode:opt.mode||null,chest:opt.chest||null,adv:false,hw:null};
   busy=true;held=null;$('#hud').classList.remove('on');
   $('#lSkill').textContent=stage&&stage.world?`${stage.world.name}　${stage.boss?'👑 まとめ':MARU[stage.k-1]}`:SKILLS[skill].name;$('#learn').classList.add('on');buildPad();showProblem();
 }
@@ -2167,11 +2188,11 @@ function answer(v){
     const msg=pick(['せいかい！','よく できたね！','すごい！'])+simMsg;fb(msg);tone([784,988,1319],0.3);speak(msg);
     setTimeout(()=>{L.i++;if(L.i>=L.set.length)showResult();else showProblem();},900);return;}
   const tg=errTag(p,v);REC.errs.push({skill:p.skill,key:p.key,tag:tg,v,ts:Date.now()});if(REC.errs.length>300)REC.errs.splice(0,REC.errs.length-300);
-  const nk=noteOnErr(p.skill,tg);if(nk)(L.noteNew=L.noteNew||[]).push(nk);L.simFor=p;L.lastTag=tg;
+  const nk=noteOnErr(p.skill,tg,p);if(nk)(L.noteNew=L.noteNew||[]).push(nk);L.simFor=p;L.lastTag=tg;
   L.wrong++;tone([330,262],0.2);L.lock=true;const card=$('#qcard');card.classList.add('ng');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
   setTimeout(()=>{if(!L)return;card.classList.remove('ng');setBox('');L.lock=false;
     if(L.stage<3){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{fb('もういちど かぞえてみよう',true);speak('もういちど かぞえてみよう');}}updHintBtn();},400);
-  const em=tg?ERR_MSG[tg]:'おしい！';fb(em,true);if(tg)speak(em);
+  const em=ERR_MSG[tg]||'おしい！';fb(em,true);if(ERR_MSG[tg])speak(em);
 }
 /* キーボードで答える：数字をそのまま打つ。「1」と「10」で迷うときは約0.9秒待つ。Backspace/Esc で打ち直し */
 function learnKey(e){
@@ -2204,13 +2225,13 @@ async function showResult(){
   const stn=R.stone&&R.stone.world?R.stone:null,sid=stn?stn.id:skillId(R.skill),nm=stn?(stn.boss?`${stn.world.name}の まとめ`:`${stn.world.name} ${MARU[stn.k-1]}`):SKILLS[R.skill].name,selfN=R.res.filter(r=>r.status==='self').length,today=dayKey();let got=null;
   if(R.mode==='chest'){(S.chests=S.chests||{})[R.chest]=today;got='chest';lines.push('たからばこが ひらいた！ ふくしゅう できたね');}
   else if(R.mode==='seal'){got=selfN+(R.res.filter(r=>r.status==='hint').length)>=2?'seal':'sealfail';lines.push(got==='seal'?'🔓 ふういんが とけた！ かいだんを おりられるよ':'ふういんは まだ かたい…。もう いちど ちょうせんしよう');}
-  else if(R.mode==='note'){got='note';lines.push(`📒 チャレンジ ノートの れんしゅう おわり！ ${selfN}もん じぶんで できたね`);}
+  else if(R.mode==='note'){got='note';lines.push(R.adv?`🚀 チャレンジ もんだい おわり！ ${selfN}もん じぶんで できたね`:`📒 チャレンジ ノートの れんしゅう おわり！ ${selfN}もん じぶんで できたね`);}
   else if(selfN>=clearNeed(R.res.length)){
     if(!S.cleared.includes(sid)){S.cleared.push(sid);S.clearDay[sid]=today;got='clear';lines.push(`☆ 「${nm}」を クリア！ べつの ひにも できたら ★に なるよ`);}
     else if(!S.mastered.includes(sid)&&S.clearDay[sid]!==today){S.mastered.push(sid);got='mastered';lines.push(`★ 「${nm}」が ていちゃく！`);}
   }else if(!S.cleared.includes(sid))lines.push(`あと すこし！ ${R.res.length}もん中 ${clearNeed(R.res.length)}もん ヒントなしで できたら ☆だよ`);
-  for(const k of R.noteNew||[]){const [sk,tg]=k.split(':');lines.push(`📒 チャレンジ ノートに「${ERR_NOTE[tg]}」を かいたよ。せきばんから れんしゅう できるよ`);}
-  for(const n of R.noteDone||[])lines.push(`🎉 チャレンジ ノートの「${ERR_NOTE[n.tag]}」を こえた！`);
+  for(const k of R.noteNew||[]){const N=(S.cnote||{})[k];lines.push(`📒 チャレンジ ノートに「${N?noteLabel(N):''}」を かいたよ。せきばんから れんしゅう できるよ`);}
+  for(const n of R.noteDone||[])lines.push(`🎉 チャレンジ ノートの「${noteLabel(n)}」を こえた！`);
   if(stn&&R.mode!=='chest'){const F2=(S.fails=S.fails||{});if(got)F2[stn.id]=0;else if(!S.cleared.includes(stn.id)){F2[stn.id]=(F2[stn.id]||0)+1;const pq=PREREQ[R.skill],pw=pq&&WORLDS_BY_SKILL(pq);
     if(F2[stn.id]>=2&&pw)lines.push(`💡 「${pw.name}」で じゅんびうんどう してみる？ せきばんから えらべるよ（このままでも だいじょうぶ）`);}}
   if(stn&&got==='clear'&&!stn.boss&&ROOM_MAPS[stn.world.id]&&stn.k<stn.world.stages.length)lines.push('🔑 すいしょうの かぎを てにいれた！ つぎの へやの とびらを あけよう');
@@ -2218,7 +2239,9 @@ async function showResult(){
   saveSoon();
   // ホームアイランドへの報酬と記録（連携モードだけ。単独モードでは何もしない）
   const cnt={self:0,hint:0,review:0};R.res.forEach(r=>cnt[r.status]++);
-  try{await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:[{id:skillId(R.skill),...cnt}]});}catch(e){}
+  // skills[].review＝ノート（宿題の チャレンジ ノート・発展もんだい）を 自分で といた 数。答えを 見た 数は reveal
+  try{const by={};R.res.forEach(r=>{const id=skillId(r.p.skill||R.skill),o=by[id]||(by[id]={id,correct:0,total:0,self:0,hint:0,reveal:0,review:0});o[r.status==='review'?'reveal':r.status]++;o.total++;if(r.status==='self')o.correct++;if(R.mode==='note'&&r.status==='self')o.review++;});
+    await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:Object.values(by),notes:notesForRecord(),...(R.hw?{homework:R.hw}:{})});}catch(e){}
   let gain=null;try{gain=await Island.reward(R.res.length);}catch(e){}
   if(gain){lines.push(`🪙 コイン ＋${gain.coin}　🔷 さんすうの そざい ＋${gain.material}${gain.bonus?'（きょう はじめての さんすうで ＋2こ！）':''}`);updCoin();}
   $('#resGain').innerHTML=lines.join('<br>');
@@ -2488,12 +2511,21 @@ function noteLesson(n){const errs=REC.errs.filter(e=>e.skill===n.skill&&e.tag===
   for(let t=0;t<40&&set.length<5;t++){const base=set[t%Math.max(1,set.length)]||pick(pool),q=similarP(base,[...used])||pick(pool);if(q&&!used.has(q.key)){used.add(q.key);set.push({...q});}}
   set.forEach(p=>p.skill=n.skill);for(let i=set.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[set[i],set[j]]=[set[j],set[i]];}
   startLesson(n.skill,null,{n:5,mode:'note',set});}
+/* 宿題から：?start=note&n=＜のこり＞&hw=＜宿題ID＞ … ノートの もんだいを n もん（ノートが からなら 発展もんだい） */
+function noteHomework(n,hw){n=Math.max(1,Math.min(20,n||5));const ns=activeNotes(),set=[],used=new Set();
+  if(ns.length){for(let t=0;t<200&&set.length<n;t++){const nt=ns[t%ns.length],pool=poolOf(nt.skill,null)||[];const errs=REC.errs.filter(e=>e.skill===nt.skill&&e.tag===nt.tag);
+      const base=errs.length?pool.find(q=>q.key===errs[(t/ns.length|0)%errs.length].key):null;const q=(base&&!used.has(base.key)?base:null)||(base&&similarP(base,[...used]))||pick(pool.filter(q=>!used.has(q.key)&&(!nt.tag.startsWith('kd.')||nt.tag==='kd.all'||q.kind===nt.tag.slice(3))));
+      if(q&&!used.has(q.key)){used.add(q.key);set.push({...q,skill:nt.skill});}}}
+  let adv=false;if(!set.length){adv=true; // 発展：いまの 学年で ひらいて いる ワールドの「まとめ」から
+    const ws=AREA_ORDER.flatMap(a=>worldsOf(a)||[]).filter(w=>worldOpen(w));const src=(ws.filter(w=>S.cleared.includes(w.boss.id)).length?ws.filter(w=>S.cleared.includes(w.boss.id)):ws).slice(-4);
+    for(let t=0;t<60&&set.length<n&&src.length;t++){const w=src[t%src.length];const g=genStageSet(w.boss.play||w.skill,w.boss,3)||[];for(const q of g)if(set.length<n&&!used.has(q.key)){used.add(q.key);set.push({...q,skill:q.skill||w.boss.play||w.skill});}}}
+  if(!set.length)return false;startLesson(set[0].skill,null,{n:set.length,mode:'note',set});if(L){L.adv=adv;L.hw=hw||null;}return true;}
 function openTablet(a){const ws=worldsOf(a)||[],list=$('#tbList');list.innerHTML='';$('#tbRoad').innerHTML=`🗺 ${rubyHTML(roadName())}`;$('#tbTitle').textContent=`${plain(AREAS[a].name)}　たんげんの せきばん`;
   const ns=activeNotes().filter(n=>ws.some(w=>w.skill===n.skill)).slice(0,3);
   if(ns.length){const d=document.createElement('div');d.className='tbw';d.style.borderColor='#d9a020';d.style.background='#fff8e0';
     d.innerHTML='<div class="tn"><span>📒 チャレンジ ノート</span><small>3もん つづけて じぶんで できたら「こえた！」</small></div>';
     ns.forEach(n=>{const r=document.createElement('div');r.className='tbrow';r.style.alignItems='center';
-      r.innerHTML=`<span style="flex:1;font-size:17px;color:#7a5000"><b>${SKILLS[n.skill].name}</b>：${ERR_NOTE[n.tag]}　<small>（${Math.min(n.streak,3)}/3）</small></span>`;
+      r.innerHTML=`<span style="flex:1;font-size:17px;color:#7a5000">${ERR_NOTE[n.tag]?`<b>${SKILLS[n.skill].name}</b>：`:''}${noteLabel(n)}　<small>（${Math.min(n.streak,3)}/3）</small></span>`;
       const b=document.createElement('button');b.type='button';b.textContent='れんしゅう';b.style.borderColor='#d9a020';b.addEventListener('click',()=>{closeTablet();noteLesson(n);});r.appendChild(b);d.appendChild(r);});
     list.appendChild(d);}
   const mark=st=>st==='mastered'?'★':st==='clear'?'☆':st==='open'?'':'🔒';let nowSet=false;
@@ -4097,7 +4129,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
   return O[g]?{tosho:O[g].tosho.map(row),gakuto:O[g].gakuto.map(row)}:{tosho:L,gakuto:L};};for(const g of [2,3,4,5,6])ROAD[g]=mk(g);})();
 
 })();
-window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F}};
+window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
@@ -4119,6 +4151,7 @@ window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){retur
   if(ps&&MAPS[ps.map]&&walkable(ps.x,ps.y,false)){P.x=P.tx=ps.x;P.y=P.ty=ps.y;P.dir=ps.dir||'up';}else{map=MAPS.island;P.x=P.tx=8;P.y=P.ty=11;P.dir='up';}
   if((map.hub||map.dg)&&AREAS[map.area]&&AREAS[map.area].back){const b=AREAS[map.area].back;map=MAPS.island;P.x=P.tx=b.x;P.y=P.ty=b.y;P.dir=b.dir||'down';}
   fit();updToggles();$('#btnStart').focus({preventScroll:true});
+  try{const q=new URLSearchParams(location.search);if(q.get('start')==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
 })();
 })();
 </script>
