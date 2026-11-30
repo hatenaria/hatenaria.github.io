@@ -13,7 +13,10 @@
 
 import { learnedUpTo } from './kanji-grade.js';
 
-export const QUIZ_KIT_VERSION = '0.2.0';
+export const QUIZ_KIT_VERSION = '0.4.0';
+
+// ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
+let rubyOn = false;
 
 /** 答え方の 種類（kind）と 名前 */
 export const KINDS = {
@@ -63,6 +66,22 @@ export function normText(s, opt = {}) {
 }
 const asList = (a) => (Array.isArray(a) ? a : [a]);
 
+/**
+ * 漢字と かなの まぜ書きを、読みで 正解に する（0.4.0）。
+ * parts = [['神','か'], ['奈','な'], ['川','がわ'], ['県','けん']]。組ごとに 漢字か 読み（ひらがな・カタカナ）の どちらでも よい。
+ * opt.kanjiOnly で 漢字だけを 正解に する。
+ */
+export function matchParts(input, parts, opt = {}) {
+  const v = kata2hira(normText(input, { space: false }));
+  const re = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pat = parts.map(([k, y]) => {
+    const alts = [normText(k)];
+    if (!opt.kanjiOnly) asList(y).forEach((r) => alts.push(kata2hira(normText(r))));
+    return '(?:' + alts.filter(Boolean).map(re).join('|') + ')';
+  }).join('');
+  return new RegExp('^' + pat + '$').test(v);
+}
+
 /** 問題の 中で、その 学年で まだ 習って いない 漢字を さがす（ふりがなを つけた 字は のぞく）。作る ときの たしかめ用 */
 export function checkKanji(question, grade) {
   const ok = learnedUpTo(grade), found = new Set();
@@ -86,6 +105,10 @@ const CSS = `
 .qk button:focus-visible,.qk input:focus-visible,.qk textarea:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
 .qk-prompt{font-size:24px;line-height:1.7;margin:4px 0 14px}
 .qk-prompt rt,.qk rt{font-size:.5em}
+.qk.noruby rt{visibility:hidden}
+.qk-rubybtn{position:absolute;right:0;top:0;min-height:60px;min-width:60px;padding:0 14px;font-size:18px;border-radius:14px;background:#efe6d3;box-shadow:0 3px 0 #c9bda6}
+.qk-rubybtn[aria-pressed="true"]{background:#cfe4ff;box-shadow:0 3px 0 #8fb3e0}
+.qk.hasruby{position:relative;padding-top:66px}
 .qk-media{margin:0 auto 16px}
 .qk-media img{max-width:100%;max-height:320px;border-radius:12px}
 .qk-media table{border-collapse:collapse;margin:0 auto;font-size:19px;background:#fff}
@@ -119,6 +142,12 @@ const CSS = `
 .qk-in{font-size:30px;min-height:64px;width:min(320px,90%);padding:6px 14px;text-align:center;border:3px solid #c9bda6;border-radius:14px;background:#fff;font-family:inherit;color:#3a3226}
 .qk-in.ok{border-color:#5fb06d;background:#e6f8e9}.qk-in.ng{border-color:#c98a7e;background:#fbe7e3}
 .qk-unit{font-size:26px;margin-left:8px}
+.qk-frac{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+.qk-frac .fr{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.qk-frac .bar{width:100%;height:4px;border-radius:2px;background:#3a3226}
+.qk-frac .qk-in,.qk-rem .qk-in{width:96px;font-size:28px;min-height:60px}
+.qk-in.act{border-color:#3b82f6}
+.qk-rem{display:inline-flex;align-items:center;gap:10px;font-size:24px}
 .qk-pad{display:grid;grid-template-columns:repeat(4,72px);gap:10px;justify-content:center;margin-top:14px}
 .qk-pad .qk-b{min-width:72px;min-height:64px;padding:0;font-size:28px;background:#fff1c4;box-shadow:0 4px 0 #d9c38a}
 .qk-fill{font-size:26px;line-height:2.4}
@@ -133,6 +162,14 @@ const CSS = `
 .qk-area.on{border-color:#ff8a00!important;background:#ff8a0033}
 .qk-area.ok{border-color:#2f9e44!important;background:#2f9e4433}.qk-area.ng{border-color:#d9480f!important;background:#d9480f33}
 .qk-area.ans{border:4px dashed #2f9e44!important}
+.qk-tap svg{display:block;width:100%;height:auto}
+.qk-shape{cursor:pointer;outline:none;transition:fill .1s}
+.qk-shape:hover,.qk-shape:hover *{stroke:#3b82f6;stroke-width:2px}
+.qk-shape:focus-visible,.qk-shape:focus-visible *{stroke:#3b82f6!important;stroke-width:4px!important}
+.qk-shape.on,.qk-shape.on *{fill:#ffb347!important}
+.qk-shape.ok,.qk-shape.ok *{fill:#5fcf73!important}
+.qk-shape.ng,.qk-shape.ng *{fill:#f08a78!important}
+.qk-shape.ans,.qk-shape.ans *{fill:#5fcf73!important;stroke:#2f9e44!important;stroke-width:3px!important}
 .qk-write textarea{width:min(620px,96%);min-height:140px;font-size:22px;line-height:1.6;padding:10px 14px;border:3px solid #c9bda6;border-radius:14px;font-family:inherit;color:#3a3226}
 .qk-model{max-width:620px;margin:14px auto 0;padding:12px 16px;border-radius:14px;background:#e6f8e9;text-align:left;font-size:20px;line-height:1.7}
 .qk-self{display:flex;gap:12px;justify-content:center;margin-top:12px}
@@ -361,29 +398,94 @@ const BUILD = {
   },
 
   number(q, done, kit) {
-    const wrap = h('div'), line = h('div'), inp = h('input', 'qk-in');
-    inp.inputMode = q.pad === false ? 'decimal' : 'none'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', 'こたえ');
-    line.appendChild(inp); if (q.unit) line.appendChild(h('span', 'qk-unit', rich(q.unit)));
+    // ふつう：1つの 入れる ところ。q.form で 形を かえる（0.4.0）
+    //   form: 'remainder' … 「□ あまり □」。answer: [商, あまり]
+    //   form: 'fraction'  … 分数の 形（分子・分母。帯分数の ときは 整数の ところも）。answer: '7/3' や '2 1/3'
+    //     mixed:  'any'（仮分数でも 帯分数でも よい。ふつう）| 'must'（1より 大きい ときは 帯分数で）| 'no'（帯分数に しない。整数の ところを 出さない）
+    //     reduce: 'any'（大きさが 等しければ よい。ふつう）| 'must'（約分しきる）| 'no'（answer と 同じ 形だけ。約分を まだ 習って いない とき）
+    const wrap = h('div'), line = h('div'), fields = [];
+    const field = (label) => {
+      const inp = h('input', 'qk-in'); inp.inputMode = q.pad === false ? 'decimal' : 'none'; inp.autocomplete = 'off'; inp.setAttribute('aria-label', label);
+      inp.addEventListener('input', () => kit.update());
+      inp.addEventListener('focus', () => { act = inp; fields.forEach((f) => f.classList.toggle('act', f === inp && fields.length > 1)); });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return; e.preventDefault();
+        const nx = fields.find((f) => !f.value.trim() && f !== inp && !f.hidden); if (nx && fields.length > 1 && !ready()) nx.focus(); else kit.submit();
+      });
+      fields.push(inp); return inp;
+    };
+    let act = null;
+    const form = q.form || 'plain', mixedMode = q.mixed || 'any', reduceMode = q.reduce || 'any';
+    let W, N, D, Q, R, P;
+    if (form === 'remainder') {
+      const b = h('span', 'qk-rem'); Q = field('しょう'); R = field('あまり');
+      b.append(Q, h('span', '', 'あまり'), R); line.appendChild(b);
+    } else if (form === 'fraction') {
+      const b = h('span', 'qk-frac'), fr = h('span', 'fr');
+      if (mixedMode !== 'no') { W = field('せいすうの ところ'); b.appendChild(W); }
+      N = field('ぶんし'); D = field('ぶんぼ'); fr.append(N, h('span', 'bar'), D); b.appendChild(fr); line.appendChild(b);
+    } else { P = field('こたえ'); line.appendChild(P); }
+    if (q.unit) line.appendChild(h('span', 'qk-unit', rich(q.unit)));
     wrap.appendChild(line);
-    inp.addEventListener('input', () => kit.update());
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); kit.submit(); } });
+    act = fields[0];
     if (q.pad !== false) {
-      const pad = h('div', 'qk-pad'), keys = ['7', '8', '9', '⌫', '4', '5', '6', q.minus ? '-' : '', '1', '2', '3', q.fraction ? '/' : '', '0', q.decimal === false ? '' : '.', '', ''];
+      const pad = h('div', 'qk-pad'), keys = ['7', '8', '9', '⌫', '4', '5', '6', q.minus ? '-' : '', '1', '2', '3', form === 'plain' && q.fraction ? '/' : '', '0', form === 'plain' && q.decimal !== false ? '.' : '', '', ''];
       keys.forEach((k) => {
         if (!k) { pad.appendChild(h('span')); return; }
-        const b = btn('', esc(k), () => { if (k === '⌫') inp.value = inp.value.slice(0, -1); else inp.value += k; kit.update(); });
+        const b = btn('', esc(k), () => { const f = act || fields[0]; if (k === '⌫') f.value = f.value.slice(0, -1); else f.value += k; kit.update(); });
         b.tabIndex = -1; if (k === '⌫') b.setAttribute('aria-label', 'けす'); pad.appendChild(b);
       });
       wrap.appendChild(pad);
     }
+    const int = (f) => { const t = normNumber(f?.value); return /^\d+$/.test(t) ? Number(t) : NaN; };
+    const empty = (f) => !f || normNumber(f.value) === '';
+    const ready = () => (form === 'remainder' ? !empty(Q) && !empty(R) : form === 'fraction' ? (!empty(N) && !empty(D)) || (!empty(W) && empty(N) && empty(D)) : !empty(P));
+    // 分数の 答えを よむ：'2 1/3'・'7/3'・'3'
+    const parseAns = (a) => {
+      const t = String(a).normalize('NFKC').trim().replace(/と/, ' ').replace(/\s+/g, ' ');
+      let m;
+      if ((m = t.match(/^(\d+)$/))) return { w: +m[1], n: 0, d: 1 };
+      if ((m = t.match(/^(\d+)\/(\d+)$/))) return { w: 0, n: +m[1], d: +m[2] };
+      if ((m = t.match(/^(\d+) (\d+)\/(\d+)$/))) return { w: +m[1], n: +m[2], d: +m[3] };
+      return null;
+    };
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    const value = () => {
+      if (form === 'remainder') return normNumber(Q.value) + 'あまり' + normNumber(R.value);
+      if (form === 'fraction') { const w = empty(W) ? '' : normNumber(W.value), f = empty(N) ? '' : normNumber(N.value) + '/' + normNumber(D.value); return [w, f].filter(Boolean).join(' '); }
+      return normNumber(P.value);
+    };
+    const judge = () => {
+      if (form === 'remainder') { const [aq, ar] = q.answer; const ok = sameNumber(Q.value, aq) && sameNumber(R.value, ar); return { correct: ok, score: ok ? 1 : (sameNumber(Q.value, aq) || sameNumber(R.value, ar) ? 0.5 : 0) }; }
+      if (form === 'fraction') {
+        const w = empty(W) ? 0 : int(W), n = empty(N) ? 0 : int(N), d = empty(D) ? 1 : int(D);
+        if ([w, n, d].some(isNaN) || d === 0) return { correct: false, score: 0 };
+        const A = parseAns(asList(q.answer)[0]); if (!A) return { correct: false, score: 0 };
+        const same = (w * d + n) * A.d === (A.w * A.d + A.n) * d;
+        if (!same) return { correct: false, score: 0 };
+        const reason = (() => {
+          if (!empty(N) && w > 0 && n >= d) return 'mixed';                          // 帯分数の 分数の ところが 1 いじょう
+          if (mixedMode === 'must' && !empty(N) && w === 0 && n >= d && n % d) return 'mixed'; // 仮分数の まま
+          if (reduceMode === 'must' && !empty(N) && gcd(n, d) !== 1) return 'reduce';
+          if (reduceMode === 'no' && !empty(N) && (n !== A.n || d !== A.d)) return 'form';
+          return '';
+        })();
+        return reason ? { correct: false, score: 0.5, reason } : { correct: true, score: 1 };
+      }
+      const ok = asList(q.answer).some((a) => sameNumber(P.value, a)); return { correct: ok, score: ok ? 1 : 0 };
+    };
+    const ansText = () => {
+      if (form === 'remainder') return esc(q.answer[0]) + ' あまり ' + esc(q.answer[1]);
+      if (form === 'fraction') { const A = parseAns(asList(q.answer)[0]); return A ? (A.w ? A.w + 'と' : '') + (A.n ? A.n + '/' + A.d : '') : esc(asList(q.answer)[0]); }
+      return esc(asList(q.answer)[0]);
+    };
     return {
-      el: wrap, value: () => normNumber(inp.value), ready: () => normNumber(inp.value) !== '',
-      judge: (v) => { const ok = asList(q.answer).some((a) => sameNumber(v, a)); return { correct: ok, score: ok ? 1 : 0 }; },
-      mark: (r) => inp.classList.add(r.correct ? 'ok' : 'ng'),
-      showAnswer: () => kit.note('こたえ：' + esc(asList(q.answer)[0]) + (q.unit ? ' ' + rich(q.unit) : '')),
-      clear: () => { inp.value = ''; inp.classList.remove('ok', 'ng'); },
-      lockInput: (on) => { inp.readOnly = on; },
-      focus: () => inp.focus(),
+      el: wrap, value, ready, judge: () => judge(),
+      mark: (r) => fields.forEach((f) => f.classList.add(r.correct ? 'ok' : 'ng')),
+      showAnswer: () => kit.note('こたえ：' + ansText() + (q.unit ? ' ' + rich(q.unit) : '')),
+      clear: () => fields.forEach((f) => { f.value = ''; f.classList.remove('ok', 'ng'); }),
+      lockInput: (on) => fields.forEach((f) => { f.readOnly = on; }),
+      focus: () => fields[0].focus(),
     };
   },
 
@@ -397,9 +499,14 @@ const BUILD = {
     const o = { kana: !!q.kana, caseSensitive: !!q.caseSensitive, space: !!q.space };
     return {
       el: wrap, value: () => inp.value.trim(), ready: () => inp.value.trim() !== '',
-      judge: (v) => { const ok = asList(q.answer).some((a) => normText(a, o) === normText(v, o)); return { correct: ok, score: ok ? 1 : 0 }; },
+      judge: (v) => {
+        // parts が あれば、組ごとに 漢字か 読みで 書いて あれば 正解（kanjiOnly なら 漢字だけ）
+        const ok = (q.parts ? matchParts(v, q.parts, { kanjiOnly: !!q.kanjiOnly }) : false) ||
+          asList(q.answer ?? []).some((a) => normText(a, o) === normText(v, o));
+        return { correct: ok, score: ok ? 1 : 0 };
+      },
       mark: (r) => inp.classList.add(r.correct ? 'ok' : 'ng'),
-      showAnswer: () => kit.note('こたえ：' + rich(asList(q.answer)[0])),
+      showAnswer: () => kit.note('こたえ：' + rich(asList(q.answer ?? q.parts?.map((x) => x[0]).join(''))[0])),
       clear: () => { inp.value = ''; inp.classList.remove('ok', 'ng'); },
       lockInput: (on) => { inp.readOnly = on; },
       focus: () => inp.focus(),
@@ -488,15 +595,43 @@ const BUILD = {
   },
 
   tap(q, done, kit) {
-    // q.img と q.areas = [{ x, y, w, h, label }]（絵の 左上からの ％）。q.width で 絵の はば（px、ふつう 440）。答えは areas の 番号。タップすると すぐ 答える
-    const wrap = h('div', 'qk-tap'), img = h('img'); if (q.width) wrap.style.setProperty('--qk-w', q.width + 'px'); img.src = q.img; img.alt = q.alt || ''; wrap.appendChild(img);
+    // 2つの 形が ある。
+    // ① 絵：q.img と q.areas = [{ x, y, w, h, label }]（絵の 左上からの ％）
+    // ② SVG：q.svg（SVG の 文字）か q.svgSrc（ファイル）と q.areas = [{ ref: '#p22', label }]。areas を はぶくと [data-area] の 要素を ぜんぶ（label は data-area）
+    // q.width で はば（px、ふつう 440）。答えは areas の 番号（配列なら ぜんぶ えらぶ）。1つ えらぶ ときは タップで すぐ 答える
+    const wrap = h('div', 'qk-tap'); if (q.width) wrap.style.setProperty('--qk-w', q.width + 'px');
     const multi = Array.isArray(q.answer) && q.answer.length > 1; let pick = -1; const on = new Set(), as = [];
-    q.areas.forEach((a, i) => {
-      const b = h('button', 'qk-area'); b.type = 'button'; b.setAttribute('aria-label', plain(a.label || (i + 1) + 'ばん'));
-      Object.assign(b.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
-      b.addEventListener('click', () => { if (multi) { on.has(i) ? on.delete(i) : on.add(i); b.classList.toggle('on', on.has(i)); kit.update(); } else { pick = i; done(); } });
-      as.push(b); wrap.appendChild(b);
-    });
+    const locked = () => !!wrap.closest('.qk.lock');
+    const choose = (i) => {
+      if (locked()) return;
+      if (multi) { on.has(i) ? on.delete(i) : on.add(i); as[i].classList.toggle('on', on.has(i)); kit.update(); } else { pick = i; done(); }
+    };
+    const bindShape = (el, i, label) => {
+      el.classList.add('qk-shape'); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', plain(label || (i + 1) + 'ばん'));
+      el.addEventListener('click', () => choose(i));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); choose(i); } });
+      as[i] = el;
+    };
+    const setupSvg = (text) => {
+      wrap.insertAdjacentHTML('beforeend', text); // 島が 用意した SVG
+      const svg = wrap.querySelector('svg'); if (!svg) return;
+      svg.removeAttribute('width'); svg.removeAttribute('height');
+      const list = q.areas ? q.areas.map((a) => ({ el: svg.querySelector(a.ref), label: a.label }))
+        : [...svg.querySelectorAll('[data-area]')].map((el) => ({ el, label: el.getAttribute('data-area') }));
+      list.forEach((x, i) => { if (x.el) bindShape(x.el, i, x.label); else console.warn('quiz-kit：SVG に ない', q.areas?.[i]?.ref); });
+      kit.update();
+    };
+    if (q.svg) setupSvg(q.svg);
+    else if (q.svgSrc) fetch(q.svgSrc).then((r) => r.text()).then(setupSvg).catch(() => kit.note('ずが よみこめませんでした'));
+    else {
+      const img = h('img'); img.src = q.img; img.alt = q.alt || ''; wrap.appendChild(img);
+      q.areas.forEach((a, i) => {
+        const b = h('button', 'qk-area'); b.type = 'button'; b.setAttribute('aria-label', plain(a.label || (i + 1) + 'ばん'));
+        Object.assign(b.style, { left: a.x + '%', top: a.y + '%', width: a.w + '%', height: a.h + '%' });
+        b.addEventListener('click', () => choose(i));
+        as[i] = b; wrap.appendChild(b);
+      });
+    }
     const box = h('div'); box.appendChild(wrap);
     if (multi) box.prepend(h('p', 'qk-note', `${q.answer.length}つ えらぼう`));
     return {
@@ -506,10 +641,10 @@ const BUILD = {
         const ans = new Set(q.answer); let hit = 0, miss = 0; v.forEach((i) => (ans.has(i) ? hit++ : miss++));
         return { correct: hit === ans.size && !miss, score: Math.max(0, (hit - miss) / ans.size) };
       },
-      mark: (r) => { if (!multi) as[pick].classList.add(r.correct ? 'ok' : 'ng'); else on.forEach((i) => as[i].classList.add(q.answer.includes(i) ? 'ok' : 'ng')); },
-      showAnswer: () => asList(q.answer).forEach((i) => as[i].classList.add('ans')),
-      clear: () => { pick = -1; as.forEach((b) => b.classList.remove('ok', 'ng', 'ans')); },
-      focus: () => as[0]?.focus(),
+      mark: (r) => { if (!multi) as[pick]?.classList.add(r.correct ? 'ok' : 'ng'); else on.forEach((i) => as[i]?.classList.add(q.answer.includes(i) ? 'ok' : 'ng')); },
+      showAnswer: () => asList(q.answer).forEach((i) => as[i]?.classList.add('ans')),
+      clear: () => { pick = -1; on.clear(); as.forEach((b) => b?.classList.remove('ok', 'ng', 'ans', 'on')); },
+      focus: () => as.find(Boolean)?.focus(),
     };
   },
 
@@ -550,7 +685,8 @@ const BUILD = {
 /**
  * 問題を 1つ 画面に 出す。
  * question: { id, tag?, kind, prompt?, media?, hints?: [..], …（kind ごとの 中身。14章） }
- * opts: { onAnswer(result), onReady?(ready), flash?: ms, goLabel?: 'こたえる' }
+ * opts: { onAnswer(result), onReady?(ready), flash?: ms, goLabel?: 'こたえる',
+ *         furigana?: 'show'（ふつう）| 'hide'（かくす）| 'button'（かくして おき、「ふりがな」ボタンで 出す） }
  */
 export function mountQuestion(root, question, opts = {}) {
   injectCss();
@@ -560,6 +696,15 @@ export function mountQuestion(root, question, opts = {}) {
   const box = h('div', 'qk'); box.dataset.kind = q.kind; root.appendChild(box);
   if (q.prompt) box.appendChild(h('div', 'qk-prompt', rich(q.prompt)));
   const md = mediaEl(q.media); if (md) box.appendChild(md);
+  // ふりがなの 出し方
+  const fmode = opts.furigana || 'show';
+  const setRuby = (on) => box.classList.toggle('noruby', !on);
+  if (fmode === 'hide') setRuby(false);
+  if (fmode === 'button' && /\{[^|{}]+\|[^{}]+\}/.test(JSON.stringify(q))) {
+    const rb = h('button', 'qk-rubybtn', 'ふりがな'); rb.type = 'button'; box.classList.add('hasruby');
+    const sync = () => { rb.setAttribute('aria-pressed', String(rubyOn)); setRuby(rubyOn); };
+    rb.addEventListener('click', () => { rubyOn = !rubyOn; sync(); }); box.prepend(rb); sync();
+  }
   const area = h('div'); box.appendChild(area);
   const notes = h('div'); box.appendChild(notes);
   let locked = false, tries = 0, hintsUsed = 0, revealed = false, part;
@@ -582,6 +727,7 @@ export function mountQuestion(root, question, opts = {}) {
   function finish(res) {
     const r = { id: q.id, tag: q.tag, kind: q.kind, correct: res.correct, score: res.score, value: part.value(), hintsUsed, tries, revealed };
     if (res.self) r.self = res.self;
+    if (res.reason) r.reason = res.reason; // 'reduce'（約分が たりない）・'mixed'（帯分数に していない）など。値は あって いる
     opts.onAnswer?.(r);
   }
   function submit() {

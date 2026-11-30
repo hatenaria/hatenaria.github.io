@@ -66,12 +66,29 @@ const QS = [
     answer: 3, hints: ['土の 中に ある ところだよ。'] },
   { id: 'demo:12', kind: 'choice', prompt: '表を 見て 答えよう。いちばん 人数が 多い くだものは どれですか。',
     media: { table: { head: ['くだもの', '人数（人）'], rows: [['りんご', '8'], ['みかん', '11'], ['ぶどう', '6']] } }, options: ['りんご', 'みかん', 'ぶどう'], answer: 1 },
+  { id: 'demo:17', kind: 'tap', prompt: 'こん虫の あしは、どこに ついて いますか。タップしよう。', width: 460,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260">
+      <rect width="460" height="260" fill="#f6fbff"/>
+      <g stroke="#6b5537" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M200 140 L170 200 L150 230"/><path d="M215 145 L215 205 L205 240"/><path d="M230 140 L260 200 L280 230"/>
+        <path d="M200 120 L170 70 L150 45"/><path d="M215 118 L215 65 L205 30"/><path d="M230 120 L260 70 L280 45"/>
+        <path d="M95 112 Q70 70 55 50"/><path d="M95 120 Q65 95 40 90"/></g>
+      <ellipse data-area="あたま" cx="105" cy="130" rx="38" ry="32" fill="#d8b98a" stroke="#6b5537" stroke-width="3"/>
+      <ellipse data-area="むね" cx="215" cy="130" rx="60" ry="38" fill="#d8b98a" stroke="#6b5537" stroke-width="3"/>
+      <ellipse data-area="はら" cx="350" cy="130" rx="80" ry="48" fill="#d8b98a" stroke="#6b5537" stroke-width="3"/>
+    </svg>`, answer: 1, hints: ['からだの まん中の ぶぶんを 見よう。'] },
+  { id: 'demo:18', kind: 'text', prompt: 'この {県|けん}の 名前を 書こう。（{神奈川|かながわ}{県|けん}）\n習って いない 字は ひらがなで よいよ。',
+    parts: [['神', 'か'], ['奈', 'な'], ['川', 'がわ'], ['県', 'けん']], answer: ['神奈川県'] },
   { id: 'demo:13', kind: 'write', prompt: 'じしゃくに つく ものには、どんな きょうつうてんが ありますか。', model: 'てつで できて いる。',
     points: [{ label: '「てつ」と いう ことばが 入って いるかな。', any: ['てつ', '鉄'] }, '「〜で できて いる」の ように、何で できて いるかを 書いたかな。'] },
   { id: 'demo:14', kind: 'pick', prompt: 'メダカは、たまごを どこに うみつけますか。本文から 二字で 書きぬこう。',
     text: 'メダカは、たまごを 水草に うみつけます。\nたまごの 中では、少しずつ メダカの からだが できて いきます。', answer: '水草', hints: ['「どこに」に あたる ことばを さがそう。'] },
+  { id: 'demo:16', kind: 'pick', prompt: 'なにが ふった 日の ことですか。本文から 書きぬこう。（1字ずつ・空白も えらべる）',
+    text: 'あめの ひに、かえるが うたを うたいました。', answer: 'あめの ひ' },
   { id: 'demo:15', kind: 'pick', prompt: 'たまごの 中で、何が できて いきますか。本文から 書きぬこう。', tate: true,
     text: 'メダカは、/たまごを/水草に/うみつけます。/\n/たまごの/中では、/少しずつ/メダカの/からだ/が/できて/いきます。', answer: 'メダカのからだ' },
+  { id: 'demo:19', kind: 'number', form: 'remainder', prompt: '17 ÷ 5 を 計算しよう。', answer: [3, 2], hints: ['5の だんの 九九で、17を こえない いちばん 大きい 数は？'] },
+  { id: 'demo:20', kind: 'number', form: 'fraction', mixed: 'must', reduce: 'must', prompt: '5/6 ＋ 2/3 を 計算しよう。\n答えは 約分して、帯分数で 書こう。', answer: '1 1/2' },
 ];
 
 const nav = document.getElementById('nav'), qEl = document.getElementById('q'), msg = document.getElementById('msg'), log = document.getElementById('log');
@@ -84,7 +101,7 @@ function show(i) {
   [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i));
   const q = QS[i];
   document.getElementById('kind').textContent = `${KINDS[q.kind]}（kind: ${q.kind}）　quiz-kit ${QUIZ_KIT_VERSION}`;
-  ctl = mountQuestion(qEl, q, { onAnswer: (r) => {
+  ctl = mountQuestion(qEl, q, { furigana: new URLSearchParams(location.search).get('furigana') || 'show', onAnswer: (r) => {
     window.__last = r;
     log.textContent = JSON.stringify(r, null, 1);
     msg.textContent = r.correct === null ? (r.self ? 'じぶんで たしかめたね' : '') : r.correct ? '⭕ せいかい！' : '❌ ざんねん';
