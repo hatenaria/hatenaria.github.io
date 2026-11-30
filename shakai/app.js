@@ -12,6 +12,12 @@ const $ = (s) => document.querySelector(s);
 const GENS = [M3, JP, W5, H6]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
+const IMGV = '?v=0.1.1';
+const img = (n) => `assets/island/${n}.webp${IMGV}`;
+// エリアの 中の 背景（画像依頼セット06）
+const BG = { oka: 'amap_oka', nohara: 'amap_nohara', minato: 'amap_minato', stadium: 'stadium_bg_shakai', tou: 'tou_okujo' };
+const FLOOR_BG = { 1: 'tou_1f', 2: 'tou_2f', 3: 'tou_3f', 4: 'tou_okujo' };
+const setBg = (el, n) => { el.style.backgroundImage = n ? `url(${img(n)})` : ''; el.classList.toggle('bg', !!n); };
 const FLOOR = { 1: '1かい（{縄文|じょうもん}〜{平安|へいあん}）', 2: '2かい（{鎌倉|かまくら}〜{江戸|えど}）', 3: '3かい（{明治|めいじ}〜{戦後|せんご}）', 4: '{屋上|おくじょう}' };
 const PER = 5;          // 1コースの 問題数
 const CLEAR = 4;        // ☆：5問中 4問 以上を 自分で（ヒントなし・1回で）
@@ -77,6 +83,7 @@ export async function openPlace(place) {
     }
     sec.appendChild(row); box.appendChild(sec);
   }
+  setBg($('#area'), BG[place]);
   $('#area').classList.add('on');
   setTimeout(() => box.querySelector('.cbtn:not(.shut)')?.focus(), 30);
 }
@@ -107,6 +114,7 @@ async function startCourse(u, c) {
 }
 function run(o) {
   L = { ...o, i: 0, res: [], t0: performance.now() };
+  setBg($('#lesson'), o.unit ? (o.unit.floor ? FLOOR_BG[o.unit.floor] : BG[o.unit.place]) : null);
   $('#area').classList.remove('on'); $('#lesson').classList.add('on');
   $('#lTitle').innerHTML = rubyHtml(F(o.title));
   show();
@@ -207,6 +215,7 @@ async function result() {
   let gain = null; try { gain = await Island.reward(n); } catch (e) { /* なにも しない */ }
   if (gain) lines.push(`🪙 コイン ＋${gain.coin}　🗺️ ちずの かけら ＋${gain.material}${gain.bonus ? '（きょう はじめての しゃかいで ＋2こ！）' : ''}`);
   $('#rBody').innerHTML = lines.map((s) => `<p>${rubyHtml(F(s))}</p>`).join('');
+  $('#rOwl').src = img(self >= CLEAR ? 'guide_happy' : 'guide_think');
   $('#lesson').classList.remove('on'); $('#result').classList.add('on'); tone([523, 659, 784], 0.2);
   window.SHMAP?.refreshWallet?.();
   setTimeout(() => $('#rBack').focus(), 50);

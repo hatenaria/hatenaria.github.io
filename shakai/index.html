@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.1.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.1.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -119,13 +119,23 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 .qk-b img{width:72px;height:72px;background:#fff;border-radius:10px}
 .sh-map.wide{width:min(760px,100%)}
 .tagr.fl{background:#f6e3c8;color:#8a5a2c}
+.modal.bg{background-size:cover;background-position:center}
+#area.bg{background-color:rgba(30,60,80,.25)}
+#area.bg .panel{background:rgba(255,250,240,.94)}
+.modal.full.bg .lhead{background:rgba(255,250,240,.92);border-radius:18px;padding:6px 12px}
+.lcard{max-width:900px;width:100%;margin:10px auto 0;box-sizing:border-box}
+.modal.full.bg .lcard{background:rgba(255,250,240,.94);border-radius:24px;padding:12px 16px 16px}
+.owlrow{display:flex;align-items:flex-end;justify-content:center;gap:6px}
+.owlrow .bld{margin:0}
+.owl{width:120px;height:120px;display:block;margin:0 auto}
+.owlrow .owl{width:110px;height:110px;margin:0}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_shakai.webp?v=0.1.0" alt="">しゃかいの しま</div>
+  <div class="title"><img src="assets/island/isle_shakai.webp?v=0.1.1" alt="">しゃかいの しま</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="grow" id="tGradeRow" hidden><span>なんねんせい？</span><select id="tGrade" aria-label="がくねん"><option value="3">3年生</option><option value="4">4年生</option><option value="5">5年生</option><option value="6">6年生</option></select></div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -136,7 +146,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.1.0</div>
+  <div id="ver">しゃかいの しま v0.1.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -148,7 +158,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 
 <div id="annai" class="modal" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="panel" id="aPanel">
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.1.0" alt="" onerror="this.remove()">
+    <div class="owlrow"><img class="bld" src="assets/island/bld_annai.webp?v=0.1.1" alt=""><img class="owl" src="assets/island/guide_normal.webp?v=0.1.1" alt="あんない やくの フクロウ"></div>
     <h2 id="aTitle">しゃかいの あんないじょ</h2>
     <div class="tabs" role="tablist">
       <button class="tab on" type="button" data-t="how" role="tab">❓ あそびかた</button>
@@ -185,13 +195,14 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 
 <div id="lesson" class="modal full" role="dialog" aria-modal="true" aria-labelledby="lTitle">
   <div class="lhead"><button class="btn sub2 sm" id="lQuit" type="button">やめる</button><h2 id="lTitle"></h2><div id="lDots"></div></div>
-  <div id="lQ"></div>
-  <div id="lExp" class="expl" hidden></div>
+  <div class="lcard"><div id="lQ"></div>
+  <div id="lExp" class="expl" hidden></div></div>
   <div class="row lfoot"><button class="btn sub2" id="lHint" type="button" hidden>💡 ヒント</button><button class="btn" id="lNext" type="button" hidden>つぎへ ▶</button></div>
 </div>
 
 <div id="result" class="modal" role="dialog" aria-modal="true" aria-labelledby="rTitle">
   <div class="panel">
+    <img class="owl" id="rOwl" src="assets/island/guide_happy.webp?v=0.1.1" alt="">
     <h2 id="rTitle">けっか</h2>
     <div id="rBody"></div>
     <div class="row"><button class="btn" id="rBack" type="button">もどる</button></div>
@@ -292,7 +303,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.1.0',APP_ID='shakai-island';
+const APP_VERSION='0.1.1',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
