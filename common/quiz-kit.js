@@ -13,7 +13,7 @@
 
 import { learnedUpTo } from './kanji-grade.js';
 
-export const QUIZ_KIT_VERSION = '0.5.0';
+export const QUIZ_KIT_VERSION = '0.6.0';
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -184,6 +184,7 @@ const CSS = `
 .qk-sel{font-size:20px;margin-top:12px;min-height:1.6em}
 .qk-checks{list-style:none;padding:0;margin:8px 0 0}
 .qk-checks li{margin:4px 0}
+.qk-no{margin-top:10px;text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em}
 .qk-hint{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#fff3c4;text-align:left;font-size:19px;line-height:1.7}
 .qk-hint b{color:#b06b00}
 .qk-ans{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#e6f8e9;font-size:20px;line-height:1.7}
@@ -717,6 +718,7 @@ const BUILD = {
 /**
  * 問題を 1つ 画面に 出す。
  * question: { id, tag?, kind, prompt?, media?, hints?: [..], …（kind ごとの 中身。14章） }
+ * question.no：問題番号（14-11。例 'こ1-024'）。あれば 右下に 出す（opts.showNo:false で 出さない）
  * opts: { onAnswer(result), onReady?(ready), flash?: ms, goLabel?: 'こたえる',
  *         theme?: 'island'（あつ森風。色は CSS 変数 --qk-ac・--qk-acd・--qk-acl、文字は --qk-font・--qk-book。0.5.0）,
  *         showHint?: false（hint() の 文を 部品の 中に 出さない。島が ふきだしなどに 出す）, hintTarget?: 要素（ヒントを 出す 場所）,
@@ -757,9 +759,11 @@ export function mountQuestion(root, question, opts = {}) {
   }
   part.init?.();
   kit.update();
+  // 問題番号（14-11。0.6.0）：右下に 小さく。先生が「こ1-024 が おかしい」と 言える ように
+  if (q.no && opts.showNo !== false) { const nb = h('div', 'qk-no', 'もんだい ' + esc(q.no)); nb.dataset.no = q.no; box.appendChild(nb); }
 
   function finish(res) {
-    const r = { id: q.id, tag: q.tag, kind: q.kind, correct: res.correct, score: res.score, value: part.value(), hintsUsed, tries, revealed };
+    const r = { id: q.id, no: q.no, tag: q.tag, kind: q.kind, correct: res.correct, score: res.score, value: part.value(), hintsUsed, tries, revealed };
     if (res.self) r.self = res.self;
     if (res.reason) r.reason = res.reason; // 'reduce'（約分が たりない）・'mixed'（帯分数に していない）など。値は あって いる
     opts.onAnswer?.(r);
