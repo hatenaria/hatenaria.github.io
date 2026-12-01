@@ -40,8 +40,9 @@ body.kb button:focus-visible,body.kb button:focus,body.kb a:focus{outline:5px so
   background:linear-gradient(#ffe6e4,#fff7e6);z-index:30;gap:20px;text-align:center;padding:16px;box-sizing:border-box}
 .screen.on{display:flex}
 .title{font-size:58px;font-weight:900;color:#d9667a;letter-spacing:6px;text-shadow:0 4px 0 #fff,0 7px 0 rgba(140,60,70,.18)}
-.title img{display:block;width:min(400px,78vw);margin:0 auto 4px;animation:bob 3s ease-in-out infinite}
+.title img{display:block;width:min(400px,78vw,42vh);margin:0 auto 4px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
+.tk{display:flex;align-items:center;gap:6px}.tk img{width:110px;animation:bob 2.6s ease-in-out infinite}.tk .bubble{font-size:18px}.tk .bubble::after{left:-12px;bottom:22px;border:12px solid transparent;border-right-color:#fff;border-left:0}
 .sub{font-size:22px;color:#7a5560;font-weight:700}
 .keys{font-size:17px;color:#7a5560;line-height:1.7;background:rgba(255,255,255,.75);border-radius:999px;padding:8px 22px;font-weight:700}
 .big{font-size:32px;font-weight:900;padding:16px 56px;min-height:68px;border-radius:999px;border:none;
@@ -168,6 +169,8 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 #qMain,#qRes{margin:auto 0;width:100%}
 #qMain.top{margin-top:0}
 .qgrid.two .psg{max-height:calc(100vh - 150px);overflow:auto}
+#quiz.talking .qgrid.two .psg{max-height:calc(100vh - 290px)}
+#quiz .qk-opts.long{grid-template-columns:1fr}
 #quiz .qk-opts.long .qk-b{text-align:left}
 [data-area=kanji] #qBody .qk-opts:not(.long) .qk-b{font-size:34px;min-height:76px}
 [data-area=kanji] p.stem{font-size:32px}
@@ -183,35 +186,20 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 .qgrid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;max-width:1100px;margin:0 auto}
 .qgrid.two{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
 #qLeft:empty{display:none}
-#quiz .qk{max-width:none;font-family:var(--ui);color:var(--ink)}
-#quiz .qk-prompt{font-size:24px;font-weight:900;line-height:1.6;margin:2px 0 14px}
+/* 答え方の 見た目は quiz-kit 0.5.0 の テーマ island（14-7）。色と 文字を わたす */
+#quiz{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-ink:var(--ink);--qk-ink2:var(--ink2);--qk-line:var(--line);--qk-shadow:var(--shadow);
+  --qk-font:var(--ui);--qk-book:var(--book)}
 #quiz .qk-media{margin:0 0 12px}
-#quiz .qk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
-#quiz .qgrid.two .qk-opts,#quiz .qk-opts.long{grid-template-columns:1fr}
-#quiz .qk-b{min-height:66px;font-size:23px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45;font-family:var(--book)}
-#quiz .qk-b:hover{border-color:var(--ac)}
-#quiz .qk-b:active,#quiz .qk-b.press{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
-#quiz .qk-b .num{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin-right:10px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75em;font-family:var(--ui);font-weight:900;vertical-align:.12em}
-#quiz .qk-b.ok{background:#dff5d6;border-color:#7cc46a;box-shadow:0 5px 0 #a8d898}
-#quiz .qk-b.ng{background:#fde3dc;border-color:#ea9b8a;box-shadow:0 5px 0 #f0c2b6}
-#quiz .qk-b.ans{outline:none;border:3px dashed #5aae48;background:#f0fbeb}
-#quiz .qk-b:disabled{opacity:.35}
-#quiz .qk-b.on{background:var(--acl);border-color:var(--ac)}
-#quiz .qk-go{min-height:64px;border-radius:999px;background:var(--ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--acd);margin-top:14px}
-#quiz .qk-go:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
-#quiz .qk-row{border-radius:24px;border-color:var(--line);background:#fffdf7}
-#quiz .qk-row .qk-b,#quiz .qk-group .qk-b{background:#fff8e2}
-#quiz .qk-group{border-radius:26px;background:var(--acl)}
-#quiz .qk-group>.qk-gname{border-radius:999px;box-shadow:0 4px 0 var(--line);font-weight:900;color:var(--acd)}
-#quiz .qk-note{font-size:16px;font-weight:700;color:var(--ink2)}
-#quiz .qk-hint{display:none}   /* ヒントは ぬしの ふきだしで 出す */
-#quiz .qk-ans{border-radius:22px;background:#f0fbeb;font-weight:700}
-#quiz .qk-say{min-height:62px;padding:0 26px;border-radius:999px;background:var(--ac);color:#fff;font-weight:900;font-size:21px;box-shadow:0 6px 0 var(--acd)}
+#quiz .qk-media img{max-height:min(260px,32vh);border-radius:24px;box-shadow:0 5px 0 var(--line)}
+#quiz .qk-b img{max-width:100%;max-height:min(200px,24vh);border-radius:16px}
+#quiz .qgrid.two .qk-opts{grid-template-columns:1fr}
+#quiz .qk-say{min-height:62px;padding:0 26px;font-size:21px}
 #quiz .qk-say:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
-#quiz .qk-text{font-family:var(--book);border:none;border-radius:24px;box-shadow:0 5px 0 var(--line);font-size:23px}
 /* 文章（よみとき・むかしばなし）：ノートの 罫線 */
 .psg{background:#fff;border-radius:28px;padding:14px 18px 16px;text-align:left;box-shadow:0 5px 0 var(--line)}
 .qgrid.two .psg{position:sticky;top:0}
+.psg .pimg{display:block;width:100%;height:clamp(70px,15vh,150px);object-fit:cover;border-radius:20px;margin:0 0 8px}
+.psg.story .pimg{height:clamp(90px,20vh,200px)}
 .psg .pt{font-size:21px;font-weight:900;color:var(--acd);margin:0 0 2px;font-family:var(--ui)}
 .psg .pn{font-size:14px;color:var(--ink2);margin:0 0 6px;font-weight:700}
 .psg .ln{display:flex;gap:10px;font-size:23px;line-height:2.15;margin:0;border-radius:10px;padding:0 6px;font-family:var(--book);
@@ -275,6 +263,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.3.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -285,7 +274,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.2.0</div>
+  <div id="ver">こくごの しま v0.3.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -306,8 +295,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.0" alt="">
-    <p>こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</p>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.3.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -423,7 +411,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.2.0',APP_ID='kokugo-island';
+const APP_VERSION='0.3.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -728,7 +716,7 @@ const hasRb=s=>/\{[^|{}]+\|[^{}]+\}/.test(s);
 
 /* 文章（よみとき・むかしばなし）を 行ごとに */
 function passageHtml(p,opt={}){const lines=String(p.text).split('\n');
-  return `<div class="psg${opt.story?' story':''}">`+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+
+  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+
     lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span>${richH(l)}</span></p>`).join('')+'</div>';}
 
 /* 問題を quiz-kit に わたす 形に する（もとの データは かえない） */
@@ -757,14 +745,15 @@ function prepQ(q){const k={id:q.id,tag:q.tag,kind:q.kind};
 const AREA_IDS=['kanji','kotoba','yomu','kaku','kiku'];
 const badgeOn=a=>AREA_OF[a].worlds.every(w=>starOf(w)>=2);
 let arLast=null,curArea=null;
-const NUSHI_WHO={kanji:'かんじの 森の ぬし',kotoba:'ことば川の ぬし',yomu:'花ばたけの ぬし',kaku:'かきかたの 山の ぬし',kiku:'草はらの ぬし',tou:'ことのはの とう'};
-const faceOf=(a,mood)=>a&&a!=='tou'?asset('nushi_'+a+(mood?'_'+mood:'')):asset('badge_tower');
+const NUSHI_WHO={kanji:'かんじの 森の ぬし',kotoba:'ことば川の ぬし',yomu:'花ばたけの ぬし',kaku:'かきかたの 山の ぬし',kiku:'草はらの ぬし',tou:'ことは'};
+const KOTOHA={'':'kotoha',happy:'kotoha_happy',hint:'kotoha_think',miss:'kotoha_cheer',point:'kotoha_point',wave:'kotoha_wave'};
+const faceOf=(a,mood)=>a&&a!=='tou'?asset('nushi_'+a+(mood==='happy'?'_happy':'')):asset(KOTOHA[mood||'']||'kotoha');
 async function openTower(){busy=true;held=null;path=[];arLast=document.activeElement;
   if(!(await ready()))return;
   curArea='tou';$('#area').dataset.area='tou';
   $('#arBg').src=asset('amap_kotoba');$('#arBg').style.filter='hue-rotate(40deg) saturate(.6) brightness(1.1)';
-  $('#arNushi').src=asset('lm_tower');$('#arNushi').style.width='110px';
-  $('#arTitle').textContent='🪶 ことのはの とう';$('#arSay').textContent='いろいろな エリアの ふくしゅうが できるよ。わすれかけた ころに 思い出すと、ながく おぼえて いられるよ。';
+  $('#arNushi').src=asset('kotoha_point');$('#arNushi').style.width='';
+  $('#arTitle').textContent='🪶 ことのはの とう';$('#arSay').textContent='ことはだよ。ここでは いろいろな エリアの ふくしゅうが できるよ。わすれかけた ころに 思い出すと、ながく おぼえて いられるよ。';
   $('#arSub').textContent='エリアの ワールドを ぜんぶ ★に すると、バッジが ひかるよ。';
   const L=$('#arList');L.innerHTML='';
   const bd=document.createElement('div');bd.className='badges';bd.style.gridColumn='1/-1';
@@ -893,7 +882,7 @@ function showQ(){const q=S.list[S.i];Q={q,done:false};
   if(CTL){CTL.destroy();CTL=null;}
   $('#qLeft').innerHTML='';$('#qTools').innerHTML='';
   const kq=prepQ(q);
-  CTL=KIT.mountQuestion($('#qBody'),kq,{onAnswer:onAns,furigana:'button'});
+  CTL=KIT.mountQuestion($('#qBody'),kq,{onAnswer:onAns,furigana:'button',theme:'island',showHint:false});
   /* 文章は 左へ。ふりがなボタンは 上の バーへ */
   const ps=$('#qBody .qk-media .psg');
   if(ps){$('#qLeft').appendChild(ps);const md=$('#qBody .qk-media');if(md&&!md.children.length)md.remove();}
@@ -901,7 +890,7 @@ function showQ(){const q=S.list[S.i];Q={q,done:false};
   const rb=$('#qBody .qk-rubybtn');if(rb){$('#qTools').appendChild(rb);rb.addEventListener('click',syncRuby);}
   syncRuby();
   /* ながい 答えは 1れつに */
-  const op=$('#qBody .qk-opts');if(op&&kq.options&&kq.options.some(o=>String(o).replace(RB,'$1').length>12))op.classList.add('long');
+  const op=$('#qBody .qk-opts');if(op&&kq.options&&kq.options.some(o=>typeof o==='string'&&o.replace(RB,'$1').length>12))op.classList.add('long');
   limitPlays(q);
   $('#qScroll').scrollTop=0;}
 function syncRuby(){const box=$('#qBody .qk'),off=!!(box&&box.classList.contains('noruby'));$('#qLeft').classList.toggle('noruby',off);$('#qTalk').classList.toggle('noruby',off);}
@@ -911,12 +900,12 @@ function limitPlays(q){const b=$('#qBody .qk-say');if(!b||!q.plays)return;let n=
 function hlLine(q){if(!q.hintLine)return;const ln=$(`#quiz .psg .ln[data-l="${q.hintLine}"]`);if(ln){ln.classList.add('hl');try{ln.scrollIntoView({block:'nearest'});}catch(e){}}}
 function exHtml(q){return q.explain?`<span class="ex">${richH(q.explain)}</span>`:'';}
 /* ぬしの ふきだし */
-function say(kind,lead,html,next){const t=$('#qTalk'),a=$('#quiz').dataset.area;
-  t.hidden=false;t.className='talk '+kind+($('#qLeft').classList.contains('noruby')?' noruby':'');
-  $('#qFace').src=faceOf(a,kind==='ok'?'happy':'');$('#qWho').textContent=NUSHI_WHO[a]||'';
+function say(kind,lead,html,next){const t=$('#qTalk'),a=S&&S.mode!=='unit'?'tou':$('#quiz').dataset.area;
+  t.hidden=false;$('#quiz').classList.add('talking');t.className='talk '+kind+($('#qLeft').classList.contains('noruby')?' noruby':'');
+  $('#qFace').src=faceOf(a,kind==='ok'?'happy':kind);$('#qWho').textContent=NUSHI_WHO[a]||'';
   $('#qFb').innerHTML=`<span class="lead">${lead}</span>${html||''}`;
   $('#qNext').hidden=!next;if(kind==='hint'){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');}}
-function hideTalk(){$('#qTalk').hidden=true;$('#qNext').hidden=true;}
+function hideTalk(){$('#quiz').classList.remove('talking');$('#qTalk').hidden=true;$('#qNext').hidden=true;}
 function onAns(r){const q=Q.q;syncRuby();
   if(r.correct){const res=(r.tries===1&&!r.hintsUsed)?'self':'hint';tone(res==='self'?[659,880]:[587,784],0.16);
     say('ok',res==='self'?'⭕ せいかい！':'⭕ せいかい！ ヒントで できたね',exHtml(q),true);finishQ(res);return;}
@@ -969,8 +958,8 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
   const again=res.filter(x=>x.q._again).length,dd=nd?RV.daysBetween(ymd(),nd):0;
   const ev=S.events.map(e=>e.add?`📒 ノートに「${labelOf(e.add)}」を かいたよ`:`🎉 ノートの「${labelOf(e.done)}」を クリア！`);
   if(CTL){CTL.destroy();CTL=null;}hideTalk();$('#qMain').hidden=true;$('#qRes').hidden=false;$('#qDots').innerHTML='';$('#qTools').innerHTML='';$('#qCount').textContent='';
-  const area=$('#quiz').dataset.area,good=selfN>=Math.ceil(total*0.8);
-  $('#rFace').src=faceOf(area,good?'happy':'');
+  const area=S.mode!=='unit'?'tou':$('#quiz').dataset.area,good=selfN>=Math.ceil(total*0.8);
+  $('#rFace').src=faceOf(area,good?'happy':area==='tou'?'miss':'');
   $('#rStamp').innerHTML=stamp?`<div class="bigstamp ${stamp===1?'s1':''}">${stamp===2?'★':'☆'}</div>`:'';
   $('#rTitle').textContent=partial?'ここまで できたよ':'おわり！';
   $('#rBig').textContent=`${total}もん ちゅう ${selfN}もん ヒントなしで できたよ`+(starMsg?`\n${starMsg}`:'');
