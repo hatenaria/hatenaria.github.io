@@ -109,6 +109,15 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #code{width:100%;box-sizing:border-box;font-size:30px;letter-spacing:.08em;text-align:center;padding:14px;border:none;border-radius:999px;box-shadow:inset 0 3px 0 var(--line);
   margin:8px 0 6px;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace;-webkit-user-select:text;user-select:text;background:#fff;color:var(--ink)}
 #code:focus{outline:5px solid #2f6fd6;outline-offset:2px}
+#aHelp h3{font-size:21px;margin:8px 0 6px;color:var(--acd)}
+.howto{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.howto li{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border-radius:18px;padding:8px 14px;font-size:18px;line-height:1.6;font-weight:700;box-shadow:0 3px 0 var(--line)}
+.howto li>span:first-child{flex:none;width:28px;text-align:center}
+.howto li>span:last-child{text-wrap:pretty}
+body:not(.kb) .howto .kbonly{display:none}
+#annai.codes .bld{display:none}
+#annai.codes .howto{gap:5px}#annai.codes .howto li{padding:4px 12px;font-size:16px;line-height:1.5}#annai.codes #aHelp h3{margin:2px 0 4px;font-size:19px}#annai.codes #code{padding:8px;font-size:26px}#annai.codes #aCode p{margin:2px 0}
+#aCode{margin-top:12px;border-top:3px dashed var(--line);padding-top:6px}
 .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .res{border-radius:24px;padding:14px;margin:12px 0 4px;font-size:21px;line-height:1.7;white-space:pre-line;display:none;font-weight:700}
 .res.ok{display:block;background:#e3f4e1;color:#2f6a2c;animation:pop .35s ease-out}
@@ -277,7 +286,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.3.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.3.1" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -288,7 +297,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.3.0</div>
+  <div id="ver">りか アイランド v0.3.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -309,12 +318,25 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.3.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.3.1" alt="">
+    <div id="aHelp">
+      <h3>りかの しまの あそび方</h3>
+      <ul class="howto">
+        <li><span>🌳</span><span>いきものの もりで、こん虫の もんだいに ちょうせんしよう。</span></li>
+        <li><span>☆</span><span>5もんの うち 4もん ヒントなしで できたら ☆。つぎの もんだいが ひらくよ。</span></li>
+        <li><span>★</span><span>べつの 日に もう一ど できたら ★に なるよ。</span></li>
+        <li><span>🔁</span><span>まちがえた ところは、わすれかけた ころに「きょうの ふくしゅう」に 出て くるよ。</span></li>
+        <li><span>📒</span><span>2かい まちがえた ところは チャレンジ ノートに 入るよ。ふくしゅうで できたら きえるよ。</span></li>
+        <li class="kbonly"><span>⌨</span><span>やじるしキーで あるく。Enter で はいる。M で いきさき。</span></li>
+      </ul>
+    </div>
+    <div id="aCode" hidden>
     <p>りかクエストで もらった<br><b>ハテナリアコード</b>を はってね。</p>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
     <p class="small">コードは もらった 日から 3日 つかえるよ。いちど つかった コードは もう つかえないよ。</p>
+    </div>
   </div>
 </div>
 
@@ -421,7 +443,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.0',APP_ID='rika-island';
+const APP_VERSION='0.3.1',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -640,7 +662,8 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);r
    ========================================================= */
 let lastFocus=null;
 function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;visitedAnnai=true;$('#hint').textContent='いきものの もりへ いってみよう';
-  $('#aRes').className='res';$('#aRes').textContent='';$('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>$('#code').focus(),50);}
+  $('#aRes').className='res';$('#aRes').textContent='';const codes=!!(Island.features&&Island.features.codes);$('#aCode').hidden=!codes;$('#annai').classList.toggle('codes',codes);
+  $('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>(codes?$('#code'):$('#aClose')).focus(),50);}
 function closeAnnai(){$('#annai').classList.remove('on');busy=false;stepOffDoor();backFocus(lastFocus);}
 const WHY={bad:'コードが ちがうみたい。\nもういちど よく みて はってね。',old:'この コードは 3日 すぎて\nつかえなく なったよ。',used:'この コードは もう つかわれているよ。',
   off:'いまは コードが つかえないよ。\n（せんせいの せってい）',offline:'ホームの しまから きてね。\n（ホームを とおると コードが つかえるよ）'};
