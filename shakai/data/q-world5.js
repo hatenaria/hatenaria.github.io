@@ -207,26 +207,7 @@ export function makeQuestion(tag, o) {
   if (tag === 'sh.kuni') {
     const avail = KUNI.filter((k) => !o.avoid?.has(k.id));
     const k = pick(avail.length ? avail : KUNI, rnd); o.avoid?.add(k.id);
-    const hints = [`${k.where}だよ。`];
-    const expl = `${k.ruby}だね。${k.where}だよ。`;
-    if (o.adv || rnd() < 0.5) {
-      // 地図で タップ（まわりの 国も えらべる）
-      const vb = viewAround(k, o.adv ? 520 : 380);
-      let tap = KUNI.filter((x) => inView(x, vb));
-      if (tap.length < 3) tap = [...tap, ...KUNI.filter((x) => !tap.includes(x)).sort((a, b) => dist(a, k) - dist(b, k)).slice(0, 3 - tap.length)];
-      if (!tap.includes(k)) tap.push(k);
-      return { tag, id: `sh5-kuni-${k.id}-t`, kind: 'tap', width: 760, retry: true,
-        prompt: `${k.ruby}は どこかな？ {黄色|きいろ}の {国|くに}から えらんで タップしよう。`, media: null,
-        svg: kuniSvg({ vb, tap }), areas: tap.map((x) => ({ ref: '#k-' + x.id, label: x.ruby })), answer: tap.indexOf(k), hints, expl };
-    }
-    // 赤い 国の 名前を えらぶ（近くの 国を まぜる）
-    const near = KUNI.filter((x) => x !== k).sort((a, b) => dist(a, k) - dist(b, k));
-    const others = shuffle(near.slice(0, 4), rnd).slice(0, 2);
-    others.push(pick(near.filter((x) => !others.includes(x)), rnd));
-    const opts = shuffle([k, ...others], rnd);
-    return { tag, id: `sh5-kuni-${k.id}`, kind: 'choice', retry: true, prompt: '{赤|あか}い {国|くに}は どこかな？',
-      media: { html: `<div class="sh-map wide">${kuniSvg({ vb: viewAround(k, 420), red: k })}</div>` },
-      options: opts.map((x) => x.ruby), answer: opts.indexOf(k), hints, expl };
+    return kuniQ(k, o, tag, 'sh5-kuni-', KUNI);
   }
   throw new Error('しらない タグ ' + tag);
 }
@@ -239,4 +220,29 @@ function hintCont(c) {
     australia: '{日本|にっぽん}の {南|みなみ}、{赤道|せきどう}より {南|みなみ}に ある {大陸|たいりく}だよ。',
     antarctica: '{地図|ちず}の いちばん {下|した}、{南極|なんきょく}を ふくむ {大陸|たいりく}だよ。',
   }[c.id];
+}
+
+/** 国の 位置の 問題（5年「世界の 主な 国」と 6年「日本と つながりの 深い 国々」で つかう）。pool：まぜる 国 */
+export function kuniQ(k, o, tag, idp, pool) {
+  const rnd = o.rnd;
+    const hints = [`${k.where}だよ。`];
+    const expl = `${k.ruby}だね。${k.where}だよ。`;
+    if (o.adv || rnd() < 0.5) {
+      // 地図で タップ（まわりの 国も えらべる）
+      const vb = viewAround(k, o.adv ? 520 : 380);
+      let tap = pool.filter((x) => inView(x, vb));
+      if (tap.length < 3) tap = [...tap, ...pool.filter((x) => !tap.includes(x)).sort((a, b) => dist(a, k) - dist(b, k)).slice(0, 3 - tap.length)];
+      if (!tap.includes(k)) tap.push(k);
+      return { tag, id: `${idp}${k.id}-t`, kind: 'tap', width: 760, retry: true,
+        prompt: `${k.ruby}は どこかな？ {黄色|きいろ}の {国|くに}から えらんで タップしよう。`, media: null,
+        svg: kuniSvg({ vb, tap }), areas: tap.map((x) => ({ ref: '#k-' + x.id, label: x.ruby })), answer: tap.indexOf(k), hints, expl };
+    }
+    // 赤い 国の 名前を えらぶ（近くの 国を まぜる）
+    const near = pool.filter((x) => x !== k).sort((a, b) => dist(a, k) - dist(b, k));
+    const others = shuffle(near.slice(0, 4), rnd).slice(0, 2);
+    others.push(pick(near.filter((x) => !others.includes(x)), rnd));
+    const opts = shuffle([k, ...others], rnd);
+    return { tag, id: `${idp}${k.id}`, kind: 'choice', retry: true, prompt: '{赤|あか}い {国|くに}は どこかな？',
+      media: { html: `<div class="sh-map wide">${kuniSvg({ vb: viewAround(k, 420), red: k })}</div>` },
+      options: opts.map((x) => x.ruby), answer: opts.indexOf(k), hints, expl };
 }

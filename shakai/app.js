@@ -8,9 +8,10 @@ import * as JP from './data/q-japan.js';
 import * as M3 from './data/q-map3.js';
 import * as W5 from './data/q-world5.js';
 import * as H6 from './data/q-hist6.js';
+import * as S6 from './data/q-seiji6.js';
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';
@@ -77,7 +78,7 @@ const SAY = {
   stadium: 'とどうふけん スタジアムだよ。47の {都道府県|とどうふけん}の {場所|ばしょ}と {名前|なまえ}に ちょうせん！',
   tou: 'れきしの とうだよ。{下|した}の かいから {昔|むかし}の {時代|じだい}。{屋上|おくじょう}では {学|まな}んだ {時代|じだい}が まざるよ。',
   nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。',
-  minato: 'くらしの {港|みなと}だよ。',
+  minato: 'くらしの {港|みなと}だよ。{政治|せいじ}の しくみや、{世界|せかい}と {日本|にっぽん}の つながりを しらべよう。',
 };
 const stampH = (st) => `<span class="stamp${st === 2 ? ' s2' : st === 1 ? ' s1' : ''}" aria-label="${st === 2 ? 'ていちゃく' : st === 1 ? 'クリア' : 'まだ'}">${st === 2 ? '★' : '☆'}</span>`;
 /** エリアの 中の ふくしゅう・ノート（左の はこ） */

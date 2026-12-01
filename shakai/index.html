@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.2.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.3.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -291,7 +291,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.2.0</div>
+  <div id="ver">しゃかいの しま v0.3.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -321,7 +321,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 　{日|ひ}を あけて なんども できるように なったら、ノートから {出|で}られるよ。</p>
       <p class="lft fr">⑥「きょうの ふくしゅう」は、わすれそうな ころに {前|まえ}の もんだいを {出|だ}すよ。</p>
       <div class="grow" id="aGradeRow" hidden><span>なんねんせい？</span><select id="aGrade" aria-label="がくねん"><option value="3">3年生</option><option value="4">4年生</option><option value="5">5年生</option><option value="6">6年生</option></select></div>
-      <p class="small fr">いま あそべる ところ：{地図|ちず}の おか（3{年|ねん}・5{年|ねん}）、とどうふけん スタジアム（4{年|ねん}）、れきしの とう（6{年|ねん}）</p>
+      <p class="small fr">いま あそべる ところ：{地図|ちず}の おか（3{年|ねん}・5{年|ねん}）、とどうふけん スタジアム（4{年|ねん}）、れきしの とう・くらしの {港|みなと}（6{年|ねん}）</p>
       <p class="small">日本地図：地球地図日本（国土地理院）を加工して作成　世界地図：Natural Earth の データを もとに 作成</p>
     </div>
     <div class="tbody" id="aRev" hidden>
@@ -455,7 +455,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.2.0',APP_ID='shakai-island';
+const APP_VERSION='0.3.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;

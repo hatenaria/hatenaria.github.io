@@ -2,6 +2,7 @@
 // 単元ID：shakai.g（学年）.u（番号）（共通仕様書2-6）。コース：単元ID#番号（宿題・先生の 開け閉めに 使う）
 // tags：そのコースで 出す つまずきの 種類（data/q-*.js の TAGS）。n：1回の 問題数
 import { UNIT_NAMES, tagsOfUnit } from './q-hist6.js';
+import { UNIT_NAMES6, UNIT_TAGS6, TAGS as TAGS6 } from './q-seiji6.js';
 
 export const PLACES_INFO = {
   oka: { name: '地図の おか', ruby: '{地図|ちず}の おか' },
@@ -46,7 +47,14 @@ export const UNITS = [
       { id: 'shakai.g5.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.tairiku', 'sh.kaiyo', 'sh.ido', 'sh.nihon.ichi', 'sh.ryodo', 'sh.kuni'], boss: true },
     ],
   },
-  // 6年 れきしの とう（1かい：u05〜07、2かい：u08〜12、3かい：u13〜16）。政治（u01〜04）と 国際（u17・18）は くらしの 港（あとで）
+  // 6年 くらしの 港：政治（u01〜04）と 国際（u17・18）。タグ 1つ＝1コース、2つ 以上なら さいごに まとめ
+  ...Object.keys(UNIT_NAMES6).map(Number).map((u) => {
+    const id = 'shakai.g6.u' + String(u).padStart(2, '0'), tg = UNIT_TAGS6[u];
+    const courses = tg.map((t, i) => ({ id: `${id}#${i + 1}`, name: TAGS6[t].label, ruby: TAGS6[t].ruby, tags: [t] }));
+    if (tg.length > 1) courses.push({ id: `${id}#${tg.length + 1}`, name: 'まとめ', ruby: 'まとめ', tags: tg.slice(), boss: true });
+    return { id, grade: 6, place: 'minato', name: UNIT_NAMES6[u][0], ruby: UNIT_NAMES6[u][1], book: u >= 17 ? '東京書籍 6年 政治・国際編「世界の 中の 日本」' : '東京書籍 6年 政治・国際編「わたしたちの 生活と 政治」', courses };
+  }),
+  // 6年 れきしの とう（1かい：u05〜07、2かい：u08〜12、3かい：u13〜16）
   ...Object.keys(UNIT_NAMES).map(Number).map((u) => {
     const id = 'shakai.g6.u' + String(u).padStart(2, '0'), floor = u <= 7 ? 1 : u <= 12 ? 2 : 3;
     return { id, grade: 6, place: 'tou', floor, name: UNIT_NAMES[u][0], ruby: UNIT_NAMES[u][1], book: '東京書籍 6年 歴史編',
