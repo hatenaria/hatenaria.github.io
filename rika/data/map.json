@@ -37,6 +37,13 @@
    "order": 5
   },
   {
+   "id": "rika.g3.B.sun",
+   "name": "太陽と かげ",
+   "area": "oka",
+   "grade": 3,
+   "order": 6
+  },
+  {
    "id": "rika.g3.A.circuit",
    "name": "電気の 通り道",
    "area": "misaki",
@@ -49,6 +56,13 @@
    "area": "misaki",
    "grade": 3,
    "order": 11
+  },
+  {
+   "id": "rika.g4.B.moon",
+   "name": "月や星の見え方",
+   "area": "oka",
+   "grade": 4,
+   "order": 6
   },
   {
    "id": "rika.g4.A.heat",
@@ -65,6 +79,20 @@
    "order": 11
   },
   {
+   "id": "rika.g5.B.weather",
+   "name": "天気の変化",
+   "area": "oka",
+   "grade": 5,
+   "order": 1
+  },
+  {
+   "id": "rika.g5.B.river",
+   "name": "流れる水のはたらき",
+   "area": "gake",
+   "grade": 5,
+   "order": 6
+  },
+  {
    "id": "rika.g5.A.emag",
    "name": "電流がうみ出す力",
    "area": "misaki",
@@ -77,6 +105,13 @@
    "area": "misaki",
    "grade": 5,
    "order": 10
+  },
+  {
+   "id": "rika.g6.B.strata",
+   "name": "大地のつくり",
+   "area": "gake",
+   "grade": 6,
+   "order": 6
   },
   {
    "id": "rika.g6.A.lever",
@@ -199,9 +234,10 @@
   {
    "strand": "earth",
    "grade": 3,
-   "ready": false,
-   "label": "太陽とかげ",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g3.B.sun"
+   ],
+   "label": ""
   },
   {
    "strand": "energy",
@@ -229,9 +265,10 @@
   {
    "strand": "earth",
    "grade": 4,
-   "ready": false,
-   "label": "天気と気温・雨水のゆくえと地面のようす・月や星の見え方・自然のなかの水のすがた",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g4.B.moon"
+   ],
+   "label": "じゅんびちゅう：天気と気温・雨水のゆくえと地面のようす・自然のなかの水のすがた"
   },
   {
    "strand": "energy",
@@ -259,9 +296,11 @@
   {
    "strand": "earth",
    "grade": 5,
-   "ready": false,
-   "label": "天気の変化・台風と天気の変化・流れる水のはたらき",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g5.B.weather",
+    "rika.g5.B.river"
+   ],
+   "label": "じゅんびちゅう：台風と天気の変化"
   },
   {
    "strand": "energy",
@@ -289,9 +328,10 @@
   {
    "strand": "earth",
    "grade": 6,
-   "ready": false,
-   "label": "月の形と太陽・大地のつくり・変わり続ける大地",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g6.B.strata"
+   ],
+   "label": "じゅんびちゅう：月の形と太陽・変わり続ける大地"
   }
  ]
 }

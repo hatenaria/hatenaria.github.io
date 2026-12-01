@@ -1,0 +1,850 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.weather",
+ "grade": 5,
+ "unit": "天気の変化",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g5.B.weather.u1",
+   "key": "u1",
+   "name": "雲と天気"
+  },
+  {
+   "id": "rika.g5.B.weather.u2",
+   "key": "u2",
+   "name": "天気の​変わり方"
+  },
+  {
+   "id": "rika.g5.B.weather.u3",
+   "key": "u3",
+   "name": "気象情報と​予想"
+  },
+  {
+   "id": "rika.g5.B.weather.u4",
+   "key": "u4",
+   "name": "雲画像・アメダスを​読む"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.weather.cloudamt",
+   "label": "雲の​量と​晴れ・くもり"
+  },
+  {
+   "tag": "rika.g5.weather.cloudkind",
+   "label": "雲の​形と​天気"
+  },
+  {
+   "tag": "rika.g5.weather.westeast",
+   "label": "天気は​西から​東へ"
+  },
+  {
+   "tag": "rika.g5.weather.forecast",
+   "label": "天気の予想"
+  },
+  {
+   "tag": "rika.g5.weather.info",
+   "label": "気象情報の​集め方"
+  },
+  {
+   "tag": "rika.g5.weather.satellite",
+   "label": "雲画像の​読み方"
+  },
+  {
+   "tag": "rika.g5.weather.amedas",
+   "label": "アメダスの​読み方"
+  },
+  {
+   "tag": "rika.g5.weather.proverb",
+   "label": "くらしと​天気"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "空全体を​10と​した​とき、雲の​量が​0〜8の​ときの​天気は​何ですか（雨は​ふって​いない）。",
+   "hints": [],
+   "explain": "雨が​ふって​いない​とき、雲の​量が​0〜8なら「晴れ」、9〜10なら「くもり」です。",
+   "options": [
+    "晴れ",
+    "くもり",
+    "雨",
+    "雪"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-073"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "空全体を​10と​した​とき、雲の​量が​9〜10の​ときの​天気は​何ですか（雨は​ふって​いない）。",
+   "hints": [],
+   "explain": "雲の​量が​9〜10の​ときは「くもり」です。",
+   "options": [
+    "くもり",
+    "晴れ",
+    "雨",
+    "きり"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-074"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "空全体を​10と​して、雲が​しめて​いる​量が​7でした。雨は​ふって​いません。天気は​何ですか。",
+   "hints": [
+    "晴れは、雲の​量が​0から​いくつまでだったかな。"
+   ],
+   "explain": "雲の​量が​0〜8なら​晴れ、9〜10なら​くもりです。7なので、雲が​多めでも​天気は「晴れ」です。",
+   "options": [
+    "晴れ",
+    "くもり",
+    "雨",
+    "くもりのち晴れ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-075"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "空に​雲が​少しでも​あれば、天気は「くもり」で​ある。",
+   "hints": [],
+   "explain": "雲の​量が​8までなら「晴れ」です。9〜10に​なると「くもり」です。",
+   "answer": false,
+   "id": "rika.g5.weather.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "no": "り5-076"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudkind",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "天気の​変化には、雲の​量や​動きが​関係して​います。雲の​量が​ふえたり​へったり​して、天気が​変わります。",
+   "blanks": [
+    {
+     "answer": "動き",
+     "options": [
+      "動き",
+      "色",
+      "音",
+      "におい"
+     ]
+    }
+   ],
+   "id": "rika.g5.weather.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "text": "天気の​変化には、雲の​量や[[0]]が関係して​いる。",
+   "no": "り5-077"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudkind",
+   "prompt": "黒っぽい​厚い​雲が、空一面に​広がって​きました。この​あとの​天気は​どう​なり​そうですか。",
+   "hints": [],
+   "explain": "黒っぽい​厚い​雲（{乱層|らんそう}雲など）が​広がると、雨が​ふりやすく​なります。",
+   "options": [
+    "雨が​ふりやすく​なる",
+    "よく​晴れて​くる",
+    "気温が​急に​上がる",
+    "天気は​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-078"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudkind",
+   "prompt": "はげしい​雨や​かみなりを​もたらす​ことが​多い、高く​もり上がった​雲は​どれですか。",
+   "hints": [],
+   "explain": "積{乱|らん}雲（入道雲）は​高く​もり上がる​雲で、短い​時間に​はげしい​雨や​かみなりを​もたらす​ことが​あります。",
+   "options": [
+    "積{乱|らん}雲（入道雲）",
+    "{巻|けん}雲（すじ雲）",
+    "{巻|けん}積雲（うろこ雲）",
+    "高積雲（ひつじ雲）"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-079"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "春の​ころ、日本付近の​雲は​およそ​どちらから​どちらへ​動きますか。",
+   "hints": [],
+   "explain": "日本付近の​上空には​西からの​風（へん西風）が​ふいて​いるので、雲は​およそ​西から​東へ​動きます。",
+   "options": [
+    "西から東",
+    "東から西",
+    "南から北",
+    "北から南"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "shuffle": true,
+   "no": "り5-080"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "春の​ころ、天気は​およそ​どちらの​方から​変わって​くる​ことが​多いですか。",
+   "hints": [
+    "雲の​動きに​つれて、天気も​変わるよ。"
+   ],
+   "explain": "雲が​およそ​西から​東へ​動くので、天気も​西の​方から​変わって​くる​ことが​多いです。",
+   "options": [
+    "西",
+    "東",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "shuffle": true,
+   "no": "り5-081"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "春の​ころの​日本付近では、天気は​東の​方から​変わって​くる​ことが​多い。",
+   "hints": [],
+   "explain": "雲が​西から​東へ​動くので、天気は​西の​方から​変わって​くる​ことが​多いです。",
+   "answer": false,
+   "id": "rika.g5.weather.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "no": "り5-082"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "ある​日、九州で​雨が​ふって​いて、東京は​晴れて​いました。次の​日の​東京の​天気は​どう​なり​そうですか。",
+   "hints": [
+    "九州は​東京から​見て、どちらの​方に​あるかな。"
+   ],
+   "explain": "九州は​東京より​西に​あります。天気は​西から​東へ​変わる​ことが​多いので、東京は​次の​日に​雨や​くもりに​なり​そうです。",
+   "options": [
+    "雨や​くもりに​なり​そう",
+    "晴れが​続き​そう",
+    "雪に​なり​そう",
+    "前の​日と​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "shuffle": true,
+   "no": "り5-083"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "日本付近の​雲は​およそ​西から​東へ​動き、天気も​雲の​動きに​つれて​西から​東へ​変わります。",
+   "blanks": [
+    {
+     "answer": "西",
+     "options": [
+      "西",
+      "東",
+      "南",
+      "北"
+     ]
+    },
+    {
+     "answer": "東",
+     "options": [
+      "西",
+      "東",
+      "南",
+      "北"
+     ]
+    }
+   ],
+   "id": "rika.g5.weather.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "text": "日本付近の​雲は、およそ[[0]]から[[1]]へ動き、天気も​雲の​動きに​つれて​変わる。",
+   "no": "り5-084"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "大阪は​東京の​西に​あります。今日、大阪が​くもりで、東京は​晴れです。明日の​天気の​予想と​して、いちばん​あり​そうな​ものは​どれですか。",
+   "hints": [],
+   "explain": "天気は​西から​東へ​変わる​ことが​多いので、西の​大阪の​くもりが、次の​日には​東の​東京に​やって​くると​考えられます。",
+   "options": [
+    "東京が​くもりに​なる",
+    "大阪が​晴れ、東京も​晴れの​まま",
+    "東京だけ​雪に​なる",
+    "大阪が​くもり、東京は​晴れの​まま"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "shuffle": true,
+   "no": "り5-085"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g5.weather.info",
+   "prompt": "天気の​変化を​予想する​ための​気象情報を​集める​方法を、すべて​えらぼう。",
+   "hints": [],
+   "explain": "ウェブサイト、テレビ・新聞の​天気予報、雲の​観察などから​気象情報を​集めて、天気を​予想します。",
+   "options": [
+    "インターネットの​ウェブサイトを​見る",
+    "テレビや​新聞の​天気予報を​見る",
+    "空の​雲の​ようすを​観察する",
+    "教室の​時計を​見る"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.weather.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-086"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.weather.info",
+   "prompt": "天気の​変化を​調べる​ために、気象情報を​集める​ときに​大切な​ことは​何ですか。",
+   "hints": [
+    "くらべる​ときは、条件を​そろえるよ。"
+   ],
+   "explain": "数日間​続けて​同じ​時こくの​情報を​集め、日付の​順に​ならべると、天気の​変わり方が​よく​分かります。",
+   "options": [
+    "数日間​続けて、同じ​時こくの​情報を​集める",
+    "1日だけ、いろいろな​時こくの​情報を​集める",
+    "日に​よって、集める​時こくを​変える",
+    "雨の​日の​情報だけを​集める"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "shuffle": true,
+   "no": "り5-087"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.weather.info",
+   "prompt": "集めた​気象情報は、どの​ように​ならべると​天気の​変化が​分かりやすいですか。",
+   "hints": [],
+   "explain": "日付の​順に​ならべると、雲や​雨の​はんいが​西から​東へ​動いて​いく​ようすが​よく​分かります。",
+   "options": [
+    "日付の​順に​ならべる",
+    "雨の​多い​順に​ならべる",
+    "集めた​人ごとに​ならべる",
+    "ばらばらの​ままに​して​おく"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "shuffle": true,
+   "no": "り5-088"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.weather.forecast",
+   "prompt": "雲の​動きや​気象情報を​もとに​すると、天気の​変化を​ある​程度予想​できる。",
+   "hints": [],
+   "explain": "雲の​動きは​天気の​変化と​関係して​いるので、雲画像などの​気象情報から、天気を​ある​程度予想​できます。",
+   "answer": true,
+   "id": "rika.g5.weather.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "no": "り5-089"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.weather.proverb",
+   "prompt": "「夕焼けの​次の​日は​晴れ」と​言われるのは、なぜですか。",
+   "hints": [
+    "夕日は、どの​方位に​しずむかな。天気は​どちらから​変わるかな。"
+   ],
+   "explain": "夕焼けが​見えるのは、太陽が​しずむ​西の​空が​晴れて​いるからです。天気は​西から​変わる​ことが​多いので、次の​日は​晴れやすいのです。",
+   "options": [
+    "夕焼けが​見える​とき、西の​空が​晴れて​いるから",
+    "夕焼けが​見える​とき、東の​空が​晴れて​いるから",
+    "夕焼けが、雲を​消して​くれるから",
+    "夕焼けが​見えると、気温が​下がるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "shuffle": true,
+   "no": "り5-090"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.satellite",
+   "prompt": "気象衛星から​写した​雲画像で、白く​写って​いる​ところは​何を​表して​いますか。",
+   "hints": [],
+   "explain": "雲画像で​白く​写って​いる​ところは、雲が​ある​ところです。",
+   "options": [
+    "雲が​ある​ところ",
+    "雨が​ふって​いる​ところ",
+    "雪が​つもって​いる​ところ",
+    "海が​ある​ところ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-091"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.satellite",
+   "prompt": "雲画像で、ある​町の​上に​雲が​なく、黒っぽく​写って​いました。その​町の​天気は​どうだと​考えられますか。",
+   "hints": [],
+   "explain": "雲画像で​雲が​ない（黒っぽい）​ところは、晴れて​いると​考えられます。",
+   "options": [
+    "晴れ",
+    "くもり",
+    "雨",
+    "雪"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-092"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.satellite",
+   "prompt": "ある​日の​雲画像で、九州の​上に​大きな​雲の​かたまりが​あり、関東には​雲が​ありませんでした。次の​日、この​雲の​かたまりは​どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "雲は​西から​東へ​動く​ことが​多いので、九州の​雲の​かたまりは​次の​日、東の​{近畿|きんき}や​関東の​方へ​動くと​考えられます。",
+   "options": [
+    "東へ​動き、{近畿|きんき}や​関東の​方へ​進む",
+    "西へ​動き、大陸の​方へ​もどる",
+    "北へ​動き、北海道へ​進む",
+    "同じ​場所に、ずっと​とどまる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-093"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.amedas",
+   "prompt": "アメダスの​雨量の​情報から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "アメダスの​雨量の​情報を​見ると、どの​地いきで​どれくらい​雨が​ふったかが​分かります。",
+   "options": [
+    "どの​地いきで、どれくらい​雨が​ふったか",
+    "どの​地いきに、どんな​形の​雲が​あるか",
+    "明日の​気温は​何度に​なるか",
+    "その​日の​月の​形は​どうか"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-094"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.amedas",
+   "prompt": "3日間​続けて​アメダスの​雨量の​情報を​見ると、雨の​ふって​いる​地いきが​毎日​少しずつ​東へ​移って​いました。この​ことから​言える​ことは​何ですか。",
+   "hints": [],
+   "explain": "雨の​ふる​地いきが​西から​東へ​移って​いるので、雨を​ふらせる​雲が​西から​東へ​動いて​いると​考えられます。",
+   "options": [
+    "雨を​ふらせる​雲が、西から​東へ​動いて​いる",
+    "雨は、いつも​東の​方でしか​ふらない",
+    "雨の​ふる​地いきは、毎日でたらめに​変わる",
+    "雨を​ふらせる​雲は、東から​西へ​動いて​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-095"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.weather.satellite",
+   "prompt": "雲画像を​何日分か​順に​見ると、雲が​およそ​西から​東へ​動いて​いく​ようすが​分かる。",
+   "hints": [],
+   "explain": "雲画像を​日付の​順に​見ると、雲が​およそ​西から​東へ​動いて​いく​ことが​分かります。",
+   "answer": true,
+   "id": "rika.g5.weather.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "no": "り5-096"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.forecast",
+   "prompt": "天気予報で「明日は​西から​天気が​くずれるでしょう」と​言って​いました。どう​いう​意味ですか。",
+   "hints": [],
+   "explain": "天気は​西から​変わる​ことが​多いので、西の​地いきから​先に​雨や​くもりに​なって​いくと​いう​意味です。",
+   "options": [
+    "西の​地いきから​先に、雨や​くもりに​なって​いく",
+    "東の​地いきから​先に、雨に​なって​いく",
+    "西の​地いきだけ、晴れが​続く",
+    "全国で、同時に​雨に​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-097"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "夏から​秋に​日本に​やって​くる​台風は、春の​天気の​変わり方と​同じ​ように、いつも​西から​東へ​まっすぐ​進みますか。",
+   "hints": [],
+   "explain": "台風は、日本の​南の​海上で​発生し、はじめは​西や​北の​方へ​進み、日本付近で​東の​方へ​向きを​変える​ことが​多いです。",
+   "options": [
+    "いいえ、南から​北へ​進み、その​あと東へ​向きを​変える​ことが​多い",
+    "はい、春の​雲と​同じで、いつも​西から​東へ​まっすぐ​進む",
+    "いいえ、いつも​東の​海から​西の​大陸へ​まっすぐ​進む",
+    "いいえ、台風は​生まれた​場所から​ほとんど​動かない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.weather.u2#change",
+   "shuffle": true,
+   "no": "り5-098"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.weather.satellite",
+   "prompt": "雲画像を​見ると、日本の​西の​大陸の​上に​大きな​雲の​かたまりが​あり、日本の​上には​雲が​ありませんでした。2日後の​日本の​天気と​して​考えられる​ものは​どれですか。",
+   "hints": [],
+   "explain": "雲は​西から​東へ​動く​ことが​多いので、大陸の​雲の​かたまりが​2日後には​日本に​やって​きて、雨や​くもりに​なりやすいと​考えられます。",
+   "options": [
+    "雲が​やって​きて、雨や​くもりに​なりやすい",
+    "大陸の​雲は​動かず、晴れが​続く",
+    "雲が​北へ​動き、雪が​ふる",
+    "雲が​南へ​動き、気温が​上がる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-099"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "雲の​量が​5でも、雨が​ふって​いれば​天気は「雨」で​ある。",
+   "hints": [],
+   "explain": "雲の​量に​関係​なく、雨が​ふって​いれば​天気は「雨」です。晴れ・くもりは、雨や​雪が​ふって​いない​ときに​雲の​量で​決めます。",
+   "answer": true,
+   "id": "rika.g5.weather.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "no": "り5-100"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.weather.proverb",
+   "prompt": "「朝焼けは​雨」と​言われる​ことが​あります。そう​考えられる​理由は​どれですか。",
+   "hints": [
+    "朝日は​東から​のぼるね。天気は、どちらから​変わるかな。"
+   ],
+   "explain": "朝焼けが​見えるのは​東の​空が​晴れて​いる​ときですが、西から​雨雲が​近づいて​いる​ことも​ある​ため、そう​言われます。",
+   "options": [
+    "東の​空は​晴れて​いても、西から​雲が​近づいて​いる​ことが​あるから",
+    "朝焼けの​赤い​光が、空に​雨雲を​よび集めて​しまうから",
+    "朝の​太陽は​西から​のぼり、雲を​東へ​おしやるから",
+    "朝焼けの​あとは​気温が​急に​下がり、雨に​かわるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "shuffle": true,
+   "no": "り5-101"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.weather.amedas",
+   "prompt": "アメダスで​雨の​ふって​いる​地いきを​見ると、福岡→大阪→名古屋の​順に、1日ずつ​ずれて​雨が​ふって​いました。次に​雨が​ふり​そうなのは​どこですか。",
+   "hints": [
+    "雨の​ふる​地いきは、どちらへ​移って​いるかな。"
+   ],
+   "explain": "雨の​地いきは​西から​東へ​移って​いるので、名古屋より​東の​東京で​次に​雨が​ふり​そうです。",
+   "options": [
+    "東京",
+    "鹿児島",
+    "長崎",
+    "福岡"
+   ],
+   "answer": 0,
+   "id": "rika.g5.weather.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "no": "り5-102"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-073",
+   "id": "rika.g5.weather.q01",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-074",
+   "id": "rika.g5.weather.q02",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-075",
+   "id": "rika.g5.weather.q03",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-076",
+   "id": "rika.g5.weather.q04",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-077",
+   "id": "rika.g5.weather.q05",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-078",
+   "id": "rika.g5.weather.q06",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-079",
+   "id": "rika.g5.weather.q07",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-080",
+   "id": "rika.g5.weather.q08",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-081",
+   "id": "rika.g5.weather.q09",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-082",
+   "id": "rika.g5.weather.q10",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-083",
+   "id": "rika.g5.weather.q11",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-084",
+   "id": "rika.g5.weather.q12",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-085",
+   "id": "rika.g5.weather.q13",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-086",
+   "id": "rika.g5.weather.q14",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-087",
+   "id": "rika.g5.weather.q15",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-088",
+   "id": "rika.g5.weather.q16",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-089",
+   "id": "rika.g5.weather.q17",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-090",
+   "id": "rika.g5.weather.q18",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-091",
+   "id": "rika.g5.weather.q19",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-092",
+   "id": "rika.g5.weather.q20",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-093",
+   "id": "rika.g5.weather.q21",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-094",
+   "id": "rika.g5.weather.q22",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-095",
+   "id": "rika.g5.weather.q23",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-096",
+   "id": "rika.g5.weather.q24",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-097",
+   "id": "rika.g5.weather.q25",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り5-098",
+   "id": "rika.g5.weather.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-099",
+   "id": "rika.g5.weather.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-100",
+   "id": "rika.g5.weather.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-101",
+   "id": "rika.g5.weather.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-102",
+   "id": "rika.g5.weather.a5",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

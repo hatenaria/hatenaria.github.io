@@ -1,0 +1,803 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.strata",
+ "grade": 6,
+ "unit": "大地のつくり",
+ "area": "gake",
+ "units": [
+  {
+   "id": "rika.g6.B.strata.u1",
+   "key": "u1",
+   "name": "地層とつぶ"
+  },
+  {
+   "id": "rika.g6.B.strata.u2",
+   "key": "u2",
+   "name": "水の​はたらきで​できた​地層"
+  },
+  {
+   "id": "rika.g6.B.strata.u3",
+   "key": "u3",
+   "name": "火山の​はたらきで​できた​地層"
+  },
+  {
+   "id": "rika.g6.B.strata.u4",
+   "key": "u4",
+   "name": "化石と​調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.strata.strata",
+   "label": "地層の​でき方"
+  },
+  {
+   "tag": "rika.g6.strata.grain",
+   "label": "れき・砂・どろの​つぶ"
+  },
+  {
+   "tag": "rika.g6.strata.rock",
+   "label": "たい積岩"
+  },
+  {
+   "tag": "rika.g6.strata.water",
+   "label": "水の​はたらきで​できた​地層"
+  },
+  {
+   "tag": "rika.g6.strata.volcano",
+   "label": "火山の​はたらきで​できた​地層"
+  },
+  {
+   "tag": "rika.g6.strata.fossil",
+   "label": "化石"
+  },
+  {
+   "tag": "rika.g6.strata.connect",
+   "label": "地層の​広がり"
+  },
+  {
+   "tag": "rika.g6.strata.method",
+   "label": "大地の​調べ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "れき・砂・どろ・火山灰などが、層に​なって​積み重なって​いる​ものを「地層」と​いいます。",
+   "blanks": [
+    {
+     "answer": "地層",
+     "options": [
+      "地層",
+      "たい積岩",
+      "化石"
+     ]
+    }
+   ],
+   "id": "rika.g6.strata.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "text": "れき・砂・どろ・火山灰などが、層に​なって​積み重なって​いる​ものを[[0]]という。",
+   "no": "り6-072"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "がけが​しま模様に​見えるのは​なぜですか。",
+   "hints": [],
+   "explain": "色や​形、大きさなどが​ちがう、れき・砂・どろ・火山灰などが​層に​なって​積み重なって​いるので、しま模様に​見えます。",
+   "options": [
+    "色や​つぶの​大きさの​ちがう​物が、層に​なって​重なって​いるから",
+    "がけの​表面に、人が​色を​ぬって​模様を​つけたから",
+    "がけに、日光と​日かげが​しま模様に​当たるから",
+    "がけの​土が、すべて​同じ​物で​できて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "shuffle": true,
+   "no": "り6-073"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g6.strata.grain",
+   "prompt": "つぶの​大きさが​大きい​順に​ならべよう。",
+   "hints": [],
+   "explain": "つぶの​大きさは、れき（2mm以上）→砂（2〜0.06mmくらい）→どろ（0.06mmくらいより​小さい）の​順に​小さく​なります。",
+   "items": [
+    "れき",
+    "砂",
+    "どろ"
+   ],
+   "id": "rika.g6.strata.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "no": "り6-074"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "地層は、横にもおくにも​広がって​いる。",
+   "hints": [],
+   "explain": "地層は、見えて​いる​がけの​面だけで​なく、横にもおくにも​広がって​います。",
+   "answer": true,
+   "id": "rika.g6.strata.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "no": "り6-075"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "ふつう、地層の​下の​層と​上の​層では、どちらが​先に​できましたか。",
+   "hints": [
+    "積み重なる​じゅんを​考えよう。"
+   ],
+   "explain": "地層は​下から​順に​積み重なって​できるので、ふつう下の​層の​方が​先に​できて​います。",
+   "options": [
+    "下の層",
+    "上の層",
+    "同時に​できた",
+    "くらべられない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "shuffle": true,
+   "no": "り6-076"
+  },
+  {
+   "kind": "match",
+   "set": "u1",
+   "tag": "rika.g6.strata.rock",
+   "prompt": "つぶと、それが​固まって​できた​岩石を​むすぼう。",
+   "hints": [],
+   "explain": "れきが​固まると​れき岩、砂が​固まると​砂岩、どろが​固まると​でい岩に​なります。これらを​たい積岩と​いいます。",
+   "pairs": [
+    [
+     "れき",
+     "れき岩"
+    ],
+    [
+     "砂",
+     "砂岩"
+    ],
+    [
+     "どろ",
+     "でい岩"
+    ]
+   ],
+   "id": "rika.g6.strata.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "no": "り6-077"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.strata.rock",
+   "prompt": "長い​年月の​間に、積み重なった​れき・砂・どろが​おし固められて​できた​岩石を​何と​いいますか。",
+   "hints": [],
+   "explain": "れき・砂・どろなどが​長い​年月の​間に​おし固められて​できた​岩石を、たい積岩と​いいます。",
+   "options": [
+    "たい積岩",
+    "火山灰",
+    "化石",
+    "ボーリング試料"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "shuffle": true,
+   "no": "り6-078"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.strata.water",
+   "prompt": "水の​はたらきで​できた​地層の​中の​れきは、どんな​形を​して​いる​ことが​多いですか。",
+   "hints": [
+    "流れる​水に​運ばれる​うちに、石は​どう​なったかな。"
+   ],
+   "explain": "水に​運ばれる​うちに​角が​けずられるので、水の​はたらきで​できた​地層の​れきは、まるみを​おびて​います。",
+   "options": [
+    "まるみを​おびて​いる",
+    "角ばって​いる",
+    "とがった​ガラスの​ようで​ある",
+    "四角い​さいころの​ようで​ある"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-079"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.strata.water",
+   "prompt": "れき・砂・どろが​まざった​土を​水の​入ったつつに​入れ、よく​ふって​置いて​おきました。どの​ように​積もりますか。",
+   "hints": [
+    "重くて​大きい​つぶほど、先に​しずむよ。"
+   ],
+   "explain": "大きくて​重い​つぶほど​早く​しずむので、下から​れき、砂、どろの​順に​積もります。",
+   "options": [
+    "下から​れき、砂、どろの​順に​積もる",
+    "下から​どろ、砂、れきの​順に​積もる",
+    "すべてが、まざった​まま​積もる",
+    "れきだけが、上に​うかぶ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-080"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.strata.water",
+   "prompt": "1つの​層の​中で、下に​大きい​つぶ、上に​小さい​つぶが​積み重なって​いる​ことが​ある。",
+   "hints": [],
+   "explain": "水の​中では​大きい​つぶから​先に​しずむので、1つの​層の​中で、下に​大きい​つぶ、上に​小さい​つぶが​積もる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g6.strata.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u2#water",
+   "no": "り6-081"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.strata.water",
+   "prompt": "れき・砂・どろの​層が​積み重なった​地層は、おもに​どこで​できたと​考えられますか。",
+   "hints": [],
+   "explain": "れき・砂・どろは​流れる​水に​運ばれ、海や​湖の​底に​積もって​層に​なります。",
+   "options": [
+    "流れる​水に​運ばれて、海や​湖の​底に​積もって​できた",
+    "火山が​ふん火して、ふり積もって​できた",
+    "風に​ふかれて、山の​上に​集まって​できた",
+    "人が​土を​運んで、積み上げて​できた"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-082"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.strata.connect",
+   "prompt": "道路を​はさんだ両がわの​がけに、同じ​じゅんで​同じ​層が​見られました。道路が​できる​前は、どう​なって​いたと​考えられますか。",
+   "hints": [],
+   "explain": "地層は​横にもおくにも​広がって​いるので、道路が​できる​前は、両がわの​層は​ひと続きに​つながって​いたと​考えられます。",
+   "options": [
+    "両がわの​層は、ひと続きに​つながって​いた",
+    "両がわの​層は、べつべつに​できた",
+    "道路の​下だけ、層が​なかった",
+    "両がわの​層は、あとから​はり合わせた"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-083"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "火山灰の​つぶを、そう​眼実体けんび鏡で​観察しました。どんな​形を​して​いますか。",
+   "hints": [],
+   "explain": "火山灰は​流れる​水に​運ばれて​いないので、角ばった​つぶが​多く、ガラスの​ように​とうめいな​つぶも​ふくまれて​います。",
+   "options": [
+    "角ばった​ものが​多い",
+    "まるみを​おびた​ものが​多い",
+    "すべて​まん丸で​ある",
+    "つぶは​まったく​見えない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "shuffle": true,
+   "no": "り6-084"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "地層の​特ちょうを、水の​はたらきで​できた​ものと、火山の​はたらきで​できた​ものに​分けよう。",
+   "hints": [
+    "流れる​水に​運ばれたか​どうかで​考えよう。"
+   ],
+   "explain": "水の​はたらきで​できた​地層は、ま​るいれきや​貝の​化石が​ふくまれます。火山の​はたらきで​できた​地層は、角ばった​つぶや​火山灰、小さな​あなの​ある​石が​ふくまれます。",
+   "groups": [
+    "水の​はたらき",
+    "火山の​はたらき"
+   ],
+   "items": [
+    {
+     "label": "まるみの​ある​れきが​ふくまれる",
+     "group": 0
+    },
+    {
+     "label": "下に​大きい​つぶ、上に​小さい​つぶが​積もる",
+     "group": 0
+    },
+    {
+     "label": "貝の​化石が​ふくまれる",
+     "group": 0
+    },
+    {
+     "label": "角ばった​つぶが​多い",
+     "group": 1
+    },
+    {
+     "label": "火山灰の​層が​ある",
+     "group": 1
+    },
+    {
+     "label": "小さな​あなが​たくさん​ある​石が​ふくまれる",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.strata.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "no": "り6-085"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "火山灰の​つぶは、流れる​水に​運ばれて​できるので、まるみを​おびて​いる。",
+   "hints": [],
+   "explain": "火山灰は​火山の​ふん火で​ふり積もった​もので、流れる​水に​運ばれて​いない​ため、角ばって​います。",
+   "answer": false,
+   "id": "rika.g6.strata.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "no": "り6-086"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "地層の​中に​火山灰の​層が​見られました。この​ことから​分かる​ことは​何ですか。",
+   "hints": [],
+   "explain": "火山灰の​層が​あるのは、その​層が​できた​ころに​火山の​ふん火が​あり、火山灰が​ふり積もったからです。",
+   "options": [
+    "その​層が​できた​ころ、近くで​火山の​ふん火が​あった",
+    "その​層は、海の​底で​できた",
+    "その​層が​できた​ころ、大雨が​ふり​続いた",
+    "その​層は、いちばん​新しい"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "shuffle": true,
+   "no": "り6-087"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.strata.method",
+   "prompt": "火山灰の​つぶを​観察する​ときの、正しい​やり方は​どれですか。",
+   "hints": [],
+   "explain": "火山灰を​水で​洗い、にごった​水を​流す​ことを​くり返すと、つぶが​よく​見える​ように​なります。それを​そう眼実体けんび鏡などで​観察します。",
+   "options": [
+    "水を​入れて​指で​こする​ように​洗い、にごった​水を​流してから​観察する",
+    "その​まま、虫めがねで​太陽に​かざして​観察する",
+    "火で​熱してから​観察する",
+    "じしゃくを​近づけて​観察する"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "shuffle": true,
+   "no": "り6-088"
+  },
+  {
+   "kind": "fill",
+   "set": "u4",
+   "tag": "rika.g6.strata.fossil",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "大昔の​生き物の​体や、足あとなど​生き物が​いた​あとが​残った​ものを「化石」と​いいます。",
+   "blanks": [
+    {
+     "answer": "化石",
+     "options": [
+      "化石",
+      "たい積岩",
+      "火山灰"
+     ]
+    }
+   ],
+   "id": "rika.g6.strata.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "text": "大昔の​生き物の​体や、生き物が​いた​あとなどが​地層の​中に​残った​ものを[[0]]という。",
+   "no": "り6-089"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.fossil",
+   "prompt": "ある​地層から、貝の​化石が​見つかりました。この​層は​どこで​できたと​考えられますか。",
+   "hints": [],
+   "explain": "貝は​海で​くらして​いたので、貝の​化石を​ふくむ​層は、海の​底で​できたと​考えられます。",
+   "options": [
+    "海の底",
+    "火山の火口",
+    "高い山の上",
+    "さばく"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-090"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.strata.fossil",
+   "prompt": "山の​上で​貝の​化石が​見つかる​ことが​あるのは、そこが​むかし海の​底だったからで​ある。",
+   "hints": [],
+   "explain": "海の​底で​できた​地層が、長い​年月の​間に​おし上げられて、山の​上で​見られる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g6.strata.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "no": "り6-091"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.method",
+   "prompt": "地下​深くの​地層の​ようすを​調べる​ために、地面に​細長い​あなを​ほって​取り出した​土や​岩石を​何と​いいますか。",
+   "hints": [],
+   "explain": "地面に​あなを​ほって​取り出した、地下の​土や​岩石を「ボーリング試料」と​いいます。",
+   "options": [
+    "ボーリング試料",
+    "たい積岩",
+    "火山灰",
+    "化石"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-092"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.method",
+   "prompt": "がけから​取って​きた​つぶの​色や​形、大きさを​くわしく​観察するのに​つかう​器具は​どれですか。",
+   "hints": [],
+   "explain": "つぶの​色や​形、大きさは、虫めがねや​そう眼実体けんび鏡などで​くわしく​観察します。",
+   "options": [
+    "そう眼実体けんび鏡",
+    "ふつうの​温度計",
+    "電流計",
+    "ものさしと​方位じしん"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-093"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.connect",
+   "prompt": "はなれた​3つの​地点で​ボーリング試料を​取ると、どれにも​同じ​火山灰の​層が​ありました。この​ことから​言える​ことは​何ですか。",
+   "hints": [],
+   "explain": "同じ​火山灰の​層が​どの​地点にも​あるので、地層が​はなれた​地点まで​広がって​つながって​いると​言えます。",
+   "options": [
+    "地層は、はなれた​地点まで​広がって​つながって​いる",
+    "3つの​地点で、それぞれべつの​火山が​ふん火した",
+    "火山灰は、いつも​同じ​深さに​ある",
+    "3つの​地点の​地層は、まったく​関係が​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-094"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.strata.water",
+   "prompt": "下から「れきの​層」→「砂の​層」→「どろの​層」と​積み重なって​いました。この​場所の​水の​深さは、どう​変わって​いったと​考えられますか。",
+   "hints": [
+    "小さい​つぶほど、岸から​遠い​深い​ところまで​運ばれるよ。"
+   ],
+   "explain": "れきは​岸の​近くの​浅い​ところに、どろは​岸から​遠い​深い​ところに​積もります。上へ​行くほど​つぶが​小さく​なって​いるので、だんだん​深く​なって​いったと​考えられます。",
+   "options": [
+    "だんだん​深く​なって​いった",
+    "だんだん​浅く​なって​いった",
+    "ずっと​同じだった",
+    "水が​なくなって​いった"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-095"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.strata.fossil",
+   "prompt": "サンゴは、あたたかく​浅い​海で​くらします。サンゴの​化石を​ふくむ​層に​ついて​言える​ことは​何ですか。",
+   "hints": [],
+   "explain": "サンゴは​あたたかく​浅い​海で​くらすので、その​化石を​ふくむ​層は、あたたかく​浅い​海で​できたと​考えられます。",
+   "options": [
+    "あたたかく​浅い​海で​できた",
+    "つめたく​深い​海で​できた",
+    "川の​上流で​できた",
+    "火山の​ふん火で​できた"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-096"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "火山の​ふん火で​出た​火山灰は、遠く​はなれた​場所にも​ふり積もる​ことが​ある。",
+   "hints": [],
+   "explain": "火山灰は​風に​運ばれて、遠く​はなれた​場所にも​ふり積もる​ことが​あります。その​ため、はなれた​地点の​地層を​くらべる​目じるしに​なります。",
+   "answer": true,
+   "id": "rika.g6.strata.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "no": "り6-097"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "地層の​中で、ある​層が​とちゅうで​ずれて​いました。これを​何と​いいますか。",
+   "hints": [],
+   "explain": "地層に​大きな​力が​はたらいて、ずれた​ものを​断層と​いいます。大きな​じしんで​断層が​できる​ことが​あります。",
+   "options": [
+    "断層",
+    "化石",
+    "たい積岩",
+    "ボーリング"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "shuffle": true,
+   "no": "り6-098"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.strata.connect",
+   "prompt": "A地点と​B地点の​ボーリング試料で、同じ​火山灰の​層が、A地点では​深さ​5m、B地点では​深さ​10mに​ありました。言える​ことは​何ですか。",
+   "hints": [],
+   "explain": "同じ​火山灰の​層なので​地層は​つながって​いますが、深さが​ちがうので、地層が​かたむいて​いると​考えられます。",
+   "options": [
+    "地層は​つながって​いるが、かたむいて​いる",
+    "A地点と​B地点の​地層は、つながって​いない",
+    "B地点の​火山灰の​方が、新しい",
+    "A地点の​地層の​方が、ずっと​古い"
+   ],
+   "answer": 0,
+   "id": "rika.g6.strata.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.strata.u2#water",
+   "shuffle": true,
+   "no": "り6-099"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-072",
+   "id": "rika.g6.strata.q01",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-073",
+   "id": "rika.g6.strata.q02",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-074",
+   "id": "rika.g6.strata.q03",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-075",
+   "id": "rika.g6.strata.q04",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-076",
+   "id": "rika.g6.strata.q05",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-077",
+   "id": "rika.g6.strata.q06",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-078",
+   "id": "rika.g6.strata.q07",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-079",
+   "id": "rika.g6.strata.q08",
+   "world": "ちそうの がけ／水のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-080",
+   "id": "rika.g6.strata.q09",
+   "world": "ちそうの がけ／水のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-081",
+   "id": "rika.g6.strata.q10",
+   "world": "ちそうの がけ／水のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-082",
+   "id": "rika.g6.strata.q11",
+   "world": "ちそうの がけ／水のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-083",
+   "id": "rika.g6.strata.q12",
+   "world": "ちそうの がけ／水のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-084",
+   "id": "rika.g6.strata.q13",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-085",
+   "id": "rika.g6.strata.q14",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-086",
+   "id": "rika.g6.strata.q15",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-087",
+   "id": "rika.g6.strata.q16",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-088",
+   "id": "rika.g6.strata.q17",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-089",
+   "id": "rika.g6.strata.q18",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-090",
+   "id": "rika.g6.strata.q19",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-091",
+   "id": "rika.g6.strata.q20",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-092",
+   "id": "rika.g6.strata.q21",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-093",
+   "id": "rika.g6.strata.q22",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-094",
+   "id": "rika.g6.strata.q23",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-095",
+   "id": "rika.g6.strata.a1",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-096",
+   "id": "rika.g6.strata.a2",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-097",
+   "id": "rika.g6.strata.a3",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-098",
+   "id": "rika.g6.strata.a4",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-099",
+   "id": "rika.g6.strata.a5",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  }
+ ]
+}

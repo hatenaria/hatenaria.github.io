@@ -296,7 +296,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.6.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.7.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -307,7 +307,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.6.0</div>
+  <div id="ver">りか アイランド v0.7.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -328,12 +328,12 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.6.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.7.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
       <ul class="howto">
-        <li><span>🌳</span><span>もり・みさき・じっけんじょで、学年ごとの もんだいに ちょうせんしよう。ほかの 学年の もんだいも えらべるよ。</span></li>
+        <li><span>🌳</span><span>5つの エリアで、学年ごとの もんだいに ちょうせんしよう。ほかの 学年の もんだいも えらべるよ。</span></li>
         <li><span>☆</span><span>5もんの うち 4もん ヒントなしで できたら ☆。つぎの もんだいが ひらくよ。</span></li>
         <li><span>★</span><span>べつの 日に もう一ど できたら ★に なるよ。</span></li>
         <li><span>🔁</span><span>まちがえた ところは、わすれかけた ころに「きょうの ふくしゅう」に 出て くるよ。</span></li>
@@ -454,7 +454,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.6.0',APP_ID='rika-island';
+const APP_VERSION='0.7.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -479,10 +479,10 @@ function label(c,s,x,y,size,col){c.font=`900 ${size}px "Zen Maru Gothic","Hiragi
 const PLACES=[
   {id:'annai', name:'あんないじょ',        img:'bld_annai', x:7, y:8,w:3,h:3,door:[8,11],open:true},
   {id:'mori',  name:'いきものの もり',     img:'lm_mori',   x:1, y:2,w:3,h:3,door:[2,5],open:true},
-  {id:'oka',   name:'ほしぞらの おか',     img:'lm_oka',    x:7, y:0,w:3,h:3,door:[8,3]},
+  {id:'oka',   name:'ほしぞらの おか',     img:'lm_oka',    x:7, y:0,w:3,h:3,door:[8,3],open:true},
   {id:'misaki',name:'かざぐるまの みさき', img:'lm_misaki', x:14,y:0,w:3,h:3,door:[15,3],open:true},
   {id:'jikken',name:'ふしぎ じっけんじょ', img:'lm_jikken', x:12,y:4,w:3,h:3,door:[13,7],open:true},
-  {id:'gake',  name:'ちそうの がけ',       img:'lm_gake',   x:14,y:8,w:3,h:3,door:[15,11]},
+  {id:'gake',  name:'ちそうの がけ',       img:'lm_gake',   x:14,y:8,w:3,h:3,door:[15,11],open:true},
 ];
 const MAP=(()=>{const w=18,h=13,g=[];
   for(let y=0;y<h;y++){g.push([]);for(let x=0;x<w;x++)g[y].push(y===h-1?'s':'g');}
@@ -799,8 +799,8 @@ const AREAS={
     say:'ようこそ かざぐるまの みさきへ。じしゃくや 電気、てこ など、力の はたらきを たしかめよう。'},
   jikken:{name:'ふしぎ じっけんじょ',emoji:'🧪',who:'じっけんじょの ぬし',
     say:'ようこそ ふしぎ じっけんじょへ。水や 空気など、物の すがたが かわる わけを 実験で たしかめよう。'},
-  oka:   {name:'ほしぞらの おか',emoji:'🔭',who:'おかの ぬし',say:'天気や 太陽、月や 星を しらべる ところだよ。'},
-  gake:  {name:'ちそうの がけ',emoji:'⛰',who:'がけの ぬし',say:'大地の つくりや 流れる 水の はたらきを しらべる ところだよ。'}};
+  oka:   {name:'ほしぞらの おか',emoji:'🔭',who:'おかの ぬし',say:'ようこそ ほしぞらの おかへ。太陽や かげ、月や 星、天気の 変わり方を 空を 見上げて たしかめよう。'},
+  gake:  {name:'ちそうの がけ',emoji:'⛰',who:'がけの ぬし',say:'ようこそ ちそうの がけへ。流れる 水の はたらきや、地そうの しまもようの なぞを しらべよう。'}};
 let arLast=null,curArea='mori',curGrade={};
 /* ぬしの 絵が まだ ない ときは、その エリアの 目じるしの 絵を つかう */
 const hasImg=n=>!!IMG[n];

@@ -1,0 +1,988 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.B.sun",
+ "grade": 3,
+ "unit": "太陽と かげ",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g3.B.sun.u1",
+   "key": "u1",
+   "name": "かげの できる 向き"
+  },
+  {
+   "id": "rika.g3.B.sun.u2",
+   "key": "u2",
+   "name": "太陽の 動き"
+  },
+  {
+   "id": "rika.g3.B.sun.u3",
+   "key": "u3",
+   "name": "日なたと 日かげ"
+  },
+  {
+   "id": "rika.g3.B.sun.u4",
+   "key": "u4",
+   "name": "方{位|い}じしんと 温度計"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.sun.shadow",
+   "label": "かげの できる 向き"
+  },
+  {
+   "tag": "rika.g3.sun.move",
+   "label": "太陽の 動き方"
+  },
+  {
+   "tag": "rika.g3.sun.shadowmove",
+   "label": "かげの 動き方"
+  },
+  {
+   "tag": "rika.g3.sun.temp",
+   "label": "日なたと 日かげの ちがい"
+  },
+  {
+   "tag": "rika.g3.sun.compass",
+   "label": "方{位|い}じしんの 使い方"
+  },
+  {
+   "tag": "rika.g3.sun.thermo",
+   "label": "温度計の 使い方"
+  },
+  {
+   "tag": "rika.g3.sun.inquiry",
+   "label": "調べ方と 問題の 見つけ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "かげは、太陽から 見て どちらがわに できますか。",
+   "hints": [
+    "太陽の 光を さえぎった ところに かげが できるよ。"
+   ],
+   "explain": "かげは、太陽の 光を さえぎる 物が あると、太陽の 反対がわに できます。",
+   "options": [
+    "太陽の 反対がわ",
+    "太陽と 同じ がわ",
+    "太陽の 右がわ",
+    "太陽の 左がわ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q01",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "shuffle": true,
+   "no": "り3-137"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "かげは、太陽の 光を さえぎる 物が あると できる。",
+   "hints": [],
+   "explain": "日光を さえぎる 物が あると、太陽の 反対がわに かげが できます。",
+   "answer": true,
+   "id": "rika.g3.sun.q02",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "no": "り3-138"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "朝、太陽が 東の 空に あります。木の かげは、どちらに できますか。",
+   "hints": [
+    "かげは、太陽の 反対がわに できるよ。"
+   ],
+   "explain": "太陽が 東に あるので、かげは その 反対がわの 西に できます。",
+   "options": [
+    "西",
+    "東",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.q03",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "no": "り3-139"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "校庭で、いろいろな 物の かげを 見ました。かげの 向きは どう なって いましたか。",
+   "hints": [
+    "どの かげも、同じ 太陽の 光で できて いるね。"
+   ],
+   "explain": "同じ 時こくには、どの 物の かげも 太陽の 反対がわ、つまり 同じ 向きに できます。",
+   "options": [
+    "どれも 同じ 向きに できて いた",
+    "物に よって、ばらばらの 向きだった",
+    "高い 物ほど、ちがう 向きだった",
+    "かげは、どこにも できて いなかった"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q04",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "shuffle": true,
+   "no": "り3-140"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "かげふみ あそびで、かげを ふまれないように するには、どう すると よいですか。",
+   "hints": [
+    "かげが できない ところは どこかな。"
+   ],
+   "explain": "日かげに 入ると、自分の かげは 大きな 日かげに かさなって なくなるので、ふまれません。",
+   "options": [
+    "日かげに 入る",
+    "太陽の 方を 向いて 立つ",
+    "できるだけ 大きく 動く",
+    "しゃがんで じっと する"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q05",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "shuffle": true,
+   "no": "り3-141"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "かげは、日光を さえぎる 物が あると、太陽の 反対がわに できます。",
+   "text": "かげは、日光を さえぎる 物が あると、太陽の [[0]]がわに できる。",
+   "blanks": [
+    {
+     "answer": "反対",
+     "options": [
+      "反対",
+      "同じ",
+      "右"
+     ]
+    }
+   ],
+   "id": "rika.g3.sun.q06",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "no": "り3-142"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "くもりの 日に、かげが ほとんど できないのは なぜですか。",
+   "hints": [],
+   "explain": "くもりの 日は、太陽の 光が 雲に さえぎられて 地面に とどきにくいので、かげが はっきり できません。",
+   "options": [
+    "太陽の 光が 雲に さえぎられて いるから",
+    "太陽が、空から 出て こないから",
+    "地面が、ぬれて いるから",
+    "かげが、もっと こく なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q07",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "shuffle": true,
+   "no": "り3-143"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.sun.move",
+   "prompt": "太陽が 見える 方{位|い}を、朝から 夕方の じゅんに ならべよう。",
+   "hints": [
+    "朝、太陽が のぼって くるのは どちらかな。"
+   ],
+   "explain": "太陽は、朝 東の 空から のぼり、昼ごろ 南の 空を 通って、夕方 西の 空に しずみます。",
+   "items": [
+    "東",
+    "南",
+    "西"
+   ],
+   "id": "rika.g3.sun.q08",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-144"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.move",
+   "prompt": "昼ごろ、太陽は どの 方{位|い}の 空に 見えますか。",
+   "hints": [],
+   "explain": "太陽は 東から のぼり、昼ごろに 南の 空の 高い ところを 通ります。",
+   "options": [
+    "南",
+    "北",
+    "東",
+    "西"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.q09",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-145"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "時間が たつと、かげの 向きが かわるのは なぜですか。",
+   "hints": [],
+   "explain": "太陽の いちが 東から 南、西へと かわるので、反対がわに できる かげの 向きも かわります。",
+   "options": [
+    "太陽の いちが かわるから",
+    "かげを つくる 物が 動くから",
+    "地面の 形が かわるから",
+    "空気の 温度が かわるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q10",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "shuffle": true,
+   "no": "り3-146"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "ぼうの かげが できる 方{位|い}を、朝から 夕方の じゅんに ならべよう。",
+   "hints": [
+    "かげは、太陽の 反対がわに できるよ。"
+   ],
+   "explain": "太陽が 東→南→西と 動くので、かげは その 反対の 西→北→東へと 動きます。",
+   "items": [
+    "西",
+    "北",
+    "東"
+   ],
+   "id": "rika.g3.sun.q11",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-147"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "夕方、太陽が 西の 空に あります。かげは どちらに できますか。",
+   "hints": [],
+   "explain": "太陽が 西に あるので、かげは 反対がわの 東に できます。",
+   "options": [
+    "東",
+    "西",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.q12",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-148"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.sun.move",
+   "prompt": "太陽は、東から のぼり、南の 空を 通って、西に しずむ。",
+   "hints": [],
+   "explain": "太陽は、東→南→西へと 動いて 見えます。",
+   "answer": true,
+   "id": "rika.g3.sun.q13",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-149"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "かげの 向きは、朝から 夕方まで ずっと かわらない。",
+   "hints": [],
+   "explain": "太陽の いちが かわるので、かげの 向きも 西→北→東へと かわります。",
+   "answer": false,
+   "id": "rika.g3.sun.q14",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-150"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "地面に ぼうを 立て、かげの 先に 1時間ごとに しるしを つけました。しるしは どのように ならびますか。",
+   "hints": [
+    "かげは、朝 どちらに できて いたかな。"
+   ],
+   "explain": "かげは、朝 西がわに できて、北がわを 通り、夕方 東がわへと 動いて いきます。",
+   "options": [
+    "西がわから 東がわへ、じゅんに 動いて いく",
+    "東がわから 西がわへ、じゅんに 動いて いく",
+    "すべて 同じ 場所に つく",
+    "南がわへ 少しずつ 広がって いく"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q15",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "shuffle": true,
+   "no": "り3-151"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "晴れた 日の 昼、日なたと 日かげの 地面の 温度を くらべると、どう なって いますか。",
+   "hints": [],
+   "explain": "日なたの 地面は、日光で あたためられるので、日かげより 温度が 高く なります。",
+   "options": [
+    "日なたの 方が 高い",
+    "日かげの 方が 高い",
+    "どちらも 同じ",
+    "朝と 同じに なって いる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q16",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "shuffle": true,
+   "no": "り3-152"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "日なたの 地面と、日かげの 地面の ようすに 分けよう。",
+   "hints": [
+    "日光が 当たって いるか どうかで 考えよう。"
+   ],
+   "explain": "日なたの 地面は 日光で あたためられ、明るく、かわいて います。日かげの 地面は つめたく、しめって いて、暗いです。",
+   "groups": [
+    "日なたの 地面",
+    "日かげの 地面"
+   ],
+   "items": [
+    {
+     "label": "あたたかい",
+     "group": 0
+    },
+    {
+     "label": "明るい",
+     "group": 0
+    },
+    {
+     "label": "かわいて いる",
+     "group": 0
+    },
+    {
+     "label": "つめたい",
+     "group": 1
+    },
+    {
+     "label": "しめって いる",
+     "group": 1
+    },
+    {
+     "label": "暗い",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.sun.q17",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "no": "り3-153"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "日なたの 地面が あたたかいのは なぜですか。",
+   "hints": [],
+   "explain": "日なたの 地面は、太陽の 光（日光）に よって あたためられます。",
+   "options": [
+    "日光に よって あたためられるから",
+    "地面の 中から あたたかさが 出て くるから",
+    "みんなが、その 上を 歩くから",
+    "風が 当たらないから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q18",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "shuffle": true,
+   "no": "り3-154"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "朝と 昼に、日なたの 地面の 温度を はかりました。どう なって いましたか。",
+   "hints": [
+    "日光が 当たって いる 時間が 長く なると、どう なるかな。"
+   ],
+   "explain": "日なたの 地面は、日光で あたためられつづけるので、朝より 昼の 方が 温度が 高く なります。",
+   "options": [
+    "昼の 方が 高く なって いた",
+    "朝の 方が 高く なって いた",
+    "どちらも 同じだった",
+    "昼は はかれなかった"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q19",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "shuffle": true,
+   "no": "り3-155"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "日かげの 地面は、日なたの 地面より しめって いる ことが 多い。",
+   "hints": [],
+   "explain": "日かげの 地面は 日光が 当たらないので、つめたく、しめって いる ことが 多いです。",
+   "answer": true,
+   "id": "rika.g3.sun.q20",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "no": "り3-156"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "雨の あと、校庭で 先に かわくのは どこですか。",
+   "hints": [
+    "日光で あたためられるのは どちらかな。"
+   ],
+   "explain": "日なたの 地面は 日光で あたためられるので、日かげより 先に かわきます。",
+   "options": [
+    "日なたの 地面",
+    "日かげの 地面",
+    "どちらも 同時に かわく",
+    "どちらも かわかない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q21",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "shuffle": true,
+   "no": "り3-157"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "方{位|い}じしんの はりは、どの 方{位|い}を さして 止まりますか。",
+   "hints": [],
+   "explain": "方{位|い}じしんの はりは、北と 南を さして 止まります。色の ついた 方が 北を さします。",
+   "options": [
+    "北と 南",
+    "東と 西",
+    "東と 南",
+    "いつも ちがう 方{位|い}"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q22",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-158"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "方{位|い}じしんの 正しい 持ち方は どれですか。",
+   "hints": [
+    "はりが 自由に 動くように するには？"
+   ],
+   "explain": "はりが 自由に 動くように、方{位|い}じしんは 水平に 持ちます。",
+   "options": [
+    "水平に 持つ",
+    "ななめに かたむけて 持つ",
+    "たてに 立てて 持つ",
+    "ゆらしながら 持つ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q23",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-159"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "方{位|い}じしんで、調べたい 物の 方{位|い}を 読みとる じゅんに ならべよう。",
+   "hints": [
+    "はりが 止まってから 文字ばんを 合わせるよ。"
+   ],
+   "explain": "水平に 持ち、調べる 物の 方を 向き、はりが 止まったら、色の ついた はりに「北」を 合わせて 方{位|い}を 読みます。",
+   "items": [
+    "方{位|い}じしんを 水平に 持つ",
+    "調べる 物の 方を 向く",
+    "はりの 動きが 止まるまで 待つ",
+    "色の ついた はりに「北」の 文字を 合わせて、方{位|い}を 読む"
+   ],
+   "id": "rika.g3.sun.q24",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "no": "り3-160"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "北を 向いて 立ちました。右手の 方は どの 方{位|い}ですか。",
+   "hints": [
+    "ちずと 同じように、北が 前なら…。"
+   ],
+   "explain": "北を 向くと、右が 東、左が 西、後ろが 南に なります。",
+   "options": [
+    "東",
+    "西",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.q25",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "no": "り3-161"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "南を 向いて 立ちました。左手の 方は どの 方{位|い}ですか。",
+   "hints": [
+    "南を 向くと、北を 向いた ときと 左右が 反対に なるよ。"
+   ],
+   "explain": "南を 向くと、左が 東、右が 西に なります。",
+   "options": [
+    "東",
+    "西",
+    "北",
+    "南"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.q26",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "no": "り3-162"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.thermo",
+   "prompt": "地面の 温度を はかる とき、温度計に おおいを する（日光が 直せつ 当たらないように する）のは なぜですか。",
+   "hints": [],
+   "explain": "温度計に 直せつ 日光が 当たると、温度計 じたいが あたためられて、地面の 温度が 正しく はかれません。",
+   "options": [
+    "温度計に 日光が 当たると、正しく はかれないから",
+    "温度計が、こわれやすく なるから",
+    "温度計の えきが、見えなく なるから",
+    "温度計の 色が、かわって しまうから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q27",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-163"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.sun.thermo",
+   "prompt": "温度計の 目もりは、えきの 先と 同じ 高さに 目を おき、真横から 読む。",
+   "hints": [],
+   "explain": "温度計は、えきの 先と 同じ 高さに 目を おいて、真横から 読みます。",
+   "answer": true,
+   "id": "rika.g3.sun.q28",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "no": "り3-164"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.inquiry",
+   "prompt": "太陽を 見る とき、正しい やり方は どれですか。",
+   "hints": [],
+   "explain": "太陽を 直せつ 見ると、目を いためます。かならず しゃ光板を 使って 見ます。",
+   "options": [
+    "しゃ光板を 使って 見る",
+    "虫めがねで 太陽を 見る",
+    "目を 細めて、しばらく 見る",
+    "サングラスを かけて 見る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q29",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-165"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.inquiry",
+   "prompt": "ゆうたさんは、朝と 昼で、同じ ぼうの かげの 長さが ちがう ことに 気づきました。どんな 問題を 調べると よいですか。",
+   "hints": [
+    "ちがって いたのは、かげの 何だったかな。"
+   ],
+   "explain": "かげの 長さの ちがいに 気づいたので、「太陽の 高さに よって、かげの 長さは かわるのか」を 調べると よいです。",
+   "options": [
+    "太陽の 高さに よって、かげの 長さは かわるのか",
+    "かげは、太陽の 反対がわに できるのか",
+    "かげの 色は、時こくで かわるのか",
+    "ぼうの 太さで、かげの 向きは かわるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.q30",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-166"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "1日の うちで、ぼうの かげが いちばん みじかく なるのは いつごろですか。",
+   "hints": [
+    "太陽が いちばん 高く なるのは いつかな。"
+   ],
+   "explain": "昼ごろは 太陽が 南の 空の いちばん 高い ところに あるので、かげは いちばん みじかく なります。",
+   "options": [
+    "昼ごろ",
+    "朝",
+    "夕方",
+    "いつも 同じ 長さ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.sun.u2#move",
+   "shuffle": true,
+   "no": "り3-167"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "昼ごろ、ぼうの かげは どちらに できますか。",
+   "hints": [
+    "昼ごろ、太陽は どの 方{位|い}に あったかな。"
+   ],
+   "explain": "昼ごろ 太陽は 南の 空に あるので、かげは 反対がわの 北に できます。",
+   "options": [
+    "北",
+    "南",
+    "東",
+    "西"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.sun.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-168"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sun.compass",
+   "prompt": "方{位|い}じしんの 近くに 鉄の 物が あると、どう なりますか。",
+   "hints": [
+    "方{位|い}じしんの はりは、じしゃく だったね。"
+   ],
+   "explain": "はりは じしゃくなので、近くの 鉄に 引きつけられ、方{位|い}が 正しく 分からなく なります。",
+   "options": [
+    "はりが 引きつけられて、方{位|い}が 正しく 分からない",
+    "はりが、いつもより 正しく 北を さす",
+    "はりが、まったく 動かなく なる",
+    "鉄の 物には、何も おこらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "shuffle": true,
+   "no": "り3-169"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.sun.temp",
+   "prompt": "日なたで あたためられた 地面は、太陽が しずむと だんだん ひえて いく。",
+   "hints": [],
+   "explain": "日光が 当たらなく なると、地面は あたためられなく なるので、だんだん 温度が 下がります。",
+   "answer": true,
+   "id": "rika.g3.sun.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.sun.u3#temp",
+   "no": "り3-170"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "でんとうの 光で かげを 作りました。でんとうを 右に 動かすと、かげは どう なりますか。",
+   "hints": [
+    "かげは、光の 反対がわに できるよ。"
+   ],
+   "explain": "かげは、光の 反対がわに できるので、でんとうを 右に 動かすと、かげは 左へ 動きます。",
+   "options": [
+    "左へ 動く",
+    "右へ 動く",
+    "動かない",
+    "かげが なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sun.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "shuffle": true,
+   "no": "り3-171"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-137",
+   "id": "rika.g3.sun.q01",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-138",
+   "id": "rika.g3.sun.q02",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-139",
+   "id": "rika.g3.sun.q03",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-140",
+   "id": "rika.g3.sun.q04",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-141",
+   "id": "rika.g3.sun.q05",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-142",
+   "id": "rika.g3.sun.q06",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-143",
+   "id": "rika.g3.sun.q07",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-144",
+   "id": "rika.g3.sun.q08",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-145",
+   "id": "rika.g3.sun.q09",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-146",
+   "id": "rika.g3.sun.q10",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-147",
+   "id": "rika.g3.sun.q11",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-148",
+   "id": "rika.g3.sun.q12",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-149",
+   "id": "rika.g3.sun.q13",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-150",
+   "id": "rika.g3.sun.q14",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-151",
+   "id": "rika.g3.sun.q15",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-152",
+   "id": "rika.g3.sun.q16",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-153",
+   "id": "rika.g3.sun.q17",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-154",
+   "id": "rika.g3.sun.q18",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-155",
+   "id": "rika.g3.sun.q19",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-156",
+   "id": "rika.g3.sun.q20",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-157",
+   "id": "rika.g3.sun.q21",
+   "world": "ほしぞらの おか／日なたと 日かげ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-158",
+   "id": "rika.g3.sun.q22",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-159",
+   "id": "rika.g3.sun.q23",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-160",
+   "id": "rika.g3.sun.q24",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-161",
+   "id": "rika.g3.sun.q25",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-162",
+   "id": "rika.g3.sun.q26",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-163",
+   "id": "rika.g3.sun.q27",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-164",
+   "id": "rika.g3.sun.q28",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-165",
+   "id": "rika.g3.sun.q29",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-166",
+   "id": "rika.g3.sun.q30",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
+   "level": "basic"
+  },
+  {
+   "no": "り3-167",
+   "id": "rika.g3.sun.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-168",
+   "id": "rika.g3.sun.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-169",
+   "id": "rika.g3.sun.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-170",
+   "id": "rika.g3.sun.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-171",
+   "id": "rika.g3.sun.a5",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

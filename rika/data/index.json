@@ -90,6 +90,56 @@
    "name": "電気と​私たちの​くらし",
    "file": "g6-elec.json",
    "order": 9
+  },
+  {
+   "key": "sun",
+   "id": "rika.g3.B.sun",
+   "grade": 3,
+   "area": "oka",
+   "strand": "earth",
+   "name": "太陽と かげ",
+   "file": "g3-sun.json",
+   "order": 6
+  },
+  {
+   "key": "moon",
+   "id": "rika.g4.B.moon",
+   "grade": 4,
+   "area": "oka",
+   "strand": "earth",
+   "name": "月や​星の​見え方",
+   "file": "g4-moon.json",
+   "order": 6
+  },
+  {
+   "key": "weather",
+   "id": "rika.g5.B.weather",
+   "grade": 5,
+   "area": "oka",
+   "strand": "earth",
+   "name": "天気の変化",
+   "file": "g5-weather.json",
+   "order": 1
+  },
+  {
+   "key": "river",
+   "id": "rika.g5.B.river",
+   "grade": 5,
+   "area": "gake",
+   "strand": "earth",
+   "name": "流れる​水の​はたらき",
+   "file": "g5-river.json",
+   "order": 6
+  },
+  {
+   "key": "strata",
+   "id": "rika.g6.B.strata",
+   "grade": 6,
+   "area": "gake",
+   "strand": "earth",
+   "name": "大地の​つくり",
+   "file": "g6-strata.json",
+   "order": 6
   }
  ]
 }

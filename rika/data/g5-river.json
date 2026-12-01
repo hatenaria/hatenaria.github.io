@@ -1,0 +1,891 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.river",
+ "grade": 5,
+ "unit": "流れる水のはたらき",
+ "area": "gake",
+ "units": [
+  {
+   "id": "rika.g5.B.river.u1",
+   "key": "u1",
+   "name": "3つの​はたらき"
+  },
+  {
+   "id": "rika.g5.B.river.u2",
+   "key": "u2",
+   "name": "流れの​速さと​水の量"
+  },
+  {
+   "id": "rika.g5.B.river.u3",
+   "key": "u3",
+   "name": "川の​上流と​下流"
+  },
+  {
+   "id": "rika.g5.B.river.u4",
+   "key": "u4",
+   "name": "大雨とさい害"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.river.works",
+   "label": "しん食・運ぱん・たい積"
+  },
+  {
+   "tag": "rika.g5.river.speed",
+   "label": "流れの​速さと​はたらき"
+  },
+  {
+   "tag": "rika.g5.river.amount",
+   "label": "水の​量と​はたらき"
+  },
+  {
+   "tag": "rika.g5.river.bend",
+   "label": "曲がった​ところの​内側と​外側"
+  },
+  {
+   "tag": "rika.g5.river.updown",
+   "label": "上流と​下流の​ようす"
+  },
+  {
+   "tag": "rika.g5.river.stone",
+   "label": "石の​形と​大きさ"
+  },
+  {
+   "tag": "rika.g5.river.disaster",
+   "label": "大雨とさい害・そなえ"
+  },
+  {
+   "tag": "rika.g5.river.method",
+   "label": "実験の​しかた"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "match",
+   "set": "u1",
+   "tag": "rika.g5.river.works",
+   "prompt": "流れる​水の​はたらきと、その​名前を​むすぼう。",
+   "hints": [],
+   "explain": "流れる​水が​地面を​けずる​はたらきを「しん食」、土や​石を​運ぶ​はたらきを「運ぱん」、積もらせる​はたらきを「たい積」と​いいます。",
+   "pairs": [
+    [
+     "地面を​けずる​はたらき",
+     "しん食"
+    ],
+    [
+     "土や​石を​運ぶ​はたらき",
+     "運ぱん"
+    ],
+    [
+     "土や​石を​積もらせる​はたらき",
+     "たい積"
+    ]
+   ],
+   "id": "rika.g5.river.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u1#works",
+   "no": "り5-103"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.river.works",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "流れる​水には、地面を​けずったり、土や​石を​運んだり、積もらせたり​する​はたらきが​あります。",
+   "blanks": [
+    {
+     "answer": "けずったり",
+     "options": [
+      "けずったり",
+      "運んだり",
+      "あたためたり"
+     ]
+    },
+    {
+     "answer": "運んだり",
+     "options": [
+      "けずったり",
+      "運んだり",
+      "あたためたり"
+     ]
+    }
+   ],
+   "id": "rika.g5.river.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u1#works",
+   "text": "流れる​水には、地面を[[0]]、土や石を[[1]]、積もらせたり​する​はたらきが​ある。",
+   "no": "り5-104"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.river.works",
+   "prompt": "流れが​ゆるやかな​ところでは、流れる​水の​どの​はたらきが​大きく​なりますか。",
+   "hints": [],
+   "explain": "流れが​ゆるやかな​ところでは、流されて​きた​土や​石が​積もる「たい積」の​はたらきが​大きく​なります。",
+   "options": [
+    "たい積",
+    "しん食",
+    "運ぱん",
+    "どれも同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u1#works",
+   "shuffle": true,
+   "no": "り5-105"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.river.works",
+   "prompt": "流れが​速い​ところでは、流れる​水の​どの​はたらきが​大きく​なりますか。",
+   "hints": [],
+   "explain": "流れが​速い​ところでは、地面を​けずる「しん食」と、土や​石を​運ぶ「運ぱん」の​はたらきが​大きく​なります。",
+   "options": [
+    "しん食と​運ぱん",
+    "たい積だけ",
+    "どの​はたらきも​小さく​なる",
+    "たい積と​運ぱん"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u1#works",
+   "shuffle": true,
+   "no": "り5-106"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.river.works",
+   "prompt": "流れる​水の​はたらきで、山の​土や​石が​運ばれ、下流や​海の​近くに​積もる​ことが​ある。",
+   "hints": [],
+   "explain": "流れる​水は、山の​土や​石を​けずって​運び、流れの​ゆるやかな​下流や​海の​近くに​積もらせます。",
+   "answer": true,
+   "id": "rika.g5.river.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u1#works",
+   "no": "り5-107"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.river.amount",
+   "prompt": "流れる​水の​量が​ふえると、土を​けずったり​運んだり​する​はたらきは​どう​なりますか。",
+   "hints": [],
+   "explain": "流れる​水の​量が​ふえると、流れが​速く​なり、しん食や​運ぱんの​はたらきが​大きく​なります。",
+   "options": [
+    "大きくなる",
+    "小さくなる",
+    "変わらない",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-108"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.river.amount",
+   "prompt": "土の​山に​作った​みぞに、水を​流す​実験を​しました。水の​量を​多く​すると、どう​なりますか。",
+   "hints": [],
+   "explain": "水の​量を​多く​すると​流れが​速く​なり、みぞが​深く​広く​けずられ、運ばれる​土の​量も​多く​なります。",
+   "options": [
+    "流れが​速く​なり、みぞが​深く​広く​けずられる",
+    "流れが​おそく​なり、土が​積もりやすく​なる",
+    "流れの​速さも、けずられ方も​変わらない",
+    "水が​しみこみ、まったく​流れなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-109"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.river.bend",
+   "prompt": "川が​曲がって​流れて​いる​ところで、流れが​速いのは​どちらですか。",
+   "hints": [],
+   "explain": "川が​曲がって​いる​ところでは、外側の​流れが​速く、内側の​流れは​ゆるやかです。",
+   "options": [
+    "外側",
+    "内側",
+    "どちらも​同じ",
+    "まん中だけ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-110"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g5.river.bend",
+   "prompt": "川が​曲がって​流れて​いる​ところの​ようすを、外側と​内側に​分けよう。",
+   "hints": [
+    "流れが​速い​ところでは、どの​はたらきが​大きかったかな。"
+   ],
+   "explain": "外側は​流れが​速く、しん食の​はたらきで​岸が​けずられて​深く​なります。内側は​流れが​ゆるやかで、たい積の​はたらきで​石や​すなが​積もり、川原が​できます。",
+   "groups": [
+    "外側",
+    "内側"
+   ],
+   "items": [
+    {
+     "label": "流れが速い",
+     "group": 0
+    },
+    {
+     "label": "岸が​けずられて、がけに​なりやすい",
+     "group": 0
+    },
+    {
+     "label": "川の​底が​深い",
+     "group": 0
+    },
+    {
+     "label": "流れが​ゆるやか",
+     "group": 1
+    },
+    {
+     "label": "石や​すなが​積もり、川原が​できやすい",
+     "group": 1
+    },
+    {
+     "label": "川の​底が​浅い",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.river.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "no": "り5-111"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.river.method",
+   "prompt": "流れる​水の​はたらきを​調べる​実験で、流れの​ようすを​分かりやすく​する​ために、みぞに​何を​置くと​よいですか。",
+   "hints": [],
+   "explain": "みぞの​ところどころに​小さな​旗を​つけた​つまようじを​立てて​おくと、けずられて​たおれる​ようすから、流れの​はたらきが​分かります。",
+   "options": [
+    "小さな​旗を​つけた​つまようじ",
+    "ガラスの​ビー玉",
+    "温度を​はかる​温度計",
+    "方位じしん"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-112"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.river.method",
+   "prompt": "土の​山に​作った​みぞに​水を​流したら、水が​みぞに​そわず、まっすぐ​流れて​しまいました。どう​直すと​よいですか。",
+   "hints": [
+    "水の​いきおいが​強すぎたのかな。"
+   ],
+   "explain": "水の​いきおいが​強すぎると、みぞを​こえて​まっすぐ​流れて​しまいます。水の​量を​少なく​したり、かたむきを​ゆるやかに​したり​して、いきおいを​弱く​します。",
+   "options": [
+    "水の​量を​少なく​したり、かたむきを​ゆるやかに​したり​する",
+    "水の​量を​もっと​多く​して、いきおい​よく​流す",
+    "土の​かたむきを、もっと​急に​して​流す",
+    "みぞを​消して、土を​平らに​ならしてから​流す"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-113"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.river.speed",
+   "prompt": "土の​かたむきを​急に​すると、水の​流れは​速く​なる。",
+   "hints": [],
+   "explain": "かたむきが​急なほど、水の​流れは​速く​なり、しん食や​運ぱんの​はたらきが​大きく​なります。",
+   "answer": true,
+   "id": "rika.g5.river.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u2#speed",
+   "no": "り5-114"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g5.river.updown",
+   "prompt": "川の​上流と​下流の​ようすに​分けよう。",
+   "hints": [
+    "山の​中を​流れる​上流と、平地を​流れる​下流を​思いうかべよう。"
+   ],
+   "explain": "上流は​山の​中で、川はばが​せまく​流れが​速く、大きく​角ばった​石が​多いです。下流は​平地で、川はばが​広く​流れが​ゆるやかで、小さく​丸い​石や​すなが​多いです。",
+   "groups": [
+    "上流",
+    "下流"
+   ],
+   "items": [
+    {
+     "label": "川はばが​せまい",
+     "group": 0
+    },
+    {
+     "label": "流れが速い",
+     "group": 0
+    },
+    {
+     "label": "大きく​角ばった​石が​多い",
+     "group": 0
+    },
+    {
+     "label": "川はばが​広い",
+     "group": 1
+    },
+    {
+     "label": "流れが​ゆるやか",
+     "group": 1
+    },
+    {
+     "label": "小さく​丸い​石や​すなが​多い",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.river.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-115"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "下流の​石が、上流の​石より​小さく​丸いのは​なぜですか。",
+   "hints": [],
+   "explain": "石は​流れる​水に​運ばれる​うちに、ほかの​石や​川の​底と​ぶつかり合って​けずられ、小さく​丸く​なります。",
+   "options": [
+    "流される​うちに、ぶつかり合って​けずられたから",
+    "下流で、新しい​石が​生まれるから",
+    "下流の​水が、石を​とかすから",
+    "人が​石を​丸く​けずったから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-116"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.updown",
+   "prompt": "山の​中を​流れる​上流で、川が​V字の​深い​谷を​つくって​いる​ことが​多いのは、どの​はたらきに​よる​ものですか。",
+   "hints": [
+    "上流は​流れが​速かったね。"
+   ],
+   "explain": "上流は​流れが​速く、しん食の​はたらきが​大きいので、川の​底が​けずられて​深い​谷が​できます。",
+   "options": [
+    "しん食",
+    "たい積",
+    "運ぱん",
+    "どの​はたらきでも​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-117"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.updown",
+   "prompt": "川が​山から​平地に​出た​ところで、おうぎの​ような​形に​土や​石が​積もった​土地が​できる​ことが​あります。どの​はたらきで​できましたか。",
+   "hints": [
+    "平地に​出ると、流れは​どう​なるかな。"
+   ],
+   "explain": "山から​平地に​出ると​流れが​ゆるやかに​なり、運ばれて​きた​土や​石が​積もって（たい積）、おうぎの​ような​形の​土地が​できます。",
+   "options": [
+    "たい積",
+    "しん食",
+    "運ぱん",
+    "じしん"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-118"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "上流の​石ほど、角が​とれて​丸く​なって​いる。",
+   "hints": [],
+   "explain": "上流の​石は​大きく​角ばって​います。下流へ​運ばれる​うちに​けずられて、小さく​丸く​なります。",
+   "answer": false,
+   "id": "rika.g5.river.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-119"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "川原の​石の​大きさを、大きい​順に​ならべよう（上流から​下流へ）。",
+   "hints": [],
+   "explain": "石は​流される​うちに​けずられて​小さく​なるので、上流→中流→下流の​順に​小さく​なります。",
+   "items": [
+    "上流の石",
+    "中流の石",
+    "下流の石"
+   ],
+   "id": "rika.g5.river.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-120"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "大雨が​ふり​続くと、川の​ようすは​どう​なりますか。",
+   "hints": [],
+   "explain": "大雨が​ふり​続くと、川の​水の​量が​ふえて​流れが​速く​なり、しん食や​運ぱんの​はたらきが​大きく​なります。",
+   "options": [
+    "水の​量が​ふえ、流れが​速く​なる",
+    "水の​量が​へり、流れが​ゆるやかに​なる",
+    "水の​量は​ふえるが、流れは​ゆるやかに​なる",
+    "川の​ようすは​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-121"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "大雨で​川の​水の​量が​ふえると、どんな​災害が​起きる​ことが​ありますか。",
+   "hints": [],
+   "explain": "水の​量が​ふえて​流れが​速く​なると、川の​水が​あふれたり、岸が​けずられて​くずれたり​する​災害が​起きる​ことが​あります。",
+   "options": [
+    "川の​水が​あふれたり、岸が​けずられたり​する",
+    "川の​水が、すぐに​こおって​しまう",
+    "川の​底に、雪が​つもる",
+    "川の​水が、すべて​なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-122"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "川の​災害を​ふせぐ​くふうを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "てい防は​水が​あふれるのを​ふせぎ、さ防​ダムは​土や​石が​一度に​流れるのを​ふせぎ、ブロックは​岸が​けずられるのを​ふせぎます。",
+   "options": [
+    "てい防",
+    "さ防ダム",
+    "ブロック（護岸）",
+    "川原の​ゴミ箱"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.river.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-123"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "川の​曲がって​いる​ところの​外側に、コンクリートの​ブロックを​置いて​いる​ことが​あります。それは​なぜですか。",
+   "hints": [
+    "曲がった​ところの​外側は、流れが​速かったね。"
+   ],
+   "explain": "曲がった​ところの​外側は​流れが​速く、しん食の​はたらきで​岸が​けずられやすいので、ブロックで​守ります。",
+   "options": [
+    "流れが​速く、岸が​けずられやすいから",
+    "流れが​ゆるやかで、土が​積もるから",
+    "水の​量が​少なく、かわきやすいから",
+    "魚が​集まりやすいから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-124"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "さ防​ダムは、どんな​はたらきを​しますか。",
+   "hints": [],
+   "explain": "さ防​ダムは、大雨の​ときに​山の​土や​石が​一度に​大量に​流れ出るのを​ふせぎます。",
+   "options": [
+    "大雨の​とき、大量の​土や​石が​一度に​流れ出るのを​ふせぐ",
+    "川の​水を​あたためる",
+    "川の​流れを、もっと​速く​する",
+    "川の​魚を​とる​ために、水を​せき止める"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-125"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "大雨の​ときは、川の​ようすを​近くまで​見に​行くと​よい。",
+   "hints": [],
+   "explain": "大雨の​ときの​川は、水の​量が​ふえて​流れが​速く、とても​きけんです。近づかず、ひなん情報に​気を​つけます。",
+   "answer": false,
+   "id": "rika.g5.river.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "no": "り5-126"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "大雨に​そなえて、ふだんから​地いきの​ハザードマップを​見て​おくのは​なぜですか。",
+   "hints": [],
+   "explain": "ハザードマップを​見ると、大雨の​ときに​水が​あふれやすい​場所や、ひなん場所が​分かります。",
+   "options": [
+    "水が​あふれやすい​場所や、ひなん場所を​知る​ため",
+    "川で​魚が​よく​とれる​場所を​知る​ため",
+    "晴れる​日を、予想する​ため",
+    "川の​水の​温度を、知る​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-127"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.river.amount",
+   "prompt": "同じ​みぞに、Aは​せんじょうびん1本、Bは​2本で​同時に​水を​流しました。運ばれる​土や​すなの​量が​多いのは​どちらですか。",
+   "hints": [
+    "水の​量が​多いと、流れの​速さは​どう​なるかな。"
+   ],
+   "explain": "Bの​方が​水の​量が​多く​流れが​速いので、けずる・運ぶ​はたらきが​大きく、運ばれる​土や​すなの​量も​多く​なります。",
+   "options": [
+    "B",
+    "A",
+    "どちらも​同じ",
+    "どちらも​運ばれない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g5.river.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.river.u2#speed",
+   "no": "り5-128"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.river.stone",
+   "prompt": "川原で、丸くて​小さい​石が​たくさん​積もって​いる​場所を​見つけました。この​場所は​どんな​ところだと​考えられますか。",
+   "hints": [],
+   "explain": "丸くて​小さい​石が​積もって​いるのは、流れが​ゆるやかで、たい積の​はたらきが​大きい​ところだと​考えられます。",
+   "options": [
+    "流れが​ゆるやかで、たい積の​はたらきが​大きい​ところ",
+    "流れが​速く、しん食の​はたらきが​大きい​ところ",
+    "川の​水が、まったく​流れない​ところ",
+    "山の​いちばん​高い​ところ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-129"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g5.river.updown",
+   "prompt": "川の​上流で​けずられた​土や​石が、長い​年月を​かけて​下流に​運ばれ、平野が​つくられる​ことが​ある。",
+   "hints": [],
+   "explain": "流れる​水の​はたらきで​運ばれた​土や​すなが、下流に​長い​年月を​かけて​積もり、平野が​つくられる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g5.river.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-130"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.river.bend",
+   "prompt": "曲がって​流れて​いる​川の​曲がりかたが​だんだん​大きく​なって​いくのは、なぜですか。",
+   "hints": [],
+   "explain": "曲がった​ところでは、外側が​けずられ（しん食）、内側に​積もる（たい積）ので、曲がり方が​だんだん​大きく​なります。",
+   "options": [
+    "外側が​けずられ、内側に​土や​石が​積もるから",
+    "内側が​けずられ、外側に​土や​石が​積もるから",
+    "両側とも、同じ​ように​けずられるから",
+    "川の​水が​ふえたり、へったり​しないから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.river.u2#speed",
+   "shuffle": true,
+   "no": "り5-131"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.river.method",
+   "prompt": "「流れる​水の​量に​よって、けずる​はたらきは​変わるのか」を​調べます。変えない（同じに​する）​条件は​どれですか。",
+   "hints": [],
+   "explain": "流す​水の​量だけを​変え、土の​かたむきや​みぞの​形は​同じに​します。",
+   "options": [
+    "土の​かたむきと、みぞの形",
+    "流す水の量",
+    "流す​水の​量と​土の​かたむき",
+    "何も​同じに​しなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g5.river.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-132"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-103",
+   "id": "rika.g5.river.q01",
+   "world": "ちそうの がけ／3つのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り5-104",
+   "id": "rika.g5.river.q02",
+   "world": "ちそうの がけ／3つのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り5-105",
+   "id": "rika.g5.river.q03",
+   "world": "ちそうの がけ／3つのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り5-106",
+   "id": "rika.g5.river.q04",
+   "world": "ちそうの がけ／3つのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り5-107",
+   "id": "rika.g5.river.q05",
+   "world": "ちそうの がけ／3つのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り5-108",
+   "id": "rika.g5.river.q06",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-109",
+   "id": "rika.g5.river.q07",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-110",
+   "id": "rika.g5.river.q08",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-111",
+   "id": "rika.g5.river.q09",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-112",
+   "id": "rika.g5.river.q10",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-113",
+   "id": "rika.g5.river.q11",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-114",
+   "id": "rika.g5.river.q12",
+   "world": "ちそうの がけ／流れの速さと水の量",
+   "level": "basic"
+  },
+  {
+   "no": "り5-115",
+   "id": "rika.g5.river.q13",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-116",
+   "id": "rika.g5.river.q14",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-117",
+   "id": "rika.g5.river.q15",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-118",
+   "id": "rika.g5.river.q16",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-119",
+   "id": "rika.g5.river.q17",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-120",
+   "id": "rika.g5.river.q18",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-121",
+   "id": "rika.g5.river.q19",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-122",
+   "id": "rika.g5.river.q20",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-123",
+   "id": "rika.g5.river.q21",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-124",
+   "id": "rika.g5.river.q22",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-125",
+   "id": "rika.g5.river.q23",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-126",
+   "id": "rika.g5.river.q24",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-127",
+   "id": "rika.g5.river.q25",
+   "world": "ちそうの がけ／大雨とさい害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-128",
+   "id": "rika.g5.river.a1",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-129",
+   "id": "rika.g5.river.a2",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-130",
+   "id": "rika.g5.river.a3",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-131",
+   "id": "rika.g5.river.a4",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-132",
+   "id": "rika.g5.river.a5",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  }
+ ]
+}
