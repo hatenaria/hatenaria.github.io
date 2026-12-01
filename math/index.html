@@ -218,7 +218,8 @@ ruby rt{font-size:.45em}
 #lHint{position:absolute;right:14px;top:12px;font-size:22px;font-weight:bold;padding:8px 18px;min-height:48px;border-radius:22px;border:4px solid #6fae6a;background:#eef8e6;color:#2f5a2c}
 #lHint:disabled{opacity:.4}
 #kbTip{position:absolute;bottom:38px;font-size:15px;color:#9a7a5c}
-.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.qbug{font:inherit;font-size:12px;color:#8a7a66;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:3px 10px;cursor:pointer;min-height:26px}.qbug:hover{background:#fff6e4}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
+.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.rq-ex{font-size:16pt;letter-spacing:.03em}.rq-ex .pk-box{vertical-align:middle}.pk-page .pk-box.rq-fr{height:17mm;min-width:20mm}.pk-page .box{border:1.5px solid #333!important;border-radius:1mm!important;background:#fff!important;min-width:1.4em;height:1.4em}.pk-page .rq-ex .fr{font-size:1em}
+.qbug{font:inherit;font-size:12px;color:#8a7a66;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:3px 10px;cursor:pointer;min-height:26px}.qbug:hover{background:#fff6e4}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
 .hintbox{flex:1;background:#eef8e6;border:5px solid #6fae6a;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;visibility:hidden;min-width:0}
 .hintbox.on{visibility:visible}
@@ -452,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.27.0</div>
+  <div id="proto">さんすう アイランド v0.28.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1760,7 +1761,7 @@ addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
 const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
 function openModal(){return document.querySelector('.modal.on');}
 addEventListener('keydown',e=>{
-  if(document.body.classList.contains('bgr-open')||document.body.classList.contains('lm-open'))return;
+  if(document.body.classList.contains('bgr-open')||document.body.classList.contains('lm-open')||document.body.classList.contains('pk-open'))return;
   document.body.classList.add('kb');
   const m=openModal();
   if(m){if(e.key==='Escape'){e.preventDefault();if(m.id==='mapM'&&mapCard){const k=mapCard;closeCard();const b=$(`.mcard[data-k="${k}"]`);if(b)b.focus();}else m.querySelector('.big').click();}
@@ -2500,7 +2501,7 @@ const FURI_T={"十":"じゅう","一":"いち","書":"か","位":"くらい","�
    読みが 文の 前後で かわる 字は きまり（furiRule）で きめ、きめられない ときは ふりがなを つけない */
 function furiRule(k,bf,af){const pv=bf.replace(/\s+$/,'');
   switch(k){
-    case '数':if(/^え|^える|^えよ/.test(af))return 'かぞ';return /(がい|ぐう|(^|[^ぁ-ゖ])き|やく|ばい|けた|さっ)$/.test(pv)?'すう':'かず';
+    case '数':if(/^え|^える|^えよ/.test(af))return 'かぞ';return /(がい|ぐう|(^|[^ぁ-ゖ])き|やく|ばい|けた|さっ|わる|わられる|かける|かけられる|たされる|ひかれる)$/.test(pv)?'すう':'かず';
     case '形':return /[ぁ-ゖァ-ヺー]$/.test(bf)&&!/[たるいなのうくすよ]$/.test(bf)?'がた':'かたち'; // ひし形・おうぎ形・ドーナツ形は がた、「組み合わせた形」は かたち
     case '表':if(/^[しす]/.test(af))return 'あらわ';if(/^\s*(が\s*ちょうど|に\s*なる|が\s*出|と\s*うら)/.test(af))return 'おもて';return 'ひょう';
     case '金':if(/はり$/.test(pv))return 'がね';if(/^がく/.test(af))return 'きん';if(/お$/.test(pv))return 'かね';return null;
@@ -2872,7 +2873,7 @@ async function fluEnd(){F.run=false;$('#fluPad').style.visibility='hidden';$('#f
 function fluClose(){const back=F&&F.from==='stadium';if(F)F.run=false;F=null;$('#flu').classList.remove('on');if(back){openStadium();return;}busy=false;$('#hud').classList.add('on');}
 $('#fluGo').addEventListener('click',()=>{if(F&&!F.run)fluGo();});
 $('#fluQuit').addEventListener('click',fluClose);
-addEventListener('keydown',e=>{if(!F||!F.run||document.body.classList.contains('bgr-open'))return;
+addEventListener('keydown',e=>{if(!F||!F.run||document.body.classList.contains('bgr-open')||document.body.classList.contains('pk-open'))return;
   if(!SKILLS[F.skill].pad){const k=/^[0-9]$/.test(e.key)?e.key:e.key==='Enter'?'ok':e.key==='Backspace'?'del':(e.key==='Tab'||e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft')?'tab':null;if(k){e.preventDefault();e.stopPropagation();fluKey(k);}return;}
   if(/^[0-9]$/.test(e.key)){e.preventDefault();e.stopPropagation();clearTimeout(F.kt);const hi=SKILLS[F.skill].pad[1];F.buf+=e.key;let n=+F.buf;
     if(n>hi){F.buf=e.key;n=+e.key;}const b=$('#fluQ .box');if(b)b.textContent=F.buf;
@@ -3050,6 +3051,7 @@ function openTablet(a){setAreaColor(a);const ws=worldsOf(a)||[],list=$('#tbList'
   const ns=activeNotes().filter(n=>ws.some(w=>w.skill===n.skill)).slice(0,3);
   if(ns.length){const d=document.createElement('div');d.className='tbw';d.style.borderColor='#d9a020';d.style.background='#fff8e0';
     d.innerHTML='<div class="tn"><span>📒 チャレンジ ノート</span><small>日を あけて じぶんで できると「こえた！」</small></div>';
+    if(/^https?:$/.test(location.protocol)){const pb=document.createElement('button');pb.type='button';pb.className='smallbtn';pb.id='tbPrint';pb.textContent='🖨 プリント';pb.style.cssText='margin-left:auto;font-size:16px;min-height:44px';pb.addEventListener('click',()=>printNotes());d.querySelector('.tn').appendChild(pb);}
     ns.forEach(n=>{const r=document.createElement('div');r.className='tbrow';r.style.alignItems='center';
       r.innerHTML=`<span style="flex:1;font-size:17px;color:#7a5000">${ERR_NOTE[n.tag]?`<b>${SKILLS[n.skill].name}</b>：`:''}${noteLabel(n)}　<small>（${Rv.whenText((S.mem||{})[memKey(n.skill,n.tag)])||'きょう ふくしゅう'}）</small></span>`;
       const b=document.createElement('button');b.type='button';b.textContent='れんしゅう';b.style.borderColor='#d9a020';b.addEventListener('click',()=>{closeTablet();noteLesson(n);});r.appendChild(b);d.appendChild(r);});
@@ -3259,7 +3261,7 @@ function amGo(){const d=AM.nodes[AM.sel];if(!d)return;if(d.sp==='gate'||d.sp==='
 function amLeave(){const a=AM.a,F=$('#fade');if(map&&map.hub){F.style.transition='none';F.style.opacity=1;void F.offsetWidth;F.style.transition='';}closeAreaMap();if(map&&map.hub)goTo({to:'island',...AREAS[a].back});}
 function closeAreaMap(){$('#amap').classList.remove('on');busy=false;$('#hud').classList.add('on');}
 $('#amHub').style.display='none';$('#amQuit').addEventListener('click',amLeave);$('#amPrev').addEventListener('click',()=>openAreaMap(AM.a,AM.pg-1));$('#amNext').addEventListener('click',()=>openAreaMap(AM.a,AM.pg+1));$('#amNote').addEventListener('click',()=>{const a=AM.a;closeAreaMap();openTablet(a);});$('#amRoad').addEventListener('click',()=>{closeAreaMap();openRoad();});
-addEventListener('keydown',e=>{if(!$('#amap').classList.contains('on')||document.body.classList.contains('bgr-open'))return;const k=e.key;
+addEventListener('keydown',e=>{if(!$('#amap').classList.contains('on')||document.body.classList.contains('bgr-open')||document.body.classList.contains('pk-open'))return;const k=e.key;
   if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();if(AM.sel>=AM.nodes.length-1&&AM.pg<AM.pages-1){openAreaMap(AM.a,AM.pg+1);AM.sel=0;drawAreaMap();}else{AM.sel=Math.min(AM.nodes.length-1,AM.sel+1);drawAreaMap();}}
   else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();if(AM.sel<=0&&AM.pg>0){openAreaMap(AM.a,AM.pg-1);AM.sel=AM.nodes.length-1;drawAreaMap();}else{AM.sel=Math.max(0,AM.sel-1);drawAreaMap();}}
   else if(k==='Enter'||k===' '){e.preventDefault();amGo();}else if(k==='Escape'){amLeave();}},true);
@@ -4767,7 +4769,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.27.0';
+const ISLAND_VERSION='0.28.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4777,7 +4779,142 @@ function findNo(no){const m=String(no).match(/^さ([0-9K])-(\d{3})(?:（(.+)）)
   const out={skill:k,world:SKILLS[k].id,name:SKILLS[k].name};if(m[3]&&SKILLS[k].all){const sv=GRADE;try{if(/\d/.test(m[1]))GRADE=+m[1];let ps=[];for(let t=0;t<40&&!ps.length;t++)ps=SKILLS[k].all().filter(p=>noTag(p.key)===m[3]);out.problems=ps;}finally{GRADE=sv;}}return out;}
 $('#qBug').onclick=e=>{e.currentTarget.blur();const i=bugInfo();if(i&&canReport())Island.askReport(i);};
 $('#nzBug').onclick=e=>{e.currentTarget.blur();if(!canReport()||!NZ)return;Island.askReport({no:$('#nzNo').textContent.replace('もんだい ',''),id:'nazo/'+NZ.n,kind:'nazo',answer:'',version:ISLAND_VERSION});};
-window.__sq={bugInfo,Island,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+/* ===== 類題と 紙の プリント（共通仕様書 14-12・案。v0.28.0：まず 計算） =====
+   similar(ノートの かぎ「技能:タグ」, n) → quiz-kit の 形の 問題 n こ（数を かえた 類題。答えと かいせつは 数から 計算）。
+   式の 問題（「A ＋ B ＝ □」など、□が 式の おわり）だけ。答えは 有理数で 計算し、島の 答え（p.ans）と 合う ものだけ 使う。 */
+const RQ=(()=>{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  const F=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};};
+  const fromDec=s=>{const [i,f='']=String(s).split('.');const d=10**f.length;return F(+(i+f)*(i.startsWith('-')?1:1),d);};
+  const add=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>F(a.n*b.n,a.d*b.d),div=(a,b)=>F(a.n*b.d,a.d*b.n);
+  const eq=(a,b)=>a.n===b.n&&a.d===b.d;
+  const isInt=x=>x.d===1,isDecF=x=>{let d=x.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1;};
+  const decStr=x=>{const v=x.n/x.d;return String(+v.toFixed(8));};
+  const frText=x=>{if(x.d===1)return String(x.n);const w=Math.floor(x.n/x.d),r=x.n-w*x.d;return w?`${w}と ${x.d}分の${r}`:`${x.d}分の${x.n}`;};
+  const imText=x=>x.d===1?String(x.n):`${x.d}分の${x.n}`; // 仮分数の まま
+  /* 式の html → トークン。数は {v:分数, t:'int'|'dec'|'fr'|'mix', s:もとの 文字}。□が 式の おわりで なければ null */
+  function tokens(html){
+    let s=String(html).replace(/<span class="frw">(\d+)<\/span><span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,' 〔$1_$2/$3〕 ')
+      .replace(/<span class="fr"><span>(\d+)<\/span><span>(\d+)<\/span><\/span>/g,' 〔$1/$2〕 ');
+    const m=s.match(/^(.*)＝\s*<span class="box"><\/span>\s*$/);if(!m)return null;s=m[1];
+    if(/[<>]/.test(s))return null;
+    const out=[];const re=/\s*(〔(\d+)_(\d+)\/(\d+)〕|〔(\d+)\/(\d+)〕|(\d+\.\d+)|(\d+)|[＋－×÷（）()])\s*/gy;let r,pos=0;
+    while(pos<s.length){re.lastIndex=pos;r=re.exec(s);if(!r){if(/^\s*$/.test(s.slice(pos)))break;return null;}pos=re.lastIndex;
+      if(r[2])out.push({v:F(+r[2]*+r[4]+ +r[3],+r[4]),raw:{n:+r[2]*+r[4]+ +r[3],d:+r[4]},t:'mix',s:`${r[2]}と ${r[4]}分の${r[3]}`,w:+r[2]});
+      else if(r[5])out.push({v:F(+r[5],+r[6]),raw:{n:+r[5],d:+r[6]},t:'fr',s:`${r[6]}分の${r[5]}`});
+      else if(r[7]){const v=fromDec(r[7]);out.push({v,raw:v,t:'dec',s:r[7]});}
+      else if(r[8])out.push({v:F(+r[8]),raw:{n:+r[8],d:1},t:'int',s:r[8]});
+      else out.push({op:r[1].replace('（','(').replace('）',')')});}
+    return out.length?out:null;}
+  /* 計算の じゅん（（ ）、×÷、＋－）。steps に「A × B ＝ C」を ためる */
+  function evaluate(tk){let i=0;const steps=[];
+    const show=x=>x.t?x.s:(x.v.d===1?String(x.v.n):(x.kind==='dec'?decStr(x.v):imText(x.v)));
+    const kindOf=(a,b)=>(a.t==='fr'||a.t==='mix'||a.kind==='fr'||b.t==='fr'||b.t==='mix'||b.kind==='fr')?'fr':((a.t==='dec'||a.kind==='dec'||b.t==='dec'||b.kind==='dec')?'dec':'int');
+    const bin=(a,o,b)=>{if(o==='÷'&&b.v.n===0)throw 0;const v=o==='＋'?add(a.v,b.v):o==='－'?sub(a.v,b.v):o==='×'?mul(a.v,b.v):div(a.v,b.v);const r={v,kind:kindOf(a,b)};if(r.kind==='dec'&&!isDecF(v))r.kind='fr';
+      steps.push({a,o,b,r,txt:`${show(a)}${o}${show(b)}＝${show(r)}`});return r;};
+    const prim=()=>{const t=tk[i++];if(!t)throw 0;if(t.op==='('){const v=expr();if(!tk[i]||tk[i].op!==')')throw 0;i++;return v;}if(t.op)throw 0;return t;};
+    const term=()=>{let a=prim();while(tk[i]&&(tk[i].op==='×'||tk[i].op==='÷')){const o=tk[i++].op;a=bin(a,o,prim());}return a;};
+    const expr=()=>{let a=term();while(tk[i]&&(tk[i].op==='＋'||tk[i].op==='－')){const o=tk[i++].op;a=bin(a,o,term());}return a;};
+    try{const v=expr();if(i!==tk.length||!steps.length)return null;return {v:v.v,steps,paren:tk.some(t=>t.op==='(')};}catch(e){return null;}}
+  /* 島の 答え → 分数（あまりは {q,r}） */
+  function ansOf(a){a=String(a).trim();let m;
+    if((m=a.match(/^(\d+(?:\.\d+)?)\s*(?:r|あまり)\s*(\d+(?:\.\d+)?)$/)))return {rem:[m[1],m[2]]};
+    if((m=a.match(/^(\d+)_(\d+)\/(\d+)$/)))return {v:F(+m[1]*+m[3]+ +m[2],+m[3]),mixed:true};
+    if((m=a.match(/^(\d+)\/(\d+)$/)))return {v:F(+m[1],+m[2]),frac:true};
+    if(/^-?\d+(\.\d+)?$/.test(a))return {v:fromDec(a)};return null;}
+  const PL=['一','十','百','千','一万','十万'];
+  /* 整数の たし算・ひき算（ひっ算の じゅん） */
+  function colAdd(A,B){const a=String(A).split('').reverse(),b=String(B).split('').reverse(),L=Math.max(a.length,b.length);let c=0;const s=[];
+    for(let k=0;k<L;k++){const x=+(a[k]||0),y=+(b[k]||0),t=x+y+c;const parts=[x,y].filter((v,j)=>j===0?k<a.length:k<b.length);if(c)parts.push(c);
+      s.push(parts.length<2?`${PL[k]||''}の位は そのまま ${t}`:`${PL[k]||''}の位：${parts.join('＋')}＝${t}${t>=10&&k<L-1?`。${PL[k+1]}の位に 1 くり上げる`:''}`);c=t>=10&&k<L-1?1:0;}
+    return s.join('。');}
+  function colSub(A,B){const a=String(A).split('').reverse().map(Number),b=String(B).split('').reverse().map(Number);const s=[];let bin=0;
+    for(let k=0;k<a.length;k++){const x=a[k]-bin,y=b[k]||0;if(x<0)return null; // 0から くり下げる（れんぞくの くり下がり）は ここでは かかない
+      const pre=bin?`（1 くり下げたので ${x}）`:'';bin=0;const X=pre+x;
+      if(k>=b.length){if(k===a.length-1&&x===0)break;s.push(`${PL[k]}の位：${X}`);continue;}
+      if(x<y){s.push(`${PL[k]}の位：${X}から ${y}は ひけないので、${PL[k+1]}の位から 1 くり下げて ${x+10}－${y}＝${x+10-y}`);bin=1;}
+      else s.push(`${PL[k]}の位：${X}－${y}＝${x-y}`);}
+    return s.join('。');}
+  const decimals=s=>(String(s).split('.')[1]||'').length;
+  /* かいせつ（その 数に 合わせて） */
+  function explain(e,ans){const st=e.steps;const A=st[0].a,B=st[0].b,o=st[0].o;const res=ans.rem?`${ans.rem[0]} あまり ${ans.rem[1]}`:ans.mixed?frText(e.v):(e.v.d===1?String(e.v.n):(!isDecF(e.v)||st.some(x=>x.r.kind==='fr')||ans.frac)?imText(e.v):decStr(e.v));
+    if(st.length>1){const md=st.some(x=>x.o==='×'||x.o==='÷'),pm=st.some(x=>x.o==='＋'||x.o==='－');const how=e.paren?((md&&pm)?'（ ）の 中を 先に、つぎに ×・÷を 計算する。':'（ ）の 中を 先に 計算する。'):(md&&pm)?'×・÷を 先に 計算する。':'左から じゅんに 計算する。';
+      return `${how}${st.map(x=>x.txt).join('、')}。こたえは ${res}。`;}
+    const ty=(A.t==='fr'||A.t==='mix'||B.t==='fr'||B.t==='mix')?'fr':(A.t==='dec'||B.t==='dec')?'dec':'int';
+    const a=A.v,b=B.v,an=a.n,bn=b.n;
+    if(ans.rem){const [q,r]=ans.rem;return `${A.s}÷${B.s}＝${q} あまり ${r}。あまりは わる数の ${B.s}より 小さく なる。たしかめ：${B.s}×${q}＋${r}＝${A.s}`+(ty==='dec'?'。あまりの 小数点は、わられる数の 小数点に そろえる。':'。');}
+    if(ty==='int'&&e.v.d!==1&&o==='÷')return `${an}÷${bn}の 商は 分数で あらわすと、${bn}分の${an}。こたえは ${res}。`;
+    if(ty==='int'){const C=e.v.n;
+      const tz=x=>(String(x).match(/0+$/)||[''])[0].length;
+      if((o==='＋'||o==='－')&&an>=10&&bn>=10&&Math.min(tz(an),tz(bn))>=1){const z=Math.min(tz(an),tz(bn)),u=10**z;return `${u}の まとまりで 考える。${an/u}${o}${bn/u}＝${C/u}。${u}が ${C/u}こで ${C}。`;}
+      if(o==='＋'&&C<=20&&!(an<10&&bn<10&&C>10))return `${an}と ${bn}で ${C}。`;
+      if(o==='－'&&an<=20&&!(an>10&&bn<10&&an%10<bn))return `${an}から ${bn}を とると ${C}。`;
+      if(o==='＋'){if(an<10&&bn<10&&C>10){const big=Math.max(an,bn),sm=Math.min(an,bn);return `${big}は あと ${10-big}で 10。${sm}を ${10-big}と ${sm-(10-big)}に 分けて、10と ${sm-(10-big)}で ${C}。`;}
+        if(an<10&&bn<10)return `${an}と ${bn}で ${C}。`;return `${colAdd(an,bn)}。こたえは ${C}。`;}
+      if(o==='－'){if(an>10&&an<20&&bn<10&&an%10<bn){return `${an}を 10と ${an-10}に 分ける。10－${bn}＝${10-bn}、${10-bn}と ${an-10}で ${C}。`;}
+        if(an<=10)return `${an}から ${bn}を とると ${C}。`;const cs=colSub(an,bn);return cs?`${cs}。こたえは ${C}。`:`ひっ算で、一の位から じゅんに 計算する。くり下がりに 気を つける。こたえは ${C}。たしかめ：${C}＋${bn}＝${an}。`;}
+      if(o==='×'){if(an<10&&bn<10)return `${an}の だんの 九九。${an}×${bn}＝${C}。`;
+        const zb=(String(bn).match(/0+$/)||[''])[0].length,za=(String(an).match(/0+$/)||[''])[0].length;
+        if(zb&&bn/10**zb<10&&!(za&&an/10**za<10)){const b0=bn/10**zb;return `${an}×${b0}＝${an*b0}。${bn}は ${b0}の ${10**zb}ばいなので、こたえも ${10**zb}ばいで ${C}。`;}
+        if(za&&an/10**za<10&&bn<10){const a0=an/10**za;return `${a0}×${bn}＝${a0*bn}。${an}は ${a0}の ${10**za}ばいなので、こたえも ${10**za}ばいで ${C}。`;}
+        if(bn<10){const ds=String(an).split('').map((d,k,arr)=>+d*10**(arr.length-1-k)).filter(v=>v);return `${ds.map(v=>`${v}×${bn}＝${v*bn}`).join('、')}。あわせて ${C}。`;}
+        if(za+zb&&an>=10&&bn>=10){const a0=an/10**za,b0=bn/10**zb;return `おわりの 0を とって ${a0}×${b0}＝${a0*b0}。とった 0を あわせて ${za+zb}こ つけて ${C}。`;}
+        const ds=String(bn).split('').map((d,k,arr)=>+d*10**(arr.length-1-k)).filter(v=>v).reverse();
+        return `${ds.map(v=>`${an}×${v}＝${an*v}`).join('、')}。あわせて ${C}。`;}
+      if(o==='÷'){if(bn<10&&C<10)return `${bn}の だんの 九九で、${bn}×${C}＝${an}。だから ${C}。`;
+        const za=(String(an).match(/0+$/)||[''])[0].length,zb=(String(bn).match(/0+$/)||[''])[0].length,z=Math.min(za,zb);
+        if(z)return `わられる数と わる数を どちらも ${10**z}で わって、${an/10**z}÷${bn/10**z}と 考える。こたえは ${C}。たしかめ：${bn}×${C}＝${an}。`;
+        return `${an}÷${bn}＝${C}。たしかめ：${bn}×${C}＝${an}。`;}}
+    if(ty==='dec'){const C=res;
+      if(o==='＋'||o==='－')return `小数点の 位を そろえて、整数と 同じように 計算する。${A.s}${o}${B.s}＝${C}。`;
+      if(o==='×'){const da=decimals(A.s),db=decimals(B.s),ia=Math.round(a.n/a.d*10**da),ib=Math.round(b.n/b.d*10**db);
+        return `小数点が ない ものと して ${ia}×${ib}＝${ia*ib}。小数点の 右の けたは あわせて ${da+db}けたなので、${C}。`;}
+      if(o==='÷'){const db=decimals(B.s);if(db){const k=10**db;return `わる数を 整数に するため、わられる数も わる数も ${k}ばいして ${decStr(mul(a,F(k)))}÷${decStr(mul(b,F(k)))}と 考える。こたえは ${C}。たしかめ：${B.s}×${C}＝${A.s}。`;}
+        return `${A.s}÷${B.s}＝${C}。たしかめ：${B.s}×${C}＝${A.s}。`;}}
+    if(ty==='fr'){const C=res;const ra=A.raw,rb=B.raw,fx=r=>`${r.d}分の${r.n}`;
+      const pre=[A,B].filter(x=>x.t==='mix'||x.t==='dec'||(x.t==='int'&&(o==='＋'||o==='－'))).map(x=>x.t==='mix'?`${x.s}は ${fx(x.raw)}`:x.t==='dec'?`${x.s}は ${imText(x.raw)}`:null).filter(Boolean);
+      const pp=pre.length?`${[[A,B].some(x=>x.t==='mix')?'帯分数は 仮分数に':'',[A,B].some(x=>x.t==='dec')?'小数は 分数に':''].filter(Boolean).join('、')} なおす（${pre.join('、')}）。`:'';
+      const xa=A.t==='dec'?A.v:ra,xb=B.t==='dec'?B.v:rb;
+      if(o==='＋'||o==='－'){if(xa.d===xb.d){const z=o==='＋'?xa.n+xb.n:xa.n-xb.n,g=gcd(z,xa.d);return `${pp}分母は そのまま、分子を 計算する。${xa.n}${o}${xb.n}＝${z}${g>1?`。約分して ${imText(F(z,xa.d))}`:''}。こたえは ${C}。`;}
+        const L=xa.d*xb.d/gcd(xa.d,xb.d),x=xa.n*(L/xa.d),y=xb.n*(L/xb.d),z=o==='＋'?x+y:x-y;const g=gcd(z,L);
+        return `${pp}分母を ${L}に そろえる（通分）。${L}分の${x} ${o} ${L}分の${y}＝${L}分の${z}${g>1?`。約分して ${imText(F(z,L))}`:''}。こたえは ${C}。`;}
+      if(o==='×'){const n=xa.n*xb.n,d=xa.d*xb.d,g=gcd(n,d);return `${pp}分母どうし、分子どうしを かける。${imText(xa)}×${imText(xb)}＝${d}分の${n}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}
+      if(o==='÷'){const n=xa.n*xb.d,d=xa.d*xb.n,g=gcd(n,d);return `${pp}わる数の 分母と 分子を 入れかえて かける。${imText(xa)}×${xb.n===1?String(xb.d):`${xb.n}分の${xb.d}`}＝${d}分の${n}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}}
+    return null;}
+  /* 島の 問題 → 類題の 材料（式・答え・かいせつ）。だめなら null */
+  function build(p){if(!p||!p.html||p.qk)return null;const tk=tokens(p.html);if(!tk)return null;const e=evaluate(tk);if(!e)return null;const ans=ansOf(p.ans);if(!ans)return null;
+    if(ans.rem){if(e.steps.length!==1||e.steps[0].o!=='÷')return null;const A=e.steps[0].a.v,B=e.steps[0].b.v,q=fromDec(ans.rem[0]),r=fromDec(ans.rem[1]);if(!eq(add(mul(B,q),r),A))return null;}
+    else if(!eq(e.v,ans.v))return null;
+    const ex=explain(e,ans);if(!ex)return null;
+    const paper=ans.rem?null:ans.mixed?frText(e.v):ans.frac?imText(e.v):String(p.ans);
+    return {ex,rem:ans.rem||null,paper};}
+  return {tokens,evaluate,ansOf,explain,build,frText,imText};
+})();
+
+/* 島の 問題 → quiz-kit の 形（紙の プリント用）。式の 問題だけ。だめなら null */
+function toPaper(p){const r=RQ.build(p);if(!r)return null;const h=String(p.html).replace(/\s*<span class="box"><\/span>\s*$/,'');
+  const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),kind:'number',prompt:'',media:{html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`},explain:qkT(r.ex,GRADE)};
+  if(r.rem){q.form='remainder';q.answer=r.rem;}else{q.answer=[String(p.ans)];q.paperAnswer=qkT(r.paper,GRADE);}return q;}
+/* similar('技能:タグ', n)：その 苦手の 類題（数を かえた 問題）を n こ。quiz-kit の 形 */
+function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
+  if(!SKILLS[skill])return [];const used=new Set(),out=[];
+  for(let t=0;out.length<n&&t<n*8;t++){const p=pickForTag(skill,tg,used);if(!p)break;used.add(p.key);const q=toPaper({...p,skill});if(q)out.push(q);}
+  return out;}
+/* 紙では 式の よこに こたえらんを おく（1ページに 10もん ほど 入る）。紙だけの 形なので similar() の 問題は かえない */
+function paperInline(q){const fr=/分の/.test(String(q.paperAnswer||'')),box=c=>`<span class="pk-box${c}"></span>`;
+  const bx=q.form==='remainder'?`${box('')} あまり ${box('')}`:box(fr?' rq-fr':'');
+  return {...q,kind:'fill',text:'',blanks:[{answer:q.form==='remainder'?q.answer.join(' あまり '):String(q.answer[0])}],media:{html:q.media.html.replace(/<\/div>$/,` ${bx}</div>`)},
+    paperAnswer:q.form==='remainder'?`${q.answer[0]} あまり ${q.answer[1]}`:q.paperAnswer};}
+/* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
+async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
+  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.1.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
+  const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
+  for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
+  if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（けいさんから じゅんびちゅう）');return;}
+  const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
+  PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs.map(paperInline)});
+  const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
+window.__sq={bugInfo,Island,RQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
