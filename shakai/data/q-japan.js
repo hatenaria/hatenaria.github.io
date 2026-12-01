@@ -66,7 +66,7 @@ export const TAGS = {
   'sh.ken.ichi': { label: '都道府県の 位置', ruby: '{都道府県|とどうふけん}の {位置|いち}', grade: 4 },
   'sh.ken.na': { label: '都道府県の 名前', ruby: '{都道府県|とどうふけん}の {名前|なまえ}', grade: 4 },
   'sh.ken.chosho': { label: '県ちょう所ざい地', ruby: '{県庁所在地|けんちょうしょざいち}', grade: 4 },
-  'sh.ken.chiho': { label: '8つの 地方', ruby: '8つの {地方|ちほう}', grade: 4 },
+  'sh.ken.chiho': { label: '7つの 地方', ruby: '7つの {地方|ちほう}', grade: 4 },
 };
 
 /**
@@ -130,10 +130,13 @@ export function makeQuestion(tag, o) {
     const pool2 = PREFS.filter((x) => x.region !== '北海道' && !o.avoid?.has(x.id + 'r'));
     const q = pick(pool2, rnd); o.avoid?.add(q.id + 'r');
     const md = { html: `<div class="sh-map">${mapSvg({ red: q.id })}</div>` };
-    const opts = REGIONS.map((r) => r[0]);
+    // 教科書（東京書籍4年）の 地方の 分け方は 7つ（中国・四国地方を 1つに する）
+    const r7 = (r) => (r === '中国' || r === '四国' ? '中国・四国' : r);
+    const opts = [...new Set(REGIONS.map((r) => r7(r[0])))];
+    const name7 = (r) => (r === '中国・四国' ? R('中国・四国地方', 'ちゅうごく・しこくちほう') : regName(R, r));
     const c = [(330 + 760) / 2, 330]; // 本州の まん中あたり
     return { tag, ref: q.id, retry: false, id: `sh4-chiho-${q.id}`, kind: 'choice', prompt: '{赤|あか}い ところは、どの {地方|ちほう}かな？', media: md,
-      options: opts.map((r) => regName(R, r)), answer: opts.indexOf(q.region), noNumbers: false,
+      options: opts.map(name7), answer: opts.indexOf(r7(q.region)), noNumbers: false,
       hints: [`{日本|にっぽん}の ${dirR(dirWord(q.cx - c[0], q.cy - c[1]))}の ほうに あるね。`, `${prefName(R, q)}だよ。`] };
   }
   throw new Error('しらない タグ ' + tag);

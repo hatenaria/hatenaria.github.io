@@ -2,7 +2,7 @@
 // ・六つの大陸と三つの海洋（P.8〜9）　・緯度と経度（P.9「ことば」）
 // ・日本の東西南北のはし・国土の広がり（P.12〜13）　・日本の領土（P.14〜15）
 // 事実は 教科書の 記述に あわせる。領土の 問題は 教科書の 表し方の まま、場所と 名前だけを 聞く。
-import { WORLD, LAND } from './world-data.js';
+import { WORLD, LAND, COUNTRIES } from './world-data.js';
 
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -14,6 +14,7 @@ export const TAGS = {
   'sh.ido': { label: '緯度と 経度', ruby: '{緯度|いど}と {経度|けいど}', grade: 5 },
   'sh.nihon.ichi': { label: '日本の 位置と はしの 島', ruby: '{日本|にっぽん}の {位置|いち}と はしの {島|しま}', grade: 5 },
   'sh.ryodo': { label: '日本の 領土', ruby: '{日本|にっぽん}の {領土|りょうど}', grade: 5 },
+  'sh.kuni': { label: '世界の 主な 国', ruby: '{世界|せかい}の {主|おも}な {国|くに}', grade: 5 },
 };
 
 // ---------- 地図 ----------
@@ -65,6 +66,56 @@ const HASHI = [
   { d: '東', name: '南鳥島', ruby: '{南鳥島|みなみとりしま}', pref: '{東京都|とうきょうと}', ll: '{東経|とうけい}153{度|ど}59{分|ふん}' },
   { d: '西', name: '与那国島', ruby: '{与那国島|よなぐにじま}', pref: '{沖縄県|おきなわけん}', ll: '{東経|とうけい}122{度|ど}56{分|ふん}' },
 ];
+
+// ---------- 世界の 主な 国（教科書 P.10〜11「世界の 主な 国々と 日本」の 地図に 出る 国） ----------
+// where：どこに ある 国か（大陸と 海で 言う。州の 名前は 中学校で 学ぶので 使わない）
+export const KUNI = [
+  { id: 'CHN', name: '中華人民共和国（中国）', ruby: '{中華人民共和国|ちゅうかじんみんきょうわこく}（{中国|ちゅうごく}）', where: 'ユーラシア{大陸|たいりく}の {東|ひがし}に ある、{日本|にっぽん}の {近|ちか}くの {大|おお}きな {国|くに}' },
+  { id: 'KOR', name: '大韓民国（韓国）', ruby: '{大韓民国|だいかんみんこく}（{韓国|かんこく}）', where: 'ユーラシア{大陸|たいりく}の {東|ひがし}の はしに ある、{日本|にっぽん}に いちばん {近|ちか}い {国|くに}の 1つ' },
+  { id: 'RUS', name: 'ロシア連邦（ロシア）', ruby: 'ロシア{連邦|れんぽう}（ロシア）', where: 'ユーラシア{大陸|たいりく}の {北|きた}に {広|ひろ}がる、{世界|せかい}で いちばん {面積|めんせき}の {大|おお}きな {国|くに}' },
+  { id: 'IND', name: 'インド', ruby: 'インド', where: 'ユーラシア{大陸|たいりく}の {南|みなみ}に つき{出|で}た、インド{洋|よう}に {面|めん}した {国|くに}' },
+  { id: 'THA', name: 'タイ', ruby: 'タイ', where: 'ユーラシア{大陸|たいりく}の {南東|なんとう}に ある {国|くに}' },
+  { id: 'PHL', name: 'フィリピン', ruby: 'フィリピン', where: '{日本|にっぽん}の {南|みなみ}の {海|うみ}に ある、たくさんの {島|しま}の {国|くに}' },
+  { id: 'SAU', name: 'サウジアラビア', ruby: 'サウジアラビア', where: 'ユーラシア{大陸|たいりく}の {西|にし}の ほう、アフリカ{大陸|たいりく}の となりに ある {国|くに}' },
+  { id: 'TUR', name: 'トルコ', ruby: 'トルコ', where: 'ユーラシア{大陸|たいりく}の {西|にし}の ほうに ある {国|くに}' },
+  { id: 'GBR', name: 'イギリス', ruby: 'イギリス', where: 'ユーラシア{大陸|たいりく}の {西|にし}の {海|うみ}に ある {島国|しまぐに}' },
+  { id: 'FRA', name: 'フランス', ruby: 'フランス', where: 'ユーラシア{大陸|たいりく}の {西|にし}の はしに ある {国|くに}' },
+  { id: 'DEU', name: 'ドイツ', ruby: 'ドイツ', where: 'ユーラシア{大陸|たいりく}の {西|にし}の ほうに ある {国|くに}' },
+  { id: 'EGY', name: 'エジプト', ruby: 'エジプト', where: 'アフリカ{大陸|たいりく}の {北東|ほくとう}の はしに ある {国|くに}' },
+  { id: 'ZAF', name: '南アフリカ共和国', ruby: '{南|みなみ}アフリカ{共和国|きょうわこく}', where: 'アフリカ{大陸|たいりく}の {南|みなみ}の はしに ある {国|くに}' },
+  { id: 'USA', name: 'アメリカ合衆国（アメリカ）', ruby: 'アメリカ{合衆国|がっしゅうこく}（アメリカ）', where: '{北|きた}アメリカ{大陸|たいりく}に ある、{太平洋|たいへいよう}を はさんで {日本|にっぽん}の {東|ひがし}に ある {国|くに}' },
+  { id: 'CAN', name: 'カナダ', ruby: 'カナダ', where: '{北|きた}アメリカ{大陸|たいりく}の {北|きた}に {広|ひろ}がる {国|くに}' },
+  { id: 'BRA', name: 'ブラジル', ruby: 'ブラジル', where: '{南|みなみ}アメリカ{大陸|たいりく}で いちばん {大|おお}きな {国|くに}' },
+  { id: 'AUS', name: 'オーストラリア', ruby: 'オーストラリア', where: 'オーストラリア{大陸|たいりく}が まるごと 1つの {国|くに}' },
+  { id: 'NZL', name: 'ニュージーランド', ruby: 'ニュージーランド', where: 'オーストラリア{大陸|たいりく}の {南東|なんとう}の {海|うみ}に ある {島国|しまぐに}' },
+];
+const kc = (k) => COUNTRIES[k.id];
+const dist = (a, b) => Math.hypot(kc(a).c[0] - kc(b).c[0], kc(a).c[1] - kc(b).c[1]);
+/** 国の 地図。vb：見る はんい、red：赤く する 国、tap：タップ できる 国 */
+function kuniSvg({ vb, red = null, tap = [] }) {
+  const sw = vb[2] / 500; // 線の 太さを 見る はんいに あわせる
+  // 日本は 赤く しない（「赤い 国は？」と まぎれないように）。少し こい 色で 見分けられる ように する
+  let g = `<rect x="-50" y="-50" width="${W + 100}" height="${H + 100}" fill="#cfe7f4"/>`;
+  for (const k of ['other', ...CONT.map((c) => c.id), 'japan']) g += `<path d="${LAND[k]}" fill="${k === 'japan' ? '#c9c1aa' : '#e2dccb'}" stroke="#9a937f" stroke-width="${sw * 0.8}" fill-rule="evenodd"/>`;
+  for (const k of KUNI) {
+    const c = kc(k), isTap = tap.includes(k), isRed = red === k;
+    if (!isTap && !isRed) continue;
+    const small = c.area < 140;
+    const ring = small ? `<circle cx="${c.c[0]}" cy="${c.c[1]}" r="${sw * 14}" fill="${isRed ? 'rgba(224,69,58,.18)' : 'rgba(255,255,255,.01)'}" stroke="${isRed ? '#e0453a' : '#8a6f2a'}" stroke-width="${sw * 1.6}" stroke-dasharray="${isRed ? '' : sw * 4}"/>` : '';
+    const body = `<path d="${c.d}" fill="${isRed ? '#e0453a' : '#f6d77a'}" stroke="#6d5a2a" stroke-width="${sw * 1.1}" fill-rule="evenodd"/>${ring}`;
+    g += isTap ? `<g id="k-${k.id}" data-area="${k.name}">${body}</g>` : body;
+  }
+  g += `<text x="${vb[0] + vb[2] * 0.012}" y="${vb[1] + vb[3] * 0.97}" font-size="${sw * 12}" fill="#556" font-family="${FONT}">Natural Earth の データを もとに 作成</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map((v) => v.toFixed(1)).join(' ')}" role="img" aria-label="世界地図">${g}</svg>`;
+}
+/** 国の まわりを 見る はんい（よこ：たて＝2：1） */
+function viewAround(k, minW) {
+  const [x1, y1, x2, y2] = kc(k).bb;
+  let w = Math.max(minW, (x2 - x1) * 2.2, (y2 - y1) * 4.4); w = Math.min(w, W);
+  const h = w / 2, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
+  return [Math.min(Math.max(cx - w / 2, 0), W - w), Math.min(Math.max(cy - h / 2, 0), H - h), w, h];
+}
+const inView = (k, vb) => { const [x, y] = kc(k).c; return x > vb[0] + 4 && x < vb[0] + vb[2] - 4 && y > vb[1] + 4 && y < vb[1] + vb[3] - 4; };
 
 /** 問題を 1つ つくる（o：{ rnd, avoid, adv }） */
 export function makeQuestion(tag, o) {
@@ -152,6 +203,30 @@ export function makeQuestion(tag, o) {
     const pool = items.map((f, i) => i).filter((i) => !o.avoid?.has('ry' + i));
     const i = pick(pool.length ? pool : items.map((f, k) => k), rnd); o.avoid?.add('ry' + i);
     return { tag, retry: false, hints: ['{教科書|きょうかしょ}の「{日本|にっぽん}の {領土|りょうど}」の ページを {思|おも}い{出|だ}そう。'], ...items[i]() };
+  }
+  if (tag === 'sh.kuni') {
+    const avail = KUNI.filter((k) => !o.avoid?.has(k.id));
+    const k = pick(avail.length ? avail : KUNI, rnd); o.avoid?.add(k.id);
+    const hints = [`${k.where}だよ。`];
+    const expl = `${k.ruby}だね。${k.where}だよ。`;
+    if (o.adv || rnd() < 0.5) {
+      // 地図で タップ（まわりの 国も えらべる）
+      const vb = viewAround(k, o.adv ? 520 : 380);
+      let tap = KUNI.filter((x) => inView(x, vb));
+      if (tap.length < 3) tap = [...tap, ...KUNI.filter((x) => !tap.includes(x)).sort((a, b) => dist(a, k) - dist(b, k)).slice(0, 3 - tap.length)];
+      if (!tap.includes(k)) tap.push(k);
+      return { tag, id: `sh5-kuni-${k.id}-t`, kind: 'tap', width: 760, retry: true,
+        prompt: `${k.ruby}は どこかな？ {黄色|きいろ}の {国|くに}から えらんで タップしよう。`, media: null,
+        svg: kuniSvg({ vb, tap }), areas: tap.map((x) => ({ ref: '#k-' + x.id, label: x.ruby })), answer: tap.indexOf(k), hints, expl };
+    }
+    // 赤い 国の 名前を えらぶ（近くの 国を まぜる）
+    const near = KUNI.filter((x) => x !== k).sort((a, b) => dist(a, k) - dist(b, k));
+    const others = shuffle(near.slice(0, 4), rnd).slice(0, 2);
+    others.push(pick(near.filter((x) => !others.includes(x)), rnd));
+    const opts = shuffle([k, ...others], rnd);
+    return { tag, id: `sh5-kuni-${k.id}`, kind: 'choice', retry: true, prompt: '{赤|あか}い {国|くに}は どこかな？',
+      media: { html: `<div class="sh-map wide">${kuniSvg({ vb: viewAround(k, 420), red: k })}</div>` },
+      options: opts.map((x) => x.ruby), answer: opts.indexOf(k), hints, expl };
   }
   throw new Error('しらない タグ ' + tag);
 }

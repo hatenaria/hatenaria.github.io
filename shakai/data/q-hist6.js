@@ -1,6 +1,7 @@
 // しゃかいの しま：6年 れきしの とう（東京書籍 6年 歴史編の 12の 小単元）
 // 1かい＝縄文〜平安（sh6-05〜07）、2かい＝鎌倉〜江戸（sh6-08〜12）、3かい＝明治〜戦後（sh6-13〜16）、屋上＝開いた 時代を まぜた 総まとめ
 import { HIST } from './hist6.js';
+import { SHOIN_PARTS, shoinSvg } from './shoin.js';
 
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -29,6 +30,7 @@ for (const u of Object.keys(UNIT_NAMES).map(Number)) {
     TAGS[`sh.r.${k}.${pad(u)}`] = { label: `${nm}（${UNIT_NAMES[u][0]}）`, ruby: `${k === 'j' ? '{人物|じんぶつ}' : 'できごと'}（${UNIT_NAMES[u][1]}）`, grade: 6, unit: u };
   }
 }
+TAGS['sh.r.shoin'] = { label: '書院造の 部屋', ruby: '{書院造|しょいんづくり}の {部屋|へや}', grade: 6, unit: 9 };
 TAGS['sh.r.junban'] = { label: '時代の 順番', ruby: '{時代|じだい}の {順番|じゅんばん}', grade: 6 };
 /** その 単元の タグ */
 export const tagsOfUnit = (u) => Object.keys(TAGS).filter((t) => TAGS[t].unit === u);
@@ -46,6 +48,20 @@ export function makeQuestion(tag, o) {
     const idx = shuffle(ok.length >= 4 ? ok : ERAS.map((e, i) => i), rnd).slice(0, 4).sort((a, b) => a - b);
     return { tag, id: 'sh6-junban-' + idx.join('-'), kind: 'order', retry: true, prompt: '{時代|じだい}を {古|ふる}い じゅんに ならべよう。',
       items: idx.map((i) => ERAS[i] + '{時代|じだい}'), hints: ['{縄文|じょうもん}→{弥生|やよい}→{古墳|こふん}→{飛鳥|あすか}→{奈良|なら}→{平安|へいあん}→……と {続|つづ}くよ。', '{鎌倉|かまくら}→{室町|むろまち}→{安土桃山|あづちももやま}→{江戸|えど}→{明治|めいじ}→{大正|たいしょう}→{昭和|しょうわ}だよ。'] };
+  }
+  if (tag === 'sh.r.shoin') {
+    // 書院造の 部屋（教科書 P.56）。今の 和室にも 見られる つくり
+    const avail = SHOIN_PARTS.filter((x) => !o.avoid?.has('s' + x.id));
+    const p = pick(avail.length ? avail : SHOIN_PARTS, rnd); o.avoid?.add('s' + p.id);
+    const expl = `${p.ruby}だね。${p.expl}`;
+    if (o.adv || rnd() < 0.5) {
+      return { tag, id: `sh6-shoin-${p.id}-t`, kind: 'tap', width: 600, retry: true,
+        prompt: `{書院造|しょいんづくり}の {部屋|へや}で、${p.ruby}は どこかな？ タップしよう。`, svg: shoinSvg({ tap: true }),
+        areas: SHOIN_PARTS.map((x) => ({ ref: '#s-' + x.id, label: x.ruby })), answer: SHOIN_PARTS.indexOf(p), hints: [p.expl], expl };
+    }
+    const opts = shuffle(SHOIN_PARTS.map((x) => x.ruby), rnd);
+    return { tag, id: `sh6-shoin-${p.id}`, kind: 'choice', retry: true, prompt: '{書院造|しょいんづくり}の {部屋|へや}の、{赤|あか}い わくの ところを {何|なん}と いうかな？',
+      media: { html: `<div class="sh-map">${shoinSvg({ red: p.id })}</div>` }, options: opts, answer: opts.indexOf(p.ruby), hints: [p.expl], expl };
   }
   const m = /^sh\.r\.([jd])\.(\d\d)$/.exec(tag); if (!m) throw new Error('しらない タグ ' + tag);
   const k = m[1], u = +m[2];

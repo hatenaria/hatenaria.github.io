@@ -30,7 +30,7 @@ export const UNITS = [
       { id: 'shakai.g4.u01#2', name: '都道府県の 名前', ruby: '{都道府県|とどうふけん}の {名前|なまえ}', tags: ['sh.ken.na'], form: 'choice' },
       { id: 'shakai.g4.u01#3', name: '都道府県の 名前を 書く', ruby: '{都道府県|とどうふけん}の {名前|なまえ}を {書|か}く', tags: ['sh.ken.na'], form: 'text' },
       { id: 'shakai.g4.u01#4', name: '県庁所在地', ruby: '{県庁所在地|けんちょうしょざいち}', tags: ['sh.ken.chosho'] },
-      { id: 'shakai.g4.u01#5', name: '8つの 地方', ruby: '8つの {地方|ちほう}', tags: ['sh.ken.chiho'] },
+      { id: 'shakai.g4.u01#5', name: '7つの 地方', ruby: '7つの {地方|ちほう}', tags: ['sh.ken.chiho'] },
       { id: 'shakai.g4.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.ken.ichi', 'sh.ken.na', 'sh.ken.chosho', 'sh.ken.chiho'], boss: true },
     ],
   },
@@ -42,7 +42,8 @@ export const UNITS = [
       { id: 'shakai.g5.u01#3', name: '緯度と 経度', ruby: '{緯度|いど}と {経度|けいど}', tags: ['sh.ido'] },
       { id: 'shakai.g5.u01#4', name: '日本の 位置と 広がり', ruby: '{日本|にっぽん}の {位置|いち}と {広|ひろ}がり', tags: ['sh.nihon.ichi'] },
       { id: 'shakai.g5.u01#5', name: '日本の 領土', ruby: '{日本|にっぽん}の {領土|りょうど}', tags: ['sh.ryodo'] },
-      { id: 'shakai.g5.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.tairiku', 'sh.kaiyo', 'sh.ido', 'sh.nihon.ichi', 'sh.ryodo'], boss: true },
+      { id: 'shakai.g5.u01#7', name: '世界の 主な 国', ruby: '{世界|せかい}の {主|おも}な {国|くに}', tags: ['sh.kuni'] },
+      { id: 'shakai.g5.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.tairiku', 'sh.kaiyo', 'sh.ido', 'sh.nihon.ichi', 'sh.ryodo', 'sh.kuni'], boss: true },
     ],
   },
   // 6年 れきしの とう（1かい：u05〜07、2かい：u08〜12、3かい：u13〜16）。政治（u01〜04）と 国際（u17・18）は くらしの 港（あとで）
