@@ -311,7 +311,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.3.3</div>
+  <div id="ver">えいごの しま v0.3.4</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -425,7 +425,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.3',APP_ID='eigo-island';
+const APP_VERSION='0.3.4',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -798,14 +798,19 @@ function localChoice(root,q,opts){root.innerHTML='';const box=h('div',{class:'qk
     b.addEventListener('click',()=>{if(locked)return;pick=i;locked=true;tries++;const ok=[].concat(q.answer).includes(i);b.classList.add(ok?'ok':'ng');
       setTimeout(()=>opts.onAnswer&&opts.onAnswer({id:q.id,tag:q.tag,kind:'choice',correct:ok,score:ok?1:0,value:i,hintsUsed:used,tries,revealed}),300);});
     bs.push(b);wrap.append(b);});
-  box.append(wrap,notes);if(q.no&&opts.showNo!==false)box.append(h('div',{class:'qk-no','data-no':q.no},'もんだい '+q.no));root.append(box);
+  box.append(wrap,notes);
+  if((q.no&&opts.showNo!==false)||opts.report){const nb=h('div',{class:'qk-no','data-no':q.no||''},q.no&&opts.showNo!==false?'もんだい '+q.no:'');
+    if(opts.report)nb.append(' ',h('button',{class:'xbtn',type:'button',style:'min-height:36px;font-size:14px;padding:0 12px',onclick:()=>{const o=q.options[pick<0?-1:pick];opts.report({no:q.no,id:q.id,tag:q.tag,kind:'choice',answerText:o?(o.label||o.alt||String(pick+1)):''});}},'🐞 ほうこく'));box.append(nb);}
+  root.append(box);
   return {question:q,
     hint(){const hs=q.hints||[];if(used>=hs.length)return null;const s=hs[used++];if(opts.showHint!==false)notes.append(h('div',{class:'qk-hint'},h('b',null,'ヒント'+(hs.length>1?used:'')),'　'+s));return s;},
     get hintsLeft(){return Math.max(0,(q.hints||[]).length-used);},
     retry(){locked=false;pick=-1;bs.forEach(b=>b.classList.remove('ok','ng','ans'));},
     reveal(){revealed=true;locked=true;bs.forEach(b=>{if([].concat(q.answer).includes(+b.dataset.i))b.classList.add('ans');});},
     focus(){if(bs[0])bs[0].focus();},destroy(){root.innerHTML='';}};}
-function mountChoice(root,q,opts){opts={theme:'island',showHint:false,...opts};if(KIT&&KIT.mountQuestion){try{return KIT.mountQuestion(root,q,opts);}catch(e){}}return localChoice(root,q,opts);}
+/* 🐞 ほうこく（共通仕様 14-11）：Island.features.report の ときだけ。島の 版も いっしょに おくる */
+const reportFn=()=>(Island.features&&Island.features.report&&Island.askReport)?(info=>Island.askReport({...info,version:APP_VERSION})):undefined;
+function mountChoice(root,q,opts){opts={theme:'island',showHint:false,report:reportFn(),...opts};if(KIT&&KIT.mountQuestion){try{return KIT.mountQuestion(root,q,opts);}catch(e){}}return localChoice(root,q,opts);}
 /**
  * 1もんを こたえさせる（共通仕様 13-1：まちがえたら ヒント（ゆっくり きく）→ もう いちど → それでも まちがえたら こたえ）
  * opt.retry:false … ○×（すき／すきじゃない）など、まちがえたら すぐ こたえを みせる もんだい（13-1 の 例外）
@@ -970,14 +975,15 @@ function bingoSession(u,hw){const N=GRADE<=2||u.words.length<12?3:4;
   const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),hintB=h('button',{class:'btn sub2',type:'button'},'💡 ヒント'),fb=h('div',{class:'fb'}),noEl=h('div',{class:'qk-no'});
   const grid=h('div',{class:'bgrid',style:`grid-template-columns:repeat(${N},1fr)`});
   $('#pBody').append(h('div',{class:'bwrap'},h('div',{class:'bside'},sayB,h('div',{class:'t'},'きこえた ものに',h('br'),'タッチ！'),hintB,fb,noEl),grid));
-  const on=new Set();let ci=0,cur=null,stage=0,miss=0,lock=false;
+  const on=new Set();let ci=0,cur=null,stage=0,miss=0,lock=false,lastTap='';
   const els=cells.map((w,i)=>{const b=h('button',{class:'bc',type:'button','data-w':w},W[w].img?h('img',{src:W[w].img,alt:''}):cardEl({kind:'num',w,dots:false}));b.onclick=()=>tapCell(i,b);grid.append(b);return b;});
   const play=slow=>say(wordSay(cur),{slow,btn:sayB});
   sayB.onclick=()=>{if(cur)play(stage>0);};
   hintB.onclick=()=>{if(!cur||lock)return;stage++;if(stage===1){fb.textContent='ゆっくり きいてみよう';play(true);}else{const i=cells.indexOf(cur);els[i].classList.add('glow');fb.textContent='ひかって いるよ';play(true);}};
-  function nextCall(){if(SESS!==R)return;cur=calls[ci++];const qn=qnoOf('w:'+cur);noEl.textContent=qn?'もんだい '+qn:'';stage=0;miss=0;lock=false;fb.textContent='';els.forEach(e=>e.classList.remove('glow'));setTimeout(()=>{if(SESS===R)play(false);},400);
+  function nextCall(){if(SESS!==R)return;cur=calls[ci++];const qn=qnoOf('w:'+cur);noEl.textContent=qn?'もんだい '+qn:'';
+    const rf=reportFn();if(rf)noEl.append(' ',h('button',{class:'xbtn',type:'button',style:'min-height:36px;font-size:14px;padding:0 12px',onclick:()=>rf({no:qn,id:'w:'+cur,kind:'bingo',answer:lastTap||''})},'🐞 ほうこく'));stage=0;miss=0;lock=false;fb.textContent='';els.forEach(e=>e.classList.remove('glow'));setTimeout(()=>{if(SESS===R)play(false);},400);
     if(document.body.classList.contains('kb'))setTimeout(()=>{const f=els.find((e,i)=>!on.has(i));if(f)f.focus({preventScroll:true});},60);}
-  function tapCell(i,b){if(lock||!cur||on.has(i))return;
+  function tapCell(i,b){if(lock||!cur||on.has(i))return;lastTap=W[cells[i]].en;
     if(cells[i]===cur){lock=true;on.add(i);b.classList.add('on');b.classList.remove('glow');sOk();R.res.push({status:stage>0||miss>0?'hint':'self'});fb.className='fb ok';fb.textContent=W[cur].en.replace(/\.$/,'');
       const ln=bingoLine();if(ln){ln.forEach(k=>els[k].classList.add('line'));setTimeout(()=>finish(),900);}else setTimeout(nextCall,900);}
     else{b.classList.remove('ng');void b.offsetWidth;b.classList.add('ng');sNg();miss++;if(miss>=2){const k=cells.indexOf(cur);els[k].classList.add('glow');}play(false);}}
@@ -1123,7 +1129,8 @@ function moveFocus(root,key){const bs=[...root.querySelectorAll('button')].filte
   let best=null,bd=1e9;for(const b of bs){if(b===a)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy,along=dx*v[0]+dy*v[1];if(along<=4)continue;
     const d=along+Math.abs(dx*v[1]+dy*v[0])*2;if(d<bd){bd=d;best=b;}}
   if(best)best.focus({preventScroll:true});}
-addEventListener('keydown',e=>{document.body.classList.add('kb');
+addEventListener('keydown',e=>{const bc=document.body.classList;if(bc.contains('bgr-open')||bc.contains('lm-open'))return; /* 🐞・学習マップが ひらいて いる あいだは 島は うごかない */
+  document.body.classList.add('kb');
   const top=['#howto','#res','#play','#panel'].map(s=>$(s)).find(x=>x.classList.contains('on'));
   if(top){if(e.key==='Escape'){e.preventDefault();
       if(top.id==='howto')closeHowto();else if(top.id==='res')backToMap();else if(top.id==='panel')closePanel();else $('#pQuit').click();return;}
@@ -1156,7 +1163,7 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
 (async()=>{
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'eigo'});
-  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.5.0',location.href).href);}catch(e){KIT=null;}
+  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.7.1',location.href).href);}catch(e){KIT=null;}
     try{const m=await import(new URL('../common/review.js?v=0.1.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
