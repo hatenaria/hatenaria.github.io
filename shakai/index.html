@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.4.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.4.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -291,7 +291,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.4.0</div>
+  <div id="ver">しゃかいの しま v0.4.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -309,6 +309,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
       <button class="tab on" type="button" data-t="how" role="tab">❓ あそびかた</button>
       <button class="tab" type="button" data-t="rev" role="tab">🔁 きょうの ふくしゅう</button>
       <button class="tab" type="button" data-t="note" role="tab">📒 チャレンジ ノート</button>
+      <button class="tab" type="button" id="aMap">🗺 しゃかいの ちず</button>
     </div>
     <div class="tbody" id="aHow">
       <p class="lft fr">① しまを {歩|ある}いて、エリアの {入口|いりぐち}に {行|い}こう。
@@ -455,7 +456,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.4.0',APP_ID='shakai-island';
+const APP_VERSION='0.4.1',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -649,7 +650,7 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);r
 let lastFocus=null;
 function openModal(id){busy=true;held=null;path=[];lastFocus=document.activeElement;$('#hint').hidden=true;$(id).classList.add('on');tone([392,523],0.15);}
 function openAnnai(){openModal('#annai');const n=window.SH?SH.reviewCount():0;showTab(n?'rev':'how');renderNote();renderRev();setTimeout(()=>$('#aClose').focus(),50);}
-function showTab(t){document.querySelectorAll('#annai .tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#aHow').hidden=t!=='how';$('#aNote').hidden=t!=='note';$('#aRev').hidden=t!=='rev';}
+function showTab(t){document.querySelectorAll('#annai .tab[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#aHow').hidden=t!=='how';$('#aNote').hidden=t!=='note';$('#aRev').hidden=t!=='rev';}
 function renderRev(){if(!window.SH)return;const n=SH.reviewCount();$('#aRevText').textContent=n?`きょう ふくしゅうする ところが ${n}こ あるよ。`:'きょうの ふくしゅうは ないよ。また あした 見てね。';$('#aRevGo').disabled=!n;document.querySelector('#annai .tab[data-t="rev"]').textContent=n?`🔁 きょうの ふくしゅう（${n}）`:'🔁 きょうの ふくしゅう';}
 function renderNote(){if(!window.SH)return;const L=SH.noteList(),box=$('#aNoteList');
   box.innerHTML=L.length?'<p>ノートに のって いる ところ：</p>'+L.map(n=>`<div class="notei">📒 ${n.label}<span class="small">（${n.since}から・${n.when}）</span></div>`).join(''):'<p>ノートは からっぽ。すごい！<br>れんしゅうすると、すこし むずかしい「チャレンジ もんだい」が 出るよ。</p>';
@@ -658,18 +659,19 @@ function backOut(){busy=false;P.dir='down';
   if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}
   if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 function closeAnnai(){$('#annai').classList.remove('on');backOut();}
-function closeTop(){const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
+function closeTop(){if(document.querySelector('.lm'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
   if(m.id==='annai')closeAnnai();else if(m.id==='area'){m.classList.remove('on');backOut();}
   else if(m.id==='lesson')$('#lQuit').click();else if(m.id==='result')$('#rBack').click();else if(m.id==='howto')$('#hClose').click();}
-document.querySelectorAll('#annai .tab').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);if(b.dataset.t==='note')renderNote();if(b.dataset.t==='rev')renderRev();}));
+document.querySelectorAll('#annai .tab[data-t]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);if(b.dataset.t==='note')renderNote();if(b.dataset.t==='rev')renderRev();}));
 $('#aRevGo').addEventListener('click',()=>{$('#annai').classList.remove('on');if(!SH.startReview(5,null)){openModal('#annai');showTab('rev');renderRev();}});
 $('#aClose').addEventListener('click',closeAnnai);
+$('#aMap').addEventListener('click',()=>{if(window.SH)SH.openMap();});
 $('#aNoteGo').addEventListener('click',()=>{$('#annai').classList.remove('on');if(!SH.startNote(5,null)){openModal('#annai');showTab('note');toast('いまは まだ れんしゅう できる もんだいが ないよ。');}});
 $('#areaClose').addEventListener('click',()=>{$('#area').classList.remove('on');backOut();});
 for(const id of ['annai','area','howto'])$('#'+id).addEventListener('pointerdown',e=>{if(e.target.id===id)closeTop();});
 $('#aGrade').addEventListener('change',e=>{SH.setSoloGrade(+e.target.value);$('#tGrade').value=e.target.value;refreshPlaces();});
 /* モーダルの 中で Tab が 外に 出ないように */
-document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector('.lm'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
   const f=[...m.querySelectorAll('button,select,input,[tabindex="0"]')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);if(!f.length)return;
   const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}});
 function refreshPlaces(){if(!window.SH)return;for(const p of PLACES)p.open=SH.placeReady(p.id);}

@@ -9,12 +9,12 @@ export const ORGANS = [
 const KOKUMIN = { x: 300, y: 235 };
 // 矢印（from → to）と その 意味（教科書の 図の 言葉）
 export const ARROWS = [
-  { id: 'a1', from: 'kokkai', to: 'naikaku', side: -1, txt: '{内閣総理大臣|ないかくそうりだいじん}の {指名|しめい}' },
-  { id: 'a2', from: 'naikaku', to: 'kokkai', side: -1, txt: '{衆議院|しゅうぎいん}の {解散|かいさん}' },
-  { id: 'a3', from: 'kokkai', to: 'saiban', side: 1, txt: '{弾劾裁判|だんがいさいばん}（{裁判官|さいばんかん}を やめさせるかどうかの {裁判|さいばん}）' },
-  { id: 'a4', from: 'saiban', to: 'kokkai', side: 1, txt: '{法律|ほうりつ}が {憲法|けんぽう}に {違反|いはん}して いないかを {調|しら}べる' },
-  { id: 'a5', from: 'naikaku', to: 'saiban', side: 1, txt: '{最高裁判所|さいこうさいばんしょ}の {長官|ちょうかん}の {指名|しめい}' },
-  { id: 'a6', from: 'saiban', to: 'naikaku', side: 1, txt: '{政治|せいじ}が {憲法|けんぽう}に {違反|いはん}して いないかを {調|しら}べる' },
+  { id: 'a1', from: 'kokkai', to: 'naikaku', side: -1, txt: '{内閣総理大臣|ないかくそうりだいじん}を {指名|しめい}する' },
+  { id: 'a2', from: 'naikaku', to: 'kokkai', side: -1, txt: '{衆議院|しゅうぎいん}を {解散|かいさん}する' },
+  { id: 'a3', from: 'kokkai', to: 'saiban', side: 1, txt: '{裁判官|さいばんかん}を {裁|さば}く（{弾劾裁判|だんがいさいばん}）' },
+  { id: 'a4', from: 'saiban', to: 'kokkai', side: 1, txt: '{法律|ほうりつ}が {憲法|けんぽう}に {合|あ}うか {調|しら}べる' },
+  { id: 'a5', from: 'naikaku', to: 'saiban', side: 1, txt: '{最高裁判所|さいこうさいばんしょ}の {長官|ちょうかん}を {指名|しめい}する' },
+  { id: 'a6', from: 'saiban', to: 'naikaku', side: 1, txt: '{政治|せいじ}が {憲法|けんぽう}に {合|あ}うか {調|しら}べる' },
   { id: 'k1', from: 'kokumin', to: 'kokkai', txt: '{選挙|せんきょ}' },
   { id: 'k2', from: 'kokumin', to: 'naikaku', txt: '{世論|よろん}' },
   { id: 'k3', from: 'kokumin', to: 'saiban', txt: '{国民審査|こくみんしんさ}' },

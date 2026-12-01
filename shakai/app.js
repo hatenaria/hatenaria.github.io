@@ -3,6 +3,7 @@
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
+import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
 import * as JP from './data/q-japan.js';
 import * as M3 from './data/q-map3.js';
@@ -86,7 +87,7 @@ const stampH = (st) => `<span class="stamp${st === 2 ? ' s2' : st === 1 ? ' s1' 
 function areaExtra() {
   const n = reviewCount(), nl = activeNotes().length;
   return `<div class="nbox"><h3>🔁 きょうの ふくしゅう</h3><p>${rubyHtml(F(n ? `${n}こ あるよ。わすれる {前|まえ}に もう{一度|いちど}！` : 'きょうは ないよ。'))}</p>${n ? '<button class="nbtn" type="button" data-go="rev">🔁 ふくしゅうする</button>' : ''}
-  <h3 style="margin-top:8px">📒 チャレンジ ノート</h3><p>${rubyHtml(F(nl ? `${nl}こ のって いるよ。` : 'からっぽ！ すごい！'))}</p><button class="nbtn sub2" type="button" data-go="note">${nl ? '📒 れんしゅうする' : '🚀 チャレンジ もんだい'}</button></div>`;
+  <h3 style="margin-top:8px">📒 チャレンジ ノート</h3><p>${rubyHtml(F(nl ? `${nl}こ のって いるよ。` : 'からっぽ！ すごい！'))}</p><button class="nbtn sub2" type="button" data-go="note">${nl ? '📒 れんしゅうする' : '🚀 チャレンジ もんだい'}</button><button class="nbtn sub2" type="button" data-go="map">🗺 しゃかいの ちず</button></div>`;
 }
 export async function openPlace(place) {
   curPlace = place;
@@ -97,6 +98,7 @@ export async function openPlace(place) {
   $('#areaSay').innerHTML = rubyHtml(F(SAY[place] || ''));
   $('#areaExtra').innerHTML = grade() >= 3 ? areaExtra() : '';
   $('#areaExtra').querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.go === 'map') { openMap(); return; }
     $('#area').classList.remove('on');
     const ok = b.dataset.go === 'rev' ? startReview(PER, null) : startNote(PER, null);
     if (!ok) { $('#area').classList.add('on'); toast('いまは もんだいが ないよ。'); }
@@ -344,6 +346,52 @@ async function result() {
 }
 $('#rX').addEventListener('click', () => $('#rBack').click());
 $('#rBack').addEventListener('click', () => { $('#result').classList.remove('on'); const m = L && L.mode; L = null; if (m === 'course') openPlace(curPlace); else window.SHMAP?.resume(); });
+
+
+// ---------- しゃかいの ちず（14-8：みちのりと 6年間の ちず。島は データを わたすだけ） ----------
+const MAP_AREAS = [
+  { id: 'oka', name: '地図の おか', color: '#5fae7a' }, { id: 'stadium', name: 'とどうふけん スタジアム', color: '#ee8a52' },
+  { id: 'nohara', name: '国と町の 野原', color: '#94c54a' }, { id: 'minato', name: 'くらしの 港', color: '#4fb8cf' }, { id: 'tou', name: 'れきしの とう', color: '#b99a62' },
+];
+// 学習指導要領 社会の 3つの まとまり
+const STRANDS = [
+  { id: 'chiri', name: '地理的環境と 人々の 生活' },
+  { id: 'rekishi', name: '歴史と 人々の 生活' },
+  { id: 'gendai', name: '現代社会の しくみや 働きと 人々の 生活' },
+];
+const strandOf = (u) => {
+  const n = +(u.id.match(/\.u(\d+)/) || [0, 0])[1];
+  if (u.place === 'tou') return 'rekishi';
+  if (u.grade === 5) return n >= 12 && n <= 18 ? 'gendai' : 'chiri';
+  if (u.grade === 6) return 'gendai';
+  return 'chiri';
+};
+// まだ 作って いない 単元（教科書の 単元名。ちずに「じゅんびちゅう」で 出す）
+const TODO = {
+  3: { chiri: '市の 様子', gendai: '店・農家・工場の 仕事、火事や 事故から くらしを 守る', rekishi: '市の 様子と くらしの うつりかわり' },
+  4: { chiri: '県の 広がり、県内の 特色ある 地域', gendai: '水・ごみ、風水害から くらしを 守る', rekishi: '残したい もの、地域の 発展に つくした 人' },
+  5: { chiri: '国土の 地形・気候、特色ある 地域の くらし、食料生産' },
+};
+export function openMap() {
+  const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok');
+  const unitNo = (u) => +(u.id.match(/\.u(\d+)/) || [0, 0])[1];
+  const path = units.slice().sort((a, b) => a.grade - b.grade || unitNo(a) - unitNo(b)).map((u, i) => ({ id: u.id, name: u.name, area: u.place, grade: u.grade, order: unitNo(u) }));
+  const cells = [];
+  for (const st of STRANDS) for (let g = 3; g <= 6; g++) {
+    const us = units.filter((u) => u.grade === g && strandOf(u) === st.id).sort((a, b) => unitNo(a) - unitNo(b)).map((u) => u.id);
+    const todo = TODO[g] && TODO[g][st.id];
+    if (us.length) cells.push({ strand: st.id, grade: g, units: us, ...(todo ? { label: `これから：${todo}` } : {}) });
+    else if (todo) cells.push({ strand: st.id, grade: g, label: todo, ready: false });
+  }
+  for (const g of [1, 2]) cells.push({ strand: 'chiri', grade: g, label: '{生活科|せいかつか}で {学|まな}ぶよ', ready: false }); // 社会科は 3年から
+  cells.push({ strand: 'chiri', grade: 7, label: '地理的分野', ready: false }, { strand: 'rekishi', grade: 7, label: '歴史的分野', ready: false }, { strand: 'gendai', grade: 7, label: '公民的分野', ready: false });
+  const progress = Object.fromEntries(units.map((u) => [u.id, { star: unitStar(u) }]));
+  const cs = getComputedStyle(document.documentElement);
+  openLearnMap({ subject: 'shakai', title: 'しゃかいの ちず', areas: MAP_AREAS, path, strands: STRANDS, cells }, progress, {
+    grade: Math.max(3, grade()), ac: '#d9825a', acd: '#b05f3a', acl: '#fbe6da',
+    onUnit: (id) => { const u = UNITS.find((x) => x.id === id); if (!u) return; $('#annai').classList.remove('on'); $('#area').classList.remove('on'); openPlace(u.place); },
+  });
+}
 
 // ---------- こまごま ----------
 export function rubyHtml(s) {
