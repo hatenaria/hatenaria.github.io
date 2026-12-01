@@ -217,8 +217,8 @@ ruby rt{font-size:.45em}
 #lSpeak{position:absolute;left:14px;top:12px}
 #lHint{position:absolute;right:14px;top:12px;font-size:22px;font-weight:bold;padding:8px 18px;min-height:48px;border-radius:22px;border:4px solid #6fae6a;background:#eef8e6;color:#2f5a2c}
 #lHint:disabled{opacity:.4}
-#kbTip{position:absolute;bottom:24px;font-size:15px;color:#9a7a5c}
-.qno{position:absolute;right:16px;bottom:6px;font-size:12px;color:#a89c86;letter-spacing:.05em;pointer-events:none;white-space:nowrap}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
+#kbTip{position:absolute;bottom:38px;font-size:15px;color:#9a7a5c}
+.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.qbug{font:inherit;font-size:12px;color:#8a7a66;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:3px 10px;cursor:pointer;min-height:26px}.qbug:hover{background:#fff6e4}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
 .hintbox{flex:1;background:#eef8e6;border:5px solid #6fae6a;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;visibility:hidden;min-width:0}
 .hintbox.on{visibility:visible}
@@ -452,7 +452,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.26.0</div>
+  <div id="proto">さんすう アイランド v0.27.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -493,7 +493,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
       <div id="qkBox"></div>
       <div id="qPic"></div>
       <div id="kbTip">キーボードでも こたえられるよ（すうじを うつ）</div>
-      <div class="qno" id="qNo"></div>
+      <div class="qno"><span id="qNo"></span><button class="qbug" id="qBug" type="button" hidden aria-label="もんだいの ほうこく（おかしい ところを しらせる）">🐞 ほうこく</button></div>
     </div>
     <div class="hintbox" id="hintBox"><div id="hintTitle"></div><div id="hintMethod"></div><div id="hintText"></div><div id="hintFrame"></div></div>
   </div>
@@ -529,7 +529,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
     <div id="nzBody"></div>
     <div id="nzMsg"></div>
     <div id="nzHints"></div>
-    <div id="nzNo" style="text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em"></div>
+    <div style="text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em"><span id="nzNo"></span><button class="qbug" id="nzBug" type="button" hidden aria-label="もんだいの ほうこく（おかしい ところを しらせる）">🐞 ほうこく</button></div>
   </div>
 </div>
 <div id="flu" class="lscreen">
@@ -1760,6 +1760,7 @@ addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
 const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
 function openModal(){return document.querySelector('.modal.on');}
 addEventListener('keydown',e=>{
+  if(document.body.classList.contains('bgr-open')||document.body.classList.contains('lm-open'))return;
   document.body.classList.add('kb');
   const m=openModal();
   if(m){if(e.key==='Escape'){e.preventDefault();if(m.id==='mapM'&&mapCard){const k=mapCard;closeCard();const b=$(`.mcard[data-k="${k}"]`);if(b)b.focus();}else m.querySelector('.big').click();}
@@ -2659,10 +2660,10 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?((L.res[i]&&L.res[i].status==='self')?'done':'ng'):i===L.i?'now':''}"></div>`).join('');const fb2=$('#lFuri');if(fb2)fb2.setAttribute('aria-pressed',String(!!FURI));}; // できた＝エリアの 色、ヒントや こたえを 見た＝うすい 赤
 function setAreaColor(a){if(a&&AREAS[a])document.body.dataset.area=a;}
 function qkMount(p){if(L&&L.stone)setAreaColor(L.stone.area||(L.stone.world&&L.stone.world.area));const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
-  L.qctl=QKIT.mountQuestion(box,Object.assign({},p.qk,{no:probNo(p,L.skill)}),{furigana:'show',theme:'island',showHint:false,showNo:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
+  L.qctl=QKIT.mountQuestion(box,Object.assign({},p.qk,{no:probNo(p,L.skill)}),{furigana:'show',theme:'island',showHint:false,showNo:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;L.qkVal=r.value;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,L.skill);if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2685,7 +2686,7 @@ function gcdI(a,b){return b?gcdI(b,a%b):a;}
 function frHTML(t){t=String(t);const m=t.match(/^(\d*)(?:_(\d*)(\/(\d*))?|\/(\d*))?$/);if(!m)return t;const sp=(n,d)=>`<span class="fr"><span>${n||'&nbsp;'}</span><span>${d||'&nbsp;'}</span></span>`;
   if(t.includes('_'))return `<span class="frw">${m[1]}</span>${sp(m[2],m[4])}`;if(t.includes('/'))return sp(m[1],m[5]);return m[1]||'';}
 function answer(v){
-  if(!L||L.lock)return;const p0=L.set[L.i];
+  if(!L||L.lock)return;if(v!=='__ng__')L.lastAns=v;const p0=L.set[L.i];
   if(p0&&p0.fin&&typeof v==='string'){const a=frParse(v),b=frParse(p0.ans);if(a&&b&&a.n*b.d===b.n*a.d&&a.d>0){if(a.d!==1&&!a.red&&b.d!==1&&(GRADE>=5||(a.mixed&&a.n%a.d&&(+String(v).split('_')[1]?.split('/')[0]>=a.d)))){fb(a.mixed&&a.n%a.d&&(+String(v).split('_')[1]?.split('/')[0]>=a.d)?'帯分数の 分子は 分母より 小さく しよう':'やくぶん できるよ',true);return;}v=p0.ans;}else if(a&&b&&b.d===1&&a.n===b.n*a.d&&a.d>1){fb('整数で 答えよう',true);return;}}
   L.buf='';clearTimeout(L.kt);
   const p=L.set[L.i];if(typeof v==='number'&&typeof p.ans==='number'&&Math.abs(v-p.ans)<1e-9)v=p.ans;setBox(v);
@@ -2871,7 +2872,7 @@ async function fluEnd(){F.run=false;$('#fluPad').style.visibility='hidden';$('#f
 function fluClose(){const back=F&&F.from==='stadium';if(F)F.run=false;F=null;$('#flu').classList.remove('on');if(back){openStadium();return;}busy=false;$('#hud').classList.add('on');}
 $('#fluGo').addEventListener('click',()=>{if(F&&!F.run)fluGo();});
 $('#fluQuit').addEventListener('click',fluClose);
-addEventListener('keydown',e=>{if(!F||!F.run)return;
+addEventListener('keydown',e=>{if(!F||!F.run||document.body.classList.contains('bgr-open'))return;
   if(!SKILLS[F.skill].pad){const k=/^[0-9]$/.test(e.key)?e.key:e.key==='Enter'?'ok':e.key==='Backspace'?'del':(e.key==='Tab'||e.key===' '||e.key==='ArrowRight'||e.key==='ArrowLeft')?'tab':null;if(k){e.preventDefault();e.stopPropagation();fluKey(k);}return;}
   if(/^[0-9]$/.test(e.key)){e.preventDefault();e.stopPropagation();clearTimeout(F.kt);const hi=SKILLS[F.skill].pad[1];F.buf+=e.key;let n=+F.buf;
     if(n>hi){F.buf=e.key;n=+e.key;}const b=$('#fluQ .box');if(b)b.textContent=F.buf;
@@ -2954,7 +2955,7 @@ function carryPair(pred){const pool=poolOf('addcarry',pred);return pick(pool);}
 function startNazo(w,n,o){if(overLimit()){startDialog([{n:HK,t:'きょうの さんすうは ここまでじゃ。\nまた あした ちょうせんしよう。'}]);return;}
   NZ={w,n,o,used:0,wrong:0,done:false,hints:[]};busy=true;held=null;$('#hud').classList.remove('on');
   const card=$('#nazo .nzcard');card.style.backgroundImage=IMG.nazo_paper?`url(${IMG.nazo_paper.src})`:'';
-  $('#nzTitle').textContent=`ナゾ ${String(n).padStart(3,'0')}　${NZ_INFO[n][0]}`;$('#nzNo').textContent=`もんだい さ1-ナ${String(n).padStart(3,'0')}`;$('#nzMsg').textContent='';$('#nzMsg').className='';$('#nzBody').innerHTML='';
+  $('#nzTitle').textContent=`ナゾ ${String(n).padStart(3,'0')}　${NZ_INFO[n][0]}`;$('#nzNo').textContent=`もんだい さ1-ナ${String(n).padStart(3,'0')}`;$('#nzBug').hidden=!canReport();$('#nzMsg').textContent='';$('#nzMsg').className='';$('#nzBody').innerHTML='';
   NZ_BUILD[NZ_INFO[n][1]]();updNzHints();$('#nazo').classList.add('on');speak($('#nzQ').textContent);}
 function updNzHints(){$('#nzCoins').innerHTML=`${IMG.item_coin?`<img src="${IMG.item_coin.src}" alt="" style="height:1.4em;vertical-align:middle">`:'🪙'} ${coins()}`;const box=$('#nzHints');box.innerHTML='';
   NZ.hints.forEach((h,i)=>{if(i<NZ.used){const t=document.createElement('div');t.className='ht';t.textContent=`💡 ${h}`;box.appendChild(t);}});
@@ -3258,7 +3259,7 @@ function amGo(){const d=AM.nodes[AM.sel];if(!d)return;if(d.sp==='gate'||d.sp==='
 function amLeave(){const a=AM.a,F=$('#fade');if(map&&map.hub){F.style.transition='none';F.style.opacity=1;void F.offsetWidth;F.style.transition='';}closeAreaMap();if(map&&map.hub)goTo({to:'island',...AREAS[a].back});}
 function closeAreaMap(){$('#amap').classList.remove('on');busy=false;$('#hud').classList.add('on');}
 $('#amHub').style.display='none';$('#amQuit').addEventListener('click',amLeave);$('#amPrev').addEventListener('click',()=>openAreaMap(AM.a,AM.pg-1));$('#amNext').addEventListener('click',()=>openAreaMap(AM.a,AM.pg+1));$('#amNote').addEventListener('click',()=>{const a=AM.a;closeAreaMap();openTablet(a);});$('#amRoad').addEventListener('click',()=>{closeAreaMap();openRoad();});
-addEventListener('keydown',e=>{if(!$('#amap').classList.contains('on'))return;const k=e.key;
+addEventListener('keydown',e=>{if(!$('#amap').classList.contains('on')||document.body.classList.contains('bgr-open'))return;const k=e.key;
   if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();if(AM.sel>=AM.nodes.length-1&&AM.pg<AM.pages-1){openAreaMap(AM.a,AM.pg+1);AM.sel=0;drawAreaMap();}else{AM.sel=Math.min(AM.nodes.length-1,AM.sel+1);drawAreaMap();}}
   else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();if(AM.sel<=0&&AM.pg>0){openAreaMap(AM.a,AM.pg-1);AM.sel=AM.nodes.length-1;drawAreaMap();}else{AM.sel=Math.max(0,AM.sel-1);drawAreaMap();}}
   else if(k==='Enter'||k===' '){e.preventDefault();amGo();}else if(k==='Escape'){amLeave();}},true);
@@ -4765,10 +4766,18 @@ function noTag(key){const k=String(key==null?'':key);return k.length<=8&&!/[\s�
 function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]).padStart(3,'0')}`:`さ${GRADE}-${noHash(skill).slice(0,3)}`;}
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
+/* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
+const ISLAND_VERSION='0.27.0';
+const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
+function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
+  if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
+  return {no:probNo(p,L.skill),id:`${p.skill||L.skill}/${p.key}`,tag:p.tag||'',kind:p.qk?p.qk.kind:(p.choices?'choice':'number'),answer:a==null?'':String(a)==='__ng__'?'':String(a),version:ISLAND_VERSION};}
 function noList(){return Object.entries(NO_IDX).map(([k,[g,i]])=>({no:`さ${g}-${String(i).padStart(3,'0')}`,skill:k,world:SKILLS[k]&&SKILLS[k].id,name:SKILLS[k]&&SKILLS[k].name}));}
 function findNo(no){const m=String(no).match(/^さ([0-9K])-(\d{3})(?:（(.+)）)?$/);if(!m)return null;const k=(NO_TABLE[m[1]]||'').split(',')[+m[2]-1];if(!k||!SKILLS[k])return null;
   const out={skill:k,world:SKILLS[k].id,name:SKILLS[k].name};if(m[3]&&SKILLS[k].all){const sv=GRADE;try{if(/\d/.test(m[1]))GRADE=+m[1];let ps=[];for(let t=0;t<40&&!ps.length;t++)ps=SKILLS[k].all().filter(p=>noTag(p.key)===m[3]);out.problems=ps;}finally{GRADE=sv;}}return out;}
-window.__sq={probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+$('#qBug').onclick=e=>{e.currentTarget.blur();const i=bugInfo();if(i&&canReport())Island.askReport(i);};
+$('#nzBug').onclick=e=>{e.currentTarget.blur();if(!canReport()||!NZ)return;Island.askReport({no:$('#nzNo').textContent.replace('もんだい ',''),id:'nazo/'+NZ.n,kind:'nazo',answer:'',version:ISLAND_VERSION});};
+window.__sq={bugInfo,Island,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
