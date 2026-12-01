@@ -260,6 +260,14 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .rwrap{gap:6px}
 /* 理科は 教科書体を つかわない（説明・答えも 丸ゴシック） */
 .talk .tx .ex{font-family:var(--ui)}
+/* ---- 改行の きまり（ふしぜんな 改行を なくす）----
+   ・文は 文節ごとに 分かち書き して あるので、空白（と 、。の あと）だけで 改行する（keep-all）
+   ・はみ出す ときだけ どこでも 改行（overflow-wrap:anywhere）
+   ・文章は さいごの 行が 1〜2字だけに ならないように（pretty）、ボタン・名札は 行の 長さを そろえる（balance） */
+html{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+p,li,.bubble,.tx,.small,.rline,.rbig,.res,#toast,.qk-prompt,.qk-fill,.qk-note,.qk-ans{text-wrap:pretty}
+button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
+.nbox li small{white-space:nowrap}
 
 </style>
 </head>
