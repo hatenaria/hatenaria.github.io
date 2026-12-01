@@ -218,7 +218,7 @@ ruby rt{font-size:.45em}
 #lHint{position:absolute;right:14px;top:12px;font-size:22px;font-weight:bold;padding:8px 18px;min-height:48px;border-radius:22px;border:4px solid #6fae6a;background:#eef8e6;color:#2f5a2c}
 #lHint:disabled{opacity:.4}
 #kbTip{position:absolute;bottom:38px;font-size:15px;color:#9a7a5c}
-.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.rq-ex{font-size:16pt;letter-spacing:.03em}.rq-ex .pk-box{vertical-align:middle}.pk-page .pk-box.rq-fr{height:17mm;min-width:20mm}.pk-page .box{border:1.5px solid #333!important;border-radius:1mm!important;background:#fff!important;min-width:1.4em;height:1.4em}.pk-page .rq-ex .fr{font-size:1em}
+.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.rq-ex{font-size:16pt;letter-spacing:.03em}.pk-page .box{border:1.5px solid #333!important;border-radius:1mm!important;background:#fff!important;min-width:1.4em;height:1.4em}.pk-page .rq-ex .fr{font-size:1em}
 .qbug{font:inherit;font-size:12px;color:#8a7a66;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:3px 10px;cursor:pointer;min-height:26px}.qbug:hover{background:#fff6e4}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
 .hintbox{flex:1;background:#eef8e6;border:5px solid #6fae6a;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;visibility:hidden;min-width:0}
@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.28.0</div>
+  <div id="proto">さんすう アイランド v0.29.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4769,7 +4769,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.28.0';
+const ISLAND_VERSION='0.29.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4871,15 +4871,15 @@ const RQ=(()=>{
         return `小数点が ない ものと して ${ia}×${ib}＝${ia*ib}。小数点の 右の けたは あわせて ${da+db}けたなので、${C}。`;}
       if(o==='÷'){const db=decimals(B.s);if(db){const k=10**db;return `わる数を 整数に するため、わられる数も わる数も ${k}ばいして ${decStr(mul(a,F(k)))}÷${decStr(mul(b,F(k)))}と 考える。こたえは ${C}。たしかめ：${B.s}×${C}＝${A.s}。`;}
         return `${A.s}÷${B.s}＝${C}。たしかめ：${B.s}×${C}＝${A.s}。`;}}
-    if(ty==='fr'){const C=res;const ra=A.raw,rb=B.raw,fx=r=>`${r.d}分の${r.n}`;
+    if(ty==='fr'){const C=res;const ra=A.raw,rb=B.raw,fx=r=>`${r.d}分の${r.n}`,fx2=(n,d)=>d===1?String(n):`${d}分の${n}`;
       const pre=[A,B].filter(x=>x.t==='mix'||x.t==='dec'||(x.t==='int'&&(o==='＋'||o==='－'))).map(x=>x.t==='mix'?`${x.s}は ${fx(x.raw)}`:x.t==='dec'?`${x.s}は ${imText(x.raw)}`:null).filter(Boolean);
       const pp=pre.length?`${[[A,B].some(x=>x.t==='mix')?'帯分数は 仮分数に':'',[A,B].some(x=>x.t==='dec')?'小数は 分数に':''].filter(Boolean).join('、')} なおす（${pre.join('、')}）。`:'';
       const xa=A.t==='dec'?A.v:ra,xb=B.t==='dec'?B.v:rb;
       if(o==='＋'||o==='－'){if(xa.d===xb.d){const z=o==='＋'?xa.n+xb.n:xa.n-xb.n,g=gcd(z,xa.d);return `${pp}分母は そのまま、分子を 計算する。${xa.n}${o}${xb.n}＝${z}${g>1?`。約分して ${imText(F(z,xa.d))}`:''}。こたえは ${C}。`;}
         const L=xa.d*xb.d/gcd(xa.d,xb.d),x=xa.n*(L/xa.d),y=xb.n*(L/xb.d),z=o==='＋'?x+y:x-y;const g=gcd(z,L);
         return `${pp}分母を ${L}に そろえる（通分）。${L}分の${x} ${o} ${L}分の${y}＝${L}分の${z}${g>1?`。約分して ${imText(F(z,L))}`:''}。こたえは ${C}。`;}
-      if(o==='×'){const n=xa.n*xb.n,d=xa.d*xb.d,g=gcd(n,d);return `${pp}分母どうし、分子どうしを かける。${imText(xa)}×${imText(xb)}＝${d}分の${n}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}
-      if(o==='÷'){const n=xa.n*xb.d,d=xa.d*xb.n,g=gcd(n,d);return `${pp}わる数の 分母と 分子を 入れかえて かける。${imText(xa)}×${xb.n===1?String(xb.d):`${xb.n}分の${xb.d}`}＝${d}分の${n}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}}
+      if(o==='×'){const n=xa.n*xb.n,d=xa.d*xb.d,g=gcd(n,d);return `${pp}分母どうし、分子どうしを かける。${imText(xa)}×${imText(xb)}＝${fx2(n,d)}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}
+      if(o==='÷'){const n=xa.n*xb.d,d=xa.d*xb.n,g=gcd(n,d);return `${pp}わる数の 分母と 分子を 入れかえて かける。${imText(xa)}×${xb.n===1?String(xb.d):`${xb.n}分の${xb.d}`}＝${fx2(n,d)}${g>1?`。約分して ${imText(F(n,d))}`:''}。こたえは ${C}。`;}}
     return null;}
   /* 島の 問題 → 類題の 材料（式・答え・かいせつ）。だめなら null */
   function build(p){if(!p||!p.html||p.qk)return null;const tk=tokens(p.html);if(!tk)return null;const e=evaluate(tk);if(!e)return null;const ans=ansOf(p.ans);if(!ans)return null;
@@ -4887,32 +4887,42 @@ const RQ=(()=>{
     else if(!eq(e.v,ans.v))return null;
     const ex=explain(e,ans);if(!ex)return null;
     const paper=ans.rem?null:ans.mixed?frText(e.v):ans.frac?imText(e.v):String(p.ans);
-    return {ex,rem:ans.rem||null,paper};}
+    return {ex,rem:ans.rem||null,paper,e,ans};}
   return {tokens,evaluate,ansOf,explain,build,frText,imText};
 })();
 
-/* 島の 問題 → quiz-kit の 形（紙の プリント用）。式の 問題だけ。だめなら null */
+/* 島の 問題 → quiz-kit の 形（紙の プリント用。print-kit 0.2.0）。式の 問題だけ。だめなら null
+   分数の ない 式：fill（式の よこに □）。分数の 式：式は 図の 場所、答えは 分数の らん（form:'fraction'）。
+   ひっ算が いる 計算には paperSpace（5mm 方眼）を つける */
+function hissanSpace(e){if(e.steps.length>1)return [15,false];const st=e.steps[0],o=st.o,A=st.a.s,B=st.b.s;if(st.a.t==='fr'||st.a.t==='mix'||st.b.t==='fr'||st.b.t==='mix')return (o==='＋'||o==='－')&&st.a.v.d!==st.b.v.d?[15,false]:[0];
+  const dg=x=>String(x).replace('.','').replace(/^0+/,'').length,rd=x=>/^\d+0$/.test(String(x))&&!/\./.test(String(x)),a=+A,b=+B;
+  if(o==='＋'||o==='－'){if(a<=20&&b<=20)return [0];if(rd(A)&&rd(B))return [0];return Math.max(dg(A),dg(B))>=2&&Math.min(dg(A),dg(B))>=1&&!(a<100&&b<10&&!/\./.test(A+B))?[22,true]:[0];}
+  if(o==='×'){if(dg(A)<=1&&dg(B)<=1)return [0];if(dg(A.replace(/0+$/,''))<=1&&dg(B.replace(/0+$/,''))<=1)return [0];return dg(A)>=2&&dg(B)>=2?[35,true]:[22,true];}
+  if(o==='÷'){if(dg(B)<=1&&a/b<10)return [0];if(rd(A)&&rd(B)&&dg(A.replace(/0+$/,''))<=2)return [0];return [35,true];}
+  return [0];}
 function toPaper(p){const r=RQ.build(p);if(!r)return null;const h=String(p.html).replace(/\s*<span class="box"><\/span>\s*$/,'');
-  const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),kind:'number',prompt:'',media:{html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`},explain:qkT(r.ex,GRADE)};
-  if(r.rem){q.form='remainder';q.answer=r.rem;}else{q.answer=[String(p.ans)];q.paperAnswer=qkT(r.paper,GRADE);}return q;}
+  const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:'',explain:qkT(r.ex,GRADE)};const [sp,grid]=hissanSpace(r.e);if(sp){q.paperSpace=sp;if(grid)q.paperGrid=true;}
+  if(!/class="fr/.test(h)){const t=h.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    if(r.rem)Object.assign(q,{kind:'fill',text:`${t} [[0]] あまり [[1]]`,blanks:[{answer:String(r.rem[0])},{answer:String(r.rem[1])}]});
+    else Object.assign(q,{kind:'fill',text:`${t} [[0]]`,blanks:[{answer:String(p.ans)}]});
+    return q;}
+  q.media={html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`};const v=r.e.v;
+  if(v.d===1){Object.assign(q,{kind:'number',answer:[String(v.n)]});return q;}
+  const w=Math.floor(v.n/v.d),mx=!!r.ans.mixed;
+  Object.assign(q,{kind:'number',form:'fraction',mixed:mx?true:'no',answer:[mx&&w?`${w} ${v.n-w*v.d}/${v.d}`:`${v.n}/${v.d}`]});return q;}
 /* similar('技能:タグ', n)：その 苦手の 類題（数を かえた 問題）を n こ。quiz-kit の 形 */
 function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
   if(!SKILLS[skill])return [];const used=new Set(),out=[];
   for(let t=0;out.length<n&&t<n*8;t++){const p=pickForTag(skill,tg,used);if(!p)break;used.add(p.key);const q=toPaper({...p,skill});if(q)out.push(q);}
   return out;}
-/* 紙では 式の よこに こたえらんを おく（1ページに 10もん ほど 入る）。紙だけの 形なので similar() の 問題は かえない */
-function paperInline(q){const fr=/分の/.test(String(q.paperAnswer||'')),box=c=>`<span class="pk-box${c}"></span>`;
-  const bx=q.form==='remainder'?`${box('')} あまり ${box('')}`:box(fr?' rq-fr':'');
-  return {...q,kind:'fill',text:'',blanks:[{answer:q.form==='remainder'?q.answer.join(' あまり '):String(q.answer[0])}],media:{html:q.media.html.replace(/<\/div>$/,` ${bx}</div>`)},
-    paperAnswer:q.form==='remainder'?`${q.answer[0]} あまり ${q.answer[1]}`:q.paperAnswer};}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
 async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
-  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.1.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
+  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.2.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
   const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
   for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
   if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（けいさんから じゅんびちゅう）');return;}
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
-  PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs.map(paperInline)});
+  PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={bugInfo,Island,RQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
