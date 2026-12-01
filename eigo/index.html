@@ -311,7 +311,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.3.2</div>
+  <div id="ver">えいごの しま v0.3.3</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -425,7 +425,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.2',APP_ID='eigo-island';
+const APP_VERSION='0.3.3',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -446,7 +446,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
    ことばの データ（絵は assets/w_*.webp、音は audio/w_*.mp3 → なければ よみあげ）
    ========================================================= */
 const W={};
-function addW(id,en,img,extra){W[id]={id,en,img:img?`assets/w_${img}.webp`:null,...(extra||{})};}
+function addW(id,en,img,extra){W[id]={id,en,img:img?`assets/w_${img}.webp?v=${APP_VERSION}`:null,...(extra||{})};}
 [['hello','Hello.'],['goodbye','Goodbye.'],['good_morning','Good morning.'],['good_afternoon','Good afternoon.'],['good_night','Good night.']]
   .forEach(([i,e])=>addW(i,e,i,{g:'greet'}));
 ['fine','happy','sad','sleepy','hungry','tired','angry'].forEach(i=>addW(i,i,i,{g:'feel'}));
@@ -826,8 +826,7 @@ function numDistract(n,max,k){const near=[n-1,n+1,n-2,n+2,n+10,n-10,n%10===0?n/1
   const out=[];for(const x of shuffle(near))if(out.length<k&&!out.includes(x))out.push(x);
   while(out.length<k){const x=1+Math.floor(Math.random()*max);if(x!==n&&!out.includes(x))out.push(x);}return out;}
 /* 絵だけでは 見分けにくい くみ（いっしょに えらばせない・おなじ ビンゴに 入れない）。絵を かき直したら へらす */
-const CONFUSE=[['hello','goodbye'],['hello','good_afternoon'],['good_morning','good_afternoon'],['good_morning','happy'],
-  ['sleepy','tired'],['sleepy','good_night'],['sad','tired'],['fine','happy']];
+const CONFUSE=[['hello','goodbye'],['hello','good_afternoon'],['fine','happy']]; // 2026-12-01 あいさつ・sleepy・tired を 場面の 絵に かき直したので へらした
 const confusable=(a,b)=>CONFUSE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function wordChoices(id,pool,k){const w=W[id];
   if(w.g==='num'){const max=Math.max(...pool.map(p=>W[p].num));return shuffle([w.num,...numDistract(w.num,max,k-1)]).map(n=>({id:'n'+n,kind:'num',w:'n'+n,lab:NUM_EN[n]}));}
