@@ -144,7 +144,7 @@ body:not(.kb) .howto .kbonly{display:none}
 #area .sin{background:transparent}
 #area .sbar{position:relative}
 #area .sbody{position:relative;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px;align-items:start;padding:4px 18px 18px}
-.aside{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.aside{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .aside .bubble{font-size:17px}
 .aside .nushi{width:170px;align-self:flex-start;margin:4px 0 -6px 8px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:bob 3.4s ease-in-out infinite}
 .amain{border-radius:30px;padding:14px 16px 16px}
@@ -155,7 +155,7 @@ body:not(.kb) .howto .kbonly{display:none}
 .gtab:disabled{background:#f1ece2;color:#b3aa98;box-shadow:0 4px 0 #ddd3c0}
 .gtab small{font-size:11px;font-weight:700}
 .gtab i{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:11px;background:#ffd86b;color:#6b4a00;border-radius:999px;padding:1px 6px}
-.uhead{margin:6px 0 4px;font-size:18px;color:var(--acd)}
+.uhead{grid-column:1/-1;margin:6px 0 0;font-size:18px;color:var(--acd)}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .ubtn{position:relative;min-height:78px;border:none;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:21px;font-weight:900;color:var(--ink);
   display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;text-align:left}
@@ -296,7 +296,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.5.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.6.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -307,7 +307,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.5.0</div>
+  <div id="ver">りか アイランド v0.6.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -328,7 +328,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.5.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.6.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -454,7 +454,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.5.0',APP_ID='rika-island';
+const APP_VERSION='0.6.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -837,7 +837,7 @@ function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.f
   const X=$('#arExtra');X.innerHTML='';X.appendChild(noteBox(curArea,g));}
 function noteBox(a,g){const N=activeNotes().filter(n=>tagArea(n.tag)===a),D=dueTags().filter(t=>tagArea(t)===a),box=document.createElement('div');box.className='nbox';
   box.innerHTML=`<h3>🔁 きょうの ふくしゅう</h3><p class="small">${D.length?`${D.length}こ あるよ。`:'きょうの ふくしゅうは おわり！'}</p>`
-    +`<h3>📒 チャレンジ ノート</h3>`+(N.length?`<ul>${N.slice(0,5).map(n=>`<li>${rb(labelOf(n.tag))} <small>（${whenText(n.tag)}）</small></li>`).join('')}${N.length>5?`<li>ほか ${N.length-5}こ</li>`:''}</ul>`
+    +`<h3>📒 チャレンジ ノート</h3>`+(N.length?`<ul>${N.slice(0,3).map(n=>`<li>${rb(labelOf(n.tag))} <small>（${whenText(n.tag)}）</small></li>`).join('')}${N.length>3?`<li>ほか ${N.length-3}こ</li>`:''}</ul>`
       :`<p class="small">ノートは からっぽ！</p>`);
   const nb=document.createElement('button');nb.type='button';nb.className='nbtn';
   nb.textContent=D.length?`🔁 ふくしゅうする（${Math.min(D.length,6)}こ）`:'🌟 はってん もんだい（5もん）';

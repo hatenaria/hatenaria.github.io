@@ -1,0 +1,990 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.A.elec",
+ "grade": 6,
+ "unit": "電気と私たちのくらし",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g6.A.elec.u1",
+   "key": "u1",
+   "name": "電気を​つくる"
+  },
+  {
+   "id": "rika.g6.A.elec.u2",
+   "key": "u2",
+   "name": "電気を​ためて​使う"
+  },
+  {
+   "id": "rika.g6.A.elec.u3",
+   "key": "u3",
+   "name": "電気の​変かんと​むだの​ない​使い方"
+  },
+  {
+   "id": "rika.g6.A.elec.u4",
+   "key": "u4",
+   "name": "電熱線と​プログラミング"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.elec.handgen",
+   "label": "手回し発電機"
+  },
+  {
+   "tag": "rika.g6.elec.solar",
+   "label": "光電池"
+  },
+  {
+   "tag": "rika.g6.elec.store",
+   "label": "コンデンサーと​発光ダイオード"
+  },
+  {
+   "tag": "rika.g6.elec.convert",
+   "label": "電気を​光・音・熱・運動に​変える"
+  },
+  {
+   "tag": "rika.g6.elec.efficiency",
+   "label": "電気を​むだ​なく​使う"
+  },
+  {
+   "tag": "rika.g6.elec.heat",
+   "label": "電熱線の​発熱"
+  },
+  {
+   "tag": "rika.g6.elec.program",
+   "label": "センサーと​プログラミング"
+  },
+  {
+   "tag": "rika.g6.elec.safety",
+   "label": "安全な​使い方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "手回し発電機は​ハンドルを​回すと、光電池は​光を​当てると、電気を​つくる（発電する）​ことが​できます。",
+   "blanks": [
+    {
+     "answer": "ハンドル",
+     "options": [
+      "ハンドル",
+      "光",
+      "音"
+     ]
+    },
+    {
+     "answer": "光",
+     "options": [
+      "ハンドル",
+      "光",
+      "音"
+     ]
+    }
+   ],
+   "id": "rika.g6.elec.q01",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "text": "手回し発電機の[[0]]を回したり、光電池に[[1]]を当てたり​すると、電気を​つくる​ことが​できる。",
+   "no": "り6-038"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "手回し発電機に​豆電球を​つなぎ、ハンドルを​速く​回しました。どう​なりますか。",
+   "hints": [],
+   "explain": "ハンドルを​速く​回すほど、流れる​電流が​大きく​なり、豆電球は​明るく​なります。",
+   "options": [
+    "豆電球が​明るく​なる",
+    "豆電球が​暗く​なる",
+    "豆電球が​消える",
+    "明るさは​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q02",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-039"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "手回し発電機に​モーターを​つなぎ、ハンドルを​反対向きに​回しました。モーターの​回る​向きは​どう​なりますか。",
+   "hints": [
+    "ハンドルを​反対に​回すと、電流の​向きは​どう​なるかな。"
+   ],
+   "explain": "ハンドルを​反対向きに​回すと​電流の​向きが​反対に​なり、モーターの​回る​向きも​反対に​なります。",
+   "options": [
+    "反対になる",
+    "変わらない",
+    "止まる",
+    "速くなる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q03",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-040"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.solar",
+   "prompt": "光電池に​モーターを​つなぎ、当てる​光を​強く​しました。どう​なりますか。",
+   "hints": [],
+   "explain": "光電池に​当てる​光が​強いほど、流れる​電流が​大きく​なり、モーターは​速く​回ります。",
+   "options": [
+    "電流が​大きく​なり、モーターが​速く​回る",
+    "電流が​小さく​なり、モーターが​おそく​回る",
+    "モーターの​回る​速さは​変わらない",
+    "モーターが​反対向きに​回る"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q04",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-041"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.elec.solar",
+   "prompt": "光電池は、光が​当たって​いない​ときも​発電し​続ける。",
+   "hints": [],
+   "explain": "光電池は、光が​当たって​いる​ときだけ​発電します。かげに​したり、夜に​なったり​すると​発電しません。",
+   "answer": false,
+   "id": "rika.g6.elec.q05",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "no": "り6-042"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "電気を​つくる（発電する）​方法を、すべて​えらぼう。",
+   "hints": [],
+   "explain": "手回し発電機の​ハンドルを​回したり、光電池に​光を​当てたり​すると​発電​できます。豆電球や​電熱線は、電気を​使う​側です。",
+   "options": [
+    "手回し発電機の​ハンドルを​回す",
+    "光電池に​光を​当てる",
+    "豆電球をかん電池に​つなぐ",
+    "電熱線を​水に​入れる"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g6.elec.q06",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-043"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "発電所では、水の​流れや​風の​力、じょう気の​力で​大きな​発電機を​回して​電気を​つくって​います。これは、どれと​同じ​しくみですか。",
+   "hints": [],
+   "explain": "発電所の​多くは、水・風・じょう気の​力で​発電機を​回します。手回し発電機の​ハンドルを​手で​回すのと​同じ​しくみです。",
+   "options": [
+    "手回し発電機の​ハンドルを​回す​こと",
+    "光電池に​光を​当てる​こと",
+    "コンデンサーに​電気を​ためる​こと",
+    "発光ダイオードを​光らせる​こと"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q07",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-044"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "電気を​ためる​ことが​できる​器具は​どれですか。",
+   "hints": [],
+   "explain": "コンデンサーは、電気を​ためて​おく​ことが​できる​器具です。",
+   "options": [
+    "コンデンサー",
+    "豆電球",
+    "発光ダイオード",
+    "電熱線"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q08",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-045"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "手回し発電機で​コンデンサーに​電気を​ため、発光ダイオードに​つなぐと、しばらく​光る。",
+   "hints": [],
+   "explain": "コンデンサーに​ためた​電気を​使って、発光ダイオードを​光らせる​ことが​できます。",
+   "answer": true,
+   "id": "rika.g6.elec.q09",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "no": "り6-046"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "同じ​量の​電気を​ためた​コンデンサーを、豆電球と​発光ダイオードに​それぞれ​つなぎました。長く​光り​続けるのは​どちらですか。",
+   "hints": [],
+   "explain": "発光ダイオードは、豆電球より​少ない​電気で​光るので、同じ​量の​電気で​長く​光り​続けます。",
+   "options": [
+    "発光ダイオード",
+    "豆電球",
+    "どちらも​同じ",
+    "どちらも​光らない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q10",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-047"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "コンデンサーに​ためた​電気の​量を​そろえて​くらべたい。電気を​ためる​ときは​どう​しますか。",
+   "hints": [
+    "くらべる​ときは、条件を​そろえるんだったね。"
+   ],
+   "explain": "ためる​電気の​量を​そろえる​ために、ハンドルを​同じ​速さで、同じ​回数だけ​回します。",
+   "options": [
+    "手回し発電機の​ハンドルを、同じ​速さで​同じ​回数だけ​回す",
+    "ハンドルを、できるだけ​速く​たくさん​回す",
+    "ハンドルを​回す​回数は、毎回​ちがって​よい",
+    "豆電球を​つないだ​まま、ハンドルを​回す"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q11",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-048"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "コンデンサーに​つないだ​発光ダイオードが​光りません。まず​たしかめる​ことは​何ですか。",
+   "hints": [
+    "発光ダイオードには、つなぐ​向きが​あるよ。"
+   ],
+   "explain": "発光ダイオードは、＋と​－を​反対に​つなぐと​光りません。長い​足を​＋側に​つなぎます。",
+   "options": [
+    "＋と​－の​つなぎ方が​反対に​なって​いないか",
+    "ハンドルを、もっと​速く​回したか",
+    "豆電球に、とりかえたか",
+    "光るまで、長い​時間​まったか"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q12",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-049"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "発光ダイオードは、＋と​－を​反対に​つなぐと​光らない。",
+   "hints": [],
+   "explain": "発光ダイオードには​向きが​あり、反対に​つなぐと​電流が​流れず​光りません。",
+   "answer": true,
+   "id": "rika.g6.elec.q13",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "no": "り6-050"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "電気は、コンデンサーや​{充|じゅう}電池などに​ためて​おき、必要な​ときに​使う​ことが​できます。",
+   "blanks": [
+    {
+     "answer": "{充|じゅう}電池",
+     "options": [
+      "{充|じゅう}電池",
+      "電熱線",
+      "豆電球",
+      "モーター"
+     ]
+    }
+   ],
+   "id": "rika.g6.elec.q14",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "text": "電気は、コンデンサーや[[0]]などに​ためる​ことが​できる。",
+   "no": "り6-051"
+  },
+  {
+   "kind": "match",
+   "set": "u3",
+   "tag": "rika.g6.elec.convert",
+   "prompt": "器具と、電気を​何に​変えて​いるかを​むすぼう。",
+   "hints": [],
+   "explain": "豆電球は​光、電子オルゴールは​音、モーターは​運動、電熱線は​熱に、電気を​変えて​使って​います。",
+   "pairs": [
+    [
+     "豆電球",
+     "光"
+    ],
+    [
+     "電子オルゴール",
+     "音"
+    ],
+    [
+     "モーター",
+     "運動（回る）"
+    ],
+    [
+     "電熱線",
+     "熱"
+    ]
+   ],
+   "id": "rika.g6.elec.q15",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "no": "り6-052"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.elec.convert",
+   "prompt": "電気を​音に​変えて​使って​いる​ものは​どれですか。",
+   "hints": [],
+   "explain": "スピーカーは、電気を​音に​変えて​います。電灯は​光、電気ストーブは​熱、せん風機は​運動に​変えて​います。",
+   "options": [
+    "スピーカー",
+    "電灯",
+    "電気ストーブ",
+    "せん風機"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q16",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-053"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g6.elec.convert",
+   "prompt": "電気を​何に​変えて​使って​いるかで​分けよう。",
+   "hints": [
+    "その​器具が、何を​する​ための​道具かを​考えよう。"
+   ],
+   "explain": "電灯・信号機は​光、スピーカーは​音、アイロン・トースターは​熱、せん風機は​運動に、電気を​変えて​います。",
+   "groups": [
+    "光",
+    "音",
+    "熱",
+    "運動"
+   ],
+   "items": [
+    {
+     "label": "電灯",
+     "group": 0
+    },
+    {
+     "label": "信号機",
+     "group": 0
+    },
+    {
+     "label": "スピーカー",
+     "group": 1
+    },
+    {
+     "label": "アイロン",
+     "group": 2
+    },
+    {
+     "label": "トースター",
+     "group": 2
+    },
+    {
+     "label": "せん風機",
+     "group": 3
+    }
+   ],
+   "id": "rika.g6.elec.q17",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "no": "り6-054"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "豆電球と​発光ダイオードを​同じ​明るさで​光らせた​とき、使う​電気の​量が​少ないのは​どちらですか。",
+   "hints": [],
+   "explain": "発光ダイオードは、豆電球より​少ない​電気で​同じ​明るさに​光ります。電気を​むだ​なく​使えます。",
+   "options": [
+    "発光ダイオード",
+    "豆電球",
+    "どちらも​同じ",
+    "くらべる​ことは​できない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q18",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-055"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "発光ダイオードの​方が、豆電球より​電気を​むだ​なく​使える​ことを​確かめたい。どんな​実験を​すると​よいですか。",
+   "hints": [
+    "電気の​量を​そろえて、どれだけ​長く​光るかを​くらべよう。"
+   ],
+   "explain": "同じ​量の​電気で、どれだけ​長く​光り​続けるかを​くらべると、電気を​むだ​なく​使えるのは​どちらかが​分かります。",
+   "options": [
+    "同じ​量の​電気を​ためた​コンデンサーに​つなぎ、光り​続ける​時間を​くらべる",
+    "ちがう​量の​電気を​ためた​コンデンサーに​つなぎ、明るさを​くらべる",
+    "かん電池に​つないで、光の​色だけを​くらべる",
+    "豆電球と​発光ダイオードの、大きさを​くらべる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q19",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-056"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "光って​いる​豆電球に​さわると、あたたかく​なって​います。それは​なぜですか。",
+   "hints": [],
+   "explain": "豆電球は、電気を​光に​変える​とき、その​一部が​熱にも​変わって​しまいます。",
+   "options": [
+    "電気の​一部が、熱に​変わって​いるから",
+    "光が、とても​強いから",
+    "かん電池が、熱く​なって​いるから",
+    "まわりの​空気が、あたたかいから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q20",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-057"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "発光ダイオードの​電灯は、豆電球（白熱電球）に​くらべて​熱く​なりにくいです。それは​なぜですか。",
+   "hints": [],
+   "explain": "発光ダイオードは​電気を​むだ​なく​光に​変えるので、熱に​変わる​分が​少なく、熱く​なりにくいです。",
+   "options": [
+    "電気の​多くを​光に​変え、熱に​変わる​分が​少ないから",
+    "発光ダイオードは、電気を​使わないから",
+    "発光ダイオードの​光は、とても​弱いから",
+    "発光ダイオードは、熱を​外に​ためるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q21",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-058"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.elec.convert",
+   "prompt": "電気は、光・音・熱・運動など、いろいろな​ものに​変えて​使う​ことが​できる。",
+   "hints": [],
+   "explain": "電気は、光・音・熱・運動などに​変えて、くらしの​いろいろな​ところで​使われて​います。",
+   "answer": true,
+   "id": "rika.g6.elec.q22",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "no": "り6-059"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.heat",
+   "prompt": "電熱線に​電流を​流すと、どう​なりますか。",
+   "hints": [],
+   "explain": "電熱線に​電流を​流すと、電気が​熱に​変わって​発熱します。",
+   "options": [
+    "発熱する",
+    "まわりを​冷やす",
+    "音が出る",
+    "電気が​たまる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q23",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "no": "り6-060"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.heat",
+   "prompt": "長さが​同じで​太さの​ちがう​電熱線を、同じかん電池に​つないで、発ぽうポリスチレンを​切りました。早く​切れたのは​どちらですか。",
+   "hints": [],
+   "explain": "同じかん電池に​つないだ​とき、太い​電熱線の​方が​電流が​多く​流れ、発熱が​大きく​なるので、早く​切れます。",
+   "options": [
+    "太い電熱線",
+    "細い電熱線",
+    "どちらも​同じ",
+    "どちらも​切れない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q24",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "no": "り6-061"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g6.elec.heat",
+   "prompt": "電気を​おもに​熱に​変えて​使って​いる​ものを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "アイロン・電気ストーブ・電気ポットは、電気を​熱に​変えて​使って​います。せん風機は​おもに​運動に​変えて​います。",
+   "options": [
+    "アイロン",
+    "電気ストーブ",
+    "電気ポット",
+    "せん風機"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.elec.q25",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-062"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.program",
+   "prompt": "人が​近づいた​ときだけ​明かりが​つく​ように​したい。何を​使うと​よいですか。",
+   "hints": [],
+   "explain": "人を​感知する​センサーと​プログラムを​使うと、人が​近づいた​ときだけ​明かりを​つける​ことが​できます。",
+   "options": [
+    "人を​感知する​センサーと​プログラム",
+    "光電池と、くるくる​回る​モーター",
+    "コンデンサーと、発熱する​電熱線",
+    "手回し発電機と、豆電球"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q26",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "no": "り6-063"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.program",
+   "prompt": "明るさ​センサーを​使って、「暗く​なったら​明かりを​つける」​プログラムを​つくります。正しい​ものは​どれですか。",
+   "hints": [
+    "「もし〜なら」の​条件と、その​ときの​動きを​合わせて​考えよう。"
+   ],
+   "explain": "「もし​暗かったら​明かりを​つける、そうで​なければ​消す」と​すると、暗い​ときだけ​明かりが​つきます。",
+   "options": [
+    "もし​暗かったら​明かりを​つけ、そうで​なければ​消す",
+    "もし​明るかったら​明かりを​つけ、そうで​なければ​消す",
+    "センサーに​関係​なく、いつも​明かりを​つけて​おく",
+    "もし​暗かったら、明かりを​消す"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q27",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "no": "り6-064"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.program",
+   "prompt": "プログラムを​使って、必要な​ときだけ​明かりが​つく​ように​すると、どんな​よさが​ありますか。",
+   "hints": [],
+   "explain": "必要な​ときだけ​明かりを​つけると、電気の​むだづかいを​へらす​ことが​できます。",
+   "options": [
+    "電気の​むだづかいを​へらせる",
+    "電気が​どんどん​強く​なる",
+    "かん電池が​ふえて​いく",
+    "いつも​明るい​ままに​できる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.q28",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "no": "り6-065"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.elec.safety",
+   "prompt": "手回し発電機は、できるだけ​速く​回すのが​よい。",
+   "hints": [],
+   "explain": "速く​回し​すぎると、つないだ​器具や​発電機が​こわれる​ことが​あります。決められた​速さで​回します。",
+   "answer": false,
+   "id": "rika.g6.elec.q29",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "no": "り6-066"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.elec.store",
+   "prompt": "光電池で​つくった​電気を、昼の​うちに​{充|じゅう}電池に​ためて​おく​よさは​何ですか。",
+   "hints": [],
+   "explain": "光電池は​光が​ないと​発電​できません。昼に​ためて​おくと、夜にも​電気を​使う​ことが​できます。",
+   "options": [
+    "光の​ない​夜にも、電気を​使える​こと",
+    "光電池が​こわれにくく​なる​こと",
+    "ためると​電気の​量が​ふえる​こと",
+    "昼の​光が​より​強く​なる​こと"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-067"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "手回し発電機の​ハンドルを、何も​つながずに​回した​ときと、豆電球を​つないで​回した​ときを​くらべました。手ごたえは​どうでしたか。",
+   "hints": [
+    "電気を​使う​ものを​つなぐと、つくった​電気が​流れるよ。"
+   ],
+   "explain": "豆電球を​つなぐと​電流が​流れるので、ハンドルの​手ごたえが​重く​なります。何も​つながないと​電流が​流れないので、軽く​回ります。",
+   "options": [
+    "豆電球を​つないだ​ときの​方が​重い",
+    "何も​つながない​ときの​方が​重い",
+    "どちらも​同じ",
+    "つなぐと、ハンドルが​回らない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-068"
+  },
+  {
+   "kind": "order",
+   "tag": "rika.g6.elec.program",
+   "prompt": "「人が​いる​間だけ​明かりを​つけ、いなく​なって​10秒​たったら​消す」​プログラムの​流れに​なる​ように、ならべよう。",
+   "hints": [],
+   "explain": "センサーで​人が​いるかを​調べ、いれば​明かりを​つけます。いなく​なったら​10秒​待ってから、明かりを​消します。",
+   "items": [
+    "センサーで​人が​いるか​調べる",
+    "いたら​明かりを​つける",
+    "いなく​なったら​10秒​待つ",
+    "明かりを​消す"
+   ],
+   "id": "rika.g6.elec.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.elec.u4#program",
+   "no": "り6-069"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "手回し発電機を​2台​つなぎ、1台の​ハンドルを​回しました。もう​1台の​ハンドルは​どう​なりますか。",
+   "hints": [
+    "発電機の​なかには​モーターと​同じ​しくみが​入って​いるよ。"
+   ],
+   "explain": "回した​発電機で​つくられた​電気が​もう​1台に​流れ、そちらは​モーターと​して​はたらくので、ハンドルが​回り​出します。",
+   "options": [
+    "回り出す",
+    "まったく​動かない",
+    "反対に、重く​なって​止まる",
+    "熱く​なって​光る"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-070"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.elec.efficiency",
+   "prompt": "家の​電灯を、同じ​明るさの​豆電球（白熱電球）から​発光ダイオードの​電灯に​かえました。同じ​時間​使った​とき、どう​なりますか。",
+   "hints": [],
+   "explain": "発光ダイオードは、同じ​明るさでも​使う​電気の​量が​少ないので、電気を​むだ​なく​使えます。",
+   "options": [
+    "使う​電気の​量が​少なく​なる",
+    "使う​電気の​量が​多く​なる",
+    "使う​電気の​量は​変わらない",
+    "明るさが​半分に​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.elec.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.elec.u3#convert",
+   "shuffle": true,
+   "no": "り6-071"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-038",
+   "id": "rika.g6.elec.q01",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-039",
+   "id": "rika.g6.elec.q02",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-040",
+   "id": "rika.g6.elec.q03",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-041",
+   "id": "rika.g6.elec.q04",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-042",
+   "id": "rika.g6.elec.q05",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-043",
+   "id": "rika.g6.elec.q06",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-044",
+   "id": "rika.g6.elec.q07",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-045",
+   "id": "rika.g6.elec.q08",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-046",
+   "id": "rika.g6.elec.q09",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-047",
+   "id": "rika.g6.elec.q10",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-048",
+   "id": "rika.g6.elec.q11",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-049",
+   "id": "rika.g6.elec.q12",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-050",
+   "id": "rika.g6.elec.q13",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-051",
+   "id": "rika.g6.elec.q14",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-052",
+   "id": "rika.g6.elec.q15",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-053",
+   "id": "rika.g6.elec.q16",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-054",
+   "id": "rika.g6.elec.q17",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-055",
+   "id": "rika.g6.elec.q18",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-056",
+   "id": "rika.g6.elec.q19",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-057",
+   "id": "rika.g6.elec.q20",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-058",
+   "id": "rika.g6.elec.q21",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-059",
+   "id": "rika.g6.elec.q22",
+   "world": "かざぐるまの みさき／電気の変かんとむだのない使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-060",
+   "id": "rika.g6.elec.q23",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-061",
+   "id": "rika.g6.elec.q24",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-062",
+   "id": "rika.g6.elec.q25",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-063",
+   "id": "rika.g6.elec.q26",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-064",
+   "id": "rika.g6.elec.q27",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-065",
+   "id": "rika.g6.elec.q28",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-066",
+   "id": "rika.g6.elec.q29",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-067",
+   "id": "rika.g6.elec.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-068",
+   "id": "rika.g6.elec.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-069",
+   "id": "rika.g6.elec.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-070",
+   "id": "rika.g6.elec.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-071",
+   "id": "rika.g6.elec.a5",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

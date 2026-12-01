@@ -37,11 +37,25 @@
    "order": 5
   },
   {
+   "id": "rika.g3.A.circuit",
+   "name": "電気の 通り道",
+   "area": "misaki",
+   "grade": 3,
+   "order": 10
+  },
+  {
    "id": "rika.g3.A.magnet",
    "name": "じしゃくの せいしつ",
    "area": "misaki",
    "grade": 3,
    "order": 11
+  },
+  {
+   "id": "rika.g4.A.heat",
+   "name": "物のあたたまり方",
+   "area": "jikken",
+   "grade": 4,
+   "order": 10
   },
   {
    "id": "rika.g4.A.water",
@@ -58,11 +72,25 @@
    "order": 9
   },
   {
+   "id": "rika.g5.A.pendulum",
+   "name": "ふりこのきまり",
+   "area": "misaki",
+   "grade": 5,
+   "order": 10
+  },
+  {
    "id": "rika.g6.A.lever",
    "name": "てこのはたらきとしくみ",
    "area": "misaki",
    "grade": 6,
    "order": 8
+  },
+  {
+   "id": "rika.g6.A.elec",
+   "name": "電気と私たちのくらし",
+   "area": "misaki",
+   "grade": 6,
+   "order": 9
   }
  ],
  "strands": [
@@ -148,9 +176,10 @@
    "strand": "energy",
    "grade": 3,
    "units": [
+    "rika.g3.A.circuit",
     "rika.g3.A.magnet"
    ],
-   "label": "じゅんびちゅう：風やゴムのはたらき・太陽の光・音のせいしつ・電気の通り道"
+   "label": "じゅんびちゅう：風やゴムのはたらき・太陽の光・音のせいしつ"
   },
   {
    "strand": "particle",
@@ -185,9 +214,10 @@
    "strand": "particle",
    "grade": 4,
    "units": [
+    "rika.g4.A.heat",
     "rika.g4.A.water"
    ],
-   "label": "じゅんびちゅう：とじこめた空気と水・物の体積と温度・物のあたたまり方"
+   "label": "じゅんびちゅう：とじこめた空気と水・物の体積と温度"
   },
   {
    "strand": "life",
@@ -207,9 +237,10 @@
    "strand": "energy",
    "grade": 5,
    "units": [
-    "rika.g5.A.emag"
+    "rika.g5.A.emag",
+    "rika.g5.A.pendulum"
    ],
-   "label": "じゅんびちゅう：ふりこのきまり"
+   "label": ""
   },
   {
    "strand": "particle",
@@ -236,9 +267,10 @@
    "strand": "energy",
    "grade": 6,
    "units": [
-    "rika.g6.A.lever"
+    "rika.g6.A.lever",
+    "rika.g6.A.elec"
    ],
-   "label": "じゅんびちゅう：電気と私たちのくらし"
+   "label": ""
   },
   {
    "strand": "particle",

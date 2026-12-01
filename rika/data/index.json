@@ -50,6 +50,46 @@
    "name": "てこの​はたらきと​しくみ",
    "file": "g6-lever.json",
    "order": 8
+  },
+  {
+   "key": "circuit",
+   "id": "rika.g3.A.circuit",
+   "grade": 3,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "電気の 通り道",
+   "file": "g3-circuit.json",
+   "order": 10
+  },
+  {
+   "key": "heat",
+   "id": "rika.g4.A.heat",
+   "grade": 4,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "物の​あたたまり方",
+   "file": "g4-heat.json",
+   "order": 10
+  },
+  {
+   "key": "pendulum",
+   "id": "rika.g5.A.pendulum",
+   "grade": 5,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "ふりこの​きまり",
+   "file": "g5-pendulum.json",
+   "order": 10
+  },
+  {
+   "key": "elec",
+   "id": "rika.g6.A.elec",
+   "grade": 6,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "電気と​私たちの​くらし",
+   "file": "g6-elec.json",
+   "order": 9
   }
  ]
 }

@@ -1,0 +1,903 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.A.pendulum",
+ "grade": 5,
+ "unit": "ふりこのきまり",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g5.A.pendulum.u1",
+   "key": "u1",
+   "name": "ふりこの​1往復"
+  },
+  {
+   "id": "rika.g5.A.pendulum.u2",
+   "key": "u2",
+   "name": "ふりこの​長さと​時間"
+  },
+  {
+   "id": "rika.g5.A.pendulum.u3",
+   "key": "u3",
+   "name": "重さ・ふれは​ばと​時間"
+  },
+  {
+   "id": "rika.g5.A.pendulum.u4",
+   "key": "u4",
+   "name": "はかり方と​くらしでの​利用"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.pendulum.terms",
+   "label": "1往復・ふり​この​長さ・ふれはば"
+  },
+  {
+   "tag": "rika.g5.pendulum.length",
+   "label": "ふりこの​長さと​1往復の​時間"
+  },
+  {
+   "tag": "rika.g5.pendulum.weight",
+   "label": "おもりの​重さと​1往復の​時間"
+  },
+  {
+   "tag": "rika.g5.pendulum.amp",
+   "label": "ふれは​ばと​1往復の​時間"
+  },
+  {
+   "tag": "rika.g5.pendulum.control",
+   "label": "条件を​そろえた​実験"
+  },
+  {
+   "tag": "rika.g5.pendulum.measure",
+   "label": "時間の​はかり方と​平均"
+  },
+  {
+   "tag": "rika.g5.pendulum.use",
+   "label": "くらしの​中の​ふりこ"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.terms",
+   "prompt": "ふりこの「1往復」とは、どこから​どこまでですか。",
+   "hints": [
+    "「往」は​行く、「復」は​もどると​いう​意味だよ。"
+   ],
+   "explain": "おもりが​ふれ​始めた​位置から​反対側へ​行き、また​もとの​位置に​もどって​くるまでを​1往復と​いいます。",
+   "options": [
+    "ふれ​始めた​位置から​反対側へ​行き、もとの​位置に​もどるまで",
+    "ふれ​始めた​位置から、反対側の​いちばん​高い​位置まで",
+    "ふれ​始めた​位置から、真下を​通るまで",
+    "ふれ​始めてから、ふりこが​止まるまで"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q01",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "shuffle": true,
+   "no": "り5-040"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.terms",
+   "prompt": "「ふりこの​長さ」とは、どこから​どこまでの​長さですか。",
+   "hints": [],
+   "explain": "ふりこの​長さは、糸を​つるした​点（支点）から、おもりの​中心までの​長さです。",
+   "options": [
+    "糸を​つるした​点から、おもりの​中心まで",
+    "糸を​つるした​点から、おもりの​下の​はしまで",
+    "おもりを​つけて​いない​糸だけの​長さ",
+    "おもりの​上の​はしから、下の​はしまで"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q02",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "shuffle": true,
+   "no": "り5-041"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.terms",
+   "prompt": "「ふれはば」とは、何の​ことですか。",
+   "hints": [],
+   "explain": "ふれ​はばは、ふりこが​ふれる​大きさの​ことで、真下からの​角度などで​表します。",
+   "options": [
+    "ふりこが​ふれる​大きさ（真下からの​角度）",
+    "おもりの​重さ（何​gの​おもりか）",
+    "ふりこの​糸の​太さや、糸の色",
+    "1往復するのに​かかる​時間"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q03",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "shuffle": true,
+   "no": "り5-042"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "ふりこが​1往復する​時間は、ふりこの​長さに​よって​変わります。おもりの​重さや​ふれ​はばでは​変わりません。",
+   "blanks": [
+    {
+     "answer": "ふりこの長さ",
+     "options": [
+      "ふりこの長さ",
+      "おもりの重さ",
+      "ふれはば"
+     ]
+    }
+   ],
+   "id": "rika.g5.pendulum.q04",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "text": "ふりこが​1往復する​時間は、[[0]]によって​変わる。",
+   "no": "り5-043"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.weight",
+   "prompt": "ふりこが​1往復する​時間は、おもりの​重さに​よって​変わる。",
+   "hints": [
+    "おもりの​重さだけを​変えた​実験の​結果を​思い出そう。"
+   ],
+   "explain": "おもりの​重さを​変えても、ふりこの​長さが​同じなら、1往復する​時間は​変わりません。",
+   "answer": false,
+   "id": "rika.g5.pendulum.q05",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "no": "り5-044"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.amp",
+   "prompt": "ふれ​はばを​大きく​しても、1往復する​時間は​ほとんど​変わらない。",
+   "hints": [],
+   "explain": "ふれ​はばを​変えても、ふりこの​長さが​同じなら、1往復する​時間は​ほとんど​変わりません。",
+   "answer": true,
+   "id": "rika.g5.pendulum.q06",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "no": "り5-045"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "ふりこの​長さを​長く​すると、1往復する​時間は​どう​なりますか。",
+   "hints": [],
+   "explain": "ふりこの​長さが​長いほど、1往復する​時間は​長く​なります。",
+   "options": [
+    "長くなる",
+    "短くなる",
+    "変わらない",
+    "ふれなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q07",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-046"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "ふりこが​1往復する​時間を​短く​するには、どう​しますか。",
+   "hints": [
+    "1往復する​時間を​変えるのは、どの​条件だったかな。"
+   ],
+   "explain": "1往復する​時間は​ふりこの​長さで​決まるので、短く​するには​ふりこの​長さを​短く​します。",
+   "options": [
+    "ふりこの​長さを​短く​する",
+    "ふりこの​長さを​長く​する",
+    "おもりを​重く​する",
+    "ふれ​はばを​大きく​する"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q08",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-047"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "ふりこAは​長さ​50cm、ふりこBは​長さ​100cmです。おもりの​重さと​ふれ​はばは​同じです。1往復する​時間が​長いのは​どちらですか。",
+   "hints": [],
+   "explain": "ふりこの​長さが​長いほど​1往復する​時間は​長いので、100cmの​Bの​方が​長く​なります。",
+   "options": [
+    "B",
+    "A",
+    "どちらも​同じ",
+    "くらべられない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g5.pendulum.q09",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "no": "り5-048"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "ふりこの​長さが​同じなら、おもりの​重さや​ふれ​はばが​ちがっても、1往復する​時間は​変わらない。",
+   "hints": [],
+   "explain": "1往復する​時間を​決めるのは、ふりこの​長さです。長さが​同じなら、重さや​ふれ​はばが​ちがっても​時間は​変わりません。",
+   "answer": true,
+   "id": "rika.g5.pendulum.q10",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "no": "り5-049"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.use",
+   "prompt": "メトロノームは、ふりこの​おもりを​上の​方へ​動かすと、ゆっくり​ふれる​ように​なります。それは​なぜですか。",
+   "hints": [
+    "おもりを​上に​動かすと、支点から​おもりまでの​きょりは​どう​なるかな。"
+   ],
+   "explain": "メトロノームは、おもりを​上へ​動かすと、ふりこの​長さを​長く​したのと​同じに​なり、1往復する​時間が​長く（ゆっくりに）​なります。",
+   "options": [
+    "ふりこの​長さを​長く​したのと​同じに​なるから",
+    "おもりが​重く​なったのと​同じに​なるから",
+    "ふれ​はばが​大きく​なったのと​同じに​なるから",
+    "ふりこが​短く​なって、軽く​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q11",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-050"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.use",
+   "prompt": "ブランコで、1往復する​時間を​長く​するには、どう​すると​よいですか。",
+   "hints": [],
+   "explain": "ブランコも​ふりこと​同じです。くさり（ふりこの​長さ）が​長いほど、1往復する​時間は​長く​なります。",
+   "options": [
+    "くさりの​長い​ブランコに​乗る",
+    "体重の​重い​人が​乗る",
+    "大きく​こいで、ふれ​はばを​大きく​する",
+    "体重の​軽い​人が​乗る"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q12",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-051"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "おもりの​重さと、1往復する​時間の​関係を​調べます。変えない（同じに​する）​条件は​どれですか。",
+   "hints": [
+    "調べたい​条件だけを​変えるよ。"
+   ],
+   "explain": "おもりの​重さだけを​変え、ふりこの​長さと​ふれ​はばは​同じに​します。",
+   "options": [
+    "ふりこの​長さと​ふれ​はば",
+    "おもりの​重さ",
+    "ふりこの​長さだけ",
+    "何も​同じに​しなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q13",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-052"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "次の​4つの​条件で、ふりこの​1往復する​時間を​調べます。\nA：ふれは​ば20°・長さ​50cm・おもり10g\nB：ふれは​ば20°・長さ​50cm・おもり30g\nC：ふれは​ば30°・長さ​50cm・おもり10g\nD：ふれは​ば20°・長さ​100cm・おもり10g\nおもりの​重さに​よって​時間が​変わるかを​調べるには、どれと​どれを​くらべますか。",
+   "hints": [
+    "おもりの​重さだけが​ちがう​組み合わせを​さがそう。"
+   ],
+   "explain": "Aと​Bは、ふれ​はばと​ふりこの​長さが​同じで、おもりの​重さだけが​ちがいます。",
+   "options": [
+    "AとB",
+    "AとC",
+    "AとD",
+    "BとC"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q14",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-053"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "次の​4つの​条件で、ふりこの​1往復する​時間を​調べます。\nA：ふれは​ば20°・長さ​50cm・おもり10g\nB：ふれは​ば20°・長さ​50cm・おもり30g\nC：ふれは​ば30°・長さ​50cm・おもり10g\nD：ふれは​ば20°・長さ​100cm・おもり10g\nふれ​はばに​よって​時間が​変わるかを​調べるには、どれと​どれを​くらべますか。",
+   "hints": [
+    "ふれ​はばだけが​ちがう​組み合わせを​さがそう。"
+   ],
+   "explain": "Aと​Cは、ふりこの​長さと​おもりの​重さが​同じで、ふれ​はばだけが​ちがいます。",
+   "options": [
+    "AとC",
+    "AとB",
+    "AとD",
+    "BとD"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q15",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-054"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "次の​4つの​条件で、ふりこの​1往復する​時間を​調べます。\nA：ふれは​ば20°・長さ​50cm・おもり10g\nB：ふれは​ば20°・長さ​50cm・おもり30g\nC：ふれは​ば30°・長さ​50cm・おもり10g\nD：ふれは​ば20°・長さ​100cm・おもり10g\nふりこの​長さに​よって​時間が​変わるかを​調べるには、どれと​どれを​くらべますか。",
+   "hints": [
+    "ふりこの​長さだけが​ちがう​組み合わせを​さがそう。"
+   ],
+   "explain": "Aと​Dは、ふれ​はばと​おもりの​重さが​同じで、ふりこの​長さだけが​ちがいます。",
+   "options": [
+    "AとD",
+    "AとB",
+    "AとC",
+    "BとC"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q16",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-055"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "次の​4つの​条件の​ふりこで、1往復する​時間が​いちばん​長いのは​どれですか。\nA：ふれは​ば20°・長さ​50cm・おもり10g\nB：ふれは​ば20°・長さ​50cm・おもり30g\nC：ふれは​ば30°・長さ​50cm・おもり10g\nD：ふれは​ば20°・長さ​100cm・おもり10g\n",
+   "hints": [
+    "ふりこの​1往復する​時間を​変えるのは、どの​条件だったかな。"
+   ],
+   "explain": "1往復する​時間は​ふりこの​長さで​決まります。長さが​100cmの​Dが​いちばん​長く​なります。",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "id": "rika.g5.pendulum.q17",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "no": "り5-056"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "ふれ​はばに​よって​1往復する​時間が​変わるかを​調べます。「ふれは​ば20°・長さ​60cm・おもり10g」と​くらべる​条件と​して、正しい​ものは​どれですか。",
+   "hints": [
+    "ふれ​はばだけを​変えて、ほかは​同じに​するよ。"
+   ],
+   "explain": "ふれ​はばだけを​30°に​変え、ふりこの​長さ（60cm）と​おもりの​重さ（10g）は​同じに​します。",
+   "options": [
+    "ふれは​ば30°・長さ​60cm・おもり10g",
+    "ふれは​ば30°・長さ​30cm・おもり10g",
+    "ふれは​ば20°・長さ​60cm・おもり20g",
+    "ふれは​ば30°・長さ​60cm・おもり20g"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q18",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-057"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.weight",
+   "prompt": "おもりを​重く​しようと、おもりを​下へ​たてに​つなげて​つるしたら、1往復する​時間が​長く​なって​しまいました。それは​なぜですか。",
+   "hints": [
+    "ふりこの​長さは、支点から​おもりの​どこまでだったかな。"
+   ],
+   "explain": "おもりを​下へ​つなげると、おもりの​中心が​下がり、ふりこの​長さが​長く​なります。その​ため時間が​長く​なりました。",
+   "options": [
+    "ふりこの​長さが​長く​なったから",
+    "おもりが​重く​なったから",
+    "ふれ​はばが​小さく​なったから",
+    "糸が​のびて​細く​なったから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q19",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-058"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.weight",
+   "prompt": "おもりの​重さを​変える​とき、おもりは​どの​ように​つるすと​よいですか。",
+   "hints": [],
+   "explain": "おもりの​重さだけを​変える​ために、ふりこの​長さが​変わらない​よう、同じ​高さに​まとめて​つるします。",
+   "options": [
+    "ふりこの​長さが​変わらない​よう、同じ​高さに​まとめて​つるす",
+    "おもりを​下へ、たてに​長く​つなげて​つるす",
+    "おもりを​つるす​たびに、糸を​短く​切る",
+    "糸の​いろいろな​場所に、ばらばらに​つるす"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q20",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-059"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.amp",
+   "prompt": "ふれ​はばを​2倍に​すると、1往復する​時間も​2倍に​なる。",
+   "hints": [],
+   "explain": "ふれ​はばを​変えても、1往復する​時間は​ほとんど​変わりません。",
+   "answer": false,
+   "id": "rika.g5.pendulum.q21",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "no": "り5-060"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "1往復する​時間を​調べる​とき、10往復する​時間を​はかって​10で​わるのは​なぜですか。",
+   "hints": [],
+   "explain": "1往復は​とても​短い​時間なので、ストップウォッチの​おし方の​ずれが​大きく​なります。10往復を​はかって​10で​わると、正しく​求めやすく​なります。",
+   "options": [
+    "1往復は​時間が​短く、正しく​はかりにくいから",
+    "10往復の​方が、ふりこが​速く​ふれるから",
+    "10往復しないと、ふりこが​止まらないから",
+    "10で​わると、きりの​よい​数に​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q22",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "shuffle": true,
+   "no": "り5-061"
+  },
+  {
+   "kind": "number",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "ふりこが​10往復する​時間を​3回​はかったら、15秒・16秒・14秒でした。10往復する​平均の​時間は​何秒ですか。",
+   "hints": [
+    "3回の​時間を​たして、3で​わろう。"
+   ],
+   "explain": "(15＋16＋14)÷3＝15で、10往復する​平均の​時間は​15秒です。",
+   "answer": 15,
+   "unit": "秒",
+   "id": "rika.g5.pendulum.q23",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "no": "り5-062"
+  },
+  {
+   "kind": "number",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "10往復する​平均の​時間が​14秒でした。1往復する​平均の​時間は​何秒ですか。",
+   "hints": [
+    "10往復の​時間を​10で​わろう。"
+   ],
+   "explain": "14÷10＝1.4で、1往復する​平均の​時間は​1.4秒です。",
+   "answer": 1.4,
+   "unit": "秒",
+   "id": "rika.g5.pendulum.q24",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "no": "り5-063"
+  },
+  {
+   "kind": "number",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "10往復する​時間を​3回​はかると、12秒・13秒・14秒でした。1往復する​平均の​時間は​何秒ですか。",
+   "hints": [
+    "まず​10往復の​平均を​出し、それを​10で​わろう。"
+   ],
+   "explain": "10往復の​平均は(12＋13＋14)÷3＝13秒。1往復は​13÷10＝1.3秒です。",
+   "answer": 1.3,
+   "unit": "秒",
+   "id": "rika.g5.pendulum.q25",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "no": "り5-064"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "10往復の​時間を​はかる​ときの​数え方と​して、正しい​ものは​どれですか。",
+   "hints": [],
+   "explain": "手を​はなした​ときを​0と​し、おもりが​もとの​位置に​もどる​たびに​1、2…と​数えます。",
+   "options": [
+    "手を​はなした​ときを​0と​し、もとの​位置に​もどる​たびに​1、2…と​数える",
+    "手を​はなした​ときを​1と​し、もとの​位置に​もどる​たびに​数える",
+    "おもりが​真下を​通る​たびに、1、2…と​数える",
+    "ふりこが​動き​始めて、少し​たってから​数え​始める"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q26",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "shuffle": true,
+   "no": "り5-065"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "何回か​はかって​平均を​出すのは、はかる​ときの​ずれを​小さく​する​ためで​ある。",
+   "hints": [],
+   "explain": "はかる​たびに​少しずつ​ずれが​出ます。何回か​はかって​平均を​出すと、ずれの​えいきょうを​小さく​できます。",
+   "answer": true,
+   "id": "rika.g5.pendulum.q27",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "no": "り5-066"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.use",
+   "prompt": "ふりこ時計は、ふりこの​どんな​きまりを​使って​いますか。",
+   "hints": [],
+   "explain": "ふりこの​長さが​同じなら、1往復する​時間は​ほぼ​同じなので、時間を​はかるのに​使えます。",
+   "options": [
+    "ふりこの​長さが​同じなら、1往復する​時間が​ほぼ​同じ",
+    "おもりが​重いほど、1往復する​時間が​長い",
+    "ふれ​はばが​大きいほど、1往復する​時間が​長い",
+    "ふりこは、いつまでも​同じ​はばで​ふれ​続ける"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.q28",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "shuffle": true,
+   "no": "り5-067"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "ふりこの​長さを​25cmから​100cm（4倍）に​しました。1往復する​時間は​どう​なりますか。",
+   "hints": [
+    "長さを​長く​すると​時間は​長く​なるけれど、長さと​同じ​倍には​ならないよ。"
+   ],
+   "explain": "ふりこの​長さを​4倍に​すると、1往復する​時間は約2倍に​なります。長さを​長く​すると​時間は​長く​なりますが、長さに​比例して​長く​なる​わけでは​ありません。",
+   "options": [
+    "約2倍に​なる",
+    "約4倍に​なる",
+    "変わらない",
+    "約半分に​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-068"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "糸を​つるした​点の​真下に​くぎを​打ち、ふりこが​かた側に​ふれる​ときだけ、糸が​くぎに​かかる​ように​しました。1往復する​時間は​どう​なりますか。",
+   "hints": [
+    "糸が​くぎに​かかって​いる​間、ふりこの​長さは​どう​なるかな。"
+   ],
+   "explain": "糸が​くぎに​かかって​いる​間は、ふりこの​長さが​短く​なったのと​同じに​なるので、1往復する​時間は​短く​なります。",
+   "options": [
+    "くぎが​ない​ときより​短く​なる",
+    "くぎが​ない​ときより​長く​なる",
+    "くぎが​ない​ときと​同じ",
+    "ふりこが​止まって​しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-069"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.pendulum.weight",
+   "prompt": "同じ​大きさの​ゴルフボールと​ピンポン玉を、それぞれ​同じ​長さの​糸で​つるして​ふりこに​しました。1往復する​時間を​くらべると​どう​なりますか。",
+   "hints": [
+    "重さが​ちがっても、ふりこの​長さが​同じなら…。"
+   ],
+   "explain": "重さは​ちがいますが、ふりこの​長さが​同じなので、1往復する​時間は​ほぼ​同じに​なります。",
+   "options": [
+    "ほぼ​同じに​なる",
+    "ゴルフボールの​方が​長い",
+    "ピンポン玉の​方が​長い",
+    "ゴルフボールの​ふりこは​ふれない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-070"
+  },
+  {
+   "kind": "number",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "ふりこが​10往復する​時間を​4回​はかると、18秒・19秒・19秒・20秒でした。1往復する​平均の​時間は​何秒ですか。",
+   "hints": [
+    "4回の​平均を​出してから、10で​わろう。"
+   ],
+   "explain": "10往復の​平均は(18＋19＋19＋20)÷4＝19秒。1往復は​19÷10＝1.9秒です。",
+   "answer": 1.9,
+   "unit": "秒",
+   "id": "rika.g5.pendulum.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "no": "り5-071"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.pendulum.control",
+   "prompt": "「ふりこの​長さ​30cm・おもり10g・ふれは​ば20°」と「ふりこの​長さ​60cm・おもり20g・ふれは​ば20°」の​結果を​くらべても、おもりの​重さの​えいきょうは​分かりません。それは​なぜですか。",
+   "hints": [],
+   "explain": "2つの​条件が​同時に​ちがうと、時間の​ちがいが​どちらの​条件に​よる​ものか​分かりません。",
+   "options": [
+    "ふりこの​長さと​おもりの​重さの、2つの​条件が​ちがうから",
+    "ふれ​はばが、2つとも​同じだから",
+    "おもりが、20gより​軽いから",
+    "ふりこの​長さが、100cmより​短いから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.pendulum.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-072"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-040",
+   "id": "rika.g5.pendulum.q01",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-041",
+   "id": "rika.g5.pendulum.q02",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-042",
+   "id": "rika.g5.pendulum.q03",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-043",
+   "id": "rika.g5.pendulum.q04",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-044",
+   "id": "rika.g5.pendulum.q05",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-045",
+   "id": "rika.g5.pendulum.q06",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-046",
+   "id": "rika.g5.pendulum.q07",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-047",
+   "id": "rika.g5.pendulum.q08",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-048",
+   "id": "rika.g5.pendulum.q09",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-049",
+   "id": "rika.g5.pendulum.q10",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-050",
+   "id": "rika.g5.pendulum.q11",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-051",
+   "id": "rika.g5.pendulum.q12",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-052",
+   "id": "rika.g5.pendulum.q13",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-053",
+   "id": "rika.g5.pendulum.q14",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-054",
+   "id": "rika.g5.pendulum.q15",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-055",
+   "id": "rika.g5.pendulum.q16",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-056",
+   "id": "rika.g5.pendulum.q17",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-057",
+   "id": "rika.g5.pendulum.q18",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-058",
+   "id": "rika.g5.pendulum.q19",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-059",
+   "id": "rika.g5.pendulum.q20",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-060",
+   "id": "rika.g5.pendulum.q21",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-061",
+   "id": "rika.g5.pendulum.q22",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-062",
+   "id": "rika.g5.pendulum.q23",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-063",
+   "id": "rika.g5.pendulum.q24",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-064",
+   "id": "rika.g5.pendulum.q25",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-065",
+   "id": "rika.g5.pendulum.q26",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-066",
+   "id": "rika.g5.pendulum.q27",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-067",
+   "id": "rika.g5.pendulum.q28",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-068",
+   "id": "rika.g5.pendulum.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-069",
+   "id": "rika.g5.pendulum.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-070",
+   "id": "rika.g5.pendulum.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-071",
+   "id": "rika.g5.pendulum.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-072",
+   "id": "rika.g5.pendulum.a5",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

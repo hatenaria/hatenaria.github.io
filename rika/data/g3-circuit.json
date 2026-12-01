@@ -1,0 +1,1013 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.circuit",
+ "grade": 3,
+ "unit": "電気の 通り道",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g3.A.circuit.u1",
+   "key": "u1",
+   "name": "明かりが つく つなぎ方"
+  },
+  {
+   "id": "rika.g3.A.circuit.u2",
+   "key": "u2",
+   "name": "電気を 通す 物"
+  },
+  {
+   "id": "rika.g3.A.circuit.u3",
+   "key": "u3",
+   "name": "豆電球と スイッチ"
+  },
+  {
+   "id": "rika.g3.A.circuit.u4",
+   "key": "u4",
+   "name": "安全と 調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.circuit.circuit",
+   "label": "回路（電気の 通り道）"
+  },
+  {
+   "tag": "rika.g3.circuit.pole",
+   "label": "＋きょくと −きょく"
+  },
+  {
+   "tag": "rika.g3.circuit.conduct",
+   "label": "電気を 通す 物"
+  },
+  {
+   "tag": "rika.g3.circuit.metal",
+   "label": "金ぞくと 電気"
+  },
+  {
+   "tag": "rika.g3.circuit.coat",
+   "label": "かんの 表面と 電気"
+  },
+  {
+   "tag": "rika.g3.circuit.bulb",
+   "label": "豆電球の しくみ"
+  },
+  {
+   "tag": "rika.g3.circuit.switch",
+   "label": "スイッチの はたらき"
+  },
+  {
+   "tag": "rika.g3.circuit.safety",
+   "label": "安全な あつかい方"
+  },
+  {
+   "tag": "rika.g3.circuit.inquiry",
+   "label": "調べ方と 問題の 見つけ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "豆電球に 明かりが つくのは、どんな ときですか。",
+   "hints": [
+    "かん電池の 2つの きょくに、どう つながって いるかな。"
+   ],
+   "explain": "かん電池の ＋{極|きょく}、豆電球、−{極|きょく}が どう線で 1つの わの ように つながると、電気が 通って 明かりが つきます。",
+   "options": [
+    "＋{極|きょく}と −{極|きょく}に、どう線が 1つの わの ように つながった とき",
+    "＋{極|きょく}だけに、どう線を 2本とも つないだ とき",
+    "−{極|きょく}だけに、どう線を 2本とも つないだ とき",
+    "どう線が とちゅうで 切れて いる とき"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "shuffle": true,
+   "no": "り3-102"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "電気の 通り道が 1つの わの ように つながった ものを「回路」と いいます。",
+   "text": "電気の 通り道が、1つの わの ように なって いる ものを [[0]]と いう。",
+   "blanks": [
+    {
+     "answer": "回路",
+     "options": [
+      "回路",
+      "ソケット",
+      "スイッチ",
+      "フィラメント"
+     ]
+    }
+   ],
+   "id": "rika.g3.circuit.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-103"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "豆電球の 2本の どう線を、かん電池の ＋{極|きょく}に 両方とも つなぐと、明かりが つく。",
+   "hints": [
+    "かん電池の きょくは 2つ あったね。"
+   ],
+   "explain": "どう線は ＋{極|きょく}と −{極|きょく}に 1本ずつ つなぎます。同じ きょくに 2本とも つないでも、わの ような 通り道に ならないので つきません。",
+   "answer": false,
+   "id": "rika.g3.circuit.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-104"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "明かりが つく つなぎ方と、つかない つなぎ方に 分けよう。",
+   "hints": [
+    "電気の 通り道が、とちゅうで とぎれて いないかを 考えよう。"
+   ],
+   "explain": "＋{極|きょく}から 豆電球を 通って −{極|きょく}まで、とぎれずに つながって いれば 明かりが つきます。切れめや ビニール、同じ きょくへの つなぎ方では つきません。",
+   "groups": [
+    "明かりが つく",
+    "明かりが つかない"
+   ],
+   "items": [
+    {
+     "label": "＋{極|きょく}と −{極|きょく}に 1本ずつ つなぐ",
+     "group": 0
+    },
+    {
+     "label": "2本とも −{極|きょく}に つなぐ",
+     "group": 1
+    },
+    {
+     "label": "どう線が とちゅうで 切れて いる",
+     "group": 1
+    },
+    {
+     "label": "どう線の ビニールを むかずに つなぐ",
+     "group": 1
+    },
+    {
+     "label": "ソケットに 豆電球が しっかり 入って いる",
+     "group": 0
+    }
+   ],
+   "id": "rika.g3.circuit.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-105"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "つないだのに 明かりが つきませんでした。まず たしかめる ことは 何ですか。",
+   "hints": [
+    "電気の 通り道が どこかで とぎれて いないかな。"
+   ],
+   "explain": "明かりが つかない ときは、どう線の はずれや ゆるみ、豆電球の ゆるみなど、通り道が とぎれて いる ところが ないかを たしかめます。",
+   "options": [
+    "どう線や 豆電球に、ゆるみや 切れめが ないか",
+    "かん電池の 外がわの 色や もようが どうか",
+    "どう線の 長さが、2本とも 同じか どうか",
+    "へやの 明るさが、どれくらいか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "shuffle": true,
+   "no": "り3-106"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.pole",
+   "prompt": "かん電池の、でっぱって いる 方の はしを 何と いいますか。",
+   "hints": [],
+   "explain": "かん電池の でっぱって いる 方が ＋{極|きょく}、平らな 方が −{極|きょく}です。",
+   "options": [
+    "＋{極|きょく}",
+    "−{極|きょく}",
+    "N{極|きょく}",
+    "S{極|きょく}"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.circuit.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-107"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "どう線が とちゅうで 切れて いると、豆電球に 明かりは つかない。",
+   "hints": [],
+   "explain": "通り道が とちゅうで とぎれると、電気が 通らないので 明かりは つきません。",
+   "answer": true,
+   "id": "rika.g3.circuit.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-108"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "ソケットを 使わずに 豆電球に 明かりを つけたい。どう線を 豆電球の どこに つなぎますか。",
+   "hints": [
+    "豆電球の 中の 通り道は、2か所に つながって いるよ。"
+   ],
+   "explain": "豆電球の 下の 先と、横の ねじの ところが、中の 細い 線に つながって います。この 2か所に つなぐと 回路に なります。",
+   "options": [
+    "下の 先の ところと、横の ねじの ところ",
+    "ガラスの 玉の 上と、ガラスの 玉の 下",
+    "横の ねじの ところに、2本とも",
+    "下の 先の ところに、2本とも"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "shuffle": true,
+   "no": "り3-109"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "回路の とちゅうに はさむと、明かりが つく 物は どれですか。",
+   "hints": [],
+   "explain": "鉄の くぎは 金ぞくなので 電気を 通し、明かりが つきます。木・紙・プラスチックは 電気を 通しません。",
+   "options": [
+    "鉄の くぎ",
+    "木の わりばし",
+    "紙の ストロー",
+    "プラスチックの 下じき"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-110"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "電気を 通す 物と、通さない 物に 分けよう。",
+   "hints": [
+    "金ぞくで できて いるか どうかで 考えよう。"
+   ],
+   "explain": "鉄・アルミニウム・どうは 金ぞくなので 電気を 通します。ガラス・ゴム・木は 電気を 通しません。",
+   "groups": [
+    "電気を 通す",
+    "電気を 通さない"
+   ],
+   "items": [
+    {
+     "label": "鉄の クリップ",
+     "group": 0
+    },
+    {
+     "label": "アルミニウムはく",
+     "group": 0
+    },
+    {
+     "label": "10円玉（どう）",
+     "group": 0
+    },
+    {
+     "label": "ガラスの コップ",
+     "group": 1
+    },
+    {
+     "label": "わゴム",
+     "group": 1
+    },
+    {
+     "label": "木の つみ木",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.circuit.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "no": "り3-111"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.circuit.metal",
+   "prompt": "金ぞくは、電気を 通す。",
+   "hints": [],
+   "explain": "鉄・アルミニウム・どうなどの 金ぞくは、電気を 通します。",
+   "answer": true,
+   "id": "rika.g3.circuit.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "no": "り3-112"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.circuit.coat",
+   "prompt": "アルミニウムの かんの 表面に どう線を あてても 明かりが つきませんでしたが、表面を 紙やすりで けずると つきました。それは なぜですか。",
+   "hints": [
+    "かんの 表面には、色や もようが ついて いたね。"
+   ],
+   "explain": "かんの 表面には、電気を 通さない とりょうなどが ぬって あります。けずると 中の 金ぞくが 出て くるので、電気が 通ります。",
+   "options": [
+    "表面に、電気を 通さない ものが ぬって あったから",
+    "けずると、かんが 鉄に かわるから",
+    "けずると、かんが あたたかく なるから",
+    "けずった ところだけ、じしゃくに なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-113"
+  },
+  {
+   "kind": "multi",
+   "set": "u2",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "電気を 通さない 物を、すべて えらぼう。",
+   "hints": [
+    "金ぞくは どれかな。"
+   ],
+   "explain": "ガラス・ゴム・紙は 電気を 通しません。鉄は 金ぞくなので 電気を 通します。",
+   "options": [
+    "ガラス",
+    "ゴム",
+    "紙",
+    "鉄"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.circuit.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-114"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "はさみの 中で、電気を 通すのは どこですか。",
+   "hints": [],
+   "explain": "鉄で できた 切る ところは 電気を 通し、プラスチックの 持つ ところは 通しません。",
+   "options": [
+    "切る ところ（鉄）",
+    "持つ ところ（プラスチック）",
+    "はさみの ぜんぶ",
+    "どこも 通さない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-115"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.circuit.metal",
+   "prompt": "どんな 物が 電気を 通すと いえますか。",
+   "hints": [
+    "電気を 通した 物に、にて いる ところは 何かな。"
+   ],
+   "explain": "電気を 通すのは、鉄・アルミニウム・どうなどの 金ぞくで できた 物です。",
+   "options": [
+    "金ぞくで できた 物",
+    "かたくて じょうぶな 物",
+    "ぴかぴか 光って いる 物",
+    "重くて 大きい 物"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-116"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.circuit.metal",
+   "prompt": "じしゃくに つかない 物は、電気も 通さない。",
+   "hints": [
+    "アルミニウムや 10円玉（どう）は、じしゃくに つくかな。電気は 通すかな。"
+   ],
+   "explain": "アルミニウムや どうは じしゃくに つきませんが、金ぞくなので 電気を 通します。じしゃくに つくか どうかと、電気を 通すか どうかは べつの せいしつです。",
+   "answer": false,
+   "id": "rika.g3.circuit.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "no": "り3-117"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.circuit.metal",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "鉄・アルミニウム・どうなどを まとめて「金ぞく」と いいます。金ぞくは 電気を 通します。",
+   "text": "鉄や アルミニウム、どうなどを まとめて [[0]]と いう。",
+   "blanks": [
+    {
+     "answer": "金ぞく",
+     "options": [
+      "金ぞく",
+      "プラスチック",
+      "ガラス",
+      "ゴム"
+     ]
+    }
+   ],
+   "id": "rika.g3.circuit.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "no": "り3-118"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.switch",
+   "prompt": "スイッチは、どんな はたらきを しますか。",
+   "hints": [],
+   "explain": "スイッチは、回路を つないだり 切ったり して、明かりを つけたり 消したり します。",
+   "options": [
+    "回路を つないだり 切ったり する",
+    "電気を 中に ためて おく",
+    "電気を 強く して 明るく する",
+    "かん電池を 長もちさせる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-119"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "豆電球の 中で 光って いる、細い 線を 何と いいますか。",
+   "hints": [],
+   "explain": "豆電球の 中の 細い 線を「フィラメント」と いいます。ここに 電気が 通ると 光ります。",
+   "options": [
+    "フィラメント",
+    "コイル",
+    "ソケット",
+    "スイッチ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-120"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "豆電球の フィラメントが 切れると、明かりは つかない。",
+   "hints": [],
+   "explain": "フィラメントも 電気の 通り道の 一部です。切れると 回路が とぎれるので、明かりは つきません。",
+   "answer": true,
+   "id": "rika.g3.circuit.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "no": "り3-121"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "明かりの つく 回路の とちゅうに、紙を 1まい はさみました。どう なりますか。",
+   "hints": [
+    "紙は 電気を 通すかな。"
+   ],
+   "explain": "紙は 電気を 通さないので、回路が とぎれて 明かりは 消えます。",
+   "options": [
+    "明かりが 消える",
+    "明かりが もっと 明るく なる",
+    "明かりは そのまま つく",
+    "豆電球が こわれる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-122"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.switch",
+   "prompt": "明かりの ついて いる 回路で、どう線を 1か所 はずすと、どう なりますか。",
+   "hints": [],
+   "explain": "1か所でも はずれると、電気の 通り道が とぎれるので 明かりは 消えます。",
+   "options": [
+    "明かりが 消える",
+    "明かりが 明るく なる",
+    "明かりは そのまま つく",
+    "明かりが 点めつする"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-123"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "どう線の はしの ビニールを むいて から つなぐのは なぜですか。",
+   "hints": [
+    "ビニールは 電気を 通すかな。"
+   ],
+   "explain": "ビニールは 電気を 通さないので、むいて 中の どう（金ぞく）を 出して つなぎます。",
+   "options": [
+    "中の 金ぞく（どう）に 電気を 通すため",
+    "どう線を 長く して 使うため",
+    "どう線を 見やすく するため",
+    "どう線を 軽く して おくため"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-124"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "どう線の 外がわの ビニールは、電気を 通さない。",
+   "hints": [],
+   "explain": "ビニールは 電気を 通しません。だから、つなぐ ところは ビニールを むいて、中の どうを 出します。",
+   "answer": true,
+   "id": "rika.g3.circuit.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "no": "り3-125"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.inquiry",
+   "prompt": "ゆいさんは、回路の とちゅうに、太い はり金、細い はり金、ぐるぐる まげた はり金（どれも 鉄）を はさんで 調べました。どんな 問題を 調べようと したのでしょう。",
+   "hints": [
+    "3つの はり金で、ちがう ことと 同じ ことは 何かな。"
+   ],
+   "explain": "どれも 鉄で、太さや 形だけが ちがいます。だから「太さや 形を かえても 電気を 通すのか」を 調べたと 考えられます。",
+   "options": [
+    "鉄の はり金は、太さや 形を かえても 電気を 通すのか",
+    "どんな 物が、電気を 通すのか",
+    "かん電池は、どちら向きに つなぐと よいのか",
+    "鉄の はり金の 重さは、形で かわるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-126"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g3.circuit.safety",
+   "prompt": "かん電池や どう線を 使う ときに 気を つける こととして、正しい ものを すべて えらぼう。",
+   "hints": [
+    "あぶない ことや、まわりに めいわくに なる ことは どれかな。"
+   ],
+   "explain": "かん電池と どう線だけを つなぐと あつく なって あぶないです。コンセントは とても 強い 電気なので 使いません。かん電池は 使い おわったら はずし、決められた ところに すてます。",
+   "options": [
+    "かん電池と どう線だけを、わの ように つながない",
+    "どう線を、家の コンセントに さしこまない",
+    "かん電池は、いつも つないだ ままに して おく",
+    "使えなく なった かん電池は、どこに すてても よい"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g3.circuit.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u4#safety",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-127"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.circuit.safety",
+   "prompt": "かん電池の ＋{極|きょく}と −{極|きょく}を、豆電球を 入れずに どう線だけで つなぐと、どう なりますか。",
+   "hints": [],
+   "explain": "どう線だけで つなぐと、大きな 電気が 流れて、どう線や かん電池が あつく なり あぶないです。ぜったいに しません。",
+   "options": [
+    "どう線や かん電池が あつく なって あぶない",
+    "豆電球が なくても 明かりが つく",
+    "かん電池に 電気が たまって いく",
+    "何も おこらず、安全で ある"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u4#safety",
+   "shuffle": true,
+   "no": "り3-128"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.circuit.safety",
+   "prompt": "家の コンセントを 使って 実けんしては いけないのは なぜですか。",
+   "hints": [],
+   "explain": "家の コンセントの 電気は、かん電池より ずっと 強く、さわると 大けがを する ことが あります。",
+   "options": [
+    "電気が とても 強くて、大けがを する ことが あるから",
+    "コンセントには、電気が 来て いないから",
+    "豆電球が、ふつうより 暗く なるから",
+    "かん電池より、電気が 弱いから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u4#safety",
+   "shuffle": true,
+   "no": "り3-129"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.circuit.inquiry",
+   "prompt": "豆電球・かん電池・どう線で、先の 2本を あけた「電気を 通すか 調べる 道具」を 作りました。先を ある 物に あてて 明かりが ついたら、その 物は どうだと いえますか。",
+   "hints": [
+    "明かりが つくのは、通り道が つながった ときだね。"
+   ],
+   "explain": "あてた 物が 電気を 通すと、回路が つながって 明かりが つきます。",
+   "options": [
+    "電気を 通す",
+    "電気を 通さない",
+    "じしゃくに つく",
+    "とても 重い"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.q29",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u4#safety",
+   "shuffle": true,
+   "no": "り3-130"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "10円玉を 回路の とちゅうに はさむと、明かりが つく。",
+   "hints": [
+    "10円玉は どうで できて いるよ。"
+   ],
+   "explain": "10円玉は どう（金ぞく）で できて いるので 電気を 通し、明かりが つきます。",
+   "answer": true,
+   "id": "rika.g3.circuit.q30",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u4#safety",
+   "no": "り3-131"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.circuit.switch",
+   "prompt": "回路の とちゅうに、スイッチを 2つ ならべて つなぎました。明かりが つくのは どんな ときですか。",
+   "hints": [
+    "電気は、2つの スイッチを じゅんに 通るよ。"
+   ],
+   "explain": "スイッチが 2つ ならんで いると、電気は 両方を 通ります。どちらかが 切れて いると 回路が とぎれるので、2つとも 入れた ときだけ つきます。",
+   "options": [
+    "2つとも スイッチを 入れた とき",
+    "どちらか 1つを 入れた とき",
+    "2つとも スイッチを 切った とき",
+    "スイッチに かかわらず いつも"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-132"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.circuit.inquiry",
+   "prompt": "アルミニウムはくは、丸めたり 細長く したり して 形を かえても、電気を 通す。",
+   "hints": [],
+   "explain": "電気を 通すか どうかは、形では なく 何で できて いるか（ざいりょう）で 決まります。",
+   "answer": true,
+   "id": "rika.g3.circuit.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "no": "り3-133"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.circuit.coat",
+   "prompt": "さびて いる 鉄の くぎに どう線を あてたら、明かりが つきにくかったです。どう すると よいですか。",
+   "hints": [
+    "かんの 表面を けずった ときの ことを 思い出そう。"
+   ],
+   "explain": "さびは 電気を 通しにくいです。さびを けずって 中の 鉄を 出すと、電気が 通りやすく なります。",
+   "options": [
+    "さびを けずって、ぴかぴかの ところに あてる",
+    "くぎを 水で ぬらしてから あてる",
+    "くぎを 紙で つつんでから あてる",
+    "くぎを ひやしてから あてる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-134"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "豆電球の 中にも 電気の 通り道が あり、回路の 一部に なって いる。",
+   "hints": [],
+   "explain": "豆電球の 下の 先と 横の ねじは、中の フィラメントで つながって います。豆電球の 中も 回路の 一部です。",
+   "answer": true,
+   "id": "rika.g3.circuit.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "no": "り3-135"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.circuit.conduct",
+   "prompt": "スプーンで 電気を 通すか 調べました。明かりが つくのは どれですか。",
+   "hints": [],
+   "explain": "金ぞくの スプーンは 電気を 通します。プラスチック・木・せとものは 通しません。",
+   "options": [
+    "金ぞくの スプーン",
+    "プラスチックの スプーン",
+    "木の スプーン",
+    "せとものの スプーン"
+   ],
+   "answer": 0,
+   "id": "rika.g3.circuit.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.circuit.u2#conduct",
+   "shuffle": true,
+   "no": "り3-136"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-102",
+   "id": "rika.g3.circuit.q01",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-103",
+   "id": "rika.g3.circuit.q02",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-104",
+   "id": "rika.g3.circuit.q03",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-105",
+   "id": "rika.g3.circuit.q04",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-106",
+   "id": "rika.g3.circuit.q05",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-107",
+   "id": "rika.g3.circuit.q06",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-108",
+   "id": "rika.g3.circuit.q07",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-109",
+   "id": "rika.g3.circuit.q08",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-110",
+   "id": "rika.g3.circuit.q09",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-111",
+   "id": "rika.g3.circuit.q10",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-112",
+   "id": "rika.g3.circuit.q11",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-113",
+   "id": "rika.g3.circuit.q12",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-114",
+   "id": "rika.g3.circuit.q13",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-115",
+   "id": "rika.g3.circuit.q14",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-116",
+   "id": "rika.g3.circuit.q15",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-117",
+   "id": "rika.g3.circuit.q16",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-118",
+   "id": "rika.g3.circuit.q17",
+   "world": "かざぐるまの みさき／電気を 通す 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-119",
+   "id": "rika.g3.circuit.q18",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-120",
+   "id": "rika.g3.circuit.q19",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-121",
+   "id": "rika.g3.circuit.q20",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-122",
+   "id": "rika.g3.circuit.q21",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-123",
+   "id": "rika.g3.circuit.q22",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-124",
+   "id": "rika.g3.circuit.q23",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-125",
+   "id": "rika.g3.circuit.q24",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-126",
+   "id": "rika.g3.circuit.q25",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-127",
+   "id": "rika.g3.circuit.q26",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-128",
+   "id": "rika.g3.circuit.q27",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-129",
+   "id": "rika.g3.circuit.q28",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-130",
+   "id": "rika.g3.circuit.q29",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-131",
+   "id": "rika.g3.circuit.q30",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-132",
+   "id": "rika.g3.circuit.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-133",
+   "id": "rika.g3.circuit.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-134",
+   "id": "rika.g3.circuit.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-135",
+   "id": "rika.g3.circuit.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-136",
+   "id": "rika.g3.circuit.a5",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}
