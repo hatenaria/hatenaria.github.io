@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>print-kit の ためし</title>
+<style>
+body{font-family:"BIZ UDPGothic",sans-serif;margin:24px;background:#f6f1e6;color:#3a3226}
+button{min-height:56px;padding:0 20px;margin:6px;border:0;border-radius:14px;background:#ffd66b;font-size:18px;font-weight:700;cursor:pointer}
+p{max-width:720px;line-height:1.8}
+</style>
+</head>
+<body>
+<h1>print-kit の ためし</h1>
+<p>算数は「数を かえた 類題」（計算・ぼうグラフ・長方形の 面積の 図を 数から 自動で かく）の 見本、国語は 漢字プレテスト（たて書き）の 見本です。<br>
+?seed=数 で 類題の 数が かわります。</p>
+<button id="math">🖨 さんすうの 類題プリント</button>
+<button id="kanji">🖨 かんじ プレテスト</button>
+<script type="module">
+import { openPrint, PRINT_KIT_VERSION } from '../../common/print-kit.js';
+document.title += ' ' + PRINT_KIT_VERSION;
+
+// ---- 類題を つくる（見本。ほんものは 算数の 島が もつ）
+let seed = Number(new URLSearchParams(location.search).get('seed')) || 7;
+const rnd = (a, b) => { seed = (seed * 1103515245 + 12345) % 2147483648; return a + (seed % (b - a + 1)); };
+
+// 2けた＋2けた（くり上がり あり）
+const used = new Set();
+function addCarry(i) {
+  let a, b; do { a = rnd(12, 79); b = rnd(12, 89 - a); } while ((a % 10) + (b % 10) < 10 || a + b > 99 || used.has(a + '+' + b));
+  used.add(a + '+' + b);
+  const one = (a % 10) + (b % 10);
+  return { id: 'demo.add#' + i, no: `さ2-ひ05（${a}+${b}）`, kind: 'number', prompt: `${a} ＋ ${b} を ひっ算で しよう。`, answer: a + b,
+    explain: `一のくらいは ${a % 10}＋${b % 10}＝${one}。十のくらいに 1 くり上げて、十のくらいは ${Math.floor(a / 10)}＋${Math.floor(b / 10)}＋1＝${Math.floor(a / 10) + Math.floor(b / 10) + 1}。こたえは ${a + b}。` };
+}
+// ぼうグラフ（数から 図を かく。目もりは きりの よい 数）
+function barSvg(names, vals) {
+  const max = Math.max(...vals), step = max > 20 ? 5 : 2, top = Math.ceil((max + 1) / step) * step;
+  const W = 360, H = 220, L = 40, B = 190, T = 14, bw = 40, gap = (W - L - 20 - names.length * bw) / names.length;
+  const y = (v) => B - (B - T) * v / top;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + 24}" style="width:70mm" font-family="sans-serif" font-size="12">`;
+  for (let v = 0; v <= top; v += step) s += `<line x1="${L}" x2="${W - 10}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#bbb' : '#333'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  names.forEach((n, i) => { const x = L + gap / 2 + i * (bw + gap); s += `<rect x="${x}" y="${y(vals[i])}" width="${bw}" height="${B - y(vals[i])}" fill="#7fb3e0" stroke="#333"/><text x="${x + bw / 2}" y="${B + 16}" text-anchor="middle">${n}</text>`; });
+  return s + `<line x1="${L}" x2="${L}" y1="${T - 6}" y2="${B}" stroke="#333"/><text x="${L - 30}" y="${T - 2}" font-size="11">（人）</text></svg>`;
+}
+function bar(i) {
+  const names = ['りんご', 'みかん', 'ぶどう', 'もも'], vals = names.map(() => rnd(2, 12));
+  const k = vals.indexOf(Math.max(...vals)), j = vals.indexOf(Math.min(...vals));
+  if (k === j || vals.filter((v) => v === vals[k]).length > 1) return bar(i);
+  return { id: 'demo.bar#' + i, no: 'さ2-D1-3', kind: 'number', prompt: `${names[k]}が すきな 人は、${names[j]}が すきな 人より 何人 多いですか。`, unit: '人',
+    media: { html: barSvg(names, vals) }, answer: vals[k] - vals[j],
+    explain: `ぼうの 高さを 目もりで よむと、${names[k]}は ${vals[k]}人、${names[j]}は ${vals[j]}人。${vals[k]}－${vals[j]}＝${vals[k] - vals[j]} で ${vals[k] - vals[j]}人 多い。` };
+}
+// 長方形の 面積（図の 大きさを 数に あわせる）
+function rect(i) {
+  const w = rnd(3, 9), h = rnd(2, Math.min(6, w)), u = 18;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * u + 70} ${h * u + 40}" style="width:${(w * u + 70) * 0.26}mm" font-family="sans-serif" font-size="13">` +
+    `<rect x="40" y="10" width="${w * u}" height="${h * u}" fill="#fdf0c8" stroke="#333" stroke-width="2"/>` +
+    `<text x="${40 + w * u / 2}" y="${h * u + 30}" text-anchor="middle">${w}cm</text><text x="34" y="${10 + h * u / 2 + 4}" text-anchor="end">${h}cm</text></svg>`;
+  return { id: 'demo.rect#' + i, no: 'さ4-B14-2', kind: 'number', prompt: 'この 長方形の 面積を もとめよう。', unit: 'cm²', media: { html: svg }, answer: w * h,
+    explain: `長方形の 面積＝たて×よこ。${h}×${w}＝${w * h} で ${w * h}cm²。` };
+}
+const MATH = [addCarry(1), addCarry(2), addCarry(3), addCarry(6), addCarry(7), bar(4), rect(5),
+  { id: 'demo.c', no: 'さ2-B11-3', kind: 'choice', prompt: 'ちょっかくが ある 三角形を 何と いいますか。', options: ['正三角形', '直角三角形', '二等辺三角形'], answer: 1, explain: '直角（かどが 四角の 形）が ある 三角形を 直角三角形と いいます。' },
+  { id: 'demo.f', no: 'さ2-C6-4', kind: 'fill', prompt: '□に あてはまる 数を 書こう。', text: '1cm＝[[0]]mm　　5cm 3mm＝[[1]]mm', blanks: [{ answer: '10' }, { answer: '53' }], explain: '1cmは 10mm。5cmは 50mm だから、50mm と 3mmで 53mm。' },
+  { id: 'demo.o', no: 'さ2-A3-1', kind: 'order', prompt: '小さい じゅんに ならべよう。', items: ['305', '350', '503', '530'], explain: '百の くらいから くらべます。百の くらいが 同じ ときは 十の くらいを くらべます。' },
+  { id: 'demo.say', kind: 'choice', prompt: 'きいて こたえよう。', media: { say: 'さん' }, options: ['1', '2', '3'], answer: 2 },
+];
+
+const KANJI = [
+  ['read', 'たかい [[山|やま]]に のぼる。'], ['write', 'たかい [[山|やま]]に のぼる。'],
+  ['read', '[[川|かわ]]で あそぶ。'], ['write', 'ひろい [[森|もり]]の なか。'],
+  ['read', 'にわに [[花|はな]]が さく。'], ['write', '[[石|いし]]を なげる。'],
+  ['read', '[[竹|たけ]]うまに のる。'], ['write', 'みどりの [[草|くさ]]。'],
+  ['read', '[[田|た]]んぼの みち。'], ['write', 'ちいさな [[林|はやし]]。'],
+  ['read', '[[一|いっ]]かいだけ。'], ['write', '[[大木|たいぼく]]が ある。'],
+].map(([mode, text], i) => ({ id: 'demo.k' + i, kind: 'kanji', mode, text }));
+
+document.getElementById('math').onclick = () => { window.__pk = openPrint({ title: 'さんすう ふくしゅう プリント', sub: 'チャレンジノートから（数を かえた もんだい）', questions: MATH }); };
+document.getElementById('kanji').onclick = () => { window.__pk = openPrint({ title: 'かんじ プレテスト', sub: '1年 「やまの かんじ」まで', layout: 'tate', questions: KANJI, perPage: 10 }); };
+window.__open = (k) => document.getElementById(k).click();
+</script>
+</body>
+</html>
