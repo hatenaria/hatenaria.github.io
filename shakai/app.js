@@ -5,6 +5,8 @@ import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
+import { QNO } from './data/qno.js'; // 14-11：問題番号の 台帳
+import { KIGO_BY } from './data/kigo.js';
 import * as JP from './data/q-japan.js';
 import * as M3 from './data/q-map3.js';
 import * as W5 from './data/q-world5.js';
@@ -46,9 +48,27 @@ export function F(s) {
   return String(s ?? '').replace(/\{([^|{}]+)\|([^{}]+)\}/g, (m, k, y) => (on || [...k].some((c) => /[一-鿿]/.test(c) && !L.has(c)) ? m : k));
 }
 /** 問題の 中の 子どもが 読む 文に F を かける（答え・SVG は そのまま） */
+// ---------- 問題番号（14-11）：台帳に ある 問題は「し6-052」。その場で 組み合わせる 問題は「ステージ＋式」 ----------
+const NO = new Map(QNO.map((e) => [e[1], e[0]]));
+// 地図記号の みじかい 名前（番号は 16字まで）
+const KN = { keisatsu: '警察', hakubutsu: '博物館', yubin: '郵便局', rojin: '老人ホ', shobo: '消防', kaju: '果樹園', hatsuden: '発電所', toshokan: '図書館', shiyakusho: '市役所' };
+const kn = (k) => KN[k] || (KIGO_BY[k] ? KIGO_BY[k].name : k);
+export const QNO_LIST = QNO; // 番号・内部ID・タグ（ワールド）の 一覧
+const GEN_NO = [
+  [/^sh3-houi4-(\w+)-(.+)$/, (m) => `し3-ほ4:${kn(m[1])}${m[2].replace('-r', 'r')}`],
+  [/^sh3-houi8-(\w+)-(.+)$/, (m) => `し3-ほ8:${kn(m[1])}${m[2].replace('-r', 'r')}`],
+  [/^sh3-yomi-(.+)$/, (m) => `し3-よ:${m[1].split('-').map(kn).join('')}`],
+  [/^sh6-junban-(.+)$/, (m) => `し6-じ:${m[1]}`],
+];
+function qNo(q) {
+  if (NO.has(q.id)) return NO.get(q.id);
+  for (const [re, f] of GEN_NO) { const m = re.exec(q.id); if (m) return f(m).slice(0, 16); }
+  const g = (TAGS[q.tag] || {}).grade || '';
+  return `し${g}-${String(q.id).slice(-12)}`.slice(0, 16);
+}
 function prepQ(q) {
   const f = (o) => (o && typeof o === 'object' ? { ...o, label: F(o.label) } : F(o));
-  return { ...q, prompt: F(q.prompt), hints: (q.hints || []).map(F), ...(q.options ? { options: q.options.map(f) } : {}), ...(q.items ? { items: q.items.map(f) } : {}), ...(q.pairs ? { pairs: q.pairs.map((x) => x.map(f)) } : {}), ...(q.groups ? { groups: q.groups.map(F) } : {}) };
+  return { ...q, no: qNo(q), prompt: F(q.prompt), hints: (q.hints || []).map(F), ...(q.options ? { options: q.options.map(f) } : {}), ...(q.items ? { items: q.items.map(f) } : {}), ...(q.pairs ? { pairs: q.pairs.map((x) => x.map(f)) } : {}), ...(q.groups ? { groups: q.groups.map(F) } : {}) };
 }
 
 // ---------- 単元と コース ----------
@@ -383,7 +403,7 @@ export function openMap() {
     if (us.length) cells.push({ strand: st.id, grade: g, units: us, ...(todo ? { label: `これから：${todo}` } : {}) });
     else if (todo) cells.push({ strand: st.id, grade: g, label: todo, ready: false });
   }
-  for (const g of [1, 2]) cells.push({ strand: 'chiri', grade: g, label: '{生活科|せいかつか}で {学|まな}ぶよ', ready: false }); // 社会科は 3年から
+  for (const st of STRANDS) for (const g of [1, 2]) cells.push({ strand: st.id, grade: g, ready: false, soon: st.id === 'chiri' ? 'せいかつかで まなぶよ' : '' }); // 社会科は 3年から
   cells.push({ strand: 'chiri', grade: 7, label: '地理的分野', ready: false }, { strand: 'rekishi', grade: 7, label: '歴史的分野', ready: false }, { strand: 'gendai', grade: 7, label: '公民的分野', ready: false });
   const progress = Object.fromEntries(units.map((u) => [u.id, { star: unitStar(u) }]));
   const cs = getComputedStyle(document.documentElement);

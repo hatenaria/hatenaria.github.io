@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.4.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.4.2（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -271,6 +271,10 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
   #lesson .qk-b{min-height:58px;font-size:20px}#lesson .qk-prompt{font-size:21px;margin-bottom:10px}
   .talk .tx{font-size:18px}.ubtn{min-height:64px}.aside .nushi{width:110px}
 }
+
+/* learn-map（14-8）を ひらいて いる あいだは HUD を かくす */
+body.lm-open #hud{visibility:hidden}
+body.lm-open [data-island=home]{display:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,7 +295,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.4.1</div>
+  <div id="ver">しゃかいの しま v0.4.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -456,7 +460,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.4.1',APP_ID='shakai-island';
+const APP_VERSION='0.4.2',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -693,6 +697,7 @@ $('#tGrade').addEventListener('change',e=>{SH.setSoloGrade(+e.target.value);$('#
 let SH=null;
 (async()=>{
   resize();requestAnimationFrame(loop);
+  $('#tGo').focus({preventScroll:true}); /* 2-8：タイトルは すぐ Enter・スペースで すすめる */
   await Island.init({appId:APP_ID,subject:'shakai'});
   try{SH=window.SH=await import('./app.js?v='+APP_VERSION);await SH.boot();}catch(e){console.error(e);toast('しゃかいの しまを 読みこめませんでした。\nもういちど ひらいてね。');}
   if(Island.connected){const nm=Island.book&&Island.book.name,gr=Island.grade;
@@ -702,6 +707,8 @@ let SH=null;
     const g=SH?SH.grade():4;$('#tGrade').value=String(g);$('#aGrade').value=String(g);}
   refreshPlaces();
   $('#tGo').focus({preventScroll:true});
+  /* 14-10：気球で 着いた ときは タイトルを とばして、気球のりばの 前から（学年は Island.grade） */
+  try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'&&!q.get('start'))start();}catch(e){}
   /* 宿題から：?start=note&n=＜のこり＞&hw=＜宿題ID＞ … ノートの もんだい（からなら 発展もんだい）を すぐ 出す */
   try{const q=new URLSearchParams(location.search);if(q.get('start')==='note'&&SH){start();busy=true;$('#hint').hidden=true;
     if(!SH.startNote(+q.get('n')||5,q.get('hw'))){busy=false;toast('いまは チャレンジ ノートの もんだいが ないよ。\nしまを ぼうけんして みよう。');}}}catch(e){}
