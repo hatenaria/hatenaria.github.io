@@ -72,9 +72,9 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 #gradePill[hidden]{display:none}
 #wallet{left:calc(14px + env(safe-area-inset-left));top:calc(68px + env(safe-area-inset-top));color:#a8700a;display:none}
 #wallet.on{display:flex}
-#hint{left:50%;transform:translateX(-50%);background:#fff3d6;white-space:nowrap}
+#hint{left:50%;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff3d6;white-space:nowrap}
 #hint[hidden]{display:none}
-#ver{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;color:#fff;background:rgba(0,0,0,.3);padding:3px 10px;border-radius:10px;pointer-events:none}
+#ver{position:fixed;top:calc(16px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));font-size:12px;color:#fff;background:rgba(0,0,0,.3);padding:3px 10px;border-radius:10px;pointer-events:none}
 #dpad{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,72px)}
 .dbtn{margin:4px;border-radius:22px;background:rgba(251,246,232,.95);color:var(--ink2);box-shadow:0 5px 0 var(--shadow);font-size:26px;display:flex;align-items:center;justify-content:center;padding:0;touch-action:none}
 .dbtn.on{background:#ffd27a;transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
@@ -190,6 +190,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 #play .qk-b.ng{animation:shake .3s}
 #play .qk-b.used{visibility:hidden}
 #play .qk-hint{display:none}
+#play .qk-no,.bside .qk-no{margin-top:10px;text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em;font-family:var(--ui)}
 #play [data-look^=num] .qk-b,#play [data-look^=letter] .qk-b{aspect-ratio:1;font-size:min(12vh,100px);color:var(--acd)}
 #play .swrap .qk-b{--cw:min(17vmin,150px)}
 #play .memo .qk-b{width:min(15vmin,140px)}
@@ -310,7 +311,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.3.1</div>
+  <div id="ver">えいごの しま v0.3.2</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -424,7 +425,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.1',APP_ID='eigo-island';
+const APP_VERSION='0.3.2',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -785,7 +786,11 @@ function optOf(c){
   if(c.kind==='yn')return {img:W[c.w].img,alt:'',label:c.yes?'⭕ すき':'❌ すきじゃない'};
   return {label:'?'};}
 /** もんだい（島の 形）→ quiz-kit の question（kind:'choice'） */
-function kitQ(p,hints){return {id:p.key,tag:p.tag||undefined,kind:'choice',options:p.choices.map(optOf),answer:p.choices.findIndex(c=>c.id===p.ans),noNumbers:true,hints:hints||HINTS};}
+/* 問題番号（共通仕様 14-11）：え＋学年＋通し番号。一覧は qno.json（番号・内部の キー・ワールド）。一度 つけた 番号は 変えない */
+let QNO={};
+fetch('qno.json?v='+APP_VERSION).then(r=>r.ok?r.json():[]).then(a=>{for(const [no,key] of a||[])QNO[no.slice(1).split('-')[0]+'|'+key]=no;}).catch(()=>{});
+const qnoOf=key=>key?(QNO[ugOf(GRADE)+'|'+key]||QNO['3|'+key]||QNO['1|'+key]||''):'';
+function kitQ(p,hints){return {id:p.key,no:qnoOf(p.key)||undefined,tag:p.tag||undefined,kind:'choice',options:p.choices.map(optOf),answer:p.choices.findIndex(c=>c.id===p.ans),noNumbers:true,hints:hints||HINTS};}
 function lookOf(p){const k=p.choices[0]&&p.choices[0].kind;return k==='num'||k==='letter'?(k+(p.choices[0].lower?' lower':'')):k==='yn'?'yn':'pic';}
 function localChoice(root,q,opts){root.innerHTML='';const box=h('div',{class:'qk qk-local'+(opts.theme==='island'?' qk-island':''),'data-kind':'choice'}),wrap=h('div',{class:'qk-opts'}),notes=h('div');
   let pick=-1,locked=false,tries=0,used=0,revealed=false;const bs=[];
@@ -793,7 +798,7 @@ function localChoice(root,q,opts){root.innerHTML='';const box=h('div',{class:'qk
     b.addEventListener('click',()=>{if(locked)return;pick=i;locked=true;tries++;const ok=[].concat(q.answer).includes(i);b.classList.add(ok?'ok':'ng');
       setTimeout(()=>opts.onAnswer&&opts.onAnswer({id:q.id,tag:q.tag,kind:'choice',correct:ok,score:ok?1:0,value:i,hintsUsed:used,tries,revealed}),300);});
     bs.push(b);wrap.append(b);});
-  box.append(wrap,notes);root.append(box);
+  box.append(wrap,notes);if(q.no&&opts.showNo!==false)box.append(h('div',{class:'qk-no','data-no':q.no},'もんだい '+q.no));root.append(box);
   return {question:q,
     hint(){const hs=q.hints||[];if(used>=hs.length)return null;const s=hs[used++];if(opts.showHint!==false)notes.append(h('div',{class:'qk-hint'},h('b',null,'ヒント'+(hs.length>1?used:'')),'　'+s));return s;},
     get hintsLeft(){return Math.max(0,(q.hints||[]).length-used);},
@@ -963,15 +968,15 @@ function bingoSession(u,hw){const N=GRADE<=2||u.words.length<12?3:4;
   const pool=[];for(const w of [...shuffle(u.words),...units().filter(x=>x.k!==u.k).sort((a,b)=>(a.k==='num')-(b.k==='num')).flatMap(x=>shuffle(x.words))]){if(pool.length>=N*N)break;if(pool.includes(w)||pool.some(q=>confusable(w,q)))continue;pool.push(w);}
   const cells=pool.slice(0,N*N),calls=shuffle(cells);
   openPlay(`🎯 ${u.name}の ビンゴ`,0,'mori');const R=SESS={t0:performance.now(),res:[],hw:hw||null};
-  const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),hintB=h('button',{class:'btn sub2',type:'button'},'💡 ヒント'),fb=h('div',{class:'fb'});
+  const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),hintB=h('button',{class:'btn sub2',type:'button'},'💡 ヒント'),fb=h('div',{class:'fb'}),noEl=h('div',{class:'qk-no'});
   const grid=h('div',{class:'bgrid',style:`grid-template-columns:repeat(${N},1fr)`});
-  $('#pBody').append(h('div',{class:'bwrap'},h('div',{class:'bside'},sayB,h('div',{class:'t'},'きこえた ものに',h('br'),'タッチ！'),hintB,fb),grid));
+  $('#pBody').append(h('div',{class:'bwrap'},h('div',{class:'bside'},sayB,h('div',{class:'t'},'きこえた ものに',h('br'),'タッチ！'),hintB,fb,noEl),grid));
   const on=new Set();let ci=0,cur=null,stage=0,miss=0,lock=false;
   const els=cells.map((w,i)=>{const b=h('button',{class:'bc',type:'button','data-w':w},W[w].img?h('img',{src:W[w].img,alt:''}):cardEl({kind:'num',w,dots:false}));b.onclick=()=>tapCell(i,b);grid.append(b);return b;});
   const play=slow=>say(wordSay(cur),{slow,btn:sayB});
   sayB.onclick=()=>{if(cur)play(stage>0);};
   hintB.onclick=()=>{if(!cur||lock)return;stage++;if(stage===1){fb.textContent='ゆっくり きいてみよう';play(true);}else{const i=cells.indexOf(cur);els[i].classList.add('glow');fb.textContent='ひかって いるよ';play(true);}};
-  function nextCall(){if(SESS!==R)return;cur=calls[ci++];stage=0;miss=0;lock=false;fb.textContent='';els.forEach(e=>e.classList.remove('glow'));setTimeout(()=>{if(SESS===R)play(false);},400);
+  function nextCall(){if(SESS!==R)return;cur=calls[ci++];const qn=qnoOf('w:'+cur);noEl.textContent=qn?'もんだい '+qn:'';stage=0;miss=0;lock=false;fb.textContent='';els.forEach(e=>e.classList.remove('glow'));setTimeout(()=>{if(SESS===R)play(false);},400);
     if(document.body.classList.contains('kb'))setTimeout(()=>{const f=els.find((e,i)=>!on.has(i));if(f)f.focus({preventScroll:true});},60);}
   function tapCell(i,b){if(lock||!cur||on.has(i))return;
     if(cells[i]===cur){lock=true;on.add(i);b.classList.add('on');b.classList.remove('glow');sOk();R.res.push({status:stage>0||miss>0?'hint':'self'});fb.className='fb ok';fb.textContent=W[cur].en.replace(/\.$/,'');
@@ -1024,7 +1029,7 @@ function talkSession(u,hw){const rounds=talkRounds(u),two=GRADE>=3;
   async function kidSays(t){if(!alive())return;sTap();await say(kSay(t));}
   let MA=null;R.onQuit=()=>{R.alive=false;if(MA)MA.destroy();};
   function memoStep(r){return new Promise(res=>{memo.style.visibility='visible';fb.textContent='';fb.className='fb';nextB.hidden=true;hintB.hidden=false;hintB.disabled=false;
-    const p={key:'t:'+r.line,tag:r.tag,choices:r.memo.choices,ans:r.memo.ans};
+    const p={key:'t:'+(r.memo.yn?r.q+'|':'')+r.line,tag:r.tag,choices:r.memo.choices,ans:r.memo.ans};
     if(MA)MA.destroy();
     MA=askChoice(mch,p,{
       onHint:s=>{fb.className='fb';fb.textContent='';setFace(r.who,'think');say(cSay(r.who,r.line),{slow:true,btn:bsay});if(!MA||!MA.hintsLeft)hintB.disabled=true;},
@@ -1136,7 +1141,7 @@ addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
    はじめる
    ========================================================= */
 async function refreshWallet(){if(!Island.connected)return;try{const w=await Island.wallet();$('#wCoin').textContent=w.coin||0;$('#wMat').textContent=(w.materials&&w.materials.eigo)||0;$('#wallet').classList.add('on');}catch(e){}}
-const START=QS.get('start')||'',HW=START==='note'?{n:+QS.get('n')||5,hw:QS.get('hw')||null}:null;
+const ARRIVE=QS.get('arrive')==='balloon',START=QS.get('start')||'',HW=START==='note'?{n:+QS.get('n')||5,hw:QS.get('hw')||null}:null;
 /** 単元・コースの 宿題（共通仕様 13-4）：?start=<単元ID か コースID>&hw=<宿題ID>。わからない ID は ふつうに 島に つく */
 function startCourse(id,hw){const [base,course]=id.split('#');const m=base.match(/^eigo\.g(\d)\.(T|P)\.(\w+)$/);if(!m)return false;
   if(m[2]==='T'){const u=units(+m[1]).find(x=>x.id===base);if(!u)return false;const c=course||'words';
@@ -1161,7 +1166,9 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
   else{try{idb=await idbOpen();const st=await idbGet('state');if(st&&typeof st==='object')Object.assign(S,st);}catch(e){idb=null;}
     GRADE=Math.min(6,Math.max(1,S.soloGrade||1));drawGradePick();await loadHero({gender:S.gender||'boy'});}
   if(HW||(START&&/^eigo\./.test(START)))$('#tGo').textContent='📒 しゅくだいを はじめる';
-  $('#tGo').focus({preventScroll:true});
+  /* 気球で 着いた とき（14-10）：タイトルを とばして、気球のりばの 前から */
+  if(ARRIVE){P.node='B';[P.x,P.y]=NODES.B;P.dir='left';start();return;}
+  document.body.classList.add('kb');$('#tGo').focus({preventScroll:true});
 })();
 })();
 </script>
