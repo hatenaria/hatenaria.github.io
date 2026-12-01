@@ -140,7 +140,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div class="pill" id="place">りか アイランド</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
-  <div id="ver">りか アイランド v0.2.0</div>
+  <div id="ver">りか アイランド v0.2.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -152,7 +152,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <div id="annai" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="panel" id="aPanel">
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.1" alt="">
     <h2 id="aTitle">りかの あんないじょ</h2>
     <p>りかクエストで もらった<br><b>ハテナリアコード</b>を はってね。</p>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
@@ -277,7 +277,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.2.0',APP_ID='rika-island';
+const APP_VERSION='0.2.1',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -349,14 +349,15 @@ function tryStep(d){P.dir=d;const [dx,dy]=DIRS[d],nx=P.x+dx,ny=P.y+dy;
   const f=placeAt(nx,ny);if(f)bump(f);return false;}
 function placeAt(x,y){return PLACES.find(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h)||null;}
 let lastBump=0;
-function bump(p){if(performance.now()-lastBump<1200)return;lastBump=performance.now();if(!p.open)toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
+function bump(p){const d=MAP.doors[key(P.x,P.y)];if(d===p&&p.open&&P.dir==='up'){held=null;act(p);return;}if(performance.now()-lastBump<1200)return;lastBump=performance.now();if(!p.open)toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
 /* 目の前（または 足もと）に ある 入口 */
 function facing(){const d=MAP.doors[key(P.x,P.y)];if(d)return d;const [dx,dy]=DIRS[P.dir];return placeAt(P.x+dx,P.y+dy);}
 function update(dt){time+=dt;
   if(P.moving){P.t+=dt*4.6;
     if(P.t>=1){const carry=P.t-1;P.x=P.tx;P.y=P.ty;P.moving=false;P.t=0;
       const d=MAP.doors[key(P.x,P.y)];
-      if(d&&!held&&!path.length){P.dir='up';if(d.open){enter(d);return;}}
+      if(d&&d.open&&((!held&&!path.length)||(held==='up'&&P.dir==='up'))){P.dir='up';held=null;enter(d);return;}
+      if(d&&!held&&!path.length)P.dir='up';
       if(!locked()&&nextMove())P.t=carry;}}
   else if(!locked())nextMove();}
 function locked(){return busy||!started;}
@@ -456,7 +457,8 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
   label(c,'ききゅうはま',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
   const f=started&&!busy&&!P.moving&&facing();$('#act').classList.toggle('off',!f);
   if(f&&f.open){const bx=sx(f.door[0])+T/2,byy=sy(f.door[1]-1)+T*0.1+Math.sin(time*5)*3;c.fillStyle='#fff';c.strokeStyle='#2f84a8';c.lineWidth=3;rr(c,bx-T*0.22,byy-T*0.32,T*0.44,T*0.3,8);c.fill();c.stroke();
-    c.fillStyle='#2f84a8';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*T*0.1,byy-T*0.17,T*0.03,0,7);c.fill();}}
+    c.fillStyle='#2f84a8';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*T*0.1,byy-T*0.17,T*0.03,0,7);c.fill();}
+    if(document.body.classList.contains('kb')&&MAP.doors[key(P.x,P.y)]===f)label(c,'Enter・↑で はいる',bx,byy-T*0.42,Math.max(13,Math.round(T*0.26)),'#2f84a8');}
 }
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop);}
@@ -468,7 +470,6 @@ let lastFocus=null;
 function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;visitedAnnai=true;$('#hint').textContent='いきものの もりへ いってみよう';
   $('#aRes').className='res';$('#aRes').textContent='';$('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>$('#code').focus(),50);}
 function closeAnnai(){$('#annai').classList.remove('on');busy=false;P.dir='down';
-  if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}
   if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 const WHY={bad:'コードが ちがうみたい。\nもういちど よく みて はってね。',old:'この コードは 3日 すぎて\nつかえなく なったよ。',used:'この コードは もう つかわれているよ。',
   off:'いまは コードが つかえないよ。\n（せんせいの せってい）',offline:'ホームの しまから きてね。\n（ホームを とおると コードが つかえるよ）'};
@@ -512,7 +513,11 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 async function loadData(){if(DATA)return DATA;const r=await fetch('data/g3-insect.json?v='+APP_VERSION);DATA=await r.json();return DATA;}
 function blank(){return {v:2,units:{},seen:{},errs:[],notes:{},mem:{}};}
 async function loadST(){let s=null;try{if(Island.connected)s=await Island.loadState();}catch(e){}
-  ST=s&&typeof s==='object'?s:blank();for(const k of ['units','seen','notes','mem'])ST[k]=ST[k]||{};ST.errs=Array.isArray(ST.errs)?ST.errs:[];}
+  ST=s&&typeof s==='object'?s:blank();for(const k of ['units','seen','notes','mem'])ST[k]=ST[k]||{};ST.errs=Array.isArray(ST.errs)?ST.errs:[];
+  /* 0.2.1：ID を 2-6 の 形（教科コード rika）に そろえた。0.2.0 の 記録（sci.…）を 書きかえる */
+  const fix=k=>String(k).replace('sci.g3.insect.u','rika.g3.B.insect.u').replace('sci.g3.insect.','rika.g3.insect.').replace('sci.g3.B.','rika.g3.B.');
+  for(const k of ['units','seen','notes','mem']){const o=ST[k],n={};for(const [a,v] of Object.entries(o))n[fix(a)]=v;ST[k]=n;}
+  ST.errs=ST.errs.map(e=>({...e,tag:fix(e.tag)}));}
 async function saveST(){try{if(Island.connected)await Island.saveState(ST);}catch(e){}}
 const labelOf=t=>(DATA.tags.find(x=>x.tag===t)||{}).label||t;
 const activeNotes=()=>Object.entries(ST.notes).filter(([,n])=>!n.cleared).map(([tag,n])=>({tag,...n})).sort((a,b)=>a.since<b.since?-1:1);
@@ -528,11 +533,13 @@ const starOf=u=>(ST.units[u.id]||{}).star||0;
    ・同じ タグでも 毎回 ちがう 問題を 出す（答えを おぼえるのでは なく、考え方を 思い出す）
    ========================================================= */
 const R_TARGET=0.9,S_MAX=120,S_CLEAR=7;
+/* 0.2.1：共通の /common/review.js（13-3。もとは この島の しくみ）を つかう。読めない ときだけ 下の 同じ 計算を つかう */
+let RV=null;async function loadRV(){if(RV)return RV;try{RV=await import(new URL('../common/review.js',location.href).href);}catch(e){RV=null;}return RV;}
 const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/DAY);
-const recallP=(m,day=ymd())=>Math.pow(1+19/81*Math.max(0,daysBetween(m.lastDay,day))/Math.max(0.5,m.S),-0.5);
-const nextDay=m=>{const d=new Date(m.lastDay+'T00:00');d.setDate(d.getDate()+Math.max(1,Math.round(m.S)));return ymd(d);};
+const recallP=(m,day=ymd())=>RV?RV.recall(m,day):Math.pow(1+19/81*Math.max(0,daysBetween(m.lastDay,day))/Math.max(0.5,m.S),-0.5);
+const nextDay=m=>{if(RV)return RV.nextDue(m);const d=new Date(m.lastDay+'T00:00');d.setDate(d.getDate()+Math.max(1,Math.round(m.S)));return ymd(d);};
 const isDue=(m,day=ymd())=>nextDay(m)<=day;
-function updateMem(tag,r){const day=ymd();let m=ST.mem[tag];
+function updateMem(tag,r){if(RV){RV.update(ST.mem,tag,r);return;}const day=ymd();let m=ST.mem[tag];
   if(!m){ST.mem[tag]={S:r==='self'?2:1,lastDay:day,reps:1,lapses:r==='miss'?1:0};return;}
   if(m.lastDay===day){if(r==='miss'){m.S=Math.max(0.5,m.S*0.5);m.lapses++;}return;} // 同じ日の くりかえしでは のばさない
   const R=recallP(m,day);
@@ -540,8 +547,9 @@ function updateMem(tag,r){const day=ymd();let m=ST.mem[tag];
   else if(r==='miss'){m.S=Math.max(0.5,m.S*0.3);m.lapses++;}
   m.lastDay=day;m.reps++;}
 /* きょう ふくしゅうする タグ：ノートの タグを 先に、つぎに 思い出せる 見こみが ひくい じゅん */
-function dueTags(){const day=ymd();return Object.entries(ST.mem).filter(([t,m])=>isDue(m,day)&&DATA.tags.some(x=>x.tag===t))
+function dueTags(){if(RV)return RV.dueTags(ST.mem,{notes:ST.notes,known:DATA.tags.map(x=>x.tag)});const day=ymd();return Object.entries(ST.mem).filter(([t,m])=>isDue(m,day)&&DATA.tags.some(x=>x.tag===t))
   .map(([t,m])=>({tag:t,R:recallP(m,day),note:!!(ST.notes[t]&&!ST.notes[t].cleared)})).sort((a,b)=>(b.note-a.note)||(a.R-b.R)).map(x=>x.tag);}
+function dueList(){return Object.entries(ST.mem).map(([tag,m])=>({tag:String(tag).slice(0,60),on:nextDay(m)})).sort((a,b)=>a.on<b.on?-1:a.on>b.on?1:0).slice(0,100);}
 function whenText(tag){const m=ST.mem[tag];if(!m)return '';const d=daysBetween(ymd(),nextDay(m));return d<=0?'きょう ふくしゅう':d===1?'つぎは あした':`つぎは ${d}日ご`;}
 const unitOpenAt=i=>i===0||starOf(DATA.units[i-1])>=1;
 function notesPayload(){const lim=ymd(new Date(Date.now()-60*DAY));
@@ -560,7 +568,7 @@ async function openMori(){busy=true;held=null;path=[];mLast=document.activeEleme
   await loadData();if(!ST)await loadST();await refreshClosed();renderMori();$('#mori').classList.add('on');tone([392,523],0.15);
   setTimeout(()=>{const b=$('#mList button:not([disabled])');(b||$('#mClose')).focus();},50);}
 function closeMori(){$('#mori').classList.remove('on');busy=false;stepOffDoor();if(mLast&&document.body.contains(mLast))mLast.focus({preventScroll:true});}
-function stepOffDoor(){P.dir='down';if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}}
+function stepOffDoor(){P.dir='down';}
 function renderMori(){const L=$('#mList');L.innerHTML='';
   if(Island.grade&&Island.grade<3)$('#mSub').textContent='3年生で ならう こん虫の もんだいだよ。'+$('#mSub').textContent.replace(/^3年「こん虫」/,'');
   DATA.units.forEach((u,i)=>{const s=starOf(u),open=unitOpenAt(i),cl=closedU.has(u.key);
@@ -598,7 +606,7 @@ let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
-  const list=o.mode==='unit'?pickUnit(o.unit):o.mode==='review'?pickReview():pickNote(Math.max(1,Math.min(20,o.n||5)));
+  const list=o.mode==='unit'?(o.pool?shuffle(bySeen(o.pool).slice(0,o.n||5)):pickUnit(o.unit)):o.mode==='review'?pickReview():pickNote(Math.max(1,Math.min(20,o.n||5)));
   if(!list.length){toast('きょうの ふくしゅうは おわりだよ');busy=false;return;}
   const adv=list.every(q=>q.level==='adv');
   S={...o,adv,list,i:0,res:[],t0:Date.now(),events:[],extra:0};busy=true;held=null;path=[];
@@ -632,7 +640,7 @@ function applyNote(q,r){if(!q.tag)return 0;const now=Date.now(),N=ST.notes;let n
   ST.errs=ST.errs.filter(e=>now-e.at<14*DAY);
   if(r==='self'){if(active){const m=ST.mem[q.tag],day=ymd();
       const S2=m&&m.lastDay!==day?Math.min(S_MAX,m.S*(2+2.5*(1-recallP(m,day)))):(m?m.S:0);
-      if(S2>=S_CLEAR){n.cleared=true;n.clearedAt=ymd();S.events.push({done:q.tag});}}
+      if(RV?RV.wouldClear(m,'self',day):S2>=S_CLEAR){n.cleared=true;n.clearedAt=ymd();S.events.push({done:q.tag});}}
     return active?1:0;}
   ST.errs.push({tag:q.tag,at:now});
   if(active)return 0;
@@ -657,7 +665,7 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
   let g=null;
   if(Island.connected){try{g=await Island.reward(res.length);}catch(e){}
     try{await Island.record({minutes:Math.max(1,Math.round((Date.now()-S.t0)/60000)),mode:S.mode==='unit'?'unit':S.mode==='review'?'review':(S.adv?'advanced':'note'),
-      unit:S.unit?S.unit.id:undefined,hw:S.hw||undefined,skills:Object.values(by),notes:notesPayload()});}catch(e){}
+      unit:S.unit?S.unit.id:undefined,hw:S.hw||undefined,skills:Object.values(by),notes:notesPayload(),due:dueList()});}catch(e){}
     refreshWallet();}
   const tags=[...new Set(res.map(x=>x.q.tag).filter(Boolean))],nd=tags.map(t=>ST.mem[t]&&nextDay(ST.mem[t])).filter(Boolean).sort()[0];
   const again=res.filter(x=>x.q._again).length;
@@ -677,9 +685,16 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
 
 /* 宿題から：?start=note&n=&hw= のとき、地図を とおらずに ノートの もんだいへ（13-4） */
 const QP=new URLSearchParams(location.search);
-async function startFromHomework(){if(QP.get('start')!=='note')return false;
+async function startFromHomework(){const st=QP.get('start');if(!st)return false;
   const n=Math.max(1,Math.min(20,parseInt(QP.get('n'),10)||5)),hw=(QP.get('hw')||'').slice(0,60);
-  $('#sTitle').classList.remove('on');await startSet({mode:'note',n,hw});return true;}
+  if(st==='note'){$('#sTitle').classList.remove('on');await startSet({mode:'note',n,hw});return true;}
+  /* 単元・コースの 宿題：単元の ID（sci.g3.insect.u1）か、技能の ID（sci.g3.B.insect-body）・その 前の ほう（sci.g3.B.insect） */
+  await loadData();const hit=q=>q.skill===st||q.skill.startsWith(st+'-')||q.skill.startsWith(st+'.')||q.skill.startsWith(st+'#');
+  let u=DATA.units.find(x=>x.id===st);
+  const qs=u?DATA.questions.filter(q=>q.set===u.key&&q.level==='basic'&&!q.hold):DATA.questions.filter(q=>q.level==='basic'&&!q.hold&&hit(q));
+  if(!qs.length)return false;   // しらない ID：ふつうに 島を ひらく
+  if(!u)u=DATA.units.find(x=>x.key===qs[0].set);
+  $('#sTitle').classList.remove('on');await startSet({mode:'unit',unit:u,n,hw,pool:qs});return true;}
 
 /* =========================================================
    はじめる
@@ -694,7 +709,7 @@ $('#tGo').addEventListener('click',start);
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else await loadHero({gender:'boy'});
-  try{await loadData();await loadST();sendProgress();const d=dueTags().length;if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（いきものの もり）`;visitedAnnai=true;}}catch(e){}
+  try{await loadRV();await loadData();await loadST();sendProgress();const d=dueTags().length;if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（いきものの もり）`;visitedAnnai=true;}}catch(e){}
   if(await startFromHomework())return;
   $('#tGo').focus({preventScroll:true});
 })();

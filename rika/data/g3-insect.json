@@ -5,67 +5,67 @@
  "area": "いきものの もり",
  "units": [
   {
-   "id": "sci.g3.insect.u1",
+   "id": "rika.g3.B.insect.u1",
    "key": "u1",
    "name": "こん虫の 体"
   },
   {
-   "id": "sci.g3.insect.u2",
+   "id": "rika.g3.B.insect.u2",
    "key": "u2",
    "name": "こん虫の 見分け方"
   },
   {
-   "id": "sci.g3.insect.u3",
+   "id": "rika.g3.B.insect.u3",
    "key": "u3",
    "name": "こん虫の 育ち方"
   },
   {
-   "id": "sci.g3.insect.u4",
+   "id": "rika.g3.B.insect.u4",
    "key": "u4",
    "name": "すみかと かんさつ"
   }
  ],
  "tags": [
   {
-   "tag": "sci.g3.insect.parts",
+   "tag": "rika.g3.insect.parts",
    "label": "こん虫の 体の 3つの 部分"
   },
   {
-   "tag": "sci.g3.insect.mune",
+   "tag": "rika.g3.insect.mune",
    "label": "あしと はねが つく ところ"
   },
   {
-   "tag": "sci.g3.insect.head",
+   "tag": "rika.g3.insect.head",
    "label": "頭に ついて いる もの"
   },
   {
-   "tag": "sci.g3.insect.identify",
+   "tag": "rika.g3.insect.identify",
    "label": "こん虫か どうかの 見分け方"
   },
   {
-   "tag": "sci.g3.insect.order",
+   "tag": "rika.g3.insect.order",
    "label": "育つ じゅんじょ"
   },
   {
-   "tag": "sci.g3.insect.stage",
+   "tag": "rika.g3.insect.stage",
    "label": "よう虫と さなぎの ようす"
   },
   {
-   "tag": "sci.g3.insect.nopupa",
+   "tag": "rika.g3.insect.nopupa",
    "label": "さなぎに ならない こん虫"
   },
   {
-   "tag": "sci.g3.insect.habitat",
+   "tag": "rika.g3.insect.habitat",
    "label": "すみかと 食べ物"
   },
   {
-   "tag": "sci.g3.insect.observe",
+   "tag": "rika.g3.insect.observe",
    "label": "かんさつの しかた"
   }
  ],
  "questions": [
   {
-   "skill": "sci.g3.B.insect-body",
+   "skill": "rika.g3.B.insect.u1#body",
    "prompt": "こん虫のせい虫の体は、どのように分かれていますか。",
    "options": [
     "頭・むね・はらの3つ",
@@ -79,22 +79,22 @@
     "体を頭から後ろへ指でたどって、くびれているところで区切ると、いくつになるかな。"
    ],
    "explain": "こん虫のせい虫の体は、頭・むね・はらの3つの部分に分かれています。",
-   "id": "sci.g3.insect.q01",
-   "tag": "sci.g3.insect.parts",
+   "id": "rika.g3.insect.q01",
+   "tag": "rika.g3.insect.parts",
    "set": "u1",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-body",
+   "skill": "rika.g3.B.insect.u1#body",
    "prompt": "こん虫の体で、頭とはらのあいだにある部分を何といいますか。",
    "hints": [
     "体の3つの部分を、頭から じゅんに 言ってみよう。",
     "あしが6本ついている部分だよ。"
    ],
    "explain": "こん虫の体は、頭・むね・はらの3つに分かれています。まん中の部分が「むね」で、あし6本はすべてむねについています。",
-   "id": "sci.g3.insect.q02",
-   "tag": "sci.g3.insect.parts",
+   "id": "rika.g3.insect.q02",
+   "tag": "rika.g3.insect.parts",
    "set": "u1",
    "level": "basic",
    "kind": "text",
@@ -106,14 +106,14 @@
    "kana": true
   },
   {
-   "skill": "sci.g3.B.insect-body",
+   "skill": "rika.g3.B.insect.u1#body",
    "prompt": "こん虫のせい虫のあしは、ぜんぶで何本ありますか。数字で答えよう。",
    "hints": [
     "かた方に何本あるか数えて、2ばいしよう。"
    ],
    "explain": "こん虫のせい虫のあしは6本で、すべてむねについています。",
-   "id": "sci.g3.insect.q03",
-   "tag": "sci.g3.insect.mune",
+   "id": "rika.g3.insect.q03",
+   "tag": "rika.g3.insect.mune",
    "set": "u1",
    "level": "basic",
    "kind": "number",
@@ -121,7 +121,7 @@
    "unit": "本"
   },
   {
-   "skill": "sci.g3.B.insect-body",
+   "skill": "rika.g3.B.insect.u1#body",
    "prompt": "こん虫のせい虫にどれにも当てはまることを、すべてえらぼう。",
    "options": [
     "体が頭・むね・はらに分かれている",
@@ -139,29 +139,29 @@
     "はねの数は、こん虫のしゅるいによってちがうかな？"
    ],
    "explain": "体が3つに分かれ、むねにあしが6本あるのは、どのこん虫にも当てはまります。はねは、4まいの虫、2まいの虫、はねのない虫もいるので、どれにも当てはまるとはいえません。",
-   "id": "sci.g3.insect.q04",
-   "tag": "sci.g3.insect.mune",
+   "id": "rika.g3.insect.q04",
+   "tag": "rika.g3.insect.mune",
    "set": "u1",
    "level": "basic",
    "kind": "multi",
    "showCount": false
   },
   {
-   "skill": "sci.g3.B.insect-body",
+   "skill": "rika.g3.B.insect.u1#body",
    "prompt": "こん虫のはねは、はらについている。",
    "answer": false,
    "hints": [
     "あしとはねは、同じ部分についているよ。"
    ],
    "explain": "はねもあしと同じく、むねについています。はらには、ふしがあります。",
-   "id": "sci.g3.insect.q05",
-   "tag": "sci.g3.insect.mune",
+   "id": "rika.g3.insect.q05",
+   "tag": "rika.g3.insect.mune",
    "set": "u1",
    "level": "basic",
    "kind": "tf"
   },
   {
-   "skill": "sci.g3.B.insect-head",
+   "skill": "rika.g3.B.insect.u1#head",
    "prompt": "こん虫の目・口・しょっ角がついているのは、体のどの部分ですか。",
    "options": [
     "頭",
@@ -174,14 +174,14 @@
     "わたしたちの目や口も、体のどこにあるかな。"
    ],
    "explain": "目・口・しょっ角は頭についています。頭は、まわりのようすを感じ取ったり、食べ物を食べたりする部分です。",
-   "id": "sci.g3.insect.q06",
-   "tag": "sci.g3.insect.head",
+   "id": "rika.g3.insect.q06",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-head",
+   "skill": "rika.g3.B.insect.u1#head",
    "figure": "NEW-head",
    "prompt": "図は、こん虫の頭を大きくしたものです。しょっ角は、ア〜ウのどれですか。",
    "options": [
@@ -194,29 +194,29 @@
     "しょっ角は、頭から前に長くのびているよ。"
    ],
    "explain": "イがしょっ角です。においや、物にふれたことなどを感じ取ります。アは目、ウは口です。",
-   "id": "sci.g3.insect.q07",
+   "id": "rika.g3.insect.q07",
    "hold": "figure",
-   "tag": "sci.g3.insect.head",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-head",
+   "skill": "rika.g3.B.insect.u1#head",
    "prompt": "トンボの大きな目は、むねについている。",
    "answer": false,
    "hints": [
     "目は、こん虫の体の3つの部分のうち、どこにあったかな。"
    ],
    "explain": "トンボの大きな目も、ほかのこん虫と同じく頭についています。",
-   "id": "sci.g3.insect.q08",
-   "tag": "sci.g3.insect.head",
+   "id": "rika.g3.insect.q08",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "tf"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "figure": "G3-07",
    "prompt": "こん虫は、ア〜ウのどれですか。",
    "options": [
@@ -230,15 +230,15 @@
     "あしの数を数えよう。"
    ],
    "explain": "ウは体が頭・むね・はらの3つに分かれ、むねにあしが6本あるので、こん虫です。アはあしが8本、イはあしがたくさんあるので、こん虫ではありません。",
-   "id": "sci.g3.insect.q09",
+   "id": "rika.g3.insect.q09",
    "hold": "figure",
-   "tag": "sci.g3.insect.identify",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "クモがこん虫のなかまではない理由として、正しいものはどれですか。",
    "options": [
     "あしが8本で、体が2つの部分に分かれているから",
@@ -252,14 +252,14 @@
     "「体の分かれ方」と「あしの数」をくらべよう。"
    ],
    "explain": "クモはあしが8本で、体が2つの部分に分かれています。こん虫（体が3つ、あし6本）とつくりがちがいます。食べ物やはねの有りなしでは決められません。",
-   "id": "sci.g3.insect.q10",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q10",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "こん虫のなかまを、すべてえらぼう。",
    "options": [
     "アリ",
@@ -277,15 +277,15 @@
     "それぞれの体の分かれ方とあしの数を思い出そう。"
    ],
    "explain": "アリ・トンボ・カブトムシは、体が3つに分かれ、あしが6本のこん虫です。ダンゴムシ（あし14本）とクモ（あし8本）はこん虫ではありません。",
-   "id": "sci.g3.insect.q11",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q11",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "multi",
    "showCount": false
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "ダンゴムシのあしを数えると、14本ありました。ダンゴムシはこん虫といえますか。",
    "options": [
     "いえない。あしが6本ではないから",
@@ -298,28 +298,28 @@
     "こん虫のあしは何本だったかな。"
    ],
    "explain": "こん虫のあしは6本です。ダンゴムシは14本なので、こん虫ではありません。大きさやすみか、体を丸めることでは決められません。",
-   "id": "sci.g3.insect.q12",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q12",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "はねがない虫は、こん虫ではない。",
    "answer": false,
    "hints": [
     "はねのないアリ（はたらきアリ）の体を思い出そう。"
    ],
    "explain": "はたらきアリにははねがありませんが、体が頭・むね・はらに分かれ、あしが6本あるので、こん虫です。はねの有りなしでは決められません。",
-   "id": "sci.g3.insect.q13",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q13",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "tf"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "表は、見つけた虫を調べた記ろくです。こん虫を、すべてえらぼう。",
    "options": [
     "A",
@@ -336,8 +336,8 @@
     "はねのらんは、こん虫かどうかにかんけいがあるかな？"
    ],
    "explain": "AとCは、体が3つに分かれ、あしが6本なのでこん虫です。Cのようにはねがなくても、こん虫のことがあります。",
-   "id": "sci.g3.insect.q14",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q14",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "multi",
@@ -380,15 +380,15 @@
    }
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウが育つじゅんに、ならべよう。",
    "hints": [
     "さいしょは、とても小さいすがただよ。",
     "じっとして何も食べない時期は、せい虫になる前だよ。"
    ],
    "explain": "モンシロチョウは、たまご → よう虫 → さなぎ → せい虫 のじゅんに育ちます。",
-   "id": "sci.g3.insect.q15",
-   "tag": "sci.g3.insect.order",
+   "id": "rika.g3.insect.q15",
+   "tag": "rika.g3.insect.order",
    "set": "u3",
    "level": "basic",
    "items": [
@@ -400,15 +400,15 @@
    "kind": "order"
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウは、よう虫のあと、何になってからせい虫になりますか。",
    "hints": [
     "じっとして、何も食べない時期があるよ。",
     "「さ」で始まる ことばだよ。"
    ],
    "explain": "モンシロチョウは、たまご → よう虫 → さなぎ → せい虫 のじゅんに育ちます。さなぎの間は、何も食べずにじっとしています。",
-   "id": "sci.g3.insect.q16",
-   "tag": "sci.g3.insect.order",
+   "id": "rika.g3.insect.q16",
+   "tag": "rika.g3.insect.order",
    "set": "u3",
    "level": "basic",
    "kind": "text",
@@ -419,7 +419,7 @@
    "kana": true
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "さなぎのときのモンシロチョウのようすとして、正しいものはどれですか。",
    "options": [
     "何も食べず、ほとんど動かない",
@@ -432,14 +432,14 @@
     "葉を食べるのは、どのすがたのときだったかな。"
    ],
    "explain": "さなぎのときは何も食べず、ほとんど動きません。この間に、せい虫の体がつくられていきます。",
-   "id": "sci.g3.insect.q17",
-   "tag": "sci.g3.insect.stage",
+   "id": "rika.g3.insect.q17",
+   "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウのよう虫は、何度か皮をぬぎます。それは何のためですか。",
    "options": [
     "体が大きくなるため",
@@ -452,14 +452,14 @@
     "皮をぬぐたびに、よう虫の大きさはどうなっていたかな。"
    ],
    "explain": "よう虫は、皮をぬぎながら体を大きくしていきます。",
-   "id": "sci.g3.insect.q18",
-   "tag": "sci.g3.insect.stage",
+   "id": "rika.g3.insect.q18",
+   "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウは、どんなところにたまごをうむことが多いですか。",
    "options": [
     "キャベツなど、よう虫の食べ物になる葉",
@@ -472,14 +472,14 @@
     "たまごからかえったよう虫は、すぐに何を食べるかな。"
    ],
    "explain": "モンシロチョウは、よう虫の食べ物になるキャベツなどの葉にたまごをうみます。かえったよう虫は、すぐに葉を食べられます。",
-   "id": "sci.g3.insect.q19",
-   "tag": "sci.g3.insect.stage",
+   "id": "rika.g3.insect.q19",
+   "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-growth-nopupa",
+   "skill": "rika.g3.B.insect.u3#nopupa",
    "prompt": "ショウリョウバッタの育つじゅんとして、正しいものはどれですか。",
    "options": [
     "たまご → よう虫 → せい虫",
@@ -492,14 +492,14 @@
     "バッタのよう虫は、せい虫ににたすがたをしているよ。"
    ],
    "explain": "バッタは、たまご → よう虫 → せい虫 のじゅんに育ち、さなぎにはなりません。",
-   "id": "sci.g3.insect.q20",
-   "tag": "sci.g3.insect.nopupa",
+   "id": "rika.g3.insect.q20",
+   "tag": "rika.g3.insect.nopupa",
    "set": "u3",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-growth-nopupa",
+   "skill": "rika.g3.B.insect.u3#nopupa",
    "prompt": "さなぎにならずにせい虫になるこん虫を、すべてえらぼう。",
    "options": [
     "バッタ",
@@ -517,15 +517,15 @@
     "チョウのなかまと、カブトムシの育ち方を思い出そう。"
    ],
    "explain": "バッタ・トンボ・コオロギは、さなぎにならずにせい虫になります。モンシロチョウとカブトムシは、さなぎになります。",
-   "id": "sci.g3.insect.q21",
-   "tag": "sci.g3.insect.nopupa",
+   "id": "rika.g3.insect.q21",
+   "tag": "rika.g3.insect.nopupa",
    "set": "u3",
    "level": "basic",
    "kind": "multi",
    "showCount": false
   },
   {
-   "skill": "sci.g3.B.insect-growth-nopupa",
+   "skill": "rika.g3.B.insect.u3#nopupa",
    "prompt": "ゆうたさんは、ある虫を育てて記ろくしました。この記ろくから言えることはどれですか。",
    "options": [
     "さなぎにならずに、せい虫になった",
@@ -538,8 +538,8 @@
     "記ろくの「すがた」のらんに、さなぎはあるかな。"
    ],
    "explain": "記ろくに「さなぎ」はなく、よう虫からせい虫になっています。よう虫はせい虫ににた形でした。",
-   "id": "sci.g3.insect.q22",
-   "tag": "sci.g3.insect.nopupa",
+   "id": "rika.g3.insect.q22",
+   "tag": "rika.g3.insect.nopupa",
    "set": "u3",
    "level": "basic",
    "kind": "choice",
@@ -576,7 +576,7 @@
    }
   },
   {
-   "skill": "sci.g3.B.insect-habitat",
+   "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "草むらにいるショウリョウバッタの体が緑色であることは、どんなことに役立つと考えられますか。",
    "options": [
     "まわりの草にまぎれて、見つかりにくくなる",
@@ -589,14 +589,14 @@
     "緑の草の中に緑の虫がいると、どう見えるかな。"
    ],
    "explain": "すみかとにた色だと、まわりにまぎれて、ほかの生き物に見つかりにくくなると考えられます。",
-   "id": "sci.g3.insect.q23",
-   "tag": "sci.g3.insect.habitat",
+   "id": "rika.g3.insect.q23",
+   "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-habitat",
+   "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "カブトムシのせい虫が多く見られるのは、どんな場所ですか。",
    "options": [
     "クヌギなどの木のしるが出ているところ",
@@ -609,14 +609,14 @@
     "カブトムシのせい虫は、何を食べているかな。"
    ],
    "explain": "カブトムシのせい虫は、クヌギなどの木から出るしるを食べるので、そのような木に集まります。",
-   "id": "sci.g3.insect.q24",
-   "tag": "sci.g3.insect.habitat",
+   "id": "rika.g3.insect.q24",
+   "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-habitat",
+   "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "虫がいた場所と、その虫の食べ物を合わせて調べると、どんなことが分かりますか。",
    "options": [
     "その虫がそこにいるわけ",
@@ -629,28 +629,28 @@
     "食べ物がある場所と、虫がいる場所のかんけいを考えよう。"
    ],
    "explain": "こん虫は、食べ物があったり、かくれたりできる場所にいることが多いです。いた場所と食べ物を合わせると、そこにいるわけを考えられます。",
-   "id": "sci.g3.insect.q25",
-   "tag": "sci.g3.insect.habitat",
+   "id": "rika.g3.insect.q25",
+   "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-habitat",
+   "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "こん虫は、食べ物があったり、かくれたりできる場所をすみかにしていることが多い。",
    "answer": true,
    "hints": [
     "チョウやバッタを見つけた場所を思い出そう。"
    ],
    "explain": "こん虫は、食べ物があり、かくれることができる場所をすみかにしていることが多いです。",
-   "id": "sci.g3.insect.q26",
-   "tag": "sci.g3.insect.habitat",
+   "id": "rika.g3.insect.q26",
+   "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
    "kind": "tf"
   },
   {
-   "skill": "sci.g3.B.insect-observe",
+   "skill": "rika.g3.B.insect.u4#observe",
    "prompt": "虫めがねの使い方で、してはいけないことはどれですか。",
    "options": [
     "虫めがねで太陽を見る",
@@ -663,21 +663,21 @@
     "目をいためてしまうのは、どれかな。"
    ],
    "explain": "虫めがねで太陽を見ると、目をいためるので、ぜったいにしてはいけません。",
-   "id": "sci.g3.insect.q27",
-   "tag": "sci.g3.insect.observe",
+   "id": "rika.g3.insect.q27",
+   "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-observe",
+   "skill": "rika.g3.B.insect.u4#observe",
    "prompt": "こん虫の体を調べる手じゅんになるように、ならべよう。",
    "hints": [
     "さいごにすることは、生き物のことを考えた行動だよ。"
    ],
    "explain": "入れ物に入れてから、虫めがねで見て、気づいたことを記ろくします。調べたあとは、元の場所にかえします。",
-   "id": "sci.g3.insect.q28",
-   "tag": "sci.g3.insect.observe",
+   "id": "rika.g3.insect.q28",
+   "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
    "items": [
@@ -689,7 +689,7 @@
    "kind": "order"
   },
   {
-   "skill": "sci.g3.B.insect-observe",
+   "skill": "rika.g3.B.insect.u4#observe",
    "prompt": "かんさつがおわった虫は、どうするのがよいですか。",
    "options": [
     "つかまえた元の場所にかえす",
@@ -702,14 +702,14 @@
     "その虫がくらしやすいのは、どこかな。"
    ],
    "explain": "虫は、食べ物やすみかのある元の場所でくらしています。かんさつがおわったら、元の場所にかえしましょう。",
-   "id": "sci.g3.insect.q29",
-   "tag": "sci.g3.insect.observe",
+   "id": "rika.g3.insect.q29",
+   "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-observe",
+   "skill": "rika.g3.B.insect.u4#observe",
    "prompt": "こん虫をかんさつしたときの記ろくカードに書くと、あとでくらべやすくなるものを、すべてえらぼう。",
    "options": [
     "見つけた日",
@@ -726,15 +726,15 @@
     "ほかの人の記ろくや、ほかの日の記ろくとくらべるときに役立つものはどれかな。"
    ],
    "explain": "日・場所・体の形や色、大きさを記ろくすると、ほかの虫や、ほかの日の記ろくとくらべやすくなります。",
-   "id": "sci.g3.insect.q30",
-   "tag": "sci.g3.insect.observe",
+   "id": "rika.g3.insect.q30",
+   "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
    "kind": "multi",
    "showCount": false
   },
   {
-   "skill": "sci.g3.B.insect-growth-nopupa",
+   "skill": "rika.g3.B.insect.u3#nopupa",
    "prompt": "カマキリは、たまご → よう虫 → せい虫 のじゅんに育ちます。カマキリと同じ育ち方をするこん虫は、どれですか。",
    "options": [
     "トンボ",
@@ -748,13 +748,13 @@
     "モンシロチョウ・カブトムシ・アゲハは、どれもさなぎになるよ。"
    ],
    "explain": "トンボは、カマキリと同じように、さなぎにならずにせい虫になります。",
-   "id": "sci.g3.insect.a1",
+   "id": "rika.g3.insect.a1",
    "level": "adv",
    "set": "adv",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "アリの体を虫めがねで見ると、頭・むね・はらに分かれていて、むねからあしが6本出ていました。はねは見つかりませんでした。アリはこん虫といえますか。",
    "options": [
     "いえる。体のつくりがこん虫と同じだから",
@@ -768,13 +768,13 @@
     "はねのないこん虫もいるよ。"
    ],
    "explain": "体が頭・むね・はらに分かれ、むねにあしが6本あるので、アリはこん虫です。はねがあるかどうかでは決まりません。",
-   "id": "sci.g3.insect.a2",
+   "id": "rika.g3.insect.a2",
    "level": "adv",
    "set": "adv",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-habitat",
+   "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "セミのよう虫は土の中で、木のねのしるをすって育ちます。せい虫になると、木のみきにとまってしるをすいます。ここから言えることは、どれですか。",
    "options": [
     "育つとちゅうで、すむ場所がかわるこん虫もいる",
@@ -788,13 +788,13 @@
     "土の中と、木のみき。同じ場所かな？"
    ],
    "explain": "セミは、よう虫のときは土の中、せい虫になると木の上でくらします。育つとちゅうで、すむ場所がかわるこん虫もいます。",
-   "id": "sci.g3.insect.a3",
+   "id": "rika.g3.insect.a3",
    "level": "adv",
    "set": "adv",
    "kind": "choice"
   },
   {
-   "skill": "sci.g3.B.insect-identify",
+   "skill": "rika.g3.B.insect.u2#identify",
    "prompt": "こん虫ではない生き物を、すべてえらぼう。",
    "options": [
     "クモ",
@@ -812,14 +812,14 @@
     "あしが6本で、体が3つに分かれているのはどれかな。"
    ],
    "explain": "クモはあしが8本、ダンゴムシやムカデはあしがたくさんあり、こん虫ではありません。テントウムシはあしが6本のこん虫です。",
-   "id": "sci.g3.insect.a4",
+   "id": "rika.g3.insect.a4",
    "level": "adv",
    "set": "adv",
    "kind": "multi",
    "showCount": false
   },
   {
-   "skill": "sci.g3.B.insect-growth",
+   "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウのよう虫とせい虫では、食べる物がちがう。",
    "answer": true,
    "hints": [
@@ -827,13 +827,13 @@
     "せい虫は、花にとまって何をしているかな。"
    ],
    "explain": "よう虫はキャベツなどの葉を食べ、せい虫は花のみつをすいます。食べる物がちがいます。",
-   "id": "sci.g3.insect.a5",
+   "id": "rika.g3.insect.a5",
    "level": "adv",
    "set": "adv",
    "kind": "tf"
   },
   {
-   "skill": "sci.g3.B.insect-growth-nopupa",
+   "skill": "rika.g3.B.insect.u3#nopupa",
    "prompt": "ショウリョウバッタのよう虫とせい虫をくらべました。せい虫になって、はじめてはっきりするものは、どれですか。",
    "options": [
     "大きなはね",
@@ -847,15 +847,15 @@
     "よう虫は、まだ空をとべないね。"
    ],
    "explain": "バッタのよう虫も、あし6本・しょっ角・目があり、せい虫とにたすがたです。とべる大きなはねは、せい虫になってからです。",
-   "id": "sci.g3.insect.a6",
+   "id": "rika.g3.insect.a6",
    "level": "adv",
    "set": "adv",
    "kind": "choice"
   },
   {
-   "id": "sci.g3.insect.q31",
-   "skill": "sci.g3.B.insect-body",
-   "tag": "sci.g3.insect.parts",
+   "id": "rika.g3.insect.q31",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.parts",
    "set": "u1",
    "level": "basic",
    "kind": "fill",
@@ -894,9 +894,9 @@
    "explain": "こん虫の体は、前から 頭・むね・はら の じゅんに 3つに分かれています。"
   },
   {
-   "id": "sci.g3.insect.q32",
-   "skill": "sci.g3.B.insect-body",
-   "tag": "sci.g3.insect.parts",
+   "id": "rika.g3.insect.q32",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.parts",
    "set": "u1",
    "level": "basic",
    "kind": "choice",
@@ -915,9 +915,9 @@
    "explain": "はらには ふしが いくつも あり、のびたり ちぢんだり します。あしや はねは ついて いません。"
   },
   {
-   "id": "sci.g3.insect.q33",
-   "skill": "sci.g3.B.insect-body",
-   "tag": "sci.g3.insect.mune",
+   "id": "rika.g3.insect.q33",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.mune",
    "set": "u1",
    "level": "basic",
    "kind": "choice",
@@ -935,9 +935,9 @@
    "explain": "トンボの はね4まいも、あし6本も、すべて むねに ついて います。"
   },
   {
-   "id": "sci.g3.insect.q34",
-   "skill": "sci.g3.B.insect-body",
-   "tag": "sci.g3.insect.mune",
+   "id": "rika.g3.insect.q34",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.mune",
    "set": "u1",
    "level": "basic",
    "kind": "tf",
@@ -949,9 +949,9 @@
    "explain": "こん虫の あしは、6本とも むねから 出て います。はらから 出て いるように 見えても、つけねは むねです。"
   },
   {
-   "id": "sci.g3.insect.q35",
-   "skill": "sci.g3.B.insect-head",
-   "tag": "sci.g3.insect.head",
+   "id": "rika.g3.insect.q35",
+   "skill": "rika.g3.B.insect.u1#head",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "match",
@@ -977,9 +977,9 @@
    "explain": "目で まわりを 見て、しょっ角で においや ふれた ことを 感じ、口で 食べ物を 食べます。3つとも 頭に あります。"
   },
   {
-   "id": "sci.g3.insect.q36",
-   "skill": "sci.g3.B.insect-head",
-   "tag": "sci.g3.insect.head",
+   "id": "rika.g3.insect.q36",
+   "skill": "rika.g3.B.insect.u1#head",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "choice",
@@ -998,9 +998,9 @@
    "explain": "頭には 目・しょっ角・口が あります。あしは むねに ついて います。"
   },
   {
-   "id": "sci.g3.insect.q37",
-   "skill": "sci.g3.B.insect-head",
-   "tag": "sci.g3.insect.head",
+   "id": "rika.g3.insect.q37",
+   "skill": "rika.g3.B.insect.u1#head",
+   "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
    "kind": "tf",
@@ -1012,9 +1012,9 @@
    "explain": "しょっ角は 頭に ついて います。"
   },
   {
-   "id": "sci.g3.insect.q38",
-   "skill": "sci.g3.B.insect-identify",
-   "tag": "sci.g3.insect.identify",
+   "id": "rika.g3.insect.q38",
+   "skill": "rika.g3.B.insect.u2#identify",
+   "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
    "kind": "group",
@@ -1056,9 +1056,9 @@
    "explain": "アリ・カブトムシ・セミは、あしが6本で 体が3つに分かれて いるので こん虫です。クモは あしが8本、ダンゴムシや ムカデは あしが たくさん あるので、こん虫では ありません。"
   },
   {
-   "id": "sci.g3.insect.q39",
-   "skill": "sci.g3.B.insect-growth",
-   "tag": "sci.g3.insect.order",
+   "id": "rika.g3.insect.q39",
+   "skill": "rika.g3.B.insect.u3#growth",
+   "tag": "rika.g3.insect.order",
    "set": "u3",
    "level": "basic",
    "kind": "order",
@@ -1076,9 +1076,9 @@
    "explain": "カブトムシも、たまご → よう虫 → さなぎ → せい虫 の じゅんに 育ちます。"
   },
   {
-   "id": "sci.g3.insect.q40",
-   "skill": "sci.g3.B.insect-growth",
-   "tag": "sci.g3.insect.order",
+   "id": "rika.g3.insect.q40",
+   "skill": "rika.g3.B.insect.u3#growth",
+   "tag": "rika.g3.insect.order",
    "set": "u3",
    "level": "basic",
    "kind": "choice",
@@ -1096,9 +1096,9 @@
    "explain": "たまごから よう虫（青虫）が 出て きます。よう虫は 皮を ぬいで 大きく なり、さなぎに なります。"
   },
   {
-   "id": "sci.g3.insect.q41",
-   "skill": "sci.g3.B.insect-growth",
-   "tag": "sci.g3.insect.stage",
+   "id": "rika.g3.insect.q41",
+   "skill": "rika.g3.B.insect.u3#growth",
+   "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
    "kind": "tf",
@@ -1110,9 +1110,9 @@
    "explain": "さなぎの 間は、何も 食べずに じっと して います。中で せい虫の 体が できて いきます。"
   },
   {
-   "id": "sci.g3.insect.q42",
-   "skill": "sci.g3.B.insect-growth",
-   "tag": "sci.g3.insect.stage",
+   "id": "rika.g3.insect.q42",
+   "skill": "rika.g3.B.insect.u3#growth",
+   "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
    "kind": "choice",
@@ -1131,9 +1131,9 @@
    "explain": "よう虫は、何回か 皮を ぬいで 大きく なります。そのあと さなぎに なります。"
   },
   {
-   "id": "sci.g3.insect.q43",
-   "skill": "sci.g3.B.insect-growth-nopupa",
-   "tag": "sci.g3.insect.nopupa",
+   "id": "rika.g3.insect.q43",
+   "skill": "rika.g3.B.insect.u3#nopupa",
+   "tag": "rika.g3.insect.nopupa",
    "set": "u3",
    "level": "basic",
    "kind": "group",
@@ -1175,5 +1175,6 @@
    "explain": "チョウや カブトムシは さなぎに なります。トンボ・バッタ・コオロギは、さなぎに ならずに せい虫に なります。"
   }
  ],
- "format": "quiz-kit 0.2.0"
+ "format": "quiz-kit 0.2.0",
+ "unitId": "rika.g3.B.insect"
 }
