@@ -206,7 +206,7 @@ ruby rt{font-size:.45em}
   align-items:center;justify-content:center;gap:14px;padding:16px;min-width:0;transition:background .15s}
 .qcard.ok{background:#e4f6dc;border-color:#5aa04f}
 .qcard.ng{background:#fde7e2;border-color:#d9705a}
-#qkBox .num{width:auto;height:auto;border:0;box-shadow:none;padding:0 2px;transform:none;color:inherit;display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}#qkBox{--qk-ac:#6fae6a;--qk-acd:#4d8a49;--qk-acl:#e8f4e3;--qk-ink:#3a2a20;display:none;width:100%;font-size:18px;text-align:left}#learn.qkm #qkBox{display:block}#learn.qkm #qText,#learn.qkm #pad,#learn.qkm #kbTip{display:none}#learn.qkm .qcard{flex:2.2;overflow:auto;justify-content:flex-start;padding-top:56px}
+#qkBox .qk-b img{max-width:100%;max-height:140px}#qkBox .num{width:auto;height:auto;border:0;box-shadow:none;padding:0 2px;transform:none;color:inherit;display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}#qkBox{--qk-ac:#6fae6a;--qk-acd:#4d8a49;--qk-acl:#e8f4e3;--qk-ink:#3a2a20;display:none;width:100%;font-size:18px;text-align:left}#learn.qkm #qkBox{display:block}#learn.qkm #qText,#learn.qkm #pad,#learn.qkm #kbTip{display:none}#learn.qkm .qcard{flex:2.2;overflow:auto;justify-content:flex-start;padding-top:56px}
 #qText{font-size:clamp(40px,8vh,74px);font-weight:bold;color:#3a2a20;letter-spacing:2px;white-space:nowrap}
 #qText .box{display:inline-block;min-width:1.15em;height:1.15em;line-height:1.05em;text-align:center;border:5px solid #e2704f;border-radius:12px;vertical-align:middle;background:#fff;box-sizing:border-box;margin:0 .1em;color:#2f6fd6}
 #qPic{display:flex;gap:20px;align-items:center;font-size:30px;font-weight:bold;color:#8a5a3c}
@@ -390,7 +390,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.19.0</div>
+  <div id="proto">さんすう アイランド v0.20.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1046,6 +1046,55 @@ function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
     return qMatch(g,`th.moji6.${a}_${b}.`+ts.join(''),'式と 場面を 線で むすぼう。',ts.map(t=>[P[t][1],P[t][0]]),['xに 数を 入れて、場面と 合うか たしかめよう。','「あわせて」は ＋、「のこり」は －、「いくつ分」は ×、「同じに 分ける」は ÷。'],'式の 中の x が 場面の 何に あたるかを 考えると、式と 場面を 結びつけられる。');}
   if(type==='fmul6'||type==='fdiv6'){const a=qri(r,2,9)*6,isM=type==='fmul6',fr=qshuf(r,[[4,5],[5,4],[2,3],[3,2],[7,8],[9,8],[1,2],[5,3],[3,4],[7,6]]).slice(0,5);if(!fr.some(([n,d])=>isM?n>d:n<d))fr[0]=isM?[4,3]:[3,4];if(fr.every(([n,d])=>isM?n>d:n<d))fr[1]=isM?[2,5]:[5,2];
     const o=fr.map(([n,d])=>({t:{img:exprSVG(a,isM?'×':'÷',n,d),alt:`${a}${isM?'かける':'わる'}${d}ぶんの${n}`},ok:isM?n>d:n<d}));return qMulti(g,`th.${type}.${a}.`+fr.map(f=>f.join('/')).join('_'),`答えが ${a}より 大きく なる 式を ぜんぶ えらぼう。`,o,[isM?'かける 分数が 1より 大きいか 小さいかを 見よう。':'わる 分数が 1より 大きいか 小さいかを 見よう。','分子と 分母を くらべると、1より 大きいか わかるよ。'],isM?'1より 大きい 分数を かけると 積は かけられる 数より 大きく、1より 小さい 分数を かけると 小さく なる。':'1より 小さい 分数で わると 商は わられる 数より 大きく、1より 大きい 分数で わると 小さく なる。');}
+}
+/* ===== まちがいを 見つける（C）・図の 対応を タップ（F）（v0.20.0）===== */
+const qChoiceM=(g,key,prompt,media,opts,ai,hints,exp,html)=>({kind:'choice',key,ans:'qk',qk:{kind:'choice',prompt:qkT(prompt,g),media,options:opts.map(t=>typeof t==='string'?qkT(t,g):t),answer:ai},hints,exp,html:html||prompt});
+function pencilSVG(kind,l1,l2,r){const W=240,H=96;const pen=(x,y,len,ang)=>{const t=ang*Math.PI/180,c=Math.cos(t),s=Math.sin(t),P=(u,v)=>[x+u*c-v*s,y+u*s+v*c].map(n=>n.toFixed(1)).join(',');
+    return `<polygon points="${P(0,-8)} ${P(len-18,-8)} ${P(len,0)} ${P(len-18,8)} ${P(0,8)}" fill="#ffd54f" stroke="#3a2a20" stroke-width="2"/><polygon points="${P(len-18,-8)} ${P(len,0)} ${P(len-18,8)}" fill="#f3d6b0" stroke="#3a2a20" stroke-width="2"/>`;};
+  let a,b;if(kind==='ok'){a=pen(20,30,l1,0);b=pen(20,68,l2,0);}else if(kind==='shift'){a=pen(20,30,l1,0);b=pen(20+qri(r,50,70),68,l2,0);}else{a=pen(20,30,l1,0);b=pen(20,60,l2,-12);}
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><line x1="20" y1="6" x2="20" y2="90" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>${a}${b}</svg>`);}
+function rulerSVG(kind,len,r){const W=260,H=96,x0=26,cm=20;let s='';const rx=6,ry=50,rw=x0-rx+10*cm+14;
+  const ruler=(ang)=>{let t=`<g transform="rotate(${ang} ${rx} ${ry})"><rect x="${rx}" y="${ry}" width="${rw}" height="34" rx="3" fill="#fffbe6" stroke="#3a2a20" stroke-width="2"/>`;for(let k=0;k<=100;k++){const x=x0+k*cm/10,h=k%10===0?14:k%5===0?10:6;t+=`<line x1="${x}" y1="${ry}" x2="${x}" y2="${ry+h}" stroke="#3a2a20" stroke-width="${k%10===0?1.6:0.8}"/>`;if(k%10===0)t+=`<text x="${x}" y="${ry+29}" font-size="${k?11:14}" font-weight="${k?'normal':'bold'}" text-anchor="middle" fill="${k?'#3a2a20':'#c0392b'}">${k/10}</text>`;}return t+'</g>';};
+  const tape=(x)=>`<rect x="${x}" y="${ry-16}" width="${len*cm}" height="14" fill="#7fb3e0" stroke="#2a6fb0" stroke-width="1.5"/>`;
+  if(kind==='ok')s=ruler(0)+tape(x0);else if(kind==='edge')s=ruler(0)+tape(rx);else s=ruler(qri(r,7,10))+tape(x0);
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s}</svg>`);}
+function hissanSVG(a,b,op,res){const d=n=>String(n).padStart(3,' ').split('');const A=d(a),B=d(b),R=d(res);let s='';const X=[40,70,100];
+  [A,B,R].forEach((row,ri)=>row.forEach((c,ci)=>{if(c!==' ')s+=`<text x="${X[ci]}" y="${40+ri*40+(ri===2?10:0)}" font-size="32" text-anchor="middle" fill="${ri===2?'#c0392b':'#3a2a20'}" font-family="sans-serif">${c}</text>`;}));
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">${s}<text x="14" y="80" font-size="30" fill="#3a2a20" font-family="sans-serif">${op}</text><line x1="10" y1="92" x2="120" y2="92" stroke="#3a2a20" stroke-width="3"/></svg>`);}
+function barSVG(cats,vals,s){const W=360,H=230,x0=50,y0=200,tk=13,n=10;let t=`<text x="${x0+6}" y="14" font-size="13" fill="#3a2a20">（人）</text>`;
+  for(let k=0;k<=n;k++){const y=y0-k*tk*1.25;t+=`<line x1="${x0}" y1="${y}" x2="${W-10}" y2="${y}" stroke="${k%5===0?'#8a7a6a':'#ddd'}" stroke-width="1"/>`;if(k%5===0)t+=`<text x="${x0-8}" y="${y+4}" font-size="13" text-anchor="end" fill="#3a2a20">${k*s}</text>`;}
+  cats.forEach((c,i)=>{const x=x0+20+i*72,h=vals[i]/s*tk*1.25;t+=`<rect x="${x}" y="${y0-h}" width="36" height="${h}" fill="#e0a040" stroke="#8a5a3c"/><text x="${x+18}" y="${y0+18}" font-size="13" text-anchor="middle" fill="#3a2a20">${c}</text>`;});
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><line x1="${x0}" y1="10" x2="${x0}" y2="${y0}" stroke="#3a2a20" stroke-width="2"/>${t}</svg>`);}
+function findGen(g,type,i){const r=QR(13007+g*1000+i*41+type.length*5);
+  if(type==='pen1'){const l1=qri(r,120,190),l2=qri(r,120,190),ks=qshuf(r,['ok','shift','tilt']);const opts=ks.map((k,j)=>({label:KATA[j],img:pencilSVG(k,l1,l2,r),alt:KATA[j]}));
+    return qChoiceM(g,`fd.pen1.${i}`,'2ほんの えんぴつの ながさを くらべます。ただしい くらべかたは どれ？',null,opts,ks.indexOf('ok'),['はしが そろって いるかな？','まっすぐ ならべて、はしを そろえて くらべるよ。'],'ながさを くらべる ときは、はしを そろえて、まっすぐ ならべるよ。');}
+  if(type==='rul2'){const len=qri(r,4,9),ks=qshuf(r,['ok','edge','tilt']);const opts=ks.map((k,j)=>({label:KATA[j],img:rulerSVG(k,len,r),alt:KATA[j]}));
+    return qChoiceM(g,`fd.rul2.${i}`,'テープの 長さを ものさしで はかります。正しい はかり方は どれ？',null,opts,ks.indexOf('ok'),['テープの はしが、ものさしの 0の 目もりに 合って いるかな。','ものさしを テープに まっすぐ 当てて、はしを 0に 合わせるよ。'],'はかる ときは、はしを 0の 目もりに 合わせて、まっすぐ 当てる。ものさしの はしは 0では ないよ。');}
+  if(type==='hsa2'||type==='hss2'){let a,b,wr,ops,ai;if(type==='hsa2'){for(;;){a=qri(r,15,79);b=qri(r,12,89-a);if(a%10+b%10>=10&&a+b<100)break;}wr=(Math.floor(a/10)+Math.floor(b/10))*10+(a+b)%10;
+      ops=['くり上げた 1を たして いない','一の位の 計算を まちがえた','位を そろえないで 書いた'];}else{for(;;){a=qri(r,31,98);b=qri(r,12,a-10);if(a%10<b%10&&Math.floor(a/10)>Math.floor(b/10))break;}wr=(Math.floor(a/10)-Math.floor(b/10))*10+(b%10-a%10);
+      ops=['くり下げないで、一の位の 大きい 数から 小さい 数を ひいた','十の位から くり下げた あと、十の位を 1 へらして いない','位を そろえないで 書いた'];}
+    const ord=qshuf(r,[0,1,2]);return qChoiceM(g,`fd.${type}.${a}_${b}`,'この ひっ算は まちがって います。まちがいの わけは どれ？',{img:hissanSVG(a,b,type==='hsa2'?'+':'−',wr),alt:'ひっ算'},ord.map(k=>ops[k]),ord.indexOf(0),
+      [type==='hsa2'?'一の位の 計算で、10を こえて いないかな。':'一の位は ひけるかな。ひけない ときは どうするんだっけ。',`正しく 計算して、赤い 答えと くらべよう。`],
+      type==='hsa2'?`正しい 答えは ${a+b}。一の位が 10を こえたら、十の位に 1 くり上げるよ。`:`正しい 答えは ${a-b}。一の位が ひけない ときは、十の位から 1 くり下げて 計算するよ。`);}
+  if(type==='bar3'){const cats=['りんご','みかん','いちご','ぶどう'],s=pick2(r,[2,5,10]),vals=cats.map(()=>s*qri(r,2,10));let k;do{k=qri(r,0,3);}while(vals[k]/s===vals[k]);const v=vals[k],tick=v/s;
+    const ops=['1目もりを 1人と みて しまった','ほかの ぼうを 読んで しまった','目もりの 数を 数えまちがえた'],ord=qshuf(r,[0,1,2]);
+    return qChoiceM(g,`fd.bar3.${vals.join('_')}.${k}`,`ぼうグラフで、${cats[k]}が すきな 人数を、ゆうさんは「${tick}人」と 読みました。まちがいの わけは どれ？`,{img:barSVG(cats,vals,s),alt:'ぼうグラフ'},ord.map(x=>ops[x]),ord.indexOf(0),
+      ['まず、1目もりが 何人を あらわして いるかを たしかめよう。',`0と ${5*s}の 間が 5目もりに 分かれて いるよ。`],`この グラフの 1目もりは ${s}人。${cats[k]}は ${tick}目もりなので ${v}人。`);}
+  if(type==='cir3'){const d=pick2(r,[4,6,8,10,12]),ops=[`直径 ${2*d}cmの 円に なる`,`直径 ${d}cmの 円に なる`,`直径 ${d/2}cmの 円に なる`],ord=qshuf(r,[0,1,2]);
+    return qChoiceM(g,`fd.cir3.${d}`,`さとさんは、直径 ${d}cmの 円を かこうとして、コンパスを ${d}cmに ひらいて かきました。できた 円は どうなる？`,null,ord.map(x=>ops[x]),ord.indexOf(0),['コンパスの ひらきは、円の 何に なるかな。','コンパスの ひらきは 半径。直径は 半径の 2つ分だよ。'],`コンパスの ひらきは 半径に なるので、半径 ${d}cm、直径 ${2*d}cmの 円に なる。直径 ${d}cmの 円なら、コンパスは ${d/2}cmに ひらく。`);}
+  if(type==='net4'){const a=qri(r,0,3),b=qri(r,0,3),cells=[[0,1],[1,1],[2,1],[3,1],[a,0],[b,2]],opp=[2,3,0,1,5,4],lab=qshuf(r,KATA.slice(0,6)),F=qri(r,0,5),S=60,ox=60,oy=20;
+    let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">`;cells.forEach(([x,y],j)=>{if(j===F)svg+=`<rect x="${ox+x*S}" y="${oy+y*S}" width="${S}" height="${S}" fill="#ffb4a2" stroke="#3a2a20" stroke-width="2.5"/>${labT(ox+x*S+S/2,oy+y*S+S/2,lab[j])}`;});
+    const others=cells.map((c,j)=>j).filter(j=>j!==F);others.forEach(j=>{const [x,y]=cells[j];svg+=`<g data-area="${lab[j]}"><rect x="${ox+x*S}" y="${oy+y*S}" width="${S}" height="${S}" fill="#fff8e0" stroke="#3a2a20" stroke-width="2.5"/>${labT(ox+x*S+S/2,oy+y*S+S/2,lab[j])}</g>`;});svg+='</svg>';
+    return {kind:'tap',key:`fd.net4.${a}${b}${F}.${lab.join('')}`,ans:'qk',qk:{kind:'tap',prompt:qkT(`立方体の 展開図です。組み立てた とき、${lab[F]}の 面（赤い 面）と 向かい合う 面は どれかな？`,g),svg,answer:others.indexOf(opp[F]),width:420},
+      hints:['となりあう 面は、組み立てると くっつくよ。向かい合う 面は、となりあって いない 面。','横に 4つ ならんだ 面は、1つ とばした 面どうしが 向かい合うよ。'],exp:'横に 4つ ならんだ 面では 1つ とばした 面どうし、上と 下に 出て いる 面どうしが 向かい合う。',html:'展開図の 向かい合う 面'};}
+  if(type==='cong5'){let A;for(let t=0;t<300;t++){const p=[[0,0],[qri(r,90,140),0],[qri(r,10,120),qri(r,60,110)]];const L=[0,1,2].map(k=>Math.hypot(p[(k+1)%3][0]-p[k][0],p[(k+1)%3][1]-p[k][1])).sort((x,y)=>x-y),an=[0,1,2].map(k=>ang(p[(k+2)%3],p[k],p[(k+1)%3])).sort((x,y)=>x-y);
+      if(L[1]/L[0]>1.18&&L[2]/L[1]>1.18&&an[1]-an[0]>14&&an[2]-an[1]>14){A=p;break;}}
+    const flip=r()<.4,B0=A.map(([x,y])=>flip?[-x,y]:[x,y]),B=rotP(B0,qri(r,60,300),0,0),PA=fitP(A,190,200,30),PB=fitP(B,190,200,30).map(([x,y])=>[x+190,y+10]),la=['A','B','C'],lb=qshuf(r,['D','E','F']);
+    const ctr=P=>[P.reduce((s,q)=>s+q[0],0)/3,P.reduce((s,q)=>s+q[1],0)/3],lab=(P,k,t)=>{const c=ctr(P),dx=P[k][0]-c[0],dy=P[k][1]-c[1],d=Math.hypot(dx,dy)||1;return labT(P[k][0]+dx/d*18,P[k][1]+dy/d*18,t);};
+    const ask=qri(r,0,2);let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 230"><polygon points="${P2(PA)}" fill="#e9f3ff" stroke="#3a2a20" stroke-width="3"/><polygon points="${P2(PB)}" fill="#fff3c4" stroke="#3a2a20" stroke-width="3"/>`;
+    PA.forEach((q,k)=>svg+=lab(PA,k,la[k]));PB.forEach((q,k)=>svg+=lab(PB,k,lb[k]));svg+=`<circle cx="${PA[ask][0].toFixed(1)}" cy="${PA[ask][1].toFixed(1)}" r="7" fill="#c0392b"/>`+PB.map((q,k)=>halo(q[0],q[1],lb[k],22)).join('')+'</svg>';
+    return {kind:'tap',key:`fd.cong5.${i}`,ans:'qk',qk:{kind:'tap',prompt:qkT(`2つの 三角形は 合同です。頂点${la[ask]}に 対応する 頂点は どれかな？ 右の 三角形の 頂点を タップしよう。`,g),svg,answer:ask,width:440},
+      hints:['いちばん 長い 辺、いちばん 短い 辺を、それぞれ 見つけよう。','頂点'+la[ask]+'の 角の 大きさや、となりの 辺の 長さが 同じ ところを さがそう。うら返して かさなる ことも あるよ。'],exp:'合同な 図形では、ぴったり かさなる 頂点どうしが 対応する 頂点。辺の 長さや 角の 大きさで たしかめられる。',html:'合同な 三角形の 対応する 頂点'};}
 }
 /* ===== ここまで あたらしい 答え方 ===== */
 
@@ -3541,6 +3590,9 @@ Object.assign(SKILLS,S2);
  [4,'math.g4.A.div','qpos4a','商の たつ 位'],[4,'math.g4.A.rem','qpos4b','商の たつ 位'],[4,'math.g4.A.round','round4','がい数の つかい分け'],[4,'math.g4.A.rule','expr4','お話と 1つの 式'],
  [5,'math.g5.C.u3','prop5','比例して いるのは どれ'],[5,'math.g5.A.decmul','mul5','積が 大きく なる 式'],[5,'math.g5.A.decdiv','div5','商が 大きく なる 式'],
  [6,'math.g6.A.moji','moji6','式と 場面を むすぼう'],[6,'math.g6.A.fracmul','fmul6','積が 大きく なる 式'],[6,'math.g6.A.fracdiv','fdiv6','商が 大きく なる 式']].forEach(([g,wid,t,nm])=>{const k='qs_'+t;qkSkill(k,wid,nm,i=>thinkGen(g,t,i),30);qkAdd(wid,nm,k);});
+/* まちがいを 見つける・図の 対応（v0.20.0。いちばん あとに たす） */
+[[1,'math.g1.C.length','pen1','ただしい くらべかた'],[2,'math.g2.C.u6','rul2','正しい はかり方'],[2,'math.g2.A.add','hsa2','ひっ算の まちがい'],[2,'math.g2.A.sub','hss2','ひっ算の まちがい'],
+ [3,'math.g3.D.u5','bar3','グラフの 読みまちがい'],[3,'math.g3.B.u7','cir3','コンパスの ひらき'],[4,'math.g4.B.u18','net4','展開図の 向かい合う 面'],[5,'math.g5.B.u2','cong5','合同な 図形の 対応する 頂点']].forEach(([g,wid,t,nm])=>{const k='qf_'+t;qkSkill(k,wid,nm,i=>findGen(g,t,i),30);qkAdd(wid,nm,k);});
 
 WORLDS[2]={keisan:[
  {id:'math.g2.A.add',name:'たし算の ひっ算',st:[['くりあがり なし','g2a',p=>p.kind==='n22'],['2けたと 1けた','g2a',p=>p.kind==='n21'],['くりあがり あり','g2a',p=>p.kind==='c22'],['いろいろな くりあがり','g2a',p=>p.kind==='c2x'],['たし算の きまり','g2a',p=>p.kind==='kou']]},
