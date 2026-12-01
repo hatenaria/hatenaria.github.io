@@ -318,7 +318,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.4.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.4.1" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -329,7 +329,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.4.0</div>
+  <div id="ver">こくごの しま v0.4.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -350,7 +350,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.4.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.4.1" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -475,7 +475,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.4.0',APP_ID='kokugo-island';
+const APP_VERSION='0.4.1',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -741,12 +741,18 @@ function stepOffDoor(){P.dir='down';held=null;path=[];pendingAct=null;}
 /* =========================================================
    こくごの ちず（あんないじょ）：1年の みちのりと 6年間の こくごマップ
    データの 形は ホームへの 提案（learn-map）と おなじ。ホームが 共通の 部品を 作ったら そちらへ 切りかえる
-   ・みちのり：おすすめの ならう じゅん（教科書の 順番 そのものでは ない）。☆を とって いない いちばん 前の ワールドが「いま」
+   ・みちのり：教科書（光村図書）の 単元の じゅん。☆を とって いない いちばん 前の ワールドが「いま」
    ・マップ：行＝学習指導要領の 内容（〔知識及び技能〕と〔思考力，判断力，表現力等〕A・B・C）、列＝学年（7＝中学校）
    ========================================================= */
 const G='kokugo.g1.';
-const PATH1=['B.w01','E.w01','Z.w01','Y.w01','Z.w02','Z.w03','E.w02','B.w02','Y.w02','Z.w04','K.w01','B.w03','Y.w03','E.w03','K.w02','Z.w06','B.w04','Y.w04',
-  'K.w03','Z.w05','E.w04','B.w05','Y.w05','K.w04','Z.w07','B.w06','E.w05','Y.w06','K.w05','B.w07','Z.w08','E.w06','K.w06','Y.w07','K.hatten'].map(x=>G+x);
+/* 光村図書 こくご一上・一下（令和6年度版）の 単元の じゅんに あわせた ワールドの じゅん。
+   一下は 教科書の もくじで たしかめた。一上は 先生に たしかめて もらう。（ ）は 対応する 単元 */
+const PATH1=['B.w01'/*えんぴつと なかよし*/,'E.w01'/*どうぞ よろしく*/,'Z.w05'/*なんて いおうかな*/,'Z.w01'/*かきと かぎ・ふたと ぶた*/,'Y.w01'/*はなの みち*/,
+  'B.w02'/*ぶんを つくろう*/,'Z.w04','Z.w02'/*ねこと ねっこ・おばさんと おばあさん・おもちやと おもちゃ*/,'E.w03'/*わけを はなそう*/,'Y.w03'/*くちばし*/,
+  'Z.w03'/*は・を・へを つかおう*/,'Y.w02'/*やくそく*/,'E.w02'/*ききたいな、ともだちの はなし*/,'B.w03'/*こんな こと したよ*/,'Y.w05'/*うみの かくれんぼ*/,'K.w01'/*かずと かんじ*/,
+  'Y.w04'/*くじらぐも*/,'B.w04'/*まちがいを なおそう*/,'K.w02'/*かん字の はなし*/,'Y.w06'/*じどう車くらべ*/,'Z.w06'/*かたかなを かこう*/,'E.w04'/*しらせたいな、見せたいな*/,
+  'K.w03','B.w06'/*てがみで しらせよう*/,'B.w05'/*どんな おはなしが できるかな*/,'Z.w08'/*むかしばなしを よもう*/,'Z.w07'/*ものの 名まえ*/,'K.w04',
+  'E.w05'/*これは、なんでしょう*/,'B.w07'/*ようすを あらわす ことば*/,'K.w05','K.w06'/*にて いる かん字*/,'E.w06'/*いい こと いっぱい、一年生*/,'Y.w07','K.hatten'].map(x=>G+x);
 const STRANDS=[
   {id:'moji',  name:'もじ',sub:'ひらがな・かたかな・かん字', w:['K.w01','K.w02','K.w03','K.w04','K.w05','K.w06','K.hatten','Z.w01','Z.w02','Z.w06'],
    g:{2:'かん字 160字・かたかなで かく ことば',3:'かん字 200字・ローマ字',4:'かん字 202字',5:'かん字 193字',6:'かん字 191字',7:'じょうよう かん字'}},
@@ -789,7 +795,7 @@ function renderChizu(){$('#cT1').setAttribute('aria-selected',String(cTab===1));
         b.addEventListener('click',()=>{closeOvQuiet('#chizu');startSet({mode:'unit',w});});col.appendChild(b);}
       cols.appendChild(col);}
     B.appendChild(cols);
-    const f=document.createElement('p');f.className='mfoot';f.textContent='ばんごう＝おすすめの じゅん　ぬった まる＝☆　おすと はじまるよ';B.appendChild(f);}
+    const f=document.createElement('p');f.className='mfoot';f.textContent='ばんごう＝きょうかしょの じゅん　ぬった まる＝☆　おすと はじまるよ';B.appendChild(f);}
   else{const g=Math.min(7,Math.max(1,Island.grade||1)),M=document.createElement('div');M.className='kmap';
     M.appendChild(Object.assign(document.createElement('div'),{}));
     for(let y=1;y<=7;y++){const h=document.createElement('div');h.className='gh'+(y===g?' cur':'');h.textContent=y===7?'ちゅうがっこう':`${y}ねんせい`;M.appendChild(h);}
@@ -800,6 +806,12 @@ function renderChizu(){$('#cT1').setAttribute('aria-selected',String(cTab===1));
           b.addEventListener('click',()=>{cPick=st.id;cTab=1;renderChizu();const c=$('#cBody .wchip:not(.dim)');if(c)c.focus();});M.appendChild(b);}
         else{const c=document.createElement('div');c.className='cell wait'+(y===g?' cur':'');c.innerHTML=`${esc(st.g[y]||'')}<small>じゅんびちゅう</small>`;M.appendChild(c);}}}
     B.appendChild(M);}}
+/* 共通の learn-map（ホーム 14-8）に わたす 形の データ。learn-map が スクロールなし・矢印キーに 対応したら、こちらへ 切りかえる */
+function learnMapData(){const areas=AREA_IDS.map(a=>({id:a,name:AREA_OF[a].name,color:getComputedStyle(document.querySelector('[data-area='+a+']')||document.body).getPropertyValue('--ac').trim()||undefined}));
+  return {subject:'kokugo',title:'こくごの ちず',areas,
+    path:PATH1.filter(id=>WORLD[id]).map((id,i)=>({id,name:WORLD[id].name,area:WORLD[id].area,grade:1,order:i+1})),
+    strands:STRANDS.map(s=>({id:s.id,name:s.name})),
+    cells:STRANDS.flatMap(s=>[{strand:s.id,grade:1,units:s.w.filter(id=>WORLD[id])},...[2,3,4,5,6,7].map(g=>({strand:s.id,grade:g,label:s.g[g]||'',ready:false}))])};}
 $('#cT1').addEventListener('click',()=>{cTab=1;cPick=null;renderChizu();});
 $('#cT2').addEventListener('click',()=>{cTab=2;renderChizu();});
 $('#cClose').addEventListener('click',closeChizu);
@@ -1148,7 +1160,7 @@ $('#tGo').addEventListener('click',start);
     if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（ことのはの とう）`;}}catch(e){console.warn(e);}
   if(await startFromHomework())return;
   $('#tGo').focus({preventScroll:true});
-  window.__kokugo={P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea,openChizu};   // しらべる ための 入口（テスト用）
+  window.__kokugo={P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea,openChizu,learnMapData};   // しらべる ための 入口（テスト用）
 })();
 })();
 </script>
