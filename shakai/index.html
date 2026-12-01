@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.5.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.5.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -305,7 +305,7 @@ body.lm-open [data-island=home]{display:none!important}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.5.0</div>
+  <div id="ver">しゃかいの しま v0.5.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -470,7 +470,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.5.0',APP_ID='shakai-island';
+const APP_VERSION='0.5.1',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -574,6 +574,7 @@ function enter(p){if(p.id==='annai'){openAnnai();return;}if(!window.SH)return;op
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 addEventListener('keydown',e=>{document.body.classList.add('kb');
+  if(document.body.classList.contains('bgr-open'))return; // 14-11：🐞 ほうこくの 画面が 開いている あいだは 何もしない
   if(document.querySelector('.modal.on')){if(e.key==='Escape'){e.preventDefault();closeTop();}return;}
   if(!started){return;}
   const d=KEYD[e.key];if(d){e.preventDefault();held=d;if(!P.moving&&!locked())nextMove();return;}
@@ -685,7 +686,7 @@ $('#areaClose').addEventListener('click',()=>{$('#area').classList.remove('on');
 for(const id of ['annai','area','howto'])$('#'+id).addEventListener('pointerdown',e=>{if(e.target.id===id)closeTop();});
 $('#aGrade').addEventListener('change',e=>{SH.setSoloGrade(+e.target.value);$('#tGrade').value=e.target.value;refreshPlaces();});
 /* モーダルの 中で Tab が 外に 出ないように */
-document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector('.lm'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector('.lm')||document.body.classList.contains('bgr-open'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
   const f=[...m.querySelectorAll('button,select,input,[tabindex="0"]')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);if(!f.length)return;
   const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&(i===f.length-1||i<0)){e.preventDefault();f[0].focus();}});
 function refreshPlaces(){if(!window.SH)return;for(const p of PLACES)p.open=SH.placeReady(p.id);}

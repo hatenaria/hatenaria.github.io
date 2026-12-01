@@ -1,6 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
+const ISLAND_VERSION = '0.5.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -223,7 +224,8 @@ function show() {
   $('#lHint').hidden = !(q.hints && q.hints.length);
   ctl?.destroy();
   const pq = prepQ(q);
-  ctl = mountQuestion($('#lQ'), pq, { onAnswer, furigana: 'show', theme: 'island', showHint: false }); // 14-7：答え方の 見た目は quiz-kit 0.5.0 の テーマ。ヒントは フクロウの ふきだしで 出す
+  ctl = mountQuestion($('#lQ'), pq, { onAnswer, furigana: 'show', theme: 'island', showHint: false,
+    report: Island.features?.report ? (info) => Island.askReport({ ...info, version: ISLAND_VERSION }) : undefined }); // 14-11：🐞 ほうこく（先生の 設定で 出る） // 14-7：答え方の 見た目は quiz-kit 0.5.0 の テーマ。ヒントは フクロウの ふきだしで 出す
   const box = $('#lQ .qk');
   // 地図や 図が ある 問題は、横長の 画面なら 左に 図・右に 問題
   const hasMedia = !!$('#lQ .qk-media');
