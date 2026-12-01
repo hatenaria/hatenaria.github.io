@@ -1,0 +1,1139 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.A.water",
+ "grade": 4,
+ "unit": "水のすがたと温度",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g4.A.water.u1",
+   "key": "u1",
+   "name": "水を​熱した​とき"
+  },
+  {
+   "id": "rika.g4.A.water.u2",
+   "key": "u2",
+   "name": "水を​冷やした​とき"
+  },
+  {
+   "id": "rika.g4.A.water.u3",
+   "key": "u3",
+   "name": "水の​3つの​すがた"
+  },
+  {
+   "id": "rika.g4.A.water.u4",
+   "key": "u4",
+   "name": "実験の​しかたと​グラフ"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.water.boil",
+   "label": "ふっとう"
+  },
+  {
+   "tag": "rika.g4.water.steam",
+   "label": "水じょう気と​湯気"
+  },
+  {
+   "tag": "rika.g4.water.boiltemp",
+   "label": "ふっとうする​ときの​温度"
+  },
+  {
+   "tag": "rika.g4.water.freeze",
+   "label": "こおる​ときの​温度"
+  },
+  {
+   "tag": "rika.g4.water.volume",
+   "label": "こおると​体積が​ふえる"
+  },
+  {
+   "tag": "rika.g4.water.state",
+   "label": "固体・{液|えき}体・気体"
+  },
+  {
+   "tag": "rika.g4.water.graph",
+   "label": "温度の​グラフの​読み方"
+  },
+  {
+   "tag": "rika.g4.water.safety",
+   "label": "安全な​実験の​しかた"
+  },
+  {
+   "tag": "rika.g4.water.inquiry",
+   "label": "調べ方と​理由の​説明"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.boil",
+   "prompt": "水を​熱し​続けると、100℃近くで、水の​中から​さかんに​あわが​出て​きます。この​ことを​何と​いいますか。",
+   "hints": [],
+   "explain": "水が​100℃近くに​なり、中から​さかんに​あわを​出す​ことを「ふっとう」と​いいます。",
+   "options": [
+    "ふっとう",
+    "じょう発",
+    "こおる",
+    "とける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q01",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-001"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "ふっとうして​いる​とき、水の​中から​出て​くる​あわの​正体は​何ですか。",
+   "hints": [
+    "水が、すがたを​変えた​ものだよ。"
+   ],
+   "explain": "ふっとうして​いる​ときの​あわは、水が​すがたを​変えた「水じょう気」です。水じょう気は​目に​見えない​気体です。",
+   "options": [
+    "水じょう気",
+    "空気",
+    "湯気",
+    "熱"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q02",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-002"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "湯気は、目に​見えない​気体で​ある。",
+   "hints": [
+    "湯気は、目に​見えるかな。"
+   ],
+   "explain": "湯気は​目に​見えます。湯気は、水じょう気が​冷やされて​できた、小さな​水の​つぶ（{液|えき}体）です。",
+   "answer": false,
+   "id": "rika.g4.water.q03",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "no": "り4-003"
+  },
+  {
+   "kind": "match",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "それぞれの​説明を、正しく​むすぼう。",
+   "hints": [
+    "湯気は、空気中で​冷やされて​できるよ。"
+   ],
+   "explain": "水じょう気は​目に​見えない​気体です。湯気は、水じょう気が​冷やされて​できた​小さな​水の​つぶで、目に​見えます。",
+   "pairs": [
+    [
+     "水じょう気",
+     "目に​見えない​気体"
+    ],
+    [
+     "湯気",
+     "目に​見える​小さな​水の​つぶ"
+    ],
+    [
+     "ビーカーの水",
+     "目に​見える​{液|えき}体"
+    ]
+   ],
+   "id": "rika.g4.water.q04",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "no": "り4-004"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.boiltemp",
+   "prompt": "水が​ふっとうして​いる​間、水の​温度は​どう​なりますか。",
+   "hints": [
+    "熱し​続けて​いるのに、温度計の​目もりは​止まって​いたよ。"
+   ],
+   "explain": "水が​ふっとうして​いる​間は、熱し​続けても​温度は​100℃近くの​まま​変わりません。",
+   "options": [
+    "100℃近くで​変わらない",
+    "どんどん​上がり​続ける",
+    "少しずつ​下がって​いく",
+    "上がったり​下がったり​する"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q05",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-005"
+  },
+  {
+   "kind": "number",
+   "set": "u1",
+   "tag": "rika.g4.water.boiltemp",
+   "prompt": "水が​ふっとうするのは、およそ​何℃ですか。",
+   "hints": [],
+   "explain": "水は​およそ​100℃で​ふっとうします。",
+   "answer": 100,
+   "unit": "℃",
+   "id": "rika.g4.water.q06",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "no": "り4-006"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.safety",
+   "prompt": "水を​熱する​とき、ふっとう石を​入れるのは​なぜですか。",
+   "hints": [
+    "ふっとう石が​ないと、とつぜん​はげしく​ふっとうする​ことが​あるよ。"
+   ],
+   "explain": "ふっとう石は、急に​はげしく​ふっとうして​熱い​湯が​とび出すのを​ふせぐ​ために​入れます。",
+   "options": [
+    "急に​ふっとうして​湯が​とび出すのを​ふせぐ​ため",
+    "水を​早く​あたためて​時間を​短く​する​ため",
+    "水の​温度を​100℃より​高く​する​ため",
+    "あわの​数を​数えやすく​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q07",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-007"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "しばらく​水を​熱した​あと、ビーカーの​水の​量が​へって​いました。それは​なぜですか。",
+   "hints": [
+    "水は、すがたを​変えて​どこかへ​行ったよ。"
+   ],
+   "explain": "熱せられた​水は​水じょう気に​なって​空気中へ​出て​いきます。その​ため、水の​量が​へります。",
+   "options": [
+    "水が​水じょう気に​なり、空気中へ​出て​いったから",
+    "水が​ビーカーの​ガラスに​しみこんだから",
+    "水が​ふっとう石に​すいこまれたから",
+    "水が​熱で​別の​物に​変わって​しまったから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q08",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-008"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "湯気が​少し​上で​見えなく​なるのは、湯気が​また​水じょう気に​なって​空気中に​出て​いくからで​ある。",
+   "hints": [],
+   "explain": "湯気（小さな​水の​つぶ）は、ふたたび​水じょう気（気体）に​なって、目に​見えなく​なります。",
+   "answer": true,
+   "id": "rika.g4.water.q09",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "no": "り4-009"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "ふっとうして​いる​水から​出て​くる​あわを、ふくろに​集めました。ふくろは​ふくらみましたが、火を​止めると​しぼみ、ふくろの​内側に​水が​つきました。この​ことから​分かる​ことは​何ですか。",
+   "hints": [
+    "冷えたら​水に​もどった、と​いう​ことは…。"
+   ],
+   "explain": "あわを​集めた​ふくろが​冷えると​水に​もどったので、あわは​水が​すがたを​変えた​水じょう気だと​分かります。",
+   "options": [
+    "あわは、水が​すがたを​変えた​ものだった",
+    "あわは、まわりの​空気が​入った​ものだった",
+    "ふくろから、水が​しみ​出して​きた",
+    "ふくろが、熱で​大きく​のびて​いた"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q10",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-010"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "水が​こおり​始めるのは、何℃ですか。",
+   "hints": [],
+   "explain": "水は​0℃で​こおり​始めます。",
+   "answer": 0,
+   "unit": "℃",
+   "id": "rika.g4.water.q11",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "no": "り4-011"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "水が​こおり​始めてから、全部​こおるまでの​間、温度は​どう​なりますか。",
+   "hints": [
+    "ふっとうして​いる​間の​温度と、にて​いるよ。"
+   ],
+   "explain": "水が​こおり​始めてから​全部​こおるまでは、温度は​0℃の​まま​変わりません。全部​こおると、また​下がり​始めます。",
+   "options": [
+    "0℃の​まま​変わらない",
+    "どんどん​下がり​続ける",
+    "少しずつ​上がって​いく",
+    "－10℃まで​下がり​続ける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q12",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-012"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.volume",
+   "prompt": "水が​全部​こおって​氷に​なると、体積は​どう​なりますか。",
+   "hints": [
+    "試験管の​水を​こおらせた​とき、氷の​表面は​初めの​水面と​くらべて​どうだったかな。"
+   ],
+   "explain": "水は、こおって​氷に​なると​体積が​ふえます。",
+   "options": [
+    "ふえる",
+    "へる",
+    "変わらない",
+    "半分になる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q13",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-013"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.volume",
+   "prompt": "試験管に​入れた​水に​印を​つけ、全部​こおらせました。氷の​表面の​高さは、印と​くらべて​どう​なって​いますか。",
+   "hints": [
+    "水が​こおると、体積は​どう​なるかな。"
+   ],
+   "explain": "水は​こおると​体積が​ふえるので、氷の​表面は​初めの​水面の​印より​高く​なります。",
+   "options": [
+    "印より​高く​なって​いる",
+    "印より​低く​なって​いる",
+    "印と​同じ​高さの​まま",
+    "表面が​でこぼこで​分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q14",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-014"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.water.volume",
+   "prompt": "寒い​地いきで、冬に​水道管が​われる​ことが​あるのは、管の​中の​水が​こおって​体積が​ふえるからで​ある。",
+   "hints": [],
+   "explain": "水は​こおると​体積が​ふえるので、管の​中で​こおると​管を​おし広げ、われる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g4.water.q15",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "no": "り4-015"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "試験管の​水を​こおらせる​実験で、ビーカーの​氷に​何を​まぜると、よく​冷やす​ことが​できますか。",
+   "hints": [],
+   "explain": "氷に​食塩を​まぜると、0℃より​ずっと​低い​温度まで​冷やす​ことが​できます。",
+   "options": [
+    "食塩",
+    "さとう",
+    "すな",
+    "石けん"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q16",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-016"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "氷を​少しずつ​あたためると、どう​なりますか。",
+   "hints": [
+    "こおる​ときの​温度と、とける​ときの​温度を​くらべて​みよう。"
+   ],
+   "explain": "氷は​0℃で​とけ​始め、全部と​けるまでは​0℃の​まま​変わりません。",
+   "options": [
+    "0℃で​とけ​始め、とけて​いる​間は​0℃の​まま",
+    "とけずに、すぐ​水じょう気に​なる",
+    "温度は​上がるが、100℃まで​とけない",
+    "50℃に​なった​とき、いっきに​とける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q17",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-017"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "水は、冷やされて​0℃に​なると​こおり​始める。",
+   "hints": [],
+   "explain": "水は​0℃で​こおり​始め、全部​こおるまで​0℃の​まま​変わりません。",
+   "answer": true,
+   "id": "rika.g4.water.q18",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "no": "り4-018"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.volume",
+   "prompt": "ペットボトルにお茶を​いっぱいまで​入れて​こおらせたら、ボトルが​ふくらんで​いました。それは​なぜですか。",
+   "hints": [
+    "水が​こおると、体積は​どう​なったかな。"
+   ],
+   "explain": "お茶（水）が​こおると​体積が​ふえるので、ボトルが​おされて​ふくらみます。",
+   "options": [
+    "お茶が​こおって、体積が​ふえたから",
+    "お茶が​冷えて、体積が​へったから",
+    "ボトルの​中で、空気が​ふえたから",
+    "ボトルが​冷えて、やわらかく​なったから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q19",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-019"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.volume",
+   "prompt": "こおらせた​氷が​とけて​水に​もどると、体積は​どう​なりますか。",
+   "hints": [],
+   "explain": "氷が​とけて​水に​もどると、体積も​こおらせる​前と​ほぼ​同じに​もどります。",
+   "options": [
+    "こおらせる​前と​ほぼ​同じに​もどる",
+    "こおって​いた​ときより​もっと​ふえる",
+    "こおらせる​前の​半分に​なる",
+    "とけた​水は​すぐに​なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q20",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-020"
+  },
+  {
+   "kind": "match",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "水の​すがたと、その​名前を​むすぼう。",
+   "hints": [
+    "自由に​形が​変わり、目に​見えない​ものは​どれかな。"
+   ],
+   "explain": "氷は​固体、水は​{液|えき}体、水じょう気は​気体です。水は​温度に​よって、すがたを​変えます。",
+   "pairs": [
+    [
+     "氷",
+     "固体"
+    ],
+    [
+     "水",
+     "{液|えき}体"
+    ],
+    [
+     "水じょう気",
+     "気体"
+    ]
+   ],
+   "id": "rika.g4.water.q21",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "no": "り4-021"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "水は​温度に​よって、固体（氷）・{液|えき}体（水）・気体（水じょう気）と​すがたを​変えます。",
+   "blanks": [
+    {
+     "answer": "固体",
+     "options": [
+      "固体",
+      "気体",
+      "湯気"
+     ]
+    },
+    {
+     "answer": "気体",
+     "options": [
+      "固体",
+      "気体",
+      "湯気"
+     ]
+    }
+   ],
+   "id": "rika.g4.water.q22",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "text": "水は​温度に​よって、[[0]]（氷）・{液|えき}体（水）・[[1]]（水じょう気）と​すがたを​変える。",
+   "no": "り4-022"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "水の​すがたを、温度が​ひくい​じゅんに​ならべよう。",
+   "hints": [
+    "0℃より​下、0℃から​100℃の​間、100℃近くで​考えよう。"
+   ],
+   "explain": "温度が​ひくい​じゅんに、氷（固体）→水（{液|えき}体）→水じょう気（気体）です。",
+   "items": [
+    "氷",
+    "水",
+    "水じょう気"
+   ],
+   "id": "rika.g4.water.q23",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "no": "り4-023"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "水の​3つの​すがたの​うち、目に​見えない​ものは​どれですか。",
+   "hints": [],
+   "explain": "目に​見えないのは、気体の​水じょう気です。湯気は​目に​見える​小さな​水の​つぶです。",
+   "options": [
+    "気体の​水じょう気",
+    "固体の氷",
+    "{液|えき}体の水",
+    "小さな​水の​つぶの​湯気"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q24",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "shuffle": true,
+   "no": "り4-024"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "固体・{液|えき}体・気体に​分けよう。",
+   "hints": [
+    "湯気は、小さな​水の​つぶだったね。"
+   ],
+   "explain": "氷と​雪は​固体、雨水と​湯気（小さな​水の​つぶ）は​{液|えき}体、水じょう気は​気体です。",
+   "groups": [
+    "固体",
+    "{液|えき}体",
+    "気体"
+   ],
+   "items": [
+    {
+     "label": "氷",
+     "group": 0
+    },
+    {
+     "label": "雪",
+     "group": 0
+    },
+    {
+     "label": "雨水",
+     "group": 1
+    },
+    {
+     "label": "湯気",
+     "group": 1
+    },
+    {
+     "label": "水じょう気",
+     "group": 2
+    }
+   ],
+   "id": "rika.g4.water.q25",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "no": "り4-025"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "40℃の​水は、どの​すがたですか。",
+   "hints": [
+    "0℃から​100℃の​間の​水は、どんな​すがたかな。"
+   ],
+   "explain": "0℃より​高く、ふっとうする​100℃近くより​低い​水は、{液|えき}体です。",
+   "options": [
+    "{液|えき}体",
+    "固体",
+    "気体",
+    "固体と気体"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q26",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "shuffle": true,
+   "no": "り4-026"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.water.state",
+   "prompt": "－10℃の​冷とう庫に、ひとばん​入れて​おいた​水は、どの​すがたに​なって​いますか。",
+   "hints": [
+    "水が​こおるのは​何℃だったかな。"
+   ],
+   "explain": "水は​0℃で​こおります。－10℃では​氷（固体）に​なって​います。",
+   "options": [
+    "固体",
+    "{液|えき}体",
+    "気体",
+    "{液|えき}体と​気体"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q27",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "shuffle": true,
+   "no": "り4-027"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.water.steam",
+   "prompt": "水じょう気は、冷やされると​水（{液|えき}体）に​もどる。",
+   "hints": [],
+   "explain": "水じょう気は、冷やされると​水に​もどります。湯気や、ふくろの​内側に​ついた​水は、その​れいです。",
+   "answer": true,
+   "id": "rika.g4.water.q28",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u3#state",
+   "no": "り4-028"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.graph",
+   "prompt": "温度計の​目もりを​読む​とき、目の​位置は​どう​しますか。",
+   "hints": [],
+   "explain": "温度計は、えきの​先と​同じ​高さに​目を​おき、真横から​目もりを​読みます。",
+   "options": [
+    "えきの​先と​同じ​高さで、真横から​読む",
+    "温度計の​上の​方から​見下ろして​読む",
+    "温度計の​下の​方から​見上げて​読む",
+    "ななめ横から、明るい​方を​向いて​読む"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q29",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-029"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.safety",
+   "prompt": "水を​熱する​実験で、正しい​ものは​どれですか。",
+   "hints": [],
+   "explain": "ほごめがねを​かけ、熱く​なった​器具には​さわりません。ふっとう石は​熱する​前に​入れ、火を​つけて​いる​間は​席を​はなれません。",
+   "options": [
+    "ほごめがねを​かけ、熱い​器具には​さわらない",
+    "熱く​なった​ビーカーを、手で​じかに​持つ",
+    "ふっとうして​いる​水に、ふっとう石を​足す",
+    "火を​つけた​まま、少しの​間席を​はなれる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q30",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-030"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.safety",
+   "prompt": "熱し​始めてから、ふっとう石を​入れ​わすれた​ことに​気づきました。どう​しますか。",
+   "hints": [
+    "熱い​水に​いきなり​入れると、急に​ふっとうする​ことが​あるよ。"
+   ],
+   "explain": "熱い​水に​ふっとう石を​入れると、急に​はげしく​ふっとうして​あぶないので、火を​止めて​少し​冷ましてから​入れます。",
+   "options": [
+    "火を​止め、少し​冷ましてから​入れる",
+    "すぐに、熱い​水の​中に​入れる",
+    "水を​足しながら、そっと​入れる",
+    "その​まま、気に​せず​実験を​続ける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q31",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-031"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.graph",
+   "prompt": "水を​熱した​時間と​温度を、折れ線グラフに​しました。グラフの​線が、とちゅうから​横に​平らに​なって​います。これは​何を​表して​いますか。",
+   "hints": [
+    "平らなのは、何℃くらいの​ところかな。"
+   ],
+   "explain": "ふっとうして​いる​間は​温度が​100℃近くで​変わらないので、グラフは​横に​平らに​なります。",
+   "options": [
+    "ふっとうして​いて、温度が​変わらない",
+    "火を​止めて、温度が​下がって​いる",
+    "温度計が​こわれて、動かなく​なった",
+    "水が​こおって、温度が​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q32",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-032"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.graph",
+   "prompt": "水を​冷やした​時間と​温度の​グラフで、0℃の​ところで​線が​横に​平らに​なって​います。この​間、水は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "水が​こおって​いる​間は、温度は​0℃の​まま​変わらないので、グラフは​横に​平らに​なります。",
+   "options": [
+    "こおって​いて、温度が​変わらない",
+    "ふっとうして、温度が​変わらない",
+    "温度が​どんどん​下がって​いる",
+    "冷やすのを​やめて​止まって​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q33",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-033"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.inquiry",
+   "prompt": "水が​こおると​体積が​ふえるかを​調べたい。どの​方法が​よいですか。",
+   "hints": [
+    "体積が​変わったかを、目で​見て​くらべられる​方法は？"
+   ],
+   "explain": "初めの​水面に​印を​つけて​おくと、こおった​あとの​表面の​高さと​くらべて、体積の​変化が​分かります。",
+   "options": [
+    "試験管の​水面に​印を​つけて​こおらせ、印と​くらべる",
+    "試験管の​水に​色を​つけてから​冷やす",
+    "試験管を​横に​たおした​まま​こおらせる",
+    "試験管の​水を​熱して、ふっとうさせる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.q34",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "no": "り4-034"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.water.inquiry",
+   "prompt": "水を​こおらせる​実験では、試験管の​水の​温度と、ようすの​変化を、決めた​時間ごとに​記録すると​よい。",
+   "hints": [],
+   "explain": "決めた​時間ごとに​温度と​ようすを​記録すると、グラフに​して​変化を​くらべやすく​なります。",
+   "answer": true,
+   "id": "rika.g4.water.q35",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "no": "り4-035"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.water.state",
+   "prompt": "水は、100℃に​ならないと​水じょう気に​ならない。",
+   "hints": [
+    "せんたく物が​かわくのは、なぜかな。"
+   ],
+   "explain": "水は​100℃に​ならなくても、水面から​少しずつ​水じょう気に​なって​空気中に​出て​いきます（じょう発）。",
+   "answer": false,
+   "id": "rika.g4.water.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.water.u3#state",
+   "no": "り4-036"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.water.steam",
+   "prompt": "やかんの​口の​すぐ​近くでは​湯気が​見えにくく、少し​はなれた​ところで​白い​湯気が​見えます。それは​なぜですか。",
+   "hints": [
+    "湯気は、水じょう気が​どう​なって​できるのかな。"
+   ],
+   "explain": "口の​すぐ​近くは​目に​見えない​水じょう気です。少し​はなれて​冷やされると、小さな​水の​つぶ（湯気）に​なって​見えます。",
+   "options": [
+    "口の​近くは​水じょう気で、冷やされて​湯気に​なるから",
+    "口の​近くは​熱すぎて、湯気が​とけて​いるから",
+    "口の​近くは、空気が​まったく​ないから",
+    "湯気は、はなれるほど​温度が​上がるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-037"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.water.boiltemp",
+   "prompt": "ふっとうして​いる​水を、火を​もっと​強く​して​熱しました。水の​温度は​どう​なりますか。",
+   "hints": [
+    "ふっとうして​いる​間の​温度を​思い出そう。"
+   ],
+   "explain": "ふっとうして​いる​間は、火を​強く​しても​温度は​100℃近くの​まま​変わりません。ふっとうが​さかんに​なるだけです。",
+   "options": [
+    "100℃近くの​まま​変わらない",
+    "150℃くらいまで​上がる",
+    "火の​強さに​合わせて​上がり​続ける",
+    "急に​下がり​始める"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-038"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "冷やして​いる​試験管の​中に、氷と​水が​まじって​います。この​ときの​温度は​何℃くらいですか。",
+   "hints": [
+    "水が​こおって​いる​間の​温度は、変わらなかったね。"
+   ],
+   "explain": "水が​こおり​始めてから​全部​こおるまでは、氷と​水が​まじって​いて、温度は​0℃の​ままです。",
+   "options": [
+    "0℃",
+    "－10℃",
+    "10℃",
+    "100℃"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "no": "り4-039"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.water.steam",
+   "prompt": "なべに​ふたを​して​水を​熱すると、ふたの​内側に​水てきが​つきました。それは​なぜですか。",
+   "hints": [],
+   "explain": "なべから​出た​水じょう気が​ふたで​冷やされると、水に​もどって​水てきに​なります。",
+   "options": [
+    "水じょう気が​ふたで​冷やされ、水に​もどったから",
+    "ふたの​金ぞくから、水が​しみ​出したから",
+    "なべの​外の​空気が、ふたの​内側に​入ったから",
+    "ふたの​温度が​上がり、水が​わいたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.water.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "no": "り4-040"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-001",
+   "id": "rika.g4.water.q01",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-002",
+   "id": "rika.g4.water.q02",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-003",
+   "id": "rika.g4.water.q03",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-004",
+   "id": "rika.g4.water.q04",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-005",
+   "id": "rika.g4.water.q05",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-006",
+   "id": "rika.g4.water.q06",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-007",
+   "id": "rika.g4.water.q07",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-008",
+   "id": "rika.g4.water.q08",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-009",
+   "id": "rika.g4.water.q09",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-010",
+   "id": "rika.g4.water.q10",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-011",
+   "id": "rika.g4.water.q11",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-012",
+   "id": "rika.g4.water.q12",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-013",
+   "id": "rika.g4.water.q13",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-014",
+   "id": "rika.g4.water.q14",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-015",
+   "id": "rika.g4.water.q15",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-016",
+   "id": "rika.g4.water.q16",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-017",
+   "id": "rika.g4.water.q17",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-018",
+   "id": "rika.g4.water.q18",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-019",
+   "id": "rika.g4.water.q19",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-020",
+   "id": "rika.g4.water.q20",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-021",
+   "id": "rika.g4.water.q21",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-022",
+   "id": "rika.g4.water.q22",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-023",
+   "id": "rika.g4.water.q23",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-024",
+   "id": "rika.g4.water.q24",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-025",
+   "id": "rika.g4.water.q25",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-026",
+   "id": "rika.g4.water.q26",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-027",
+   "id": "rika.g4.water.q27",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-028",
+   "id": "rika.g4.water.q28",
+   "world": "ふしぎ じっけんじょ／水の3つのすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-029",
+   "id": "rika.g4.water.q29",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-030",
+   "id": "rika.g4.water.q30",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-031",
+   "id": "rika.g4.water.q31",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-032",
+   "id": "rika.g4.water.q32",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-033",
+   "id": "rika.g4.water.q33",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-034",
+   "id": "rika.g4.water.q34",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-035",
+   "id": "rika.g4.water.q35",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-036",
+   "id": "rika.g4.water.a1",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-037",
+   "id": "rika.g4.water.a2",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-038",
+   "id": "rika.g4.water.a3",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-039",
+   "id": "rika.g4.water.a4",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-040",
+   "id": "rika.g4.water.a5",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

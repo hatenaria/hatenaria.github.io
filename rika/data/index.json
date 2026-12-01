@@ -1,0 +1,55 @@
+{
+ "version": "0.5.0",
+ "units": [
+  {
+   "key": "insect",
+   "id": "rika.g3.B.insect",
+   "grade": 3,
+   "area": "mori",
+   "strand": "life",
+   "name": "こん虫",
+   "file": "g3-insect.json",
+   "order": 5
+  },
+  {
+   "key": "magnet",
+   "id": "rika.g3.A.magnet",
+   "grade": 3,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "じしゃくの せいしつ",
+   "file": "g3-magnet.json",
+   "order": 11
+  },
+  {
+   "key": "water",
+   "id": "rika.g4.A.water",
+   "grade": 4,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "水の​すがたと​温度",
+   "file": "g4-water.json",
+   "order": 11
+  },
+  {
+   "key": "emag",
+   "id": "rika.g5.A.emag",
+   "grade": 5,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "電流が​うみ出す力",
+   "file": "g5-emag.json",
+   "order": 9
+  },
+  {
+   "key": "lever",
+   "id": "rika.g6.A.lever",
+   "grade": 6,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "てこの​はたらきと​しくみ",
+   "file": "g6-lever.json",
+   "order": 8
+  }
+ ]
+}

@@ -1,0 +1,1205 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.magnet",
+ "grade": 3,
+ "unit": "じしゃくの せいしつ",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g3.A.magnet.u1",
+   "key": "u1",
+   "name": "じしゃくに つく 物"
+  },
+  {
+   "id": "rika.g3.A.magnet.u2",
+   "key": "u2",
+   "name": "Nきょくと Sきょく"
+  },
+  {
+   "id": "rika.g3.A.magnet.u3",
+   "key": "u3",
+   "name": "はなれて いても はたらく 力"
+  },
+  {
+   "id": "rika.g3.A.magnet.u4",
+   "key": "u4",
+   "name": "じしゃくに なる 鉄"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.magnet.attract",
+   "label": "じしゃくに つく 物（鉄）"
+  },
+  {
+   "tag": "rika.g3.magnet.metal",
+   "label": "金ぞくでも つかない 物"
+  },
+  {
+   "tag": "rika.g3.magnet.pole",
+   "label": "きょくと 強い ところ"
+  },
+  {
+   "tag": "rika.g3.magnet.poles",
+   "label": "きょくどうしの 引き合い・しりぞけ合い"
+  },
+  {
+   "tag": "rika.g3.magnet.north",
+   "label": "北と 南を さす せいしつ"
+  },
+  {
+   "tag": "rika.g3.magnet.distance",
+   "label": "はなれて いても はたらく 力"
+  },
+  {
+   "tag": "rika.g3.magnet.magnetize",
+   "label": "じしゃくに なった 鉄"
+  },
+  {
+   "tag": "rika.g3.magnet.inquiry",
+   "label": "調べ方と 問題の 見つけ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "じしゃくに 引きつけられる 物は どれですか。",
+   "hints": [
+    "何で できて いるかを 考えよう。"
+   ],
+   "explain": "じしゃくは、鉄で できた 物を 引きつけます。アルミニウムや 10円玉（どう）、ガラスは 引きつけられません。",
+   "options": [
+    "鉄の くぎ",
+    "アルミニウムはく",
+    "10円玉",
+    "ガラスの びん"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "no": "り3-061"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "じしゃくに つく 物と、つかない 物に 分けよう。",
+   "hints": [
+    "スチールかんは、鉄で できて いるよ。"
+   ],
+   "explain": "鉄で できた クリップ・くぎ・スチールかんは つきます。アルミかん（アルミニウム）、10円玉（どう）、木は つきません。",
+   "groups": [
+    "じしゃくに つく",
+    "じしゃくに つかない"
+   ],
+   "items": [
+    {
+     "label": "鉄の クリップ",
+     "group": 0
+    },
+    {
+     "label": "鉄の くぎ",
+     "group": 0
+    },
+    {
+     "label": "スチールかん",
+     "group": 0
+    },
+    {
+     "label": "アルミかん",
+     "group": 1
+    },
+    {
+     "label": "10円玉",
+     "group": 1
+    },
+    {
+     "label": "木の わりばし",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.magnet.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "no": "り3-062"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.magnet.metal",
+   "prompt": "金ぞくなら、どんな 物でも じしゃくに 引きつけられる。",
+   "hints": [
+    "1円玉や 10円玉も 金ぞくだね。じしゃくに つくかな。"
+   ],
+   "explain": "じしゃくに 引きつけられる 金ぞくは 鉄です。アルミニウムや どうは、金ぞくですが 引きつけられません。",
+   "answer": false,
+   "id": "rika.g3.magnet.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "no": "り3-063"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [
+    "「金ぞくなら 何でも」では ないよ。"
+   ],
+   "explain": "じしゃくが 引きつけるのは、鉄で できて いる 物です。",
+   "text": "じしゃくは、[[0]]で できて いる 物を 引きつける。",
+   "blanks": [
+    {
+     "answer": "鉄",
+     "options": [
+      "鉄",
+      "アルミニウム",
+      "プラスチック",
+      "紙"
+     ]
+    }
+   ],
+   "id": "rika.g3.magnet.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "no": "り3-064"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "はさみに じしゃくを 近づけました。引きつけられるのは どこですか。",
+   "hints": [
+    "1つの 物でも、ところに よって ざいりょうが ちがう ことが あるよ。"
+   ],
+   "explain": "鉄で できた 切る ところは 引きつけられ、プラスチックの 持つ ところは 引きつけられません。",
+   "options": [
+    "切る ところ（鉄）",
+    "持つ ところ（プラスチック）",
+    "はさみの ぜんぶ",
+    "どこにも つかない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "no": "り3-065"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g3.magnet.metal",
+   "prompt": "じしゃくに 引きつけられない 物を、すべて えらぼう。",
+   "hints": [
+    "鉄で できて いる 物は どれかな。"
+   ],
+   "explain": "じしゃくに つくのは 鉄の くぎだけです。1円玉・10円玉は 金ぞくですが、鉄では ないので つきません。",
+   "options": [
+    "1円玉（アルミニウム）",
+    "10円玉（{銅|どう}）",
+    "鉄の くぎ",
+    "ガラスの ビー玉"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "id": "rika.g3.magnet.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-066"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "スチールかんは 鉄で できて いるので、じしゃくに 引きつけられる。",
+   "hints": [],
+   "explain": "スチールかんは 鉄で できて いるので、じしゃくに つきます。アルミかんは つきません。",
+   "answer": true,
+   "id": "rika.g3.magnet.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "no": "り3-067"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "かんを 分ける とき、じしゃくを 使うと アルミかんと スチールかんを 見分けられます。それは なぜですか。",
+   "hints": [
+    "スチールかんは 何で できて いたかな。"
+   ],
+   "explain": "スチールかんは 鉄で できて いるので じしゃくに つきます。アルミかんは つかないので、見分けられます。",
+   "options": [
+    "スチールかんだけが じしゃくに つくから",
+    "アルミかんだけが じしゃくに つくから",
+    "どちらの かんも じしゃくに つくから",
+    "どちらの かんも じしゃくに つかないから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "no": "り3-068"
+  },
+  {
+   "kind": "text",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "じしゃくに 引きつけられる 金ぞくは 何ですか。",
+   "hints": [
+    "くぎや クリップの ざいりょうだよ。"
+   ],
+   "explain": "じしゃくに 引きつけられる 金ぞくは「鉄」です。",
+   "answer": [
+    "鉄",
+    "てつ",
+    "テツ"
+   ],
+   "kana": true,
+   "id": "rika.g3.magnet.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "no": "り3-069"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.magnet.attract",
+   "prompt": "じしゃくに 引きつけられるか どうかは、何で 決まりますか。",
+   "hints": [
+    "同じ 形でも、つく 物と つかない 物が あったね。"
+   ],
+   "explain": "色や 大きさ、形では なく、鉄で できて いるか どうか（ざいりょう）で 決まります。",
+   "options": [
+    "何で できて いるか",
+    "どんな 色を して いるか",
+    "どれくらい 大きいか",
+    "どんな 形を して いるか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "no": "り3-070"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.pole",
+   "prompt": "ぼうじしゃくで、鉄を いちばん 強く 引きつけるのは どこですか。",
+   "hints": [
+    "クリップを たくさん つけると、どこに 多く つくかな。"
+   ],
+   "explain": "じしゃくの 両はしが、鉄を いちばん 強く 引きつけます。この はしの 部分を「きょく」と いいます。",
+   "options": [
+    "両はしの ところ",
+    "まん中の ところ",
+    "どこも 同じ 強さ",
+    "かた方の はしだけ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-071"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.magnet.pole",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "鉄を 強く 引きつける はしの 部分を「きょく（{極|きょく}）」と いいます。",
+   "text": "じしゃくの、鉄を 強く 引きつける はしの 部分を [[0]]と いう。",
+   "blanks": [
+    {
+     "answer": "きょく",
+     "options": [
+      "きょく",
+      "まん中",
+      "め",
+      "しん"
+     ]
+    }
+   ],
+   "id": "rika.g3.magnet.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-072"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.pole",
+   "prompt": "じしゃくの きょくには、N{極|きょく}と 何が ありますか。",
+   "hints": [],
+   "explain": "じしゃくの きょくには、N{極|きょく}と S{極|きょく}が あります。",
+   "options": [
+    "S{極|きょく}",
+    "M{極|きょく}",
+    "A{極|きょく}",
+    "T{極|きょく}"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-073"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "ちがう きょくどうし（Nと S）を 近づけると、どう なりますか。",
+   "hints": [
+    "Nと Sの くみあわせだよ。"
+   ],
+   "explain": "ちがう きょくどうしは 引き合い、同じ きょくどうしは しりぞけ合います。",
+   "options": [
+    "引き合う",
+    "しりぞけ合う",
+    "何も おこらない",
+    "くるくる 回る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-074"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "同じ きょくどうし（Nと N）を 近づけると、どう なりますか。",
+   "hints": [
+    "同じ きょくどうしは、引き合うかな。"
+   ],
+   "explain": "同じ きょくどうしは しりぞけ合い、ちがう きょくどうしは 引き合います。",
+   "options": [
+    "しりぞけ合う",
+    "引き合う",
+    "何も おこらない",
+    "くるくる 回る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-075"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "2本の じしゃくの はしを 近づけました。引き合うか、しりぞけ合うかで 分けよう。",
+   "hints": [
+    "ちがう きょくか、同じ きょくかを 見よう。"
+   ],
+   "explain": "ちがう きょく（Nと S）は 引き合い、同じ きょく（Nと N、Sと S）は しりぞけ合います。",
+   "groups": [
+    "引き合う",
+    "しりぞけ合う"
+   ],
+   "items": [
+    {
+     "label": "Nと S",
+     "group": 0
+    },
+    {
+     "label": "Sと N",
+     "group": 0
+    },
+    {
+     "label": "Nと N",
+     "group": 1
+    },
+    {
+     "label": "Sと S",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.magnet.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-076"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "ぼうじしゃくを 糸で つるし、自由に 動く ように しました。N{極|きょく}は どちらを さして 止まりますか。",
+   "hints": [
+    "方{位|い}じしんの はりと 同じ 動き方を するよ。"
+   ],
+   "explain": "自由に 動く じしゃくは、N{極|きょく}が 北、S{極|きょく}が 南を さして 止まります。",
+   "options": [
+    "北",
+    "南",
+    "東",
+    "西"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-077"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "自由に 動く ように した じしゃくの S{極|きょく}は、南を さして 止まる。",
+   "hints": [],
+   "explain": "自由に 動く じしゃくは、N{極|きょく}が 北、S{極|きょく}が 南を さして 止まります。",
+   "answer": true,
+   "id": "rika.g3.magnet.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-078"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "方{位|い}じしんの はりが、いつも 北と 南を さすのは なぜですか。",
+   "hints": [
+    "自由に 動く じしゃくは、どちらを さすかな。"
+   ],
+   "explain": "方{位|い}じしんの はりは じしゃくです。じしゃくは 自由に 動くと 北と 南を さして 止まります。",
+   "options": [
+    "はりが じしゃくに なって いるから",
+    "はりの 先が 重く なって いるから",
+    "はりが とても 軽く できて いるから",
+    "はりが 風に ふかれて 回るから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-079"
+  },
+  {
+   "kind": "match",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "じしゃくの N{極|きょく}に 近づけた 物と、その けっかを むすぼう。",
+   "hints": [
+    "10円玉は じしゃくに つくかな。"
+   ],
+   "explain": "ちがう きょくとは 引き合い、同じ きょくとは しりぞけ合います。10円玉は 鉄では ないので、何も おこりません。",
+   "pairs": [
+    [
+     "べつの じしゃくの S{極|きょく}",
+     "引き合う"
+    ],
+    [
+     "べつの じしゃくの N{極|きょく}",
+     "しりぞけ合う"
+    ],
+    [
+     "10円玉",
+     "何も おこらない"
+    ]
+   ],
+   "id": "rika.g3.magnet.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-080"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "じしゃくは、少し はなれて いても 鉄を 引きつける ことが できる。",
+   "hints": [],
+   "explain": "じしゃくの 力は、はなれて いても はたらきます。近い ほど 強く はたらきます。",
+   "answer": true,
+   "id": "rika.g3.magnet.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "no": "り3-081"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "じしゃくと 鉄の クリップの あいだに、下じきを はさみました。どう なりますか。",
+   "hints": [
+    "じしゃくの 力は、はなれて いても はたらいたね。"
+   ],
+   "explain": "あいだに 下じきや 紙を はさんでも、じしゃくの 力は はたらき、クリップを 引きつけます。",
+   "options": [
+    "下じきを はさんでも 引きつける",
+    "下じきを はさむと 引きつけない",
+    "下じきが じしゃくに 引きつけられる",
+    "クリップが じしゃくから にげる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "shuffle": true,
+   "no": "り3-082"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "じしゃくを 鉄に 近づけて いくと、引きつける 力は どう なりますか。",
+   "hints": [
+    "くぎに じしゃくを 近づけて いった ときの ことを 思い出そう。"
+   ],
+   "explain": "じしゃくの 力は、鉄に 近い ほど 強く はたらきます。",
+   "options": [
+    "近い ほど 強く なる",
+    "遠い ほど 強く なる",
+    "きょりが かわっても 同じ",
+    "近づけると 弱く なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "shuffle": true,
+   "no": "り3-083"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "じしゃくと クリップの あいだに はさむ 紙を、1まい、5まい、10まいと ふやしました。引きつける 力は どう なりますか。",
+   "hints": [
+    "紙を ふやすと、じしゃくと クリップの きょりは どう なるかな。"
+   ],
+   "explain": "紙を ふやすと、じしゃくと クリップが はなれるので、引きつける 力は だんだん 弱く なります。",
+   "options": [
+    "だんだん 弱く なる",
+    "だんだん 強く なる",
+    "まったく かわらない",
+    "きゅうに 強く なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "shuffle": true,
+   "no": "り3-084"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "じしゃくの 力は、鉄から はなれる ほど 強く なる。",
+   "hints": [],
+   "explain": "じしゃくの 力は、鉄から はなれる ほど 弱く なり、近い ほど 強く なります。",
+   "answer": false,
+   "id": "rika.g3.magnet.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "no": "り3-085"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "れいぞうこの とびらに、じしゃくで 紙の メモを とめられます。それは なぜですか。",
+   "hints": [
+    "メモを はさんで いても、じしゃくは 何を 引きつけて いるのかな。"
+   ],
+   "explain": "とびらには 鉄が 使われて います。あいだに 紙を はさんでも じしゃくの 力が はたらくので、メモを とめられます。",
+   "options": [
+    "とびらに 鉄が 使われて いるから",
+    "とびらが プラスチックで できて いるから",
+    "メモの 紙が 鉄で できて いるから",
+    "じしゃくが 水で ぬれて いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "shuffle": true,
+   "no": "り3-086"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g3.magnet.distance",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "あいだに 紙などが あっても、じしゃくの 力は はたらいて 鉄を 引きつけます。",
+   "text": "じしゃくと 鉄の あいだに 紙が あっても、じしゃくは 鉄を [[0]]。",
+   "blanks": [
+    {
+     "answer": "引きつける",
+     "options": [
+      "引きつける",
+      "引きつけない",
+      "しりぞける",
+      "とかす"
+     ]
+    }
+   ],
+   "id": "rika.g3.magnet.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "no": "り3-087"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.magnet.inquiry",
+   "prompt": "ゆうきさんは じしゃくで 遊んで、次の ことに 気づきました。\n・水の 入った コップの 外から 近づけると、中の クリップが 動いた。\n・紙を 3まい かさねても、クリップが ついた。\nこの 2つから、どんな 問題を 調べると よいですか。",
+   "hints": [
+    "2つに にて いるのは、じしゃくと クリップの あいだに 何かが ある ことだね。"
+   ],
+   "explain": "どちらも、じしゃくと クリップの あいだに 水や 紙が あるのに 引きつけて います。だから「あいだに 物が あっても 力が はたらくのか」を 調べると よいです。",
+   "options": [
+    "じしゃくの 力は、あいだに 物が あっても はたらくのか",
+    "じしゃくは、水に ぬれても さびないのか",
+    "じしゃくには、クリップが 何こ つくのか",
+    "じしゃくの 力は、色に よって かわるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u3#distance",
+   "shuffle": true,
+   "no": "り3-088"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "じしゃくに ついて いた 鉄の くぎは、じしゃくの はたらきを もつ ことが ある。",
+   "hints": [],
+   "explain": "じしゃくに ついた 鉄は、じしゃくに なる ことが あります。ほかの 鉄を 引きつけたり、きょくが できたり します。",
+   "answer": true,
+   "id": "rika.g3.magnet.q29",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "no": "り3-089"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "じしゃくに ついて いた 鉄の くぎを、そっと はなしました。この くぎに 鉄の クリップを 近づけると、どう なりますか。",
+   "hints": [
+    "じしゃくに ついて いた 鉄は、どう なって いたかな。"
+   ],
+   "explain": "じしゃくに ついて いた くぎは じしゃくに なって いるので、クリップを 引きつけます。",
+   "options": [
+    "クリップが くぎに 引きつけられる",
+    "くぎが クリップを しりぞける",
+    "何も おこらない",
+    "くぎが 赤く 光る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q30",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-090"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "鉄の くぎを じしゃくに したい とき、どう すると よいですか。",
+   "hints": [
+    "こする 向きが ばらばらだと、うまく いかないよ。"
+   ],
+   "explain": "じしゃくで 同じ 向きに 何回も こすると、鉄の くぎは じしゃくに なります。",
+   "options": [
+    "じしゃくで 同じ 向きに 何回も こする",
+    "じしゃくで いろいろな 向きに こする",
+    "くぎを 水に 入れて よく ひやす",
+    "くぎを 紙で しっかり つつむ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q31",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-091"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "じしゃくに なった くぎに、きょくが あるか 調べたい。何を 使うと よいですか。",
+   "hints": [
+    "N{極|きょく}と S{極|きょく}を 見分けられる 道具だよ。"
+   ],
+   "explain": "方{位|い}じしんの はりも じしゃくなので、近づけると、引き合うか しりぞけ合うかで きょくが 分かります。",
+   "options": [
+    "方{位|い}じしん",
+    "虫めがね",
+    "温度計",
+    "ものさし"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q32",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-092"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "じしゃくに なった くぎにも、N{極|きょく}と S{極|きょく}が ある。",
+   "hints": [],
+   "explain": "じしゃくに なった くぎにも、N{極|きょく}と S{極|きょく}が できます。",
+   "answer": true,
+   "id": "rika.g3.magnet.q33",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "no": "り3-093"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "じしゃくに なった くぎの とがった 方に 方{位|い}じしんを 近づけると、はりの N{極|きょく}が 引きつけられました。とがった 方は 何{極|きょく}ですか。",
+   "hints": [
+    "N{極|きょく}と 引き合うのは、どの きょくだったかな。"
+   ],
+   "explain": "N{極|きょく}と 引き合うのは、ちがう きょくの S{極|きょく}です。だから、とがった 方は S{極|きょく}です。",
+   "options": [
+    "S{極|きょく}",
+    "N{極|きょく}",
+    "きょくは ない",
+    "N{極|きょく}と S{極|きょく}の 両方"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q34",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-094"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g3.magnet.magnetize",
+   "prompt": "鉄の くぎが じしゃくに なったか 調べます。正しい じゅんに ならべよう。",
+   "hints": [
+    "こすった あとは、じしゃくから はなしてから 調べよう。"
+   ],
+   "explain": "こすって じしゃくに した くぎを、じしゃくから はなしてから クリップを 近づけ、つくか どうかを たしかめます。",
+   "items": [
+    "じしゃくで くぎを 同じ 向きに こする",
+    "くぎを じしゃくから はなす",
+    "くぎに 鉄の クリップを 近づける",
+    "クリップが つくか どうか たしかめる"
+   ],
+   "id": "rika.g3.magnet.q35",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "no": "り3-095"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.magnet.inquiry",
+   "prompt": "2つの じしゃくの、どちらの 力が 強いか くらべたい。どう 調べると よいですか。",
+   "hints": [
+    "力の 強さを、数で くらべられる やり方を 考えよう。"
+   ],
+   "explain": "つなげて つけた クリップの 数を くらべると、じしゃくの 力の 強さを 数で くらべられます。",
+   "options": [
+    "鉄の クリップを つなげて、何こ つくか くらべる",
+    "じしゃくの 重さを はかって くらべる",
+    "じしゃくの 色の こさを くらべる",
+    "じしゃくの 長さを はかって くらべる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.q36",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-096"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.magnet.pole",
+   "prompt": "ぼうじしゃくを、まん中で 2つに 切りました。切った じしゃくは どう なりますか。",
+   "hints": [
+    "じしゃくに なった くぎにも、きょくが 2つ あったね。"
+   ],
+   "explain": "じしゃくは 切っても、それぞれが 1本の じしゃくに なり、N{極|きょく}と S{極|きょく}が できます。",
+   "options": [
+    "それぞれに N{極|きょく}と S{極|きょく}が できる",
+    "かた方が N{極|きょく}だけ、もう かた方が S{極|きょく}だけに なる",
+    "どちらも じしゃくでは なく なる",
+    "どちらも N{極|きょく}だけに なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-097"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.magnet.pole",
+   "prompt": "U字がたの じしゃくで、鉄を いちばん 強く 引きつけるのは どこですか。",
+   "hints": [
+    "ぼうじしゃくを まげた 形だと 考えよう。"
+   ],
+   "explain": "U字がたの じしゃくも、両はし（2つの 先）が きょくで、いちばん 強く 引きつけます。",
+   "options": [
+    "2つの 先の ところ",
+    "まがって いる ところ",
+    "どこも 同じ 強さ",
+    "外がわの 面の まん中"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-098"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.magnet.inquiry",
+   "prompt": "じしゃくAには 鉄の クリップが 5こ、じしゃくBには 2こ つながって つきました。言える ことは どれですか。",
+   "hints": [
+    "たくさん つく ほど、力は どう なのかな。"
+   ],
+   "explain": "クリップが たくさん つく ほど、じしゃくの 力は 強いと いえます。",
+   "options": [
+    "Aの 方が、Bより 力が 強い",
+    "Bの 方が、Aより 力が 強い",
+    "Aと Bは、同じ 強さ",
+    "つく 数では、強さは 分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.magnet.u4#magnetize",
+   "shuffle": true,
+   "no": "り3-099"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "方{位|い}じしんの すぐ そばに、じしゃくを おいたまま 方{位|い}を 調べました。どう なりますか。",
+   "hints": [
+    "方{位|い}じしんの はりも、じしゃくだったね。"
+   ],
+   "explain": "はりも じしゃくなので、そばの じしゃくに 引かれて しまいます。方{位|い}を 調べる ときは、じしゃくや 鉄を 近くに おかないように します。",
+   "options": [
+    "はりが じしゃくに 引かれ、方{位|い}が くるう",
+    "はりが ふだんより いっそう 正しく 北を さす",
+    "はりが その場で ぴたりと 止まって しまう",
+    "方{位|い}じしんには 何の えいきょうも ない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-100"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.magnet.metal",
+   "prompt": "見た目が にて いる 鉄の くぎと アルミニウムの くぎを、見分けたい。いちばん よい やり方は どれですか。",
+   "hints": [
+    "じしゃくに つくのは、どちらの 金ぞくだったかな。"
+   ],
+   "explain": "鉄は じしゃくに つき、アルミニウムは つかないので、じしゃくで 見分けられます。",
+   "options": [
+    "じしゃくを 近づけて、つくか どうかを 見る",
+    "くぎの 長さを ものさしで くらべる",
+    "くぎの 色を よく 見て くらべる",
+    "くぎを 水に 入れて、しずむか 見る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.magnet.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.magnet.u1#attract",
+   "shuffle": true,
+   "no": "り3-101"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-061",
+   "id": "rika.g3.magnet.q01",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-062",
+   "id": "rika.g3.magnet.q02",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-063",
+   "id": "rika.g3.magnet.q03",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-064",
+   "id": "rika.g3.magnet.q04",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-065",
+   "id": "rika.g3.magnet.q05",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-066",
+   "id": "rika.g3.magnet.q06",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-067",
+   "id": "rika.g3.magnet.q07",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-068",
+   "id": "rika.g3.magnet.q08",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-069",
+   "id": "rika.g3.magnet.q09",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-070",
+   "id": "rika.g3.magnet.q10",
+   "world": "かざぐるまの みさき／じしゃくに つく 物",
+   "level": "basic"
+  },
+  {
+   "no": "り3-071",
+   "id": "rika.g3.magnet.q11",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-072",
+   "id": "rika.g3.magnet.q12",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-073",
+   "id": "rika.g3.magnet.q13",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-074",
+   "id": "rika.g3.magnet.q14",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-075",
+   "id": "rika.g3.magnet.q15",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-076",
+   "id": "rika.g3.magnet.q16",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-077",
+   "id": "rika.g3.magnet.q17",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-078",
+   "id": "rika.g3.magnet.q18",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-079",
+   "id": "rika.g3.magnet.q19",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-080",
+   "id": "rika.g3.magnet.q20",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-081",
+   "id": "rika.g3.magnet.q21",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-082",
+   "id": "rika.g3.magnet.q22",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-083",
+   "id": "rika.g3.magnet.q23",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-084",
+   "id": "rika.g3.magnet.q24",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-085",
+   "id": "rika.g3.magnet.q25",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-086",
+   "id": "rika.g3.magnet.q26",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-087",
+   "id": "rika.g3.magnet.q27",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-088",
+   "id": "rika.g3.magnet.q28",
+   "world": "かざぐるまの みさき／はなれて いても はたらく 力",
+   "level": "basic"
+  },
+  {
+   "no": "り3-089",
+   "id": "rika.g3.magnet.q29",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-090",
+   "id": "rika.g3.magnet.q30",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-091",
+   "id": "rika.g3.magnet.q31",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-092",
+   "id": "rika.g3.magnet.q32",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-093",
+   "id": "rika.g3.magnet.q33",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-094",
+   "id": "rika.g3.magnet.q34",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-095",
+   "id": "rika.g3.magnet.q35",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-096",
+   "id": "rika.g3.magnet.q36",
+   "world": "かざぐるまの みさき／じしゃくに なる 鉄",
+   "level": "basic"
+  },
+  {
+   "no": "り3-097",
+   "id": "rika.g3.magnet.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-098",
+   "id": "rika.g3.magnet.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-099",
+   "id": "rika.g3.magnet.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-100",
+   "id": "rika.g3.magnet.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-101",
+   "id": "rika.g3.magnet.a5",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "subject": "rika",
+ "title": "りかの ちず",
+ "areas": [
+  {
+   "id": "mori",
+   "name": "いきものの もり",
+   "color": "#74b356"
+  },
+  {
+   "id": "oka",
+   "name": "ほしぞらの おか",
+   "color": "#7a86d6"
+  },
+  {
+   "id": "misaki",
+   "name": "かざぐるまの みさき",
+   "color": "#ee9a4a"
+  },
+  {
+   "id": "jikken",
+   "name": "ふしぎ じっけんじょ",
+   "color": "#b07fd0"
+  },
+  {
+   "id": "gake",
+   "name": "ちそうの がけ",
+   "color": "#c08a5a"
+  }
+ ],
+ "path": [
+  {
+   "id": "rika.g3.B.insect",
+   "name": "こん虫",
+   "area": "mori",
+   "grade": 3,
+   "order": 5
+  },
+  {
+   "id": "rika.g3.A.magnet",
+   "name": "じしゃくの せいしつ",
+   "area": "misaki",
+   "grade": 3,
+   "order": 11
+  },
+  {
+   "id": "rika.g4.A.water",
+   "name": "水のすがたと温度",
+   "area": "jikken",
+   "grade": 4,
+   "order": 11
+  },
+  {
+   "id": "rika.g5.A.emag",
+   "name": "電流がうみ出す力",
+   "area": "misaki",
+   "grade": 5,
+   "order": 9
+  },
+  {
+   "id": "rika.g6.A.lever",
+   "name": "てこのはたらきとしくみ",
+   "area": "misaki",
+   "grade": 6,
+   "order": 8
+  }
+ ],
+ "strands": [
+  {
+   "id": "energy",
+   "name": "エネルギー",
+   "note": "力・電気・光・音"
+  },
+  {
+   "id": "particle",
+   "name": "{粒子|りゅうし}",
+   "note": "物のすがたと 変わり方"
+  },
+  {
+   "id": "life",
+   "name": "生命",
+   "note": "生き物と 体"
+  },
+  {
+   "id": "earth",
+   "name": "地球",
+   "note": "天気・太陽・月や星・大地"
+  }
+ ],
+ "cells": [
+  {
+   "strand": "energy",
+   "grade": 1,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "particle",
+   "grade": 1,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "life",
+   "grade": 1,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "earth",
+   "grade": 1,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "energy",
+   "grade": 2,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "particle",
+   "grade": 2,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "life",
+   "grade": 2,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "earth",
+   "grade": 2,
+   "ready": false,
+   "soon": "せいかつかで まなぶよ",
+   "label": ""
+  },
+  {
+   "strand": "energy",
+   "grade": 3,
+   "units": [
+    "rika.g3.A.magnet"
+   ],
+   "label": "じゅんびちゅう：風やゴムのはたらき・太陽の光・音のせいしつ・電気の通り道"
+  },
+  {
+   "strand": "particle",
+   "grade": 3,
+   "ready": false,
+   "label": "物の重さ",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "life",
+   "grade": 3,
+   "units": [
+    "rika.g3.B.insect"
+   ],
+   "label": "じゅんびちゅう：春の生き物・チョウのかんさつ・植物の育ち"
+  },
+  {
+   "strand": "earth",
+   "grade": 3,
+   "ready": false,
+   "label": "太陽とかげ",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "energy",
+   "grade": 4,
+   "ready": false,
+   "label": "電流のはたらき",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "particle",
+   "grade": 4,
+   "units": [
+    "rika.g4.A.water"
+   ],
+   "label": "じゅんびちゅう：とじこめた空気と水・物の体積と温度・物のあたたまり方"
+  },
+  {
+   "strand": "life",
+   "grade": 4,
+   "ready": false,
+   "label": "季節と生き物・動物のからだのつくりと運動",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "earth",
+   "grade": 4,
+   "ready": false,
+   "label": "天気と気温・雨水のゆくえと地面のようす・月や星の見え方・自然のなかの水のすがた",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "energy",
+   "grade": 5,
+   "units": [
+    "rika.g5.A.emag"
+   ],
+   "label": "じゅんびちゅう：ふりこのきまり"
+  },
+  {
+   "strand": "particle",
+   "grade": 5,
+   "ready": false,
+   "label": "物のとけ方",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "life",
+   "grade": 5,
+   "ready": false,
+   "label": "植物の発芽と成長・魚のたんじょう・花から実へ・人のたんじょう",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "earth",
+   "grade": 5,
+   "ready": false,
+   "label": "天気の変化・台風と天気の変化・流れる水のはたらき",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "energy",
+   "grade": 6,
+   "units": [
+    "rika.g6.A.lever"
+   ],
+   "label": "じゅんびちゅう：電気と私たちのくらし"
+  },
+  {
+   "strand": "particle",
+   "grade": 6,
+   "ready": false,
+   "label": "物の燃え方と空気・水よう液の性質とはたらき",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "life",
+   "grade": 6,
+   "ready": false,
+   "label": "動物のからだのはたらき・植物のからだのはたらき・生き物どうしのかかわり・地球に生きる",
+   "soon": "じゅんびちゅう"
+  },
+  {
+   "strand": "earth",
+   "grade": 6,
+   "ready": false,
+   "label": "月の形と太陽・大地のつくり・変わり続ける大地",
+   "soon": "じゅんびちゅう"
+  }
+ ]
+}
