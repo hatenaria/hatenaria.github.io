@@ -206,7 +206,7 @@ ruby rt{font-size:.45em}
   align-items:center;justify-content:center;gap:14px;padding:16px;min-width:0;transition:background .15s}
 .qcard.ok{background:#e4f6dc;border-color:#5aa04f}
 .qcard.ng{background:#fde7e2;border-color:#d9705a}
-#qkBox .num{width:auto;height:auto;border:0;box-shadow:none;padding:0 2px;transform:none;color:inherit;display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}#qkBox{display:none;width:100%;font-size:18px;text-align:left}#learn.qkm #qkBox{display:block}#learn.qkm #qText,#learn.qkm #pad,#learn.qkm #kbTip{display:none}#learn.qkm .qcard{flex:2.2;overflow:auto;justify-content:flex-start;padding-top:56px}
+#qkBox .num{width:auto;height:auto;border:0;box-shadow:none;padding:0 2px;transform:none;color:inherit;display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}#qkBox{--qk-ac:#6fae6a;--qk-acd:#4d8a49;--qk-acl:#e8f4e3;--qk-ink:#3a2a20;display:none;width:100%;font-size:18px;text-align:left}#learn.qkm #qkBox{display:block}#learn.qkm #qText,#learn.qkm #pad,#learn.qkm #kbTip{display:none}#learn.qkm .qcard{flex:2.2;overflow:auto;justify-content:flex-start;padding-top:56px}
 #qText{font-size:clamp(40px,8vh,74px);font-weight:bold;color:#3a2a20;letter-spacing:2px;white-space:nowrap}
 #qText .box{display:inline-block;min-width:1.15em;height:1.15em;line-height:1.05em;text-align:center;border:5px solid #e2704f;border-radius:12px;vertical-align:middle;background:#fff;box-sizing:border-box;margin:0 .1em;color:#2f6fd6}
 #qPic{display:flex;gap:20px;align-items:center;font-size:30px;font-weight:bold;color:#8a5a3c}
@@ -390,7 +390,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.18.0</div>
+  <div id="proto">さんすう アイランド v0.19.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -998,6 +998,55 @@ function matGen(g,type,i){const r=QR(3001+g*1000+i*31+type.length*3);
 const QK_SK={};const qkSkill=(key,id,name,gen,n)=>{QK_SK[key]=1;SKILLS[key]={id,name,pad:null,qk:true,all(){const o=[],seen=new Set();for(let i=0;i<n*3&&o.length<n;i++){const p=gen(i);if(!p||seen.has(p.key))continue;seen.add(p.key);o.push(p);}return o;},
   hint:(p,st)=>p.hints[Math.min(st,p.hints.length)-1]||p.hints[p.hints.length-1],reveal:p=>p.exp};};
 const QK_ADD={};const qkAdd=(wid,name,key)=>{(QK_ADD[wid]=QK_ADD[wid]||[]).push([name,key,()=>true]);};
+/* ===== 思考・判断・表現の もんだい（評価問題の 分析から：A 式と場面・B ぜんぶ選ぶ・D 単位を選ぶ・E 見当）===== */
+const qMulti=(g,key,prompt,opts,hints,exp,html)=>{const o=opts.map(x=>x.t),ans=opts.map((x,i)=>x.ok?i:-1).filter(i=>i>=0);
+  return {kind:'multi',key,ans:'qk',qk:{kind:'multi',prompt:qkT(prompt,g),options:o.map(t=>typeof t==='string'?qkT(t,g):t),answer:ans},hints,exp,html:html||prompt};};
+const qChoice=(g,key,prompt,opts,ai,hints,exp,html)=>({kind:'choice',key,ans:'qk',qk:{kind:'choice',prompt:qkT(prompt,g),options:opts.map(t=>qkT(t,g)),answer:ai},hints,exp,html:html||prompt});
+const qMatch=(g,key,prompt,pairs,hints,exp,html)=>({kind:'match',key,ans:'qk',qk:{kind:'match',prompt:qkT(prompt,g),pairs:pairs.map(([a,b])=>[typeof a==='string'?qkT(a,g):a,typeof b==='string'?qkT(b,g):b])},hints,exp,html:html||prompt});
+function mkOpts(r,goods,bads,nGood,n){const G=qshuf(r,goods).slice(0,nGood),B=qshuf(r,bads).slice(0,n-G.length);return qshuf(r,[...G.map(t=>({t,ok:true})),...B.map(t=>({t,ok:false}))]);}
+const exprSVG=(a,op,n,d)=>{const W=150;return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 74" width="${W}" height="74"><g font-family="sans-serif" font-weight="bold" fill="#3a2a20" text-anchor="middle"><text x="28" y="47" font-size="28">${a}</text><text x="70" y="47" font-size="28">${op}</text><text x="112" y="30" font-size="24">${n}</text><line x1="96" y1="38" x2="128" y2="38" stroke="#3a2a20" stroke-width="3"/><text x="112" y="64" font-size="24">${d}</text></g></svg>`);};
+function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
+  if(type==='ten1'){const T=qri(r,6,10),goods=[],bads=[];for(let a=1;a<T;a++){if(a<=T-a)goods.push(`${a}と ${T-a}`);}for(let a=1;a<=9;a++)for(let b=a;b<=9;b++)if(Math.abs(a+b-T)===1)bads.push(`${a}と ${b}`);
+    const o=mkOpts(r,goods,bads,Math.min(3,goods.length),6);return qMulti(g,`th.ten1.${T}.`+o.map(x=>x.t).join('_'),`あわせて ${T}に なる くみあわせを ぜんぶ えらぼう。`,o,['1つずつ たして たしかめよう。',`${T}は 1と いくつ、2と いくつ…と じゅんに かんがえると もれなく みつかるよ。`],`${T}に なる くみあわせは ${goods.join('、')}。じゅんに かんがえると もれや かさなりが ないよ。`);}
+  if(type==='sub1'){const N=qri(r,1,5),goods=[],bads=[];for(let a=N+1;a<=10;a++)goods.push(`${a}－${a-N}`);for(let a=2;a<=10;a++)for(let b=1;b<a;b++)if(Math.abs(a-b-N)===1)bads.push(`${a}－${b}`);
+    const o=mkOpts(r,goods,bads,3,6);return qMulti(g,`th.sub1.${N}.`+o.map(x=>x.t).join('_'),`こたえが ${N}に なる しきを ぜんぶ えらぼう。`,o,['1つずつ けいさんして たしかめよう。','ひかれる かずと ひく かずを 1ずつ おおきく しても、こたえは かわらないよ。'],`こたえが ${N}に なる しきは、ひかれる かずと ひく かずの ちがいが ${N}の しき。`);}
+  if(type==='story1'){const ts=qshuf(r,['add','grow','left','diff']).slice(0,3),used=new Set(),pairs=[];
+    for(const t of ts){for(let u=0;u<40;u++){const a=qri(r,3,9),b=qri(r,1,a-1),ex=(t==='add'||t==='grow')?`${a}＋${b}`:`${a}－${b}`;if(used.has(ex)||a+b>10)continue;used.add(ex);
+      const tx={add:`あかい はなが ${a}こ、しろい はなが ${b}こ さいて います。あわせて なんこ？`,grow:`かごに みかんが ${a}こ。${b}こ もらうと ぜんぶで なんこ？`,left:`あめが ${a}こ あります。${b}こ たべると のこりは なんこ？`,diff:`いぬが ${a}ひき、ねこが ${b}ひき います。ちがいは なんびき？`}[t];pairs.push([tx,ex]);break;}}
+    return qMatch(g,'th.story1.'+pairs.map(p=>p[1]).join('_'),'おはなしと しきを せんで むすぼう。',pairs,['「あわせて」「ぜんぶで」は たしざん。「のこりは」「ちがいは」は ひきざん。','おはなしに でてくる かずを しきに あてはめよう。'],'あわせる・ふえる おはなしは たしざん、のこり・ちがいを もとめる おはなしは ひきざん。');}
+  if(type==='same2'){const N=qri(r,12,45),goods=[],bads=[];for(let k=0;k<12;k++){const a=qri(r,N+11,99);goods.push(`${a}－${a-N}`);const b=qri(r,N+11,99),d=pick2(r,[-10,-1,1,10]);if(b-N+d>0&&b-N+d<b)bads.push(`${b}－${b-N+d}`);}
+    const o=mkOpts(r,[...new Set(goods)],[...new Set(bads)],3,6);return qMulti(g,`th.same2.${N}.`+o.map(x=>x.t).join('_'),`答えが ${N}に なる ひき算の しきを ぜんぶ えらぼう。`,o,['1つずつ 計算して たしかめよう。ひっ算で しても いいよ。','ひかれる 数と ひく 数に 同じ 数を たしても、答えは かわらないよ。'],`ひかれる 数と ひく 数の ちがいが ${N}の しきが 答え。`);}
+  if(type==='kake2'){const used=new Set(),pairs=[];const T=[(k,m)=>`1ふくろに ${k}こずつ 入った あめが ${m}ふくろ。ぜんぶで 何こ？`,(k,m)=>`${m}人に ${k}まいずつ 色紙を くばります。ぜんぶで 何まい？`,(k,m)=>`1さらに ${k}こずつ、${m}さらに のせます。ぜんぶで 何こ？`,(k,m)=>`${k}人ずつ すわれる 長いすが ${m}こ。ぜんぶで 何人？`];
+    const ts=qshuf(r,[0,1,2,3]).slice(0,3);for(const t of ts){for(let u=0;u<40;u++){const k=qri(r,2,9),m=qri(r,2,9);const ex=`${k} × ${m}`;if(k===m||used.has(ex))continue;used.add(ex);pairs.push([T[t](k,m),ex]);break;}}
+    return qMatch(g,'th.kake2.'+pairs.map(p=>p[1]).join('_'),'お話と しきを 線で むすぼう。',pairs,['「1つ分の 数」は どれかな。「ずつ」が ついて いる 数に 目を つけよう。','かけ算の しきは「1つ分の 数 × いくつ分」。お話に 出てくる 数の じゅんばんと ちがう ことも あるよ。'],'かけ算の しきは 1つ分の 数 × いくつ分。「何人に ○まいずつ」の ときも、1つ分は ○まい。');}
+  if(type==='kasa2'){const L=[['コップ 1ぱいの 水','2','dL'],['バケツに 入る 水','8','L'],['スプーン 1ぱいの 水','5','mL'],['かんジュース 1本','350','mL'],['やかんに 入る 水','2','L'],['小さい ペットボトル 1本','500','mL'],['牛にゅう びん 1本','2','dL'],['おふろに 入る 水','200','L']];const it=L[i%L.length];
+    return qChoice(g,`th.kasa2.${i%L.length}`,`${it[0]}の かさは、およそ ${it[1]}（　）。あう たんいは どれ？`,['mL','dL','L'],['mL','dL','L'].indexOf(it[2]),['1Lは 10dL、1dLは 100mL だよ。','1Lの 牛にゅうパックや、1dLの ますを 思い出そう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
+  if(type==='len2'){const L=[['ノートの あつさ','4','mm'],['えんぴつの 長さ','17','cm'],['ありの 体の 長さ','5','mm'],['きょうかしょの よこの 長さ','18','cm'],['1円玉の さしわたし','2','cm'],['つめの はば','1','cm'],['10円玉の あつさ','2','mm'],['はがきの たての 長さ','15','cm']];const it=L[i%L.length];
+    return qChoice(g,`th.len2.${i%L.length}`,`${it[0]}は、およそ ${it[1]}（　）。あう たんいは どれ？`,['mm','cm'],['mm','cm'].indexOf(it[2]),['1cmは 10mm だよ。ものさしで 1cmの 長さを 思い出そう。','その 数を cmと mmに して、じっさいの 長さと くらべよう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
+  if(type==='div3'){const b=qri(r,2,6),q=qri(r,2,9),a=b*q,goods=[`${a}この あめを ${b}人で 同じ 数ずつ 分けます。1人分は 何こ？`,`${a}この あめを 1人に ${b}こずつ 分けます。何人に 分けられる？`,`${a}cmの テープを ${b}cmずつ 切ります。何本 とれる？`],
+      bads=[`${a}この あめに ${b}こ ふえると、ぜんぶで 何こ？`,`${a}この あめの うち ${b}こ 食べると、のこりは 何こ？`,`1人に ${a}こずつ ${b}人に くばると、ぜんぶで 何こ？`,`${b}この あめを ${a}人で 分けます。`];
+    const o=mkOpts(r,goods,bads.slice(0,3),2,5);return qMulti(g,`th.div3.${a}_${b}.`+o.map(x=>x.ok?1:0).join(''),`${a}÷${b} の しきに なる お話を ぜんぶ えらぼう。`,o,['「同じ 数ずつ 分ける」「何こずつ 分ける」お話を さがそう。','1人分を もとめる ときも、何人に 分けられるかを もとめる ときも、わり算に なるよ。'],`${a}÷${b} に なるのは、${a}を ${b}人で 同じ 数ずつ 分ける お話と、${a}を ${b}ずつ 分ける お話。`);}
+  if(type==='est3'){const h=qri(r,2,8),a=h*100+pick2(r,[-3,-2,-1,1,2,3])*qri(r,1,4),b=qri(r,2,9),c=h*100*b;const ch=qshuf(r,[c,c*10,c/10,(h+1)*100*b].filter(v=>Number.isInteger(v)));
+    return qChoice(g,`th.est3.${a}x${b}`,`${a}×${b} の 答えは、およそ いくつ？`,ch.map(String),ch.indexOf(c),[`${a}を 何百と みて、見当を つけよう。`,`${a}は およそ ${h*100}。${h*100}×${b}を 考えよう。`],`${a}を およそ ${h*100}と みると、${h*100}×${b}＝${c}。答えは ${c}ぐらい。`);}
+  if(type==='wt3'){const L=[['1円玉 1まいの 重さ','1','g'],['えんぴつ 1本の 重さ','6','g'],['ランドセルの 重さ','1','kg'],['トラックの 重さ','4','t'],['お米 1ふくろの 重さ','5','kg'],['ノート 1さつの 重さ','80','g'],['ぞうの 重さ','5','t'],['りんご 1この 重さ','300','g']];const it=L[i%L.length];
+    return qChoice(g,`th.wt3.${i%L.length}`,`${it[0]}は、およそ ${it[1]}（　）。あう たんいは どれ？`,['g','kg','t'],['g','kg','t'].indexOf(it[2]),['1kgは 1000g、1tは 1000kg だよ。','1Lの 牛にゅうパックが およそ 1kg。それと くらべよう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
+  if(type==='km3'){const L=[['家から 駅までの 道のり','2','km'],['プールの たての 長さ','25','m'],['教室の たての 長さ','8','m'],['えんぴつの 長さ','17','cm'],['マラソンの 道のり','42','km'],['ろうかの 長さ','50','m'],['つくえの 高さ','70','cm'],['電車で 1時間に 進む 道のり','60','km']];const it=L[i%L.length];
+    return qChoice(g,`th.km3.${i%L.length}`,`${it[0]}は、およそ ${it[1]}（　）。あう たんいは どれ？`,['cm','m','km'],['cm','m','km'].indexOf(it[2]),['1mは 100cm、1kmは 1000m だよ。','学校の まわりを 歩いた 道のりなど、知って いる 長さと くらべよう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
+  if(type==='qpos4a'||type==='qpos4b'){const one=type==='qpos4a',goods=[],bads=[];for(let k=0;k<20;k++){if(one){const d=qri(r,2,9),a=qri(r,100,999),hi=Math.floor(a/100)<d;(hi?goods:bads).push(`${a}÷${d}`);}else{const d=qri(r,12,89),a=qri(r,100,999),hi=Math.floor(a/10)>=d;if(Math.floor(a/d)<1)continue;(hi?goods:bads).push(`${a}÷${d}`);}}
+    const o=mkOpts(r,[...new Set(goods)],[...new Set(bads)],2,5),pl=one?'十の位':'十の位';return qMulti(g,`th.${type}.`+o.map(x=>x.t).join('_'),`商が ${pl}から たつ わり算を ぜんぶ えらぼう。`,o,one?['わられる 数の 百の位の 数字が、わる 数より 小さいか どうかを 見よう。','百の位に 商が たたない ときは、十の位から たつよ。']:['わられる 数の 上から 2けたが、わる 数より 大きいか 同じか を 見よう。','上から 2けたで われない ときは、一の位から たつよ。'],one?'わられる 数の 百の位が わる 数より 小さい とき、商は 十の位から たつ。':'わられる 数の 上から 2けたが わる 数 いじょうの とき、商は 十の位から たつ。');}
+  if(type==='round4'){const L=[['全員が のれるように、40人のりの バスが 何台 いるかを 考える','切り上げ'],['1000円で 買えるか、買う ものの ねだんを 多めに 見積もって たしかめる','切り上げ'],['クラス全員に くばるため、10まい入りの 画用紙を 何ふくろ 買うかを 考える','切り上げ'],['あめを 100こずつ ふくろに つめて、何ふくろ できるかを 考える','切り捨て'],['テープを 1mずつ 切って、1mの テープが 何本 とれるかを 考える','切り捨て'],['町の 人口を、およそ 何万人と 新聞で 知らせる','四捨五入'],['記録を グラフに するために、およそ 何百mに する','四捨五入'],['もって いる お金で 買えるか、おつりが いくら 以上か を 少なめに 見積もる','切り捨て']];const it=L[i%L.length],op=['四捨五入','切り上げ','切り捨て'];
+    return qChoice(g,`th.round4.${i%L.length}`,`「${it[0]}」とき、つかう がい数の しかたは どれ？`,op,op.indexOf(it[1]),['たりなく なると こまるのか、多すぎると こまるのか を 考えよう。','たりないと こまる ときは 切り上げ、はんぱを 数えない ときは 切り捨て、ふつうに およその 数に する ときは 四捨五入。'],`この ばめんでは ${it[1]}が あう。目的に 合わせて がい数の しかたを えらぶよ。`);}
+  if(type==='expr4'){const p=qri(r,6,15)*10,m=qri(r,4,9)*10,n=qri(r,2,5);const pairs=[[`パン 1こと 牛にゅう 1本を 1組に して、${n}組 買った ときの 代金`,`(${p}＋${m})×${n}`],[`パンを ${n}こと、牛にゅうを 1本 買った ときの 代金`,`${p}×${n}＋${m}`],[`1000円で パンを ${n}こ 買った ときの おつり`,`1000－${p}×${n}`]];
+    return qMatch(g,`th.expr4.${p}_${m}_${n}`,`パンは 1こ ${p}円、牛にゅうは 1本 ${m}円です。お話と 1つの 式を 線で むすぼう。`,pairs,['（ ）の 中は 先に 計算するよ。何を ひとまとまりに して いるかを 考えよう。','× や ÷ は、＋ や － より 先に 計算するよ。'],'1組に まとめる ときは（ ）を つかう。×は ＋ や － より 先に 計算する。');}
+  if(type==='prop5'){const T=['1本 60円の えんぴつを 買う 本数と 代金','正方形の 1辺の 長さと まわりの 長さ','空の 水そうに 毎分 3Lずつ 水を 入れる 時間と 水の 量','同じ 速さで 歩く 時間と 進む 道のり','1まい 5gの 紙の まい数と 重さ'],F=['正方形の 1辺の 長さと 面積','年れいと 身長','20cmの ろうそくの もえた 長さと のこりの 長さ','1000円で 買い物を した ときの 代金と おつり','1日の 昼の 長さと 夜の 長さ'];
+    const o=mkOpts(r,T,F,qri(r,2,3),5);return qMulti(g,'th.prop5.'+o.map(x=>x.t.slice(0,4)).join('_'),'2つの 量が 比例して いるものを ぜんぶ えらぼう。',o,['一方が 2倍、3倍に なると、もう一方も 2倍、3倍に なるかな。','表を かいて たしかめよう。0の ときに 0に なるかも 見よう。'],'一方が 2倍、3倍…に なると、もう一方も 2倍、3倍…に なる とき、比例して いる という。');}
+  if(type==='mul5'||type==='div5'){const a=qri(r,2,9)*10,xs=qshuf(r,[0.8,1.2,0.5,1.5,0.9,2.1,0.6,1.4,0.75,1.25]).slice(0,5),isM=type==='mul5';if(!xs.some(x=>isM?x>1:x<1))xs[0]=isM?1.3:0.7;if(xs.every(x=>isM?x>1:x<1))xs[1]=isM?0.4:1.6;
+    const o=xs.map(x=>({t:`${a}${isM?'×':'÷'}${x}`,ok:isM?x>1:x<1}));return qMulti(g,`th.${type}.${a}.`+xs.join('_'),`答えが ${a}より 大きく なる 式を ぜんぶ えらぼう。`,o,[isM?'かける 数が 1より 大きいか 小さいかを 見よう。':'わる 数が 1より 大きいか 小さいかを 見よう。',isM?'1より 小さい 数を かけると、答えは かけられる 数より 小さく なるよ。':'1より 小さい 数で わると、答えは わられる 数より 大きく なるよ。'],isM?'1より 大きい 数を かけると 積は かけられる 数より 大きく、1より 小さい 数を かけると 小さく なる。':'1より 小さい 数で わると 商は わられる 数より 大きく、1より 大きい 数で わると 小さく なる。');}
+  if(type==='moji6'){const a=qri(r,2,9),b=qri(r,1,9)*10,ts=qshuf(r,['p','m','t','d']).slice(0,3);const P={p:[`x円の ノートと ${b}円の えんぴつを 買った ときの 代金`,`x＋${b}`],m:[`x円 もって いて、${b}円 つかった ときの のこり`,`x－${b}`],t:[`1こ x円の パンを ${a}こ 買った ときの 代金`,`x×${a}`],d:[`x mの テープを ${a}人で 同じ 長さずつ 分けた ときの 1人分`,`x÷${a}`]};
+    return qMatch(g,`th.moji6.${a}_${b}.`+ts.join(''),'式と 場面を 線で むすぼう。',ts.map(t=>[P[t][1],P[t][0]]),['xに 数を 入れて、場面と 合うか たしかめよう。','「あわせて」は ＋、「のこり」は －、「いくつ分」は ×、「同じに 分ける」は ÷。'],'式の 中の x が 場面の 何に あたるかを 考えると、式と 場面を 結びつけられる。');}
+  if(type==='fmul6'||type==='fdiv6'){const a=qri(r,2,9)*6,isM=type==='fmul6',fr=qshuf(r,[[4,5],[5,4],[2,3],[3,2],[7,8],[9,8],[1,2],[5,3],[3,4],[7,6]]).slice(0,5);if(!fr.some(([n,d])=>isM?n>d:n<d))fr[0]=isM?[4,3]:[3,4];if(fr.every(([n,d])=>isM?n>d:n<d))fr[1]=isM?[2,5]:[5,2];
+    const o=fr.map(([n,d])=>({t:{img:exprSVG(a,isM?'×':'÷',n,d),alt:`${a}${isM?'かける':'わる'}${d}ぶんの${n}`},ok:isM?n>d:n<d}));return qMulti(g,`th.${type}.${a}.`+fr.map(f=>f.join('/')).join('_'),`答えが ${a}より 大きく なる 式を ぜんぶ えらぼう。`,o,[isM?'かける 分数が 1より 大きいか 小さいかを 見よう。':'わる 分数が 1より 大きいか 小さいかを 見よう。','分子と 分母を くらべると、1より 大きいか わかるよ。'],isM?'1より 大きい 分数を かけると 積は かけられる 数より 大きく、1より 小さい 分数を かけると 小さく なる。':'1より 小さい 分数で わると 商は わられる 数より 大きく、1より 大きい 分数で わると 小さく なる。');}
+}
 /* ===== ここまで あたらしい 答え方 ===== */
 
 function worldsOf(area){const ws=(WORLDS[GRADE]||{})[area];if(!ws)return null;const ck=GRADE+':'+area;if(_wcache[ck])return _wcache[ck];
@@ -2242,10 +2291,11 @@ function furiRule(k,bf,af){const pv=bf.replace(/\s+$/,'');
     case '進':return /^[みむめもん]/.test(af)?'すす':null;
     case '人':return 'ひと';
     case '本':return 'ほん';
-    case '時':return /^こく/.test(af)?'じ':null;}
+    case '時':return /^こく/.test(af)?'じ':null;
+    case '空':return /^の/.test(af)?'から':/^らん/.test(af)?'くう':null;}
   return null;}
 function furiRead(run,bf,af){if(/([0-9０-９]|なん|いく)$/.test(bf)||/[xy□]\s*$/.test(bf))return null; // 数の あとの 「本・人・分・日」などは 読みが かわるので つけない
-  if(run.length===1&&'数形表金分直角算上正四球帯水重進人本時'.includes(run))return furiRule(run,bf,af);
+  if(run.length===1&&'数形表金分直角算上正四球帯水重進人本時空'.includes(run))return furiRule(run,bf,af);
   const nk=(af.match(/^[ぁ-ゖ]{0,2}/)||[''])[0];return FURI_T[run+'|'+nk]||FURI_T[run]||null;}
 function furi(html){if(!FURI||!html)return html;let prev='';
   return String(html).split(/(<ruby>[\s\S]*?<\/ruby>|<[^>]+>)/).map(seg=>{
@@ -2382,7 +2432,7 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
     b.addEventListener('pointerdown',e=>{e.preventDefault();answer(v);});b.addEventListener('click',e=>{if(e.detail===0)answer(v);});pad.appendChild(b);}}
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?'done':i===L.i?'now':''}"></div>`).join('');};
 function qkMount(p){const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
-  L.qctl=QKIT.mountQuestion(box,p.qk,{furigana:'show',onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
+  L.qctl=QKIT.mountQuestion(box,p.qk,{furigana:'show',theme:'island',showHint:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
   qkMount(p);drawDots();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
@@ -2430,7 +2480,8 @@ function answer(v){
     if(!p.redo&&(L.redoN||0)<2&&!['chest','seal'].includes(L.mode)){const q=similarP(p,L.set.map(x=>x.key));if(q){L.set.push({...q,skill:p.skill,redo:true,isReview:false});L.redoN=(L.redoN||0)+1;}}}
   L.wrong++;tone([330,262],0.2);L.lock=true;const card=$('#qcard');card.classList.add('ng');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
   setTimeout(()=>{if(!L)return;card.classList.remove('ng');setBox('');L.lock=false;
-    if(p.qk){if(L.stage<p.hints.length){L.stage++;showHint();if(L.qctl)L.qctl.retry();}else if(!L.reveal)reveal();else if(L.qctl)L.qctl.retry();}
+    if(p.qk&&p.qk.kind==='choice'&&(p.qk.options||[]).length===2&&!L.reveal){reveal();}
+    else if(p.qk){if(L.stage<p.hints.length){L.stage++;showHint();if(L.qctl)L.qctl.retry();}else if(!L.reveal)reveal();else if(L.qctl)L.qctl.retry();}
     else if(p.choices&&p.choices.length===2&&!L.reveal){reveal();}  // ○×・2つから えらぶ もんだいは、もう一度 こたえても あてずっぽうに なるので すぐ 答えと 解説（共通仕様 13-1 の 例外）
     else if(L.stage<3){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{fb('もういちど かぞえてみよう',true);speak('もういちど かぞえてみよう');}}updHintBtn();},400);
   const em=ERR_MSG[tg]||'おしい！';fb(em,true);if(ERR_MSG[tg])speak(em);
@@ -3483,6 +3534,13 @@ Object.assign(SKILLS,S2);
 [[2,'math.g2.B.u11','shape2','三角形と四角形の なかま分け'],[4,'math.g4.B.u9','para4','平行な 辺で なかま分け'],[5,'math.g5.A.multiple','evenodd','偶数と 奇数の なかま分け']].forEach(([g,wid,t,nm])=>{const k='qg_'+t;qkSkill(k,wid,nm,i=>grpGen(g,t,i),30);qkAdd(wid,nm,k);});
 [[2,'math.g2.B.u11','right2','直角を さがそう'],[3,'math.g3.B.u7','center3','円の 中心を さがそう'],[3,'math.g3.B.u7','radius3','半径と 直径を さがそう'],[6,'math.g6.B.u1','lsym6','線対称の 対応する 点'],[6,'math.g6.B.u1','psym6','点対称の 対応する 点']].forEach(([g,wid,t,nm])=>{const k='qt_'+t;qkSkill(k,wid,nm,i=>tapGen(g,t,i),30);qkAdd(wid,nm,k);});
 [[2,'math.g2.A.kuku1','kuku2','図と しきを むすぼう'],[3,'math.g3.A.div','div3','お話と しきを むすぼう']].forEach(([g,wid,t,nm])=>{const k='qm_'+t;qkSkill(k,wid,nm,i=>matGen(g,t,i),30);qkAdd(wid,nm,k);});
+/* 思考・判断・表現の もんだい（v0.19.0。ステージの 番号を かえないよう、いちばん あとに たす） */
+[[1,'math.g1.A.compose10','ten1','ぜんぶ みつけよう'],[1,'math.g1.A.sub10','sub1','こたえが おなじ しき'],[1,'math.g1.A.story','story1','おはなしと しきを むすぼう'],
+ [2,'math.g2.A.sub','same2','答えが 同じに なる しき'],[2,'math.g2.A.kuku3','kake2','お話と かけ算の しき'],[2,'math.g2.C.u10','kasa2','かさの たんいを えらぶ'],[2,'math.g2.C.u6','len2','長さの たんいを えらぶ'],
+ [3,'math.g3.A.div','div3','しきに 合う お話'],[3,'math.g3.A.mul1','est3','答えの 見当'],[3,'math.g3.C.u16','wt3','重さの たんいを えらぶ'],[3,'math.g3.C.u6','km3','長さの たんいを えらぶ'],
+ [4,'math.g4.A.div','qpos4a','商の たつ 位'],[4,'math.g4.A.rem','qpos4b','商の たつ 位'],[4,'math.g4.A.round','round4','がい数の つかい分け'],[4,'math.g4.A.rule','expr4','お話と 1つの 式'],
+ [5,'math.g5.C.u3','prop5','比例して いるのは どれ'],[5,'math.g5.A.decmul','mul5','積が 大きく なる 式'],[5,'math.g5.A.decdiv','div5','商が 大きく なる 式'],
+ [6,'math.g6.A.moji','moji6','式と 場面を むすぼう'],[6,'math.g6.A.fracmul','fmul6','積が 大きく なる 式'],[6,'math.g6.A.fracdiv','fdiv6','商が 大きく なる 式']].forEach(([g,wid,t,nm])=>{const k='qs_'+t;qkSkill(k,wid,nm,i=>thinkGen(g,t,i),30);qkAdd(wid,nm,k);});
 
 WORLDS[2]={keisan:[
  {id:'math.g2.A.add',name:'たし算の ひっ算',st:[['くりあがり なし','g2a',p=>p.kind==='n22'],['2けたと 1けた','g2a',p=>p.kind==='n21'],['くりあがり あり','g2a',p=>p.kind==='c22'],['いろいろな くりあがり','g2a',p=>p.kind==='c2x'],['たし算の きまり','g2a',p=>p.kind==='kou']]},
