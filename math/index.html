@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>さんすう アイランド｜ハテナリア</title>
@@ -380,6 +381,66 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
 #tArea .tb.warn{background:#ffe0d0;border-color:#c0392b;color:#c0392b}
 #tMsg{font-weight:bold;color:#c0392b;min-height:1em}
 #tLong.hold{background:#ffd27a}
+/* ===== ハテナリアの 見た目（あつ森風。共通仕様書 14-7、見本は こくごの しま）v0.22.0 =====
+   紙（クリームに 水玉）・名札（エリアの 色、-2°）・ぷっくりボタン・✕ とじる・すすみぐあいの 点・ふきだし */
+:root{--paper:#fbf6e8;--dot:#efe3c4;--ink:#5b4636;--ink2:#8a7356;--line:#eadfc6;--shadow:#e0d0ad;--ac:#f0a64a;--acd:#c47e22;--acl:#fdefd9;
+  --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}
+body[data-area=keisan]{--ac:#f0a64a;--acd:#c47e22;--acl:#fdefd9}
+body[data-area=katachi]{--ac:#e88a8a;--acd:#c0606a;--acl:#fde8e8}
+body[data-area=kurabe]{--ac:#4fb8cf;--acd:#2f8ea5;--acl:#dcf2f6}
+body[data-area=shirabe]{--ac:#6fb06d;--acd:#4a8a48;--acl:#e4f3df}
+body[data-area=tower]{--ac:#a98fd6;--acd:#7d64ad;--acl:#efe8fa}
+body{font-family:var(--ui)}
+button{font-family:inherit}
+#learn,#tablet,#lres{background:var(--paper) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px}
+body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],body:has(#lres.on) [data-island=home]{display:none!important}
+/* 上の バー */
+.lpill,#lSkill{background:var(--ac);color:#fff;border:none;border-radius:999px;transform:rotate(-2deg);box-shadow:0 4px 0 var(--acd);font-weight:900;padding:6px 20px}
+#lSkill rt{color:#fff}
+.smallbtn{border:none;border-radius:999px;background:#fff;color:var(--ink2);box-shadow:0 5px 0 var(--shadow);font-weight:900}
+.smallbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.smallbtn.warn{background:#fbe0da;color:#b04030;box-shadow:0 5px 0 #e9b3a8}
+#lFuri[aria-pressed=true]{background:var(--acl);color:var(--acd)}
+.dot{width:22px;height:22px;border:3px solid var(--line);background:#fff}
+.dot.now{border:4px solid var(--ac);background:#fff;transform:scale(1.25)}
+.dot.done{background:var(--ac);border-color:var(--acd)}
+.dot.ng{background:#f6c3ba;border-color:#e39a8c}
+/* 問題の 紙 */
+.qcard{background:#fff;border:none;border-radius:32px;box-shadow:0 8px 0 rgba(120,90,60,.18)}
+.qcard.ok{background:#eaf7e4;border:none}
+.qcard.ng{background:#fdece7;border:none}
+/* ヒント・こたえは ぬしの ふきだし */
+.hintbox{background:#fff;border:none;border-radius:30px;box-shadow:0 6px 0 var(--line);position:relative}
+.hintbox::before{content:"";position:absolute;left:-16px;top:52px;border:16px solid transparent;border-right-color:#fff;border-left:0}
+#hintTitle{background:var(--ac);color:#fff;border-radius:999px;transform:rotate(-2deg);box-shadow:0 3px 0 var(--acd);font-weight:900;padding:4px 18px}
+#hintText{color:var(--ink)}
+/* ボタン（数字・えらぶ） */
+.num{border:none;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--shadow)}
+.num:active{transform:translateY(4px);box-shadow:0 2px 0 var(--shadow)}
+#pad .num.ok,.num.okk{background:var(--ac);color:#fff;box-shadow:0 6px 0 var(--acd)}
+#pad .num.ch.glow{box-shadow:0 6px 0 var(--shadow),0 0 0 6px #ffe28a}
+#lHint{border:none!important;border-radius:999px;background:#fff8d6;color:#8a5a00;box-shadow:0 5px 0 #e6c97a}#lHint:active{transform:translateY(3px);box-shadow:0 2px 0 #e6c97a}
+#qkBox{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-ink:var(--ink);--qk-font:var(--ui)}
+/* せきばん（ワールドの 画面） */
+#tablet{padding:12px}
+.tbcard{width:min(1180px,100%);height:100%;max-height:none;background:transparent;box-shadow:none;padding:4px 8px;color:var(--ink)}
+.tbcard .nzhead{gap:12px}
+#tbTitle{background:var(--ac);color:#fff;border-radius:999px;transform:rotate(-2deg);box-shadow:0 4px 0 var(--acd);font-weight:900;font-size:22px;padding:6px 22px}
+#tbList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr));gap:14px;align-items:start;counter-reset:wld}
+.tbw{border:none;border-radius:28px;background:#fff;box-shadow:0 6px 0 var(--shadow);padding:12px 14px;counter-increment:wld}
+.tbw .tn{color:var(--ink);align-items:center}
+.tbw .tn>span:first-child::before{content:counter(wld);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--acl);color:var(--acd);font-weight:900;margin-right:8px;font-size:18px;vertical-align:middle}
+.tbw[style] .tn>span:first-child::before{content:none}
+.tbw[style]{counter-increment:none}
+.tbw .tn small{color:var(--ink2)}
+.tbrow button{border:none;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 4px 0 var(--shadow);padding:6px 14px}
+.tbrow button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.tbrow button.lock{background:#f1ece2;color:#a39a88;box-shadow:0 4px 0 #ddd3c0}
+.tbrow button.boss{background:#fff1ea;color:#a0401c;box-shadow:0 4px 0 #efc2ae}
+.tbrow button.now{background:var(--ac);color:#fff;box-shadow:0 4px 0 var(--acd)}
+.tbrow button.now rt{color:#fff}
+/* けっか */
+.resitem{border:none;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--shadow)}
 </style>
 </head>
 <body>
@@ -390,7 +451,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.21.0</div>
+  <div id="proto">さんすう アイランド v0.22.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -420,7 +481,8 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div class="ltop">
     <div class="lpill" id="lSkill"></div>
     <div id="dots"></div>
-    <button class="smallbtn" id="lQuit" type="button">やめる</button>
+    <button class="smallbtn" id="lFuri" type="button" aria-pressed="false">ふりがな</button>
+    <button class="smallbtn" id="lQuit" type="button">✕ とじる</button>
   </div>
   <div class="lmain">
     <div class="qcard" id="qcard">
@@ -454,7 +516,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
 </div>
 <div id="tablet" class="lscreen">
   <div class="nzcard tbcard">
-    <div class="nzhead"><div id="tbTitle">たんげんの せきばん</div><button class="smallbtn" id="tbRoad" type="button">🗺 みちのり</button><button class="smallbtn" id="tbQuit" type="button">とじる</button></div>
+    <div class="nzhead"><div id="tbTitle">たんげんの せきばん</div><button class="smallbtn" id="tbRoad" type="button">🗺 みちのり</button><button class="smallbtn" id="tbQuit" type="button">✕ とじる</button></div>
     <div id="tbList"></div>
   </div>
 </div>
@@ -2479,8 +2541,9 @@ function digIn(d){if(!L||L.lock)return;{const cp=L.set&&L.set[L.i];if(cp&&cp.fin
 function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.skill].pad||[0,10];pad.dataset.k=(SKILLS[L.skill].pad||[0,10]).join('-');
   for(let v=lo;v<=hi;v++){const b=document.createElement('button');b.type='button';b.className='num';b.textContent=v;
     b.addEventListener('pointerdown',e=>{e.preventDefault();answer(v);});b.addEventListener('click',e=>{if(e.detail===0)answer(v);});pad.appendChild(b);}}
-const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?'done':i===L.i?'now':''}"></div>`).join('');};
-function qkMount(p){const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
+const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?((L.res[i]&&L.res[i].status==='self')?'done':'ng'):i===L.i?'now':''}"></div>`).join('');const fb2=$('#lFuri');if(fb2)fb2.setAttribute('aria-pressed',String(!!FURI));}; // できた＝エリアの 色、ヒントや こたえを 見た＝うすい 赤
+function setAreaColor(a){if(a&&AREAS[a])document.body.dataset.area=a;}
+function qkMount(p){if(L&&L.stone)setAreaColor(L.stone.area||(L.stone.world&&L.stone.world.area));const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
   L.qctl=QKIT.mountQuestion(box,p.qk,{furigana:'show',theme:'island',showHint:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
@@ -2553,7 +2616,8 @@ function learnKey(e){
 $('#lHint').addEventListener('click',e=>{if(!L||L.lock||L.stage>=3)return;L.stage++;showHint();});
 $('#lSpeak').addEventListener('click',()=>{if(L)speak(L.set[L.i].read);});
 let quitT=0;
-function quitArm(on){const b=$('#lQuit');b.classList.toggle('warn',on);b.textContent=on?'ほんとうに やめる？':'やめる';clearTimeout(quitT);if(on)quitT=setTimeout(()=>quitArm(false),3000);}
+function quitArm(on){const b=$('#lQuit');b.classList.toggle('warn',on);b.textContent=on?'ほんとうに とじる？':'✕ とじる';clearTimeout(quitT);if(on)quitT=setTimeout(()=>quitArm(false),3000);}
+$('#lFuri').addEventListener('click',()=>toggleFuri(true));
 $('#lQuit').addEventListener('click',()=>{if(!$('#lQuit').classList.contains('warn')){quitArm(true);return;}
   quitArm(false);if('speechSynthesis' in window)speechSynthesis.cancel();$('#learn').classList.remove('on');L=null;backToField([]);});
 function clearNeed(n){return S.clearRule==='all'?n:Math.min(n,4);}
@@ -2866,7 +2930,7 @@ function startById(id,n,hw){for(const a of AREA_ORDER)for(const w of worldsOf(a)
     const st=w.id===id?(w.stages.find(x=>stageState(x)==='open')||w.stages.find(x=>x.play&&stageState(x)!=='locked')||w.stages[0]):w.all.find(x=>x.id===id);
     if(st){if(st.boss)nushiTalk({stage:st});else{startLesson(st.play,st,n?{n:Math.min(20,n)}:{});if(L)L.hw=hw||null;}return true;}}
   return false;}
-function openTablet(a){const ws=worldsOf(a)||[],list=$('#tbList');list.innerHTML='';$('#tbRoad').innerHTML=`🗺 ${rubyHTML(roadName())}`;$('#tbTitle').textContent=`${plain(AREAS[a].name)}　たんげんの せきばん`;
+function openTablet(a){setAreaColor(a);const ws=worldsOf(a)||[],list=$('#tbList');list.innerHTML='';$('#tbRoad').innerHTML=`🗺 ${rubyHTML(roadName())}`;$('#tbTitle').textContent=`${plain(AREAS[a].name)}　たんげんの せきばん`;
   const ns=activeNotes().filter(n=>ws.some(w=>w.skill===n.skill)).slice(0,3);
   if(ns.length){const d=document.createElement('div');d.className='tbw';d.style.borderColor='#d9a020';d.style.background='#fff8e0';
     d.innerHTML='<div class="tn"><span>📒 チャレンジ ノート</span><small>日を あけて じぶんで できると「こえた！」</small></div>';
@@ -3277,7 +3341,8 @@ function updToggles(){
   setPlace();
 }
 function toggleTts(){S.tts=!S.tts;updToggles();if(!S.tts&&'speechSynthesis' in window)speechSynthesis.cancel();saveSoon();}
-function toggleFuri(){if(Island.connected)return;FURI=S.soloFuri=!FURI;updToggles();saveSoon();
+function toggleFuri(force){if(Island.connected&&!force)return;FURI=!FURI;if(!Island.connected)S.soloFuri=FURI; // もんだい画面の ボタンは、つないで いる ときも その場だけ きりかえる
+  {const b=$('#lFuri');if(b)b.setAttribute('aria-pressed',String(!!FURI));}updToggles();saveSoon();
   try{const p=L&&L.set&&L.set[L.i];if(p){$('#qText').innerHTML=kidHTML(p.html);document.querySelectorAll('#pad .num.ch').forEach((b,i)=>{if(p.choices&&p.choices[i])b.innerHTML=kidHTML(p.choices[i].label);});if(lastHint!=null)setHint(lastHint);}}catch(e){}}
 $('#tts').addEventListener('click',toggleTts);$('#setTts').addEventListener('click',toggleTts);
 $('#furi').addEventListener('click',toggleFuri);$('#setFuri').addEventListener('click',toggleFuri);
