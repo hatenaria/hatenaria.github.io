@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.29.0</div>
+  <div id="proto">さんすう アイランド v0.30.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2517,7 +2517,7 @@ function furiRule(k,bf,af){const pv=bf.replace(/\s+$/,'');
     case '水':return /^(えい|そう)/.test(af)?'すい':'みず';
     case '重':if(/^さ/.test(af))return 'おも';if(/^[なね]/.test(af))return 'かさ';return null;
     case '進':return /^[みむめもん]/.test(af)?'すす':null;
-    case '人':return 'ひと';
+    case '人':if(/(^|[^0-9])[12]$/.test(pv))return null;if(/([0-9]|なん|何)$/.test(pv))return 'にん';return 'ひと'; // 1人・2人（ひとり・ふたり）は つけない
     case '本':return 'ほん';
     case '時':return /^こく/.test(af)?'じ':null;
     case '空':return /^の/.test(af)?'から':/^らん/.test(af)?'くう':null;}
@@ -4769,7 +4769,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.29.0';
+const ISLAND_VERSION='0.30.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4910,9 +4910,124 @@ function toPaper(p){const r=RQ.build(p);if(!r)return null;const h=String(p.html)
   if(v.d===1){Object.assign(q,{kind:'number',answer:[String(v.n)]});return q;}
   const w=Math.floor(v.n/v.d),mx=!!r.ans.mixed;
   Object.assign(q,{kind:'number',form:'fraction',mixed:mx?true:'no',answer:[mx&&w?`${w} ${v.n-w*v.d}/${v.d}`:`${v.n}/${v.d}`]});return q;}
+/* ===== 図の ある 類題（14-12 の 2段階め。v0.30.0） =====
+   数を きめてから 図を かく（図の 大きさは 数に 合わせる。目もりは きりの よい 数）。答えと かいせつも その 数から。
+   ぼうグラフ・○の グラフ・折れ線グラフ・数直線・時計・面積の 図。紙でも アプリでも 使える quiz-kit の 形 */
+const FIGQ=(()=>{
+  const RN=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),PK=a=>a[RN(0,a.length-1)],SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=RN(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const INK='#333',GR='#bbb',FS='font-family="sans-serif"';
+  const svg=(w,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" ${FS}>${body}</svg>`;
+  const tx=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="13" fill="${INK}" ${o}>${s}</text>`;
+  const SETS=[['すきな くだもの',['りんご','みかん','いちご','ぶどう','バナナ']],['すきな あそび',['おにごっこ','ボール','なわとび','てつぼう','ぶらんこ']],['すきな どうぶつ',['いぬ','ねこ','うさぎ','パンダ','ぞう']],['すきな やさい',['トマト','きゅうり','にんじん','なす','キャベツ']]];
+  /* ---- ぼうグラフ（3年〜）と ○の グラフ（1・2年） ---- */
+  function barSvg(cats,vals,s,T,unit){const W=74+cats.length*68,y0=166,top=26,dy=(y0-top)/T;let b='';
+    for(let k=0;k<=T;k++){const y=y0-k*dy;b+=`<line x1="48" y1="${y}" x2="${W-8}" y2="${y}" stroke="${k%5===0?'#888':'#ccc'}" stroke-width="1"/>`;if(k%5===0)b+=tx(42,y+4,k*s,'text-anchor="end"');}
+    cats.forEach((c,i)=>{const x=66+i*68,h=vals[i]/s*dy;b+=`<rect x="${x}" y="${y0-h}" width="30" height="${h}" fill="${GR}" stroke="${INK}"/>`+tx(x+15,y0+17,c,'text-anchor="middle" font-size="12"');});
+    return svg(W,y0+26,tx(6,16,`（${unit}）`)+`<line x1="48" y1="${top-8}" x2="48" y2="${y0}" stroke="${INK}" stroke-width="1.5"/><line x1="48" y1="${y0}" x2="${W-8}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+b);}
+  function maruSvg(cats,vals){const W=cats.length*58+10,H=Math.max(...vals)*24+50,y0=H-28;let b='';
+    cats.forEach((c,i)=>{const x=34+i*58;for(let k=0;k<vals[i];k++)b+=`<circle cx="${x}" cy="${y0-12-k*24}" r="9" fill="none" stroke="${INK}" stroke-width="1.6"/>`;b+=tx(x,y0+18,c,'text-anchor="middle" font-size="12"');});
+    return svg(W,H,`<line x1="4" y1="${y0}" x2="${W-4}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+b);}
+  function bar(g,type){const [title,all]=PK(SETS),n=g<=2?4:5,cats=SH(all).slice(0,n),unit='人';
+    if(g<=2){const vals=[];while(vals.length<n){const v=RN(1,8);if(!vals.includes(v)||vals.length>=6)vals.push(v);}
+      const media={html:maruSvg(cats,vals)};
+      if(type==='diff'){let i,j;do{i=RN(0,n-1);j=RN(0,n-1);}while(i===j||vals[i]===vals[j]);if(vals[i]<vals[j])[i,j]=[j,i];
+        return {key:`mr.${vals.join('')}.d${i}${j}`,prompt:`${title}を しらべて、○の グラフに しました。「${cats[i]}」は「${cats[j]}」より なん人 おおいですか。`,media,answer:vals[i]-vals[j],unit:'人',explain:`○を かぞえると、${cats[i]}は ${vals[i]}人、${cats[j]}は ${vals[j]}人。${vals[i]}－${vals[j]}＝${vals[i]-vals[j]}で、${vals[i]-vals[j]}人 おおい。`};}
+      const i=RN(0,n-1);return {key:`mr.${vals.join('')}.r${i}`,prompt:`${title}を しらべて、○の グラフに しました。「${cats[i]}」は なん人ですか。`,media,answer:vals[i],unit:'人',explain:`「${cats[i]}」の ○を 下から じゅんに かぞえると ${vals[i]}こ。だから ${vals[i]}人。`};}
+    const s=g===3?PK([1,2,5]):PK([2,5,10]),T=s===1?10:PK([10,15]),vals=[];while(vals.length<n){const v=s*RN(1,T);if(!vals.includes(v))vals.push(v);}
+    const media={html:barSvg(cats,vals,s,T,unit)},why=`0から ${5*s}までが 5目もりなので、1目もりは ${s}人。`;
+    if(type==='scale')return {key:`br.${s}.${vals.join('_')}.s`,prompt:`${title}を しらべた ぼうグラフです。たての じくの 1目もりは なん人ですか。`,media,answer:s,unit:'人',explain:`${why}`};
+    if(type==='diff'){let i,j;do{i=RN(0,n-1);j=RN(0,n-1);}while(i===j);if(vals[i]<vals[j])[i,j]=[j,i];
+      return {key:`br.${s}.${vals.join('_')}.d${i}${j}`,prompt:`${title}を しらべた ぼうグラフです。「${cats[i]}」は「${cats[j]}」より なん人 多いですか。`,media,answer:vals[i]-vals[j],unit:'人',
+        explain:`${why}${cats[i]}は ${vals[i]/s}目もりで ${vals[i]}人、${cats[j]}は ${vals[j]/s}目もりで ${vals[j]}人。${vals[i]}－${vals[j]}＝${vals[i]-vals[j]}。`};}
+    const i=RN(0,n-1);return {key:`br.${s}.${vals.join('_')}.r${i}`,prompt:`${title}を しらべた ぼうグラフです。「${cats[i]}」は なん人ですか。`,media,answer:vals[i],unit:'人',explain:`${why}「${cats[i]}」の ぼうは ${vals[i]/s}目もりなので、${vals[i]/s}×${s}＝${vals[i]}人。`};}
+  /* ---- 折れ線グラフ（4年）：1日の 気温 ---- */
+  const HRS=[9,10,11,12,1,2,3],HL=h=>`${h}時`;
+  function lineSvg(vals,s,T){const W=360,y0=176,top=22,dy=(y0-top)/T,X=i=>62+i*44;let b='';
+    for(let k=0;k<=T;k++){const y=y0-k*dy;b+=`<line x1="50" y1="${y}" x2="${W-10}" y2="${y}" stroke="${k%5===0?'#888':'#ddd'}"/>`;if(k%5===0)b+=tx(44,y+4,k*s,'text-anchor="end"');}
+    HRS.forEach((h,i)=>{b+=`<line x1="${X(i)}" y1="${top}" x2="${X(i)}" y2="${y0}" stroke="#eee"/>`+tx(X(i),y0+17,HL(h),'text-anchor="middle" font-size="12"');});
+    b+=`<polyline points="${vals.map((v,i)=>`${X(i)},${y0-v/s*dy}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="2"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${y0-v/s*dy}" r="3.2" fill="${INK}"/>`).join('');
+    return svg(W,y0+40,tx(8,16,'（度）')+tx(W-10,y0+34,'（時）','text-anchor="end" font-size="12"')+`<line x1="50" y1="${top-6}" x2="50" y2="${y0}" stroke="${INK}" stroke-width="1.5"/><line x1="50" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+b);}
+  function line(g,type){const s=PK([1,2]),T=s===1?25:15,vals=[];let v=s*RN(Math.ceil(10/s),Math.floor(16/s));
+    for(let i=0;i<7;i++){vals.push(v);const d=i<4?s*RN(0,3):-s*RN(0,2);v=Math.max(s*2,Math.min(s*T,v+d));}
+    const media={html:lineSvg(vals,s,T)},why=`0から ${5*s}度までが 5目もりなので、1目もりは ${s}度。`;
+    if(type==='scale')return {key:`ln.${s}.${vals.join('_')}.s`,prompt:'気温の 折れ線グラフです。たての じくの 1目もりは なん度ですか。',media,answer:s,unit:'度',explain:why};
+    if(type==='rise'){let i,j,t=0;do{i=RN(0,3);j=RN(i+1,Math.min(6,i+3));t++;}while(vals[j]<=vals[i]&&t<40);if(vals[j]<=vals[i]){i=0;j=vals.indexOf(Math.max(...vals));if(j===0)return line(g,'read');}
+      return {key:`ln.${s}.${vals.join('_')}.u${i}${j}`,prompt:`気温の 折れ線グラフです。${HL(HRS[i])}から ${HL(HRS[j])}までに 気温は なん度 上がりましたか。`,media,answer:vals[j]-vals[i],unit:'度',
+        explain:`${why}${HL(HRS[i])}は ${vals[i]}度、${HL(HRS[j])}は ${vals[j]}度。${vals[j]}－${vals[i]}＝${vals[j]-vals[i]}で、${vals[j]-vals[i]}度 上がった。`};}
+    const i=RN(0,6);return {key:`ln.${s}.${vals.join('_')}.r${i}`,prompt:`気温の 折れ線グラフです。${HL(HRS[i])}の 気温は なん度ですか。`,media,answer:vals[i],unit:'度',explain:`${why}${HL(HRS[i])}の 点は ${vals[i]/s}目もりの ところなので ${vals[i]}度。`};}
+  /* ---- 数直線（1〜4年） ---- */
+  const NLV={1:[[10,10]],2:[[100,10],[1000,10]],3:[[10000,10],[1,10]],4:[[0.1,10],[1,10]]};
+  const decOf=x=>{const s=String(+x.toFixed(6));return s.includes('.')?s.split('.')[1].length:0;};
+  function nlSvg(lo,M,sub,dec,pos){const W=380,x0=20,seg=110,px=seg/sub;let b=`<line x1="${x0-8}" y1="40" x2="${x0+3*seg+10}" y2="40" stroke="${INK}" stroke-width="1.5"/>`;
+    for(let k=0;k<=3*sub;k++){const x=x0+k*px,big=k%sub===0,mid=!big&&sub===10&&k%5===0;b+=`<line x1="${x}" y1="${big?28:mid?32:35}" x2="${x}" y2="40" stroke="${INK}" stroke-width="${big?1.6:1}"/>`;
+      if(big)b+=tx(x,58,fmt(lo+k/sub*M,dec),'text-anchor="middle"');}
+    const xa=x0+pos*px;b+=`<path d="M${xa} 24 l-5 -9 h10 z" fill="${INK}"/>`+tx(xa,12,'あ','text-anchor="middle" font-weight="bold"');return svg(W,66,b);}
+  const fmt=(v,d)=>{const s=Number(v).toFixed(d);return d?s.replace(/0+$/,'').replace(/\.$/,''):s;};
+  function nl(g,type){const [M,sub]=type?[+type,10]:PK(NLV[Math.min(4,Math.max(1,g))]);const u=+(M/sub).toFixed(6),dec=decOf(M),uDec=decOf(u);
+    let lo;if(M>=1){const maxLo=g===1?9:g===2?(M===100?6:6):g===3?(M===10000?9:4):5;lo=M*RN(0,maxLo);}else lo=+(RN(10,59)/10).toFixed(1);
+    let pos;do{pos=RN(1,3*sub-1);}while(pos%sub===0);const val=+(lo+pos*u).toFixed(uDec),base=+(lo+Math.floor(pos/sub)*M).toFixed(dec),j=pos%sub;
+    const nm=uDec?'小数':'数';
+    return {key:`nl.${lo}.${M}.${pos}`,prompt:g===1?'かずのせんの あの めもりは いくつですか。':`数直線の あの 目もりが あらわす ${nm}は いくつですか。`,media:{html:nlSvg(lo,M,sub,dec,pos)},answer:fmt(val,uDec),
+      explain:g===1?`10の あいだが 10こに わかれて いるので、1めもりは 1。あは ${base}から ${j}めもり みぎなので ${fmt(val,uDec)}。`:`${fmt(base,dec)}と ${fmt(base+M,dec)}の 間が ${sub}目もりに 分かれて いるので、1目もりは ${fmt(u,uDec)}。あは ${fmt(base,dec)}から ${j}目もり 右なので ${fmt(val,uDec)}。`};}
+  /* ---- 時計（1〜3年） ---- */
+  function clockSvg(h,m,lab){const c=70,r=60;let b=`<circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    for(let k=0;k<60;k++){const a=k/60*2*Math.PI,l=k%5?4:8;b+=`<line x1="${c+Math.sin(a)*(r-l)}" y1="${c-Math.cos(a)*(r-l)}" x2="${c+Math.sin(a)*r}" y2="${c-Math.cos(a)*r}" stroke="${INK}" stroke-width="${k%5?0.8:1.6}"/>`;}
+    for(let k=1;k<=12;k++){const a=k/12*2*Math.PI;b+=tx(c+Math.sin(a)*(r-18),c-Math.cos(a)*(r-18)+5,k,'text-anchor="middle" font-size="13" font-weight="bold"');}
+    const ha=((h%12)+m/60)/12*2*Math.PI,ma=m/60*2*Math.PI;b+=`<line x1="${c}" y1="${c}" x2="${c+Math.sin(ha)*r*0.5}" y2="${c-Math.cos(ha)*r*0.5}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${c+Math.sin(ma)*r*0.82}" y2="${c-Math.cos(ma)*r*0.82}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="3.5" fill="${INK}"/>`;
+    return svg(140,lab?160:140,b+(lab?tx(c,156,lab,'text-anchor="middle"'):'')).replace(/width="140" height="(\d+)"/,(m,h)=>`width="112" height="${Math.round(h*0.8)}"`);}
+  function clock(g,type){const J=g===1?'じ':'時',F=g===1?'ふん':'分';
+    if(type==='read'||g===1){const h=RN(1,12),m=g===1?5*RN(1,11):RN(1,59),k=Math.floor(m/5),r1=m%5;
+      return {key:`ck.${h}.${m}`,kind:'fill',prompt:g===1?'とけいは なんじ なんぷんですか。':'時計は なん時 なん分ですか。',media:{html:clockSvg(h,m)},text:`[[0]]${J} [[1]]${F}`,blanks:[{answer:String(h),small:true},{answer:String(m),small:true}],
+        explain:g===1?`みじかい はりは ${h}と ${h%12+1}の あいだなので ${h}じ。ながい はりは ${k===0?12:k}を さして いるので ${m}ふん。`:`${g<=2?'みじかい':'短い'} はりは ${h}と ${h%12+1}の 間なので ${h}時。${g<=2?'ながい':'長い'} はりは ${r1?`${k===0?'12':k}から ${r1}目もり 先なので、${k*5}＋${r1}＝${m}分`:`${k===0?'12':k}を さして いるので ${m}分`}。`};}
+    const h=RN(7,10),m=5*RN(1,11);
+    if(type==='elapsed'){const d=5*RN(2,11);const e=h*60+m+d,h2=Math.floor(e/60),m2=e%60;
+      return {key:`ck.${h}.${m}.e${d}`,prompt:`${h}時${m}分から ${h2}時${m2}分まで なん分ですか。`,media:{html:`<div style="display:flex;gap:16px">${clockSvg(h,m,'はじめ')}${clockSvg(h2,m2,'おわり')}</div>`},answer:d,unit:'分',
+        explain:h2>h&&m2>0?`${h}時${m}分から ${h+1}時までが ${60-m}分、${h+1}時から ${h2}時${m2}分までが ${m2}分。あわせて ${60-m}＋${m2}＝${d}分。`:`長い はりが ${m}分から ${m2===0?60:m2}分の ところまで すすむので、${m2===0?60:m2}－${m}＝${d}分。`};}
+    const d=5*RN(2,11),sg=type==='before'?-1:1,e=h*60+m+sg*d,h2=Math.floor(e/60),m2=e%60;
+    return {key:`ck.${h}.${m}.${sg>0?'a':'b'}${d}`,kind:'fill',prompt:`${h}時${m}分の ${d}分${sg>0?'後':'前'}の 時こくは なん時 なん分ですか。`,media:{html:clockSvg(h,m)},text:`[[0]]時 [[1]]分`,blanks:[{answer:String(h2),small:true},{answer:String(m2),small:true}],
+      explain:sg>0?(m+d>=60?`${h}時${m}分から ${60-m}分で ${h+1}時。のこりは ${d}－${60-m}＝${d-60+m}分なので、${h2}時${m2}分。`:`${m}＋${d}＝${m2}で、${h2}時${m2}分。`)
+        :(m-d<0?`${h}時${m}分から ${m}分 前が ${h}時。のこりは ${d}－${m}＝${d-m}分 前なので、${h2}時${m2}分。`:`${m}－${d}＝${m2}で、${h2}時${m2}分。`)};}
+  /* ---- 面積（4〜6年）：図の 大きさは 長さに 合わせる ---- */
+  const lab=(x,y,s,o='')=>tx(x,y,s,o+' font-size="13" font-weight="bold"');
+  function area(g,type){const K=14;
+    if(type==='rect'||type==='sq'){const a=type==='sq'?RN(3,12):RN(3,11),b=type==='sq'?a:RN(3,15);if(type!=='sq'&&a===b)return area(g,type);const W=b*K,H=a*K;
+      return {key:`ar.${type}.${a}.${b}`,prompt:type==='sq'?'正方形の 面積は なんcm²ですか。':'長方形の 面積は なんcm²ですか。',media:{html:svg(W+90,H+40,`<rect x="40" y="10" width="${W}" height="${H}" fill="#eee" stroke="${INK}" stroke-width="1.6"/>`+lab(34,10+H/2+4,`${a}cm`,'text-anchor="end"')+lab(40+W/2,H+30,`${b}cm`,'text-anchor="middle"'))},
+        answer:a*b,unit:'cm²',paperSpace:12,explain:type==='sq'?`正方形の 面積＝1辺×1辺。${a}×${a}＝${a*a}。`:`長方形の 面積＝たて×よこ。${a}×${b}＝${a*b}。`};}
+    if(type==='para'||type==='tri'){let b=RN(4,14),h=RN(3,10);if(type==='tri'&&(b*h)%2)b++;const off=type==='tri'?RN(1,b-2):RN(2,4),W=b*K,H=h*K,sx=40,sy=10;
+      const pts=type==='para'?`${sx+off*K},${sy} ${sx+off*K+W},${sy} ${sx+W},${sy+H} ${sx},${sy+H}`:`${sx+off*K},${sy} ${sx+W},${sy+H} ${sx},${sy+H}`;
+      return {key:`ar.${type}.${b}.${h}.${off}`,prompt:type==='para'?'平行四辺形の 面積は なんcm²ですか。':'三角形の 面積は なんcm²ですか。',
+        media:{html:svg(W+off*K+80,H+40,`<polygon points="${pts}" fill="#eee" stroke="${INK}" stroke-width="1.6"/><line x1="${sx+off*K}" y1="${sy}" x2="${sx+off*K}" y2="${sy+H}" stroke="${INK}" stroke-dasharray="4 3"/><path d="M${sx+off*K} ${sy+H-8} h8 v8" fill="none" stroke="${INK}"/>`+(off*K>44?lab(sx+off*K-5,sy+H*0.62,`${h}cm`,'text-anchor="end"'):lab(sx+off*K+5,sy+H*0.62,`${h}cm`))+lab(sx+W/2,sy+H+20,`${b}cm`,'text-anchor="middle"'))},
+        answer:type==='para'?b*h:b*h/2,unit:'cm²',paperSpace:12,explain:type==='para'?`平行四辺形の 面積＝底辺×高さ。${b}×${h}＝${b*h}。`:`三角形の 面積＝底辺×高さ÷2。${b}×${h}÷2＝${b*h/2}。`};}
+    if(type==='trap'){let a=RN(3,8),b=a+RN(2,6),h=RN(3,8);if(((a+b)*h)%2)h++;const W=b*K,H=h*K,sx=30,sy=10,o=RN(0,(b-a)*K);
+      return {key:`ar.trap.${a}.${b}.${h}`,prompt:'台形の 面積は なんcm²ですか。',media:{html:svg(W+80,H+44,`<polygon points="${sx+o},${sy} ${sx+o+a*K},${sy} ${sx+W},${sy+H} ${sx},${sy+H}" fill="#eee" stroke="${INK}" stroke-width="1.6"/><line x1="${sx+o+a*K}" y1="${sy}" x2="${sx+o+a*K}" y2="${sy+H}" stroke="${INK}" stroke-dasharray="4 3"/>`+lab(sx+o+a*K/2,sy-1+12,`${a}cm`,'text-anchor="middle"')+lab(sx+o+a*K+6,sy+H/2+4,`${h}cm`)+lab(sx+W/2,sy+H+20,`${b}cm`,'text-anchor="middle"'))},
+        answer:(a+b)*h/2,unit:'cm²',paperSpace:12,explain:`台形の 面積＝（上底＋下底）×高さ÷2。（${a}＋${b}）×${h}÷2＝${(a+b)*h/2}。`};}
+    if(type==='circle'||type==='half'){const r=RN(2,10),R=Math.min(84,r*12),c=R+20,full=r*r*3.14,A=+(type==='half'?full/2:full).toFixed(2);
+      const shape=type==='half'?`<path d="M${c-R} ${c} A${R} ${R} 0 0 1 ${c+R} ${c} Z" fill="#eee" stroke="${INK}" stroke-width="1.6"/>`:`<circle cx="${c}" cy="${c}" r="${R}" fill="#eee" stroke="${INK}" stroke-width="1.6"/>`;
+      return {key:`ar.${type}.${r}`,prompt:`${type==='half'?'半円':'円'}の 面積は なんcm²ですか。（円周率は 3.14）`,media:{html:svg(2*c,type==='half'?c+10:2*c,shape+`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="2.5" fill="${INK}"/>`+lab(c+R/2,c-6,`${r}cm`,'text-anchor="middle"'))},
+        answer:String(A),unit:'cm²',paperSpace:15,explain:type==='half'?`半円の 面積＝半径×半径×3.14÷2。${r}×${r}×3.14÷2＝${A}。`:`円の 面積＝半径×半径×3.14。${r}×${r}×3.14＝${A}。`};}
+    return null;}
+  const GEN={bar,line,nl,clock,area};
+  return {GEN,make:(gen,g,type)=>{const f=GEN[gen];return f?f(g,type):null;}};
+})();
+/* 苦手の 技能 → 図の 類題（技能:タグ）。when が あれば その タグの ときだけ */
+const FIG_MAP={
+  count:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},count2:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},
+  g19_2_1:{gen:'bar',g:2,t:{'kd.c4':'diff'},d:'read'},g19_3_5:{gen:'bar',g:3,t:{'kd.c3':'diff','kd.c5':'scale'},d:'read'},g19_3_18:{gen:'bar',g:3,t:{},d:'diff'},
+  g19_4_2:{gen:'line',g:4,t:{'kd.c2':'rise','kd.c3':'rise','kd.c4':'rise','kd.c6':'scale'},d:'read'},
+  clock:{gen:'clock',g:1,d:'read'},clock2:{gen:'clock',g:1,d:'read'},
+  g19_2_2:{gen:'clock',g:2,t:{'kd.c2':'elapsed','kd.c3':'elapsed'},d:'read'},g19_2_16:{gen:'clock',g:2,t:{'kd.c1':'after','kd.c2':'before'},d:'elapsed'},
+  g19_3_2:{gen:'clock',g:3,t:{'kd.c1':'after','kd.c3':'before'},d:'elapsed'},
+  g19_4_14:{gen:'area',g:4,t:{'kd.c3':'sq'},d:'rect'},g19_5_14:{gen:'area',g:5,t:{'kd.c1':'para','kd.c4':'trap'},d:'tri'},g19_6_9:{gen:'area',g:6,t:{'kd.c3':'half'},d:'circle'},
+  num100:{gen:'nl',g:1,only:'kd.nl',d:'10'},g2n:{gen:'nl',g:2,only:'kd.nl',d:'100'},g2m:{gen:'nl',g:2,only:'kd.nl',d:'1000'},g3b:{gen:'nl',g:3,only:'kd.nl',d:'10000'},g3dc:{gen:'nl',g:3,only:'kd.nl',d:'1'},g4sd:{gen:'nl',g:4,only:'kd.nl',d:'0.1'}};
+/* 図の 類題 → quiz-kit の 形（ことばは その 学年の 漢字に） */
+function figToQK(q,skill){const T=t=>qkT(t,GRADE),o={id:`${skill}/${q.key}`,no:`${skillNo(skill)}（${noTag(q.key)}）`,kind:q.kind||'number',prompt:T(q.prompt),media:q.media,explain:T(q.explain)};
+  if(o.kind==='fill'){o.text=T(q.text);o.blanks=q.blanks;}else{o.answer=[String(q.answer)];if(q.unit)o.unit=q.unit==='人'?'人':T(q.unit);}
+  if(q.paperSpace)o.paperSpace=q.paperSpace;return o;}
 /* similar('技能:タグ', n)：その 苦手の 類題（数を かえた 問題）を n こ。quiz-kit の 形 */
 function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
   if(!SKILLS[skill])return [];const used=new Set(),out=[];
+  const fm=FIG_MAP[skill];if(fm&&(!fm.only||fm.only===tg)){const type=(fm.t&&fm.t[tg])||fm.d;
+    for(let t=0;out.length<n&&t<n*6;t++){const q=FIGQ.make(fm.gen,fm.g,type);if(!q||used.has(q.key))continue;used.add(q.key);out.push(figToQK(q,skill));}return out;}
   for(let t=0;out.length<n&&t<n*8;t++){const p=pickForTag(skill,tg,used);if(!p)break;used.add(p.key);const q=toPaper({...p,skill});if(q)out.push(q);}
   return out;}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
@@ -4920,11 +5035,11 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.2.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
   const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
   for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
-  if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（けいさんから じゅんびちゅう）');return;}
+  if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（じゅんびちゅう）');return;}
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
-window.__sq={bugInfo,Island,RQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+window.__sq={bugInfo,Island,RQ,FIGQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
