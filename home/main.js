@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.28.0';
-import * as books from '../common/books.js?v=0.28.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.28.0';
-import * as classroom from '../common/classroom.js?v=0.28.0';
-import { showPicker } from '../common/book-picker.js?v=0.28.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.28.0';
+import * as store from '../common/store.js?v=0.29.0';
+import * as books from '../common/books.js?v=0.29.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.29.0';
+import * as classroom from '../common/classroom.js?v=0.29.0';
+import { showPicker } from '../common/book-picker.js?v=0.29.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.29.0';
 
-export const HOME_VERSION = '0.28.0';
+export const HOME_VERSION = '0.29.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -530,6 +530,11 @@ function openModal(build) {
   box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
   layer.append(box); layer.classList.add('show');
   build(box);
+  // 0.29.0：右上に いつも「✕ とじる」（Esc と 同じ。14-7）。小窓が data-noclose を つけたら 出さない
+  if (!box.dataset.noclose && !box.querySelector('.mclose')) {
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'mclose'; x.textContent = '✕ とじる'; x.setAttribute('aria-label', 'とじる');
+    x.addEventListener('click', () => closeModal()); box.prepend(x);
+  }
   modalOpenedAt = performance.now();
   // はじめに選ばれているボタン（data-default があればそれ、なければ最後のボタン）
   requestAnimationFrame(() => focusButton(box.querySelector('[data-default]:not([disabled])') || buttonsIn(box).pop()));
@@ -1463,7 +1468,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.28.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.28.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.28.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.28.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.28.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.29.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.29.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.29.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.29.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.29.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2614,7 +2619,7 @@ function playGp(g, practice) {
   closeModal();
   let score = 0, ans = '', q = null, left = 60, timer = 0, phase = 'count', keyFn = null;
   openModal((m) => {
-    m.classList.add('gp-play');
+    m.classList.add('gp-play'); m.dataset.noclose = '1'; // あそんでいる あいだは ✕ を 出さない（Esc も きかない）
     const count = h('div', { class: 'gp-count' }, '3');
     m.append(h('h2', {}, practice ? '✏️ れんしゅう' : `🏆 ${g.name}`), count);
     m._key = (e) => e.key !== 'Escape' || phase === 'play'; // あそんでいる あいだは Esc でも とじない
@@ -3037,7 +3042,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.28.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.29.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
