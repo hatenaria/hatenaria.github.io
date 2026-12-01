@@ -10,7 +10,7 @@
 
 import { rich, answerText } from './quiz-kit.js?v=0.31.1';
 
-export const PRINT_KIT_VERSION = '0.2.0';
+export const PRINT_KIT_VERSION = '0.3.0'; // 0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
@@ -37,7 +37,8 @@ const CSS = `
 .pk-head .pk-f span.s{min-width:12mm}
 .pk-ans .pk-head{border-color:#c0392b}.pk-ans .pk-head h1{color:#c0392b}
 .pk-foot{position:absolute;left:0;right:0;bottom:4mm;text-align:center;font-size:9pt;color:#888}
-.pk-qs{flex:1;min-height:0;overflow:hidden}
+.pk-qs{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start}
+.pk-yoko .pk-q{width:100%;box-sizing:border-box}.pk-yoko .pk-q.c2{width:50%;padding-right:4mm}.pk-yoko .pk-q.c3{width:33.33%;padding-right:3mm}
 .pk-q{break-inside:avoid;margin:0 0 5mm;font-size:12.5pt}
 .pk-q .pk-p{display:flex;gap:6px}.pk-q .pk-n{font-weight:700;flex:none;min-width:8mm}
 .pk-q .pk-no{font-size:8pt;color:#999;margin-left:6px;white-space:nowrap}
@@ -50,7 +51,9 @@ const CSS = `
 .pk-lines{border-bottom:1px dashed #999;height:9mm}
 .pk-page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .pk-space{margin:1.5mm 0 0;border:1px solid #ccc;border-radius:1mm}
-.pk-space.g{background-image:linear-gradient(#d6dde3 1px,transparent 1px),linear-gradient(90deg,#d6dde3 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px}
+.pk-space.g{border:1px solid #9fb0bd;border-radius:0;box-sizing:border-box;background-color:#fff;
+  background-image:linear-gradient(#9fb0bd .3mm,transparent .3mm),linear-gradient(90deg,#9fb0bd .3mm,transparent .3mm),linear-gradient(#dfe5ea .2mm,transparent .2mm),linear-gradient(90deg,#dfe5ea .2mm,transparent .2mm);
+  background-size:10mm 10mm,10mm 10mm,5mm 5mm,5mm 5mm;background-position:-.15mm -.15mm}
 .pk-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 1mm}
 .pk-fr .pk-box{min-width:12mm;height:8mm;margin:0}.pk-fl{display:block;width:15mm;border-top:1.5px solid #333;margin:1mm 0}
 .pk-fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .5mm}.pk-fa i{font-style:normal;border-top:1.3px solid currentColor;padding-top:.3mm;min-width:1.2em;text-align:center}
@@ -62,13 +65,13 @@ const CSS = `
 .pk-ex b{color:#c0392b}
 .pk-score{float:right;font-size:11pt;border:1.5px solid #333;border-radius:2mm;padding:1mm 4mm}
 /* たて書き（漢字テスト） */
-.pk-tate .pk-qs{writing-mode:vertical-rl}
+.pk-tate .pk-qs{writing-mode:vertical-rl;display:block}
 .pk-tate .pk-q{font-size:20pt;margin:0;padding:3mm 2.5mm;border-left:1px dotted #bbb;line-height:2.6;box-sizing:border-box}
 .pk-tate .pk-n{font-size:11pt;font-weight:700;text-combine-upright:all;display:inline-block;margin-bottom:3mm}
 .pk-tate ruby{ruby-position:over}
-.pk-tate .pk-k{text-decoration:underline;text-underline-position:left;text-decoration-thickness:1.5px}
-.pk-tate rt.pk-blank{font-size:14pt;border:1.3px solid #333;letter-spacing:.2em;color:transparent;padding:0 .5mm}
-.pk-tate .pk-sq{display:inline-block;border:1.5px solid #333;width:1.5em;height:1.5em;margin:.08em 0;box-sizing:border-box;line-height:1.45;text-align:center;vertical-align:middle}
+.pk-tate .pk-k{text-decoration:underline;text-underline-position:right;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.pk-tate rt.pk-blank{font-size:calc(var(--pk-masu,13mm) * .62);line-height:1.2;margin-left:2.5mm;border:1.3px solid #333;letter-spacing:.2em;color:transparent;padding:0 .5mm}
+.pk-tate .pk-sq{display:inline-block;border:1.5px solid #333;width:var(--pk-masu,13mm);height:var(--pk-masu,13mm);margin:.6mm 0;box-sizing:border-box;font-size:calc(var(--pk-masu,13mm) * .72);line-height:calc(var(--pk-masu,13mm) - 1mm);text-align:center;vertical-align:middle}
 .pk-tate rt{font-size:10pt}
 .pk-tate .pk-ans rt.pk-blank,.pk-ans .pk-tate rt.pk-blank{color:#c0392b;border-color:#c0392b}
 .pk-tate .pk-ans .pk-sq{color:#c0392b;border-color:#c0392b}
@@ -130,6 +133,7 @@ function bodyHtml(q) {
       b = `<div class="pk-opts">${q.items.map((x, i) => `<span>${KANA[i]}　${optText(x)}</span>`).join('')}</div>` +
         `<table class="pk-tbl"><tr>${q.groups.map((g) => `<th>${rich(g)}</th>`).join('')}</tr><tr>${q.groups.map(() => '<td style="height:12mm;min-width:40mm"></td>').join('')}</tr></table>`; break;
     case 'number':
+      if (q.paperInline) break; // 0.3.0：答えらんは 問いの 文の よこ（inlineBox）
       if (q.form === 'remainder') b = '<span class="pk-box"></span> あまり <span class="pk-box"></span>';
       else if (q.form === 'fraction') b = fracBox(q.mixed !== 'no') + (q.unit ? ' ' + rich(q.unit) : '');
       else b = `<span class="pk-box"></span>${q.unit ? ' ' + rich(q.unit) : ''}`;
@@ -148,8 +152,20 @@ function bodyHtml(q) {
     default: b = '';
   }
   // ひっ算などを 書く 空き（paperSpace：mm。paperGrid：true で 5mm の 方眼）
-  const sp = Number(q.paperSpace) > 0 ? `<div class="pk-space${q.paperGrid ? ' g' : ''}" style="height:${Math.min(150, Number(q.paperSpace))}mm"></div>` : '';
+  // 方眼は 1cm（5mm ごとに うすい 線）。大きさは 1cm の 倍数に そろえる。よこはばは ならべる 数で きまる
+  let sp = '';
+  if (Number(q.paperSpace) > 0) {
+    const hmm = Math.min(150, Number(q.paperSpace)), cols = Number(q.paperCols) || 1;
+    sp = q.paperGrid ? `<div class="pk-space g" style="height:${Math.ceil(hmm / 10)}cm;width:${cols === 3 ? 4 : cols === 2 ? 7 : 15}cm"></div>` : `<div class="pk-space" style="height:${hmm}mm"></div>`;
+  }
   return (how ? `<div class="pk-say">${how}</div>` : '') + b + sp;
+}
+/** number の 答えらん（paperInline の ときは 問いの 文の よこに 出す） */
+function numBox(q) {
+  const u = q.unit ? ' ' + rich(q.unit) : '';
+  if (q.form === 'remainder') return '<span class="pk-box"></span> あまり <span class="pk-box"></span>';
+  if (q.form === 'fraction') return fracBox(q.mixed !== 'no') + u;
+  return '<span class="pk-box"></span>' + u;
 }
 /** 分数の 答えらん（分子の □、線、分母の □。whole で 帯分数の 整数の □ も） */
 function fracBox(whole) {
@@ -216,7 +232,9 @@ function head(o, ans, total) {
 }
 function qHtml(o, q, n) {
   if (o.layout === 'tate') return `<div class="pk-q"><span class="pk-n">${n}</span>${kanjiHtml(q, false)}</div>`;
-  return `<div class="pk-q"><div class="pk-p"><span class="pk-n">(${n})</span><div>${rich(q.paperPrompt || q.prompt || '')}${q.no ? `<span class="pk-no">${esc(q.no)}</span>` : ''}</div></div><div class="pk-body">${mediaHtml(q)}${bodyHtml(q)}</div></div>`;
+  const inl = q.paperInline && q.kind === 'number' ? ' ' + numBox(q) : '';
+  const cl = Number(q.paperCols) === 2 ? ' c2' : Number(q.paperCols) === 3 ? ' c3' : '';
+  return `<div class="pk-q${cl}"><div class="pk-p"><span class="pk-n">(${n})</span><div>${rich(q.paperPrompt || q.prompt || '')}${inl}${q.no ? `<span class="pk-no">${esc(q.no)}</span>` : ''}</div></div><div class="pk-body">${mediaHtml(q)}${bodyHtml(q)}</div></div>`;
 }
 function aHtml(o, q, n) {
   if (o.layout === 'tate') return `<div class="pk-q"><span class="pk-n">${n}</span>${kanjiHtml(q, true)}</div>`;
@@ -246,14 +264,17 @@ function fill(box, o, blocks, ans, total) {
 
 /**
  * プリントの 画面を ひらく（「🖨 いんさつ する」で 印刷）。
- * @param o { title, sub?, questions, layout?:'yoko'|'tate', answers?:'page'|'none', name?:false, perPage?, onClose? }
+ * @param o { title, sub?, questions, layout?:'yoko'|'tate', answers?:'page'|'none', name?:false, perPage?, masu?:mm, sections?:[{ sub, questions }], onClose? }
  * @returns { skipped, close() }
  */
 export function openPrint(o = {}) {
   injectCss();
-  const all = list(o.questions), qs = all.filter(printable), skipped = all.length - qs.length;
+  // 0.3.0：sections で 1回に 何まいかの プリント（例：読みの 紙と 書きの 紙）。番号・点・ページは プリントごと
+  const secs = (o.sections ? list(o.sections) : [{ sub: o.sub, questions: o.questions }]).map((x) => { const a = list(x.questions); return { ...o, ...x, qs: a.filter(printable), n: a.length }; });
+  const qs = secs.flatMap((x) => x.qs), skipped = secs.reduce((t, x) => t + x.n - x.qs.length, 0);
   const back = document.activeElement;
   const bg = document.createElement('div'); bg.className = 'pk-bg ' + (o.layout === 'tate' ? 'pk-tate' : 'pk-yoko'); bg.setAttribute('data-island', 'print');
+  if (Number(o.masu) > 0) bg.style.setProperty('--pk-masu', Math.min(25, Math.max(8, Number(o.masu))) + 'mm'); // 書きの ますの 大きさ（mm。0.3.0）
   bg.innerHTML = `<div class="pk-bar" role="toolbar" aria-label="プリント">
       <button type="button" class="pk-go">🖨 いんさつ する</button>
       <label><input type="checkbox" class="pk-withans" checked> こたえも いんさつ</label>
@@ -263,8 +284,8 @@ export function openPrint(o = {}) {
   document.body.appendChild(bg);
   if (qs.length) {
     const box = bg.querySelector('.pk-pages');
-    fill(box, o, qs.map((q, i) => qHtml(o, q, i + 1)), false, qs.length);
-    if (o.answers !== 'none') fill(box, o, qs.map((q, i) => aHtml(o, q, i + 1)), true, qs.length);
+    secs.forEach((x) => x.qs.length && fill(box, x, x.qs.map((q, i) => qHtml(x, q, i + 1)), false, x.qs.length));
+    if (o.answers !== 'none') secs.forEach((x) => x.qs.length && fill(box, x, x.qs.map((q, i) => aHtml(x, q, i + 1)), true, x.qs.length));
   } document.body.classList.add('pk-open'); // 島の キー操作は pk-open の あいだ 休む
   // ページの 向き（たて書きは A4 よこ）
   const pg = document.createElement('style'); pg.id = 'pk-page'; pg.textContent = `@page{size:A4 ${o.layout === 'tate' ? 'landscape' : 'portrait'};margin:0}`;
