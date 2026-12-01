@@ -30,7 +30,7 @@ function addCarry(i) {
   let a, b; do { a = rnd(12, 79); b = rnd(12, 89 - a); } while ((a % 10) + (b % 10) < 10 || a + b > 99 || used.has(a + '+' + b));
   used.add(a + '+' + b);
   const one = (a % 10) + (b % 10);
-  return { id: 'demo.add#' + i, no: `さ2-ひ05（${a}+${b}）`, kind: 'number', prompt: `${a} ＋ ${b} を ひっ算で しよう。`, answer: a + b,
+  return { id: 'demo.add#' + i, no: `さ2-ひ05（${a}+${b}）`, kind: 'number', prompt: `${a} ＋ ${b} を ひっ算で しよう。`, answer: a + b, paperSpace: 25, paperGrid: true,
     explain: `一のくらいは ${a % 10}＋${b % 10}＝${one}。十のくらいに 1 くり上げて、十のくらいは ${Math.floor(a / 10)}＋${Math.floor(b / 10)}＋1＝${Math.floor(a / 10) + Math.floor(b / 10) + 1}。こたえは ${a + b}。` };
 }
 // ぼうグラフ（数から 図を かく。目もりは きりの よい 数）
@@ -64,6 +64,10 @@ const MATH = [addCarry(1), addCarry(2), addCarry(3), addCarry(6), addCarry(7), b
   { id: 'demo.c', no: 'さ2-B11-3', kind: 'choice', prompt: 'ちょっかくが ある 三角形を 何と いいますか。', options: ['正三角形', '直角三角形', '二等辺三角形'], answer: 1, explain: '直角（かどが 四角の 形）が ある 三角形を 直角三角形と いいます。' },
   { id: 'demo.f', no: 'さ2-C6-4', kind: 'fill', prompt: '□に あてはまる 数を 書こう。', text: '1cm＝[[0]]mm　　5cm 3mm＝[[1]]mm', blanks: [{ answer: '10' }, { answer: '53' }], explain: '1cmは 10mm。5cmは 50mm だから、50mm と 3mmで 53mm。' },
   { id: 'demo.o', no: 'さ2-A3-1', kind: 'order', prompt: '小さい じゅんに ならべよう。', items: ['305', '350', '503', '530'], explain: '百の くらいから くらべます。百の くらいが 同じ ときは 十の くらいを くらべます。' },
+  { id: 'demo.div', no: 'さ3-あ01（17÷5）', kind: 'number', form: 'remainder', prompt: '17 ÷ 5 を 計算しよう。', answer: [3, 2], explain: '5の だんで 17を こえない いちばん 大きい 数は 5×3＝15。17－15＝2 で、3あまり2。' },
+  { id: 'demo.fr', no: 'さ5-ぶ04（5/6+2/3）', kind: 'number', form: 'fraction', mixed: 'must', prompt: '5/6 ＋ 2/3 を 計算しよう。帯分数で 答えよう。', answer: '1 1/2', paperSpace: 20, explain: '通分すると 5/6＋4/6＝9/6。約分して 3/2、帯分数に なおして 1と1/2。' },
+  { id: 'demo.clock', no: 'さ2-C2-1', kind: 'fill', prompt: '時計は 何時 何分ですか。', media: { html: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" style="width:30mm"><circle cx="60" cy="60" r="55" fill="#fff" stroke="#333" stroke-width="3"/><line x1="60" y1="60" x2="60" y2="16" stroke="#333" stroke-width="3"/><line x1="60" y1="60" x2="85" y2="74" stroke="#333" stroke-width="5"/></svg>' },
+    text: '[[0]]時 [[1]]分', blanks: [{ answer: '4', small: true }, { answer: '0', small: true }], explain: '短い はりが 4、長い はりが 12 を さして いるので 4時。' },
   { id: 'demo.say', kind: 'choice', prompt: 'きいて こたえよう。', media: { say: 'さん' }, options: ['1', '2', '3'], answer: 2 },
 ];
 

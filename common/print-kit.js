@@ -10,7 +10,7 @@
 
 import { rich, answerText } from './quiz-kit.js?v=0.31.1';
 
-export const PRINT_KIT_VERSION = '0.1.0';
+export const PRINT_KIT_VERSION = '0.2.0';
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
@@ -48,6 +48,12 @@ const CSS = `
 .pk-box{display:inline-block;border:1.5px solid #333;min-width:26mm;height:10mm;vertical-align:middle;margin:0 1mm;border-radius:1mm}
 .pk-box.w{min-width:60mm}.pk-box.s{min-width:12mm}
 .pk-lines{border-bottom:1px dashed #999;height:9mm}
+.pk-page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pk-space{margin:1.5mm 0 0;border:1px solid #ccc;border-radius:1mm}
+.pk-space.g{background-image:linear-gradient(#d6dde3 1px,transparent 1px),linear-gradient(90deg,#d6dde3 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px}
+.pk-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 1mm}
+.pk-fr .pk-box{min-width:12mm;height:8mm;margin:0}.pk-fl{display:block;width:15mm;border-top:1.5px solid #333;margin:1mm 0}
+.pk-fa{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .5mm}.pk-fa i{font-style:normal;border-top:1.3px solid currentColor;padding-top:.3mm;min-width:1.2em;text-align:center}
 .pk-match{display:grid;grid-template-columns:auto 22mm auto;row-gap:3mm;align-items:center;width:max-content}.pk-match .d{font-size:14pt}
 .pk-say{font-size:10pt;color:#777}
 .pk-ans .pk-q{margin-bottom:3.5mm;font-size:11.5pt}
@@ -125,21 +131,35 @@ function bodyHtml(q) {
         `<table class="pk-tbl"><tr>${q.groups.map((g) => `<th>${rich(g)}</th>`).join('')}</tr><tr>${q.groups.map(() => '<td style="height:12mm;min-width:40mm"></td>').join('')}</tr></table>`; break;
     case 'number':
       if (q.form === 'remainder') b = '<span class="pk-box"></span> あまり <span class="pk-box"></span>';
+      else if (q.form === 'fraction') b = fracBox(q.mixed !== 'no') + (q.unit ? ' ' + rich(q.unit) : '');
       else b = `<span class="pk-box"></span>${q.unit ? ' ' + rich(q.unit) : ''}`;
       break;
     case 'text': b = `<span class="pk-box w"></span>${q.unit ? ' ' + rich(q.unit) : ''}`; break;
     case 'pick': b = `<div class="pk-media" style="border:1px solid #999;padding:2mm 3mm">${rich(String(q.text || '').replace(/\//g, ''))}</div><span class="pk-box w"></span>`; break;
     case 'write': b = '<div class="pk-lines"></div><div class="pk-lines"></div><div class="pk-lines"></div>'; break;
     case 'fill': {
-      let k = 0;
-      b = `<div>${rich(q.text || '').replace(/\[\[(\d+)\]\]/g, (m, i) => { const bl = q.blanks[+i] || {}; k++; return `<span class="pk-box${bl.options ? ' s' : ''}">　</span><small>(${k})</small>`; })}</div>`;
+      // えらぶ あなが ある ときだけ (1)(2) の 番号を つける（時と 分、商と あまり などは 番号なし）
+      const lab = (q.blanks || []).some((bl) => bl.options);
+      b = `<div>${rich(q.text || '').replace(/\[\[(\d+)\]\]/g, (m, i) => { const bl = q.blanks[+i] || {}; return (bl.fraction ? fracBox(bl.mixed === true) : `<span class="pk-box${bl.options || bl.small ? ' s' : ''}">　</span>`) + (lab ? `<small>(${+i + 1})</small>` : ''); })}</div>`;
       const ch = (q.blanks || []).map((bl, i) => (bl.options ? `<div>(${i + 1}) ${bl.options.map((o, j) => KANA[j] + ' ' + optText(o)).join('　')}</div>` : '')).join('');
       if (ch) b += `<div class="pk-opts" style="display:block">${ch}</div>`;
       break;
     }
     default: b = '';
   }
-  return (how ? `<div class="pk-say">${how}</div>` : '') + b;
+  // ひっ算などを 書く 空き（paperSpace：mm。paperGrid：true で 5mm の 方眼）
+  const sp = Number(q.paperSpace) > 0 ? `<div class="pk-space${q.paperGrid ? ' g' : ''}" style="height:${Math.min(150, Number(q.paperSpace))}mm"></div>` : '';
+  return (how ? `<div class="pk-say">${how}</div>` : '') + b + sp;
+}
+/** 分数の 答えらん（分子の □、線、分母の □。whole で 帯分数の 整数の □ も） */
+function fracBox(whole) {
+  return (whole ? '<span class="pk-box s"></span>' : '') + '<span class="pk-fr"><span class="pk-box s"></span><span class="pk-fl"></span><span class="pk-box s"></span></span>';
+}
+/** '1 1/2'・'3/4'・'2' を 上下の 分数で 見せる（こたえの ページ） */
+export function fracHtml(v) {
+  const m = String(v ?? '').trim().match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+  if (!m) return esc(v);
+  return (m[1] ? esc(m[1]) : '') + `<span class="pk-fa"><span>${esc(m[2])}</span><i>${esc(m[3])}</i></span>`;
 }
 // 「線で むすぼう」の みぎがわは、問題ごとに いつも 同じ ならび（こたえの ページと そろえる）
 function shuffleFixed(a, seed) {
@@ -162,10 +182,14 @@ export function rightAnswer(q) {
     case 'group': return q.groups.map((g, gi) => rich(g) + '：' + q.items.map((x, i) => (x.group === gi ? KANA[i] : '')).filter(Boolean).join('・')).join('　');
     case 'number':
       if (q.form === 'remainder' && Array.isArray(q.answer)) return esc(q.answer[0]) + ' あまり ' + esc(q.answer[1]);
+      if (q.form === 'fraction') return fracHtml(list(q.answer)[0]) + (q.unit ? ' ' + rich(q.unit) : '');
       return esc(list(q.answer)[0]) + (q.unit ? ' ' + rich(q.unit) : '');
     case 'text': return list(q.answer).map(esc).join(' または ') + (q.unit ? ' ' + rich(q.unit) : '');
     case 'pick': return list(q.answer).map(esc).join(' または ');
-    case 'fill': return (q.blanks || []).map((bl, i) => `(${i + 1}) ` + (bl.options ? KANA[bl.options.indexOf(bl.answer)] + '（' + rich(bl.answer) + '）' : esc(list(bl.answer)[0]))).join('　');
+    case 'fill': { // 文の 中の あなに 答えを 入れて 見せる
+      const one = (bl) => (bl.options ? KANA[bl.options.indexOf(bl.answer)] + '（' + rich(bl.answer) + '）' : bl.fraction ? fracHtml(list(bl.answer)[0]) : esc(list(bl.answer)[0]));
+      return '<span style="color:#222;font-weight:400">' + rich(q.text || '').replace(/\[\[(\d+)\]\]/g, (m, i) => `<span class="pk-a" style="text-decoration:underline">${one((q.blanks || [])[+i] || {})}</span>`) + '</span>';
+    }
     case 'tap': { const a = q.areas ? q.areas[q.answer]?.label : [...String(q.svg || '').matchAll(/data-area="([^"]+)"/g)].map((m) => m[1])[q.answer]; return rich(a || ''); }
     case 'write': return rich(q.model || '') + (q.points ? '<br><small>' + q.points.map((p) => '・' + rich(typeof p === 'string' ? p : p.label)).join('<br>') + '</small>' : '');
     default: return '';
