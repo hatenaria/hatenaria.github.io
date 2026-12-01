@@ -389,7 +389,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.16.4</div>
+  <div id="proto">さんすう アイランド v0.17.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2131,6 +2131,55 @@ const noteLabel=n=>n.label||ERR_NOTE[n.tag]||'';
 function notesForRecord(){const lim=Date.now()-30*864e5;return allNotes().filter(n=>!n.cleared||(n.clearedTs||0)>=lim).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,50)
   .map(n=>({tag:`${skillId(n.skill)}:${n.tag}`.slice(0,60),label:noteLabel(n).slice(0,40),since:n.since||ymd(n.ts),cleared:!!n.cleared}));}
 /* 2しゅうかんで おなじ まちがいが 2かい → ノートに のる */
+/* ふくしゅうの しくみ（共通仕様 13-6。計算は common/review.js 0.1.0 と おなじ。島だけでも うごくように 中に もつ）
+   タグごとに 安定度 S（日）。R=(1+19/81×t/S)^-0.5 が 0.9 を 下回る 日に「きょうの ふくしゅう」 */
+const Rv=(()=>{const DAY=864e5,S_MAX=120,S_CLEAR=7;
+  const ymd=(d=new Date())=>{const x=d instanceof Date?d:new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+  const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/DAY);
+  const recall=(m,day=ymd())=>Math.pow(1+(19/81)*Math.max(0,daysBetween(m.lastDay,day))/Math.max(0.5,m.S),-0.5);
+  const nextDue=m=>{const d=new Date(m.lastDay+'T00:00');d.setDate(d.getDate()+Math.max(1,Math.round(m.S)));return ymd(d);};
+  const isDue=(m,day=ymd())=>nextDue(m)<=day;
+  const grown=(m,day)=>m.lastDay===day?m.S:Math.min(S_MAX,m.S*(2+2.5*(1-recall(m,day))));
+  function update(mem,tag,r,day=ymd()){const m=mem[tag];
+    if(!m){mem[tag]={S:r==='self'?2:1,lastDay:day,reps:1,lapses:r==='miss'?1:0};return mem[tag];}
+    if(m.lastDay===day){if(r==='miss'){m.S=Math.max(0.5,m.S*0.5);m.lapses++;}return m;}
+    if(r==='self')m.S=grown(m,day);else if(r==='miss'){m.S=Math.max(0.5,m.S*0.3);m.lapses++;}
+    m.lastDay=day;m.reps++;return m;}
+  const wouldClear=(m,r='self',day=ymd())=>!!m&&r==='self'&&grown(m,day)>=S_CLEAR;
+  const dueTags=(mem,opt={},day=ymd())=>{const known=opt.known?new Set(opt.known):null,notes=opt.notes||{};
+    return Object.entries(mem).filter(([t,m])=>isDue(m,day)&&(!known||known.has(t))).map(([t,m])=>({t,R:recall(m,day),note:!!(notes[t]&&!notes[t].cleared)})).sort((a,b)=>(b.note-a.note)||(a.R-b.R)).map(x=>x.t);};
+  const dueList=mem=>Object.entries(mem).map(([tag,m])=>({tag:String(tag).slice(0,60),on:nextDue(m)})).sort((a,b)=>a.on<b.on?-1:a.on>b.on?1:0).slice(0,100);
+  const whenText=(m,day=ymd())=>{if(!m)return '';const d=daysBetween(day,nextDue(m));return d<=0?'きょう ふくしゅう':d===1?'つぎは あした':`つぎは ${d}日ご`;};
+  return {update,wouldClear,dueTags,dueList,whenText,isDue,recall,ymd};})();
+const memKey=(skill,tag)=>`${skillId(skill)}:${tag}`.slice(0,60);
+const kdTag=p=>'kd.'+(p.kind||'all');
+/* 1問 こたえた けっかで ふくしゅうの 記録を なおす（1問に 1回）。r：self・hint・miss。こえた ノートを かえす */
+function memAnswer(p,r,tg){const M=S.mem=S.mem||{},sk=p.skill,out=[],tags=new Set([kdTag(p)]);
+  if(r==='miss'){if(tg)tags.add(tg);}else for(const n of activeNotes())if(n.skill===sk&&ERR_NOTE[n.tag])tags.add(n.tag);
+  for(const t of tags){const k=memKey(sk,t),nk=noteKey(sk,t),N=(S.cnote||{})[nk];
+    if(r==='self'&&N&&!N.cleared&&Rv.wouldClear(M[k],'self')){N.cleared=dayKey();N.clearedTs=Date.now();out.push({k:nk,skill:sk,tag:t,...N});}
+    Rv.update(M,k,r);}
+  return out;}
+/* きょう ふくしゅうする タグ（ノートが 先）。{skill,tag,note} の ならび */
+function dueItems(){const sk=gradeSkills(),SID={};for(const k of sk)SID[skillId(k)]=k;const M=S.mem||{},notes={},out=[],seen=new Set();
+  for(const n of activeNotes()){notes[memKey(n.skill,n.tag)]={cleared:false};if(!M[memKey(n.skill,n.tag)]&&!seen.has(n.k)){seen.add(n.k);out.push({skill:n.skill,tag:n.tag,note:true});}} // まだ ふくしゅうの 記録が ない ノートも きょう
+  for(const t of Rv.dueTags(M,{notes})){const i=t.lastIndexOf(':'),skill=SID[t.slice(0,i)],tag=t.slice(i+1);if(!skill||!poolOf(skill,null))continue;const k=noteKey(skill,tag);if(seen.has(k))continue;seen.add(k);out.push({skill,tag,note:!!notes[t]});}
+  return out.sort((a,b)=>b.note-a.note);}
+/* その タグの もんだいを 1つ（まだ 出ていない ものから） */
+function pickForTag(skill,tag,used){const pool=poolOf(skill,null)||[];const since=Date.now()-3*864e5,recent=new Set(REC.attempts.filter(a=>a.skill===skill&&a.ts>=since).map(a=>a.key));
+  let c;if(ERR_NOTE[tag]){const errs=REC.errs.filter(e=>e.skill===skill&&e.tag===tag);const bases=errs.map(e=>pool.find(q=>q.key===e.key)).filter(Boolean);c=bases.map(b=>similarP(b,[...used])).filter(Boolean);if(!c.length)c=pool;}
+  else c=pool.filter(q=>tag==='kd.all'?!q.kind:q.kind===tag.slice(3));
+  c=c.filter(q=>!used.has(q.key));const f=c.filter(q=>!recent.has(q.key));const q=pick(f.length?f:c);return q?{...q,skill}:null;}
+/* 発展もんだい：クリアした（☆）ステージの 中から むずかしめ（lvOf の 上 1/3）。2つから えらぶ もんだいは のぞく。ちがう ワールドから じゅんに */
+function advSet(n,used){const ws=AREA_ORDER.flatMap(a=>worldsOf(a)||[]);let sts=ws.flatMap(w=>w.stages.filter(x=>x.play&&['clear','mastered'].includes(stageState(x))));
+  if(!sts.length)sts=ws.filter(w=>worldOpen(w)).flatMap(w=>w.stages.filter(x=>x.play&&stageState(x)==='open'));
+  const since=Date.now()-7*864e5,recent=new Set(REC.attempts.filter(a=>a.ts>=since).map(a=>a.key));
+  const byW={};for(const st of sts){const pool=(poolOf(st.play,st.pred,st.band)||[]).filter(q=>!(q.choices&&q.choices.length<=2));if(!pool.length)continue;
+    const srt=pool.slice().sort((a,b)=>lvOf(b)-lvOf(a)),top=srt.slice(0,Math.max(2,Math.ceil(srt.length/3)));(byW[st.world.id]=byW[st.world.id]||[]).push({st,top});}
+  const groups=Object.values(byW).sort(()=>Math.random()-.5),out=[];
+  for(let t=0;t<n*6&&out.length<n&&groups.length;t++){const g=groups[t%groups.length],e=g[(t/groups.length|0)%g.length];const c=e.top.filter(q=>!used.has(q.key)),f=c.filter(q=>!recent.has(q.key));const q=pick(f.length?f:c);
+    if(q){used.add(q.key);out.push({...q,skill:e.st.play,adv:true,pic:false});}}
+  return out;}
 function noteOnErr(skill,tag,p){if(!tag)return null;const k=noteKey(skill,tag),N=(S.cnote=S.cnote||{});if(N[k]&&!N[k].cleared)return null;
   const since=Date.now()-14*864e5,n=new Set(REC.errs.filter(e=>e.skill===skill&&e.tag===tag&&e.ts>=since).map(e=>e.key+'@'+ymd(e.ts))).size;if(n>=2){N[k]={streak:0,ts:Date.now(),since:dayKey(),label:noteLabelFor(skill,tag,p)};return k;}return null;}
 /* ノートに ある 技能を 3もん つづけて じぶんで とけたら 「こえた！」 */
@@ -2190,7 +2239,7 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?'done':i===L.i?'now':''}"></div>`).join('');};
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  drawDots();$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  drawDots();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2222,14 +2271,16 @@ function answer(v){
     REC.attempts.push({skill:p.skill,key:p.key,status,stage:L.stage,wrong:L.wrong,ms,ts:Date.now(),isReview:!!p.isReview});
     if(REC.attempts.length>200)REC.attempts.splice(0,REC.attempts.length-200);
     const dk=dayKey(),dd=REC.daily[dk]||(REC.daily[dk]={ms:0,n:0,s:{}}),ss=dd.s[p.skill]||(dd.s[p.skill]={self:0,hint:0,review:0});dd.ms+=ms;dd.n++;ss[status]++;
-    const q=REC.review[p.skill],idx=q.findIndex(x=>x.key===p.key);if(status!=='self'){if(idx<0){q.push(p);if(q.length>6)q.shift();}}else if(idx>=0)q.splice(idx,1);
+    const q=reviewQ(p.skill),idx=q.findIndex(x=>x.key===p.key);if(status!=='self'){if(idx<0){q.push(p);if(q.length>6)q.shift();}}else if(idx>=0)q.splice(idx,1);
     L.res.push({p,status});
-    for(const n of noteOnOk(p.skill,status,L.noteNew))(L.noteDone=L.noteDone||[]).push(n);
-    let simMsg='';if(L.simFor===p&&L.i+1<L.set.length&&!p.isSim){const q=similarP(p,L.set.map(x=>x.key));if(q){q.isSim=true;q.skill=p.skill;L.set[L.i+1]=q;simMsg='　つぎは にた もんだいで たしかめよう';}}L.simFor=null;saveSoon();
+    if(L.wrong===0)for(const n of memAnswer(p,status==='self'?'self':'hint'))(L.noteDone=L.noteDone||[]).push(n);
+    const simMsg='';L.simFor=null;saveSoon();
     const msg=pick(['せいかい！','よく できたね！','すごい！'])+simMsg;fb(msg);tone([784,988,1319],0.3);speak(msg);
     setTimeout(()=>{L.i++;if(L.i>=L.set.length)showResult();else showProblem();},900);return;}
   const tg=errTag(p,v);REC.errs.push({skill:p.skill,key:p.key,tag:tg,v,ts:Date.now()});if(REC.errs.length>300)REC.errs.splice(0,REC.errs.length-300);
   const nk=noteOnErr(p.skill,tg,p);if(nk)(L.noteNew=L.noteNew||[]).push(nk);L.simFor=p;L.lastTag=tg;
+  if(L.wrong===0){memAnswer(p,'miss',tg); // その場で やりなおし：セットの おわりに、おなじ タグの ちがう もんだいを もう1問（1セット 2問まで。☆には かぞえない）
+    if(!p.redo&&(L.redoN||0)<2&&!['chest','seal'].includes(L.mode)){const q=similarP(p,L.set.map(x=>x.key));if(q){L.set.push({...q,skill:p.skill,redo:true,isReview:false});L.redoN=(L.redoN||0)+1;}}}
   L.wrong++;tone([330,262],0.2);L.lock=true;const card=$('#qcard');card.classList.add('ng');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
   setTimeout(()=>{if(!L)return;card.classList.remove('ng');setBox('');L.lock=false;
     if(p.choices&&p.choices.length===2&&!L.reveal){reveal();}  // ○×・2つから えらぶ もんだいは、もう一度 こたえても あてずっぽうに なるので すぐ 答えと 解説（共通仕様 13-1 の 例外）
@@ -2264,14 +2315,15 @@ async function showResult(){
   $('#resGain').innerHTML='';$('#lres').classList.add('on');$('#resBack').focus({preventScroll:true});
   const lines=[];
   // ☆：この5問で 4問いじょう 自分で。★：☆の日と ちがう日に もういちど 4問いじょう 自分で
-  const stn=R.stone&&R.stone.world?R.stone:null,sid=stn?stn.id:skillId(R.skill),nm=stn?(stn.boss?`${stn.world.name}の まとめ`:`${stn.world.name} ${MARU[stn.k-1]}`):SKILLS[R.skill].name,selfN=R.res.filter(r=>r.status==='self').length,today=dayKey();let got=null;
+  const stn=R.stone&&R.stone.world?R.stone:null,sid=stn?stn.id:skillId(R.skill),nm=stn?(stn.boss?`${stn.world.name}の まとめ`:`${stn.world.name} ${MARU[stn.k-1]}`):SKILLS[R.skill].name,RS=R.res.filter(r=>!r.p.redo),selfN=RS.filter(r=>r.status==='self').length,today=dayKey();let got=null;
   if(R.mode==='chest'){(S.chests=S.chests||{})[R.chest]=today;got='chest';lines.push('たからばこが ひらいた！ ふくしゅう できたね');}
-  else if(R.mode==='seal'){got=selfN+(R.res.filter(r=>r.status==='hint').length)>=2?'seal':'sealfail';lines.push(got==='seal'?'🔓 ふういんが とけた！ かいだんを おりられるよ':'ふういんは まだ かたい…。もう いちど ちょうせんしよう');}
+  else if(R.mode==='seal'){got=selfN+(RS.filter(r=>r.status==='hint').length)>=2?'seal':'sealfail';lines.push(got==='seal'?'🔓 ふういんが とけた！ かいだんを おりられるよ':'ふういんは まだ かたい…。もう いちど ちょうせんしよう');}
   else if(R.mode==='note'){got='note';lines.push(R.adv?`🚀 チャレンジ もんだい おわり！ ${selfN}もん じぶんで できたね`:`📒 チャレンジ ノートの れんしゅう おわり！ ${selfN}もん じぶんで できたね`);}
-  else if(selfN>=clearNeed(R.res.length)){
+  else if(R.mode==='review'){got='note';lines.push(`🔁 きょうの ふくしゅう おわり！ ${selfN}もん じぶんで できたね`);}
+  else if(selfN>=clearNeed(RS.length)){
     if(!S.cleared.includes(sid)){S.cleared.push(sid);S.clearDay[sid]=today;got='clear';lines.push(`☆ 「${nm}」を クリア！ べつの ひにも できたら ★に なるよ`);}
     else if(!S.mastered.includes(sid)&&S.clearDay[sid]!==today){S.mastered.push(sid);got='mastered';lines.push(`★ 「${nm}」が ていちゃく！`);}
-  }else if(!S.cleared.includes(sid))lines.push(`あと すこし！ ${R.res.length}もん中 ${clearNeed(R.res.length)}もん ヒントなしで できたら ☆だよ`);
+  }else if(!S.cleared.includes(sid))lines.push(`あと すこし！ ${RS.length}もん中 ${clearNeed(RS.length)}もん ヒントなしで できたら ☆だよ`);
   for(const k of R.noteNew||[]){const N=(S.cnote||{})[k];lines.push(`📒 チャレンジ ノートに「${N?noteLabel(N):''}」を かいたよ。せきばんから れんしゅう できるよ`);}
   for(const n of R.noteDone||[])lines.push(`🎉 チャレンジ ノートの「${noteLabel(n)}」を こえた！`);
   if(stn&&R.mode!=='chest'){const F2=(S.fails=S.fails||{});if(got)F2[stn.id]=0;else if(!S.cleared.includes(stn.id)){F2[stn.id]=(F2[stn.id]||0)+1;const pq=PREREQ[R.skill],pw=pq&&WORLDS_BY_SKILL(pq);
@@ -2283,7 +2335,7 @@ async function showResult(){
   const cnt={self:0,hint:0,review:0};R.res.forEach(r=>cnt[r.status]++);
   // skills[].review＝ノート（宿題の チャレンジ ノート・発展もんだい）を 自分で といた 数。答えを 見た 数は reveal
   try{const by={};R.res.forEach(r=>{const id=skillId(r.p.skill||R.skill),o=by[id]||(by[id]={id,correct:0,total:0,self:0,hint:0,reveal:0,review:0});o[r.status==='review'?'reveal':r.status]++;o.total++;if(r.status==='self')o.correct++;if(R.mode==='note'&&r.status==='self')o.review++;});
-    await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:Object.values(by),notes:notesForRecord(),...(R.hw?{homework:R.hw}:{})});}catch(e){}
+    await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:Object.values(by),notes:notesForRecord(),due:Rv.dueList(S.mem||{}),mode:R.mode==='note'?(R.adv?'advanced':'note'):R.mode==='review'?'review':'unit',...(R.hw?{homework:R.hw}:{})});}catch(e){}
   let gain=null;try{gain=await Island.reward(R.res.length);}catch(e){}
   if(gain){lines.push(`🪙 コイン ＋${gain.coin}　🔷 さんすうの そざい ＋${gain.material}${gain.bonus?'（きょう はじめての さんすうで ＋2こ！）':''}`);updCoin();}
   $('#resGain').innerHTML=lines.join('<br>');
@@ -2554,22 +2606,30 @@ function noteLesson(n){const errs=REC.errs.filter(e=>e.skill===n.skill&&e.tag===
   set.forEach(p=>p.skill=n.skill);for(let i=set.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[set[i],set[j]]=[set[j],set[i]];}
   startLesson(n.skill,null,{n:5,mode:'note',set});}
 /* 宿題から：?start=note&n=＜のこり＞&hw=＜宿題ID＞ … ノートの もんだいを n もん（ノートが からなら 発展もんだい） */
-function noteHomework(n,hw){n=Math.max(1,Math.min(20,n||5));const ns=activeNotes(),set=[],used=new Set();
-  if(ns.length){for(let t=0;t<200&&set.length<n;t++){const nt=ns[t%ns.length],pool=poolOf(nt.skill,null)||[];const errs=REC.errs.filter(e=>e.skill===nt.skill&&e.tag===nt.tag);
-      const base=errs.length?pool.find(q=>q.key===errs[(t/ns.length|0)%errs.length].key):null;const q=(base&&!used.has(base.key)?base:null)||(base&&similarP(base,[...used]))||pick(pool.filter(q=>!used.has(q.key)&&(!nt.tag.startsWith('kd.')||nt.tag==='kd.all'||q.kind===nt.tag.slice(3))));
-      if(q&&!used.has(q.key)){used.add(q.key);set.push({...q,skill:nt.skill});}}}
-  let adv=false;if(!set.length){adv=true; // 発展：いまの 学年で ひらいて いる ワールドの「まとめ」から
-    const ws=AREA_ORDER.flatMap(a=>worldsOf(a)||[]).filter(w=>worldOpen(w));const src=(ws.filter(w=>S.cleared.includes(w.boss.id)).length?ws.filter(w=>S.cleared.includes(w.boss.id)):ws).slice(-4);
-    for(let t=0;t<60&&set.length<n&&src.length;t++){const w=src[t%src.length];const g=genStageSet(w.boss.play||w.skill,w.boss,3)||[];for(const q of g)if(set.length<n&&!used.has(q.key)){used.add(q.key);set.push({...q,skill:q.skill||w.boss.play||w.skill});}}}
-  if(!set.length)return false;startLesson(set[0].skill,null,{n:set.length,mode:'note',set});if(L){L.adv=adv;L.hw=hw||null;}return true;}
+function noteHomework(n,hw,mode){n=Math.max(1,Math.min(20,n||5));const used=new Set(),set=[];
+  // じゅん（13-4）：① ノートで きょう ふくしゅう ② ノート いがいで きょう ふくしゅう ③ ノートの のこり ④ 発展もんだい
+  const due=dueItems(),dk=new Set(due.map(d=>noteKey(d.skill,d.tag))),rest=mode==='review'?[]:activeNotes().filter(x=>!dk.has(x.k)).map(x=>({skill:x.skill,tag:x.tag,note:true}));
+  const order=[...due.filter(d=>d.note),...due.filter(d=>!d.note),...rest];
+  for(const pass of [0,1])for(const d of order){if(set.length>=n)break;if(pass&&!d.note)continue;const q=pickForTag(d.skill,d.tag,used);if(q){used.add(q.key);set.push(q);}}
+  let adv=false;if(set.length<n&&mode!=='review'){const a=advSet(n-set.length,used);if(a.length&&!set.length)adv=true;set.push(...a);}
+  if(!set.length)return false;startLesson(set[0].skill,null,{n:set.length,mode:mode||'note',set});if(L){L.adv=adv;L.hw=hw||null;}return true;}
+/* 宿題の 単元・コースから（?start=<単元ID か コースID>）。コースID＝ワールドID#番号 */
+function startById(id,n,hw){for(const a of AREA_ORDER)for(const w of worldsOf(a)||[]){
+    const st=w.id===id?(w.stages.find(x=>stageState(x)==='open')||w.stages.find(x=>x.play&&stageState(x)!=='locked')||w.stages[0]):w.all.find(x=>x.id===id);
+    if(st){if(st.boss)nushiTalk({stage:st});else{startLesson(st.play,st,n?{n:Math.min(20,n)}:{});if(L)L.hw=hw||null;}return true;}}
+  return false;}
 function openTablet(a){const ws=worldsOf(a)||[],list=$('#tbList');list.innerHTML='';$('#tbRoad').innerHTML=`🗺 ${rubyHTML(roadName())}`;$('#tbTitle').textContent=`${plain(AREAS[a].name)}　たんげんの せきばん`;
   const ns=activeNotes().filter(n=>ws.some(w=>w.skill===n.skill)).slice(0,3);
   if(ns.length){const d=document.createElement('div');d.className='tbw';d.style.borderColor='#d9a020';d.style.background='#fff8e0';
-    d.innerHTML='<div class="tn"><span>📒 チャレンジ ノート</span><small>3もん つづけて じぶんで できたら「こえた！」</small></div>';
+    d.innerHTML='<div class="tn"><span>📒 チャレンジ ノート</span><small>日を あけて じぶんで できると「こえた！」</small></div>';
     ns.forEach(n=>{const r=document.createElement('div');r.className='tbrow';r.style.alignItems='center';
-      r.innerHTML=`<span style="flex:1;font-size:17px;color:#7a5000">${ERR_NOTE[n.tag]?`<b>${SKILLS[n.skill].name}</b>：`:''}${noteLabel(n)}　<small>（${Math.min(n.streak,3)}/3）</small></span>`;
+      r.innerHTML=`<span style="flex:1;font-size:17px;color:#7a5000">${ERR_NOTE[n.tag]?`<b>${SKILLS[n.skill].name}</b>：`:''}${noteLabel(n)}　<small>（${Rv.whenText((S.mem||{})[memKey(n.skill,n.tag)])||'きょう ふくしゅう'}）</small></span>`;
       const b=document.createElement('button');b.type='button';b.textContent='れんしゅう';b.style.borderColor='#d9a020';b.addEventListener('click',()=>{closeTablet();noteLesson(n);});r.appendChild(b);d.appendChild(r);});
     list.appendChild(d);}
+  {const dn=dueItems().length;if(dn){const d=document.createElement('div');d.className='tbw';d.style.borderColor='#5a9bd5';d.style.background='#eef6ff';
+    d.innerHTML=`<div class="tn"><span>🔁 きょうの ふくしゅう　${dn}こ</span><small>日を あけて おもいだすと、ずっと わすれにくく なるよ</small></div>`;
+    const r=document.createElement('div');r.className='tbrow';const b=document.createElement('button');b.type='button';b.textContent='ふくしゅう する';b.style.borderColor='#5a9bd5';
+    b.addEventListener('click',()=>{closeTablet();noteHomework(Math.min(8,Math.max(3,dn)),null,'review');});r.appendChild(b);d.appendChild(r);list.prepend(d);}}
   const mark=st=>st==='mastered'?'★':st==='clear'?'☆':st==='open'?'':'🔒';let nowSet=false;
   ws.forEach(w=>{const open=worldOpen(w),d=document.createElement('div');d.className='tbw'+(open?'':' lock');
     d.innerHTML=`<div class="tn"><span>${kidHTML(w.raw||w.name)}</span><small>${open?`スタンプ ${Math.min(stampsOf(w),10)}/10${hasCrown(w)?' 👑':''}`:'まだ ひらいていない'}</small></div>`;
@@ -4172,7 +4232,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
   return O[g]?{tosho:O[g].tosho.map(row),gakuto:O[g].gakuto.map(row)}:{tosho:L,gakuto:L};};for(const g of [2,3,4,5,6])ROAD[g]=mk(g);})();
 
 })();
-window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
@@ -4194,7 +4254,8 @@ window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){retur
   if(ps&&MAPS[ps.map]&&walkable(ps.x,ps.y,false)){P.x=P.tx=ps.x;P.y=P.ty=ps.y;P.dir=ps.dir||'up';}else{map=MAPS.island;P.x=P.tx=8;P.y=P.ty=11;P.dir='up';}
   if((map.hub||map.dg)&&AREAS[map.area]&&AREAS[map.area].back){const b=AREAS[map.area].back;map=MAPS.island;P.x=P.tx=b.x;P.y=P.ty=b.y;P.dir=b.dir||'down';}
   fit();updToggles();$('#btnStart').focus({preventScroll:true});
-  try{const q=new URLSearchParams(location.search);if(q.get('start')==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
+  try{const q=new URLSearchParams(location.search);const sv=q.get('start');if(sv&&sv!=='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>startById(sv,+q.get('n')||0,q.get('hw')),400);}
+  else if(sv==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
 })();
 })();
 </script>
