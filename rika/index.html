@@ -286,7 +286,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.4.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.4.1" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -297,7 +297,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.4.0</div>
+  <div id="ver">りか アイランド v0.4.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -318,7 +318,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.4.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.4.1" alt="">
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
       <ul class="howto">
@@ -443,7 +443,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.4.0',APP_ID='rika-island';
+const APP_VERSION='0.4.1',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -543,7 +543,9 @@ function enter(p){if(p.id==='annai')openAnnai();else if(p.id==='mori')openMori()
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 const OVS=['#go','#annai','#area','#quiz'];
-addEventListener('keydown',e=>{document.body.classList.add('kb');
+addEventListener('keydown',e=>{
+  if(document.body.classList.contains('bgr-open')||document.body.classList.contains('lm-open'))return;   // 🐞・学習マップの まどが 開いて いる あいだは 島は うごかない
+  document.body.classList.add('kb');
   if($('#sTitle').classList.contains('on')){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();start();}return;}   // タイトルは Enter・スペースで すすむ（2-8）
   const open=OVS.find(x=>$(x).classList.contains('on'));
   if(open){if(e.key==='Escape'){e.preventDefault();
@@ -803,7 +805,7 @@ function pickNote(n){const used=new Set(),out=[],N=activeNotes().map(x=>x.tag),D
   return out;}
 
 /* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
-let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js',location.href).href);return KIT;}
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v='+APP_VERSION,location.href).href);return KIT;}
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
@@ -821,7 +823,8 @@ function showQ(){const q=S.list[S.i];Q={q,done:false};$('#quiz').dataset.area='m
   hideTalk();drawDots();
   if(CTL){CTL.destroy();CTL=null;}
   $('#qTools').innerHTML='';
-  CTL=KIT.mountQuestion($('#qBody'),q,{onAnswer:onAns,theme:'island',showHint:false});
+  CTL=KIT.mountQuestion($('#qBody'),q,{onAnswer:onAns,theme:'island',showHint:false,
+    report:Island.features?.report&&Island.askReport?(info)=>Island.askReport({...info,version:APP_VERSION}):undefined});   // 🐞 ほうこく（14-11）
   const op=$('#qBody .qk-opts');if(op&&q.options&&q.options.some(o=>String(o).length>12))op.classList.add('long');
   $('#qScroll').scrollTop=0;}
 /* ぬしの ふきだし（ヒント・せいかい・こたえ） */
