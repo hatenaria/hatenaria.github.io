@@ -140,7 +140,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div class="pill" id="place">りか アイランド</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
-  <div id="ver">りか アイランド v0.2.1</div>
+  <div id="ver">りか アイランド v0.2.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -152,7 +152,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 <div id="annai" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="panel" id="aPanel">
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.2.2" alt="">
     <h2 id="aTitle">りかの あんないじょ</h2>
     <p>りかクエストで もらった<br><b>ハテナリアコード</b>を はってね。</p>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
@@ -277,7 +277,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.2.1',APP_ID='rika-island';
+const APP_VERSION='0.2.2',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
