@@ -286,7 +286,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.3.1" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.4.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -297,7 +297,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.3.1</div>
+  <div id="ver">りか アイランド v0.4.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -318,7 +318,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.3.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.4.0" alt="">
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
       <ul class="howto">
@@ -443,7 +443,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.1',APP_ID='rika-island';
+const APP_VERSION='0.4.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -544,6 +544,7 @@ function enter(p){if(p.id==='annai')openAnnai();else if(p.id==='mori')openMori()
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 const OVS=['#go','#annai','#area','#quiz'];
 addEventListener('keydown',e=>{document.body.classList.add('kb');
+  if($('#sTitle').classList.contains('on')){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();start();}return;}   // タイトルは Enter・スペースで すすむ（2-8）
   const open=OVS.find(x=>$(x).classList.contains('on'));
   if(open){if(e.key==='Escape'){e.preventDefault();
       if(open==='#quiz'){if(!$('#qMain').hidden)$('#qQuit').click();else{const b=$('#rBtns .btn:last-child');if(b)b.click();}}
@@ -921,6 +922,8 @@ async function startFromHomework(){const st=QP.get('start');if(!st)return false;
 function start(){if(started)return;started=true;$('#sTitle').classList.remove('on');$('#hud').classList.add('on');tone([392,523,659],0.2);
   if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
+const ARRIVE=QP.get('arrive')==='balloon';   // 気球で 来た：タイトルを とばして 気球のりばの 前から（14-10）
+if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScroll:true});
 (async()=>{
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'rika'});
@@ -930,6 +933,7 @@ $('#tGo').addEventListener('click',start);
   else await loadHero({gender:'boy'});
   try{await loadRV();await loadData();await loadST();sendProgress();const d=dueTags().length;if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（いきものの もり）`;visitedAnnai=true;}}catch(e){}
   if(await startFromHomework())return;
+  if(ARRIVE){start();return;}
   $('#tGo').focus({preventScroll:true});
 })();
 })();
