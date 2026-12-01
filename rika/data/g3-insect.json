@@ -91,7 +91,8 @@
    "tag": "rika.g3.insect.parts",
    "set": "u1",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -152,7 +153,8 @@
    "set": "u1",
    "level": "basic",
    "kind": "multi",
-   "showCount": false
+   "showCount": false,
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -186,7 +188,8 @@
    "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u1#head",
@@ -250,9 +253,9 @@
    "prompt": "クモが こん虫の なかまでは ない 理由と して、正しい ものは どれですか。",
    "options": [
     "あしが 8本で、体が 2つの 部分に 分かれて いるから",
-    "小さな 虫を 食べるから",
-    "はねが ないから",
-    "糸を 出すから"
+    "小さな 虫を つかまえて、食べて くらして いるから",
+    "体に はねが なくて、空を とぶ ことが できないから",
+    "おしりから 糸を 出して、あみを はる ことが できるから"
    ],
    "answer": 0,
    "hints": [
@@ -264,7 +267,8 @@
    "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -290,7 +294,8 @@
    "set": "u2",
    "level": "basic",
    "kind": "multi",
-   "showCount": false
+   "showCount": false,
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -310,7 +315,8 @@
    "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -444,7 +450,8 @@
    "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -464,16 +471,17 @@
    "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
    "prompt": "モンシロチョウは、どんな ところに たまごを うむ ことが 多いですか。",
    "options": [
     "キャベツなど、よう虫の 食べ物に なる 葉",
-    "かれた 木の えだ",
-    "池の 水の 中",
-    "石の下"
+    "よう虫が かくれやすい、石の 下の すきま",
+    "水が のみやすい、池の 水の 中",
+    "日が よく 当たる、かれた 木の えだ"
    ],
    "answer": 0,
    "hints": [
@@ -484,7 +492,8 @@
    "tag": "rika.g3.insect.stage",
    "set": "u3",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -504,7 +513,8 @@
    "tag": "rika.g3.insect.nopupa",
    "set": "u3",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -530,7 +540,8 @@
    "set": "u3",
    "level": "basic",
    "kind": "multi",
-   "showCount": false
+   "showCount": false,
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -581,16 +592,17 @@
       ]
      ]
     }
-   }
+   },
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "草むらに いる ショウリョウバッタの 体が 緑色で ある ことは、どんな ことに 役立つと 考えられますか。",
    "options": [
     "まわりの 草に まぎれて、見つかりにくく なる",
-    "遠くまで とべる ように なる",
-    "草を 食べなくても 育つ",
-    "夜に 光って 見える"
+    "体が あたたまって、遠くまで とべる ように なる",
+    "草を 食べなくても、体が 大きく 育つ",
+    "夜に 光って、なかまに 見つけて もらえる"
    ],
    "answer": 0,
    "hints": [
@@ -601,16 +613,17 @@
    "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
    "prompt": "カブトムシの せい虫が 多く 見られるのは、どんな 場所ですか。",
    "options": [
     "クヌギなどの 木の しるが 出て いる ところ",
-    "キャベツ畑の 葉の 上",
-    "池の 水の 中",
-    "草の ない、かわいた 地面"
+    "キャベツ畑の、やわらかい 葉の 上",
+    "池の 中の、水草が しげって いる ところ",
+    "草の ない、日の 当たる かわいた 地面"
    ],
    "answer": 0,
    "hints": [
@@ -621,7 +634,8 @@
    "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -641,7 +655,8 @@
    "tag": "rika.g3.insect.habitat",
    "set": "u4",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -675,7 +690,8 @@
    "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -714,7 +730,8 @@
    "tag": "rika.g3.insect.observe",
    "set": "u4",
    "level": "basic",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -739,7 +756,8 @@
    "set": "u4",
    "level": "basic",
    "kind": "multi",
-   "showCount": false
+   "showCount": false,
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -759,7 +777,8 @@
    "id": "rika.g3.insect.a1",
    "level": "adv",
    "set": "adv",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -779,7 +798,8 @@
    "id": "rika.g3.insect.a2",
    "level": "adv",
    "set": "adv",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -799,7 +819,8 @@
    "id": "rika.g3.insect.a3",
    "level": "adv",
    "set": "adv",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -824,7 +845,8 @@
    "level": "adv",
    "set": "adv",
    "kind": "multi",
-   "showCount": false
+   "showCount": false,
+   "shuffle": true
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -858,7 +880,8 @@
    "id": "rika.g3.insect.a6",
    "level": "adv",
    "set": "adv",
-   "kind": "choice"
+   "kind": "choice",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q31",
@@ -920,7 +943,8 @@
     "体の いちばん うしろの 部分を 思い出そう。",
     "あしも はねも ついて いない 部分だよ。"
    ],
-   "explain": "はらには ふしが いくつも あり、のびたり ちぢんだり します。あしや はねは ついて いません。"
+   "explain": "はらには ふしが いくつも あり、のびたり ちぢんだり します。あしや はねは ついて いません。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q33",
@@ -940,7 +964,8 @@
     "こん虫の あしが ついて いる 部分と 同じだよ。",
     "体の まん中の 部分だよ。"
    ],
-   "explain": "トンボの はね 4まいも、あし6本も、すべて むねに ついて います。"
+   "explain": "トンボの はね 4まいも、あし6本も、すべて むねに ついて います。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q34",
@@ -1003,7 +1028,8 @@
     "頭に ある ものは 3しゅるい だったね。",
     "あしが ついて いるのは、頭では なかったね。"
    ],
-   "explain": "頭には 目・しょっ角・口が あります。あしは むねに ついて います。"
+   "explain": "頭には 目・しょっ角・口が あります。あしは むねに ついて います。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q37",
@@ -1101,7 +1127,8 @@
     "たまごの つぎの すがたは 何だったかな。",
     "キャベツの 葉を 食べる 小さな 青虫だよ。"
    ],
-   "explain": "たまごから よう虫（青虫）が 出て きます。よう虫は 皮を ぬいで 大きく なり、さなぎに なります。"
+   "explain": "たまごから よう虫（青虫）が 出て きます。よう虫は 皮を ぬいで 大きく なり、さなぎに なります。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q41",
@@ -1136,7 +1163,8 @@
     "よう虫の まわりに、ぬけた 皮が のこって いる ことが あるよ。",
     "体の 外がわが かたく ならない ように、どう するのかな。"
    ],
-   "explain": "よう虫は、何回か 皮を ぬいで 大きく なります。その あと さなぎに なります。"
+   "explain": "よう虫は、何回か 皮を ぬいで 大きく なります。その あと さなぎに なります。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q43",
@@ -1201,7 +1229,8 @@
     "まとめの 中の ことばと、同じ ことばを つかって いる 問題を さがそう。",
     "まとめは「こん虫の せい虫」 ぜんたいの ことを 言って いるよ。トンボだけの 問題では 足りないね。"
    ],
-   "explain": "まとめは、調べた 問題への 答えに なって います。「こん虫の せい虫の あしは 何本か」と いう 問題だから、「どれも 6本」と まとめられます。"
+   "explain": "まとめは、調べた 問題への 答えに なって います。「こん虫の せい虫の あしは 何本か」と いう 問題だから、「どれも 6本」と まとめられます。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q45",
@@ -1222,7 +1251,8 @@
     "予想の 中に「さなぎ」と いう ことばが あるね。",
     "さなぎに なるか どうかは、何の ちがいだったかな。"
    ],
-   "explain": "さなぎに なるか どうかは、育ち方の ちがいです。だから、この 予想は「コオロギは どの ように 育つのか」と いう 問題に ついての 予想です。コオロギは、さなぎに ならずに せい虫に なります。"
+   "explain": "さなぎに なるか どうかは、育ち方の ちがいです。だから、この 予想は「コオロギは どの ように 育つのか」と いう 問題に ついての 予想です。コオロギは、さなぎに ならずに せい虫に なります。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q46",
@@ -1243,7 +1273,8 @@
     "それぞれの こん虫が、何を 食べて いたか 思い出そう。",
     "バッタは 葉、チョウは 花の みつ、カブトムシは 木の しるだね。"
    ],
-   "explain": "バッタは 葉を かみ切り、チョウは 長い 口で 花の みつを すい、カブトムシは ブラシの ような 口で 木の しるを なめます。口の 形は、食べる 物と かんけいが あると 考えられます。"
+   "explain": "バッタは 葉を かみ切り、チョウは 長い 口で 花の みつを すい、カブトムシは ブラシの ような 口で 木の しるを なめます。口の 形は、食べる 物と かんけいが あると 考えられます。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q47",
@@ -1294,7 +1325,8 @@
     "3しゅるいとも 同じに なって いる 行は どれかな。",
     "はねの 数は、しゅるいに よって ちがうね。"
    ],
-   "explain": "3しゅるいとも、体の 部分は 3つ、あしは 6本で 同じです。はねは、アリには なく、しゅるいに よって ちがうので、まとめには 入れられません。"
+   "explain": "3しゅるいとも、体の 部分は 3つ、あしは 6本で 同じです。はねは、アリには なく、しゅるいに よって ちがうので、まとめには 入れられません。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q48",
@@ -1319,17 +1351,18 @@
    "kind": "choice",
    "prompt": "「カブトムシの よう虫も、モンシロチョウと 同じ ように さなぎに なるのでは ないか」と 予想しました。この 予想を たしかめる 方ほうと して、よい ものは どれですか。",
    "options": [
-    "カブトムシの よう虫を 育てて、せい虫に なるまでの ようすを かんさつする。",
-    "図かんで、カブトムシの せい虫の 色を 調べる。",
-    "モンシロチョウの さなぎを、もう 一ど かんさつする。",
-    "カブトムシの せい虫の あしの 数を 数える。"
+    "カブトムシの よう虫を 育てて、せい虫に なるまで かんさつする。",
+    "図かんで、カブトムシの せい虫の 体の 色や 大きさを 調べる。",
+    "モンシロチョウの さなぎを、もう 一ど くわしく かんさつする。",
+    "カブトムシの せい虫を つかまえて、あしの 数を 数える。"
    ],
    "answer": 0,
    "hints": [
     "たしかめたいのは、カブトムシの 何かな。",
     "よう虫から せい虫に なるまでを 見ないと、さなぎに なるか わからないね。"
    ],
-   "explain": "育ち方を たしかめるには、よう虫を 育てて、せい虫に なるまでの すがたの かわり方を かんさつします。カブトムシは、さなぎに なってから せい虫に なります。"
+   "explain": "育ち方を たしかめるには、よう虫を 育てて、せい虫に なるまでの すがたの かわり方を かんさつします。カブトムシは、さなぎに なってから せい虫に なります。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q50",
@@ -1341,16 +1374,17 @@
    "prompt": "モンシロチョウの たまごを さがす とき、どこを 見ると よいですか。",
    "options": [
     "キャベツの 葉の うらがわ",
-    "畑の 土の 中",
-    "花の 中",
-    "木の みき"
+    "キャベツ畑の 土の 中",
+    "キャベツの 花の 中",
+    "畑の そばの 木の みき"
    ],
    "answer": 0,
    "hints": [
     "モンシロチョウの よう虫は、何を 食べて 育つかな。",
     "よう虫の 食べ物に なる 葉の、目立たない がわだよ。"
    ],
-   "explain": "モンシロチョウは、よう虫の 食べ物に なる キャベツなどの 葉に たまごを うみます。葉の うらがわを よく 見ると 見つかります。"
+   "explain": "モンシロチョウは、よう虫の 食べ物に なる キャベツなどの 葉に たまごを うみます。葉の うらがわを よく 見ると 見つかります。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q51",
@@ -1375,17 +1409,18 @@
    "kind": "choice",
    "prompt": "モンシロチョウの よう虫を、新しい 入れ物に うつす ときの やり方で、よい ものは どれですか。",
    "options": [
-    "よう虫が のって いる 葉ごと、新しい キャベツの 葉を 入れた 入れ物に うつす。",
-    "よう虫を 指で つまんで うつす。",
-    "よう虫を 水で あらってから うつす。",
-    "よう虫を 土を 入れた 入れ物に うつす。"
+    "のって いる 葉ごと、新しい 葉を 入れた 入れ物に うつす。",
+    "よう虫を 指で そっと つまんで、新しい 入れ物に うつす。",
+    "よう虫を 水で きれいに あらってから、入れ物に うつす。",
+    "よう虫を、土を たっぷり 入れた 入れ物に うつす。"
    ],
    "answer": 0,
    "hints": [
     "よう虫の 体は、やわらかくて きずつきやすいよ。",
     "よう虫に 直せつ さわらない 方ほうを えらぼう。"
    ],
-   "explain": "よう虫は やわらかく、さわると きずつく ことが あります。のって いる 葉ごと、新しい 葉を 入れた 入れ物に うつします。"
+   "explain": "よう虫は やわらかく、さわると きずつく ことが あります。のって いる 葉ごと、新しい 葉を 入れた 入れ物に うつします。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q53",
@@ -1396,17 +1431,18 @@
    "kind": "choice",
    "prompt": "地面の 石の ように、動かせない 物を 虫めがねで 見る ときは、どう しますか。",
    "options": [
-    "虫めがねを 前後に 動かして、はっきり 見える ところで 止める。",
-    "石を むりに 持ち上げて 目の 前で 動かす。",
-    "虫めがねで 太陽を 見て、明るさを たしかめる。",
-    "目を 虫めがねから できるだけ 遠く はなす。"
+    "虫めがねを 前後に 動かし、はっきり 見える ところで 止める。",
+    "石を むりに 持ち上げて、目の 前で 前後に 動かす。",
+    "虫めがねで 太陽を 見て、明るさを たしかめてから 見る。",
+    "目を 虫めがねから できるだけ 遠く はなして 見る。"
    ],
    "answer": 0,
    "hints": [
     "手で 持てる 物の ときは、見る 物の ほうを 動かしたね。",
     "見る 物が 動かせない ときは、かわりに 何を 動かすかな。"
    ],
-   "explain": "手で 持てる 物は、見る 物を 動かします。動かせない 物は、虫めがねを 前後に 動かして、はっきり 見える ところで 止めます。虫めがねで 太陽を 見ては いけません。"
+   "explain": "手で 持てる 物は、見る 物を 動かします。動かせない 物は、虫めがねを 前後に 動かして、はっきり 見える ところで 止めます。虫めがねで 太陽を 見ては いけません。",
+   "shuffle": true
   },
   {
    "id": "rika.g3.insect.q54",
