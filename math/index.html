@@ -451,7 +451,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.24.0</div>
+  <div id="proto">さんすう アイランド v0.25.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -482,7 +482,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
     <div class="lpill" id="lSkill"></div>
     <div id="dots"></div>
     <button class="smallbtn" id="lFuri" type="button" aria-pressed="false">ふりがな</button>
-    <button class="smallbtn" id="lQuit" type="button">✕ とじる</button>
+    <button class="smallbtn" id="lQuit" type="button">✕ やめる</button>
   </div>
   <div class="lmain">
     <div class="qcard" id="qcard">
@@ -504,13 +504,13 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 </div>
 <div id="road" class="lscreen">
   <div class="nzcard" style="background:#f6f0e2">
-    <div class="nzhead"><div id="rdHead" style="flex:1;font-size:clamp(17px,3vh,22px);color:#5a3a22"></div><button class="smallbtn" id="rdQuit" type="button">とじる</button></div>
+    <div class="nzhead"><div id="rdHead" style="flex:1;font-size:clamp(17px,3vh,22px);color:#5a3a22"></div><button class="smallbtn" id="rdQuit" type="button">✕ とじる</button></div>
     <div id="rdMap" style="width:100%"></div>
     <div id="rdLegend"></div>
   </div>
 </div>
 <div id="stadium" class="lscreen">
-  <div class="sthead"><div id="stTitle">けいさん スタジアム</div><button class="smallbtn" id="stQuit" type="button">でる</button></div>
+  <div class="sthead"><div id="stTitle">けいさん スタジアム</div><button class="smallbtn" id="stQuit" type="button">✕ とじる</button></div>
   <div class="sttabs"><button type="button" data-t="play" class="on">しゅもく</button><button type="button" data-t="rec">きろく</button><button type="button" data-t="prof">けいさんりょく</button></div>
   <div id="stBody"></div>
 </div>
@@ -522,7 +522,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 </div>
 <div id="nazo" class="lscreen">
   <div class="nzcard">
-    <div class="nzhead"><div id="nzTitle"></div><div id="nzCoins"></div><button class="smallbtn" id="nzQuit" type="button">やめる</button></div>
+    <div class="nzhead"><div id="nzTitle"></div><div id="nzCoins"></div><button class="smallbtn" id="nzQuit" type="button">✕ やめる</button></div>
     <div id="nzQ"></div>
     <div id="nzBody"></div>
     <div id="nzMsg"></div>
@@ -530,7 +530,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   </div>
 </div>
 <div id="flu" class="lscreen">
-  <div class="fluhead"><div id="fluTitle"></div><button class="smallbtn" id="fluQuit" type="button">やめる</button></div>
+  <div class="fluhead"><div id="fluTitle"></div><button class="smallbtn" id="fluQuit" type="button">✕ やめる</button></div>
   <div class="flubar"><div id="fluBar"></div></div>
   <div class="fluscore"><span>⭕ <b id="fluC">0</b></span><span>❌ <b id="fluW">0</b></span><span>のこり <b id="fluT">60</b>びょう</span></div>
   <div id="fluQ"></div>
@@ -1071,7 +1071,7 @@ function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
   if(type==='ten1'){const T=qri(r,6,10),goods=[],bads=[];for(let a=1;a<T;a++){if(a<=T-a)goods.push(`${a}と ${T-a}`);}for(let a=1;a<=9;a++)for(let b=a;b<=9;b++)if(Math.abs(a+b-T)===1)bads.push(`${a}と ${b}`);
     const o=mkOpts(r,goods,bads,Math.min(3,goods.length),6);return qMulti(g,`th.ten1.${T}.`+o.map(x=>x.t).join('_'),`あわせて ${T}に なる くみあわせを ぜんぶ えらぼう。`,o,['1つずつ たして たしかめよう。',`${T}は 1と いくつ、2と いくつ…と じゅんに かんがえると もれなく みつかるよ。`],`${T}に なる くみあわせは ${goods.join('、')}。じゅんに かんがえると もれや かさなりが ないよ。`);}
   if(type==='sub1'){const N=qri(r,1,5),goods=[],bads=[];for(let a=N+1;a<=10;a++)goods.push(`${a}－${a-N}`);for(let a=2;a<=10;a++)for(let b=1;b<a;b++)if(Math.abs(a-b-N)===1)bads.push(`${a}－${b}`);
-    const o=mkOpts(r,goods,bads,3,6);return qMulti(g,`th.sub1.${N}.`+o.map(x=>x.t).join('_'),`こたえが ${N}に なる しきを ぜんぶ えらぼう。`,o,['1つずつ けいさんして たしかめよう。','ひかれる かずと ひく かずを 1ずつ おおきく しても、こたえは かわらないよ。'],`こたえが ${N}に なる しきは、ひかれる かずと ひく かずの ちがいが ${N}の しき。`);}
+    let o=mkOpts(r,goods,bads,3,6);{const t10=x=>/^10/.test(x.t);if(o.some(x=>x.ok&&t10(x))&&!o.some(x=>!x.ok&&t10(x))){const b10=bads.filter(t=>/^10/.test(t));if(b10.length){const j=o.findIndex(x=>!x.ok);o[j]={t:b10[qri(r,0,b10.length-1)],ok:false};}}}return qMulti(g,`th.sub1.${N}.`+o.map(x=>x.t).join('_'),`こたえが ${N}に なる しきを ぜんぶ えらぼう。`,o,['1つずつ けいさんして たしかめよう。','ひかれる かずと ひく かずを 1ずつ おおきく しても、こたえは かわらないよ。'],`こたえが ${N}に なる しきは、ひかれる かずと ひく かずの ちがいが ${N}の しき。`);}
   if(type==='story1'){const ts=qshuf(r,['add','grow','left','diff']).slice(0,3),used=new Set(),pairs=[];
     for(const t of ts){for(let u=0;u<40;u++){const a=qri(r,3,9),b=qri(r,1,a-1),ex=(t==='add'||t==='grow')?`${a}＋${b}`:`${a}－${b}`;if(used.has(ex)||a+b>10)continue;used.add(ex);
       const tx={add:`あかい はなが ${a}こ、しろい はなが ${b}こ さいて います。あわせて なんこ？`,grow:`かごに みかんが ${a}こ。${b}こ もらうと ぜんぶで なんこ？`,left:`あめが ${a}こ あります。${b}こ たべると のこりは なんこ？`,diff:`いぬが ${a}ひき、ねこが ${b}ひき います。ちがいは なんびき？`}[t];pairs.push([tx,ex]);break;}}
@@ -1086,8 +1086,8 @@ function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
   if(type==='len2'){const L=[['ノートの あつさ','4','mm'],['えんぴつの 長さ','17','cm'],['ありの 体の 長さ','5','mm'],['きょうかしょの よこの 長さ','18','cm'],['1円玉の さしわたし','2','cm'],['つめの はば','1','cm'],['10円玉の あつさ','2','mm'],['はがきの たての 長さ','15','cm']];const it=L[i%L.length];
     return qChoice(g,`th.len2.${i%L.length}`,`${it[0]}は、およそ ${it[1]}（　）。あう たんいは どれ？`,['mm','cm'],['mm','cm'].indexOf(it[2]),['1cmは 10mm だよ。ものさしで 1cmの 長さを 思い出そう。','その 数を cmと mmに して、じっさいの 長さと くらべよう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
   if(type==='div3'){const b=qri(r,2,6),q=qri(r,2,9),a=b*q,goods=[`${a}この あめを ${b}人で 同じ 数ずつ 分けます。1人分は 何こ？`,`${a}この あめを 1人に ${b}こずつ 分けます。何人に 分けられる？`,`${a}cmの テープを ${b}cmずつ 切ります。何本 とれる？`],
-      bads=[`${a}この あめに ${b}こ ふえると、ぜんぶで 何こ？`,`${a}この あめの うち ${b}こ 食べると、のこりは 何こ？`,`1人に ${a}こずつ ${b}人に くばると、ぜんぶで 何こ？`,`${b}この あめを ${a}人で 分けます。`];
-    const o=mkOpts(r,goods,bads.slice(0,3),2,5);return qMulti(g,`th.div3.${a}_${b}.`+o.map(x=>x.ok?1:0).join(''),`${a}÷${b} の しきに なる お話を ぜんぶ えらぼう。`,o,['「同じ 数ずつ 分ける」「何こずつ 分ける」お話を さがそう。','1人分を もとめる ときも、何人に 分けられるかを もとめる ときも、わり算に なるよ。'],`${a}÷${b} に なるのは、${a}を ${b}人で 同じ 数ずつ 分ける お話と、${a}を ${b}ずつ 分ける お話。`);}
+      bads=[`${a}この あめが あります。${b}こ もらうと、ぜんぶで 何こに なる？`,`${a}この あめが あります。${b}こ 食べると、のこりは 何こに なる？`,`1人に ${a}こずつ、${b}人に あめを くばります。ぜんぶで 何こ いる？`,`${a}cmの テープに ${b}cmの テープを つなぎます。何cmに なる？`];
+    const o=mkOpts(r,goods,bads,2,5);return qMulti(g,`th.div3.${a}_${b}.`+o.map(x=>x.ok?1:0).join(''),`${a}÷${b} の しきに なる お話を ぜんぶ えらぼう。`,o,['「同じ 数ずつ 分ける」「何こずつ 分ける」お話を さがそう。','1人分を もとめる ときも、何人に 分けられるかを もとめる ときも、わり算に なるよ。'],`${a}÷${b} に なるのは、${a}を ${b}人で 同じ 数ずつ 分ける お話と、${a}を ${b}ずつ 分ける お話。`);}
   if(type==='est3'){const h=qri(r,2,8),a=h*100+pick2(r,[-3,-2,-1,1,2,3])*qri(r,1,4),b=qri(r,2,9),c=h*100*b;const ch=qshuf(r,[c,c*10,c/10,(h+1)*100*b].filter(v=>Number.isInteger(v)));
     return qChoice(g,`th.est3.${a}x${b}`,`${a}×${b} の 答えは、およそ いくつ？`,ch.map(String),ch.indexOf(c),[`${a}を 何百と みて、見当を つけよう。`,`${a}は およそ ${h*100}。${h*100}×${b}を 考えよう。`],`${a}を およそ ${h*100}と みると、${h*100}×${b}＝${c}。答えは ${c}ぐらい。`);}
   if(type==='wt3'){const L=[['1円玉 1まいの 重さ','1','g'],['えんぴつ 1本の 重さ','6','g'],['ランドセルの 重さ','1','kg'],['トラックの 重さ','4','t'],['お米 1ふくろの 重さ','5','kg'],['ノート 1さつの 重さ','80','g'],['ぞうの 重さ','5','t'],['りんご 1この 重さ','300','g']];const it=L[i%L.length];
@@ -1138,11 +1138,16 @@ function findGen(g,type,i){const r=QR(13007+g*1000+i*41+type.length*5);
     const ord=qshuf(r,[0,1,2]);return qChoiceM(g,`fd.${type}.${a}_${b}`,'この ひっ算は まちがって います。まちがいの わけは どれ？',{img:hissanSVG(a,b,type==='hsa2'?'+':'−',wr),alt:'ひっ算'},ord.map(k=>ops[k]),ord.indexOf(0),
       [type==='hsa2'?'一の位の 計算で、10を こえて いないかな。':'一の位は ひけるかな。ひけない ときは どうするんだっけ。',`正しく 計算して、赤い 答えと くらべよう。`],
       type==='hsa2'?`正しい 答えは ${a+b}。一の位が 10を こえたら、十の位に 1 くり上げるよ。`:`正しい 答えは ${a-b}。一の位が ひけない ときは、十の位から 1 くり下げて 計算するよ。`);}
-  if(type==='bar3'){const cats=['りんご','みかん','いちご','ぶどう'],s=pick2(r,[2,5,10]),vals=cats.map(()=>s*qri(r,2,10));let k;do{k=qri(r,0,3);}while(vals[k]/s===vals[k]);const v=vals[k],tick=v/s;
-    const ops=['1目もりを 1人と みて しまった','ほかの ぼうを 読んで しまった','目もりの 数を 数えまちがえた'],ord=qshuf(r,[0,1,2]);
-    return qChoiceM(g,`fd.bar3.${vals.join('_')}.${k}`,`ぼうグラフで、${cats[k]}が すきな 人数を、ゆうさんは「${tick}人」と 読みました。まちがいの わけは どれ？`,{img:barSVG(cats,vals,s),alt:'ぼうグラフ'},ord.map(x=>ops[x]),ord.indexOf(0),
-      ['まず、1目もりが 何人を あらわして いるかを たしかめよう。',`0と ${5*s}の 間が 5目もりに 分かれて いるよ。`],`この グラフの 1目もりは ${s}人。${cats[k]}は ${tick}目もりなので ${v}人。`);}
-  if(type==='cir3'){const d=pick2(r,[4,6,8,10,12]),ops=[`直径 ${2*d}cmの 円に なる`,`直径 ${d}cmの 円に なる`,`直径 ${d/2}cmの 円に なる`],ord=qshuf(r,[0,1,2]);
+  if(type==='bar3'){const cats=['りんご','みかん','いちご','ぶどう'],s=pick2(r,[2,5,10]),ops=['1目もりを 1人と みて しまった','ほかの ぼうを 読んで しまった','目もりの 数を 数えまちがえた'];
+    let vals,k,v,tick,kind,w,j=-1;for(let u=0;u<60;u++){vals=cats.map(()=>s*qri(r,2,10));k=qri(r,0,3);v=vals[k];tick=v/s;kind=i%3;
+      if(kind===0)w=tick;else if(kind===1){j=qri(r,0,3);w=vals[j];}else w=v+pick2(r,[-1,1])*s;
+      if(w===v||w<=0)continue;if(kind!==0&&w===tick)continue;if(kind!==1&&vals.some((x,m)=>m!==k&&x===w))continue;if(kind!==2&&Math.abs(w-v)===s)continue;if(kind===1&&(j===k||vals[j]===v))continue;break;}
+    const ord=qshuf(r,[0,1,2]),why=kind===0?`ゆうさんの ${w}人は、目もりの 数を そのまま 人数に して しまって いる。`:kind===1?`ゆうさんの ${w}人は、${cats[j]}の ぼうを 読んで いる。`:`ゆうさんの ${w}人は、目もりを 1つ ${w>v?'多く':'少なく'} 数えて いる。`;
+    return qChoiceM(g,`fd.bar3.${vals.join('_')}.${k}.${w}`,`ぼうグラフで、${cats[k]}が すきな 人数を、ゆうさんは「${w}人」と 読みました。まちがいの わけは どれ？`,{img:barSVG(cats,vals,s),alt:'ぼうグラフ'},ord.map(x=>ops[x]),ord.indexOf(kind),
+      ['まず、1目もりが 何人を あらわして いるかを たしかめよう。',`0と ${5*s}の 間が 5目もりに 分かれて いるよ。${cats[k]}の ぼうの 先を 指で おさえて 数えよう。`],`この グラフの 1目もりは ${s}人。${cats[k]}は ${tick}目もりなので ${v}人。${why}`);}
+  if(type==='cir3'){const d=pick2(r,[4,6,8,10,12]);if(i%2){const op2=[`${d/2}cm`,`${d}cm`,`${2*d}cm`],o2=qshuf(r,[0,1,2]);
+      return qChoiceM(g,`fd.cir3b.${d}`,`さとさんは、直径 ${d}cmの 円を かこうと して います。コンパスを 何cmに ひらけば よいかな？`,null,o2.map(x=>op2[x]),o2.indexOf(0),['コンパスの ひらきは、円の 何に なるかな。','コンパスの ひらきは 半径。半径は 直径の 半分だよ。'],`コンパスの ひらきは 半径に なる。直径 ${d}cmの 円の 半径は ${d/2}cm なので、${d/2}cmに ひらく。`);}
+    const ops=[`直径 ${2*d}cmの 円に なる`,`直径 ${d}cmの 円に なる`,`直径 ${d/2}cmの 円に なる`],ord=qshuf(r,[0,1,2]);
     return qChoiceM(g,`fd.cir3.${d}`,`さとさんは、直径 ${d}cmの 円を かこうとして、コンパスを ${d}cmに ひらいて かきました。できた 円は どうなる？`,null,ord.map(x=>ops[x]),ord.indexOf(0),['コンパスの ひらきは、円の 何に なるかな。','コンパスの ひらきは 半径。直径は 半径の 2つ分だよ。'],`コンパスの ひらきは 半径に なるので、半径 ${d}cm、直径 ${2*d}cmの 円に なる。直径 ${d}cmの 円なら、コンパスは ${d/2}cmに ひらく。`);}
   if(type==='net4'){const a=qri(r,0,3),b=qri(r,0,3),cells=[[0,1],[1,1],[2,1],[3,1],[a,0],[b,2]],opp=[2,3,0,1,5,4],lab=qshuf(r,KATA.slice(0,6)),F=qri(r,0,5),S=60,ox=60,oy=20;
     let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">`;cells.forEach(([x,y],j)=>{if(j===F)svg+=`<rect x="${ox+x*S}" y="${oy+y*S}" width="${S}" height="${S}" fill="#ffb4a2" stroke="#3a2a20" stroke-width="2.5"/>${labT(ox+x*S+S/2,oy+y*S+S/2,lab[j])}`;});
@@ -1200,7 +1205,7 @@ function moreGen(g,type,i){const r=QR(17011+g*1000+i*43+type.length*13);
       hints:['正方形は、かどが ぜんぶ 直角で、へんの 長さが ぜんぶ 同じ 四角形。','点の 数を 数えて へんの 長さを くらべよう。かどは 三角じょうぎの 直角で たしかめよう。'],exp:'正方形は、4つの かどが ぜんぶ 直角で、4つの へんの 長さが ぜんぶ 同じ 四角形。どちらかが ちがえば 正方形では ない。',html:'正方形と いえるか'};}
   if(type==='band5'){let tA,tB,pA,pB;for(;;){tA=qri(r,2,6)*20;tB=qri(r,2,6)*20;pA=qri(r,3,7)*10;pB=qri(r,2,6)*10;if(pA>pB&&tA*pA<tB*pB&&tA!==tB)break;}
     const nA=tA*pA/100,nB=tB*pB/100;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 140">${bandSVG('1組',tA,[['犬',pA],['ねこ',100-pA]])}<g transform="translate(0,70)">${bandSVG('2組',tB,[['犬',pB],['ねこ',100-pB]])}</g></svg>`;
-    const ops=[`いえない。1組の 犬は ${nA}人、2組の 犬は ${nB}人で、2組の ほうが 多い。`,'いえる。1組の ほうが 犬の 割合が 大きいから。','いえない。2組の ほうが 犬の 割合が 大きいから。'],ord=qshuf(r,[0,1,2]);
+    const ops=[`いえない。1組の 犬は ${nA}人、2組の 犬は ${nB}人で、2組の ほうが 多い。`,`いえる。1組の 犬は ${pA}％、2組の 犬は ${pB}％で、1組の ほうが 多い。`,`いえない。2組の ほうが 人数が 多いので、犬が すきな 人も かならず 多く なる。`],ord=qshuf(r,[0,1,2]);
     return {kind:'choice',key:`mo.band5.${tA}_${pA}_${tB}_${pB}`,ans:'qk',qk:{kind:'choice',prompt:qkT('すきな どうぶつを しらべた 帯グラフです。「犬が すきな 人は、1組の ほうが 多い」と いえるかな？',g),media:{html:svg},options:ord.map(x=>qkT(ops[x],g)),answer:ord.indexOf(0)},
       hints:['割合が 大きくても、人数が 多いとは かぎらないよ。','人数＝全体の 人数×割合。それぞれ 計算して くらべよう。'],exp:`1組は ${tA}×${pA/100}＝${nA}人、2組は ${tB}×${pB/100}＝${nB}人。全体の 人数が ちがう ときは、割合だけで 人数を くらべられない。`,html:'帯グラフで くらべる'};}
   if(type==='circ6'){const rr=qri(r,2,9),k=pick2(r,['full','half','quarter']),f={full:'',half:'÷2',quarter:'÷4'}[k],nm={full:'円',half:'半円',quarter:'円の 4分の1'}[k],dia=r()<.5;
@@ -1238,9 +1243,9 @@ function moreGen2(g,type,i){const r=QR(19013+g*1000+i*47+type.length*17);
     return {kind:'choice',key:`mo.fill2.${a}_${b}.${box.join('')}`,ans:'qk',qk:{kind:'choice',prompt:qkT('ひっ算の □に 入る 数は どれかな？',g),media:{html:hissanBox(a,b,box)},options:ord.map(String),answer:ord.indexOf(ans)},
       hints:['一の位から じゅんに 考えよう。くり上がりは あるかな。','わかって いる 数を つかって、□に 数を 入れて たしかめよう。'],exp:`${a}＋${b}＝${a+b}。□には ${ans}が 入る。一の位で くり上がった 1も わすれずに。`,html:'ひっ算の □うめ'};}
   if(type==='ment3'){const a=qri(r,21,68),b=qri(r,12,29);if((a%10)+(b%10)<10)return null;const s=a+b,bt=b-b%10,bo=b%10,at=a-a%10,ao=a%10;
-    const goods=[`${a}＋${bt}＝${a+bt}、${a+bt}＋${bo}＝${s}`,`${at}＋${bt}＝${at+bt}、${ao}＋${bo}＝${ao+bo}、${at+bt}＋${ao+bo}＝${s}`],bads=[`${a}＋${bt}＝${a+bt}、${a+bt}＋${bo}＝${s-10}`,`${at}＋${bt}＝${at+bt}、${ao}＋${bo}＝${ao+bo}、${at+bt}＋${ao+bo-10}＝${s-10}`,`${a}＋${bo}＝${a+bo}、${a+bo}＋${bt}＝${s+1}`];
-    const o=mkOpts(r,goods,bads,2,4);return qMulti(g,`mo.ment3.${a}_${b}.`+o.map(x=>x.ok?1:0).join(''),`${a}＋${b} を あんざんで 計算します。正しい しかたを ぜんぶ えらぼう。`,o,['とちゅうの 計算を 1つずつ たしかめよう。','たす 数を 何十と いくつに 分けたり、十の位と 一の位に 分けたり して 考えるよ。'],`${a}＋${b}＝${s}。たす 数を 分けても、位ごとに 分けても 計算できる。`);}
-  if(type==='lsq4'){const W=qri(r,6,12),H=qri(r,5,10),w=qri(r,2,W-3),h=qri(r,2,H-3),A=W*H-w*h;const goods=[`${W}×${H}－${w}×${h}`,`${W}×${H-h}＋${W-w}×${h}`,`${W-w}×${H}＋${w}×${H-h}`],bads=[`${W}×${H}－${W-w}×${H-h}`,`${W}×${H}＋${w}×${h}`,`${W-w}×${H-h}＋${w}×${h}`].filter(e=>qEval(e)!==A);
+    const goods=[`${a}＋${bt}＝${a+bt}、${a+bt}＋${bo}＝${s}`,`${at}＋${bt}＝${at+bt}、${ao}＋${bo}＝${ao+bo}、${at+bt}＋${ao+bo}＝${s}`],bads=[`${a}＋${bt}＝${a+bt}、${a+bt}＋${bo}＝${s-10}`,`${at}＋${bt}＝${at+bt}、${ao}＋${bo}＝${ao+bo}、${at+bt}＋${ao+bo}＝${s-10}`,`${a}＋${bo}＝${a+bo}、${a+bo}＋${bt}＝${s+1}`];
+    const o=qshuf(r,[...goods.map(t=>({t,ok:true})),{t:bads[1],ok:false},{t:bads[pick2(r,[0,2])],ok:false}]);return qMulti(g,`mo.ment3.${a}_${b}.`+o.map(x=>x.ok?1:0).join(''),`${a}＋${b} を あんざんで 計算します。正しい しかたを ぜんぶ えらぼう。`,o,['とちゅうの 計算を 1つずつ たしかめよう。','たす 数を 何十と いくつに 分けたり、十の位と 一の位に 分けたり して 考えるよ。'],`${a}＋${b}＝${s}。たす 数を 分けても、位ごとに 分けても 計算できる。`);}
+  if(type==='lsq4'){const W=qri(r,6,12),H=qri(r,5,10),w=qri(r,2,W-3),h=qri(r,2,H-3),A=W*H-w*h;const goods=[`${W}×${H}－${w}×${h}`,`${W}×${H-h}＋${W-w}×${h}`,`${W-w}×${H}＋${w}×${H-h}`],bads=[`${W}×${H}－${W-w}×${H-h}`,`${W}×${H}＋${w}×${h}`,`${W-w}×${H-h}＋${w}×${h}`,`${W}×${H-h}＋${W}×${h}`,`${W-w}×${H}＋${W}×${H-h}`].filter(e=>qEval(e)!==A);
     const o=mkOpts(r,goods,bads,qri(r,2,3),4);return {kind:'multi',key:`mo.lsq4.${W}${H}${w}${h}.`+o.map(x=>x.ok?1:0).join(''),ans:'qk',qk:{kind:'multi',prompt:qkT('この 形の 面積を もとめる 式として 正しい ものを ぜんぶ えらぼう。',g),media:{html:lShape(W,H,w,h,'cm')},options:o.map(x=>x.t),answer:o.map((x,j)=>x.ok?j:-1).filter(j=>j>=0)},
       hints:['長方形に 分けたり、大きな 長方形から ひいたり して 考えよう。','書いて いない 辺の 長さは、わかって いる 長さの たし算や ひき算で もとめられるよ。'],exp:`面積は ${A}cm²。2つの 長方形に 分けても、大きな 長方形から 欠けた 部分を ひいても もとめられる。`,html:'組み合わせた 形の 面積の 式'};}
   if(type==='make5'){const goods=['3つの 辺の 長さ','2つの 辺の 長さと、その 間の 角の 大きさ','1つの 辺の 長さと、その 両はしの 角の 大きさ'],bads=['3つの 角の 大きさ','2つの 辺の 長さと、その 間では ない 角の 大きさ','1つの 辺の 長さと、1つの 角の 大きさ'];
@@ -1253,9 +1258,9 @@ function moreGen2(g,type,i){const r=QR(19013+g*1000+i*47+type.length*17);
       hints:['2つの 直方体に 分けたり、大きな 直方体から ひいたり して 考えよう。','前の 面の 面積に おくゆきを かけても もとめられるよ。'],exp:`体積は ${(W*H-w*h)*D}cm³。2つの 直方体に 分ける・大きな 直方体から ひく・前の 面の 面積×おくゆき の どれでも もとめられる。`,html:'組み合わせた 立体の 体積の 式'};}
   if(type==='spd5'){const ta=qri(r,2,6),tb=qri(r,2,6),va=qri(r,6,12)*10,vb=qri(r,6,12)*10,da=va*ta,db=vb*tb;if(ta===tb)return null;const ai=va>vb?0:va<vb?1:2;
     return qChoice(g,`mo.spd5.${ta}${tb}${va}${vb}`,`Aさんは ${ta}分で ${da}m、Bさんは ${tb}分で ${db}m 歩きました。速いのは どちらかな？`,['Aさん','Bさん','同じ'],ai,['道のりも 時間も ちがうね。1分あたりに 進む 道のりで くらべよう。','分速＝道のり÷時間。'],`Aさんは 分速 ${va}m、Bさんは 分速 ${vb}m。${ai===2?'同じ 速さ。':(ai===0?'Aさん':'Bさん')+'の ほうが 速い。'}`);}
-  if(type==='ratio6'){const a=qri(r,2,9),b=qri(r,2,9);if(a===b||gcdQ(a,b)>1)return null;const goods=[2,3,4,5,6].map(k=>`${a*k}：${b*k}`),bads=[1,2,3,4].map(k=>`${a+k}：${b+k}`).concat([`${b}：${a}`,`${a*2}：${b*3}`]);
+  if(type==='ratio6'){const a=qri(r,2,9),b=qri(r,2,9);if(a===b||gcdQ(a,b)>1)return null;const goods=[2,3,4,5,6].map(k=>`${a*k}：${b*k}`),bads=[2,3,4].map(k=>`${a*k}：${b+a*(k-1)}`).concat([2,3,4].map(k=>`${a*k}：${b*k+1}`),[2,3].map(k=>`${b*k}：${a*k}`),[`${a+1}：${b+1}`]).filter((t,m,A)=>A.indexOf(t)===m&&!goods.includes(t));
     const o=mkOpts(r,goods,bads,qri(r,2,3),5);return qMulti(g,`mo.ratio6.${a}_${b}.`+o.map(x=>x.t).join('_'),`${a}：${b} と 等しい 比を ぜんぶ えらぼう。`,o,['比の 前と 後ろに 同じ 数を かけたり わったり して いるかな。','同じ 数を たしても、等しい 比には ならないよ。比の 値で たしかめよう。'],`${a}：${b} の 前と 後ろに 同じ 数を かけると 等しい 比に なる。比の 値は ${a}/${b}。`);}
-  if(type==='zoom6'){const B=pick2(r,[[3,4,5],[2,3,4],[4,5,6],[5,6,8]]),goods=[2,3,0.5,1.5].map(k=>B.map(x=>+(x*k).toFixed(1)).join('cm・')+'cm'),bads=[B.map(x=>x+1),B.map(x=>x+2),[B[0]*2,B[1]*2,B[2]*2+1],[B[0]*2,B[1]*3,B[2]*2]].map(t=>t.join('cm・')+'cm');
+  if(type==='zoom6'){const B=pick2(r,[[3,4,5],[2,3,4],[4,5,6],[5,6,8]]),goods=[2,3,0.5,1.5].map(k=>B.map(x=>+(x*k).toFixed(1)).join('cm・')+'cm'),bads=[B.map(x=>x+B[0]),B.map(x=>x+2),[B[0]*2,B[1]*2,B[2]*2+1],[B[0]*3,B[1]*3+1,B[2]*3],[B[0]*1.5,B[1]*1.5,B[2]*1.5+1],[B[0]*2,B[1]*3,B[2]*2]].map(t=>t.join('cm・')+'cm');
     const o=mkOpts(r,goods,bads,qri(r,2,3),5);return qMulti(g,`mo.zoom6.${B.join('')}.`+o.map(x=>x.t).join('_'),`辺の 長さが ${B.join('cm・')}cmの 三角形が あります。この 三角形の 拡大図や 縮図に なって いる 三角形の 辺の 長さを ぜんぶ えらぼう。`,o,['3つの 辺が、どれも 同じ 何倍に なって いるかな。','どの 辺にも 同じ 数を たしても、拡大図には ならないよ。'],'拡大図・縮図は、対応する 辺の 長さが どれも 同じ 倍に なって いる。');}
   if(type==='pv6'){const P=['1本 60円の ペンの 本数と 代金','高さが 4cmの 三角形の 底辺と 面積','時速 40kmで 走る 時間と 道のり','正方形の 1辺の 長さと まわりの 長さ'],I=['面積が 24cm²の 長方形の たてと よこ','24kmの 道のりを 進む 速さと かかる 時間','面積が 12cm²の 三角形の 底辺と 高さ','120この あめを 同じ 数ずつ 分ける 人数と 1人分の 数'],N=['正方形の 1辺の 長さと 面積','年れいと 身長','20cmの ろうそくの もえた 長さと のこりの 長さ'];
     const items=qshuf(r,[...qshuf(r,P).slice(0,2).map(t=>({label:t,group:0})),...qshuf(r,I).slice(0,2).map(t=>({label:t,group:1})),...qshuf(r,N).slice(0,1).map(t=>({label:t,group:2}))]);
@@ -1755,7 +1760,8 @@ addEventListener('keydown',e=>{
   const m=openModal();
   if(m){if(e.key==='Escape'){e.preventDefault();if(m.id==='mapM'&&mapCard){const k=mapCard;closeCard();const b=$(`.mcard[data-k="${k}"]`);if(b)b.focus();}else m.querySelector('.big').click();}
     else if(KEYS[e.key]){e.preventDefault();if(m.id==='mapM')mapMove(e.key);else moveFocus(m,e.key);}return;}
-  if($('#learn').classList.contains('on')){learnKey(e);return;}
+  if($('#learn').classList.contains('on')){if(e.key==='Escape'&&!e.repeat){e.preventDefault();$('#lQuit').click();return;}learnKey(e);return;}
+  {const ls=document.querySelector('.lscreen.on');if(e.key==='Escape'&&ls&&ls.id!=='amap'){const qb=ls.querySelector('[id$="Quit"]');if(qb){e.preventDefault();qb.click();return;}}}
   if($('#lres').classList.contains('on')||$('#sTitle').classList.contains('on')||$('#sSelect').classList.contains('on')){
     if(KEYS[e.key]){e.preventDefault();moveFocus(document.querySelector('.screen.on,.lscreen.on'),e.key);}return;}
   if(dlg&&dlg.i===dlg.lines.length-1&&dlg.choices){
@@ -2702,7 +2708,7 @@ function answer(v){
     else if(L.stage<3){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{fb('もういちど かぞえてみよう',true);speak('もういちど かぞえてみよう');}}updHintBtn();},400);
   const em=ERR_MSG[tg]||'おしい！';fb(em,true);if(ERR_MSG[tg])speak(em);
 }
-/* キーボードで答える：数字をそのまま打つ。「1」と「10」で迷うときは約0.9秒待つ。Backspace/Esc で打ち直し */
+/* キーボードで答える：数字をそのまま打つ。「1」と「10」で迷うときは約0.9秒待つ。Backspace で打ち直し。Esc は 右上の「✕ やめる」 */
 function learnKey(e){
   if(!L)return;if(L.set[L.i]&&L.set[L.i].qk)return; // あたらしい 答え方は quiz-kit が キーを うけとる
   const cp=L.set[L.i];if(cp&&cp.choices){const bs=[...document.querySelectorAll('#pad .ch')];
@@ -2720,7 +2726,7 @@ function learnKey(e){
 $('#lHint').addEventListener('click',e=>{if(!L||L.lock||L.stage>=3)return;L.stage++;showHint();});
 $('#lSpeak').addEventListener('click',()=>{if(L)speak(L.set[L.i].read);});
 let quitT=0;
-function quitArm(on){const b=$('#lQuit');b.classList.toggle('warn',on);b.textContent=on?'ほんとうに とじる？':'✕ とじる';clearTimeout(quitT);if(on)quitT=setTimeout(()=>quitArm(false),3000);}
+function quitArm(on){const b=$('#lQuit');b.classList.toggle('warn',on);b.textContent=on?'ほんとうに やめる？':'✕ やめる';clearTimeout(quitT);if(on)quitT=setTimeout(()=>quitArm(false),3000);}
 $('#lFuri').addEventListener('click',()=>toggleFuri(true));
 $('#lQuit').addEventListener('click',()=>{if(!$('#lQuit').classList.contains('warn')){quitArm(true);return;}
   quitArm(false);if('speechSynthesis' in window)speechSynthesis.cancel();$('#learn').classList.remove('on');L=null;backToField([]);});
