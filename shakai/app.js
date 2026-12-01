@@ -72,31 +72,68 @@ function unitStar(u) { return Math.min(...u.courses.map((c) => starOf(c.id))); }
 
 // ---------- エリアの 画面 ----------
 let curPlace = null;
+const SAY = {
+  oka: '{地図|ちず}の おかへ ようこそ。{方位|ほうい}や {地図|ちず}の きごう、{世界|せかい}の {国|くに}を しらべよう。',
+  stadium: 'とどうふけん スタジアムだよ。47の {都道府県|とどうふけん}の {場所|ばしょ}と {名前|なまえ}に ちょうせん！',
+  tou: 'れきしの とうだよ。{下|した}の かいから {昔|むかし}の {時代|じだい}。{屋上|おくじょう}では {学|まな}んだ {時代|じだい}が まざるよ。',
+  nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。',
+  minato: 'くらしの {港|みなと}だよ。',
+};
+const stampH = (st) => `<span class="stamp${st === 2 ? ' s2' : st === 1 ? ' s1' : ''}" aria-label="${st === 2 ? 'ていちゃく' : st === 1 ? 'クリア' : 'まだ'}">${st === 2 ? '★' : '☆'}</span>`;
+/** エリアの 中の ふくしゅう・ノート（左の はこ） */
+function areaExtra() {
+  const n = reviewCount(), nl = activeNotes().length;
+  return `<div class="nbox"><h3>🔁 きょうの ふくしゅう</h3><p>${rubyHtml(F(n ? `${n}こ あるよ。わすれる {前|まえ}に もう{一度|いちど}！` : 'きょうは ないよ。'))}</p>${n ? '<button class="nbtn" type="button" data-go="rev">🔁 ふくしゅうする</button>' : ''}
+  <h3 style="margin-top:8px">📒 チャレンジ ノート</h3><p>${rubyHtml(F(nl ? `${nl}こ のって いるよ。` : 'からっぽ！ すごい！'))}</p><button class="nbtn sub2" type="button" data-go="note">${nl ? '📒 れんしゅうする' : '🚀 チャレンジ もんだい'}</button></div>`;
+}
 export async function openPlace(place) {
   curPlace = place;
   const box = $('#areaBody'), info = PLACES_INFO[place];
+  $('#area').dataset.area = place;
   $('#areaTitle').innerHTML = rubyHtml(F(info.ruby));
+  const bg = place === 'tou' ? 'tou_1f' : BG[place]; $('#areaBg').src = bg ? img(bg) : ''; $('#areaBg').hidden = !bg;
+  $('#areaSay').innerHTML = rubyHtml(F(SAY[place] || ''));
+  $('#areaExtra').innerHTML = grade() >= 3 ? areaExtra() : '';
+  $('#areaExtra').querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    $('#area').classList.remove('on');
+    const ok = b.dataset.go === 'rev' ? startReview(PER, null) : startNote(PER, null);
+    if (!ok) { $('#area').classList.add('on'); toast('いまは もんだいが ないよ。'); }
+  }));
   box.innerHTML = '';
   const list = unitsFor(place);
-  if (grade() < 3) { box.innerHTML = '<p>しゃかいの べんきょうは 3年生から だよ。</p>'; }
-  else if (!list.length) { box.innerHTML = '<p>ここは まだ じゅんびちゅう だよ。<br>もうすこし まってね。</p>'; }
-  for (const u of list.sort((a, b) => b.grade - a.grade || (a.floor || 0) - (b.floor || 0) || a.id.localeCompare(b.id))) {
+  if (grade() < 3) { box.innerHTML = '<p class="small">しゃかいの べんきょうは 3年生から だよ。</p>'; }
+  else if (!list.length) { box.innerHTML = '<p class="small">ここは まだ じゅんびちゅう だよ。<br>もうすこし まってね。</p>'; }
+  const sorted = list.sort((a, b) => b.grade - a.grade || (a.floor || 0) - (b.floor || 0) || a.id.localeCompare(b.id));
+  // れきしの とう：かいごとに 1つの まとまり（1つの 単元＝1まいの カード）
+  const groups = [];
+  for (const u of sorted) {
+    const key = u.floor ? 'f' + u.floor : u.id;
+    let g = groups.find((x) => x.key === key);
+    if (!g) groups.push((g = { key, floor: u.floor, units: [] }));
+    g.units.push(u);
+  }
+  for (const g of groups) {
     const sec = document.createElement('section'); sec.className = 'unit';
-    const us = unitStar(u);
-    sec.innerHTML = `<h3>${u.floor ? `<span class="tagr fl">${rubyHtml(F(FLOOR[u.floor]))}</span>` : ''}${u.grade < grade() ? '<span class="tagr">ふくしゅう</span>' : u.grade > grade() ? '<span class="tagr">ちょうせん</span>' : ''}${rubyHtml(F(`${u.grade}{年|ねん}　` + u.ruby))} <span class="ust">${us === 2 ? '★' : us === 1 ? '☆' : ''}</span></h3>`;
-    const row = document.createElement('div'); row.className = 'courses';
-    for (const c of u.courses) {
+    const u0 = g.units[0];
+    const rel = u0.grade < grade() ? '<span class="tagr">ふくしゅう</span>' : u0.grade > grade() ? '<span class="tagr">ちょうせん</span>' : '';
+    sec.innerHTML = g.floor
+      ? `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${rubyHtml(F(FLOOR[g.floor]))}</div>`
+      : `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${rubyHtml(F(u0.ruby))}${stampH(unitStar(u0))}</div>`;
+    const row = document.createElement('div'); row.className = 'ulist';
+    let no = 0;
+    for (const u of g.units) for (const c of u.courses) {
+      no++;
       const open = await courseOpen(c), st = starOf(c.id);
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'cbtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="cno">${c.id.split('#')[1]}</span><span class="cnm">${rubyHtml(F(c.ruby))}</span><span class="cst">${st === 2 ? '★' : st === 1 ? '☆' : '・'}</span>`;
+      const nm = g.floor && u.courses.length === 1 ? u.ruby : c.ruby;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${rubyHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
     sec.appendChild(row); box.appendChild(sec);
   }
-  setBg($('#area'), BG[place]);
   $('#area').classList.add('on');
-  setTimeout(() => box.querySelector('.cbtn:not(.shut)')?.focus(), 30);
+  setTimeout(() => box.querySelector('.ubtn:not(.shut)')?.focus({ preventScroll: true }), 30);
 }
 export function closePlace() { $('#area').classList.remove('on'); window.SHMAP?.resume(); }
 
@@ -132,35 +169,65 @@ async function startCourse(u, c, o = {}) {
 }
 function run(o) {
   L = { ...o, i: 0, res: [], t0: performance.now(), redoAdded: false };
-  setBg($('#lesson'), o.unit ? (o.unit.floor ? FLOOR_BG[o.unit.floor] : BG[o.unit.place]) : null);
+  $('#lesson').dataset.area = o.unit ? o.unit.place : '';
   $('#area').classList.remove('on'); $('#lesson').classList.add('on');
   $('#lTitle').innerHTML = rubyHtml(F(o.title));
   show();
 }
 let ctl = null;
+const wide = () => innerWidth >= 900 && innerWidth / innerHeight >= 1.15;
+const plainLen = (x) => String(x).replace(/\{([^|}]+)\|[^}]+\}/g, '$1').replace(/<[^>]+>/g, '').length;
+function drawDots() {
+  $('#lDots').innerHTML = L.qs.map((x, k) => {
+    const r = L.res[k], now = k === L.i && !(r);
+    return `<i class="${now ? 'c' : r ? (r.status === 'self' ? 'd' : 'm') : ''}${x.redo ? ' redo' : ''}"></i>`;
+  }).join('');
+}
+/** フクロウの ふきだし（kind：ok・hint・miss） */
+function say(kind, lead, html, next) {
+  const t = $('#lTalk'); t.hidden = false; t.className = 'talk ' + kind;
+  $('#lFace').src = img(kind === 'ok' ? 'guide_happy' : kind === 'hint' ? 'guide_think' : 'guide_normal');
+  $('#lExp').innerHTML = `<span class="lead">${rubyHtml(F(lead))}</span>${html ? `<span class="ex">${html}</span>` : ''}`;
+  $('#lNext').hidden = !next;
+  if (kind === 'hint') { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
+}
+function hideTalk() { $('#lTalk').hidden = true; $('#lNext').hidden = true; }
 function show() {
   const q = L.qs[L.i];
-  $('#lDots').innerHTML = L.qs.map((x, k) => `<i class="${k < L.i ? (L.res[k].status === 'self' ? 'ok' : 'hl') : k === L.i ? 'now' : ''}${x.redo ? ' redo' : ''}"></i>`).join('');
-  markSeen(q);
-  $('#lNext').hidden = true; $('#lExp').hidden = true; $('#lHint').hidden = !(q.hints && q.hints.length);
+  drawDots(); markSeen(q); hideTalk();
+  $('#lHint').hidden = !(q.hints && q.hints.length);
   ctl?.destroy();
-  ctl = mountQuestion($('#lQ'), prepQ(q), { onAnswer, furigana: 'show' });
+  const pq = prepQ(q);
+  ctl = mountQuestion($('#lQ'), pq, { onAnswer, furigana: 'show', theme: 'island', showHint: false }); // 14-7：答え方の 見た目は quiz-kit 0.5.0 の テーマ。ヒントは フクロウの ふきだしで 出す
+  const box = $('#lQ .qk');
+  // 地図や 図が ある 問題は、横長の 画面なら 左に 図・右に 問題
+  const hasMedia = !!$('#lQ .qk-media');
+  box?.classList.toggle('two', hasMedia && wide());
+  $('#lMain').classList.toggle('top', !!(q.kind === 'tap'));
+  const op = $('#lQ .qk-opts'); if (op && pq.options && pq.options.some((o) => plainLen(o) > 12)) op.classList.add('long');
   setTimeout(() => { if (q.media && q.media.img) { const im = $('#lQ .qk-media img'); if (im) im.classList.add('kigo'); } }, 0);
+  $('#lScroll').scrollTop = 0;
 }
+const exH = (q) => (q.expl ? rubyHtml(F(q.expl)) : '');
 function onAnswer(r) {
   const q = L.qs[L.i];
   if (r.correct) {
     const status = r.tries === 1 && !r.hintsUsed ? 'self' : 'hint';
-    finishQ(q, status); tone(status === 'self' ? [659, 880] : [523, 659], 0.15);
+    tone(status === 'self' ? [659, 880] : [523, 659], 0.15);
+    say('ok', status === 'self' ? '⭕ せいかい！' : '⭕ せいかい！ ヒントで できたね', exH(q), true);
+    finishQ(q, status);
   } else if (q.retry !== false && ctl.hintsLeft) { // 13-1：ヒント → もう一度（覚えて 答える 問題は すぐ 解説と 答え）
-    tone([330, 262], 0.15); ctl.hint(); ctl.retry(); $('#lHint').hidden = !ctl.hintsLeft;
+    tone([330, 262], 0.15); const h = ctl.hint(); ctl.retry(); $('#lHint').hidden = true;
+    if (q.kind === 'choice') { const b = $(`#lQ .qk-b[data-i="${r.value}"]`); if (b) b.disabled = true; } // えらんだ まちがいは もう おせない
+    say('hint', '💡 もう{一度|いちど} かんがえて みよう', h ? rubyHtml(F(h)) : '', false);
   } else {
-    tone([330, 262], 0.15); ctl.reveal(); finishQ(q, 'review');
+    tone([330, 262], 0.15); ctl.reveal();
+    say('miss', '👀 こたえを 見て たしかめよう', exH(q), true);
+    finishQ(q, 'review');
   }
 }
 function finishQ(q, status) {
   L.res.push({ q, status });
-  if (q.expl) { $('#lExp').innerHTML = (status === 'self' ? '⭕ ' : '💡 ') + rubyHtml(F(q.expl)); $('#lExp').hidden = false; }
   noteAfter(q.tag, status);
   // 13-6 その場で やり直し：まちがえた タグは、セットの おわりに 同じ タグの ちがう 問題を もう1問（最大2問。☆には 数えない）
   if (L.i === L.qs.length - 1 && !L.redoAdded) {
@@ -169,13 +236,15 @@ function finishQ(q, status) {
     const used = new Set(L.qs.map((x) => x.id));
     for (const t of miss) { let q2 = null; for (let k = 0; k < 8; k++) { q2 = newQ(t, new Set(), { units: L.units }); if (!used.has(q2.id)) break; } if (q2 && !used.has(q2.id)) { q2.redo = true; L.qs.push(q2); } }
   }
+  drawDots();
   $('#lHint').hidden = true; $('#lNext').hidden = false;
-  $('#lNext').textContent = L.i + 1 < L.qs.length ? 'つぎへ ▶' : 'けっかを 見る';
-  setTimeout(() => $('#lNext').focus(), 50);
+  $('#lNext').textContent = L.i + 1 < L.qs.length ? (L.qs[L.i + 1].redo ? 'やりなおし ▶' : 'つぎへ ▶') : 'けっか ▶';
+  setTimeout(() => $('#lNext').focus({ preventScroll: true }), 50);
 }
-$('#lHint').addEventListener('click', () => { if (!ctl) return; ctl.hint(); $('#lHint').hidden = !ctl.hintsLeft; });
-$('#lNext').addEventListener('click', () => { L.i++; if (L.i < L.qs.length) show(); else result(); });
-$('#lQuit').addEventListener('click', () => { ctl?.destroy(); ctl = null; $('#lesson').classList.remove('on'); if (L.mode === 'course') openPlace(curPlace); else window.SHMAP?.resume(); L = null; });
+$('#lHint').addEventListener('click', () => { if (!ctl) return; const h = ctl.hint(); $('#lHint').hidden = !ctl.hintsLeft; if (h) say('hint', '💡 ヒント', rubyHtml(F(h)), false); });
+let nxT = 0;
+$('#lNext').addEventListener('click', () => { const t = performance.now(); if (t - nxT < 250) return; nxT = t; L.i++; if (L.i < L.qs.length) show(); else result(); });
+$('#lQuit').addEventListener('click', () => { ctl?.destroy(); ctl = null; hideTalk(); $('#lesson').classList.remove('on'); if (L && L.mode === 'course') openPlace(curPlace); else window.SHMAP?.resume(); L = null; });
 
 // ---------- チャレンジ ノート・ふくしゅう（共通仕様書 13-2・13-6） ----------
 // ノートに 入る：同じ タグを 2週間に 2回 まちがえる。
@@ -262,10 +331,16 @@ async function result() {
   if (gain) lines.push(`🪙 コイン ＋${gain.coin}　🗺️ ちずの かけら ＋${gain.material}${gain.bonus ? '（きょう はじめての しゃかいで ＋2こ！）' : ''}`);
   $('#rBody').innerHTML = lines.map((s) => `<p>${rubyHtml(F(s))}</p>`).join('');
   $('#rOwl').src = img(self >= CLEAR ? 'guide_happy' : 'guide_think');
-  $('#lesson').classList.remove('on'); $('#result').classList.add('on'); tone([523, 659, 784], 0.2);
+  $('#result').dataset.area = L.unit ? L.unit.place : '';
+  $('#rHead').innerHTML = $('#lTitle').innerHTML;
+  const cs = L.mode === 'course' ? starOf(L.course.id) : 0;
+  $('#rStamp').innerHTML = L.mode === 'course' && self >= CLEAR ? `<div class="bigstamp${cs === 2 ? '' : ' s1'}">${cs === 2 ? '★' : '☆'}</div>` : '';
+  $('#rTitle').textContent = L.mode === 'course' && self >= CLEAR ? (cs === 2 ? 'ていちゃく！' : 'クリア！') : 'おわり！';
+  hideTalk(); $('#lesson').classList.remove('on'); $('#result').classList.add('on'); tone([523, 659, 784], 0.2);
   window.SHMAP?.refreshWallet?.();
   setTimeout(() => $('#rBack').focus(), 50);
 }
+$('#rX').addEventListener('click', () => $('#rBack').click());
 $('#rBack').addEventListener('click', () => { $('#result').classList.remove('on'); const m = L && L.mode; L = null; if (m === 'course') openPlace(curPlace); else window.SHMAP?.resume(); });
 
 // ---------- こまごま ----------

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.1.3（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.2.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -76,61 +76,205 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   .title{font-size:40px}#dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}
   #act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}#hint{font-size:17px;top:calc(116px + env(safe-area-inset-top))}
 }
-/* しゃかいの しま：パネル */
-.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(30,60,80,.45);padding:14px;box-sizing:border-box}
+
+/* =========================================================
+   しゃかいの しま v0.2.0：ハテナリアの 見た目（あつ森風）。こくごの しま 0.2.0 の「デザイン指針」に そろえる
+   ・紙：クリーム色に うすい 水玉。ふち なし、角は 大きく まるく、下に やわらかい 影
+   ・名札：エリアの 色の ピル（−2°）。ふきだし：フクロウが ヒント・せいかい・こたえを 話す（画面の 下）
+   ・ボタン：ぷっくり（下に 影）、おすと しずむ。とじるは いつも 右上（✕）。Esc でも とじる
+   ・文字：Zen Maru Gothic（教科書体は 国語の 島だけ）
+   ========================================================= */
+:root{--paper:#fbf6e8;--dot:#efe3c4;--ink:#5b4636;--ink2:#8a7356;--line:#eadfc6;--shadow:#e0d0ad;
+  --ac:#d9825a;--acd:#b05f3a;--acl:#fbe6da;
+  --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif}
+/* エリアの 色（島の 地図の 目印と あわせる） */
+[data-area=oka]{--ac:#5fae7a;--acd:#3f8a58;--acl:#e2f3e6}
+[data-area=nohara]{--ac:#94c54a;--acd:#6c9a2c;--acl:#eef6df}
+[data-area=minato]{--ac:#4fb8cf;--acd:#2f8ea5;--acl:#dcf2f6}
+[data-area=tou]{--ac:#b99a62;--acd:#8f7340;--acl:#f4ecd9}
+[data-area=stadium]{--ac:#ee8a52;--acd:#c4642f;--acl:#fde9dc}
+html,body{font-family:var(--ui);color:var(--ink)}
+button{font-family:inherit;color:inherit}
+.paper{background:var(--paper) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px}
+/* ---------- タイトル・しまの 上 ---------- */
+.screen{background:linear-gradient(#ffe9d6,#fff7e6)}
+.title{color:#c96a3e;font-weight:900;letter-spacing:6px;text-shadow:0 4px 0 #fff,0 7px 0 rgba(140,80,50,.18)}
+.sub{color:#7a5a46;font-weight:700}
+.big{font-weight:900;border:none;border-radius:999px;background:#d9825a;color:#fff;box-shadow:0 7px 0 #b05f3a;letter-spacing:2px}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 #b05f3a}
+.pill{background:var(--paper);color:var(--ink);font-weight:900;border:none;border-radius:999px;box-shadow:0 4px 0 var(--shadow)}
+#place{background:#d9825a;color:#fff;box-shadow:0 4px 0 #b05f3a;transform:rotate(-2deg)}
+#hint{background:#fff3d6}
+.dbtn{border:none;border-radius:22px;background:rgba(251,246,232,.95);color:var(--ink2);box-shadow:0 5px 0 var(--shadow)}
+#act{background:#d9825a;color:#fff;font-weight:900;border:6px solid #fff;box-shadow:0 6px 0 #b05f3a}
+#act:active{transform:translateY(3px);box-shadow:0 2px 0 #b05f3a}
+#toast{background:var(--paper);color:var(--ink);border:none;border-radius:26px;box-shadow:0 6px 0 var(--shadow);font-weight:700}
+.grow{display:flex;gap:12px;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--ink2)}
+.grow select{font-size:22px;min-height:52px;border-radius:999px;padding:0 16px;border:none;box-shadow:0 4px 0 var(--shadow);background:#fff;font-family:inherit;color:var(--ink)}
+/* ---------- 共通の 部品 ---------- */
+.ntag{display:inline-flex;align-items:center;gap:6px;background:var(--ac);color:#fff;font-weight:900;font-size:20px;padding:6px 20px;border-radius:999px;
+  transform:rotate(-2deg);box-shadow:0 4px 0 var(--acd);max-width:100%;line-height:1.45;margin:0}
+.ntag.big{font-size:26px;padding:8px 26px}
+.ntag rt{color:#fff}
+.xbtn{flex:0 0 auto;min-height:56px;min-width:56px;padding:0 20px;border:none;border-radius:999px;background:#fff;color:var(--ink2);font-size:20px;font-weight:900;box-shadow:0 5px 0 var(--shadow)}
+.xbtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.xbtn.hb{background:#fff3d6;color:#9a6a10}
+.btn{min-height:64px;padding:0 30px;border:none;border-radius:999px;background:#ffd66b;color:var(--ink);font-size:23px;font-weight:900;box-shadow:0 6px 0 #d9a93a}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #d9a93a}
+.btn:disabled{background:#e4ddd0;box-shadow:0 6px 0 #c6bdad;color:#9a907f}
+.btn.sub2{background:#fff;box-shadow:0 6px 0 var(--shadow)}
+.btn.ac{background:var(--ac);color:#fff;box-shadow:0 6px 0 var(--acd)}
+.btn.ac:active{box-shadow:0 2px 0 var(--acd)}
+.bubble{position:relative;background:#fff;border-radius:28px;padding:14px 20px;font-size:18px;line-height:1.7;font-weight:700;color:var(--ink);box-shadow:0 5px 0 var(--line);text-align:left}
+.bubble::after{content:"";position:absolute;left:46px;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.small{font-size:16px;color:var(--ink2);font-weight:700}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+@keyframes rise{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* ---------- 小さい まど（あんないじょ・あそびかた） ---------- */
+.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(70,50,40,.35);padding:12px;box-sizing:border-box}
 .modal.on{display:flex}
-.panel.wide{width:min(860px,100%)}
-.panel h2{color:#a0603a}
-.panel .lft{text-align:left;font-size:19px}
-.tabs{display:flex;gap:8px;justify-content:center;margin:6px 0 10px}
-.tab{min-height:52px;padding:0 18px;border-radius:16px;border:3px solid #e3d3b8;background:#fff;font-size:19px;font-weight:bold;color:#7a5a3c}
-.tab.on{background:#ffe3b3;border-color:#d9a050}
-.grow{display:flex;gap:12px;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#4a6a88}
-.grow select{font-size:22px;min-height:52px;border-radius:14px;padding:0 12px;border:3px solid #cbbd9f;font-family:inherit}
-.unit{background:#fff6e6;border-radius:18px;padding:10px 14px 14px;margin:10px 0;text-align:left}
-.unit h3{margin:2px 0 8px;font-size:22px;color:#6b4a2c}
-.unit .ust{color:#e0a020}
-.tagr{display:inline-block;font-size:14px;background:#d8ecf7;color:#2f6f99;border-radius:10px;padding:2px 8px;margin-right:6px;vertical-align:middle}
-.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.cbtn{display:flex;align-items:center;gap:10px;min-height:64px;padding:6px 14px;border:none;border-radius:16px;background:#fff;box-shadow:0 4px 0 #d9c7a6;font-size:19px;font-weight:bold;color:#3a3226;text-align:left}
-.cbtn .cno{flex:none;width:34px;height:34px;border-radius:50%;background:#a0603a;color:#fff;display:grid;place-items:center;font-size:17px}
-.cbtn .cnm{flex:1}
-.cbtn .cst{flex:none;font-size:24px;color:#e0a020}
-.cbtn.boss{background:#fff3c4}
-.cbtn.shut{opacity:.45}
-.cbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c7a6}
-.modal.full{background:#fffaf0;align-items:stretch;justify-content:flex-start;flex-direction:column;overflow:auto;padding:12px 16px 20px}
-.lhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.lhead h2{margin:0;font-size:24px;color:#a0603a;flex:1}
-.btn.sm{min-height:52px;font-size:19px;padding:0 18px}
-#lDots{display:flex;gap:8px}
-#lDots i{width:20px;height:20px;border-radius:50%;background:#e8dcc6;display:block}
-#lDots i.now{background:#ffd66b;box-shadow:0 0 0 3px #d9a93a}
-#lDots i.ok{background:#5fcf73}#lDots i.hl{background:#f2b45c}
-#lQ{flex:1;padding-top:8px}
-.lfoot{margin-top:10px}
-.sh-map{width:min(560px,100%);margin:0 auto}
-.sh-map svg{display:block;width:100%;height:auto;border-radius:12px}
-#rBody p{font-size:21px;line-height:1.7;margin:6px 0}
-.notei{background:#fff;border-radius:14px;padding:10px 14px;margin:6px 0;text-align:left;font-size:19px}
-.expl{max-width:760px;margin:10px auto 0;background:#eef7ff;border-radius:16px;padding:12px 18px;font-size:20px;line-height:1.8;color:#24496b;text-align:left}
-.sh-map.sm{width:min(360px,100%)}
-.qk-media img.kigo{width:140px;height:140px;background:#fff;border:3px solid #ddd;border-radius:16px}
-.qk-b img{width:72px;height:72px;background:#fff;border-radius:10px}
-.sh-map.wide{width:min(760px,100%)}
-.tagr.fl{background:#f6e3c8;color:#8a5a2c}
-.modal.bg{background-size:cover;background-position:center}
-#area.bg{background-color:rgba(30,60,80,.25)}
-#area.bg .panel{background:rgba(255,250,240,.94)}
-.modal.full.bg .lhead{background:rgba(255,250,240,.92);border-radius:18px;padding:6px 12px}
-.lcard{max-width:900px;width:100%;margin:10px auto 0;box-sizing:border-box}
-.modal.full.bg .lcard{background:rgba(255,250,240,.94);border-radius:24px;padding:12px 16px 16px}
+.card{position:relative;border-radius:36px;box-shadow:0 10px 0 rgba(120,90,60,.22);width:min(720px,100%);max-height:100%;overflow:auto;
+  padding:18px 24px 24px;box-sizing:border-box;text-align:center;animation:rise .25s ease-out}
+.chead{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:8px}
+.chead .ntag{font-size:22px}
+.card .lft{text-align:left;font-size:19px;line-height:1.75;margin:6px 0}
 .owlrow{display:flex;align-items:flex-end;justify-content:center;gap:6px}
-.owlrow .bld{margin:0}
-.owl{width:120px;height:120px;display:block;margin:0 auto}
-.owlrow .owl{width:110px;height:110px;margin:0}
-#lDots i.redo{border-radius:4px}
+.owlrow .bld{width:170px;max-width:42%;margin:0}
+.owl{width:120px;height:120px;display:block;margin:0 auto;object-fit:contain}
+.owlrow .owl{width:110px;height:110px;margin:0;animation:bob 3.4s ease-in-out infinite}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.tab{min-height:52px;padding:0 18px;border:none;border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--shadow);font-size:18px;font-weight:900;color:var(--ink2)}
+.tab.on{background:var(--ac);color:#fff;box-shadow:0 4px 0 var(--acd)}
+.tbody{background:#fff;border-radius:26px;padding:10px 16px 14px;box-shadow:0 5px 0 var(--line)}
+.notei{background:var(--acl);border-radius:20px;padding:10px 14px;margin:6px 0;text-align:left;font-size:18px;font-weight:700}
+/* ---------- 大きい まど（エリア・もんだい・けっか）＝ 画面 いっぱいの シート ---------- */
+.modal.sheet{align-items:stretch;justify-content:stretch;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+.sin{position:relative;flex:1;display:flex;flex-direction:column;border-radius:36px;box-shadow:0 10px 0 rgba(120,90,60,.22);overflow:hidden;max-width:1180px;margin:0 auto;width:100%;animation:rise .25s ease-out}
+.sbar{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:14px 18px 8px}
+.sbar .sp{flex:1}
+.sbody{position:relative;flex:1;min-height:0;overflow:auto;padding:4px 20px 16px}
+/* エリア：けしきの 絵を しき、紙を かさねる */
+.scenebg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
+#area .sin{background:#cfe7c8}
+#area .sbody{display:grid;grid-template-columns:minmax(220px,290px) 1fr;gap:16px;align-items:start;padding:4px 18px 18px}
+.aside{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.aside .nushi{width:150px;align-self:flex-start;margin:4px 0 -6px 8px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:bob 3.4s ease-in-out infinite}
+.amain{border-radius:30px;padding:12px 16px 16px;text-align:left}
+.unit{margin:4px 0 14px}
+.unit:last-child{margin-bottom:2px}
+.uhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;font-size:21px;font-weight:900;color:var(--ink)}
+.tagr{display:inline-block;font-size:14px;font-weight:900;background:var(--acl);color:var(--acd);border-radius:999px;padding:3px 12px}
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ubtn{position:relative;min-height:76px;border:none;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:20px;font-weight:900;color:var(--ink);
+  display:flex;align-items:center;gap:12px;padding:8px 12px 8px 10px;text-align:left}
+.ubtn:hover{box-shadow:0 5px 0 var(--ac)}
+.ubtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+.ubtn.shut{background:#f1ece2;color:#a39a88;box-shadow:0 5px 0 #ddd3c0}
+.ubtn.boss{background:#fff8e2}
+.ubtn .ico{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--acl);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--acd);font-weight:900}
+.ubtn .nm{flex:1;min-width:0;line-height:1.4}
+.ubtn .lk{display:block;font-size:14px;font-weight:700;color:#a39a88}
+.stamp{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:3px dashed #e3d6b8;color:transparent;display:flex;align-items:center;justify-content:center;font-size:26px;transform:rotate(-8deg);box-sizing:border-box}
+.stamp.s1{border:3px solid #f2b844;color:#f2b844;background:#fff8e2}
+.stamp.s2{border:3px solid #e8962a;color:#fff;background:#f2b844;box-shadow:0 0 0 3px #fff8e2 inset}
+.nbox{border-radius:26px;padding:12px 14px;background:#fff;box-shadow:0 5px 0 var(--line);text-align:left}
+.nbox h3{margin:0 0 4px;font-size:18px;color:#8a5a00;font-weight:900}
+.nbox p{margin:2px 0 6px;font-size:16px;line-height:1.6;font-weight:700}
+.nbtn{width:100%;min-height:58px;border:none;border-radius:999px;background:#ffd66b;box-shadow:0 5px 0 #d9a93a;font-size:18px;font-weight:900;color:var(--ink);margin-top:6px;padding:0 12px}
+.nbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a93a}
+.nbtn.sub2{background:var(--acl);box-shadow:0 5px 0 var(--line)}
+/* ---------- もんだい ---------- */
+body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを ひらいて いる あいだは ホームボタンを かくす */
+#lesson .sin{background-color:var(--paper)}
+#lesson{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-font:var(--ui);--qk-ink:var(--ink);--qk-line:var(--line);--qk-shadow:var(--shadow)}
+#lScroll{display:flex;flex-direction:column}
+#lMain{margin:auto 0;width:100%}
+#lMain.top{margin-top:0}
+.dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dots i{width:14px;height:14px;border-radius:50%;background:#eadfc6;display:block}
+.dots i.d{background:var(--ac)}
+.dots i.c{width:20px;height:20px;background:#fff;box-shadow:0 0 0 4px var(--ac)}
+.dots i.m{background:#f3b6a8}
+.dots i.redo{border-radius:5px}
+#lesson .qk{max-width:1100px;margin:0 auto;font-family:var(--ui);color:var(--ink)}
+#lesson .qk.hasruby{padding-top:0}
+#lesson .qk-prompt{font-size:24px;font-weight:900;line-height:1.7;margin:2px 0 14px}
+#lesson .qk-media{margin:0 0 12px}
+#lesson .qk.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:24px;align-items:center}
+#lesson .qk.two>.qk-media{grid-column:1;grid-row:1/span 8;margin:0}
+#lesson .qk.two>:not(.qk-media){grid-column:2}
+#lesson .qk.two .qk-prompt{text-align:left}
+#lesson .qk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+#lesson .qk.two .qk-opts,#lesson .qk-opts.long{grid-template-columns:1fr}
+#lesson .qk-b{min-height:66px;font-size:22px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
+#lesson .qk-opts.long .qk-b,#lesson .qk.two .qk-b{text-align:left}
+#lesson .qk-b:hover{border-color:var(--ac)}
+#lesson .qk-b:active,#lesson .qk-b.press{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
+#lesson .qk-b .num{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin-right:10px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75em;font-weight:900;vertical-align:.12em}
+#lesson .qk-b.ok{background:#dff5d6;border-color:#7cc46a;box-shadow:0 5px 0 #a8d898}
+#lesson .qk-b.ng{background:#fde3dc;border-color:#ea9b8a;box-shadow:0 5px 0 #f0c2b6}
+#lesson .qk-b.ans{outline:none;border:3px dashed #5aae48;background:#f0fbeb}
+#lesson .qk-b:disabled{opacity:.35}
+#lesson .qk-b.on{background:var(--acl);border-color:var(--ac)}
+#lesson .qk-go{min-height:64px;border-radius:999px;background:var(--ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--acd);margin-top:14px;border:none}
+#lesson .qk-go:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
+#lesson .qk-row{border-radius:24px;border-color:var(--line);background:#fffdf7}
+#lesson .qk-row .qk-b{background:#fff8e2}
+#lesson .qk-note{font-size:16px;font-weight:700;color:var(--ink2)}
+#lesson .qk-hint{display:none}   /* ヒントは フクロウの ふきだしで 出す */
+#lesson .qk-ans{border-radius:22px;background:#f0fbeb;font-weight:700}
+#lesson .qk-text{border:none;border-radius:24px;box-shadow:0 5px 0 var(--line);font-size:23px}
+#lesson .qk-tap svg{border-radius:20px;box-shadow:0 5px 0 var(--line)}
+.sh-map{width:min(560px,100%);margin:0 auto}
+.sh-map svg{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 5px 0 var(--line)}
+.sh-map.sm{width:min(360px,100%)}
+.sh-map.wide{width:min(760px,100%)}
+.qk.two .sh-map,.qk.two .sh-map.wide{width:100%}
+.qk-media img.kigo{width:140px;height:140px;background:#fff;border:none;border-radius:24px;box-shadow:0 5px 0 var(--line)}
+.qk-b img{width:72px;height:72px;background:#fff;border-radius:14px}
+/* フクロウの ふきだし（ヒント・せいかい・こたえ） */
+.talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:6px 18px 14px;animation:rise .2s ease-out}
+.talk[hidden]{display:none}
+.talk .face{flex:0 0 auto;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08))}
+.talk .tb{position:relative;flex:1;min-width:0;background:#fff;border-radius:30px;padding:22px 20px 14px;box-shadow:0 6px 0 var(--line)}
+.talk .tb::before{content:"";position:absolute;left:-14px;bottom:26px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.talk .who{position:absolute;top:-16px;left:20px;font-size:17px;padding:3px 16px}
+.talk .tx{font-size:20px;line-height:1.75;font-weight:700;max-height:28vh;overflow:auto}
+.talk .tx .ex{display:block;font-weight:700;color:var(--ink2)}
+.talk .tx .lead{display:block;font-size:23px;font-weight:900}
+.talk.ok .lead{color:#3f8f30}.talk.hint .lead{color:#b06b00}.talk.miss .lead{color:#2f62a8}
+.talk .btn{flex:0 0 auto;align-self:center}
+.talk.shake .tb{animation:shake .3s}
+/* けっか */
+#result .sin{background-color:var(--paper)}
+.rwrap{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 0 10px}
+.rwrap .face{width:150px;height:150px;object-fit:contain;animation:bob 3s ease-in-out infinite}
+#rBody{max-width:760px}
+#rBody p{font-size:20px;line-height:1.8;margin:4px 0;font-weight:700;color:var(--ink2)}
+#rBody p:first-child{font-size:26px;font-weight:900;color:var(--ink)}
+.bigstamp{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;background:#f2b844;
+  box-shadow:0 0 0 6px #fff8e2 inset,0 6px 0 #d9962a;transform:rotate(-10deg);animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
+.bigstamp.s1{background:#fff8e2;color:#f2b844;box-shadow:0 0 0 5px #f2b844 inset,0 6px 0 #e8d5a6}
+@keyframes stampin{0%{transform:rotate(-10deg) scale(2.2);opacity:0}100%{transform:rotate(-10deg) scale(1);opacity:1}}
+@media (max-width:860px){
+  #area .sbody{grid-template-columns:1fr}
+  .aside{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+  .aside .nushi{width:100px;margin:0}
+  .aside .bubble{flex:1;min-width:200px}
+  .aside .nbox{flex:1 1 100%}
+  .sbar .ntag{font-size:17px}
+  .talk .face{width:64px;height:64px}
+}
+@media (max-height:700px){
+  #lesson .qk-b{min-height:58px;font-size:20px}#lesson .qk-prompt{font-size:21px;margin-bottom:10px}
+  .talk .tx{font-size:18px}.ubtn{min-height:64px}.aside .nushi{width:110px}
+}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -147,7 +291,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.1.3</div>
+  <div id="ver">しゃかいの しま v0.2.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -158,9 +302,9 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 <div id="toast" role="status"></div>
 
 <div id="annai" class="modal" role="dialog" aria-modal="true" aria-labelledby="aTitle">
-  <div class="panel" id="aPanel">
+  <div class="card paper" id="aPanel">
+    <div class="chead"><span class="ntag" id="aTitle">🌏 しゃかいの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
     <div class="owlrow"><img class="bld" src="assets/island/bld_annai.webp?v=0.1.1" alt=""><img class="owl" src="assets/island/guide_normal.webp?v=0.1.1" alt="あんない やくの フクロウ"></div>
-    <h2 id="aTitle">しゃかいの あんないじょ</h2>
     <div class="tabs" role="tablist">
       <button class="tab on" type="button" data-t="how" role="tab">❓ あそびかた</button>
       <button class="tab" type="button" data-t="rev" role="tab">🔁 きょうの ふくしゅう</button>
@@ -189,44 +333,44 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
       <div id="aNoteList"></div>
       <div class="row"><button class="btn" id="aNoteGo" type="button">📒 5もん れんしゅうする</button></div>
     </div>
-    <div class="row"><button class="btn sub2" id="aClose" type="button">とじる</button></div>
   </div>
 </div>
 
-<div id="area" class="modal" role="dialog" aria-modal="true" aria-labelledby="areaTitle">
-  <div class="panel wide">
-    <h2 id="areaTitle"></h2>
-    <div id="areaBody"></div>
-    <div class="row"><button class="btn sub2" id="areaClose" type="button">とじる</button></div>
+<div id="area" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="areaTitle">
+  <div class="sin">
+    <img class="scenebg" id="areaBg" alt="">
+    <div class="sbar"><span class="ntag big" id="areaTitle"></span><span class="sp"></span><button class="xbtn" id="areaClose" type="button">✕ とじる</button></div>
+    <div class="sbody">
+      <div class="aside"><div class="bubble" id="areaSay"></div><img class="nushi" src="assets/island/guide_normal.webp?v=0.1.1" alt=""><div id="areaExtra"></div></div>
+      <div class="amain paper" id="areaBody"></div>
+    </div>
   </div>
 </div>
 
-<div id="lesson" class="modal full" role="dialog" aria-modal="true" aria-labelledby="lTitle">
-  <div class="lhead"><button class="btn sub2 sm" id="lQuit" type="button">やめる</button><h2 id="lTitle"></h2><div id="lDots"></div></div>
-  <div class="lcard"><div id="lQ"></div>
-  <div id="lExp" class="expl" hidden></div></div>
-  <div class="row lfoot"><button class="btn sub2" id="lHint" type="button" hidden>💡 ヒント</button><button class="btn" id="lNext" type="button" hidden>つぎへ ▶</button></div>
+<div id="lesson" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <div class="sin paper">
+    <div class="sbar"><span class="ntag" id="lTitle"></span><span class="sp"></span><div class="dots" id="lDots" aria-hidden="true"></div><span class="sp"></span><button class="xbtn hb" id="lHint" type="button" hidden>💡 ヒント</button><button class="xbtn" id="lQuit" type="button">✕ やめる</button></div>
+    <div class="sbody" id="lScroll"><div id="lMain"><div id="lQ"></div></div></div>
+    <div class="talk" id="lTalk" hidden><img class="face" id="lFace" alt=""><div class="tb"><span class="ntag who">🦉 フクロウ</span><div class="tx" id="lExp" role="status"></div></div><button class="btn ac" id="lNext" type="button" hidden>つぎへ ▶</button></div>
+  </div>
 </div>
 
-<div id="result" class="modal" role="dialog" aria-modal="true" aria-labelledby="rTitle">
-  <div class="panel">
-    <img class="owl" id="rOwl" src="assets/island/guide_happy.webp?v=0.1.1" alt="">
-    <h2 id="rTitle">けっか</h2>
-    <div id="rBody"></div>
-    <div class="row"><button class="btn" id="rBack" type="button">もどる</button></div>
+<div id="result" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="sin paper">
+    <div class="sbar"><span class="ntag" id="rHead"></span><span class="sp"></span><button class="xbtn" id="rX" type="button">✕ とじる</button></div>
+    <div class="sbody"><div class="rwrap"><img class="face" id="rOwl" src="assets/island/guide_happy.webp?v=0.1.1" alt=""><div id="rStamp"></div><h2 class="ntag big" id="rTitle">おわり！</h2><div id="rBody"></div><div class="row"><button class="btn ac" id="rBack" type="button">もどる</button></div></div></div>
   </div>
 </div>
 
 <div id="howto" class="modal" role="dialog" aria-modal="true" aria-labelledby="hTitle">
-  <div class="panel">
-    <h2 id="hTitle">❓ あそびかた</h2>
+  <div class="card paper">
+    <div class="chead"><span class="ntag" id="hTitle">❓ あそびかた</span><button class="xbtn" id="hClose" type="button">✕ とじる</button></div>
     <p class="lft fr">しゃかいの しまは、{地図|ちず}・とどうふけん・れきしなどを {学|まな}ぶ しまだよ。</p>
     <p class="lft fr">① しまを {歩|ある}いて、エリアの {入口|いりぐち}で「しらべる」。
 ② コースを えらんで 5もん。4もん {自分|じぶん}で できたら ☆。
 ③ べつの {日|ひ}にも できたら ★。
 ④ まちがえた ところは「チャレンジ ノート」で れんしゅう。</p>
     <p class="small">キーボード：やじるしで 歩く・Enterで しらべる・Escで とじる</p>
-    <div class="row"><button class="btn sub2" id="hClose" type="button">とじる</button></div>
   </div>
 </div>
 
@@ -311,7 +455,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.1.3',APP_ID='shakai-island';
+const APP_VERSION='0.2.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
