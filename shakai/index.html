@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.4.2（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.5.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -234,6 +234,14 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 .qk.two .sh-map,.qk.two .sh-map.wide{width:100%}
 .qk-media img.kigo{width:140px;height:140px;background:#fff;border:none;border-radius:24px;box-shadow:0 5px 0 var(--line)}
 .qk-b img{width:72px;height:72px;background:#fff;border-radius:14px}
+/* 絵カードの 選択肢（4まいを 横に。せまい 画面は 2まいずつ） */
+#lesson .qk-opts.pic{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lesson .qk.two .qk-opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lesson .qk-opts.pic .qk-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:12px 10px 14px;text-align:center;position:relative}
+#lesson .qk-opts.pic .qk-b .num{position:absolute;left:10px;top:10px;margin:0}
+#lesson .qk-opts.pic .qk-b img{width:100%;max-width:170px;height:auto;aspect-ratio:1;max-height:none;margin:0;object-fit:contain;background:#fff}
+#lesson .qk-opts.pic .qk-b span{font-size:19px;line-height:1.5}
+@media (max-width:720px){#lesson .qk-opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* フクロウの ふきだし（ヒント・せいかい・こたえ） */
 .talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:6px 18px 14px;animation:rise .2s ease-out}
 .talk[hidden]{display:none}
@@ -275,6 +283,8 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 /* learn-map（14-8）を ひらいて いる あいだは HUD を かくす */
 body.lm-open #hud{visibility:hidden}
 body.lm-open [data-island=home]{display:none!important}
+/* スマホの はば：問題の 名前札は 1行目に ひとりで おく */
+@media (max-width:560px){#lesson .sbar{flex-wrap:wrap;row-gap:8px}#lesson #lTitle{flex:1 1 100%;justify-content:center;font-size:15px;padding:4px 14px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,7 +305,7 @@ body.lm-open [data-island=home]{display:none!important}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.4.2</div>
+  <div id="ver">しゃかいの しま v0.5.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -460,7 +470,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.4.2',APP_ID='shakai-island';
+const APP_VERSION='0.5.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;

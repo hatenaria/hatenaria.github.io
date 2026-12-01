@@ -13,9 +13,10 @@ import * as W5 from './data/q-world5.js';
 import * as H6 from './data/q-hist6.js';
 import * as S6 from './data/q-seiji6.js';
 import * as G5 from './data/q-5ge.js';
+import * as G5J from './data/q-5jou.js';
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6, S6, G5]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6, G5, G5J]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';
@@ -99,8 +100,8 @@ const SAY = {
   oka: '{地図|ちず}の おかへ ようこそ。{方位|ほうい}や {地図|ちず}の きごう、{世界|せかい}の {国|くに}を しらべよう。',
   stadium: 'とどうふけん スタジアムだよ。47の {都道府県|とどうふけん}の {場所|ばしょ}と {名前|なまえ}に ちょうせん！',
   tou: 'れきしの とうだよ。{下|した}の かいから {昔|むかし}の {時代|じだい}。{屋上|おくじょう}では {学|まな}んだ {時代|じだい}が まざるよ。',
-  nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。{自然災害|しぜんさいがい}への そなえや {森林|しんりん}、{環境|かんきょう}を {守|まも}る {取|と}り{組|く}みを しらべよう。',
-  minato: 'くらしの {港|みなと}だよ。{工業|こうぎょう}や {情報|じょうほう}、{政治|せいじ}の しくみ、{世界|せかい}と {日本|にっぽん}の つながりを しらべよう。',
+  nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。{日本|にっぽん}の {地形|ちけい}や {気候|きこう}、{各地|かくち}の くらし、{自然災害|しぜんさいがい}への そなえや {森林|しんりん}、{環境|かんきょう}を {守|まも}る {取|と}り{組|く}みを しらべよう。',
+  minato: 'くらしの {港|みなと}だよ。{食料生産|しょくりょうせいさん}や {工業|こうぎょう}、{情報|じょうほう}、{政治|せいじ}の しくみ、{世界|せかい}と {日本|にっぽん}の つながりを しらべよう。',
 };
 const stampH = (st) => `<span class="stamp${st === 2 ? ' s2' : st === 1 ? ' s1' : ''}" aria-label="${st === 2 ? 'ていちゃく' : st === 1 ? 'クリア' : 'まだ'}">${st === 2 ? '★' : '☆'}</span>`;
 /** エリアの 中の ふくしゅう・ノート（左の はこ） */
@@ -228,7 +229,9 @@ function show() {
   const hasMedia = !!$('#lQ .qk-media');
   box?.classList.toggle('two', hasMedia && wide());
   $('#lMain').classList.toggle('top', !!(q.kind === 'tap'));
-  const op = $('#lQ .qk-opts'); if (op && pq.options && pq.options.some((o) => plainLen(o) > 12)) op.classList.add('long');
+  const op = $('#lQ .qk-opts'), isPic = (o) => o && typeof o === 'object' && o.img;
+  if (op && pq.options && pq.options.some(isPic)) op.classList.add('pic'); // 絵カードの 選択肢：大きな 絵を ならべる
+  else if (op && pq.options && pq.options.some((o) => plainLen(o) > 12)) op.classList.add('long');
   setTimeout(() => { if (q.media && q.media.img) { const im = $('#lQ .qk-media img'); if (im) im.classList.add('kigo'); } }, 0);
   $('#lScroll').scrollTop = 0;
 }
@@ -382,7 +385,7 @@ const STRANDS = [
 const strandOf = (u) => {
   const n = +(u.id.match(/\.u(\d+)/) || [0, 0])[1];
   if (u.place === 'tou') return 'rekishi';
-  if (u.grade === 5) return n >= 12 && n <= 18 ? 'gendai' : 'chiri';
+  if (u.grade === 5) return n >= 8 && n <= 18 ? 'gendai' : 'chiri';
   if (u.grade === 6) return 'gendai';
   return 'chiri';
 };
@@ -390,7 +393,6 @@ const strandOf = (u) => {
 const TODO = {
   3: { chiri: '市の 様子', gendai: '店・農家・工場の 仕事、火事や 事故から くらしを 守る', rekishi: '市の 様子と くらしの うつりかわり' },
   4: { chiri: '県の 広がり、県内の 特色ある 地域', gendai: '水・ごみ、風水害から くらしを 守る', rekishi: '残したい もの、地域の 発展に つくした 人' },
-  5: { chiri: '国土の 地形・気候、特色ある 地域の くらし、食料生産' },
 };
 export function openMap() {
   const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok');
