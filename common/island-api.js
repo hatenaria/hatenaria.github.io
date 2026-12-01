@@ -2,12 +2,12 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.29.2';
-import * as classroom from './classroom.js?v=0.29.2';
-import * as books from './books.js?v=0.29.2';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.29.2';
+import * as store from './store.js?v=0.29.3';
+import * as classroom from './classroom.js?v=0.29.3';
+import * as books from './books.js?v=0.29.3';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.29.3';
 
-export const COMMON_VERSION = '0.3.6';
+export const COMMON_VERSION = '0.3.7';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -87,6 +87,12 @@ export async function connect({ appId, subject }) {
     settings,
     // ふりがな（仕様書2-5）：true なら 習った漢字にも ふりがなを付ける。習っていない漢字（学年より上）は いつも付ける
     furigana: settings.furigana !== false,
+    // 0.3.7：島が 出して よい ものの しるし（共通仕様書 14-9）。
+    // codes：あんないじょの ハテナリアコードの 入力欄。ふだんは 出さない。先生が クラスの 設定で ゆるした 教科だけ true
+    //   （いまは 理科だけ。先生用ページ「理科クエストの ハテナリアコードを 使えるように する」＝ settings.rqLink）
+    features: {
+      codes: mode === 'school' && !!(cls.settings && (cls.settings.codes ? cls.settings.codes[subject] === true : subject === 'rika' && cls.settings.rqLink === true)),
+    },
     volatile: store.isVolatile,
 
     /**
