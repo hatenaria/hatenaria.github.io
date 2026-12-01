@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.31.0';
+import * as store from './store.js?v=0.31.1';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -135,7 +135,7 @@ export async function flush(bookId, { delay = true } = {}) {
 
 let flushingBugs = false;
 /**
- * 🐞 おかしい？ の 知らせ（共通仕様書 14-11）を 先生へ 送る。島が すぐ 呼ぶ ほか、ホームを ひらいたときにも 送る。
+ * 🐞 ほうこく の 知らせ（共通仕様書 14-11）を 先生へ 送る。島が すぐ 呼ぶ ほか、ホームを ひらいたときにも 送る。
  * 先生の シートが「先生だけ」に もどっていても（off）、送れた ことに して 箱から けす
  */
 export async function flushBugs(bookId) {

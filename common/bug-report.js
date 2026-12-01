@@ -1,9 +1,9 @@
-// ハテナリア 共通部品：🐞 おかしい？ の 画面（bug-report.js・共通仕様書 14-11）
+// ハテナリア 共通部品：🐞 ほうこく の 画面（bug-report.js・共通仕様書 14-11）
 // 島は ふつう Island.askReport(info) から つかう（この ファイルを 直接 読みこまなくて よい）。
 //   const r = await openBugReport({ no: 'こ1-024', answer: 'いぬ' });  // → { where, note } か null（やめた）
 // 子どもも つかうので、ことばは ひらがな・カタカナだけ。キーボードだけでも つかえる（Tab・矢印・Enter・Esc）。
 
-export const BUG_REPORT_VERSION = '0.1.0';
+export const BUG_REPORT_VERSION = '0.1.1';
 export const BUG_WHERE = [
   ['text', 'もんだいの ぶん'],
   ['answer', 'こたえ・まるつけ'],
@@ -54,7 +54,7 @@ export function openBugReport(info = {}, opt = {}) {
     const no = info.no || info.id || '';
     bg.innerHTML = `<div class="bgr" role="dialog" aria-modal="true" aria-labelledby="bgr-h">
       <button type="button" class="bgr-x">✕ とじる</button>
-      <h2 id="bgr-h">🐞 おかしい ところを おしえてね</h2>
+      <h2 id="bgr-h">🐞 もんだいの ほうこく</h2>
       ${no ? `<p class="bgr-no">もんだい ${esc(no)}</p>` : ''}
       <p class="bgr-q">どこが おかしい？</p>
       <div class="bgr-w" role="group" aria-label="どこが おかしい？">${BUG_WHERE.map(([k, t]) => `<button type="button" data-w="${k}" aria-pressed="false">${t}</button>`).join('')}</div>

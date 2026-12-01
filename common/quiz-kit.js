@@ -13,7 +13,7 @@
 
 import { learnedUpTo } from './kanji-grade.js';
 
-export const QUIZ_KIT_VERSION = '0.7.0';
+export const QUIZ_KIT_VERSION = '0.7.1';
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -742,7 +742,7 @@ export function answerText(q, v) {
  *         theme?: 'island'（あつ森風。色は CSS 変数 --qk-ac・--qk-acd・--qk-acl、文字は --qk-font・--qk-book。0.5.0）,
  *         showHint?: false（hint() の 文を 部品の 中に 出さない。島が ふきだしなどに 出す）, hintTarget?: 要素（ヒントを 出す 場所）,
  *         furigana?: 'show'（ふつう）| 'hide'（かくす）| 'button'（かくして おき、「ふりがな」ボタンで 出す）,
- *         report?: (info) => …（0.7.0・14-11。あれば 番号の よこに「🐞 おかしい？」。info＝{ no, id, tag, kind, answer }。
+ *         report?: (info) => …（0.7.0・14-11。あれば 番号の よこに「🐞 ほうこく」。info＝{ no, id, tag, kind, answer }。
  *                  島は Island.features.report が true の ときだけ (info) => Island.askReport(info) を わたす） }
  */
 export function mountQuestion(root, question, opts = {}) {
@@ -787,8 +787,8 @@ export function mountQuestion(root, question, opts = {}) {
     const nb = h('div', 'qk-no', showNo ? '<span>もんだい ' + esc(q.no) + '</span>' : '');
     if (q.no) nb.dataset.no = q.no;
     if (typeof opts.report === 'function') {
-      // 0.7.0：🐞 おかしい？（14-11）。答えた あとなら その 答え、まだなら いま えらんで いる もの
-      const bb = h('button', 'qk-bug', '🐞 おかしい？'); bb.type = 'button'; bb.setAttribute('aria-label', 'もんだいが おかしい ことを しらせる');
+      // 0.7.0：🐞 ほうこく（14-11）。答えた あとなら その 答え、まだなら いま えらんで いる もの
+      const bb = h('button', 'qk-bug', '🐞 ほうこく'); bb.type = 'button'; bb.setAttribute('aria-label', 'もんだいの ほうこく（おかしい ところを しらせる）');
       bb.addEventListener('click', () => {
         let v = lastValue; if (v === undefined) { try { if (part.ready()) v = part.value(); } catch { /* */ } }
         opts.report({ no: q.no || '', id: q.id || '', tag: q.tag || '', kind: q.kind, answer: v === undefined ? '' : answerText(q, v) });
