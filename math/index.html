@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.30.0</div>
+  <div id="proto">さんすう アイランド v0.31.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4769,7 +4769,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.30.0';
+const ISLAND_VERSION='0.31.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4891,8 +4891,8 @@ const RQ=(()=>{
   return {tokens,evaluate,ansOf,explain,build,frText,imText};
 })();
 
-/* 島の 問題 → quiz-kit の 形（紙の プリント用。print-kit 0.2.0）。式の 問題だけ。だめなら null
-   分数の ない 式：fill（式の よこに □）。分数の 式：式は 図の 場所、答えは 分数の らん（form:'fraction'）。
+/* 島の 問題 → quiz-kit の 形（紙の プリント用。print-kit 0.3.0）。式の 問題だけ。だめなら null
+   分数の ない 式：number＋paperInline（式の よこに □）、2れつ。分数の 式：式は 図の 場所、答えは 分数の らん（form:'fraction'）。
    ひっ算が いる 計算には paperSpace（5mm 方眼）を つける */
 function hissanSpace(e){if(e.steps.length>1)return [15,false];const st=e.steps[0],o=st.o,A=st.a.s,B=st.b.s;if(st.a.t==='fr'||st.a.t==='mix'||st.b.t==='fr'||st.b.t==='mix')return (o==='＋'||o==='－')&&st.a.v.d!==st.b.v.d?[15,false]:[0];
   const dg=x=>String(x).replace('.','').replace(/^0+/,'').length,rd=x=>/^\d+0$/.test(String(x))&&!/\./.test(String(x)),a=+A,b=+B;
@@ -4903,10 +4903,9 @@ function hissanSpace(e){if(e.steps.length>1)return [15,false];const st=e.steps[0
 function toPaper(p){const r=RQ.build(p);if(!r)return null;const h=String(p.html).replace(/\s*<span class="box"><\/span>\s*$/,'');
   const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:'',explain:qkT(r.ex,GRADE)};const [sp,grid]=hissanSpace(r.e);if(sp){q.paperSpace=sp;if(grid)q.paperGrid=true;}
   if(!/class="fr/.test(h)){const t=h.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-    if(r.rem)Object.assign(q,{kind:'fill',text:`${t} [[0]] あまり [[1]]`,blanks:[{answer:String(r.rem[0])},{answer:String(r.rem[1])}]});
-    else Object.assign(q,{kind:'fill',text:`${t} [[0]]`,blanks:[{answer:String(p.ans)}]});
+    Object.assign(q,{kind:'number',prompt:t,paperInline:true},r.rem?{form:'remainder',answer:[String(r.rem[0]),String(r.rem[1])]}:{answer:[String(p.ans)],paperCols:2}); // あまりの らんは 2れつに 入らないので 1れつ
     return q;}
-  q.media={html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`};const v=r.e.v;
+  q.media={html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`};q.paperCols=2;const v=r.e.v;
   if(v.d===1){Object.assign(q,{kind:'number',answer:[String(v.n)]});return q;}
   const w=Math.floor(v.n/v.d),mx=!!r.ans.mixed;
   Object.assign(q,{kind:'number',form:'fraction',mixed:mx?true:'no',answer:[mx&&w?`${w} ${v.n-w*v.d}/${v.d}`:`${v.n}/${v.d}`]});return q;}
@@ -5032,7 +5031,7 @@ function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.ind
   return out;}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
 async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
-  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.2.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
+  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.3.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
   const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
   for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
   if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（じゅんびちゅう）');return;}
