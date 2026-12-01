@@ -217,7 +217,8 @@ ruby rt{font-size:.45em}
 #lSpeak{position:absolute;left:14px;top:12px}
 #lHint{position:absolute;right:14px;top:12px;font-size:22px;font-weight:bold;padding:8px 18px;min-height:48px;border-radius:22px;border:4px solid #6fae6a;background:#eef8e6;color:#2f5a2c}
 #lHint:disabled{opacity:.4}
-#kbTip{position:absolute;bottom:8px;font-size:15px;color:#9a7a5c}
+#kbTip{position:absolute;bottom:24px;font-size:15px;color:#9a7a5c}
+.qno{position:absolute;right:16px;bottom:6px;font-size:12px;color:#a89c86;letter-spacing:.05em;pointer-events:none;white-space:nowrap}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
 .hintbox{flex:1;background:#eef8e6;border:5px solid #6fae6a;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;visibility:hidden;min-width:0}
 .hintbox.on{visibility:visible}
@@ -451,7 +452,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.25.0</div>
+  <div id="proto">さんすう アイランド v0.26.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -492,6 +493,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
       <div id="qkBox"></div>
       <div id="qPic"></div>
       <div id="kbTip">キーボードでも こたえられるよ（すうじを うつ）</div>
+      <div class="qno" id="qNo"></div>
     </div>
     <div class="hintbox" id="hintBox"><div id="hintTitle"></div><div id="hintMethod"></div><div id="hintText"></div><div id="hintFrame"></div></div>
   </div>
@@ -527,6 +529,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
     <div id="nzBody"></div>
     <div id="nzMsg"></div>
     <div id="nzHints"></div>
+    <div id="nzNo" style="text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em"></div>
   </div>
 </div>
 <div id="flu" class="lscreen">
@@ -537,6 +540,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="fluStart"><div id="fluRule"></div><button class="big" id="fluGo" type="button">スタート</button></div>
   <div id="fluEnd"></div>
   <div id="fluPad"></div>
+  <div class="qno" id="fluNo"></div>
 </div>
 <div id="lres" class="lscreen">
   <div class="restitle">5もん がんばったね！</div>
@@ -1762,6 +1766,7 @@ addEventListener('keydown',e=>{
     else if(KEYS[e.key]){e.preventDefault();if(m.id==='mapM')mapMove(e.key);else moveFocus(m,e.key);}return;}
   if($('#learn').classList.contains('on')){if(e.key==='Escape'&&!e.repeat){e.preventDefault();$('#lQuit').click();return;}learnKey(e);return;}
   {const ls=document.querySelector('.lscreen.on');if(e.key==='Escape'&&ls&&ls.id!=='amap'){const qb=ls.querySelector('[id$="Quit"]');if(qb){e.preventDefault();qb.click();return;}}}
+  if($('#sTitle').classList.contains('on')&&(e.key==='Enter'||e.key===' ')&&!e.repeat&&!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#sTitle button'))){e.preventDefault();$('#btnStart').click();return;}
   if($('#lres').classList.contains('on')||$('#sTitle').classList.contains('on')||$('#sSelect').classList.contains('on')){
     if(KEYS[e.key]){e.preventDefault();moveFocus(document.querySelector('.screen.on,.lscreen.on'),e.key);}return;}
   if(dlg&&dlg.i===dlg.lines.length-1&&dlg.choices){
@@ -2654,10 +2659,10 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?((L.res[i]&&L.res[i].status==='self')?'done':'ng'):i===L.i?'now':''}"></div>`).join('');const fb2=$('#lFuri');if(fb2)fb2.setAttribute('aria-pressed',String(!!FURI));}; // できた＝エリアの 色、ヒントや こたえを 見た＝うすい 赤
 function setAreaColor(a){if(a&&AREAS[a])document.body.dataset.area=a;}
 function qkMount(p){if(L&&L.stone)setAreaColor(L.stone.area||(L.stone.world&&L.stone.world.area));const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
-  L.qctl=QKIT.mountQuestion(box,p.qk,{furigana:'show',theme:'island',showHint:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
+  L.qctl=QKIT.mountQuestion(box,Object.assign({},p.qk,{no:probNo(p,L.skill)}),{furigana:'show',theme:'island',showHint:false,showNo:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  qkMount(p);drawDots();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,L.skill);if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2842,7 +2847,7 @@ function buildFluPad(){const pad=$('#fluPad');pad.innerHTML='';
   for(let v=lo;v<=hi;v++){const b=document.createElement('button');b.type='button';b.className='num';b.textContent=v;
     b.addEventListener('pointerdown',e=>{e.preventDefault();fluAnswer(v);});b.addEventListener('click',e=>{if(e.detail===0)fluAnswer(v);});pad.appendChild(b);}}
 function updFlu(){$('#fluC').textContent=F.c;$('#fluW').textContent=F.wr;$('#fluT').textContent=Math.ceil(F.left);$('#fluBar').style.width=(F.left/60*100)+'%';}
-function fluNext(){let p;do{p=pick(F.pool);}while(F.p&&p.key===F.p.key&&F.pool.length>1);F.p=p;F.buf='';F.buf2='';F.f2=false;
+function fluNext(){let p;do{p=pick(F.pool);}while(F.p&&p.key===F.p.key&&F.pool.length>1);F.p=p;F.buf='';F.buf2='';F.f2=false;$('#fluNo').textContent='もんだい '+probNo(p,F.skill);
   $('#fluQ').innerHTML=p.html;}
 function fluGo(){$('#fluStart').classList.remove('on');$('#fluQ').style.display='';$('#fluPad').style.visibility='visible';F.run=true;F.t0=performance.now();fluNext();
   const tick=()=>{if(!F||!F.run)return;F.left=Math.max(0,60-(performance.now()-F.t0)/1000);updFlu();if(F.left<=0){fluEnd();return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);}
@@ -2949,7 +2954,7 @@ function carryPair(pred){const pool=poolOf('addcarry',pred);return pick(pool);}
 function startNazo(w,n,o){if(overLimit()){startDialog([{n:HK,t:'きょうの さんすうは ここまでじゃ。\nまた あした ちょうせんしよう。'}]);return;}
   NZ={w,n,o,used:0,wrong:0,done:false,hints:[]};busy=true;held=null;$('#hud').classList.remove('on');
   const card=$('#nazo .nzcard');card.style.backgroundImage=IMG.nazo_paper?`url(${IMG.nazo_paper.src})`:'';
-  $('#nzTitle').textContent=`ナゾ ${String(n).padStart(3,'0')}　${NZ_INFO[n][0]}`;$('#nzMsg').textContent='';$('#nzMsg').className='';$('#nzBody').innerHTML='';
+  $('#nzTitle').textContent=`ナゾ ${String(n).padStart(3,'0')}　${NZ_INFO[n][0]}`;$('#nzNo').textContent=`もんだい さ1-ナ${String(n).padStart(3,'0')}`;$('#nzMsg').textContent='';$('#nzMsg').className='';$('#nzBody').innerHTML='';
   NZ_BUILD[NZ_INFO[n][1]]();updNzHints();$('#nazo').classList.add('on');speak($('#nzQ').textContent);}
 function updNzHints(){$('#nzCoins').innerHTML=`${IMG.item_coin?`<img src="${IMG.item_coin.src}" alt="" style="height:1.4em;vertical-align:middle">`:'🪙'} ${coins()}`;const box=$('#nzHints');box.innerHTML='';
   NZ.hints.forEach((h,i)=>{if(i<NZ.used){const t=document.createElement('div');t.className='ht';t.textContent=`💡 ${h}`;box.appendChild(t);}});
@@ -3775,6 +3780,7 @@ Object.assign(SKILLS,S2);
 [[1,'math.g1.A.num100','tbl1','かずひょうの きまり'],[1,'math.g1.A.story','need1','ひつような かずを えらぶ'],[2,'math.g2.A.add','fill2','ひっ算の □うめ'],[3,'math.g3.A.add4','ment3','あんざんの しかた'],
  [4,'math.g4.B.u14','lsq4','組み合わせた 形の 面積の 式'],[5,'math.g5.B.u2','make5','合同な 三角形の かき方'],[5,'math.g5.B.u9','ang5','三角形の 角の 式'],[5,'math.g5.B.u16','vol5','組み合わせた 立体の 体積の 式'],
  [5,'math.g5.C.u10','spd5','どちらが 速い'],[6,'math.g6.A.hi','ratio6','等しい 比を ぜんぶ'],[6,'math.g6.B.u12','zoom6','拡大図・縮図の 辺'],[6,'math.g6.C.u13','pv6','比例・反比例の なかま分け']].forEach(([g,wid,t,nm])=>{const k='qp_'+t;qkSkill(k,wid,nm,i=>moreGen2(g,t,i),30);qkAdd(wid,nm,k);});
+
 
 WORLDS[2]={keisan:[
  {id:'math.g2.A.add',name:'たし算の ひっ算',st:[['くりあがり なし','g2a',p=>p.kind==='n22'],['2けたと 1けた','g2a',p=>p.kind==='n21'],['くりあがり あり','g2a',p=>p.kind==='c22'],['いろいろな くりあがり','g2a',p=>p.kind==='c2x'],['たし算の きまり','g2a',p=>p.kind==='kou']]},
@@ -4740,7 +4746,29 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
   return O[g]?{tosho:O[g].tosho.map(row),gakuto:O[g].gakuto.map(row)}:{tosho:L,gakuto:L};};for(const g of [2,3,4,5,6])ROAD[g]=mk(g);})();
 
 })();
-window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+/* ===== 問題番号（共通仕様書 14-11） =====
+   形：さ＋学年＋「その 学年の 技能の 番号」＋（問題の かぎ）。例「さ3-012（132+721）」。16字まで。
+   技能の 番号は この 表の ならび。いちど つけた 番号は かえない。技能を ふやしたら その 学年の 列の おわりに たす。けさない。
+   けいさんスタジアム（1分チャレンジ）の 技能は 学年が ないので「さK-」。
+   かぎが 8字を こえる ときは、かぎから 作る 4字の しるし（FNV-1a）。 */
+const NO_TABLE={
+  1:'compose,add,sub,addcarry,subborrow,num10,order,num20,add3,num100,calc100,length,volume,area,clock,clock2,count,shape,make,wadd,wsub,story,count2,qo_n100,qs_ten1,qs_sub1,qs_story1,qf_pen1,qp_tbl1,qp_need1',
+  2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21',
+  3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18',
+  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20',
+  5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20',
+  6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14',
+  K:'k1m_add1,k1m_add2,k1m_add3,k1m_add4,k1m_sub1,k1m_sub2,k1m_sub3,k1m_sub4,k1m_mul1,k1m_mul2,k1m_mul3,k1m_div1,k1m_div2,k1m_div3,k1m_div4,k1m_div5,k1m_div6'};
+const NO_IDX={};for(const g in NO_TABLE)NO_TABLE[g].split(',').forEach((k,i)=>{NO_IDX[k]=[g,i+1];});
+function noHash(t){let h=2166136261;for(const c of String(t)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return (h%1679616).toString(36).padStart(4,'0');}
+function noTag(key){const k=String(key==null?'':key);return k.length<=8&&!/[\s（）]/.test(k.replace(/ /g,''))&&!/[\n\r\t]/.test(k)?k:noHash(k);}
+function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]).padStart(3,'0')}`:`さ${GRADE}-${noHash(skill).slice(0,3)}`;}
+function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
+/* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
+function noList(){return Object.entries(NO_IDX).map(([k,[g,i]])=>({no:`さ${g}-${String(i).padStart(3,'0')}`,skill:k,world:SKILLS[k]&&SKILLS[k].id,name:SKILLS[k]&&SKILLS[k].name}));}
+function findNo(no){const m=String(no).match(/^さ([0-9K])-(\d{3})(?:（(.+)）)?$/);if(!m)return null;const k=(NO_TABLE[m[1]]||'').split(',')[+m[2]-1];if(!k||!SKILLS[k])return null;
+  const out={skill:k,world:SKILLS[k].id,name:SKILLS[k].name};if(m[3]&&SKILLS[k].all){const sv=GRADE;try{if(/\d/.test(m[1]))GRADE=+m[1];let ps=[];for(let t=0;t<40&&!ps.length;t++)ps=SKILLS[k].all().filter(p=>noTag(p.key)===m[3]);out.problems=ps;}finally{GRADE=sv;}}return out;}
+window.__sq={probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
@@ -4761,8 +4789,12 @@ window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){retur
   const ps=S.pos;map=MAPS[ps&&MAPS[ps.map]?ps.map:'island'];
   if(ps&&MAPS[ps.map]&&walkable(ps.x,ps.y,false)){P.x=P.tx=ps.x;P.y=P.ty=ps.y;P.dir=ps.dir||'up';}else{map=MAPS.island;P.x=P.tx=8;P.y=P.ty=11;P.dir='up';}
   if((map.hub||map.dg)&&AREAS[map.area]&&AREAS[map.area].back){const b=AREAS[map.area].back;map=MAPS.island;P.x=P.tx=b.x;P.y=P.ty=b.y;P.dir=b.dir||'down';}
+  /* 気球で 着いた とき（?arrive=balloon。14-10）：タイトルを とばして 気球のりばの 前から */
+  let ARRIVE=false;try{ARRIVE=new URLSearchParams(location.search).get('arrive')==='balloon'&&(Island.connected||!!S.gender);}catch(e){}
+  if(ARRIVE){map=MAPS.island;P.x=P.tx=8;P.y=P.ty=11;P.dir='up';}
   fit();updToggles();$('#btnStart').focus({preventScroll:true});
-  try{const q=new URLSearchParams(location.search);const sv=q.get('start');if(sv&&sv!=='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>startById(sv,+q.get('n')||0,q.get('hw')),400);}
+  try{const q=new URLSearchParams(location.search);const sv=q.get('start');if(!sv&&ARRIVE){$('#sTitle').classList.remove('on');enter();}
+  else if(sv&&sv!=='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>startById(sv,+q.get('n')||0,q.get('hw')),400);}
   else if(sv==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
 })();
 })();
