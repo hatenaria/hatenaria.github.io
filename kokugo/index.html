@@ -37,10 +37,10 @@ body.kb button:focus-visible,body.kb button:focus,body.kb a:focus{outline:5px so
 .paper{background:var(--paper) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px}
 /* ---------- タイトル ---------- */
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-  background:linear-gradient(#ffe6e4,#fff7e6);z-index:30;gap:20px;text-align:center;padding:16px;box-sizing:border-box}
+  background:linear-gradient(#ffe6e4,#fff7e6);z-index:30;gap:clamp(8px,2.2vh,20px);text-align:center;padding:16px;box-sizing:border-box}
 .screen.on{display:flex}
-.title{font-size:58px;font-weight:900;color:#d9667a;letter-spacing:6px;text-shadow:0 4px 0 #fff,0 7px 0 rgba(140,60,70,.18)}
-.title img{display:block;width:min(400px,78vw,42vh);margin:0 auto 4px;animation:bob 3s ease-in-out infinite}
+.title{font-size:clamp(38px,7vh,58px);font-weight:900;color:#d9667a;letter-spacing:6px;text-shadow:0 4px 0 #fff,0 7px 0 rgba(140,60,70,.18)}
+.title img{display:block;width:min(400px,78vw,34vh);margin:0 auto 4px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .tk{display:flex;align-items:center;gap:6px}.tk img{width:110px;animation:bob 2.6s ease-in-out infinite}.tk .bubble{font-size:18px}.tk .bubble::after{left:-12px;bottom:22px;border:12px solid transparent;border-right-color:#fff;border-left:0}
 .sub{font-size:22px;color:#7a5560;font-weight:700}
@@ -136,7 +136,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #area .sbody{position:relative;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:16px;align-items:start;padding:4px 18px 18px}
 .aside{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .aside .bubble{font-size:17px}
-.aside .nushi{width:170px;align-self:flex-start;margin:4px 0 -6px 8px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:bob 3.4s ease-in-out infinite}
+.aside .nushi{width:clamp(80px,17vh,170px);align-self:flex-start;margin:4px 0 -6px 8px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:bob 3.4s ease-in-out infinite}
 .amain{border-radius:30px;padding:14px 16px 16px}
 .amain .small{margin:0 0 8px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -161,15 +161,59 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .nbtn.sub2{background:var(--acl);box-shadow:0 5px 0 var(--line)}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 8px}
 .badges figure{margin:0;font-size:15px;font-weight:900;color:var(--ink2);background:#fff;border-radius:24px;padding:10px 6px;box-shadow:0 4px 0 var(--line)}
-.badges img{width:78px;height:78px;display:block;margin:0 auto 4px}
+.badges img{width:clamp(48px,9vh,78px);height:clamp(48px,9vh,78px);display:block;margin:0 auto 4px}
 .badges .no img{filter:grayscale(1) opacity(.3)}
+/* ---------- こくごの ちず（あんないじょ） ---------- */
+.tabs{display:flex;gap:8px;margin-left:8px}
+.tab{min-height:50px;padding:0 18px;border:none;border-radius:999px;background:#fff;color:var(--ink2);font-size:18px;font-weight:900;box-shadow:0 4px 0 var(--shadow)}
+.tab[aria-selected="true"]{background:var(--ac);color:#fff;box-shadow:0 4px 0 var(--acd)}
+#cBody{display:flex;flex-direction:column;gap:10px}
+.chead2{display:flex;align-items:center;gap:12px}
+.chead2 img{width:clamp(48px,9vh,76px)}
+.chead2 .bubble{flex:1;font-size:clamp(15px,2.5vh,18px);padding:10px 16px}
+.chead2 .bubble::after{left:-12px;bottom:auto;top:18px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.meter{height:12px;border-radius:999px;background:#efe5cc;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:#f2b844;border-radius:999px}
+.mcols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mcol{border-radius:24px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.mcol .mh{text-align:center;font-weight:900;font-size:16px;line-height:1.3}
+.mcol .mh img{display:block;height:clamp(30px,6vh,52px);margin:0 auto 2px}
+@media (max-height:760px){.mcol .mh img{display:none}.chead2 img{width:44px}.chead2 .bubble{padding:6px 14px}.meter{height:8px;margin-top:3px}.mcol{gap:5px;padding:6px 6px 8px}.wchip .no{width:1.7em;height:1.7em}}
+.mcol .mh small{display:block;font-size:13px;color:var(--ink2)}
+.wchip{display:flex;align-items:center;gap:6px;min-height:clamp(36px,6vh,54px);border:none;border-radius:999px;background:#fff;box-shadow:0 3px 0 var(--shadow);padding:3px 8px 3px 4px;text-align:left;font-size:clamp(13px,2.1vh,16px);font-weight:700;color:var(--ink);line-height:1.25}
+.wchip .no{flex:0 0 auto;width:1.9em;height:1.9em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;border:2.5px solid var(--c);color:var(--c);background:#fff}
+.wchip.s1 .no,.wchip.s2 .no{background:var(--c);color:#fff}
+.wchip .nm{flex:1;min-width:0}
+.wchip .st{flex:0 0 auto;color:#f2b844;font-size:15px}
+.wchip.now{box-shadow:0 0 0 3px var(--c),0 3px 0 var(--shadow)}
+.wchip.now .nm::after{content:" ◀いま";color:var(--c);font-size:12px;font-weight:900}
+.wchip.dim{opacity:.35}
+.mfoot{font-size:13px;color:var(--ink2);text-align:center;font-weight:700}
+.kmap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(110px,.9fr) repeat(7,minmax(0,1fr));grid-auto-rows:auto;gap:6px;align-content:stretch}
+.kmap .gh{text-align:center;font-weight:900;font-size:15px;border-radius:14px;background:#fff;padding:4px 0;box-shadow:0 3px 0 var(--line)}
+.kmap .gh.cur{background:#ffe7a3}
+.kmap .sh{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(13px,2.1vh,16px);border-radius:16px;padding:4px 6px;line-height:1.3;background:var(--acl)}
+.kmap .cell{border:none;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--line);padding:4px 6px;font-size:clamp(11px,1.8vh,13px);line-height:1.35;color:var(--ink2);font-weight:700;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:0}
+.kmap .cell.cur{background:#fffbe9}
+.kmap .cell.wait{background:rgba(255,255,255,.55);box-shadow:none;border:2px dashed #eadfc6;color:#a89c86}
+.kmap .cell b{color:var(--ink);font-size:clamp(12px,1.9vh,14px)}
+.kmap .dots2{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.kmap .dots2 i{width:10px;height:10px;border-radius:50%;background:#eadfc6}
+.kmap .dots2 i.s1{background:#f7d98a}.kmap .dots2 i.s2{background:#f2b844}
+.kmap .tl{font-weight:900;color:#d9962a;font-size:clamp(13px,2.2vh,16px)}
+.kmap .sh small{font-size:11px;font-weight:700;color:var(--ink2)}
+.kmap .cell small{font-size:10px}
 /* ---------- もんだい ---------- */
-body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{display:none!important}   /* まどを ひらいて いる あいだは ホームボタンを かくす（ふきだしと かさなるため） */
+body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{display:none!important}
+body:has(.sheet.on) #hud,body:has(.ov.on) #hud{display:none!important}   /* まどの あいだは しまの 表示も かくす（まどの うしろで 半分 かくれるため） */   /* まどを ひらいて いる あいだは ホームボタンを かくす（ふきだしと かさなるため） */
 #qScroll{display:flex;flex-direction:column}
 #qMain,#qRes{margin:auto 0;width:100%}
-#qMain.top{margin-top:0}
-.qgrid.two .psg{max-height:calc(100vh - 150px);overflow:auto}
-#quiz.talking .qgrid.two .psg{max-height:calc(100vh - 290px)}
+#qMain[hidden],#qRes[hidden]{display:none!important}
+#qMain.top{margin-top:0;flex:1;min-height:0;display:flex;flex-direction:column}
+.qgrid.two{flex:1;min-height:0;width:100%;align-items:stretch}
+.qgrid.two #qLeft{display:flex;min-height:0}
+.qgrid.two #qBody{min-height:0;max-height:100%;overflow:auto;align-self:center}
+.qgrid.two .psg{flex:1;min-height:0}
 #quiz .qk-opts.long{grid-template-columns:1fr}
 #quiz .qk-opts.long .qk-b{text-align:left}
 [data-area=kanji] #qBody .qk-opts:not(.long) .qk-b{font-size:34px;min-height:76px}
@@ -189,6 +233,9 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 /* 答え方の 見た目は quiz-kit 0.5.0 の テーマ island（14-7）。色と 文字を わたす */
 #quiz{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-ink:var(--ink);--qk-ink2:var(--ink2);--qk-line:var(--line);--qk-shadow:var(--shadow);
   --qk-font:var(--ui);--qk-book:var(--book)}
+/* 問題文：かたまりは まん中、行は 左ぞろえ（行頭を そろえる）。「」で はじまる 文は 2行目から 1字さげ */
+#quiz .qk-prompt{display:table;margin-left:auto;margin-right:auto;text-align:left}
+#quiz .qk-prompt.kg,.psg .ln span.kg{padding-inline-start:1em;text-indent:-1em}
 #quiz .qk-media{margin:0 0 12px}
 #quiz .qk-media img{max-height:min(260px,32vh);border-radius:24px;box-shadow:0 5px 0 var(--line)}
 #quiz .qk-b img{max-width:100%;max-height:min(200px,24vh);border-radius:16px}
@@ -196,17 +243,19 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 #quiz .qk-say{min-height:62px;padding:0 26px;font-size:21px}
 #quiz .qk-say:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
 /* 文章（よみとき・むかしばなし）：ノートの 罫線 */
-.psg{background:#fff;border-radius:28px;padding:14px 18px 16px;text-align:left;box-shadow:0 5px 0 var(--line)}
-.qgrid.two .psg{position:sticky;top:0}
-.psg .pimg{display:block;width:100%;height:clamp(70px,15vh,150px);object-fit:cover;border-radius:20px;margin:0 0 8px}
-.psg.story .pimg{height:clamp(90px,20vh,200px)}
+.psg{background:#fff;border-radius:28px;padding:12px 16px 14px;text-align:left;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column}
+.psg .pimg{display:block;width:100%;height:clamp(56px,12vh,130px);object-fit:cover;border-radius:20px;margin:0 0 6px;flex:0 0 auto}
 .psg .pt{font-size:21px;font-weight:900;color:var(--acd);margin:0 0 2px;font-family:var(--ui)}
-.psg .pn{font-size:14px;color:var(--ink2);margin:0 0 6px;font-weight:700}
-.psg .ln{display:flex;gap:10px;font-size:23px;line-height:2.15;margin:0;border-radius:10px;padding:0 6px;font-family:var(--book);
-  background:linear-gradient(transparent calc(100% - 2px),#f1e7d0 0) 0 0/100% 2.15em}
-.psg .ln b{flex:0 0 auto;min-width:1.3em;font-size:14px;color:#c3b08a;text-align:right;font-family:var(--ui)}
-.psg .ln.hl{background:#fff1a8;box-shadow:0 0 0 3px #f5d24a}
-.psg.story .ln{font-size:21px;line-height:2}
+.psg .pn{font-size:14px;color:var(--ink2);margin:0 0 4px;font-weight:700}
+/* 本文は 縦書き（教科書と おなじ。行は 右から 左へ。行の 番号は 上に） */
+.psg .vt{writing-mode:vertical-rl;overflow-x:auto;overflow-y:hidden;height:clamp(220px,44vh,360px);padding:2px 0}
+.qgrid.two .psg .vt,#books .psg .vt{flex:1;min-height:0;height:auto}
+.psg .ln{display:flex;font-size:24px;line-height:1.9;margin:0;padding:6px 4px;border-left:2px solid #f1e7d0;font-family:var(--book)}
+.psg .ln b{flex:0 0 auto;font-size:13px;line-height:1.6;color:#c3b08a;font-family:var(--ui);text-combine-upright:all;text-align:center;margin-block-end:6px;min-block-size:1.6em}
+.psg .ln span{display:block}
+.psg .ln.hl{background:#fff1a8;box-shadow:0 0 0 3px #f5d24a;border-radius:10px}
+.psg.story .ln{font-size:22px}
+#quiz .qk-text.tate{max-height:none;height:clamp(220px,calc(100vh - 330px),440px);font-size:24px;line-height:2}
 p.stem{font-size:28px;line-height:2.2;margin:4px 0 6px;text-align:center;font-family:var(--book)}
 b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:3px}
 .kb{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 3px}
@@ -214,30 +263,34 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .kbx{display:inline-block;min-width:1.4em;border:3px dashed var(--ac);border-radius:8px;background:#fff;line-height:1.3}
 .noruby rt{visibility:hidden}
 /* ぬしの ふきだし（ヒント・せいかい・こたえ） */
-.talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:6px 18px 14px;animation:rise .2s ease-out}
+.talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:16px 18px 12px;animation:rise .2s ease-out}
 .talk[hidden]{display:none}
-.talk .face{flex:0 0 auto;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08))}
+.talk .face{flex:0 0 auto;width:clamp(60px,12vh,92px);height:clamp(60px,12vh,92px);object-fit:contain;filter:drop-shadow(0 5px 0 rgba(0,0,0,.08))}
 .talk .tb{position:relative;flex:1;min-width:0;background:#fff;border-radius:30px;padding:22px 20px 14px;box-shadow:0 6px 0 var(--line)}
 .talk .tb::before{content:"";position:absolute;left:-14px;bottom:26px;border:12px solid transparent;border-right-color:#fff;border-left:0}
 .talk .who{position:absolute;top:-16px;left:20px;font-size:17px;padding:3px 16px}
-.talk .tx{font-size:20px;line-height:1.75;font-weight:700;max-height:28vh;overflow:auto}
-.talk .tx .ex{display:block;font-weight:500;font-family:var(--book);font-size:20px}
+.talk .tx{font-size:clamp(17px,2.8vh,20px);line-height:1.7;font-weight:700;max-height:22vh;overflow:auto}
+.talk .tx .ex{display:block;font-weight:500;font-family:var(--book);font-size:inherit}
 .talk .tx .lead{display:block;font-size:24px;font-weight:900}
 .talk.ok .lead{color:#3f8f30}.talk.hint .lead{color:#b06b00}.talk.miss .lead{color:#2f62a8}
 .talk .btn{flex:0 0 auto;align-self:center}
 .talk.shake .tb{animation:shake .3s}
 /* けっか */
-.rwrap{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:4px 0 10px}
-.rwrap .face{width:150px;animation:bob 3s ease-in-out infinite}
-.rbig{font-size:26px;font-weight:900;line-height:1.6;white-space:pre-line}
-.rline{font-size:19px;line-height:1.8;white-space:pre-line;font-weight:700;color:var(--ink2)}
-.bigstamp{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;background:#f2b844;
+.rwrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 40px;text-align:center;padding:0 0 6px}
+.rpic{display:flex;align-items:center;gap:18px}
+.rtxt{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(100%,420px)}
+.rtxt .row{margin-top:4px}
+.rwrap .face{width:clamp(90px,20vh,170px);animation:bob 3s ease-in-out infinite}
+.rbig{font-size:clamp(20px,3.4vh,26px);font-weight:900;line-height:1.6;white-space:pre-line}
+.rline{font-size:clamp(16px,2.6vh,19px);line-height:1.7;white-space:pre-line;font-weight:700;color:var(--ink2)}
+.bigstamp{width:clamp(72px,14vh,120px);height:clamp(72px,14vh,120px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(38px,8vh,64px);color:#fff;background:#f2b844;
   box-shadow:0 0 0 6px #fff8e2 inset,0 6px 0 #d9962a;transform:rotate(-10deg);animation:stampin .45s cubic-bezier(.2,1.6,.4,1)}
 .bigstamp.s1{background:#fff8e2;color:#f2b844;box-shadow:0 0 0 5px #f2b844 inset,0 6px 0 #e8d5a6}
 @keyframes stampin{0%{transform:rotate(-10deg) scale(2.2);opacity:0}100%{transform:rotate(-10deg) scale(1);opacity:1}}
 /* ほんだな */
 .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:6px 0}
-#bBody .psg{max-width:900px;margin:0 auto}
+#books .sbody{display:flex;flex-direction:column;gap:10px}
+#bBody .psg{flex:1;min-height:0}
 @media (max-width:860px){
   #area .sbody{grid-template-columns:1fr}
   .aside{flex-direction:row;flex-wrap:wrap;align-items:flex-end}
@@ -253,7 +306,9 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   .talk .face{width:64px;height:64px}
 }
 @media (max-height:700px){
-  .psg .ln{font-size:20px}#quiz .qk-b{min-height:58px;font-size:20px}#quiz .qk-prompt{font-size:21px;margin-bottom:10px}p.stem{font-size:24px}
+  .sbar{padding:10px 16px 4px}.sbody{padding-bottom:8px}#quiz .qk-media{margin-bottom:8px}#quiz .qk-say{min-height:54px}.talk{padding:14px 16px 8px}
+  .aside .bubble{font-size:15px;padding:10px 14px}.nbox{padding:10px 12px}.nbox ul{font-size:15px}
+  .psg .ln{font-size:21px}#quiz .qk-b{min-height:58px;font-size:20px}#quiz .qk-prompt{font-size:21px;margin-bottom:10px}p.stem{font-size:24px}
   .talk .tx{font-size:18px}.ubtn{min-height:66px}.aside .nushi{width:120px}
 }
 </style>
@@ -263,7 +318,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.3.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.4.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -274,7 +329,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.3.0</div>
+  <div id="ver">こくごの しま v0.4.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -295,11 +350,20 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.3.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.4.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
     <p class="small">コードは もらった 日から 3日 つかえるよ。いちど つかった コードは もう つかえないよ。</p>
+  </div>
+</div>
+
+<div id="chizu" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" data-area="tou">
+  <div class="sin paper">
+    <div class="sbar"><span class="ntag big" id="cTitle">🗺 こくごの ちず</span>
+      <div class="tabs" role="tablist"><button type="button" class="tab" id="cT1" role="tab">1ねんせいの みちのり</button><button type="button" class="tab" id="cT2" role="tab">6ねんかんの こくごマップ</button></div>
+      <span class="sp"></span><button class="xbtn" id="cCode" type="button" hidden>🎁 コード</button><button class="xbtn" id="cClose" type="button">✕ とじる</button></div>
+    <div class="sbody" id="cBody"></div>
   </div>
 </div>
 
@@ -326,7 +390,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
     <div class="sbar"><span class="ntag" id="qHead"></span><span class="sp"></span><div class="dots" id="qDots" aria-hidden="true"></div><span class="sp"></span><span id="qCount" class="small"></span><span id="qTools"></span><button class="xbtn" id="qQuit" type="button">✕ やめる</button></div>
     <div class="sbody" id="qScroll">
       <div id="qMain"><div class="qgrid" id="qGrid"><div id="qLeft"></div><div id="qBody"></div></div></div>
-      <div id="qRes" hidden><div class="rwrap"><img class="face" id="rFace" alt=""><div id="rStamp"></div><h2 class="ntag big" id="rTitle">おわり！</h2><div class="rbig" id="rBig"></div><div class="rline" id="rLine"></div><div class="row" id="rBtns"></div></div></div>
+      <div id="qRes" hidden><div class="rwrap"><div class="rpic"><img class="face" id="rFace" alt=""><div id="rStamp"></div></div><div class="rtxt"><h2 class="ntag big" id="rTitle">おわり！</h2><div class="rbig" id="rBig"></div><div class="rline" id="rLine"></div><div class="row" id="rBtns"></div></div></div></div>
     </div>
     <div class="talk" id="qTalk" hidden><img class="face" id="qFace" alt=""><div class="tb"><span class="ntag who" id="qWho"></span><div class="tx" id="qFb" role="status"></div></div><button class="btn ac" id="qNext" type="button">つぎへ ▶</button></div>
   </div>
@@ -411,7 +475,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.3.0',APP_ID='kokugo-island';
+const APP_VERSION='0.4.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -519,17 +583,18 @@ function dirTo(x0,y0,x1,y1){return x1>x0?'right':x1<x0?'left':y1>y0?'down':'up';
 function walkTo(p){const [dx,dy]=p.door;if(P.x===dx&&P.y===dy){P.dir='up';act(p);return true;}
   const r=bfsFrom(P.x,P.y,dx,dy);if(!r){toast('そこへは いけないみたい');return false;}path=r;pendingAct=p;marker={x:dx,y:dy,t:0};return true;}
 function act(p){p=p||facing();if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。`);}
-function enter(p){held=null;path=[];if(p.id==='annai')openAnnai();else if(p.id==='tou')openTower();else openArea(p.id);}
+function enter(p){held=null;path=[];if(p.id==='annai')openChizu(1);else if(p.id==='tou')openTower();else openArea(p.id);}
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
-const OVS=['#go','#annai','#area','#books','#quiz'];
+const OVS=['#go','#annai','#chizu','#area','#books','#quiz'];
 addEventListener('keydown',e=>{document.body.classList.add('kb');
   const open=OVS.find(s=>$(s).classList.contains('on'));
   if(open){if(e.key==='Escape'){e.preventDefault();
       if(open==='#quiz'){if(!$('#qMain').hidden)$('#qQuit').click();else $('#rBtns .btn:last-child')&&$('#rBtns .btn:last-child').click();}
       else closeOv2(open);}
     else if(e.key==='Tab')trapTab(e,$(open));
+    else if(!e.defaultPrevented&&KEYD[e.key]&&e.key.startsWith('Arrow')&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){e.preventDefault();spatial(e.key,$(open));}
     return;}
   if(!started){return;}
   const d=KEYD[e.key];if(d){e.preventDefault();held=d;if(!P.moving&&!locked())nextMove();return;}
@@ -538,6 +603,19 @@ addEventListener('keydown',e=>{document.body.classList.add('kb');
     if(a&&(a.tagName==='BUTTON'||a.tagName==='A')&&a.id!=='act')return;e.preventDefault();if(!P.moving&&!locked())act();}});
 addEventListener('keyup',e=>{const d=KEYD[e.key];if(d&&held===d)held=null;});
 addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
+/* まどの 中では やじるしキーで となりの ボタンへ（いちばん ちかい ものを えらぶ） */
+function spatial(k,box){const f=[...box.querySelectorAll('button,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null&&x.getClientRects().length&&x.id!=='qQuit');if(!f.length)return;   // やめるは Tab か Esc で
+  const a=document.activeElement;if(!f.includes(a)){f[0].focus();return;}
+  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+  for(const b of f){if(b===a)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;
+    let main,side;
+    const vo=q.top<r.bottom-4&&q.bottom>r.top+4;
+    if(k==='ArrowRight'){if(!vo||(q.left<r.right-4&&dx<=4))continue;main=dx;side=Math.abs(dy);}
+    else if(k==='ArrowLeft'){if(!vo||(q.right>r.left+4&&dx>=-4))continue;main=-dx;side=Math.abs(dy);}
+    else if(k==='ArrowDown'){if(q.top<r.bottom-4&&dy<=4)continue;main=dy;side=Math.abs(dx);}
+    else{if(q.bottom>r.top+4&&dy>=-4)continue;main=-dy;side=Math.abs(dx);}
+    if(main<=0)continue;const sc=main+side*2;if(sc<bs){bs=sc;best=b;}}
+  if(best){best.focus();try{best.scrollIntoView({block:'nearest'});}catch(_){}}}
 /* ダイアログの 中で Tab が 外に でないように */
 function trapTab(e,box){const f=[...box.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;
   const i=f.indexOf(document.activeElement);
@@ -565,7 +643,7 @@ function openGo(){busy=true;held=null;goLast=document.activeElement;const L=$('#
 function closeGo(){$('#go').classList.remove('on');busy=false;if(goLast&&document.body.contains(goLast))goLast.focus({preventScroll:true});}
 $('#gClose').addEventListener('click',closeGo);
 $('#go').addEventListener('pointerdown',e=>{if(e.target.id==='go')closeGo();});
-function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#area')closeArea();else if(sel==='#books')closeBooks();}
+function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#chizu')closeChizu();else if(sel==='#area')closeArea();else if(sel==='#books')closeBooks();}
 
 /* ---------- 音・おしらせ ---------- */
 let ac=null;
@@ -631,9 +709,9 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);r
    あんないじょ：ハテナリアコードを うけとる
    ========================================================= */
 let lastFocus=null;
-function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;
+function openAnnai(){busy=true;held=null;path=[];
   $('#aRes').className='res';$('#aRes').textContent='';$('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>$('#code').focus(),50);}
-function closeAnnai(){$('#annai').classList.remove('on');busy=false;stepOffDoor();backFocus(lastFocus);}
+function closeAnnai(){$('#annai').classList.remove('on');openChizu();}
 function backFocus(el){if(el&&el.focus&&document.body.contains(el)&&el.offsetParent!==null)el.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 const WHY={bad:'コードが ちがうみたい。\nもういちど よく みて はってね。',old:'この コードは 3日 すぎて\nつかえなく なったよ。',used:'この コードは もう つかわれているよ。',
   off:'いまは コードが つかえないよ。\n（せんせいの せってい）',offline:'ホームの しまから きてね。\n（ホームを とおると コードが つかえるよ）'};
@@ -659,6 +737,73 @@ $('#annai').addEventListener('pointerdown',e=>{if(e.target.id==='annai')closeAnn
 async function refreshWallet(){if(!Island.connected)return;try{const w=await Island.wallet();$('#wCoin').textContent=w.coin||0;$('#wMat').textContent=(w.materials&&w.materials.kokugo)||0;$('#wallet').classList.add('on');}catch(e){}}
 /* 出てきた ときは 入口に 立ったまま 下を むく（下へ 1歩 うごかすと、もどる とき また 入って しまう 入口が あるため） */
 function stepOffDoor(){P.dir='down';held=null;path=[];pendingAct=null;}
+
+/* =========================================================
+   こくごの ちず（あんないじょ）：1年の みちのりと 6年間の こくごマップ
+   データの 形は ホームへの 提案（learn-map）と おなじ。ホームが 共通の 部品を 作ったら そちらへ 切りかえる
+   ・みちのり：おすすめの ならう じゅん（教科書の 順番 そのものでは ない）。☆を とって いない いちばん 前の ワールドが「いま」
+   ・マップ：行＝学習指導要領の 内容（〔知識及び技能〕と〔思考力，判断力，表現力等〕A・B・C）、列＝学年（7＝中学校）
+   ========================================================= */
+const G='kokugo.g1.';
+const PATH1=['B.w01','E.w01','Z.w01','Y.w01','Z.w02','Z.w03','E.w02','B.w02','Y.w02','Z.w04','K.w01','B.w03','Y.w03','E.w03','K.w02','Z.w06','B.w04','Y.w04',
+  'K.w03','Z.w05','E.w04','B.w05','Y.w05','K.w04','Z.w07','B.w06','E.w05','Y.w06','K.w05','B.w07','Z.w08','E.w06','K.w06','Y.w07','K.hatten'].map(x=>G+x);
+const STRANDS=[
+  {id:'moji',  name:'もじ',sub:'ひらがな・かたかな・かん字', w:['K.w01','K.w02','K.w03','K.w04','K.w05','K.w06','K.hatten','Z.w01','Z.w02','Z.w06'],
+   g:{2:'かん字 160字・かたかなで かく ことば',3:'かん字 200字・ローマ字',4:'かん字 202字',5:'かん字 193字',6:'かん字 191字',7:'じょうよう かん字'}},
+  {id:'kotoba',name:'ことばの きまり',sub:'ことばの なかま・つかいかた', w:['Z.w03','Z.w04','Z.w05','Z.w07','B.w07'],
+   g:{2:'しゅごと じゅつご・ていねいな ことば',3:'こそあど ことば・こくご じてん',4:'つなぎことば・かん字 じてん',5:'けいご・わご／かんご／がいらいご',6:'はなしことばと かきことば',7:'ひんし・ぶんぽう'}},
+  {id:'bunka', name:'ことばの ぶんか',sub:'むかしばなし・しょしゃ', w:['B.w01','Z.w08'],
+   g:{2:'むかしばなし・ことばあそび',3:'はいく・ことわざ・もうひつ',4:'たんか・かんようく',5:'こぶん・かんぶんを よむ',6:'こてんに したしむ',7:'こてん'}},
+  {id:'hanasu',name:'はなす・きく',sub:'', w:['E.w01','E.w02','E.w03','E.w04','E.w05','E.w06'],
+   g:{2:'じゅんじょよく はなす・たいせつな ことを きく',3:'わけや れいを あげて はなす',4:'やくわりを きめて はなしあう',5:'しりょうを つかって はっぴょう',6:'たちばを はっきり させて とうろん',7:'スピーチ・とうろん'}},
+  {id:'kaku',  name:'かく',sub:'', w:['B.w02','B.w03','B.w04','B.w05','B.w06'],
+   g:{2:'じゅんじょに そって かく',3:'だんらくを つくって かく',4:'ほうこく・てがみ',5:'じじつと いけんを わけて かく',6:'ずや ひょうを つかって いけんぶん',7:'いけんぶん・ほうこくぶん'}},
+  {id:'yomu',  name:'よむ',sub:'', w:['Y.w01','Y.w02','Y.w03','Y.w04','Y.w05','Y.w06','Y.w07'],
+   g:{2:'ばめんの ようす・じかんの じゅんじょ',3:'だんらくの つながり・ようやく',4:'きもちの へんか',5:'ようし・じんぶつぞう',6:'くらべて よむ・ものがたりの ぜんたい',7:'せつめいぶん・ぶんがく'}},
+].map(s=>({...s,w:s.w.map(x=>G+x)}));
+let cTab=1,cPick=null;
+async function openChizu(tab){busy=true;held=null;path=[];if(!$('#chizu').classList.contains('on'))lastFocus=document.activeElement;
+  if(!(await ready()))return;
+  $('#cCode').hidden=!(Island.features&&Island.features.codes===true);   // コードは 先生の 設定で 出す ときだけ（ホームへ 提案中）
+  if(tab)cTab=tab;renderChizu();$('#chizu').classList.add('on');tone([392,523],0.15);
+  setTimeout(()=>{const b=$('#cBody .wchip.now')||$('#cBody button')||$('#cT1');b.focus({preventScroll:true});},60);}
+function closeChizu(){$('#chizu').classList.remove('on');busy=false;cPick=null;stepOffDoor();backFocus(lastFocus);}
+function renderChizu(){$('#cT1').setAttribute('aria-selected',String(cTab===1));$('#cT2').setAttribute('aria-selected',String(cTab===2));
+  const B=$('#cBody');B.innerHTML='';
+  const done=PATH1.filter(id=>WORLD[id]&&starOf(WORLD[id])>=1),now=PATH1.find(id=>WORLD[id]&&!starOf(WORLD[id])),nx=now&&PATH1[PATH1.indexOf(now)+1];
+  const hd=document.createElement('div');hd.className='chead2';
+  const pct=Math.round(done.length/PATH1.length*100);
+  hd.innerHTML=`<img src="${asset('kotoha_point')}" alt=""><div class="bubble">`+(cTab===1
+    ?`1ねんせいの みちのり　${PATH1.length}の うち <b>${done.length}</b> おわったよ。`+(now?`　いま：<b>${esc(WORLD[now].name)}</b>`+(nx?`　→ つぎ：${esc(WORLD[nx].name)}`:''):'　ぜんぶ おわったね！')
+    :'6ねんかんの こくごの つながりだよ。1ねんせいの ところを おすと、みちのりで その ワールドが 見られるよ。')+
+    (cTab===1?`<div class="meter"><i style="width:${pct}%"></i></div>`:'')+'</div>';
+  B.appendChild(hd);
+  if(cTab===1){const cols=document.createElement('div');cols.className='mcols';
+    const pick=cPick?new Set(STRANDS.find(s=>s.id===cPick).w):null;
+    for(const aid of AREA_IDS){const A=AREA_OF[aid],ws=PATH1.filter(id=>WORLD[id]&&WORLD[id].area===aid),dn=ws.filter(id=>starOf(WORLD[id])>=1).length;
+      const col=document.createElement('div');col.className='mcol';col.dataset.area=aid;col.style.background='var(--acl)';
+      col.innerHTML=`<div class="mh"><img src="${asset('lm_'+aid)}" alt="">${esc(A.name)}<small>${dn} / ${ws.length} おわった</small></div>`;
+      for(const id of ws){const w=WORLD[id],s=starOf(w),b=document.createElement('button');b.type='button';
+        b.className='wchip'+(s?' s'+s:'')+(id===now?' now':'')+(pick&&!pick.has(id)?' dim':'');b.style.setProperty('--c','var(--acd)');
+        b.innerHTML=`<span class="no">${PATH1.indexOf(id)+1}</span><span class="nm">${esc(w.name)}</span><span class="st">${s===2?'★':s===1?'☆':''}</span>`;
+        b.addEventListener('click',()=>{closeOvQuiet('#chizu');startSet({mode:'unit',w});});col.appendChild(b);}
+      cols.appendChild(col);}
+    B.appendChild(cols);
+    const f=document.createElement('p');f.className='mfoot';f.textContent='ばんごう＝おすすめの じゅん　ぬった まる＝☆　おすと はじまるよ';B.appendChild(f);}
+  else{const g=Math.min(7,Math.max(1,Island.grade||1)),M=document.createElement('div');M.className='kmap';
+    M.appendChild(Object.assign(document.createElement('div'),{}));
+    for(let y=1;y<=7;y++){const h=document.createElement('div');h.className='gh'+(y===g?' cur':'');h.textContent=y===7?'ちゅうがっこう':`${y}ねんせい`;M.appendChild(h);}
+    for(const st of STRANDS){const sh=document.createElement('div');sh.className='sh';sh.innerHTML=esc(st.name)+(st.sub?`<small>${esc(st.sub)}</small>`:'');M.appendChild(sh);
+      for(let y=1;y<=7;y++){
+        if(y===1){const ws=st.w.filter(id=>WORLD[id]),dn=ws.filter(id=>starOf(WORLD[id])>=1).length,b=document.createElement('button');b.type='button';b.className='cell'+(g===1?' cur':'');
+          b.setAttribute('aria-label',`${st.name} 1ねんせい ☆ ${dn} / ${ws.length}`);b.innerHTML=`<span class="dots2">${ws.map(id=>`<i class="s${starOf(WORLD[id])}"></i>`).join('')}</span><span class="tl">☆ ${dn} / ${ws.length}</span>`;
+          b.addEventListener('click',()=>{cPick=st.id;cTab=1;renderChizu();const c=$('#cBody .wchip:not(.dim)');if(c)c.focus();});M.appendChild(b);}
+        else{const c=document.createElement('div');c.className='cell wait'+(y===g?' cur':'');c.innerHTML=`${esc(st.g[y]||'')}<small>じゅんびちゅう</small>`;M.appendChild(c);}}}
+    B.appendChild(M);}}
+$('#cT1').addEventListener('click',()=>{cTab=1;cPick=null;renderChizu();});
+$('#cT2').addEventListener('click',()=>{cTab=2;renderChizu();});
+$('#cClose').addEventListener('click',closeChizu);
+$('#cCode').addEventListener('click',()=>{closeOvQuiet('#chizu');openAnnai();});
 
 /* =========================================================
    データ・ほぞん
@@ -716,8 +861,8 @@ const hasRb=s=>/\{[^|{}]+\|[^{}]+\}/.test(s);
 
 /* 文章（よみとき・むかしばなし）を 行ごとに */
 function passageHtml(p,opt={}){const lines=String(p.text).split('\n');
-  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+
-    lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span>${richH(l)}</span></p>`).join('')+'</div>';}
+  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+'<div class="vt">'+
+    lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span${/^[「『]/.test(l)?' class="kg"':''}>${richH(l)}</span></p>`).join('')+'</div></div>';}
 
 /* 問題を quiz-kit に わたす 形に する（もとの データは かえない） */
 function prepQ(q){const k={id:q.id,tag:q.tag,kind:q.kind};
@@ -726,7 +871,7 @@ function prepQ(q){const k={id:q.id,tag:q.tag,kind:q.kind};
   if(q.options){k.options=q.options.map(o=>typeof o==='string'?conv(o):o);k.answer=q.answer;k.shuffle=q.shuffle;}
   if(q.items)k.items=q.items.map(o=>typeof o==='string'?conv(o):Object.assign({},o,{label:conv(o.label)}));
   if(q.groups)k.groups=q.groups.map(o=>typeof o==='string'?conv(o):Object.assign({},o,{label:conv(o.label)}));
-  if(q.kind==='pick'){k.text=conv(q.text);k.answer=q.answer;}
+  if(q.kind==='pick'){k.text=conv(q.text);k.answer=q.answer;k.tate=true;}
   if(q.kind!=='choice'&&q.answer!==undefined&&k.answer===undefined)k.answer=q.answer;
   const media=[];let rb=false;
   const story=q.story&&STORIES[q.story];
@@ -753,7 +898,7 @@ async function openTower(){busy=true;held=null;path=[];arLast=document.activeEle
   curArea='tou';$('#area').dataset.area='tou';
   $('#arBg').src=asset('amap_kotoba');$('#arBg').style.filter='hue-rotate(40deg) saturate(.6) brightness(1.1)';
   $('#arNushi').src=asset('kotoha_point');$('#arNushi').style.width='';
-  $('#arTitle').textContent='🪶 ことのはの とう';$('#arSay').textContent='ことはだよ。ここでは いろいろな エリアの ふくしゅうが できるよ。わすれかけた ころに 思い出すと、ながく おぼえて いられるよ。';
+  $('#arTitle').textContent='🪶 ことのはの とう';$('#arSay').textContent='ことはだよ。わすれかけた ころに ふくしゅうすると、ながく おぼえて いられるよ。';
   $('#arSub').textContent='エリアの ワールドを ぜんぶ ★に すると、バッジが ひかるよ。';
   const L=$('#arList');L.innerHTML='';
   const bd=document.createElement('div');bd.className='badges';bd.style.gridColumn='1/-1';
@@ -802,8 +947,9 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
       `<span class="stamp ${s===2?'s2':s===1?'s1':''}" aria-label="${s===2?'★':s===1?'☆':'まだ'}">${s===2?'★':'☆'}</span>`;
     b.disabled=cl;b.addEventListener('click',()=>{closeOvQuiet('#area');startSet({mode:'unit',w});});L.appendChild(b);});
   const X=$('#arExtra');X.innerHTML='';
-  if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';b.className='nbtn sub2';b.textContent='📚 むかしばなしの ほんだな';
-    b.style.marginBottom='10px';b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});X.appendChild(b);}
+  if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';b.className='ubtn';
+    b.innerHTML='<span class="ico">📚</span><span class="nm">むかしばなしの ほんだな<span class="ds">よみもの（6つの おはなし）</span></span>';
+    b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});L.appendChild(b);}
   X.appendChild(noteBox(id));}
 function closeArea(){$('#area').classList.remove('on');busy=false;stepOffDoor();backFocus(arLast);}
 function closeOvQuiet(sel){$(sel).classList.remove('on');}
@@ -891,6 +1037,8 @@ function showQ(){const q=S.list[S.i];Q={q,done:false};
   syncRuby();
   /* ながい 答えは 1れつに */
   const op=$('#qBody .qk-opts');if(op&&kq.options&&kq.options.some(o=>typeof o==='string'&&o.replace(RB,'$1').length>12))op.classList.add('long');
+  /* 「」で はじまる 問題文は、2行目から 1字 さげて「の つぎの 字に そろえる */
+  const pr=$('#qBody .qk-prompt');if(pr&&/^[「『]/.test(pr.textContent))pr.classList.add('kg');
   limitPlays(q);
   $('#qScroll').scrollTop=0;}
 function syncRuby(){const box=$('#qBody .qk'),off=!!(box&&box.classList.contains('noruby'));$('#qLeft').classList.toggle('noruby',off);$('#qTalk').classList.toggle('noruby',off);}
@@ -1000,7 +1148,7 @@ $('#tGo').addEventListener('click',start);
     if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（ことのはの とう）`;}}catch(e){console.warn(e);}
   if(await startFromHomework())return;
   $('#tGo').focus({preventScroll:true});
-  window.__kokugo={P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea};   // しらべる ための 入口（テスト用）
+  window.__kokugo={P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea,openChizu};   // しらべる ための 入口（テスト用）
 })();
 })();
 </script>
