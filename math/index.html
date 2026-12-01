@@ -206,6 +206,7 @@ ruby rt{font-size:.45em}
   align-items:center;justify-content:center;gap:14px;padding:16px;min-width:0;transition:background .15s}
 .qcard.ok{background:#e4f6dc;border-color:#5aa04f}
 .qcard.ng{background:#fde7e2;border-color:#d9705a}
+#qkBox .num{width:auto;height:auto;border:0;box-shadow:none;padding:0 2px;transform:none;color:inherit;display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}#qkBox{display:none;width:100%;font-size:18px;text-align:left}#learn.qkm #qkBox{display:block}#learn.qkm #qText,#learn.qkm #pad,#learn.qkm #kbTip{display:none}#learn.qkm .qcard{flex:2.2;overflow:auto;justify-content:flex-start;padding-top:56px}
 #qText{font-size:clamp(40px,8vh,74px);font-weight:bold;color:#3a2a20;letter-spacing:2px;white-space:nowrap}
 #qText .box{display:inline-block;min-width:1.15em;height:1.15em;line-height:1.05em;text-align:center;border:5px solid #e2704f;border-radius:12px;vertical-align:middle;background:#fff;box-sizing:border-box;margin:0 .1em;color:#2f6fd6}
 #qPic{display:flex;gap:20px;align-items:center;font-size:30px;font-weight:bold;color:#8a5a3c}
@@ -389,7 +390,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.17.0</div>
+  <div id="proto">さんすう アイランド v0.18.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -426,6 +427,7 @@ body.kb .mcard:focus{outline:4px solid #ff7a2a;outline-offset:2px}
       <button class="smallbtn" id="lSpeak" type="button">🔊</button>
       <button id="lHint" type="button">💡 ヒント</button>
       <div id="qText"></div>
+      <div id="qkBox"></div>
       <div id="qPic"></div>
       <div id="kbTip">キーボードでも こたえられるよ（すうじを うつ）</div>
     </div>
@@ -857,11 +859,153 @@ const NUSHI={keisan:'すいしょうの ゴーレム',katachi:'つみき ドラ�
 const MARU='①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
 const FLUENCY=new Set(['add','sub','addcarry','subborrow']);   // 1ぷんチャレンジが ある 技能
 let _wcache={};
+/* ===== あたらしい 答え方（共通部品 quiz-kit：ならべかえ・なかま分け・図を タップ・線で むすぶ）=====
+   quiz-kit が 読みこめない とき（ファイルで ひらいた ときなど）は、この ステージは 出さない */
+let QKIT=null;
+async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js',location.href).href);}catch(e){QKIT=null;}}
+const QR=seed=>{let s=seed>>>0||1;return ()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};};
+const qri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const qshuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const KATA=['ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ'];
+const svgURI=s=>'data:image/svg+xml;utf8,'+encodeURIComponent(s);
+const gcdQ=(a,b)=>b?gcdQ(b,a%b):a;
+/* 分数の 絵（たて書きの 分数。帯分数も） */
+function fracSVG(w,n,d){const hasW=w>0,W=(hasW?34:0)+Math.max(String(n).length,String(d).length)*16+18;
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 74" width="${W}" height="74"><g font-family="sans-serif" font-weight="bold" fill="#3a2a20" text-anchor="middle">${hasW?`<text x="16" y="47" font-size="30">${w}</text>`:''}<text x="${(hasW?34:0)+(W-(hasW?34:0))/2}" y="30" font-size="24">${n}</text><line x1="${(hasW?34:0)+4}" y1="38" x2="${W-4}" y2="38" stroke="#3a2a20" stroke-width="3"/><text x="${(hasW?34:0)+(W-(hasW?34:0))/2}" y="64" font-size="24">${d}</text></g></svg>`);}
+const fracItem=(w,n,d)=>({img:fracSVG(w,n,d),alt:`${w?w+'と ':''}${d}ぶんの${n}`});
+/* 問題文を 学年に あわせる（まだ 習っていない 字は ひらがな、用語は {漢字|よみ}、ふりがなボタンが オンなら 習った 字にも） */
+const qkT=(s,g)=>kidHTML(s,g).replace(/<ruby>([^<]+)<rt>([^<]+)<\/rt><\/ruby>/g,'{$1|$2}').replace(/<[^>]+>/g,'');
+/* ---------- ならべかえ ---------- */
+function ordGen(g,type,i){const r=QR(9001+g*1000+i*7+type.length*131),big=r()<0.5;let vals=[],items,key;
+  const uniq=f=>{const s=new Set();let t=0;while(vals.length<4&&t++<200){const v=f();const k=String(v.v);if(!s.has(k)){s.add(k);vals.push(v);}}};
+  if(type==='n100')uniq(()=>{const t=qri(r,1,9),o=qri(r,0,9),v=t*10+o;return {v,l:String(v)};});
+  if(type==='n1000'){const h=qri(r,1,8);uniq(()=>{const v=(r()<.6?h:h+1)*100+qri(r,0,99);return {v,l:String(v)};});}
+  if(type==='n10000'){const th=qri(r,1,8);uniq(()=>{const v=(r()<.6?th:th+1)*1000+qri(r,0,999);return {v,l:String(v)};});}
+  if(type==='big3'){const lead=qri(r,1,9),len=qri(r,5,8);uniq(()=>{const l2=r()<.25?len-1:len;const v=(r()<.6?lead:qri(r,1,9))*10**(l2-1)+Math.floor(r()*10**(l2-1));return {v,l:String(v)};});}
+  if(type==='big4'){const lead=qri(r,1,9);uniq(()=>{const oku=r()<.7?lead:qri(r,1,99),man=r()<.3?0:qri(r,1,99)*100;const v=oku*1e8+man*1e4;return {v,l:`${oku}億${man?man+'万':''}`};});}
+  if(type==='dec1'){const a=qri(r,0,2);uniq(()=>{const v=(r()<.7?a:a+1)*10+qri(r,0,9);return {v,l:v%10?(v/10).toFixed(1):String(v/10)};});}
+  if(type==='dec2'){const a=qri(r,0,2);uniq(()=>{const k=r(),v=k<.5?(a*100+qri(r,1,99)):k<.8?(a*100+qri(r,1,9)*10):(a*100+qri(r,1,9));return {v,l:String(+(v/100).toFixed(2))};});}
+  if(type==='frac3'){const d=qri(r,4,10);uniq(()=>{const n=r()<.15?d:qri(r,1,d-1);return {v:n/d,it:n===d?'1':fracItem(0,n,d),l:n===d?'1':`${d}ぶんの${n}`};});}
+  if(type==='frac4'){const d=qri(r,3,7);uniq(()=>{const n=qri(r,1,3*d);if(n%d===0)return {v:n/d,l:String(n/d),it:String(n/d)};const mixed=r()<.5&&n>d;return {v:n/d,it:mixed?fracItem(Math.floor(n/d),n%d,d):fracItem(0,n,d),l:`${n}/${d}`};});}
+  if(type==='frac5'){uniq(()=>{const d=qri(r,2,12),n=qri(r,1,d-1);if(gcdQ(n,d)>1)return {v:-1,l:'x'};return {v:n/d,it:fracItem(0,n,d),l:`${n}/${d}`};});vals=vals.filter(x=>x.v>=0);while(vals.length<4){const d=qri(r,2,12),n=qri(r,1,d-1);if(gcdQ(n,d)===1&&!vals.some(x=>Math.abs(x.v-n/d)<1e-9))vals.push({v:n/d,it:fracItem(0,n,d),l:`${n}/${d}`});}}
+  if(type==='fdec5'){uniq(()=>{if(r()<.5){const v=qri(r,1,19)/10;return {v,l:String(v)};}const d=pick([2,4,5,8,10]),n=qri(r,1,2*d-1);if(gcdQ(n,d)>1)return {v:-1};return {v:n/d,it:fracItem(0,n,d),l:`${n}/${d}`};});vals=vals.filter(x=>x.v>=0);while(vals.length<4){const v=qri(r,1,19)/10;if(!vals.some(x=>Math.abs(x.v-v)<1e-9))vals.push({v,l:String(v)});}}
+  vals=vals.slice(0,4).sort((a,b)=>big?b.v-a.v:a.v-b.v);items=vals.map(x=>x.it||x.l);key=`ord.${type}.${big?'d':'a'}.`+vals.map(x=>x.l).join('_');
+  const H={n100:['まず 十の くらいの かずを くらべよう。','十の くらいが おなじ ときは、一の くらいで くらべよう。'],n1000:['百の位の 数字から くらべよう。','百の位が 同じ ときは、十の位、一の位の じゅんに くらべよう。'],
+    n10000:['千の位の 数字から くらべよう。','千の位が 同じ ときは、百の位、十の位の じゅんに くらべよう。'],big3:['まず けたの 数を くらべよう。けたが 多い ほうが 大きい。','けたが 同じ ときは、いちばん 上の 位から くらべよう。'],
+    big4:['億の 位から くらべよう。','億が 同じ ときは、万の ところで くらべよう。'],dec1:['整数の 部分から くらべよう。','整数の 部分が 同じ ときは、小数第一位（0.1の 位）で くらべよう。'],
+    dec2:['一の位から じゅんに くらべよう。','1.3は 1.30と 同じ。けたを そろえて くらべよう。'],frac3:['分母が 同じ ときは、分子で くらべよう。','分子が 大きい ほうが 大きい。分母と 分子が 同じ 分数は 1だよ。'],
+    frac4:['帯分数を 仮分数に なおして くらべよう。','分母が 同じ ときは、分子が 大きい ほうが 大きい。'],frac5:['分母が ちがう ときは、通分して くらべよう。','分母を そろえてから、分子で くらべよう。'],
+    fdec5:['分数を 小数に なおすと くらべやすいよ。','分子 ÷ 分母 で 小数に なおそう。']}[type];
+  const ex={n100:'十の くらいから くらべる よ。',n1000:'上の 位から じゅんに くらべるよ。',n10000:'上の 位から じゅんに くらべるよ。',big3:'けたの 数を そろえて、上の 位から くらべるよ。',big4:'億、万の じゅんに くらべるよ。',dec1:'整数の 部分、小数第一位の じゅんに くらべるよ。',dec2:'けたを そろえて 上の 位から くらべるよ。',frac3:'分母が 同じ なら 分子で くらべるよ。',frac4:'仮分数に なおすと くらべやすいよ。',frac5:'通分すると くらべられるよ。',fdec5:'分数を 小数に なおすと くらべられるよ。'}[type];
+  const pr=(big?'大きい':'小さい')+' じゅんに ならべよう。';
+  return {kind:'order',key,ans:'qk',qk:{kind:'order',prompt:qkT(pr,g),items,note:kidText(big?'大きい ものから じゅんに タップしよう':'小さい ものから じゅんに タップしよう',g)},hints:H,exp:(ex[type]||''),html:pr+' '+vals.map(x=>x.l).join('、')};}
+/* ---------- 図形の 絵 ---------- */
+const P2=(pts)=>pts.map(p=>p.map(v=>+v.toFixed(1)).join(',')).join(' ');
+const ang=(a,b,c)=>{const v1=[a[0]-b[0],a[1]-b[1]],v2=[c[0]-b[0],c[1]-b[1]];return Math.acos(Math.max(-1,Math.min(1,(v1[0]*v2[0]+v1[1]*v2[1])/Math.hypot(...v1)/Math.hypot(...v2))))*180/Math.PI;};
+const rotP=(pts,deg,cx,cy)=>{const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return pts.map(([x,y])=>[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]);};
+const fitP=(pts,W,H,m)=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min((W-2*m)/(x1-x0||1),(H-2*m)/(y1-y0||1));
+  return pts.map(([x,y])=>[m+(x-x0)*k+((W-2*m)-(x1-x0)*k)/2,m+(y-y0)*k+((H-2*m)-(y1-y0)*k)/2]);};
+const shapeSVG=(inner)=>svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="120" height="100"><g fill="#fff3c4" stroke="#3a2a20" stroke-width="3" stroke-linejoin="round">${inner}</g></svg>`);
+function triPts(r){for(let t=0;t<50;t++){const p=[[qri(r,0,100),qri(r,0,100)],[qri(r,0,100),qri(r,0,100)],[qri(r,0,100),qri(r,0,100)]];const ar=Math.abs((p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]))/2;if(ar>1200&&[0,1,2].every(i=>ang(p[(i+2)%3],p[i],p[(i+1)%3])>20))return p;}return [[0,100],[50,0],[100,100]];}
+function quadPts(r){for(let t=0;t<80;t++){const a=[0,1,2,3].map(i=>i*Math.PI/2+(r()-.5)*1.1),p=a.map(t=>[50+Math.cos(t)*qri(r,32,50),50+Math.sin(t)*qri(r,32,50)]);if([0,1,2,3].every(i=>{const g=ang(p[(i+3)%4],p[i],p[(i+1)%4]);return g>35&&g<150;}))return p;}return [[0,0],[100,0],[100,80],[0,80]];}
+function g2Shape(r,kind){if(kind==='tri'){const p=fitP(triPts(r),120,100,8);return shapeSVG(`<polygon points="${P2(p)}"/>`);}
+  if(kind==='quad'){const p=fitP(quadPts(r),120,100,8);return shapeSVG(`<polygon points="${P2(p)}"/>`);}
+  if(kind==='open'){const p=fitP(triPts(r),120,100,8),k=qri(r,0,2),a=p[k],b=p[(k+1)%3],c=p[(k+2)%3],m1=[a[0]+(b[0]-a[0])*.35,a[1]+(b[1]-a[1])*.35],m2=[a[0]+(b[0]-a[0])*.62,a[1]+(b[1]-a[1])*.62];
+    return shapeSVG(`<polyline fill="none" points="${P2([m2,b,c,a,m1])}"/>`);}
+  if(kind==='curve'){const p=fitP(triPts(r),120,100,10);return shapeSVG(`<path d="M${P2([p[0]])} L${P2([p[1]])} Q${(p[1][0]+p[2][0])/2+(r()<.5?18:-18)},${(p[1][1]+p[2][1])/2+18} ${P2([p[2]])} Z"/>`);}
+  if(kind==='pent'){const p=fitP([0,1,2,3,4].map(i=>{const t=i*2*Math.PI/5+(r()-.5)*.5;return [Math.cos(t)*qri(r,38,50),Math.sin(t)*qri(r,38,50)];}),120,100,8);return shapeSVG(`<polygon points="${P2(p)}"/>`);}}
+function grpGen(g,type,i){const r=QR(7001+g*1000+i*13+type.length*17);
+  if(type==='shape2'){const kinds=qshuf(r,['tri','tri','quad','quad',pick2(r,['open','curve','pent']),pick2(r,['open','curve','pent'])]);
+    const items=kinds.map((k,j)=>({label:KATA[j],img:g2Shape(r,k),alt:KATA[j],group:k==='tri'?0:k==='quad'?1:2}));
+    return {kind:'group',key:`grp.shape2.${i}`,ans:'qk',qk:{kind:'group',prompt:qkT('三角形、四角形、どちらでもない に 分けよう。',g),groups:['三角形','四角形','どちらでもない'].map(s=>qkT(s,g)),items},
+      hints:['まっすぐな 線で ぐるりと かこまれて いるかを 見よう。','3本の 直線で かこまれた 形が 三角形、4本の 直線で かこまれた 形が 四角形だよ。'],
+      exp:('三角形は 3本、四角形は 4本の 直線で かこまれた 形。とぎれて いる ものや、まがった 線が ある ものは どちらでもない。'),html:'三角形・四角形 なかま分け'};}
+  if(type==='para4'){const mk=k=>{let p;const a=qri(r,0,179);
+      if(k==='sq'){const s=60;p=[[0,0],[s,0],[s,s],[0,s]];}
+      else if(k==='rect'){p=[[0,0],[qri(r,70,100),0],[0,0],[0,0]];const h=qri(r,35,55);p=[[0,0],[p[1][0],0],[p[1][0],h],[0,h]];}
+      else if(k==='para'){const w=qri(r,60,90),h=qri(r,35,55),o=qri(r,15,35)*(r()<.5?1:-1);p=[[0,0],[w,0],[w+o,h],[o,h]];}
+      else if(k==='rhom'){const s=55,t=qri(r,50,70)*Math.PI/180;p=[[0,0],[s,0],[s+s*Math.cos(t),s*Math.sin(t)],[s*Math.cos(t),s*Math.sin(t)]];}
+      else if(k==='trap'){const b=qri(r,85,105),t=qri(r,40,60),o=qri(r,5,b-t-5),h=qri(r,35,55);p=[[0,0],[b,0],[o+t,h],[o,h]];}
+      else{for(let u=0;u<200;u++){const q=quadPts(r);const dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;const par=(x,y)=>{let d=Math.abs((x-y)%180);d=Math.min(d,180-d);return d<12;};
+          if(!par(dir(q[0],q[1]),dir(q[3],q[2]))&&!par(dir(q[1],q[2]),dir(q[0],q[3]))){p=q;break;}}}
+      const pp=fitP(rotP(p,a,50,50),120,100,8);return shapeSVG(`<polygon points="${P2(pp)}"/>`);};
+    const ks=qshuf(r,[pick2(r,['sq','rect']),pick2(r,['para','rhom']),pick2(r,['para','rhom','rect']),'trap','trap','none']);
+    const items=ks.map((k,j)=>({label:KATA[j],img:mk(k),alt:KATA[j],group:k==='trap'?1:k==='none'?2:0}));
+    return {kind:'group',key:`grp.para4.${i}`,ans:'qk',qk:{kind:'group',prompt:qkT('平行な 辺の 組の 数で 分けよう。',g),groups:['平行な 辺が 2組','平行な 辺が 1組','平行な 辺は ない'].map(s=>qkT(s,g)),items},
+      hints:['向かい合った 辺が 平行か どうかを、1組ずつ たしかめよう。','三角じょうぎを 2まい つかって、平行か どうかを しらべられるよ。'],
+      exp:('平行四辺形・ひし形・長方形・正方形は、向かい合った 辺が 2組とも 平行。台形は 1組だけ 平行だよ。'),html:'平行な 辺の 組 なかま分け'};}
+  if(type==='evenodd'){const s=new Set();while(s.size<6){const v=r()<.12?0:r()<.5?qri(r,1,99):qri(r,100,9999);s.add(v);}const nums=[...s];if(nums.every(v=>v%2)||nums.every(v=>!(v%2)))nums[0]=nums[0]+1;
+    const items=nums.map(v=>({label:String(v),group:v%2?1:0}));
+    return {kind:'group',key:`grp.eo.${nums.join('_')}`,ans:'qk',qk:{kind:'group',prompt:qkT('偶数と 奇数に 分けよう。',g),groups:['偶数','奇数'].map(s=>qkT(s,g)),items},
+      hints:['一の位の 数字だけを 見れば わかるよ。','2で わりきれる 整数が 偶数。0も 偶数だよ。'],exp:('一の位が 0・2・4・6・8なら 偶数、1・3・5・7・9なら 奇数。'),html:'偶数・奇数 '+nums.join('、')};}}
+const pick2=(r,a)=>a[Math.floor(r()*a.length)];
+/* ---------- 図を タップ ---------- */
+const halo=(x,y,lab,rr=24)=>`<g data-area="${lab}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="#ffd54f" fill-opacity=".28" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="3 3"/></g>`;
+const labT=(x,y,t)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="22" font-weight="bold" text-anchor="middle" dominant-baseline="central" fill="#3a2a20">${t}</text>`;
+function tapGen(g,type,i){const r=QR(5003+g*1000+i*29+type.length*7),W=360,H=260;
+  if(type==='right2'){let pts,ra;for(let t=0;t<300;t++){let p;if(r()<.55){const a=qri(r,60,120),b=qri(r,50,110);p=[[0,0],[a,0],[0,b]];}else{const a=qri(r,70,120),b=qri(r,60,100),c=qri(r,20,70),d=qri(r,-30,40);p=[[0,0],[a,0],[a+d,c],[0,b]];}
+      p=fitP(rotP(p,qri(r,0,359),0,0),W,H,40);const n=p.length,as=p.map((q,k)=>ang(p[(k+n-1)%n],q,p[(k+1)%n]));const rk=as.map((a,k)=>Math.abs(a-90)<0.6?k:-1).filter(k=>k>=0);
+      if(rk.length===1&&as.every((a,k)=>k===rk[0]||Math.abs(a-90)>18&&a>25)){const cross=p.reduce((s,q,k)=>{const o=p[(k+1)%n];return s+q[0]*o[1]-o[0]*q[1];},0);const sgn=Math.sign(cross);let convex=true;for(let k=0;k<n;k++){const a=p[k],b=p[(k+1)%n],c=p[(k+2)%n];if(Math.sign((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))!==sgn)convex=false;}if(convex){pts=p;ra=rk[0];break;}}}
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><polygon points="${P2(pts)}" fill="#fff3c4" stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"/>${pts.map((q,k)=>halo(q[0],q[1],KATA[k])).join('')}</svg>`;
+    return {kind:'tap',key:`tap.right.${i}`,ans:'qk',qk:{kind:'tap',prompt:qkT('直角は どこかな？ かどを タップしよう。',g),svg,answer:ra,width:420},hints:['三角じょうぎの 直角の かどを あてて みよう。','紙を 2回 おって できる かどと くらべて みよう。'],exp:('直角は、紙を 2回 おって できる かどと 同じ 形の かど。'),html:'直角は どこ'};}
+  if(type==='center3'||type==='radius3'){const cx=180,cy=130,R=100;let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#fff8e0" stroke="#3a2a20" stroke-width="3"/>`;let ans;
+    if(type==='center3'){const t0=r()*6.28,pts=qshuf(r,[{c:1,x:cx,y:cy},{x:cx+Math.cos(t0)*R,y:cy+Math.sin(t0)*R},{x:cx+Math.cos(t0+2.2)*R*.45,y:cy+Math.sin(t0+2.2)*R*.45},{x:cx+Math.cos(t0+4)*R*.25,y:cy+Math.sin(t0+4)*R*.25}]);
+      pts.forEach((q,k)=>{svg+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5" fill="#3a2a20"/>${labT(q.x+16,q.y-14,KATA[k])}`;});svg+=pts.map((q,k)=>halo(q.x,q.y,KATA[k],20)).join('')+'</svg>';ans=pts.findIndex(q=>q.c);
+      return {kind:'tap',key:`tap.center.${i}`,ans:'qk',qk:{kind:'tap',prompt:qkT('円の 中心は どれかな？',g),svg,answer:ans,width:420},hints:['円の まんなかの 点を さがそう。','中心から 円の まわりまでの 長さは、どこも 同じだよ。'],exp:('円の 中心は、円の まわりの どこからも 同じ 長さの ところに ある 点。'),html:'円の 中心'};}
+    const ask=r()<.5?'半径':'直径',t0=r()*6.28,P=t=>[cx+Math.cos(t0+t)*R,cy+Math.sin(t0+t)*R],segs=qshuf(r,[{t:'半径',a:[cx,cy],b:P(0)},{t:'直径',a:P(1.3),b:P(1.3+Math.PI)}, // 線どうしが かさならない ように 向きを ずらす
+      {t:'弦',a:P(5.0),b:P(6.0)},{t:'中',a:[cx,cy],b:[cx+Math.cos(t0+3.0)*R*.55,cy+Math.sin(t0+3.0)*R*.55]}]);
+    svg+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#3a2a20"/>`;segs.forEach(s=>{svg+=`<line x1="${s.a[0].toFixed(1)}" y1="${s.a[1].toFixed(1)}" x2="${s.b[0].toFixed(1)}" y2="${s.b[1].toFixed(1)}" stroke="#2a6fb0" stroke-width="4" stroke-linecap="round"/>`;});
+    segs.forEach((s,k)=>{const f=s.t==='直径'?0.8:s.t==='弦'?0.5:0.72;const x=s.a[0]+(s.b[0]-s.a[0])*f,y=s.a[1]+(s.b[1]-s.a[1])*f; // しるしは 線の 上、ほかと はなれた ところに
+      svg+=`<g data-area="${KATA[k]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="#fff" stroke="#2a6fb0" stroke-width="2"/>${labT(x,y,KATA[k])}</g>`;});svg+='</svg>';ans=segs.findIndex(s=>s.t===ask);
+    return {kind:'tap',key:`tap.${ask==='半径'?'rad':'dia'}.${i}`,ans:'qk',qk:{kind:'tap',prompt:qkT(`${ask}は どれかな？ しるしを タップしよう。`,g),svg,answer:ans,width:420},
+      hints:[ask==='半径'?'円の 中心から 円の まわりまで ひいた 直線を さがそう。':'円の 中心を 通って、円の まわりから まわりまで ひいた 直線を さがそう。','まず 円の 中心（まんなかの 点）を 見つけよう。'],
+      exp:('円の 中心から 円の まわりまで ひいた 直線が 半径。中心を 通って まわりから まわりまで ひいた 直線が 直径（半径の 2つ分）。'),html:ask+'は どれ'};}
+  if(type==='lsym6'||type==='psym6'){let pts,axis='',pair;
+    if(type==='lsym6'){const k=qri(r,2,3),half=[];let y=-qri(r,70,90);for(let j=0;j<k;j++){y+=qri(r,35,70);half.push([qri(r,25,90),y]);}const top=r()<.5?[[0,-qri(r,95,115)]]:[],bot=r()<.5?[[0,y+qri(r,30,50)]]:[];
+      pts=[...top,...half,...bot,...half.slice().reverse().map(([x,y])=>[-x,y])];const fp=fitP(pts.concat([[0,pts[0][1]-10]]),W,H,34).slice(0,pts.length);const ax=fp.find((q,j)=>pts[j][0]===0)||[(Math.min(...fp.map(q=>q[0]))+Math.max(...fp.map(q=>q[0])))/2];
+      const cxx=(Math.min(...fp.map(q=>q[0]))+Math.max(...fp.map(q=>q[0])))/2;axis=`<line x1="${cxx.toFixed(1)}" y1="6" x2="${cxx.toFixed(1)}" y2="${H-6}" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+      const cand=pts.map((q,j)=>j).filter(j=>pts[j][0]!==0);const a=pick2(r,cand),b=pts.findIndex(q=>Math.abs(q[0]+pts[a][0])<1e-9&&Math.abs(q[1]-pts[a][1])<1e-9);pair=[a,b];pts=fp;}
+    else{const n=3,base=[];let t=r()*0.6;for(let j=0;j<n;j++){base.push([Math.cos(t)*qri(r,50,100),Math.sin(t)*qri(r,50,100)]);t+=0.6+r()*0.6;}pts=[...base,...base.map(([x,y])=>[-x,-y])];
+      const a=qri(r,0,2*n-1);pair=[a,(a+n)%(2*n)];pts=fitP(pts,W,H,34);}
+    const ctr=pts.reduce((s,q)=>[s[0]+q[0]/pts.length,s[1]+q[1]/pts.length],[0,0]);const order=qshuf(r,pts.map((q,j)=>j));const lab={};order.forEach((j,k)=>lab[j]=KATA[k]);
+    const A=pair[0];let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><polygon points="${P2(pts)}" fill="#e9f3ff" stroke="#3a2a20" stroke-width="3" stroke-linejoin="round"/>${axis}`;
+    if(type==='psym6'){const o=[(Math.min(...pts.map(q=>q[0]))+Math.max(...pts.map(q=>q[0])))/2,(Math.min(...pts.map(q=>q[1]))+Math.max(...pts.map(q=>q[1])))/2];svg+=`<circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="5" fill="#c0392b"/>${labT(o[0]+14,o[1]-12,'O')}`;}
+    pts.forEach((q,j)=>{const dx=q[0]-ctr[0],dy=q[1]-ctr[1],d=Math.hypot(dx,dy)||1;svg+=labT(q[0]+dx/d*20,q[1]+dy/d*20,lab[j]);});
+    const others=pts.map((q,j)=>j).filter(j=>j!==A);svg+=others.map(j=>halo(pts[j][0],pts[j][1],lab[j],20)).join('')+`<circle cx="${pts[A][0].toFixed(1)}" cy="${pts[A][1].toFixed(1)}" r="9" fill="#c0392b"/></svg>`;
+    const ans=others.indexOf(pair[1]),isL=type==='lsym6';
+    return {kind:'tap',key:`tap.${isL?'ls':'ps'}.${i}`,ans:'qk',qk:{kind:'tap',prompt:qkT(`${isL?'線対称':'点対称'}な 図形です。点${lab[A]}（赤い 点）に 対応する 点は どれかな？`,g),svg,answer:ans,width:440},
+      hints:(isL?['対称の 軸（赤い 点線）で 2つに おると、ぴったり かさなる 点を さがそう。','対応する 2つの 点を むすぶ 直線は、対称の 軸と 垂直に 交わるよ。']:['点Oを 中心に 180°回すと、ぴったり かさなる 点を さがそう。','対応する 2つの 点を むすぶ 直線は、対称の 中心 Oを 通るよ。']),
+      exp:(isL?'線対称な 図形では、対称の 軸で おって かさなる 点が 対応する 点。':'点対称な 図形では、対称の 中心で 180°回して かさなる 点が 対応する 点。'),html:(isL?'線対称':'点対称')+'の 対応する 点'};}}
+/* ---------- 線で むすぶ ---------- */
+function dotsSVG(k,m){const pw=Math.min(5,m),rows=Math.ceil(m/pw),W=pw*44+8,H=rows*44+8;let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  for(let j=0;j<m;j++){const x=4+(j%pw)*44,y=4+Math.floor(j/pw)*44;s+=`<rect x="${x}" y="${y}" width="40" height="40" rx="10" fill="#fff" stroke="#8a5a3c" stroke-width="2"/>`;const cols=k<=3?k:Math.ceil(k/2),rw=Math.ceil(k/cols);
+    for(let d=0;d<k;d++){const cx=x+20+((d%cols)-(cols-1)/2)*10,cy=y+20+(Math.floor(d/cols)-(rw-1)/2)*11;s+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#e0603a"/>`;}}
+  return svgURI(s+'</svg>');}
+function matGen(g,type,i){const r=QR(3001+g*1000+i*31+type.length*3);
+  if(type==='kuku2'){const ps=[];const seen=new Set();while(ps.length<3){const k=qri(r,2,5),m=qri(r,2,5);if(k===m&&r()<.7)continue;const key=k+'x'+m;if(seen.has(key))continue;if(ps.length===2&&!ps.some(p=>seen.has(p[1]+'x'+p[0]))&&r()<.5){const p=ps[0];if(p[0]!==p[1]&&!seen.has(p[1]+'x'+p[0])){seen.add(p[1]+'x'+p[0]);ps.push([p[1],p[0]]);continue;}}seen.add(key);ps.push([k,m]);}
+    const pairs=ps.map(([k,m])=>[{img:dotsSVG(k,m),alt:`${k}こずつ ${m}さら`},`${k} × ${m}`]);
+    return {kind:'match',key:`mat.kuku.${ps.map(p=>p.join('x')).join('_')}`,ans:'qk',qk:{kind:'match',prompt:qkT('図と しきを 線で むすぼう。',g),pairs},hints:['1さらに なんこ ずつ あるかを 見よう。','かけ算の しきは「1つ分の 数 × いくつ分」。'],exp:('1さらに のって いる 数が 1つ分の 数、さらの 数が いくつ分。'),html:'図と しき '+ps.map(p=>p.join('×')).join('、')};}
+  if(type==='div3'){const used=new Set(),pairs=[];const types=qshuf(r,['tou','hou','kake','hiki']).slice(0,3);
+    for(const t of types){let txt,ex;for(let u=0;u<50;u++){const b=qri(r,2,9),q=qri(r,2,9),a=b*q;
+        if(t==='tou'){txt=`${a}この あめを ${b}人で 同じ 数ずつ 分けると、1人分は 何こ？`;ex=`${a} ÷ ${b}`;}
+        if(t==='hou'){txt=`${a}この あめを 1人に ${b}こずつ 分けると、何人に 分けられる？`;ex=`${a} ÷ ${b}`;}
+        if(t==='kake'){txt=`1人に ${b}こずつ ${q}人に くばると、ぜんぶで 何こ いる？`;ex=`${b} × ${q}`;}
+        if(t==='hiki'){const c=qri(r,2,a-1);txt=`${a}この あめが あります。${c}こ 食べると、のこりは 何こ？`;ex=`${a} − ${c}`;}
+        if(!used.has(ex)){used.add(ex);break;}}pairs.push([txt,ex]);}
+    return {kind:'match',key:`mat.div.${pairs.map(p=>p[1]).join('_')}`,ans:'qk',qk:{kind:'match',prompt:qkT('お話と しきを 線で むすぼう。',g),pairs:pairs.map(([a,b])=>[qkT(a,g),b])},
+      hints:['「同じ 数ずつ 分ける」「何こずつ 分ける」は わり算だよ。','わる数が 何かを たしかめよう。1人分を もとめる ときも、何人に 分けられるかを もとめる ときも わり算。'],exp:('分ける お話は わり算、ぜんぶの 数を もとめる お話は かけ算、のこりを もとめる お話は ひき算。'),html:'お話と しき'};}}
+/* スキルと ステージ（ワールドの さいごに たす。ステージの 番号は かえない） */
+const QK_SK={};const qkSkill=(key,id,name,gen,n)=>{QK_SK[key]=1;SKILLS[key]={id,name,pad:null,qk:true,all(){const o=[],seen=new Set();for(let i=0;i<n*3&&o.length<n;i++){const p=gen(i);if(!p||seen.has(p.key))continue;seen.add(p.key);o.push(p);}return o;},
+  hint:(p,st)=>p.hints[Math.min(st,p.hints.length)-1]||p.hints[p.hints.length-1],reveal:p=>p.exp};};
+const QK_ADD={};const qkAdd=(wid,name,key)=>{(QK_ADD[wid]=QK_ADD[wid]||[]).push([name,key,()=>true]);};
+/* ===== ここまで あたらしい 答え方 ===== */
+
 function worldsOf(area){const ws=(WORLDS[GRADE]||{})[area];if(!ws)return null;const ck=GRADE+':'+area;if(_wcache[ck])return _wcache[ck];
   const out=ws.filter(w=>w.st.length).map(w0=>{const w={id:w0.id,name:kidText(w0.name),raw:w0.name,area,skill:w0.st[0][1],stages:[]};
     let st0=w0.st.map(x=>x.slice());const themed=st0.filter(x=>x[2]);if(themed.length>=3)st0=st0.filter(x=>x[0]!=='まぜて');
     st0.forEach((x,k)=>{if(x[0]==='まぜて'&&themed.length){const last=themed[themed.length-1];x[0]=last[0]+'（2）';x[2]=last[2];x[3]={i:1,n:2};last[3]={i:0,n:2};}});
     const nulls=st0.filter(x=>!x[2]);nulls.forEach((x,i)=>{x[3]={i,n:nulls.length};});
+    if(QKIT)for(const x of QK_ADD[w0.id]||[])st0.push(x.slice()); // あたらしい 答え方の ステージは さいごに
     st0.forEach(([nm0,play,pred,band],k)=>{const nm=kidText(nm0);w.stages.push({id:`${w.id}#${k+1}`,name:`${MARU[k]} ${nm}`,short:nm,rawName:`${MARU[k]} ${nm0}`,play,pred,band,world:w,k:k+1,area});});
     const preds=w0.st.map(x=>x[2]);
     w.boss={id:`${w.id}#boss`,name:'まとめ',play:w.skill,pred:p=>preds.some(f=>!f||f(p)),world:w,k:0,boss:true,area};
@@ -2066,13 +2210,13 @@ function errTag(p,v){const k=p.skill;
   if(!p.choices&&Math.abs(v-p.ans)===1&&/^math\.g1\./.test(SKILLS[k]&&SKILLS[k].id||''))return 'count1';
   return 'kd.'+(p.kind||'all');} // それ以外は「おなじ しゅるいの もんだい（kind）」を ひとつの タグに する
 /* 子どもに 見せる 名まえ：その 学年で まだ 習って いない 漢字の ことばは ひらがなに（まぜ書き）。KG＝習う 学年（/common/kanji-grade.js と おなじ。7＝小学校で 習わない） */
-const KG={'式':3,'位':4,'辺':4,'頂':6,'模':6,'様':3,'関':4,'係':3,'面':3,'表':3,'盛':6,'単':4,'的':4,'求':4,'類':4,'積':4,'捨':6,'仮':5,'性':5,'質':5,'展':6,'割':6,'密':6,'称':7,'頻':7,'範':7,'囲':5,'値':6,'軸':7,'問':3,'題':3,'度':3,'厘':7};
-const KID_W=[['四捨五入','四しゃ五入'],['切り捨て','切りすて'],['人口密度','人口みつ度'],['最頻値','さいひん値'],['仮分数','かぶん数'],['展開図','てん開図'],['積み上げ','つみ上げ'],['目盛り','目もり'],['表す','あらわす'],['表し','あらわし'],['問題','もんだい'],['一度','一ど'],['軸','じく'],
+const KG={'式':3,'位':4,'辺':4,'頂':6,'模':6,'様':3,'関':4,'係':3,'面':3,'表':3,'盛':6,'単':4,'的':4,'求':4,'類':4,'積':4,'捨':6,'仮':5,'性':5,'質':5,'展':6,'割':6,'密':6,'称':7,'頻':7,'範':7,'囲':5,'値':6,'軸':7,'径':4,'偶':7,'奇':7,'問':3,'題':3,'度':3,'厘':7};
+const KID_W=[['四捨五入','四しゃ五入'],['切り捨て','切りすて'],['人口密度','人口みつ度'],['最頻値','さいひん値'],['仮分数','かぶん数'],['展開図','てん開図'],['積み上げ','つみ上げ'],['目盛り','目もり'],['表す','あらわす'],['表し','あらわし'],['問題','もんだい'],['一度','一ど'],['軸','じく'],['半径','半けい'],['直径','直けい'],['偶数','ぐう数'],['奇数','き数'],
   ['頂点','ちょう点'],['模様','もよう'],['関係','かんけい'],['単位','たんい'],['目的','もくてき'],['求める','もとめる'],['分類','分るい'],['性質','せいしつ'],['割合','わり合'],['対称','対しょう'],['範囲','はんい'],
   ['式','しき'],['位','くらい'],['辺','へん'],['面','めん'],['表','ひょう'],['割','わり'],['厘','りん']];
 /* 算数の ことば（用語）は、3年から 教科書と おなじように 漢字に ふりがな。それ以外と 2年までは ひらがな（まぜ書き） */
 const KID_R={'四捨五入':'ししゃごにゅう','切り捨て':'きりすて','人口密度':'じんこうみつど','最頻値':'さいひんち','仮分数':'かぶんすう','展開図':'てんかいず','頂点':'ちょうてん','単位':'たんい','分類':'ぶんるい','性質':'せいしつ','割合':'わりあい','対称':'たいしょう','範囲':'はんい',
-  '軸':'じく','式':'しき','位':'くらい','辺':'へん','面':'めん','割':'わり','厘':'りん'};
+  '軸':'じく','半径':'はんけい','直径':'ちょっけい','偶数':'ぐうすう','奇数':'きすう','式':'しき','位':'くらい','辺':'へん','面':'めん','割':'わり','厘':'りん'};
 function kidText(s,g,html){g=g||GRADE;const rb=[];for(const [w,k] of KID_W)if([...w].some(c=>(KG[c]||0)>g))s=s.split(w).join(html&&g>=3&&KID_R[w]?(rb.push(w),`\u0001${rb.length-1}\u0002`):k);
   return rb.length?s.replace(/\u0001(\d+)\u0002/g,(m,i)=>`<ruby>${rb[i]}<rt>${KID_R[rb[i]]}</rt></ruby>`):s;}
 const FURI_T={"十":"じゅう","一":"いち","書":"か","位":"くらい","入|れか":"い","入|れる":"い","入|れま":"い","入|って":"はい","入|れて":"い","入|れも":"い","入|った":"はい","入|る":"はい","入|りま":"はい","答":"こた","同":"おな","赤":"あか","花|が":"はな","花|は":"はな","花|より":"はな","花|だん":"か","花|の":"はな","白":"しろ","少":"すく","図":"ず","考":"かんが","多":"おお","紙":"かみ","計算":"けいさん","大":"おお","線":"せん","小":"ちい","数字":"すうじ","間|が":"あいだ","間|なく":"ま","間|の":"あいだ","大小":"だいしょう","何十":"なんじゅう","何百":"なんびゃく","中":"なか","百":"ひゃく","気":"き","百何":"ひゃくなん","前":"まえ","九九":"くく","思":"おも","出|そう":"だ","出|た":"で","出|ない":"で","出|る":"で","出|てく":"で","長":"なが","文":"ぶん","千":"せん","一万":"いちまん","三角形":"さんかくけい","四角形":"しかくけい","点":"てん","見":"み","直線":"ちょくせん","直角":"ちょっかく","名":"な","方|がん":"ほう","方|":"かた","方|で":"かた","方|が":"かた","方|をく":"かた","方|を":"かた","方|がい":"かた","方|とし":"かた","方|と":"かた","方|は":"かた","長方形":"ちょうほうけい","正方形":"せいほうけい","直角三角形":"ちょっかくさんかくけい","作":"つく","見分":"みわ","分数":"ぶんすう","色":"いろ","何":"なん","面":"めん","組|み":"く","組|で":"くみ","組|ごと":"くみ","立":"た","合|う":"あ","合|わせ":"あ","合|":"あい","合|を":"あい","合|は":"あい","合|をく":"あい","合|の":"あい","高":"たか","土玉":"どだま","時間":"じかん","読":"よ","午前":"ごぜん","午後":"ごご","食":"た","切":"き","目":"め","本読":"ほんよ","人数":"にんずう","校":"こう","合計":"ごうけい","十万":"じゅうまん","千万":"せんまん","百万":"ひゃくまん","数直線":"すうちょくせん","小数":"しょうすう","小数点":"しょうすうてん","整数":"せいすう","左":"ひだり","分母":"ぶんぼ","分子":"ぶんし","円":"えん","中心":"ちゅうしん","半":"はん","問題文":"もんだいぶん","一度":"いちど","開":"ひら","一列":"いちれつ","内":"うち","正三角形":"せいさんかくけい","二等辺三角形":"にとうへんさんかくけい","二等":"にとう","辺":"へん","等":"ひと","両":"りょう","秒":"びょう","倍":"ばい","何倍":"なんばい","青":"あお","道具":"どうぐ","木":"き","教科書":"きょうかしょ","家":"いえ","学校":"がっこう","道":"みち","通":"とお","行":"い","使":"つか","式":"しき","今日":"きょう","色紙":"いろがみ","買":"か","物語":"ものがたり","図書室":"としょしつ","用車":"ようしゃ","横":"よこ","活用":"かつよう","外":"そと","女子":"じょし","男子":"だんし","部分":"ぶぶん","億":"おく","区切":"くぎ","万":"まん","兆":"ちょう","商":"しょう","五入":"ごにゅう","四捨五入":"ししゃごにゅう","下|の":"した","下|がり":"さ","下|がっ":"さ","下|で":"か","捨":"す","見積":"みつ","和":"わ","差":"さ","積":"せき","先":"さき","単位":"たんい","小数第二位":"しょうすうだいにい","帯分数":"たいぶんすう","真分数":"しんぶんすう","回転":"かいてん","半回転":"はんかいてん","一直線":"いちちょくせん","分度器":"ぶんどき","三角":"さんかく","平行":"へいこう","交":"まじ","位置":"いち","平行四辺形":"へいこうしへんけい","台形":"だいけい","対角線":"たいかくせん","面積":"めんせき","畑":"はたけ","土地":"とち","関係":"かんけい","直方体":"ちょくほうたい","立方体":"りっぽうたい","頂点":"ちょうてん","番号":"ばんごう","展開図":"てんかいず","開図":"かいず","向":"む","見取図":"みとりず","平面上":"へいめんじょう","空間":"くうかん","見方":"みかた","体重":"たいじゅう","小数倍":"しょうすうばい","変":"か","量":"りょう","一定":"いってい","折":"お","気温":"きおん","町":"まち","好":"す","給食":"きゅうしょく","自分":"じぶん","身長":"しんちょう","月":"つき","利用者数":"りようしゃすう","人口":"じんこう","温度":"おんど","目的":"もくてき","整理":"せいり","観点":"かんてん","調":"しら","打|ぼく":"だ","打|つと":"う","教室":"きょうしつ","校庭":"こうてい","体育館":"たいいくかん","場所":"ばしょ","犬":"いぬ","求":"もと","空":"くう","遊":"あそ","毎日":"まいにち","利用者":"りようしゃ","聞":"き","通学":"つうがく","着":"つ","右":"みぎ","倍数":"ばいすう","約数":"やくすう","算九九":"ざんくく","最小公倍数":"さいしょうこうばいすう","最大公約数":"さいだいこうやくすう","次":"つぎ","同時":"どうじ","公倍数":"こうばいすう","公約数":"こうやくすう","子":"こ","何人":"なんにん","駅":"えき","電車":"でんしゃ","出発":"しゅっぱつ","何分後":"なんぷんご","分後":"ふんご","順番":"じゅんばん","両方":"りょうほう","約分":"やくぶん","通分":"つうぶん","合同":"ごうどう","図形":"ずけい","対応":"たいおう","選":"えら","底辺":"ていへん","六角形":"ろっかくけい","五角形":"ごかくけい","七角形":"ななかくけい","九角形":"きゅうかくけい","八角形":"はっかくけい","十角形":"じっかくけい","正十角形":"せいじっかくけい","正五角形":"せいごかくけい","正九角形":"せいきゅうかくけい","正六角形":"せいろっかくけい","多角形":"たかくけい","取":"と","正多角形":"せいたかくけい","正八角形":"せいはっかくけい","正七角形":"せいななかくけい","正四角形":"せいしかくけい","等分":"とうぶん","正十二角形":"せいじゅうにかくけい","半径":"はんけい","直径":"ちょっけい","円周":"えんしゅう","円周率":"えんしゅうりつ","半円":"はんえん","直線部分":"ちょくせんぶぶん","体積":"たいせき","深":"ふか","容積":"ようせき","角柱":"かくちゅう","円柱":"えんちゅう","三角柱":"さんかくちゅう","側面":"そくめん","六角柱":"ろっかくちゅう","七角柱":"ななかくちゅう","五角柱":"ごかくちゅう","八角柱":"はっかくちゅう","四角柱":"しかくちゅう","九角柱":"きゅうかくちゅう","十角柱":"じゅうかくちゅう","底面":"ていめん","曲":"ま","立体":"りったい","比例":"ひれい","代金":"だいきん","速":"はや","歩|く":"ある","歩|いた":"ある","歩|くと":"ある","歩|きま":"ある","歩|はば":"ほ","年":"ねん","物":"もの","単位量":"たんいりょう","広":"ひろ","部屋":"へや","人口密度":"じんこうみつど","度":"ど","走":"はし","車":"くるま","全体":"ぜんたい","分速":"ふんそく","時速":"じそく","秒速":"びょうそく","定員":"ていいん","乗":"の","乗客":"じょうきゃく","割合":"わりあい","賛成":"さんせい","百分率":"ひゃくぶんりつ","打率":"だりつ","選手":"せんしゅ","歩合":"ぶあい","去年":"きょねん","今年":"ことし","増量":"ぞうりょう","品物":"しなもの","引":"ひ","店":"みせ","売":"う","安":"やす","比|べら":"くら","比|":"ひ","比|の":"ひ","比|に":"ひ","比|が":"ひ","比|を":"ひ","増":"ま","平均":"へいきん","投":"な","記録":"きろく","学習時間":"がくしゅうじかん","平均点":"へいきんてん","日":"ひ","鳥":"とり","他":"た","結果":"けっか","記":"き","教科":"きょうか","種類":"しゅるい","土地利用":"とちりよう","変化":"へんか","基":"もと","判断":"はんだん","文字":"もじ","値":"あたい","筆":"ぴつ","残":"のこ","場面":"ばめん","逆数":"ぎゃくすう","仮分数":"かぶんすう","牛乳":"ぎゅうにゅう","紅茶":"こうちゃ","砂糖":"さとう","小麦粉":"こむぎこ","比例配分":"ひれいはいぶん","利用":"りよう","対":"たい","線対":"せんたい","線対称":"せんたいしょう","点線":"てんせん","対称":"たいしょう","軸":"じく","垂直":"すいちょく","点対称":"てんたいしょう","点対":"てんたい","方眼":"ほうがん","半分":"はんぶん","底面積":"ていめんせき","字形":"じがた","公園":"こうえん","上底":"じょうてい","下底":"かてい","島":"しま","運動場":"うんどうじょう","湖":"みずうみ","拡大図":"かくだいず","縮図":"しゅくず","拡大":"かくだい","何分":"なんぶん","実際":"じっさい","縮尺":"しゅくしゃく","地図":"ちず","見上":"みあ","縮小":"しゅくしょう","分数倍":"ぶんすうばい","反比例":"はんぴれい","平均値":"へいきんち","以上":"いじょう","中央値":"ちゅうおうち","最頻値":"さいひんち","階級":"かいきゅう","未満":"みまん","度数分布表":"どすうぶんぷひょう","並":"なら","全部":"ぜんぶ","決":"き","先頭":"せんとう","何通":"なんとお","出方":"でかた","試合":"しあい","手":"しゅ","読書時間":"どくしょじかん","学年":"がくねん","代表値":"だいひょうち","最大値":"さいだいち","範囲":"はんい","最小値":"さいしょうち","知":"し","全員":"ぜんいん","順":"じゅん"};
@@ -2161,9 +2305,9 @@ function memAnswer(p,r,tg){const M=S.mem=S.mem||{},sk=p.skill,out=[],tags=new Se
     Rv.update(M,k,r);}
   return out;}
 /* きょう ふくしゅうする タグ（ノートが 先）。{skill,tag,note} の ならび */
-function dueItems(){const sk=gradeSkills(),SID={};for(const k of sk)SID[skillId(k)]=k;const M=S.mem||{},notes={},out=[],seen=new Set();
+function dueItems(){const sk=gradeSkills(),SID={};for(const k of sk)(SID[skillId(k)]=SID[skillId(k)]||[]).push(k);const M=S.mem||{},notes={},out=[],seen=new Set();
   for(const n of activeNotes()){notes[memKey(n.skill,n.tag)]={cleared:false};if(!M[memKey(n.skill,n.tag)]&&!seen.has(n.k)){seen.add(n.k);out.push({skill:n.skill,tag:n.tag,note:true});}} // まだ ふくしゅうの 記録が ない ノートも きょう
-  for(const t of Rv.dueTags(M,{notes})){const i=t.lastIndexOf(':'),skill=SID[t.slice(0,i)],tag=t.slice(i+1);if(!skill||!poolOf(skill,null))continue;const k=noteKey(skill,tag);if(seen.has(k))continue;seen.add(k);out.push({skill,tag,note:!!notes[t]});}
+  for(const t of Rv.dueTags(M,{notes})){const i=t.lastIndexOf(':'),tag=t.slice(i+1),skill=(SID[t.slice(0,i)]||[]).find(k=>(poolOf(k,null)||[]).some(q=>tag.startsWith('kd.')?kdTag(q)===tag:true));if(!skill)continue;const k=noteKey(skill,tag);if(seen.has(k))continue;seen.add(k);out.push({skill,tag,note:!!notes[t]});}
   return out.sort((a,b)=>b.note-a.note);}
 /* その タグの もんだいを 1つ（まだ 出ていない ものから） */
 function pickForTag(skill,tag,used){const pool=poolOf(skill,null)||[];const since=Date.now()-3*864e5,recent=new Set(REC.attempts.filter(a=>a.skill===skill&&a.ts>=since).map(a=>a.key));
@@ -2237,9 +2381,11 @@ function buildPad(){const pad=$('#pad');pad.innerHTML='';const [lo,hi]=SKILLS[L.
   for(let v=lo;v<=hi;v++){const b=document.createElement('button');b.type='button';b.className='num';b.textContent=v;
     b.addEventListener('pointerdown',e=>{e.preventDefault();answer(v);});b.addEventListener('click',e=>{if(e.detail===0)answer(v);});pad.appendChild(b);}}
 const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L.i?'done':i===L.i?'now':''}"></div>`).join('');};
+function qkMount(p){const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
+  L.qctl=QKIT.mountQuestion(box,p.qk,{furigana:'show',onAnswer:r=>{if(!L||L.set[L.i]!==p)return;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  drawDots();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  qkMount(p);drawDots();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2249,6 +2395,7 @@ function showHint(){
   const text=SKILLS[p.skill].hint(p,L.stage);setHint(text);methodBar(p);updHintBtn();speak(text);
 }
 function reveal(){const p=L.set[L.i];L.reveal=true;$('#hintBox').classList.add('on');$('#hintTitle').textContent='いっしょに たしかめよう';
+  if(p.qk){if(L.qctl)L.qctl.reveal();const t=`${SKILLS[p.skill].reveal(p)}\nこたえを たしかめたら「わかった」を おそう。`;setHint(t);speak(t);$('#hintFrame').innerHTML='';const b=document.createElement('button');b.type='button';b.className='smallbtn';b.textContent='わかった';b.style.marginTop='8px';b.addEventListener('click',()=>{if(L&&L.set[L.i]===p&&!L.lock)answer(p.ans);});$('#hintFrame').appendChild(b);b.focus({preventScroll:true});return;}
   const lab=p.choices?(p.choices.find(c=>c.v===p.ans)||{}).label:p.ans,txt=p.choices&&/</.test(lab)?'ひかっている もの':lab;
   if(p.choices)document.querySelectorAll('#pad .ch').forEach((b,i)=>b.classList.toggle('glow',p.choices[i].v===p.ans));
   const t=`こたえは ${txt}。${SKILLS[p.skill].reveal(p)}\n${p.choices?'それを':p.ans+'を'} おしてみよう。`;setHint(t);speak(t);}
@@ -2283,13 +2430,14 @@ function answer(v){
     if(!p.redo&&(L.redoN||0)<2&&!['chest','seal'].includes(L.mode)){const q=similarP(p,L.set.map(x=>x.key));if(q){L.set.push({...q,skill:p.skill,redo:true,isReview:false});L.redoN=(L.redoN||0)+1;}}}
   L.wrong++;tone([330,262],0.2);L.lock=true;const card=$('#qcard');card.classList.add('ng');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
   setTimeout(()=>{if(!L)return;card.classList.remove('ng');setBox('');L.lock=false;
-    if(p.choices&&p.choices.length===2&&!L.reveal){reveal();}  // ○×・2つから えらぶ もんだいは、もう一度 こたえても あてずっぽうに なるので すぐ 答えと 解説（共通仕様 13-1 の 例外）
+    if(p.qk){if(L.stage<p.hints.length){L.stage++;showHint();if(L.qctl)L.qctl.retry();}else if(!L.reveal)reveal();else if(L.qctl)L.qctl.retry();}
+    else if(p.choices&&p.choices.length===2&&!L.reveal){reveal();}  // ○×・2つから えらぶ もんだいは、もう一度 こたえても あてずっぽうに なるので すぐ 答えと 解説（共通仕様 13-1 の 例外）
     else if(L.stage<3){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{fb('もういちど かぞえてみよう',true);speak('もういちど かぞえてみよう');}}updHintBtn();},400);
   const em=ERR_MSG[tg]||'おしい！';fb(em,true);if(ERR_MSG[tg])speak(em);
 }
 /* キーボードで答える：数字をそのまま打つ。「1」と「10」で迷うときは約0.9秒待つ。Backspace/Esc で打ち直し */
 function learnKey(e){
-  if(!L)return;
+  if(!L)return;if(L.set[L.i]&&L.set[L.i].qk)return; // あたらしい 答え方は quiz-kit が キーを うけとる
   const cp=L.set[L.i];if(cp&&cp.choices){const bs=[...document.querySelectorAll('#pad .ch')];
     if(/^Arrow/.test(e.key)){e.preventDefault();L.sel=((L.sel??-1)+(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('sel',i===L.sel));return;}
     if((e.key==='Enter'||e.key===' ')&&L.sel!=null&&bs[L.sel]){e.preventDefault();if(!L.lock)answer(cp.choices[L.sel].v);return;}if(/^[0-9]$/.test(e.key)){e.preventDefault();return;}}
@@ -3329,6 +3477,13 @@ hintKinds(S2.g2n,{nl:NLH});hintKinds(S2.g2m,{nl:NLH});
 hintKinds(S2.g2s,{op:['ふえる？ へる？ くらべて いる？ 図に かいて 考えよう。','「より 少ない」「どちらが 多い」「のこり」は ひき算。「より 多い」「もらう」は たし算。']});
 hintKinds(S2.g2k3,{ba:['1つ分の 数は いくつ？ いくつ分 あるかな？','しきは 1つ分の 数 × いくつ分 の じゅんに かくよ。']});
 Object.assign(SKILLS,S2);
+/* あたらしい 答え方の スキルと ステージ（quiz-kit） */
+[[1,'math.g1.A.num100','n100'],[2,'math.g2.A.num1000','n1000'],[2,'math.g2.A.num10000','n10000'],[3,'math.g3.A.big','big3'],[3,'math.g3.A.dec','dec1'],[3,'math.g3.A.frac','frac3'],
+ [4,'math.g4.A.big','big4'],[4,'math.g4.A.dec','dec2'],[4,'math.g4.A.frac','frac4'],[5,'math.g5.A.frac','frac5'],[5,'math.g5.A.fdec','fdec5']].forEach(([g,wid,t])=>{const k='qo_'+t;qkSkill(k,wid,'ならべかえ',i=>ordGen(g,t,i),40);qkAdd(wid,g===1?'ならべて みよう':'数の ならべかえ',k);});
+[[2,'math.g2.B.u11','shape2','三角形と四角形の なかま分け'],[4,'math.g4.B.u9','para4','平行な 辺で なかま分け'],[5,'math.g5.A.multiple','evenodd','偶数と 奇数の なかま分け']].forEach(([g,wid,t,nm])=>{const k='qg_'+t;qkSkill(k,wid,nm,i=>grpGen(g,t,i),30);qkAdd(wid,nm,k);});
+[[2,'math.g2.B.u11','right2','直角を さがそう'],[3,'math.g3.B.u7','center3','円の 中心を さがそう'],[3,'math.g3.B.u7','radius3','半径と 直径を さがそう'],[6,'math.g6.B.u1','lsym6','線対称の 対応する 点'],[6,'math.g6.B.u1','psym6','点対称の 対応する 点']].forEach(([g,wid,t,nm])=>{const k='qt_'+t;qkSkill(k,wid,nm,i=>tapGen(g,t,i),30);qkAdd(wid,nm,k);});
+[[2,'math.g2.A.kuku1','kuku2','図と しきを むすぼう'],[3,'math.g3.A.div','div3','お話と しきを むすぼう']].forEach(([g,wid,t,nm])=>{const k='qm_'+t;qkSkill(k,wid,nm,i=>matGen(g,t,i),30);qkAdd(wid,nm,k);});
+
 WORLDS[2]={keisan:[
  {id:'math.g2.A.add',name:'たし算の ひっ算',st:[['くりあがり なし','g2a',p=>p.kind==='n22'],['2けたと 1けた','g2a',p=>p.kind==='n21'],['くりあがり あり','g2a',p=>p.kind==='c22'],['いろいろな くりあがり','g2a',p=>p.kind==='c2x'],['たし算の きまり','g2a',p=>p.kind==='kou']]},
  {id:'math.g2.A.sub',name:'ひき算の ひっ算',st:[['くりさがり なし','g2s',p=>p.kind==='n22'],['2けたー1けた','g2s',p=>p.kind==='n21'],['くりさがり あり','g2s',p=>p.kind==='b22'],['いろいろな くりさがり','g2s',p=>p.kind==='b2x'],['どんな 計算に なるのかな','g2s',p=>p.kind==='op'],['答えの たしかめ','g2s',p=>p.kind==='tas']]},
@@ -4233,7 +4388,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
 
 })();
 window.__sq={get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
