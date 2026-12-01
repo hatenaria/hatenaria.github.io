@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.30.1';
+import * as store from './store.js?v=0.31.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -131,6 +131,28 @@ export async function flush(bookId, { delay = true } = {}) {
     await store.update(`${bookId}/outbox`, (b) => (b || []).filter((e) => !sent.has(e.at + '|' + e.appId)), { fallback: [] });
     return batch.length;
   } catch { return 0; } finally { flushing = false; }
+}
+
+let flushingBugs = false;
+/**
+ * 🐞 おかしい？ の 知らせ（共通仕様書 14-11）を 先生へ 送る。島が すぐ 呼ぶ ほか、ホームを ひらいたときにも 送る。
+ * 先生の シートが「先生だけ」に もどっていても（off）、送れた ことに して 箱から けす
+ */
+export async function flushBugs(bookId) {
+  if (flushingBugs) return 0;
+  flushingBugs = true;
+  try {
+    const cls = await store.get(`${bookId}/class`);
+    if (!cls || !cls.url || cls.invalid) return 0;
+    const box = await store.get(`${bookId}/bugbox`, []);
+    if (!box.length) return 0;
+    const batch = box.slice(0, 20);
+    const res = await post(cls.url, { action: 'bug', code: cls.code, number: cls.number, token: cls.token, entries: batch });
+    if (!res || !res.ok) return 0;
+    const sent = new Set(batch.map((e) => e.at + '|' + (e.no || e.id)));
+    await store.update(`${bookId}/bugbox`, (b) => (b || []).filter((e) => !sent.has(e.at + '|' + (e.no || e.id))), { fallback: [] });
+    return batch.length;
+  } catch { return 0; } finally { flushingBugs = false; }
 }
 
 /**

@@ -2,12 +2,12 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.30.1';
-import * as classroom from './classroom.js?v=0.30.1';
-import * as books from './books.js?v=0.30.1';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.30.1';
+import * as store from './store.js?v=0.31.0';
+import * as classroom from './classroom.js?v=0.31.0';
+import * as books from './books.js?v=0.31.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.31.0';
 
-export const COMMON_VERSION = '0.3.7';
+export const COMMON_VERSION = '0.4.0';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -56,10 +56,10 @@ function guideToHome() {
 
 /**
  * アプリを島につなぐ。冒険の書が選ばれていなければ、ホームへ案内する（島では選ばない）。
- * @param {{appId:string, subject:string}} opt  appId 例 'keisan-1min'、subject 例 'math'
+ * @param {{appId:string, subject:string, version?:string}} opt  appId 例 'keisan-1min'、subject 例 'math'、version 島の版（🐞 の 知らせに のる。0.4.0）
  * @returns 連携用の命令のまとまり。冒険の書がなくホームへ案内した場合は null
  */
-export async function connect({ appId, subject }) {
+export async function connect({ appId, subject, version = '' }) {
   if (!/^[a-z0-9-]+$/.test(appId || '')) throw new Error('appId は 半角英小文字・数字・ハイフンで');
   if (!/^[a-z]+$/.test(subject || '')) throw new Error('subject は 半角英小文字で（例 math, rika, kokugo, shakai, eigo）');
 
@@ -77,6 +77,25 @@ export async function connect({ appId, subject }) {
   // 学年：クラスに入っていれば先生のクラス設定の学年、なければ冒険の書を作るときに選んだ学年
   const grade = (mode === 'school' && cls.settings && Number(cls.settings.grade)) || Number(profile.grade) || null;
 
+  // report：問題の よこに「🐞 おかしい？」を 出して よいか（0.4.0・14-11）。先生の 冒険の書は いつも。子どもは 先生が「みんな」に したとき
+  const features = {
+    report: mode === 'school' && !cls.invalid && (cls.teacher === true || !!(cls.settings && cls.settings.report === true)),
+    codes: mode === 'school' && !!(cls.settings && (cls.settings.codes ? cls.settings.codes[subject] === true : subject === 'rika' && cls.settings.rqLink === true)),
+  };
+  /**
+   * 🐞 問題が おかしい ことを 先生に 知らせる（0.4.0・共通仕様書 14-11）。features.report が false なら 何もしない。
+   * info：{ no:'こ1-024', id, kind, where:'text'|'answer'|'pic'|'voice'|'other', note?:ひとこと, answer?:子どもの 答え（文字）, version?:島の版 }
+   * 教科・アプリ・日時は ここで つける。とどかなければ 箱（bugbox）に のこり、ホームを ひらいたときに また 送る
+   */
+  async function report(info = {}) {
+    if (!features.report) return null;
+    const s = (v, n) => String(v == null ? '' : v).slice(0, n);
+    const entry = { at: new Date().toISOString(), subject, appId, version: s(info.version || version, 16), no: s(info.no, 24), id: s(info.id, 60), kind: s(info.kind, 12), where: s(info.where || 'other', 12), note: s(info.note, 200), answer: s(info.answer, 200) };
+    await store.update(`${p}/bugbox`, (box) => [...(box || []), entry].slice(-50), { fallback: [] });
+    classroom.flushBugs(p);
+    return entry;
+  }
+
   return {
     version: COMMON_VERSION,
     homeUrl: HOME_URL,
@@ -90,9 +109,7 @@ export async function connect({ appId, subject }) {
     // 0.3.7：島が 出して よい ものの しるし（共通仕様書 14-9）。
     // codes：あんないじょの ハテナリアコードの 入力欄。ふだんは 出さない。先生が クラスの 設定で ゆるした 教科だけ true
     //   （いまは 理科だけ。先生用ページ「理科クエストの ハテナリアコードを 使えるように する」＝ settings.rqLink）
-    features: {
-      codes: mode === 'school' && !!(cls.settings && (cls.settings.codes ? cls.settings.codes[subject] === true : subject === 'rika' && cls.settings.rqLink === true)),
-    },
+    features,
     volatile: store.isVolatile,
 
     /**
@@ -140,6 +157,17 @@ export async function connect({ appId, subject }) {
         classroom.flush(p); // 数秒あとに先生へ送る（送れなければ箱に残って、あとで送る）
       }
       return entry;
+    },
+
+    report,
+    /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
+    async askReport(info = {}) {
+      if (!features.report) return false;
+      const { openBugReport } = await import('./bug-report.js?v=0.31.0');
+      const r = await openBugReport(info, { teacher: cls.teacher === true });
+      if (!r) return false;
+      await report({ ...info, ...r });
+      return true;
     },
 
     /** 先生のクラス設定でその技能が開いているか。クラスに入っていなければ常に開いている */

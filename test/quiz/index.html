@@ -38,6 +38,7 @@
 </main>
 <script type="module">
 import { mountQuestion, KINDS, checkKanji, QUIZ_KIT_VERSION } from '../../common/quiz-kit.js';
+import { openBugReport } from '../../common/bug-report.js';
 
 const svg = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 const PLANT = svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
@@ -105,7 +106,10 @@ function show(i) {
   const q = QS[i];
   document.getElementById('kind').textContent = `${KINDS[q.kind]}（kind: ${q.kind}）　quiz-kit ${QUIZ_KIT_VERSION}`;
   const U = new URLSearchParams(location.search);
-  ctl = mountQuestion(qEl, q, { furigana: U.get('furigana') || 'show', theme: U.get('theme') || '', showHint: U.get('hint') !== 'off', onAnswer: (r) => {
+  ctl = mountQuestion(qEl, q, { furigana: U.get('furigana') || 'show', theme: U.get('theme') || '', showHint: U.get('hint') !== 'off',
+    // ?report=1：🐞 おかしい？（0.7.0）。おくった ものは window.__bug に
+    report: U.get('report') ? (info) => openBugReport(info, { doneMs: 300 }).then((r) => { window.__bug = r && { ...info, ...r }; }) : undefined,
+    onAnswer: (r) => {
     window.__last = r;
     log.textContent = JSON.stringify(r, null, 1);
     msg.textContent = r.correct === null ? (r.self ? 'じぶんで たしかめたね' : '') : r.correct ? '⭕ せいかい！' : '❌ ざんねん';
