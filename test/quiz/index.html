@@ -16,10 +16,13 @@
   .tools button{min-height:60px;padding:0 20px;font-size:20px;border:none;border-radius:16px;background:#e7e0d2;box-shadow:0 4px 0 #c9bda6;font-family:inherit;cursor:pointer;color:#3a3226}
   .tools button:disabled{opacity:.4;cursor:default}
   #msg{font-size:22px;min-height:1.6em;text-align:center;margin-top:16px}
+  body.island{background:#fbf6e8 radial-gradient(#efe4c8 2px,transparent 2.5px) 0 0/22px 22px;--qk-ac:#6fb06d;--qk-acd:#4a8a48;--qk-acl:#e6f4e0;--qk-font:'Zen Maru Gothic',sans-serif;font-family:'Zen Maru Gothic',sans-serif}
+  body.island main #q{background:#fffdf6;border-radius:32px;box-shadow:0 6px 0 #e8dcc4;padding:22px 20px}
   pre{background:#fff;border-radius:12px;padding:10px 14px;font-size:13px;white-space:pre-wrap;color:#5a5040}
 </style>
 </head>
 <body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <header id="nav"></header>
 <main>
   <div class="kind" id="kind"></div>
@@ -101,7 +104,8 @@ function show(i) {
   [...nav.children].forEach((b, k) => b.classList.toggle('on', k === i));
   const q = QS[i];
   document.getElementById('kind').textContent = `${KINDS[q.kind]}（kind: ${q.kind}）　quiz-kit ${QUIZ_KIT_VERSION}`;
-  ctl = mountQuestion(qEl, q, { furigana: new URLSearchParams(location.search).get('furigana') || 'show', onAnswer: (r) => {
+  const U = new URLSearchParams(location.search);
+  ctl = mountQuestion(qEl, q, { furigana: U.get('furigana') || 'show', theme: U.get('theme') || '', showHint: U.get('hint') !== 'off', onAnswer: (r) => {
     window.__last = r;
     log.textContent = JSON.stringify(r, null, 1);
     msg.textContent = r.correct === null ? (r.self ? 'じぶんで たしかめたね' : '') : r.correct ? '⭕ せいかい！' : '❌ ざんねん';
@@ -115,6 +119,8 @@ hintB.onclick = () => { ctl.hint(); hintB.disabled = !ctl.hintsLeft; };
 retryB.onclick = () => { ctl.retry(); msg.textContent = ''; retryB.disabled = true; };
 revealB.onclick = () => { ctl.reveal(); revealB.disabled = true; retryB.disabled = true; };
 nextB.onclick = () => show((cur + 1) % QS.length);
+if (new URLSearchParams(location.search).get('theme') === 'island') { document.body.classList.add('island'); const t = document.createElement('a'); t.href = '?'; t.textContent = 'ふつうの 見た目'; t.style.cssText = 'align-self:center;font-size:14px'; nav.appendChild(t); }
+else { const t = document.createElement('a'); t.href = '?theme=island'; t.textContent = '🏝 あつ森風（theme: island）'; t.style.cssText = 'align-self:center;font-size:14px'; nav.appendChild(t); }
 window.__show = show; window.__ctl = () => ctl; window.__QS = QS;
 show(Number(new URLSearchParams(location.search).get('q') || 1) - 1);
 </script>

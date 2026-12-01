@@ -13,7 +13,7 @@
 
 import { learnedUpTo } from './kanji-grade.js';
 
-export const QUIZ_KIT_VERSION = '0.4.0';
+export const QUIZ_KIT_VERSION = '0.5.0';
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -98,7 +98,7 @@ export function checkKanji(question, grade) {
 
 // ---------- 見た目（1回だけ 入れる） ----------
 const CSS = `
-.qk{font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:#3a3226;text-align:center;max-width:760px;margin:0 auto}
+.qk{font-family:var(--qk-font,"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif);color:#3a3226;text-align:center;max-width:760px;margin:0 auto}
 .qk *{box-sizing:border-box}
 .qk button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;font-family:inherit;color:#3a3226;cursor:pointer;border:none}
 .qk button:focus{outline:none}
@@ -188,6 +188,38 @@ const CSS = `
 .qk-hint b{color:#b06b00}
 .qk-ans{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#e6f8e9;font-size:20px;line-height:1.7}
 .qk.lock .qk-opts,.qk.lock .qk-row,.qk.lock .qk-groups,.qk.lock .qk-match,.qk.lock .qk-pad,.qk.lock .qk-fill,.qk.lock .qk-tap,.qk.lock .qk-text{pointer-events:none}
+/* ---- テーマ island（0.5.0。共通仕様書 14-7「あつ森風」）。色と 文字は CSS 変数で かえる ---- */
+.qk.qk-island{--_ac:var(--qk-ac,#ee8a52);--_acd:var(--qk-acd,#c46a33);--_acl:var(--qk-acl,#fdeedd);--_ink:var(--qk-ink,#4a3f30);--_line:var(--qk-line,#e8dcc4);--_sh:var(--qk-shadow,#e3d6bb);
+  max-width:none;color:var(--_ink)}
+.qk-island .qk-prompt{font-size:24px;font-weight:900;line-height:1.6;margin:2px 0 14px}
+.qk-island .qk-opts:not(.qk-tf){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.qk-island .qk-b{min-height:66px;font-size:23px;font-weight:700;border-radius:24px;background:#fff;color:var(--_ink);box-shadow:0 5px 0 var(--_sh);border:3px solid transparent;padding:8px 16px;line-height:1.45;font-family:var(--qk-book,inherit)}
+.qk-island .qk-b:hover{border-color:var(--_ac)}
+.qk-island .qk-b:active,.qk-island .qk-b.press{transform:translateY(3px);box-shadow:0 2px 0 var(--_sh)}
+.qk-island .qk-b .num{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin-right:10px;border-radius:50%;background:var(--_ac);color:#fff;font-size:.75em;font-weight:900;vertical-align:.12em;font-family:var(--qk-font,inherit)}
+.qk-island .qk-b.on{background:var(--_acl);border-color:var(--_ac);box-shadow:0 5px 0 var(--_sh)}
+.qk-island .qk-b.ok{background:#dff5d6;border-color:#7cc46a;box-shadow:0 5px 0 #a8d898}
+.qk-island .qk-b.ng{background:#fde3dc;border-color:#ea9b8a;box-shadow:0 5px 0 #f0c2b6}
+.qk-island .qk-b.ans{outline:none;border:3px dashed #5aae48;background:#f0fbeb}
+.qk-island .qk-b:disabled{opacity:.35}
+.qk-island .qk-go{border-radius:999px;background:var(--_ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--_acd)}
+.qk-island .qk-go:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
+.qk-island .qk-row{border-radius:24px;border-color:var(--_line);background:#fffdf7}
+.qk-island .qk-row .qk-b,.qk-island .qk-group .qk-b{background:#fff8e2}
+.qk-island .qk-group{border-radius:26px;background:var(--_acl)}
+.qk-island .qk-group>.qk-gname{border-radius:999px;box-shadow:0 4px 0 var(--_line);font-weight:900;color:var(--_acd)}
+.qk-island .qk-note{font-size:16px;font-weight:700;color:var(--qk-ink2,#7a6d56)}
+.qk-island .qk-ans{border-radius:22px;background:#f0fbeb;font-weight:700}
+.qk-island .qk-hint{border-radius:22px;background:#fff;box-shadow:0 4px 0 var(--_line)}
+.qk-island .qk-say{border-radius:999px;background:var(--_ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--_acd)}
+.qk-island .qk-text{font-family:var(--qk-book,inherit);border:none;border-radius:24px;box-shadow:0 5px 0 var(--_line)}
+.qk-island .qk-in{border-radius:20px;border-color:var(--_line);font-family:var(--qk-book,inherit)}
+.qk-island .qk-in:focus{border-color:var(--_ac)}
+.qk-island .qk-pad .qk-b{background:#fff;box-shadow:0 4px 0 var(--_sh)}
+.qk-island .qk-match .qk-b{text-align:left}
+.qk-island .qk-model{border-radius:22px}
+.qk-island .qk-rubybtn{border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--_line)}
+.qk-island .qk-rubybtn[aria-pressed="true"]{background:var(--_acl);box-shadow:0 4px 0 var(--_ac)}
 `;
 function injectCss() {
   if (typeof document === 'undefined' || document.getElementById('qk-css')) return;
@@ -686,6 +718,8 @@ const BUILD = {
  * 問題を 1つ 画面に 出す。
  * question: { id, tag?, kind, prompt?, media?, hints?: [..], …（kind ごとの 中身。14章） }
  * opts: { onAnswer(result), onReady?(ready), flash?: ms, goLabel?: 'こたえる',
+ *         theme?: 'island'（あつ森風。色は CSS 変数 --qk-ac・--qk-acd・--qk-acl、文字は --qk-font・--qk-book。0.5.0）,
+ *         showHint?: false（hint() の 文を 部品の 中に 出さない。島が ふきだしなどに 出す）, hintTarget?: 要素（ヒントを 出す 場所）,
  *         furigana?: 'show'（ふつう）| 'hide'（かくす）| 'button'（かくして おき、「ふりがな」ボタンで 出す） }
  */
 export function mountQuestion(root, question, opts = {}) {
@@ -693,7 +727,7 @@ export function mountQuestion(root, question, opts = {}) {
   const q = question, maker = BUILD[q.kind];
   if (!maker) throw new Error('quiz-kit：しらない kind ' + q.kind);
   root.innerHTML = '';
-  const box = h('div', 'qk'); box.dataset.kind = q.kind; root.appendChild(box);
+  const box = h('div', 'qk' + (opts.theme === 'island' ? ' qk-island' : '')); box.dataset.kind = q.kind; root.appendChild(box);
   if (q.prompt) box.appendChild(h('div', 'qk-prompt', rich(q.prompt)));
   const md = mediaEl(q.media); if (md) box.appendChild(md);
   // ふりがなの 出し方
@@ -752,7 +786,9 @@ export function mountQuestion(root, question, opts = {}) {
     /** つぎの ヒントを 出す */
     hint() {
       const hs = q.hints || []; if (hintsUsed >= hs.length) return null;
-      const s = hs[hintsUsed++]; notes.appendChild(h('div', 'qk-hint', `<b>ヒント${hs.length > 1 ? hintsUsed : ''}</b>　` + rich(s))); return s;
+      const s = hs[hintsUsed++];
+      if (opts.showHint !== false) (opts.hintTarget || notes).appendChild(h('div', 'qk-hint', `<b>ヒント${hs.length > 1 ? hintsUsed : ''}</b>　` + rich(s)));
+      return s;
     },
     get hintsLeft() { return Math.max(0, (q.hints || []).length - hintsUsed); },
     /** もう いちど 答える（まちがえた ところを けして、ロックを とく） */
