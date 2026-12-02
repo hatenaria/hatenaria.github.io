@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.31.1';
+import * as store from './store.js?v=0.32.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -80,7 +80,7 @@ export async function join(bookId, { url, code }, { number, pin, handle, grade }
   const res = await post(url, { action: 'join', code, number: Number(number), pin: String(pin || ''), handle, grade }, 45000); // クラス全員が いっせいに 押しても まてるように（0.21.1）
   if (!res || !res.ok) throw new Error(res?.message || 'とうろく できなかったよ');
   const cls = { code, url, number: Number(number), handle, token: res.token, className: res.className || '',
-    settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now(), joinedAt: new Date().toISOString() };
+    settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], room: res.room || null, skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now(), joinedAt: new Date().toISOString() };
   await store.set(`${bookId}/class`, cls);
   return cls;
 }
@@ -101,7 +101,7 @@ export async function refresh(bookId, { force = false } = {}) {
     const res = await post(cls.url, { action: 'config', c: cls.code, n: cls.number, t: cls.token }, 15000);
     if (res && res.ok) {
       return await store.update(`${bookId}/class`, (c) => c && ({ ...c, className: res.className ?? c.className,
-        settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now() }));
+        settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], room: res.room || null, skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now() }));
     }
     if (res && res.code === 'unknown') { // 先生が名簿から消した・クラスを作り直した
       return await store.update(`${bookId}/class`, (c) => c && ({ ...c, invalid: true, fetchedAt: Date.now() }));
@@ -210,6 +210,19 @@ export async function visit(bookId, k, extra = {}) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url || cls.invalid) return null;
   try { return (await post(cls.url, { action: 'visit', c: cls.code, n: cls.number, t: cls.token, k, ...extra }, 15000)) || null; } catch { return null; }
+}
+
+/** 教室（GAS 2.25.0・14-13）：多数決に 入れる。{ ok, my } か { ok:false, code } か null（とどかない） */
+export async function vote(bookId, id, choice) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try { return (await post(cls.url, { action: 'vote', code: cls.code, number: cls.number, token: cls.token, id, choice }, 15000)) || null; } catch { return null; }
+}
+/** 教室：多数決を 先生に おねがいする（たのまれた ときは id）。{ ok, id } か { ok:false, code:'waiting'|'short' } か null */
+export async function pollReq(bookId, v) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try { return (await post(cls.url, { action: 'pollReq', code: cls.code, number: cls.number, token: cls.token, ...v }, 15000)) || null; } catch { return null; }
 }
 
 export async function useCode(bookId, key) {

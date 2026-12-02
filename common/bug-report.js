@@ -3,7 +3,7 @@
 //   const r = await openBugReport({ no: 'こ1-024', answer: 'いぬ' });  // → { where, note } か null（やめた）
 // 子どもも つかうので、ことばは ひらがな・カタカナだけ。キーボードだけでも つかえる（Tab・矢印・Enter・Esc）。
 
-export const BUG_REPORT_VERSION = '0.1.1';
+export const BUG_REPORT_VERSION = '0.1.2';
 export const BUG_WHERE = [
   ['text', 'もんだいの ぶん'],
   ['answer', 'こたえ・まるつけ'],
@@ -20,6 +20,7 @@ const CSS = `
 .bgr h2{margin:0 52px 4px 0;font-size:22px}
 .bgr .bgr-no{font-size:15px;color:#7a6d56;margin:0 0 12px}
 .bgr .bgr-x{position:absolute;top:12px;right:12px;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:#efe6d2;color:#3a3226;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.bgr .bgr-tip{font-size:15px;color:#8a5a10;background:#fff3d6;border-radius:10px;padding:6px 10px;margin:0 0 8px}
 .bgr .bgr-q{font-size:17px;font-weight:700;margin:6px 0 8px}
 .bgr .bgr-w{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .bgr .bgr-w button{min-height:56px;border:3px solid #e2d6bd;border-radius:16px;background:#fff;color:#3a3226;font:inherit;font-size:18px;font-weight:700;cursor:pointer;touch-action:manipulation}
@@ -56,6 +57,7 @@ export function openBugReport(info = {}, opt = {}) {
       <button type="button" class="bgr-x">✕ とじる</button>
       <h2 id="bgr-h">🐞 もんだいの ほうこく</h2>
       ${no ? `<p class="bgr-no">もんだい ${esc(no)}</p>` : ''}
+      <p class="bgr-tip">もんだいの ぶんや こたえが まちがって いる ときに おしてね。むずかしい ときは、ヒントを つかおう。</p>
       <p class="bgr-q">どこが おかしい？</p>
       <div class="bgr-w" role="group" aria-label="どこが おかしい？">${BUG_WHERE.map(([k, t]) => `<button type="button" data-w="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
       <label for="bgr-note">ひとこと（かかなくても いいよ）</label>
