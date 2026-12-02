@@ -80,11 +80,13 @@ const KANJI = [
   ['read', '[[田|た]]んぼの みち。'], ['write', 'ちいさな [[林|はやし]]。'],
   ['read', '[[一|いっ]]かいだけ。'], ['write', '[[大木|たいぼく]]が ある。'],
   ['write', 'かいだんを [[上|あ]]がる。'], ['read', '[[下|した]]を みる。'],
+  ['read', '[[目|め]]を とじる。'], ['read', '[[口|くち]]を あける。'], ['read', '[[雨|あめ]]が ふる。'],
+  ['write', '[[空|そら]]を みる。'], ['write', '[[月|つき]]が でる。'], ['write', '[[早|はや]]く おきる。'],
 ].map(([mode, text], i) => ({ id: 'demo.k' + i, kind: 'kanji', mode, text }));
 
 document.getElementById('math').onclick = () => { window.__pk = openPrint({ title: 'さんすう ふくしゅう プリント', sub: 'チャレンジノートから（数を かえた もんだい）', questions: MATH }); };
 // まぜる：読みの 紙と 書きの 紙を 1まいずつ（こくごの しまの きまり）。書きの ますは 1.5cm
-document.getElementById('kanji').onclick = () => { window.__pk = openPrint({ title: 'かんじ プレテスト', layout: 'tate', perPage: 10, masu: 15,
+document.getElementById('kanji').onclick = () => { window.__pk = openPrint({ title: 'かんじ プレテスト', layout: 'tate', perPage: 10, masu: 15, font: 'kyokasho',
   sections: [{ sub: 'よみ　1年「やまの かんじ」まで', questions: KANJI.filter((q) => q.mode === 'read') }, { sub: 'かき　1年「やまの かんじ」まで', questions: KANJI.filter((q) => q.mode === 'write') }] }); };
 window.__open = (k) => document.getElementById(k).click();
 </script>

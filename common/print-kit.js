@@ -10,7 +10,7 @@
 
 import { rich, answerText } from './quiz-kit.js?v=0.31.1';
 
-export const PRINT_KIT_VERSION = '0.3.0'; // 0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
+export const PRINT_KIT_VERSION = '0.4.0'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
@@ -31,6 +31,7 @@ const CSS = `
 .pk-page{display:flex;flex-direction:column}
 .pk-yoko .pk-page{width:210mm;height:297mm;padding:12mm 14mm 14mm}
 .pk-tate .pk-page{width:297mm;height:210mm;padding:10mm 12mm 14mm}
+.pk-kyo .pk-page{font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
 .pk-head{flex:none;display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 10px;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:8px}
 .pk-head h1{font-size:18pt;margin:0;flex:1 1 auto;line-height:1.3}.pk-fs{display:flex;gap:12px;margin-left:auto}.pk-head h1 small{display:block;font-size:10.5pt;font-weight:400;color:#555}
 .pk-head .pk-f{font-size:11pt;white-space:nowrap}.pk-head .pk-f span{display:inline-block;border-bottom:1px solid #333;min-width:34mm;height:7mm;vertical-align:bottom}
@@ -66,11 +67,11 @@ const CSS = `
 .pk-score{float:right;font-size:11pt;border:1.5px solid #333;border-radius:2mm;padding:1mm 4mm}
 /* たて書き（漢字テスト） */
 .pk-tate .pk-qs{writing-mode:vertical-rl;display:block}
-.pk-tate .pk-q{font-size:20pt;margin:0;padding:3mm 2.5mm;border-left:1px dotted #bbb;line-height:2.6;box-sizing:border-box}
+.pk-tate .pk-q{font-size:20pt;margin:0;padding:3mm 1.5mm;border-left:1px dotted #bbb;line-height:1.7;box-sizing:border-box;inline-size:100%}
 .pk-tate .pk-n{font-size:11pt;font-weight:700;text-combine-upright:all;display:inline-block;margin-bottom:3mm}
 .pk-tate ruby{ruby-position:over}
 .pk-tate .pk-k{text-decoration:underline;text-underline-position:right;text-decoration-thickness:1.5px;text-underline-offset:2px}
-.pk-tate rt.pk-blank{font-size:calc(var(--pk-masu,13mm) * .62);line-height:1.2;margin-left:2.5mm;border:1.3px solid #333;letter-spacing:.2em;color:transparent;padding:0 .5mm}
+.pk-tate rt.pk-blank{font-size:min(calc(var(--pk-masu,13mm) * .62),7.6mm);line-height:1.15;margin-left:1.5mm;border:1.3px solid #333;letter-spacing:.2em;color:transparent;padding:0 .5mm}
 .pk-tate .pk-sq{display:inline-block;border:1.5px solid #333;width:var(--pk-masu,13mm);height:var(--pk-masu,13mm);margin:.6mm 0;box-sizing:border-box;font-size:calc(var(--pk-masu,13mm) * .72);line-height:calc(var(--pk-masu,13mm) - 1mm);text-align:center;vertical-align:middle}
 .pk-tate rt{font-size:10pt}
 .pk-tate .pk-ans rt.pk-blank,.pk-ans .pk-tate rt.pk-blank{color:#c0392b;border-color:#c0392b}
@@ -264,7 +265,7 @@ function fill(box, o, blocks, ans, total) {
 
 /**
  * プリントの 画面を ひらく（「🖨 いんさつ する」で 印刷）。
- * @param o { title, sub?, questions, layout?:'yoko'|'tate', answers?:'page'|'none', name?:false, perPage?, masu?:mm, sections?:[{ sub, questions }], onClose? }
+ * @param o { title, sub?, questions, layout?:'yoko'|'tate', answers?:'page'|'none', name?:false, perPage?, masu?:mm, sections?:[{ sub, questions }], font?:'kyokasho', onClose? }
  * @returns { skipped, close() }
  */
 export function openPrint(o = {}) {
@@ -274,6 +275,7 @@ export function openPrint(o = {}) {
   const qs = secs.flatMap((x) => x.qs), skipped = secs.reduce((t, x) => t + x.n - x.qs.length, 0);
   const back = document.activeElement;
   const bg = document.createElement('div'); bg.className = 'pk-bg ' + (o.layout === 'tate' ? 'pk-tate' : 'pk-yoko'); bg.setAttribute('data-island', 'print');
+  if (o.font === 'kyokasho') bg.classList.add('pk-kyo'); // 0.4.0：教科書体（Windows の UD デジタル 教科書体。ない 端末では 今の 字）
   if (Number(o.masu) > 0) bg.style.setProperty('--pk-masu', Math.min(25, Math.max(8, Number(o.masu))) + 'mm'); // 書きの ますの 大きさ（mm。0.3.0）
   bg.innerHTML = `<div class="pk-bar" role="toolbar" aria-label="プリント">
       <button type="button" class="pk-go">🖨 いんさつ する</button>
