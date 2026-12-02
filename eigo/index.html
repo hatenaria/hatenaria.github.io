@@ -106,6 +106,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 .stamp.s1{border:3px solid #f2b844;color:#f2b844;background:#fff8e2}
 .stamp.s2{border:3px solid #e8962a;color:#fff;background:#f2b844;box-shadow:0 0 0 3px #fff8e2 inset}
 body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{display:none!important}
+body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 
 /* ---------- シート（ばしょ・もんだい）＝ 画面 いっぱい ---------- */
 .sheet{position:fixed;inset:0;z-index:40;display:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));background:rgba(70,50,40,.35)}
@@ -197,6 +198,24 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
 #play .memo [data-look^=num] .qk-b{font-size:min(8vh,64px)}
 #play [data-look=yn] .qk-b{width:min(21vmin,180px);font-size:min(3vh,21px);font-family:var(--ui)}
 #play [data-look=yn] .qk-b img{width:70%}
+#play [data-look~=word] .qk-b{aspect-ratio:auto;min-height:min(15vh,120px);font-size:min(3.6vh,27px);overflow-wrap:normal;word-break:keep-all}
+#play [data-look~=word].memo .qk-b,#play .memo [data-look~=word] .qk-b{min-height:min(10vh,80px);font-size:min(3.4vh,24px)}
+.card.word .dg{font-size:min(5vh,40px);text-align:center;line-height:1.15;padding:0 4px;overflow-wrap:anywhere}
+.card.word.big .dg{font-size:min(8vh,64px);white-space:nowrap}
+.qpic .card.word{width:auto;min-width:15vh;max-width:none;padding:0 24px}
+.bc .card.word .dg{font-size:min(2.9vh,22px);word-break:keep-all;overflow-wrap:normal}
+.card.word.lower .dg,.card.letter.lower .dg{font-family:var(--en)}
+.card.zoom{overflow:hidden;background:#fff}
+.card.zoom img{width:100%;height:100%;object-fit:contain}
+.card.lab img{width:68%;aspect-ratio:1}
+.card.lab .t{font-size:min(2.6vh,18px);font-family:var(--ui)}
+.qcard .zoomi{width:56px;height:56px;border-radius:12px;overflow:hidden;background:#fff;display:inline-block;vertical-align:middle}
+.qcard .zoomi img{width:100%;height:100%;object-fit:contain}
+.zoomi.big{width:min(22vh,180px);height:min(22vh,180px);border-radius:24px;overflow:hidden;background:#fff;display:inline-block;box-shadow:0 5px 0 var(--shadow)}
+.zoomi.big img{width:100%;height:100%;object-fit:contain}
+.kpic{display:flex;justify-content:center;margin-top:6px}
+.kpic .card,.kpic>img{width:min(22vh,180px);height:min(22vh,180px);background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
+.ugtabs{justify-content:center;margin:0 0 12px;gap:10px}
 /* ぬしの ふきだし（ヒント・せいかい・こたえ） */
 .talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:6px 18px 14px;animation:rise .2s ease-out}
 .talk[hidden]{display:none}
@@ -311,7 +330,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home]{displ
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.3.4</div>
+  <div id="ver">えいごの しま v0.4.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -422,10 +441,11 @@ const Island = (() => {
   };
   return I;
 })();
+const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pancakes","img":"pancakes"},"rice_ball":{"en":"rice ball","img":"rice_ball"},"spaghetti":{"en":"spaghetti","img":"spaghetti"},"ice_cream":{"en":"ice cream","img":"ice_cream"},"curry_and_rice":{"en":"curry and rice","img":"curry_and_rice"},"hamburger":{"en":"hamburger","img":"hamburger"},"cake":{"en":"cake","img":"cake"},"salad":{"en":"salad","img":"salad"},"milk":{"en":"milk","img":"milk"},"swimming":{"en":"swimming","img":"swimming"},"table_tennis":{"en":"table tennis","img":"table_tennis"},"basketball":{"en":"basketball","img":"basketball"},"tennis":{"en":"tennis","img":"tennis"},"baseball":{"en":"baseball","img":"baseball"},"soccer":{"en":"soccer","img":"soccer"},"volleyball":{"en":"volleyball","img":"volleyball"},"dodgeball":{"en":"dodgeball","img":"dodgeball"},"circle":{"en":"circle","img":"circle"},"triangle":{"en":"triangle","img":"triangle"},"square":{"en":"square","img":"square"},"rectangle":{"en":"rectangle","img":"rectangle"},"heart":{"en":"heart","img":"heart"},"star":{"en":"star","img":"star"},"diamond":{"en":"diamond","img":"diamond"},"car":{"en":"car","img":"car"},"bus":{"en":"bus","img":"bus"},"bike":{"en":"bike","img":"bike"},"train":{"en":"train","img":"train"},"airplane":{"en":"airplane","img":"airplane"},"boat":{"en":"boat","img":"boat"},"house":{"en":"house","img":"house"},"tree":{"en":"tree","img":"tree"},"flower":{"en":"flower","img":"flower"},"umbrella":{"en":"umbrella","img":"umbrella"},"clock":{"en":"clock","img":"clock"},"cup":{"en":"cup","img":"cup"},"book":{"en":"book","img":"book"},"bag":{"en":"bag","img":"bag"},"robot":{"en":"robot","img":"robot"},"dog":{"en":"dog","img":"dog"},"cat":{"en":"cat","img":"cat"},"rabbit":{"en":"rabbit","img":"rabbit"},"bear":{"en":"bear","img":"bear"},"lion":{"en":"lion","img":"lion"},"elephant":{"en":"elephant","img":"elephant"},"monkey":{"en":"monkey","img":"monkey"},"panda":{"en":"panda","img":"panda"},"tiger":{"en":"tiger","img":"tiger"},"horse":{"en":"horse","img":"horse"},"cow":{"en":"cow","img":"cow"},"bird":{"en":"bird","img":"bird"},"fish":{"en":"fish","img":"fish"},"frog":{"en":"frog","img":"frog"},"sunny":{"en":"sunny","img":"sunny"},"rainy":{"en":"rainy","img":"rainy"},"cloudy":{"en":"cloudy","img":"cloudy"},"snowy":{"en":"snowy","img":"snowy"},"hot":{"en":"hot","img":"hot"},"cold":{"en":"cold","img":"cold"},"play_tag":{"en":"play tag","img":"play_tag"},"jump_rope":{"en":"jump rope","img":"jump_rope"},"play_cards":{"en":"play cards","img":"play_cards"},"make_a_snowman":{"en":"make a snowman","img":"make_a_snowman"},"snack":{"en":"snack time","img":"snack"},"watch_tv":{"en":"TV time","img":"watch_tv"},"play_games":{"en":"game time","img":"play_games"},"pen":{"en":"pen","img":"pen"},"eraser":{"en":"eraser","img":"eraser"},"ruler":{"en":"ruler","img":"ruler"},"crayon":{"en":"crayon","img":"crayon"},"marker":{"en":"marker","img":"marker"},"scissors":{"en":"scissors","img":"scissors"},"glue_stick":{"en":"glue stick","img":"glue_stick"},"stapler":{"en":"stapler","img":"stapler"},"notebook":{"en":"notebook","img":"notebook"},"pencil_case":{"en":"pencil case","img":"pencil_case"},"pencil_sharpener":{"en":"pencil sharpener","img":"pencil_sharpener"},"magnet":{"en":"magnet","img":"magnet"},"banana":{"en":"banana","img":"banana"},"cherry":{"en":"cherry","img":"cherry"},"grapes":{"en":"grapes","img":"grapes"},"kiwi":{"en":"kiwi fruit","img":"kiwi"},"lemon":{"en":"lemon","img":"lemon"},"melon":{"en":"melon","img":"melon"},"orange_f":{"en":"orange","img":"orange_f"},"peach":{"en":"peach","img":"peach"},"pineapple":{"en":"pineapple","img":"pineapple"},"strawberry":{"en":"strawberry","img":"strawberry"},"tomato":{"en":"tomato","img":"tomato"},"potato":{"en":"potato","img":"potato"},"onion":{"en":"onion","img":"onion"},"carrot":{"en":"carrot","img":"carrot"},"cabbage":{"en":"cabbage","img":"cabbage"},"cucumber":{"en":"cucumber","img":"cucumber"},"corn":{"en":"corn","img":"corn"},"green_pepper":{"en":"green pepper","img":"green_pepper"},"mushroom":{"en":"mushroom","img":"mushroom"},"classroom":{"en":"classroom","img":"classroom"},"music_room":{"en":"music room","img":"music_room"},"science_room":{"en":"science room","img":"science_room"},"library":{"en":"library","img":"library"},"gym":{"en":"gym","img":"gym"},"playground":{"en":"playground","img":"playground"},"nurses_office":{"en":"school nurse's office","img":"nurses_office"},"cooking_room":{"en":"cooking room","img":"cooking_room"},"computer_room":{"en":"computer room","img":"computer_room"},"teachers_office":{"en":"teachers' office","img":"teachers_office"},"entrance":{"en":"entrance","img":"entrance"},"arts_room":{"en":"arts and crafts room","img":"arts_room"},"wake_up":{"en":"I wake up.","img":"wake_up"},"wash_face":{"en":"I wash my face.","img":"wash_face"},"brush_teeth":{"en":"I brush my teeth.","img":"brush_teeth"},"eat_breakfast":{"en":"I eat breakfast.","img":"eat_breakfast"},"go_to_school":{"en":"I go to school.","img":"go_to_school"},"study":{"en":"I study.","img":"study"},"eat_lunch":{"en":"I eat lunch.","img":"eat_lunch"},"go_home":{"en":"I go home.","img":"go_home"},"do_homework":{"en":"I do my homework.","img":"do_homework"},"take_bath":{"en":"I take a bath.","img":"take_bath"},"eat_dinner":{"en":"I eat dinner.","img":"eat_dinner"},"go_to_bed":{"en":"I go to bed.","img":"go_to_bed"},"kite":{"en":"kite","img":"kite"},"egg":{"en":"egg","img":"egg"},"hat":{"en":"hat","img":"hat"},"map":{"en":"map","img":"map"},"goat":{"en":"goat","img":"goat"},"octopus":{"en":"octopus","img":"octopus"},"juice":{"en":"juice","img":"juice"},"zebra":{"en":"zebra","img":"zebra"},"web":{"en":"web","img":"web"},"violin":{"en":"violin","img":"violin"},"yo_yo":{"en":"yo-yo","img":"yo_yo"},"box":{"en":"box","img":"box"},"queen":{"en":"queen","img":"queen"},"cap":{"en":"cap","img":"cap"},"fan":{"en":"fan","img":"fan"},"hen":{"en":"hen","img":"hen"},"bed":{"en":"bed","img":"bed"},"wig":{"en":"wig","img":"wig"},"pot":{"en":"pot","img":"pot"},"bug":{"en":"bug","img":"bug"},"hut":{"en":"hut","img":"hut"},"mug":{"en":"mug","img":"mug"},"rug":{"en":"rug","img":"rug"},"mat":{"en":"mat","img":"mat"},"fox":{"en":"fox","img":"fox"},"red_circle":{"en":"red circle","img":"circle","tint":"red"},"blue_circle":{"en":"blue circle","img":"circle","tint":"blue"},"yellow_circle":{"en":"yellow circle","img":"circle","tint":"yellow"},"green_circle":{"en":"green circle","img":"circle","tint":"green"},"pink_circle":{"en":"pink circle","img":"circle","tint":"pink"},"purple_circle":{"en":"purple circle","img":"circle","tint":"purple"},"red_triangle":{"en":"red triangle","img":"triangle","tint":"red"},"blue_triangle":{"en":"blue triangle","img":"triangle","tint":"blue"},"yellow_triangle":{"en":"yellow triangle","img":"triangle","tint":"yellow"},"green_triangle":{"en":"green triangle","img":"triangle","tint":"green"},"pink_triangle":{"en":"pink triangle","img":"triangle","tint":"pink"},"purple_triangle":{"en":"purple triangle","img":"triangle","tint":"purple"},"red_square":{"en":"red square","img":"square","tint":"red"},"blue_square":{"en":"blue square","img":"square","tint":"blue"},"yellow_square":{"en":"yellow square","img":"square","tint":"yellow"},"green_square":{"en":"green square","img":"square","tint":"green"},"pink_square":{"en":"pink square","img":"square","tint":"pink"},"purple_square":{"en":"purple square","img":"square","tint":"purple"},"red_rectangle":{"en":"red rectangle","img":"rectangle","tint":"red"},"blue_rectangle":{"en":"blue rectangle","img":"rectangle","tint":"blue"},"yellow_rectangle":{"en":"yellow rectangle","img":"rectangle","tint":"yellow"},"green_rectangle":{"en":"green rectangle","img":"rectangle","tint":"green"},"pink_rectangle":{"en":"pink rectangle","img":"rectangle","tint":"pink"},"purple_rectangle":{"en":"purple rectangle","img":"rectangle","tint":"purple"},"red_heart":{"en":"red heart","img":"heart","tint":"red"},"blue_heart":{"en":"blue heart","img":"heart","tint":"blue"},"yellow_heart":{"en":"yellow heart","img":"heart","tint":"yellow"},"green_heart":{"en":"green heart","img":"heart","tint":"green"},"pink_heart":{"en":"pink heart","img":"heart","tint":"pink"},"purple_heart":{"en":"purple heart","img":"heart","tint":"purple"},"red_star":{"en":"red star","img":"star","tint":"red"},"blue_star":{"en":"blue star","img":"star","tint":"blue"},"yellow_star":{"en":"yellow star","img":"star","tint":"yellow"},"green_star":{"en":"green star","img":"star","tint":"green"},"pink_star":{"en":"pink star","img":"star","tint":"pink"},"purple_star":{"en":"purple star","img":"star","tint":"purple"},"red_diamond":{"en":"red diamond","img":"diamond","tint":"red"},"blue_diamond":{"en":"blue diamond","img":"diamond","tint":"blue"},"yellow_diamond":{"en":"yellow diamond","img":"diamond","tint":"yellow"},"green_diamond":{"en":"green diamond","img":"diamond","tint":"green"},"pink_diamond":{"en":"pink diamond","img":"diamond","tint":"pink"},"purple_diamond":{"en":"purple diamond","img":"diamond","tint":"purple"},"cty_mia":{"en":"Bonjour!","img":"@face:mia","label":"カナダ","sayWho":"mia"},"cty_leo":{"en":"Olá!","img":"@face:leo","label":"ブラジル","sayWho":"leo"},"cty_sam":{"en":"G'day!","img":"@face:sam","label":"オーストラリア","sayWho":"sam"},"cty_nadia":{"en":"Marhaba!","img":"@face:nadia","label":"エジプト","sayWho":"nadia"},"cty_ravi":{"en":"Namaste!","img":"@face:ravi","label":"インド","sayWho":"ravi"},"cty_kate":{"en":"Hi!","img":"@face:kate","label":"アメリカ","sayWho":"kate"},"day_sunday":{"en":"Sunday","img":"","label":"Sunday"},"day_monday":{"en":"Monday","img":"","label":"Monday"},"day_tuesday":{"en":"Tuesday","img":"","label":"Tuesday"},"day_wednesday":{"en":"Wednesday","img":"","label":"Wednesday"},"day_thursday":{"en":"Thursday","img":"","label":"Thursday"},"day_friday":{"en":"Friday","img":"","label":"Friday"},"day_saturday":{"en":"Saturday","img":"","label":"Saturday"},"clk_6_00":{"en":"six o'clock","img":"","clock":[6,0]},"clk_6_30":{"en":"six thirty","img":"","clock":[6,30]},"clk_7_00":{"en":"seven o'clock","img":"","clock":[7,0]},"clk_7_30":{"en":"seven thirty","img":"","clock":[7,30]},"clk_8_00":{"en":"eight o'clock","img":"","clock":[8,0]},"clk_8_30":{"en":"eight thirty","img":"","clock":[8,30]},"clk_9_00":{"en":"nine o'clock","img":"","clock":[9,0]},"clk_9_30":{"en":"nine thirty","img":"","clock":[9,30]},"clk_10_00":{"en":"ten o'clock","img":"","clock":[10,0]},"clk_10_30":{"en":"ten thirty","img":"","clock":[10,30]},"clk_11_00":{"en":"eleven o'clock","img":"","clock":[11,0]},"clk_11_30":{"en":"eleven thirty","img":"","clock":[11,30]},"clk_12_00":{"en":"twelve o'clock","img":"","clock":[12,0]},"clk_12_30":{"en":"twelve thirty","img":"","clock":[12,30]},"clk_1_00":{"en":"one o'clock","img":"","clock":[1,0]},"clk_1_30":{"en":"one thirty","img":"","clock":[1,30]},"clk_2_00":{"en":"two o'clock","img":"","clock":[2,0]},"clk_2_30":{"en":"two thirty","img":"","clock":[2,30]},"clk_3_00":{"en":"three o'clock","img":"","clock":[3,0]},"clk_3_30":{"en":"three thirty","img":"","clock":[3,30]},"clk_4_00":{"en":"four o'clock","img":"","clock":[4,0]},"clk_4_30":{"en":"four thirty","img":"","clock":[4,30]},"clk_5_00":{"en":"five o'clock","img":"","clock":[5,0]},"clk_5_30":{"en":"five thirty","img":"","clock":[5,30]},"tm_wake_up":{"en":"wake-up time","img":"wake_up"},"tm_eat_breakfast":{"en":"breakfast time","img":"eat_breakfast"},"tm_study":{"en":"study time","img":"study"},"tm_eat_lunch":{"en":"lunch time","img":"eat_lunch"},"tm_snack":{"en":"snack time","img":"snack"},"tm_do_homework":{"en":"homework time","img":"do_homework"},"tm_watch_tv":{"en":"TV time","img":"watch_tv"},"tm_play_games":{"en":"game time","img":"play_games"},"tm_take_bath":{"en":"bath time","img":"take_bath"},"tm_eat_dinner":{"en":"dinner time","img":"eat_dinner"},"tm_go_to_bed":{"en":"bed time","img":"go_to_bed"}},"units":[{"k":"like","ug":[2,3],"name":"すきな もの","icon":"pizza","words":["pizza","pancakes","rice_ball","spaghetti","ice_cream","curry_and_rice","hamburger","cake","salad","milk","swimming","table_tennis","basketball","tennis","baseball","soccer","volleyball","dodgeball"],"courses":["words","game","talk"],"hosts":["leo","ravi"],"talk":[{"type":"ask","q":"What food do you like?","items":[{"w":"pizza","line":"I like pizza."},{"w":"pancakes","line":"I like pancakes."},{"w":"rice_ball","line":"I like rice balls."},{"w":"spaghetti","line":"I like spaghetti."},{"w":"ice_cream","line":"I like ice cream."},{"w":"curry_and_rice","line":"I like curry and rice."},{"w":"hamburger","line":"I like hamburgers."},{"w":"cake","line":"I like cake."},{"w":"salad","line":"I like salad."},{"w":"milk","line":"I like milk."}]},{"type":"yn","items":[{"w":"swimming","q":"Do you like swimming?"},{"w":"table_tennis","q":"Do you like table tennis?"},{"w":"basketball","q":"Do you like basketball?"},{"w":"tennis","q":"Do you like tennis?"},{"w":"baseball","q":"Do you like baseball?"},{"w":"soccer","q":"Do you like soccer?"},{"w":"volleyball","q":"Do you like volleyball?"},{"w":"dodgeball","q":"Do you like dodgeball?"}]},{"type":"ask","q":"What sport do you like?","items":[{"w":"swimming","line":"I like swimming."},{"w":"table_tennis","line":"I like table tennis."},{"w":"basketball","line":"I like basketball."},{"w":"tennis","line":"I like tennis."},{"w":"baseball","line":"I like baseball."},{"w":"soccer","line":"I like soccer."},{"w":"volleyball","line":"I like volleyball."},{"w":"dodgeball","line":"I like dodgeball."}]},{"type":"yn","items":[{"w":"pizza","q":"Do you like pizza?"},{"w":"pancakes","q":"Do you like pancakes?"},{"w":"rice_ball","q":"Do you like rice balls?"},{"w":"spaghetti","q":"Do you like spaghetti?"},{"w":"ice_cream","q":"Do you like ice cream?"},{"w":"curry_and_rice","q":"Do you like curry and rice?"},{"w":"hamburger","q":"Do you like hamburgers?"},{"w":"cake","q":"Do you like cake?"},{"w":"salad","q":"Do you like salad?"},{"w":"milk","q":"Do you like milk?"}]}],"kid":{"q":"What sport do you like?","opts":[{"w":"swimming","t":"I like swimming."},{"w":"table_tennis","t":"I like table tennis."},{"w":"basketball","t":"I like basketball."},{"w":"tennis","t":"I like tennis."},{"w":"baseball","t":"I like baseball."},{"w":"soccer","t":"I like soccer."},{"w":"volleyball","t":"I like volleyball."},{"w":"dodgeball","t":"I like dodgeball."}]}},{"k":"abc","ug":[2,3],"name":"アルファベット（おおもじ）","icon":null,"words":[],"courses":["words","game"],"hosts":[],"talk":[],"kid":null},{"k":"want","ug":[2,3],"name":"かたちと いろ","icon":"heart","words":["circle","triangle","square","rectangle","heart","star","diamond"],"courses":["words","game","talk"],"hosts":["sam","nadia"],"talk":[{"type":"req","items":[{"w":"red_circle","line":"A red circle, please.","plain":"A circle, please."},{"w":"blue_circle","line":"A blue circle, please.","plain":"A circle, please."},{"w":"yellow_circle","line":"A yellow circle, please.","plain":"A circle, please."},{"w":"green_circle","line":"A green circle, please.","plain":"A circle, please."},{"w":"pink_circle","line":"A pink circle, please.","plain":"A circle, please."},{"w":"purple_circle","line":"A purple circle, please.","plain":"A circle, please."},{"w":"red_triangle","line":"A red triangle, please.","plain":"A triangle, please."},{"w":"blue_triangle","line":"A blue triangle, please.","plain":"A triangle, please."},{"w":"yellow_triangle","line":"A yellow triangle, please.","plain":"A triangle, please."},{"w":"green_triangle","line":"A green triangle, please.","plain":"A triangle, please."},{"w":"pink_triangle","line":"A pink triangle, please.","plain":"A triangle, please."},{"w":"purple_triangle","line":"A purple triangle, please.","plain":"A triangle, please."},{"w":"red_square","line":"A red square, please.","plain":"A square, please."},{"w":"blue_square","line":"A blue square, please.","plain":"A square, please."},{"w":"yellow_square","line":"A yellow square, please.","plain":"A square, please."},{"w":"green_square","line":"A green square, please.","plain":"A square, please."},{"w":"pink_square","line":"A pink square, please.","plain":"A square, please."},{"w":"purple_square","line":"A purple square, please.","plain":"A square, please."},{"w":"red_rectangle","line":"A red rectangle, please.","plain":"A rectangle, please."},{"w":"blue_rectangle","line":"A blue rectangle, please.","plain":"A rectangle, please."},{"w":"yellow_rectangle","line":"A yellow rectangle, please.","plain":"A rectangle, please."},{"w":"green_rectangle","line":"A green rectangle, please.","plain":"A rectangle, please."},{"w":"pink_rectangle","line":"A pink rectangle, please.","plain":"A rectangle, please."},{"w":"purple_rectangle","line":"A purple rectangle, please.","plain":"A rectangle, please."},{"w":"red_heart","line":"A red heart, please.","plain":"A heart, please."},{"w":"blue_heart","line":"A blue heart, please.","plain":"A heart, please."},{"w":"yellow_heart","line":"A yellow heart, please.","plain":"A heart, please."},{"w":"green_heart","line":"A green heart, please.","plain":"A heart, please."},{"w":"pink_heart","line":"A pink heart, please.","plain":"A heart, please."},{"w":"purple_heart","line":"A purple heart, please.","plain":"A heart, please."},{"w":"red_star","line":"A red star, please.","plain":"A star, please."},{"w":"blue_star","line":"A blue star, please.","plain":"A star, please."},{"w":"yellow_star","line":"A yellow star, please.","plain":"A star, please."},{"w":"green_star","line":"A green star, please.","plain":"A star, please."},{"w":"pink_star","line":"A pink star, please.","plain":"A star, please."},{"w":"purple_star","line":"A purple star, please.","plain":"A star, please."},{"w":"red_diamond","line":"A red diamond, please.","plain":"A diamond, please."},{"w":"blue_diamond","line":"A blue diamond, please.","plain":"A diamond, please."},{"w":"yellow_diamond","line":"A yellow diamond, please.","plain":"A diamond, please."},{"w":"green_diamond","line":"A green diamond, please.","plain":"A diamond, please."},{"w":"pink_diamond","line":"A pink diamond, please.","plain":"A diamond, please."},{"w":"purple_diamond","line":"A purple diamond, please.","plain":"A diamond, please."}]}],"kid":{"q":"What do you want?","opts":[{"w":"red_circle","t":"A red circle, please."},{"w":"blue_circle","t":"A blue circle, please."},{"w":"yellow_circle","t":"A yellow circle, please."},{"w":"green_circle","t":"A green circle, please."},{"w":"pink_circle","t":"A pink circle, please."},{"w":"purple_circle","t":"A purple circle, please."},{"w":"red_triangle","t":"A red triangle, please."},{"w":"blue_triangle","t":"A blue triangle, please."},{"w":"yellow_triangle","t":"A yellow triangle, please."},{"w":"green_triangle","t":"A green triangle, please."},{"w":"pink_triangle","t":"A pink triangle, please."},{"w":"purple_triangle","t":"A purple triangle, please."},{"w":"red_square","t":"A red square, please."},{"w":"blue_square","t":"A blue square, please."},{"w":"yellow_square","t":"A yellow square, please."},{"w":"green_square","t":"A green square, please."},{"w":"pink_square","t":"A pink square, please."},{"w":"purple_square","t":"A purple square, please."},{"w":"red_rectangle","t":"A red rectangle, please."},{"w":"blue_rectangle","t":"A blue rectangle, please."},{"w":"yellow_rectangle","t":"A yellow rectangle, please."},{"w":"green_rectangle","t":"A green rectangle, please."},{"w":"pink_rectangle","t":"A pink rectangle, please."},{"w":"purple_rectangle","t":"A purple rectangle, please."},{"w":"red_heart","t":"A red heart, please."},{"w":"blue_heart","t":"A blue heart, please."},{"w":"yellow_heart","t":"A yellow heart, please."},{"w":"green_heart","t":"A green heart, please."},{"w":"pink_heart","t":"A pink heart, please."},{"w":"purple_heart","t":"A purple heart, please."},{"w":"red_star","t":"A red star, please."},{"w":"blue_star","t":"A blue star, please."},{"w":"yellow_star","t":"A yellow star, please."},{"w":"green_star","t":"A green star, please."},{"w":"pink_star","t":"A pink star, please."},{"w":"purple_star","t":"A purple star, please."},{"w":"red_diamond","t":"A red diamond, please."},{"w":"blue_diamond","t":"A blue diamond, please."},{"w":"yellow_diamond","t":"A yellow diamond, please."},{"w":"green_diamond","t":"A green diamond, please."},{"w":"pink_diamond","t":"A pink diamond, please."},{"w":"purple_diamond","t":"A purple diamond, please."}]}},{"k":"what","ug":[2,3],"name":"なんだろう？","icon":"robot","words":["car","bus","bike","train","airplane","boat","house","tree","flower","umbrella","clock","cup","book","bag","robot"],"courses":["words","game","talk"],"hosts":["mia","leo"],"talk":[{"type":"ask","q":"What's this?","zoom":true,"items":[{"w":"car","line":"It's a car."},{"w":"bus","line":"It's a bus."},{"w":"bike","line":"It's a bike."},{"w":"train","line":"It's a train."},{"w":"airplane","line":"It's an airplane."},{"w":"boat","line":"It's a boat."},{"w":"house","line":"It's a house."},{"w":"tree","line":"It's a tree."},{"w":"flower","line":"It's a flower."},{"w":"umbrella","line":"It's an umbrella."},{"w":"clock","line":"It's a clock."},{"w":"cup","line":"It's a cup."},{"w":"book","line":"It's a book."},{"w":"bag","line":"It's a bag."},{"w":"robot","line":"It's a robot."}]}],"kid":{"q":"What's this?","zoom":true,"opts":[{"w":"car","t":"It's a car."},{"w":"bus","t":"It's a bus."},{"w":"bike","t":"It's a bike."},{"w":"train","t":"It's a train."},{"w":"airplane","t":"It's an airplane."},{"w":"boat","t":"It's a boat."},{"w":"house","t":"It's a house."},{"w":"tree","t":"It's a tree."},{"w":"flower","t":"It's a flower."},{"w":"umbrella","t":"It's an umbrella."},{"w":"clock","t":"It's a clock."},{"w":"cup","t":"It's a cup."},{"w":"book","t":"It's a book."},{"w":"bag","t":"It's a bag."},{"w":"robot","t":"It's a robot."}]}},{"k":"animal","ug":[1,2,3],"name":"どうぶつ","icon":"panda","words":["dog","cat","rabbit","bear","lion","elephant","monkey","panda","tiger","horse","cow","bird","fish","frog","pig"],"courses":["words","game","talk"],"hosts":["kate","sam"],"talk":[{"type":"ask","q":"What animal do you like?","items":[{"w":"dog","line":"I like dogs."},{"w":"cat","line":"I like cats."},{"w":"rabbit","line":"I like rabbits."},{"w":"bear","line":"I like bears."},{"w":"lion","line":"I like lions."},{"w":"elephant","line":"I like elephants."},{"w":"monkey","line":"I like monkeys."},{"w":"panda","line":"I like pandas."},{"w":"tiger","line":"I like tigers."},{"w":"horse","line":"I like horses."},{"w":"cow","line":"I like cows."},{"w":"bird","line":"I like birds."},{"w":"fish","line":"I like fish."},{"w":"frog","line":"I like frogs."},{"w":"pig","line":"I like pigs."}]},{"type":"yn","items":[{"w":"dog","q":"Do you like dogs?"},{"w":"cat","q":"Do you like cats?"},{"w":"rabbit","q":"Do you like rabbits?"},{"w":"bear","q":"Do you like bears?"},{"w":"lion","q":"Do you like lions?"},{"w":"elephant","q":"Do you like elephants?"},{"w":"monkey","q":"Do you like monkeys?"},{"w":"panda","q":"Do you like pandas?"},{"w":"tiger","q":"Do you like tigers?"},{"w":"horse","q":"Do you like horses?"},{"w":"cow","q":"Do you like cows?"},{"w":"bird","q":"Do you like birds?"},{"w":"fish","q":"Do you like fish?"},{"w":"frog","q":"Do you like frogs?"},{"w":"pig","q":"Do you like pigs?"}]}],"kid":{"q":"What animal do you like?","opts":[{"w":"dog","t":"I like dogs."},{"w":"cat","t":"I like cats."},{"w":"rabbit","t":"I like rabbits."},{"w":"bear","t":"I like bears."},{"w":"lion","t":"I like lions."},{"w":"elephant","t":"I like elephants."},{"w":"monkey","t":"I like monkeys."},{"w":"panda","t":"I like pandas."},{"w":"tiger","t":"I like tigers."},{"w":"horse","t":"I like horses."},{"w":"cow","t":"I like cows."},{"w":"bird","t":"I like birds."},{"w":"fish","t":"I like fish."},{"w":"frog","t":"I like frogs."},{"w":"pig","t":"I like pigs."}]}},{"k":"world","ug":[4],"name":"せかいの あいさつ","icon":null,"words":["cty_mia","cty_leo","cty_sam","cty_nadia","cty_ravi","cty_kate"],"courses":["words","talk"],"hosts":["mia","leo","sam","nadia","ravi","kate"],"talk":[{"type":"tell","items":[{"w":"cty_mia","line":"Bonjour! I'm from Canada."},{"w":"cty_leo","line":"Olá! I'm from Brazil."},{"w":"cty_sam","line":"G'day! I'm from Australia."},{"w":"cty_nadia","line":"Marhaba! I'm from Egypt."},{"w":"cty_ravi","line":"Namaste! I'm from India."},{"w":"cty_kate","line":"Hi! I'm from the U.S.."}],"own":true}],"kid":null},{"k":"weather","ug":[2,4],"name":"てんきと あそび","icon":"sunny","words":["sunny","rainy","cloudy","snowy","hot","cold","play_tag","jump_rope","play_cards","make_a_snowman"],"courses":["words","game","talk"],"hosts":["nadia","ravi"],"talk":[{"type":"ask","q":"How's the weather?","items":[{"w":"sunny","line":"It's sunny."},{"w":"rainy","line":"It's rainy."},{"w":"cloudy","line":"It's cloudy."},{"w":"snowy","line":"It's snowy."},{"w":"hot","line":"It's hot."},{"w":"cold","line":"It's cold."}]},{"type":"tell","items":[{"w":"play_tag","line":"Let's play tag!"},{"w":"jump_rope","line":"Let's jump rope!"},{"w":"play_cards","line":"Let's play cards!"},{"w":"make_a_snowman","line":"Let's make a snowman!"},{"w":"dodgeball","line":"Let's play dodgeball!"},{"w":"soccer","line":"Let's play soccer!"},{"w":"swimming","line":"Let's swim!"}],"reply":["Yes, let's!","OK!"]}],"kid":{"q":"How's the weather?","showPic":true,"opts":[{"w":"sunny","t":"It's sunny."},{"w":"rainy","t":"It's rainy."},{"w":"cloudy","t":"It's cloudy."},{"w":"snowy","t":"It's snowy."},{"w":"hot","t":"It's hot."},{"w":"cold","t":"It's cold."}]}},{"k":"day","ug":[4],"name":"ようび","icon":null,"words":["day_sunday","day_monday","day_tuesday","day_wednesday","day_thursday","day_friday","day_saturday"],"courses":["words","game","talk"],"hosts":["mia","sam"],"talk":[{"type":"ask","q":"What day is it?","items":[{"w":"day_sunday","line":"It's Sunday."},{"w":"day_monday","line":"It's Monday."},{"w":"day_tuesday","line":"It's Tuesday."},{"w":"day_wednesday","line":"It's Wednesday."},{"w":"day_thursday","line":"It's Thursday."},{"w":"day_friday","line":"It's Friday."},{"w":"day_saturday","line":"It's Saturday."}]}],"kid":{"q":"What day is it today?","today":true,"opts":[{"w":"day_sunday","t":"It's Sunday."},{"w":"day_monday","t":"It's Monday."},{"w":"day_tuesday","t":"It's Tuesday."},{"w":"day_wednesday","t":"It's Wednesday."},{"w":"day_thursday","t":"It's Thursday."},{"w":"day_friday","t":"It's Friday."},{"w":"day_saturday","t":"It's Saturday."}]}},{"k":"time","ug":[4],"name":"じこく","icon":null,"words":["clk_6_00","clk_6_30","clk_7_00","clk_7_30","clk_8_00","clk_8_30","clk_9_00","clk_9_30","clk_10_00","clk_10_30","clk_11_00","clk_11_30","clk_12_00","clk_12_30","clk_1_00","clk_1_30","clk_2_00","clk_2_30","clk_3_00","clk_3_30","clk_4_00","clk_4_30","clk_5_00","clk_5_30","tm_wake_up","tm_eat_breakfast","tm_study","tm_eat_lunch","tm_snack","tm_do_homework","tm_watch_tv","tm_play_games","tm_take_bath","tm_eat_dinner","tm_go_to_bed"],"courses":["words","game","talk"],"hosts":["leo","kate"],"talk":[{"type":"ask","q":"What time is it?","items":[{"w":"clk_6_00","line":"It's six o'clock."},{"w":"clk_6_30","line":"It's six thirty."},{"w":"clk_7_00","line":"It's seven o'clock."},{"w":"clk_7_30","line":"It's seven thirty."},{"w":"clk_8_00","line":"It's eight o'clock."},{"w":"clk_8_30","line":"It's eight thirty."},{"w":"clk_9_00","line":"It's nine o'clock."},{"w":"clk_9_30","line":"It's nine thirty."},{"w":"clk_10_00","line":"It's ten o'clock."},{"w":"clk_10_30","line":"It's ten thirty."},{"w":"clk_11_00","line":"It's eleven o'clock."},{"w":"clk_11_30","line":"It's eleven thirty."},{"w":"clk_12_00","line":"It's twelve o'clock."},{"w":"clk_12_30","line":"It's twelve thirty."},{"w":"clk_1_00","line":"It's one o'clock."},{"w":"clk_1_30","line":"It's one thirty."},{"w":"clk_2_00","line":"It's two o'clock."},{"w":"clk_2_30","line":"It's two thirty."},{"w":"clk_3_00","line":"It's three o'clock."},{"w":"clk_3_30","line":"It's three thirty."},{"w":"clk_4_00","line":"It's four o'clock."},{"w":"clk_4_30","line":"It's four thirty."},{"w":"clk_5_00","line":"It's five o'clock."},{"w":"clk_5_30","line":"It's five thirty."}]},{"type":"tell","items":[{"w":"tm_wake_up","line":"It's wake-up time."},{"w":"tm_eat_breakfast","line":"It's breakfast time."},{"w":"tm_study","line":"It's study time."},{"w":"tm_eat_lunch","line":"It's lunch time."},{"w":"tm_snack","line":"It's snack time."},{"w":"tm_do_homework","line":"It's homework time."},{"w":"tm_watch_tv","line":"It's TV time."},{"w":"tm_play_games","line":"It's game time."},{"w":"tm_take_bath","line":"It's bath time."},{"w":"tm_eat_dinner","line":"It's dinner time."},{"w":"tm_go_to_bed","line":"It's bed time."}]}],"kid":{"q":"What time is it?","showPic":true,"opts":[{"w":"clk_6_00","t":"It's six o'clock."},{"w":"clk_6_30","t":"It's six thirty."},{"w":"clk_7_00","t":"It's seven o'clock."},{"w":"clk_7_30","t":"It's seven thirty."},{"w":"clk_8_00","t":"It's eight o'clock."},{"w":"clk_8_30","t":"It's eight thirty."},{"w":"clk_9_00","t":"It's nine o'clock."},{"w":"clk_9_30","t":"It's nine thirty."},{"w":"clk_10_00","t":"It's ten o'clock."},{"w":"clk_10_30","t":"It's ten thirty."},{"w":"clk_11_00","t":"It's eleven o'clock."},{"w":"clk_11_30","t":"It's eleven thirty."},{"w":"clk_12_00","t":"It's twelve o'clock."},{"w":"clk_12_30","t":"It's twelve thirty."},{"w":"clk_1_00","t":"It's one o'clock."},{"w":"clk_1_30","t":"It's one thirty."},{"w":"clk_2_00","t":"It's two o'clock."},{"w":"clk_2_30","t":"It's two thirty."},{"w":"clk_3_00","t":"It's three o'clock."},{"w":"clk_3_30","t":"It's three thirty."},{"w":"clk_4_00","t":"It's four o'clock."},{"w":"clk_4_30","t":"It's four thirty."},{"w":"clk_5_00","t":"It's five o'clock."},{"w":"clk_5_30","t":"It's five thirty."}]}},{"k":"have","ug":[4],"name":"もちもの","icon":"scissors","words":["pen","eraser","ruler","crayon","marker","scissors","glue_stick","stapler","notebook","pencil_case","pencil_sharpener","magnet","pencil","book","bag"],"courses":["words","game","talk"],"hosts":["ravi","mia"],"talk":[{"type":"yn","items":[{"w":"pen","q":"Do you have a pen?"},{"w":"eraser","q":"Do you have an eraser?"},{"w":"ruler","q":"Do you have a ruler?"},{"w":"crayon","q":"Do you have a crayon?"},{"w":"marker","q":"Do you have a marker?"},{"w":"scissors","q":"Do you have scissors?"},{"w":"glue_stick","q":"Do you have a glue stick?"},{"w":"stapler","q":"Do you have a stapler?"},{"w":"notebook","q":"Do you have a notebook?"},{"w":"pencil_case","q":"Do you have a pencil case?"},{"w":"pencil_sharpener","q":"Do you have a pencil sharpener?"},{"w":"magnet","q":"Do you have a magnet?"},{"w":"pencil","q":"Do you have a pencil?"},{"w":"book","q":"Do you have a book?"},{"w":"bag","q":"Do you have a bag?"}],"yes":"Yes, I do.","no":"No, I don't."},{"type":"ask","q":"What do you have?","items":[{"w":"pen","line":"I have a pen."},{"w":"eraser","line":"I have an eraser."},{"w":"ruler","line":"I have a ruler."},{"w":"crayon","line":"I have a crayon."},{"w":"marker","line":"I have a marker."},{"w":"scissors","line":"I have scissors."},{"w":"glue_stick","line":"I have a glue stick."},{"w":"stapler","line":"I have a stapler."},{"w":"notebook","line":"I have a notebook."},{"w":"pencil_case","line":"I have a pencil case."},{"w":"pencil_sharpener","line":"I have a pencil sharpener."},{"w":"magnet","line":"I have a magnet."},{"w":"pencil","line":"I have a pencil."},{"w":"book","line":"I have a book."},{"w":"bag","line":"I have a bag."}]}],"kid":{"q":"What do you have?","opts":[{"w":"pen","t":"I have a pen."},{"w":"eraser","t":"I have an eraser."},{"w":"ruler","t":"I have a ruler."},{"w":"crayon","t":"I have a crayon."},{"w":"marker","t":"I have a marker."},{"w":"scissors","t":"I have scissors."},{"w":"glue_stick","t":"I have a glue stick."},{"w":"stapler","t":"I have a stapler."},{"w":"notebook","t":"I have a notebook."},{"w":"pencil_case","t":"I have a pencil case."},{"w":"pencil_sharpener","t":"I have a pencil sharpener."},{"w":"magnet","t":"I have a magnet."},{"w":"pencil","t":"I have a pencil."},{"w":"book","t":"I have a book."},{"w":"bag","t":"I have a bag."}]}},{"k":"abc2","ug":[4],"name":"アルファベット（こもじ）","icon":null,"words":[],"courses":["words","game"],"hosts":[],"talk":[],"kid":null},{"k":"food","ug":[4],"name":"やさい・くだもの","icon":"strawberry","words":["apple","banana","cherry","grapes","kiwi","lemon","melon","orange_f","peach","pineapple","strawberry","tomato","potato","onion","carrot","cabbage","cucumber","corn","green_pepper","mushroom"],"courses":["words","game","talk"],"hosts":["sam","kate"],"talk":[{"type":"ask","q":"What do you want?","items":[{"w":"apple","line":"An apple, please."},{"w":"banana","line":"A banana, please."},{"w":"cherry","line":"Cherries, please."},{"w":"grapes","line":"Grapes, please."},{"w":"kiwi","line":"A kiwi fruit, please."},{"w":"lemon","line":"A lemon, please."},{"w":"melon","line":"A melon, please."},{"w":"orange_f","line":"An orange, please."},{"w":"peach","line":"A peach, please."},{"w":"pineapple","line":"A pineapple, please."},{"w":"strawberry","line":"A strawberry, please."},{"w":"tomato","line":"A tomato, please."},{"w":"potato","line":"A potato, please."},{"w":"onion","line":"An onion, please."},{"w":"carrot","line":"A carrot, please."},{"w":"cabbage","line":"A cabbage, please."},{"w":"cucumber","line":"A cucumber, please."},{"w":"corn","line":"Corn, please."},{"w":"green_pepper","line":"A green pepper, please."},{"w":"mushroom","line":"A mushroom, please."}]}],"kid":{"q":"What do you want?","opts":[{"w":"apple","t":"An apple, please."},{"w":"banana","t":"A banana, please."},{"w":"cherry","t":"Cherries, please."},{"w":"grapes","t":"Grapes, please."},{"w":"kiwi","t":"A kiwi fruit, please."},{"w":"lemon","t":"A lemon, please."},{"w":"melon","t":"A melon, please."},{"w":"orange_f","t":"An orange, please."},{"w":"peach","t":"A peach, please."},{"w":"pineapple","t":"A pineapple, please."},{"w":"strawberry","t":"A strawberry, please."},{"w":"tomato","t":"A tomato, please."},{"w":"potato","t":"A potato, please."},{"w":"onion","t":"An onion, please."},{"w":"carrot","t":"A carrot, please."},{"w":"cabbage","t":"A cabbage, please."},{"w":"cucumber","t":"A cucumber, please."},{"w":"corn","t":"Corn, please."},{"w":"green_pepper","t":"A green pepper, please."},{"w":"mushroom","t":"A mushroom, please."}]}},{"k":"place","ug":[4],"name":"学校の ばしょ","icon":"library","words":["classroom","music_room","science_room","library","gym","playground","nurses_office","cooking_room","computer_room","teachers_office","entrance","arts_room"],"courses":["words","game","talk"],"hosts":["nadia","leo"],"talk":[{"type":"ask","q":"What's your favorite place?","items":[{"w":"classroom","line":"My favorite place is the classroom."},{"w":"music_room","line":"My favorite place is the music room."},{"w":"science_room","line":"My favorite place is the science room."},{"w":"library","line":"My favorite place is the library."},{"w":"gym","line":"My favorite place is the gym."},{"w":"playground","line":"My favorite place is the playground."},{"w":"nurses_office","line":"My favorite place is the school nurse's office."},{"w":"cooking_room","line":"My favorite place is the cooking room."},{"w":"computer_room","line":"My favorite place is the computer room."},{"w":"teachers_office","line":"My favorite place is the teachers' office."},{"w":"entrance","line":"My favorite place is the entrance."},{"w":"arts_room","line":"My favorite place is the arts and crafts room."}]}],"kid":{"q":"What's your favorite place?","opts":[{"w":"classroom","t":"My favorite place is the classroom."},{"w":"music_room","t":"My favorite place is the music room."},{"w":"science_room","t":"My favorite place is the science room."},{"w":"library","t":"My favorite place is the library."},{"w":"gym","t":"My favorite place is the gym."},{"w":"playground","t":"My favorite place is the playground."},{"w":"nurses_office","t":"My favorite place is the school nurse's office."},{"w":"cooking_room","t":"My favorite place is the cooking room."},{"w":"computer_room","t":"My favorite place is the computer room."},{"w":"teachers_office","t":"My favorite place is the teachers' office."},{"w":"entrance","t":"My favorite place is the entrance."},{"w":"arts_room","t":"My favorite place is the arts and crafts room."}]}},{"k":"myday","ug":[4],"name":"わたしの いちにち","icon":"wake_up","words":["wake_up","wash_face","brush_teeth","eat_breakfast","go_to_school","study","eat_lunch","go_home","do_homework","take_bath","eat_dinner","go_to_bed"],"courses":["words","game","talk"],"hosts":["kate","ravi"],"talk":[{"type":"tell","items":[{"w":"wake_up","line":"I wake up."},{"w":"wash_face","line":"I wash my face."},{"w":"brush_teeth","line":"I brush my teeth."},{"w":"eat_breakfast","line":"I eat breakfast."},{"w":"go_to_school","line":"I go to school."},{"w":"study","line":"I study."},{"w":"eat_lunch","line":"I eat lunch."},{"w":"go_home","line":"I go home."},{"w":"do_homework","line":"I do my homework."},{"w":"take_bath","line":"I take a bath."},{"w":"eat_dinner","line":"I eat dinner."},{"w":"go_to_bed","line":"I go to bed."}],"order":true}],"kid":null}],"phon":{"sound2":[["c","cat"],["k","kite"],["e","egg"],["h","hat"],["r","rabbit"],["m","map"],["d","dog"],["g","goat"],["o","octopus"],["u","umbrella"],["l","lion"],["f","fish"],["b","bus"]],"sound3":[["j","juice"],["z","zebra"],["w","web"],["v","violin"],["y","yo_yo"],["x","box"],["q","queen"]],"blend":["cat","hat","map","cap","fan","mat","pen","hen","bed","web","pig","wig","dog","pot","box","fox","sun","cup","bus","bug","hut","mug","rug"]},"hosts":{"like":["leo","ravi"],"want":["sam","nadia"],"what":["mia","leo"],"animal":["kate","sam"],"weather":["nadia","ravi"],"day":["mia","sam"],"time":["leo","kate"],"have":["ravi","mia"],"food":["sam","kate"],"place":["nadia","leo"],"myday":["kate","ravi"],"world":["mia","leo","sam","nadia","ravi","kate"]}};
 
 (()=>{
 'use strict';
-const APP_VERSION='0.3.4',APP_ID='eigo-island';
+const APP_VERSION='0.4.0',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -455,7 +475,7 @@ function addW(id,en,img,extra){W[id]={id,en,img:img?`assets/w_${img}.webp?v=${AP
 const NUM_EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
 for(let n=1;n<=20;n++)addW('n'+n,NUM_EN[n],null,{g:'num',num:n});
 [['apple','apples'],['ball','balls'],['pencil','pencils'],['sun'],['tent'],['pig'],['igloo'],['nest']].forEach(([i,pl])=>addW(i,i,i,{g:'obj',pl}));
-const wordSay=id=>({key:'w_'+id,text:W[id].en});
+const wordSay=id=>{const w=W[id];if(w.say)return w.say;if(w.sayWho)return {key:`c_${w.sayWho}_native`,text:w.en,who:w.sayWho};return {key:'w_'+id,text:w.en};};
 
 const TOPICS={
   greet:{name:'あいさつ',icon:'hello',words:()=>['hello','goodbye','good_morning','good_afternoon','good_night']},
@@ -464,20 +484,77 @@ const TOPICS={
   color:{name:'いろ',icon:'red',words:()=>['red','blue','yellow','green','pink','orange','purple','white','black','brown','light_blue','gray']},
 };
 let GRADE=1;
-/* 1年は 1年の 単元、2年は 2年の 単元、3〜6年は 3年の 単元（版0.1：4〜6年の 単元は じゅんびちゅう） */
-const ugOf=g=>g<=1?1:g===2?2:3;
-function units(ug){ug=ug||ugOf(GRADE);return ['greet','feel','num','color'].map(k=>({id:`eigo.g${ug}.T.${k}`,k,ug,name:TOPICS[k].name,icon:TOPICS[k].icon,words:TOPICS[k].words(ug)}));}
+/* がくねんの まとまり：1年→1、2年→2、3年→3、4〜6年→4（5・6年の 単元は じゅんびちゅう。4年と 3年の 単元を つかう） */
+/* 版0.2 の 単元は、先生の ためし（?beta）の ときだけ 出す。絵と 音声が そろったら BETA を はずす */
+const BETA=new URLSearchParams(location.search).has('beta');
+const ugOf=g=>g<=1?1:g===2?2:(g===3||!BETA)?3:4;
+let VIEW_UG=0; /* 4年いじょうで「3年の たんげん」を みて いる とき 3 */
+const viewUg=()=>VIEW_UG||ugOf(GRADE);
+/* ---- 版0.2 の ことば（data2.js）。絵が まだ ない ことばは 文字の カード ---- */
+const SHAPE_COL={red:'#ef6b6b',blue:'#5b8def',yellow:'#f5cf3a',green:'#6cc070',pink:'#f59bc5',purple:'#a77bd8'};
+for(const [id,w] of Object.entries(EIGO2.words)){if(W[id])continue;
+  const img=w.img===''?null:String(w.img).startsWith('@face:')?`assets/c_${w.img.slice(6)}_smile.webp`:`assets/w_${w.img}.webp?v=${APP_VERSION}`;
+  W[id]={id,en:w.en,img,label:w.label,tint:w.tint,clock:w.clock,sayWho:w.sayWho,base:w.tint?w.img:null};
+  if(w.clock)W[id].img=clockSvg(...w.clock);}
+'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L=>{W['ltr_'+L]={id:'ltr_'+L,en:L,img:null,label:L,say:{key:'l_'+L.toLowerCase(),text:L+'.'},g:'abc'};
+  const l=L.toLowerCase();W['ltr_'+l]={id:'ltr_'+l,en:l,img:null,label:l,say:{key:'l_'+l,text:L+'.'},g:'abc2',lower:true};});
+const U2={};for(const u of EIGO2.units){U2[u.k]=u;for(const id of u.words)if(W[id]&&!W[id].g)W[id].g=u.k;}
+W.pencil.g='have';W.apple.g='food';W.pig.g='animal';
+U2.abc.words='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>'ltr_'+L);U2.abc2.words='abcdefghijklmnopqrstuvwxyz'.split('').map(l=>'ltr_'+l);
+/** とけいの 絵（SVG）。数字は かかない（3年までの きまりと おなじ：絵の 中に 文字を 入れない） */
+function clockSvg(hr,mi){const a=(hr%12+mi/60)*30,b=mi*6,hand=(deg,len,w,c)=>{const r=deg*Math.PI/180;return `<line x1="50" y1="50" x2="${(50+len*Math.sin(r)).toFixed(1)}" y2="${(50-len*Math.cos(r)).toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;};
+  let ticks='';for(let i=0;i<12;i++){const r=i*30*Math.PI/180,o=i%3?36:33;ticks+=`<line x1="${(50+o*Math.sin(r)).toFixed(1)}" y1="${(50-o*Math.cos(r)).toFixed(1)}" x2="${(50+40*Math.sin(r)).toFixed(1)}" y2="${(50-40*Math.cos(r)).toFixed(1)}" stroke="#8a7a60" stroke-width="${i%3?2:3.5}" stroke-linecap="round"/>`;}
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="52" r="45" fill="#e3d6bb"/><circle cx="50" cy="50" r="45" fill="#fffdf6" stroke="#f2b844" stroke-width="5"/>${ticks}${hand(a,23,6,'#4a3f30')}${hand(b,34,4,'#e0705a')}<circle cx="50" cy="50" r="4" fill="#4a3f30"/></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);}
+/* かたち：白い ねんどの 絵に 色を のせる。絵が まだ ない ときは 図形で */
+const SHAPE_PATH={circle:'<circle cx="50" cy="50" r="36"/>',triangle:'<path d="M50 12 L90 84 H10 Z"/>',square:'<rect x="16" y="16" width="68" height="68" rx="4"/>',
+  rectangle:'<rect x="6" y="30" width="88" height="44" rx="4"/>',heart:'<path d="M50 86 C20 64 8 48 8 32 C8 18 20 10 31 10 C40 10 46 16 50 23 C54 16 60 10 69 10 C80 10 92 18 92 32 C92 48 80 64 50 86 Z"/>',
+  star:'<path d="M50 8 L61 38 H93 L67 57 L77 89 L50 70 L23 89 L33 57 L7 38 H39 Z"/>',diamond:'<path d="M50 6 L84 50 L50 94 L16 50 Z"/>'};
+function shapeSvg(sh,col){return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="${col}" stroke="rgba(0,0,0,.12)" stroke-width="2">${SHAPE_PATH[sh]}</g></svg>`);}
+async function tintShapes(){const imgOk=s=>IMGS.has('w_'+s);
+  const PLAIN='#7cc7c0'; /* 色を まなばない ときの かたちは、みんな おなじ 色 */
+  for(const sh of Object.keys(SHAPE_PATH)){W[sh].tint2=PLAIN;W[sh].base2=sh;}
+  for(const w of Object.values(W)){if(!w.tint&&!w.tint2)continue;const base=w.base||w.base2,col=w.tint?SHAPE_COL[w.tint]:w.tint2;
+    if(!imgOk(base)){w.img=shapeSvg(base,col);continue;}
+    try{const im=new Image();im.src=`assets/w_${base}.webp?v=${APP_VERSION}`;await im.decode();const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+      x.fillStyle=col;x.fillRect(0,0,256,256);x.globalCompositeOperation='multiply';x.drawImage(im,0,0,256,256);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0,256,256);
+      w.img=c.toDataURL('image/png');}catch(e){w.img=shapeSvg(base,col);}}}
+/* 絵の 一覧（assets/list.json）。ない 絵は 文字の カードに する */
+let IMGS=new Set();
+async function loadImgList(){try{const r=await fetch('assets/list.json?v='+APP_VERSION);if(r.ok)IMGS=new Set(await r.json());}catch(e){}
+  if(!IMGS.size){await tintShapes();return;}for(const w of Object.values(W)){if(w.img&&w.img.startsWith('assets/w_')){const n=w.img.slice(7).split('.')[0];if(!IMGS.has(n))w.img=null;}}
+  await tintShapes();}
+/* 単元：1・2年は 3・4年の 中身を つかう（設計書 3-4）。1年は ことばを へらす */
+const G1_TRIM={animal:['dog','cat','rabbit','bear','lion','elephant','monkey','panda']};
+const OLD_K=['greet','feel','num','color'];
+function units(ug){ug=ug||viewUg();const L=[];
+  for(const k of OLD_K)L.push({id:`eigo.g${ug}.T.${k}`,k,ug,name:TOPICS[k].name,icon:TOPICS[k].icon,words:TOPICS[k].words(ug),courses:['words','game','talk'],hosts:['mia','kate']});
+  if(ug===4)L.length=0;
+  if(!BETA)return L;
+  for(const d of EIGO2.units){if(!d.ug.includes(ug)&&!(ug===4&&false))continue;
+    let words=d.words;if(ug===1&&G1_TRIM[d.k])words=G1_TRIM[d.k];if(d.k==='abc')words=U2.abc.words;if(d.k==='abc2')words=U2.abc2.words;
+    L.push({id:`eigo.g${ug}.T.${d.k}`,k:d.k,ug,name:d.name,icon:d.icon,iconText:d.k==='abc'?'ABC':d.k==='abc2'?'abc':d.k==='day'?'Sun':d.k==='time'?'🕒':d.k==='world'?'🌏':null,words,courses:d.courses,hosts:d.hosts,def:d});}
+  return L;}
 const phonicsUnits=()=>{const g=GRADE;return [
-  {id:`eigo.g${g}.P.sound1`,k:'sound1',name:'はじめの おと',sub:'s a t p i n',icon:'sun'},
-  {id:`eigo.g${g}.P.upper`,k:'upper',name:'ABCの なまえ',sub:'A〜Z',icon:null}];};
+  {id:`eigo.g${g}.P.sound1`,k:'sound1',name:'はじめの おと 1',sub:'s a t p i n',icon:'sun',from:1},
+  {id:`eigo.g${g}.P.upper`,k:'upper',name:'ABCの なまえ',sub:'A〜Z',icon:null,iconText:'ABC',from:1},
+  {id:`eigo.g${g}.P.sound2`,k:'sound2',name:'はじめの おと 2',sub:'c k e h r m d g o u l f b',icon:'cat',from:2},
+  {id:`eigo.g${g}.P.lower`,k:'lower',name:'こもじの なまえ',sub:'a〜z',icon:null,iconText:'abc',from:3},
+  {id:`eigo.g${g}.P.sound3`,k:'sound3',name:'はじめの おと 3',sub:'j z w v y x q',icon:'zebra',from:3},
+  {id:`eigo.g${g}.P.blend`,k:'blend',name:'つなげて よむ',sub:'c-a-t → cat',icon:null,iconText:'cat',from:3}].filter(u=>g>=u.from&&(BETA||u.k==='sound1'||u.k==='upper'));};
 const nChoices=()=>GRADE<=1?3:4;
 
 /* チャレンジ ノートの タグ（設計書 7-2b） */
 const TAGS={
   'eigo.word.greet':'あいさつの ことば','eigo.word.feel':'きもちの ことば','eigo.word.num10':'かず（1〜10）','eigo.word.num20':'かず（11〜20）',
   'eigo.word.color':'いろの ことば','eigo.snd.initial':'はじめの おと','eigo.abc.upper':'おおもじの なまえ','eigo.abc.similar':'にた かたちの おおもじ',
-  'eigo.talk.feel':'How are you? の こたえ','eigo.talk.howmany':'How many? の こたえ','eigo.talk.like':'すきな ものの こたえ'};
-function wordTag(id){const w=W[id];if(w.g==='num')return w.num<=10?'eigo.word.num10':'eigo.word.num20';return 'eigo.word.'+w.g;}
+  'eigo.talk.feel':'How are you? の こたえ','eigo.talk.howmany':'How many? の こたえ','eigo.talk.like':'すきな ものの こたえ',
+  'eigo.snd.initial2':'はじめの おと（c k e h など）','eigo.snd.initial3':'はじめの おと（j z w など）','eigo.abc.lower':'こもじの なまえ','eigo.abc.lsimilar':'にた かたちの こもじ','eigo.snd.blend':'おとを つなげて よむ'};
+/* 版0.2 の 単元の タグ：ことばは eigo.w2.<単元>、やりとりは eigo.t2.<単元>（版0.1 の eigo.word.like などと かさならない ように） */
+const TAG_FROM={};
+for(const d of EIGO2.units){if(d.k==='abc'||d.k==='abc2')continue;TAGS['eigo.w2.'+d.k]=d.name+'の ことば';TAG_FROM['eigo.w2.'+d.k]=Math.min(...d.ug);
+  if(d.talk.length){TAGS['eigo.t2.'+d.k]=d.name+'の やりとり';TAG_FROM['eigo.t2.'+d.k]=Math.min(...d.ug);}}
+function wordTag(id){const w=W[id];if(EIGO2.units.some(d=>d.k===w.g)&&w.g!=='abc'&&w.g!=='abc2')return 'eigo.w2.'+w.g;if(w.g==='num')return w.num<=10?'eigo.word.num10':'eigo.word.num20';return 'eigo.word.'+w.g;}
 
 /* =========================================================
    こえ：audio/ の mp3 が あれば それを、なければ ブラウザの よみあげ
@@ -493,7 +570,7 @@ function enVoices(){const en=voices.filter(v=>/^en[-_](US|GB|AU|CA)/i.test(v.lan
   const score=v=>{const i=PREF.findIndex(p=>v.name.indexOf(p)>=0);return (i<0?50:i)+(/^en[-_]US/i.test(v.lang)?0:20);};
   return en.sort((a,b)=>score(a)-score(b));}
 /* キャラクターごとに 声を かえる（よみあげの とき）。mp3 は キャラクターの 声で つくる */
-const ROLE={narr:{pitch:1,rate:1},mia:{pitch:1.15,rate:1},kate:{pitch:0.95,rate:0.96,alt:1},kid:{pitch:1.3,rate:1.02}};
+const ROLE={narr:{pitch:1,rate:1},mia:{pitch:1.15,rate:1},kate:{pitch:0.95,rate:0.96,alt:1},kid:{pitch:1.3,rate:1.02},leo:{pitch:0.8,rate:1},sam:{pitch:0.9,rate:0.98,alt:1},nadia:{pitch:1.05,rate:0.97,alt:1},ravi:{pitch:0.85,rate:1.02}};
 function voiceFor(role){const l=enVoices();if(!l.length)return null;const r=ROLE[role]||{};return (r.alt&&l[1])?l[1]:l[0];}
 let curAudio=null,sayId=0,sayBtn=null;
 function stopSay(){sayId++;if(curAudio){try{curAudio.pause();}catch(e){}curAudio=null;}if(HAS_TTS)try{speechSynthesis.cancel();}catch(e){}markPlaying(null);}
@@ -574,7 +651,7 @@ function learn(R,tag,status,hadWrong){if(!tag)return;const r=status==='self'?'se
   Rv.update(S.mem,tag,r);}
 function markSeen(tag,key){if(!tag)return;const a=S.seen[tag]||(S.seen[tag]=[]);const i=a.indexOf(key);if(i>=0)a.splice(i,1);a.push(key);if(a.length>15)a.shift();}
 const activeNotes=()=>Object.keys(S.cnote).filter(t=>TAGS[t]&&!S.cnote[t].cleared&&tagUsable(t));
-function tagUsable(t){if(t==='eigo.word.num20')return GRADE>=2;return true;}
+function tagUsable(t){if(t==='eigo.word.num20')return GRADE>=2;if(!BETA&&(TAG_FROM[t]||/^eigo\.(snd\.initial[23]|abc\.l|snd\.blend)/.test(t)))return false;if(TAG_FROM[t])return GRADE>=TAG_FROM[t];if(t==='eigo.snd.initial2')return GRADE>=2;if(/^eigo\.(snd\.initial3|abc\.l|snd\.blend)/.test(t))return GRADE>=3;return true;}
 function notesForRecord(){const lim=Date.now()-30*864e5;
   return Object.entries(S.cnote).filter(([t,n])=>TAGS[t]&&(!n.cleared||(n.clearedTs||0)>=lim)).sort((a,b)=>(b[1].ts||0)-(a[1].ts||0)).slice(0,50)
     .map(([t,n])=>({tag:t.slice(0,60),label:TAGS[t].slice(0,40),since:n.since,cleared:!!n.cleared}));}
@@ -689,7 +766,7 @@ function closePanel(){$('#panel').classList.remove('on');busy=false;stopSay();if
 $('#panel').addEventListener('pointerdown',e=>{if(e.target.id==='panel')closePanel();});
 async function isOpen(id){try{return await Island.isUnitOpen(id);}catch(e){return true;}}
 const lockedMsg=()=>toast('せんせいが まだ ひらいて いないよ');
-const gradeNote=()=>GRADE>=4?'いまは 3ねんの ないようで れんしゅう できるよ（4〜6ねんの ものは じゅんびちゅう）':null;
+const gradeNote=()=>!BETA&&GRADE>=4?'いまは 3ねんの ないようで れんしゅう できるよ（4〜6ねんの ものは じゅんびちゅう）':GRADE>=5?'5・6ねんの ないようは じゅんびちゅう。いまは 4ねんと 3ねんの ないようで れんしゅう できるよ':null;
 /* エリアの ぬし（村の 子ども）：ばしょの あんない と、もんだいの ヒント・せいかいを はなす */
 const HOST={annai:'sam',mori:'leo',mura:'mia',hamabe:'nadia',stadium:'ravi'};
 const NAME={sam:'Sam',leo:'Leo',mia:'Mia',nadia:'Nadia',ravi:'Ravi',kate:'Kate'};
@@ -714,33 +791,67 @@ function panelAnnai(){const pl=reviewPlan(),nn=pl.notes.length,nd=pl.due.length;
   sheetPanel('annai','あんないじょ',nn||nd?'わすれそうな ことを いっしょに ふくしゅう しよう！':'こまった ときは ここに きてね。あそびかたも みられるよ。','smile',(main,aside)=>{
     const list=h('div',{class:'ulist'});main.append(list);
     list.append(ucard({iconText:'📖',name:'あそびかた',ds:'しまの あるきかた・こたえかた',acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();openHowto();}},'みる')]}),
+      ucard({iconText:'🗺',name:'えいごの ちず',ds:'どこまで すすんだか・6年間の つながり',acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();openEigoMap();}},'ひらく')]}),
       ucard({iconText:'📒',name:'ノートと ふくしゅう',ds:`ノート ${nn}こ・きょうの ふくしゅう ${nd}こ`,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();noteSession(5,null);}},(nn||nd)?'れんしゅう':'チャレンジ')]}));
     if(!Island.connected)list.append(ucard({iconText:'⚙',name:'せってい',ds:'がくねん・しゅじんこう',acts:[h('button',{class:'btn sub2',type:'button',onclick:()=>panelSettings()},'ひらく')]}));
     const tags=[...new Set([...pl.notes,...pl.due])];
     if(tags.length)aside.append(h('div',{class:'nbox'},h('h3',null,'📒 ノートと 🔁 ふくしゅう'),tags.map(t=>h('div',null,(pl.notes.includes(t)?'📒 ':'🔁 ')+TAGS[t]+'　',h('span',{class:'small'},Rv.whenText(S.mem[t])||'')))));});}
+/* ---------- えいごの ちず（共通部品 learn-map 0.2.0。共通仕様 14-8）：みちのり と 6年間の ちず ---------- */
+function learnMapData(){const path=[],cells=[],P={};
+  const add=(g,id,name,area)=>{P[g]=(P[g]||0)+1;path.push({id,name,area,grade:g,order:P[g]});};
+  const unitsOfGrade=g=>units(ugOf(g));
+  for(let g=1;g<=6;g++){const us=unitsOfGrade(g);
+    us.forEach(u=>add(g,u.id+'#words',u.name,'mori'));
+    us.filter(u=>u.courses.includes('talk')).forEach(u=>add(g,u.id+'#talk',u.name,'mura'));
+    const sv=GRADE;GRADE=g;const ph=phonicsUnits();GRADE=sv;ph.forEach(u=>add(g,u.id,u.name,'hamabe'));}
+  const ids=(g,f)=>path.filter(x=>x.grade===g&&f(x)).map(x=>x.id);
+  for(let g=1;g<=6;g++){
+    if(g<=2){cells.push({strand:'nare',grade:g,units:ids(g,x=>x.area!=='hamabe')});}
+    else{cells.push({strand:'kiku',grade:g,units:ids(g,x=>x.area==='mori')});cells.push({strand:'yari',grade:g,units:ids(g,x=>x.area==='mura')});
+      cells.push({strand:'happyo',grade:g,ready:false});}
+    cells.push({strand:'moji',grade:g,units:ids(g,x=>x.area==='hamabe')});
+    if(g>=5){cells.push({strand:'yomu',grade:g,ready:false});cells.push({strand:'kaku',grade:g,ready:false});}}
+  return {subject:'eigo',title:'えいごの ちず',
+    areas:[{id:'mori',name:'ことばの もり',color:'#6fb06d'},{id:'mura',name:'ともだちの むら',color:'#ee8a52'},{id:'hamabe',name:'はまべ',color:'#4fb8cf'}],
+    path,
+    strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
+      {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'}],
+    cells};}
+async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.2.0',location.href).href);}catch(e){}
+  if(!mod||!mod.openLearnMap)return toast('ちずを ひらけなかったよ。インターネットに つながって いるか たしかめてね');
+  const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};
+  busy=true;mod.openLearnMap(learnMapData(),prog,{grade:GRADE,ac:'#b99a62',acd:'#8f7340',acl:'#f4ecd9',
+    onClose:()=>{busy=false;},
+    onUnit:id=>{busy=false;if(!startCourse(id,null))toast('この たんげんは まだ ひらけないよ');}});}
 function updGradePill(){const b=$('#gradePill');if(Island.connected){b.hidden=true;return;}b.hidden=false;$('#gpN').textContent=GRADE;}
 $('#gradePill').addEventListener('click',()=>{if(busy)return;panelSettings();});
 function panelSettings(){sheetPanel('annai','せってい','がくねんと しゅじんこうを えらんでね','smile',main=>{
   const gr=h('div',{class:'row'},range(1,6).map(g=>h('button',{class:'gbtn'+(g===GRADE?' sel':''),type:'button',onclick:()=>{S.soloGrade=g;GRADE=g;saveSoon();updGradePill();panelSettings();}},g)));
   const gd=h('div',{class:'row'},[['boy','おとこのこ'],['girl','おんなのこ']].map(([k,t])=>h('button',{class:'btn'+(S.gender===k?' ac':' sub2'),type:'button',onclick:async()=>{S.gender=k;saveSoon();await loadHero({gender:k});panelSettings();}},t)));
   main.append(h('p',{style:'font-size:22px'},'なんねんせい？'),gr,h('p',{style:'font-size:22px'},'しゅじんこう'),gd,h('div',{class:'row',style:'margin-top:18px'},h('button',{class:'btn ac',type:'button',onclick:closePanel},'OK')));});}
+/** 4年いじょう：「4年の たんげん」と「3年の たんげん」を きりかえる */
+function ugTabs(again){if(ugOf(GRADE)<4)return null;const cur=viewUg();
+  return h('div',{class:'row ugtabs'},[[4,'4ねんの たんげん'],[3,'3ねんの たんげん']].map(([g,t])=>h('button',{class:'btn'+(cur===g?' ac':' sub2'),type:'button','aria-pressed':cur===g,onclick:()=>{VIEW_UG=g===4?0:3;again();}},t)));}
+const uIcon=u=>u.icon&&W[u.icon]&&W[u.icon].img?{icon:W[u.icon].img}:{iconText:u.iconText||(u.icon&&W[u.icon]?wLab(W[u.icon]):'?')};
 function panelMori(){sheetPanel('mori','ことばの もり',gradeNote()||'えいごの ことばを きいて、えを えらぼう。ビンゴでも あそべるよ！','smile',async main=>{
+  const tabs=ugTabs(panelMori);if(tabs)main.append(tabs);
   const list=h('div',{class:'ulist'});main.append(list);
   for(const u of units()){const open=await isOpen(u.id);
-    list.append(ucard({icon:W[u.icon].img,name:u.name,star:starOf(u.id+'#words'),lock:!open,acts:[
-      h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();wordsSession(u);}},'👂 ことば'),
-      h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();bingoSession(u);}},'🎯 ビンゴ')]}));}});}
-function panelMura(){const who=GRADE>=3?['mia','kate']:['mia'];
+    const acts=[h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();wordsSession(u);}},u.k==='abc'||u.k==='abc2'?'👂 もじ':'👂 ことば')];
+    if(u.courses.includes('game'))acts.push(h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();bingoSession(u);}},'🎯 ビンゴ'));
+    list.append(ucard({...uIcon(u),name:u.name,star:starOf(u.id+'#words'),lock:!open,acts}));}});}
+function panelMura(){
   sheetPanel('mura','ともだちの むら',gradeNote()||'ともだちに えいごで インタビュー しよう！ こたえを メモに のこしてね。','smile',async main=>{
+  const tabs=ugTabs(panelMura);if(tabs)main.append(tabs);
   const list=h('div',{class:'ulist'});main.append(list);
-  for(const u of units()){const open=await isOpen(u.id);
-    list.append(ucard({icon:W[u.icon].img,name:u.name,ds:h('span',{class:'faces'},who.map(w=>h('img',{src:face(w),alt:NAME[w]}))),star:starOf(u.id+'#talk'),lock:!open,acts:[
+  for(const u of units().filter(x=>x.courses.includes('talk'))){const open=await isOpen(u.id);const who=u.k==='world'?u.hosts:GRADE>=3?u.hosts.slice(0,2):u.hosts.slice(0,1);
+    list.append(ucard({...uIcon(u),name:u.name,ds:h('span',{class:'faces'},who.map(w=>h('img',{src:face(w),alt:NAME[w]}))),star:starOf(u.id+'#talk'),lock:!open,acts:[
       h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();talkSession(u);}},'🏠 インタビュー')]}));}});}
 function panelHamabe(){sheetPanel('hamabe','はまべ','ABCの なまえと、えいごの おとを まなぶよ。まいにち すこしずつ！','smile',async main=>{
   const list=h('div',{class:'ulist'});main.append(list);
   for(const u of phonicsUnits()){const open=await isOpen(u.id);
-    list.append(ucard({icon:u.icon?W[u.icon].img:null,iconText:'Aa',name:u.name,ds:u.sub,star:starOf(u.id),lock:!open,acts:[
-      h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();u.k==='sound1'?sound1Session(u):upperSession(u);}},'はじめる')]}));}});}
+    list.append(ucard({...(u.icon&&W[u.icon]&&W[u.icon].img?{icon:W[u.icon].img}:{iconText:u.iconText||'Aa'}),name:u.name,ds:u.sub,star:starOf(u.id),lock:!open,acts:[
+      h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();phonicsSession(u);}},'はじめる')]}));}});}
 function panelStadium(){const b=S.best.abc1;
   sheetPanel('stadium','スタジアム','ABC 1ぷん チャレンジ！ きこえた もじを どんどん タッチしてね。','wow',main=>{
   main.append(h('div',{style:'text-align:center;padding:10px'},h('p',{style:'font-size:26px;line-height:1.7;margin:6px 0'},'きこえた もじを タッチ！',h('br'),'1ぷんで いくつ できるかな？'),
@@ -767,23 +878,29 @@ function backToMap(){busy=false;$('#res').classList.remove('on');$('#play').clas
   if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 
 /* えらぶ カード */
+const wLab=w=>w.label||w.en.replace(/\.$/,'');
 function cardEl(c){
-  if(c.kind==='img')return h('img',{src:W[c.w].img,alt:''});
+  if(c.kind==='img'){const w=W[c.w];if(c.zoom&&w.img)return h('div',{class:'card zoom'},h('img',{src:w.img,alt:'',style:`transform:scale(2.6);transform-origin:${c.zoom}`}));
+    if(w.img&&!w.label)return h('img',{src:w.img,alt:''});if(w.img)return h('div',{class:'card lab'},h('img',{src:w.img,alt:''}),h('div',{class:'t'},w.label));
+    return h('div',{class:'card word'+(w.lower?' lower':'')},h('div',{class:'dg en'},wLab(w)));}
+  if(c.kind==='snd')return h('div',{class:'card word'},h('div',{class:'dg'},'🔈'));
+  if(c.kind==='text')return h('div',{class:'card word big'},h('div',{class:'dg en'},c.t));
   if(c.kind==='num'){const n=W[c.w].num;const d=h('div',{class:'card'},h('div',{class:'dg en'},n));if(n<=10&&c.dots!==false)d.append(h('div',{class:'dots'},range(1,n).map(()=>h('i'))));return d;}
   if(c.kind==='letter')return h('div',{class:'card letter'+(c.lower?' lower':'')},h('div',{class:'dg en'},c.t));
   if(c.kind==='numobj')return h('div',{class:'card obj'},h('img',{src:W[c.w].img,alt:''}),h('div',{class:'x en'},'× '+c.n));
-  if(c.kind==='yn')return h('div',{class:'card yn'},h('img',{src:W[c.w].img,alt:'',style:'width:52%;aspect-ratio:1'}),h('div',{class:'ic'},c.yes?'⭕':'❌'),h('div',{class:'t'},c.yes?'すき':'すきじゃない'));
+  if(c.kind==='yn')return h('div',{class:'card yn'},W[c.w].img?h('img',{src:W[c.w].img,alt:'',style:'width:52%;aspect-ratio:1'}):h('div',{class:'dg en'},wLab(W[c.w])),h('div',{class:'ic'},c.yes?'⭕':'❌'),h('div',{class:'t'},c.ja||(c.yes?'すき':'すきじゃない')));
   return h('div',{class:'card'},'?');}
 /* ---------- こたえる 部品：共通の quiz-kit（14章）の choice を つかう。よめない ときは おなじ 形の 小さな 部品で ---------- */
 const SPK='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h7l10-8v28l-10-8H8z" fill="currentColor"/><path class="w" d="M31 17c2.5 2 4 4.5 4 7s-1.5 5-4 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="w" d="M36 11c4.5 3.6 7 8 7 13s-2.5 9.4-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" style="animation-delay:.15s"/></svg>';
 let KIT=null;
 const HINTS=['ゆっくり きこえるよ。よく きいてね']; // 13-1（0.4.0）：ヒントは 1つ。えらぶ 数を へらす ヒントは 当てずっぽうに なるので つかわない
 function optOf(c){
-  if(c.kind==='img')return {img:W[c.w].img,alt:''};
+  if(c.kind==='img'){const w=W[c.w];return w.img?{img:w.img,alt:'',...(w.label?{label:w.label}:{})}:{label:wLab(w)};}
+  if(c.kind==='text')return {label:c.t};
   if(c.kind==='num')return {label:String(W[c.w].num)};
   if(c.kind==='letter')return {label:c.t};
   if(c.kind==='numobj')return {img:W[c.w].img,alt:'',label:'× '+c.n};
-  if(c.kind==='yn')return {img:W[c.w].img,alt:'',label:c.yes?'⭕ すき':'❌ すきじゃない'};
+  if(c.kind==='yn'){const w=W[c.w],lab=(c.yes?'⭕ ':'❌ ')+(c.ja||(c.yes?'すき':'すきじゃない'));return w.img?{img:w.img,alt:'',label:lab}:{label:wLab(w)+'　'+lab};}
   return {label:'?'};}
 /** もんだい（島の 形）→ quiz-kit の question（kind:'choice'） */
 /* 問題番号（共通仕様 14-11）：え＋学年＋通し番号。一覧は qno.json（番号・内部の キー・ワールド）。一度 つけた 番号は 変えない */
@@ -791,7 +908,7 @@ let QNO={};
 fetch('qno.json?v='+APP_VERSION).then(r=>r.ok?r.json():[]).then(a=>{for(const [no,key] of a||[])QNO[no.slice(1).split('-')[0]+'|'+key]=no;}).catch(()=>{});
 const qnoOf=key=>key?(QNO[ugOf(GRADE)+'|'+key]||QNO['3|'+key]||QNO['1|'+key]||''):'';
 function kitQ(p,hints){return {id:p.key,no:qnoOf(p.key)||undefined,tag:p.tag||undefined,kind:'choice',options:p.choices.map(optOf),answer:p.choices.findIndex(c=>c.id===p.ans),noNumbers:true,hints:hints||HINTS};}
-function lookOf(p){const k=p.choices[0]&&p.choices[0].kind;return k==='num'||k==='letter'?(k+(p.choices[0].lower?' lower':'')):k==='yn'?'yn':'pic';}
+function lookOf(p){const k=p.choices[0]&&p.choices[0].kind;if(k==='img'&&p.choices.every(c=>!W[c.w].img))return 'letter'+(W[p.choices[0].w].lower?' lower':'')+' word';if(k==='text')return 'letter word';return k==='num'||k==='letter'?(k+(p.choices[0].lower?' lower':'')):k==='yn'?'yn':'pic';}
 function localChoice(root,q,opts){root.innerHTML='';const box=h('div',{class:'qk qk-local'+(opts.theme==='island'?' qk-island':''),'data-kind':'choice'}),wrap=h('div',{class:'qk-opts'}),notes=h('div');
   let pick=-1,locked=false,tries=0,used=0,revealed=false;const bs=[];
   q.options.forEach((o,i)=>{const b=h('button',{class:'qk-b',type:'button','data-i':i},o.img?h('img',{src:o.img,alt:o.alt||''}):null,o.label!=null?h('span',null,o.label):null);
@@ -835,7 +952,9 @@ const CONFUSE=[['hello','goodbye'],['hello','good_afternoon'],['fine','happy']];
 const confusable=(a,b)=>CONFUSE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function wordChoices(id,pool,k){const w=W[id];
   if(w.g==='num'){const max=Math.max(...pool.map(p=>W[p].num));return shuffle([w.num,...numDistract(w.num,max,k-1)]).map(n=>({id:'n'+n,kind:'num',w:'n'+n,lab:NUM_EN[n]}));}
-  const others=[];for(const p of shuffle(pool.filter(p=>p!==id))){if(others.length>=k-1)break;if([id,...others].some(q=>confusable(p,q)))continue;others.push(p);}return shuffle([id,...others]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en.replace(/\.$/,'')}));}
+  const gr=groupOf(id);const others=[];for(const p of shuffle(pool.filter(p=>p!==id&&groupOf(p)===gr))){if(others.length>=k-1)break;if([id,...others].some(q=>confusable(p,q)))continue;others.push(p);}return shuffle([id,...others]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en.replace(/\.$/,'')}));}
+const PLAY_W=['play_tag','jump_rope','play_cards','make_a_snowman'];
+function groupOf(id){return id.startsWith('clk_')?'clk':id.startsWith('tm_')?'tm':PLAY_W.includes(id)?'play':'x';}
 function wordProblem(id,pool,k){return {tag:wordTag(id),key:'w:'+id,say:wordSay(id),text:'きこえた ことばの えを えらんでね',choices:wordChoices(id,pool,k||nChoices()),ans:id};}
 
 /* はじめの おと（s a t p i n） */
@@ -856,6 +975,27 @@ function upperProblem(L,k,forceSim){L=L||pick(LETTERS);k=k||nChoices();
   while(ch.size<k)ch.add(pick(LETTERS));
   return {tag:'eigo.abc.upper',simTag:sims.length?'eigo.abc.similar':null,sims,key:'L:'+L,say:letterSay(L),text:'きこえた もじを えらんでね',
     choices:shuffle([...ch]).map(x=>({id:x,kind:'letter',t:x})),ans:L};}
+/* こもじの なまえ（4年 abc2・はまべ lower）：きいて えらぶ／おおもじを みて こもじを えらぶ */
+const LSIM=[['b','d'],['p','q'],['h','n'],['m','n'],['i','j'],['u','n'],['f','t'],['g','q'],['b','p'],['d','q']];
+const LOWERS='abcdefghijklmnopqrstuvwxyz'.split('');
+function lowerProblem(l,k,forceSim,mode){l=l||pick(LOWERS);k=k||nChoices();mode=mode||(Math.random()<0.5?'hear':'match');
+  const sims=LSIM.filter(p=>p.includes(l)).map(p=>p[0]===l?p[1]:p[0]);const ch=new Set([l]);
+  if(sims.length&&(forceSim||Math.random()<0.7))ch.add(pick(sims));while(ch.size<k)ch.add(pick(LOWERS));
+  return {tag:'eigo.abc.lower',simTag:sims.length?'eigo.abc.lsimilar':null,sims,key:(mode==='match'?'lm:':'l:')+l,say:letterSay(l.toUpperCase()),
+    pic:mode==='match'?{kind:'letter',t:l.toUpperCase()}:null,text:mode==='match'?'おなじ もじの こもじは どれ？':'きこえた こもじを えらんでね',
+    choices:shuffle([...ch]).map(x=>({id:x,kind:'letter',t:x,lower:true})),ans:l};}
+/* はじめの おと 2・3（4年まで）。絵が まだ ない ことばは 🔈 の カード（文字を 見せると こたえが わかるので） */
+function soundProblem(grpK,row){const grp=EIGO2.phon[grpK],[l,w]=row||pick(grp);const k=nChoices();
+  const letters=[...new Set([...grp.map(r=>r[0]),...(grpK==='sound3'?['s','a','t','p','i','n','c','b','d']:SATPIN)])];
+  const others=shuffle(letters.filter(x=>x!==l)).slice(0,k-1);const last=l==='x';
+  return {tag:grpK==='sound2'?'eigo.snd.initial2':'eigo.snd.initial3',key:'s:'+w,say:wordSay(w),pic:W[w].img?{kind:'img',w}:{kind:'snd'},
+    text:last?'さいごの おとは どの もじ？':'はじめの おとは どの もじ？',reveal:W[w].en,choices:shuffle([l,...others]).map(x=>({id:x,kind:'letter',t:x,lower:true})),ans:l};}
+/* つなげて よむ：もじを みて、絵を えらぶ（さきに 音は ならさない。ヒントで ゆっくり きける） */
+function blendProblem(w){const B=EIGO2.phon.blend;w=w||pick(B);const k=nChoices();
+  const score=x=>(x[1]===w[1]?2:0)+(x.slice(1)===w.slice(1)?2:0)+(x[0]===w[0]?1:0)+Math.random();
+  const others=B.filter(x=>x!==w).sort((a,b)=>score(b)-score(a)).slice(0,k-1);
+  return {tag:'eigo.snd.blend',key:'b:'+w,say:wordSay(w),noAuto:true,pic:{kind:'text',t:w},text:'この ことばの 絵は どれ？ こえに だして よんで みよう',reveal:w,
+    choices:shuffle([w,...others]).map(x=>({id:x,kind:'img',w:x})),ans:w};}
 /* ぶんを きいて えらぶ（チャレンジ ノートの talk） */
 function feelSentence(f){return {key:'s_'+slug(`I'm ${f}`),text:`I'm ${W[f].en}.`};}
 function talkProblem(tag){
@@ -877,11 +1017,20 @@ function problemForTag(tag){
   if(tag==='eigo.abc.upper')return upperProblem();
   if(tag==='eigo.abc.similar'){const pr=pick(SIMILAR);return upperProblem(pick(pr),nChoices(),true);}
   if(tag.startsWith('eigo.talk.'))return talkProblem(tag);
+  if(tag==='eigo.snd.initial2')return soundProblem('sound2');
+  if(tag==='eigo.snd.initial3')return soundProblem('sound3');
+  if(tag==='eigo.abc.lower')return lowerProblem();
+  if(tag==='eigo.abc.lsimilar'){const pr=pick(LSIM);return lowerProblem(pick(pr),nChoices(),true);}
+  if(tag==='eigo.snd.blend')return blendProblem();
+  if(tag.startsWith('eigo.w2.')){const k2=tag.slice(8),u=unitFor(k2),pool=u.words.filter(id=>W[id]);return wordProblem(pick(pool),pool);}
+  if(tag.startsWith('eigo.t2.'))return talk2Problem(tag.slice(8));
   const g=tag.split('.')[2];
   const pool=g==='num10'?range(1,10).map(n=>'n'+n):g==='num20'?range(11,20).map(n=>'n'+n):TOPICS[g].words(3);
   const full=g.startsWith('num')?range(1,GRADE<=1?10:20).map(n=>'n'+n):pool;
   return wordProblem(pick(pool),full);}
 
+/** タグの 単元（いまの 学年で 見える ものを 先に） */
+function unitFor(k){const ug=ugOf(GRADE);for(const g of [ug,3,2,4,1]){const u=units(g).find(x=>x.k===k);if(u)return u;}return null;}
 /* ---------- 5もんの クイズ ---------- */
 function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mode:'lesson'|'note'|'adv',hw,again} */
   openPlay(cfg.title,cfg.problems.length,cfg.area);
@@ -898,7 +1047,7 @@ function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mo
   jaB.onclick=()=>sayJa(txt.textContent);
   hintB.onclick=()=>{if(A&&A.useHint()&&!A.hintsLeft)hintB.disabled=true;};
   R.onQuit=()=>{if(A)A.destroy();};
-  const word=p=>{const c=p.choices.find(x=>x.id===p.ans);return p.reveal||(c&&c.kind==='img'?W[c.w].en.replace(/\.$/,''):c&&c.kind==='num'?NUM_EN[W[c.w].num]:'');};
+  const word=p=>{const c=p.choices.find(x=>x.id===p.ans);return p.reveal||(c&&c.kind==='img'?wLab(W[c.w]):c&&c.kind==='num'?NUM_EN[W[c.w].num]:'');};
   function show(){p=R.problems[R.i];stage=0;dots(R.i,R.res);markSeen(p.tag,p.key);hideTalk();justWrong=false;hintB.disabled=false;hintB.hidden=false;
     txt.textContent=p.text;pic.innerHTML='';if(p.pic)pic.append(cardEl(p.pic));
     if(A)A.destroy();
@@ -910,11 +1059,13 @@ function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mo
         const wt=hadWrong&&p.simTag&&c&&p.sims&&p.sims.includes(c.id)?p.simTag:p.tag;
         R.res.push({p,status,extra:!!p.extra,wrongTag:hadWrong?wt:null});dots(R.i+1,R.res);hintB.hidden=true;
         if(R.mode!=='adv')learn(R,wt,status,hadWrong);
+        sayB.style.visibility='';
         if(status!=='miss'){
           sOk();showTalk('ok',`<span class="lead">${status==='self'?'せいかい！':'できた！'}</span><span class="en">${word(p)}</span>`,{ex:'wow'});
           setTimeout(()=>say(p.say),200);setTimeout(()=>{if(SESS===R)next();},1700);}
         else{showTalk('miss',`<span class="lead">こたえは これ</span><span class="en">${word(p)}</span>　もう いちど きいてね`,{ex:'think',next:()=>next()});setTimeout(()=>{if(SESS===R)play(false);},400);}}});
-    setTimeout(()=>{if(SESS===R&&R.problems[R.i]===p)play(false);},350);}
+    sayB.style.visibility=p.noAuto?'hidden':'';
+    if(!p.noAuto)setTimeout(()=>{if(SESS===R&&R.problems[R.i]===p)play(false);},350);}
   function next(){if(SESS!==R)return;R.i++;
     if(R.i>=R.problems.length&&!R.redone&&R.mode!=='adv'){R.redone=true;/* その場で やり直し：まちがえた タグを、ちがう もんだいで もう1もん（さいだい 2もん。☆には 数えない） */
       const tags=[...new Set(R.res.filter(r=>r.wrongTag).map(r=>r.wrongTag))].slice(0,2),avoid=new Set(R.problems.map(q=>q.key));
@@ -951,8 +1102,17 @@ function showResult({title,marks,lines,again,area,star}){$('#play').classList.re
 $('#rBack').addEventListener('click',backToMap);
 
 /* ---------- コース ---------- */
-function wordsSession(u,hw){const ids=shuffle(u.words).slice(0,5);
-  runQuiz({title:`👂 ${u.name}の ことば`,problems:ids.map(id=>wordProblem(id,u.words)),skillId:u.id+'#words',prog:{id:u.id+'#words',name:`${u.name}（ことば）`,area:'ことばの もり'},area:'mori',mode:'lesson',hw,again:()=>wordsSession(u)});}
+function wordsSession(u,hw){let ps;
+  if(u.k==='abc')ps=shuffle(LETTERS).slice(0,5).map(L=>upperProblem(L));
+  else if(u.k==='abc2')ps=shuffle(LOWERS).slice(0,5).map(l=>lowerProblem(l));
+  else{const ids=shuffle(u.words).slice(0,5);ps=ids.map(id=>wordProblem(id,u.words));}
+  runQuiz({title:`👂 ${u.name}の ことば`,problems:ps,skillId:u.id+'#words',prog:{id:u.id+'#words',name:`${u.name}（ことば）`,area:'ことばの もり'},area:'mori',mode:'lesson',hw,again:()=>wordsSession(u)});}
+function phonicsSession(u,hw){let ps=[];const T={sound2:'🐚 はじめの おと 2',sound3:'🐚 はじめの おと 3',lower:'🐚 こもじの なまえ',blend:'🐚 つなげて よむ'};
+  if(u.k==='sound1')return sound1Session(u,hw);if(u.k==='upper')return upperSession(u,hw);
+  if(u.k==='sound2'||u.k==='sound3'){const rows=shuffle(EIGO2.phon[u.k]);const used=new Set();for(const r of rows){if(ps.length>=5)break;if(used.has(r[0]))continue;used.add(r[0]);ps.push(soundProblem(u.k,r));}}
+  if(u.k==='lower')ps=shuffle(LOWERS).slice(0,5).map(l=>lowerProblem(l));
+  if(u.k==='blend')ps=shuffle(EIGO2.phon.blend).slice(0,5).map(w=>blendProblem(w));
+  runQuiz({title:T[u.k],problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>phonicsSession(u)});}
 function sound1Session(u,hw){const rows=shuffle(SND);const used=new Set(),ps=[];for(const r of rows){if(ps.length>=5)break;if(used.has(r[0])&&used.size<4)continue;used.add(r[0]);ps.push(sound1Problem(r));}
   runQuiz({title:'🐚 はじめの おと',problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>sound1Session(u)});}
 function upperSession(u,hw){const ls=shuffle(LETTERS).slice(0,5);
@@ -964,19 +1124,19 @@ function noteSession(n,hw){n=Math.max(1,Math.min(10,n||5));const pl=reviewPlan()
   for(const t of pl.order){if(ps.length>=n)break;const q=freshProblem(t,avoid);avoid.add(q.key);ps.push(q);}
   while(ps.length<n)ps.push(advProblem());
   const recMode=pl.notes.length?'note':pl.due.length?'review':'advanced';
-  if(!pl.order.length){runQuiz({title:'🚀 チャレンジ もんだい',problems:ps,skillId:`eigo.g${ugOf(GRADE)}.note`,prog:null,mode:'adv',recMode,hw,again:()=>noteSession(n,hw)});return;}
-  runQuiz({title:pl.notes.length?'📒 ノートと ふくしゅう':'🔁 きょうの ふくしゅう',problems:ps,skillId:`eigo.g${ugOf(GRADE)}.note`,prog:null,mode:'note',recMode,hw,again:()=>noteSession(n,hw)});}
+  if(!pl.order.length){runQuiz({title:'🚀 チャレンジ もんだい',problems:ps,skillId:`eigo.g${Math.min(3,ugOf(GRADE))}.note`,prog:null,mode:'adv',recMode,hw,again:()=>noteSession(n,hw)});return;}
+  runQuiz({title:pl.notes.length?'📒 ノートと ふくしゅう':'🔁 きょうの ふくしゅう',problems:ps,skillId:`eigo.g${Math.min(3,ugOf(GRADE))}.note`,prog:null,mode:'note',recMode,hw,again:()=>noteSession(n,hw)});}
 
 /* ---------- ビンゴ（#game：☆の 条件には 入れない） ---------- */
 function bingoSession(u,hw){const N=GRADE<=2||u.words.length<12?3:4;
-  const pool=[];for(const w of [...shuffle(u.words),...units().filter(x=>x.k!==u.k).sort((a,b)=>(a.k==='num')-(b.k==='num')).flatMap(x=>shuffle(x.words))]){if(pool.length>=N*N)break;if(pool.includes(w)||pool.some(q=>confusable(w,q)))continue;pool.push(w);}
+  const pool=[];for(const w of [...shuffle(u.words),...units(u.ug).filter(x=>x.k!==u.k&&!['abc','abc2','world'].includes(x.k)).sort((a,b)=>(a.k==='num')-(b.k==='num')).flatMap(x=>shuffle(x.words))]){if(pool.length>=N*N)break;if(pool.includes(w)||pool.some(q=>confusable(w,q)))continue;pool.push(w);}
   const cells=pool.slice(0,N*N),calls=shuffle(cells);
   openPlay(`🎯 ${u.name}の ビンゴ`,0,'mori');const R=SESS={t0:performance.now(),res:[],hw:hw||null};
   const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),hintB=h('button',{class:'btn sub2',type:'button'},'💡 ヒント'),fb=h('div',{class:'fb'}),noEl=h('div',{class:'qk-no'});
   const grid=h('div',{class:'bgrid',style:`grid-template-columns:repeat(${N},1fr)`});
   $('#pBody').append(h('div',{class:'bwrap'},h('div',{class:'bside'},sayB,h('div',{class:'t'},'きこえた ものに',h('br'),'タッチ！'),hintB,fb,noEl),grid));
   const on=new Set();let ci=0,cur=null,stage=0,miss=0,lock=false,lastTap='';
-  const els=cells.map((w,i)=>{const b=h('button',{class:'bc',type:'button','data-w':w},W[w].img?h('img',{src:W[w].img,alt:''}):cardEl({kind:'num',w,dots:false}));b.onclick=()=>tapCell(i,b);grid.append(b);return b;});
+  const els=cells.map((w,i)=>{const b=h('button',{class:'bc',type:'button','data-w':w},W[w].g==='num'?cardEl({kind:'num',w,dots:false}):W[w].img&&!W[w].label?h('img',{src:W[w].img,alt:''}):cardEl({kind:'img',w}));b.onclick=()=>tapCell(i,b);grid.append(b);return b;});
   const play=slow=>say(wordSay(cur),{slow,btn:sayB});
   sayB.onclick=()=>{if(cur)play(stage>0);};
   hintB.onclick=()=>{if(!cur||lock)return;stage++;if(stage===1){fb.textContent='ゆっくり きいてみよう';play(true);}else{const i=cells.indexOf(cur);els[i].classList.add('glow');fb.textContent='ひかって いるよ';play(true);}};
@@ -995,10 +1155,42 @@ function bingoSession(u,hw){const N=GRADE<=2||u.words.length<12?3:4;
   nextCall();}
 
 /* ---------- インタビュー（#talk） ---------- */
-const PEOPLE={mia:{name:'Mia',house:'house_mia'},kate:{name:'Kate',house:'house_kate'}};
+const PEOPLE=Object.fromEntries(['mia','kate','leo','sam','nadia','ravi'].map(w=>[w,{name:NAME[w],house:'house_'+w}]));
 const cSay=(who,text)=>({key:`c_${who}_${slug(text)}`,text,who});
 const kSay=text=>({key:'k_'+slug(text),text,who:'kid'});
-function talkRounds(u){const two=GRADE>=3,who=i=>two?(i<2?'mia':'kate'):'mia',k=nChoices();const R=[];
+const pickZoom=()=>pick(['28% 30%','72% 30%','30% 72%','70% 70%','50% 38%']);
+function hostsOf(u){if(!u.def)return GRADE>=3?['mia','kate']:['mia'];return u.k==='world'?u.hosts:(GRADE>=3?u.hosts.slice(0,2):u.hosts.slice(0,1));}
+/* 版0.2 の インタビュー：単元の データ（ask・yn・req・tell）から 4かい ぶんを つくる */
+function talkRounds2(u){const d=u.def,k=nChoices(),hs=hostsOf(u),who=i=>hs[Math.min(hs.length-1,Math.floor(i/2))],tag='eigo.t2.'+d.k,R=[];
+  const softReply=['like','animal'].includes(d.k)?null:['I see.','Nice!'];
+  if(d.k==='world'){shuffle(d.talk[0].items).slice(0,4).forEach(it=>R.push({who:it.w.slice(4),kind:'tell',line:it.line,tag,memo:{choices:wordChoices(it.w,u.words,k).map(c=>({id:c.id,kind:'text',t:W[c.w].label})),ans:it.w},reply:['Nice!','I see.']}));return R;}
+  if(d.k==='myday'){const its=d.talk[0].items,st=Math.floor(Math.random()*(its.length-3));its.slice(st,st+4).forEach((it,i)=>R.push({who:who(i),kind:'tell',line:it.line,tag,memo:{choices:wordChoices(it.w,u.words,k),ans:it.w},reply:['I see.','Nice!']}));return R;}
+  const used=new Set();
+  for(let i=0;i<4;i++){const t=d.talk[i%d.talk.length],w=who(i);
+    const pool=t.items.filter(x=>t.type==='req'?u.words.includes(W[x.w].base):u.words.includes(x.w));if(!pool.length)continue;
+    const it=pick(pool.filter(x=>!used.has(x.w)))||pick(pool);used.add(it.w);const mp=pool.map(x=>x.w);
+    if(t.type==='ask')R.push({who:w,q:t.q,qpic:t.zoom?it.w:null,zoom:t.zoom?pickZoom():null,line:it.line,tag,reply:softReply,memo:{choices:wordChoices(it.w,mp,k),ans:it.w}});
+    else if(t.type==='yn'){const yes=Math.random()<0.5,ja=d.k==='have'?['もってる','もってない']:['すき','すきじゃない'];
+      R.push({who:w,q:it.q,qpic:it.w,line:yes?(t.yes||'Yes, I do.'):(t.no||"No, I don't."),tag,reply:softReply,
+        memo:{choices:[{id:'yes',kind:'yn',w:it.w,yes:true,ja:ja[0]},{id:'no',kind:'yn',w:it.w,yes:false,ja:ja[1]}],ans:yes?'yes':'no',yn:true}});}
+    else if(t.type==='req'){const col=GRADE>=3,sh=W[it.w].base,cl=W[it.w].tint;let ch,ans;
+      if(col){ans=it.w;const a=shuffle(Object.keys(SHAPE_COL).filter(c=>c!==cl)).slice(0,2).map(c=>`${c}_${sh}`),b=shuffle(u.words.filter(x=>x!==sh)).slice(0,2).map(x=>`${cl}_${x}`);
+        ch=shuffle([ans,...shuffle([...a,...b]).slice(0,k-1)]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en}));}
+      else{ans=sh;ch=wordChoices(sh,u.words,k);}
+      R.push({who:w,kind:'req',line:col?it.line:it.plain,tag,memo:{choices:ch,ans}});}
+    else if(t.type==='tell')R.push({who:w,kind:'tell',line:it.line,tag,memo:{choices:wordChoices(it.w,mp,k),ans:it.w},reply:t.reply||['I see.','Nice!']});}
+  return R;}
+function kidTurn2(u){const kt=u.def.kid;if(!kt)return null;let opts=kt.opts.filter(o=>u.words.includes(o.w)||(W[o.w]&&W[o.w].base&&u.words.includes(W[o.w].base)));if(!opts.length)return null;
+  const host=hostsOf(u).slice(-1)[0];
+  if(kt.today){const ans='day_'+['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()];const a=opts.find(x=>x.w===ans);
+    return {host,q:kt.q,note:'📅 きょうは なんようび？',opts:shuffle([{...a,ok:true},...shuffle(opts.filter(x=>x.w!==ans)).slice(0,3).map(x=>({...x,ok:false}))])};}
+  if(kt.showPic||kt.zoom){const a=pick(opts),pool=opts.filter(x=>x.w!==a.w&&groupOf(x.w)===groupOf(a.w));
+    return {host,q:kt.q,pic:a.w,zoom:kt.zoom?pickZoom():null,opts:shuffle([{...a,ok:true},...shuffle(pool).slice(0,3).map(x=>({...x,ok:false}))])};}
+  return {host,q:kt.q,opts:shuffle(opts).slice(0,4)};}
+/** ノートの「やりとり」：インタビューの 1かいぶんを、きいて えらぶ もんだいに */
+function talk2Problem(k){const u=unitFor(k);const r=pick(talkRounds2(u).filter(x=>!x.memo.yn))||talkRounds2(u)[0];
+  return {tag:r.tag,key:'t:'+r.line,say:cSay(r.who,r.line),text:`${NAME[r.who]}は なんと いったかな？`,choices:r.memo.choices,ans:r.memo.ans};}
+function talkRounds(u){if(u.def)return talkRounds2(u);const two=GRADE>=3,who=i=>two?(i<2?'mia':'kate'):'mia',k=nChoices();const R=[];
   if(u.k==='greet'){const sc=shuffle([['あさ','good_morning'],['おひる','good_afternoon'],['よる','good_night'],['かえる とき','goodbye']]);
     sc.forEach(([s,a],i)=>R.push({who:who(i),scene:s,kind:'greet',line:W[a].en.replace('.','!'),tag:'eigo.word.greet',memo:{choices:wordChoices(a,TOPICS.greet.words(),k),ans:a},reply:a}));}
   else if(u.k==='feel'){const sc=[['あさ',['sleepy','fine','happy']],['おひるの まえ',['hungry']],['たいいくの あと',['tired','happy']],['よる',['sleepy','tired','happy','fine']]];
@@ -1011,7 +1203,8 @@ function talkRounds(u){const two=GRADE>=3,who=i=>two?(i<2?'mia':'kate'):'mia',k=
       else{const c=pick(cols.filter(x=>x!==liked[w]));const yes=Math.random()<0.5;R.push({who:w,q:`Do you like ${W[c].en}?`,qpic:c,line:yes?'Yes, I do.':"No, I don't.",tag:'eigo.talk.like',
         memo:{choices:[{id:'yes',kind:'yn',w:c,yes:true,lab:'Yes'},{id:'no',kind:'yn',w:c,yes:false,lab:'No'}],ans:yes?'yes':'no',yn:true}});}});}
   return R;}
-function kidTurn(u){/* 3年から：さいごに Kate に たずねられて こたえる（☆には 入れない） */
+function kidTurn(u){/* 3年から：さいごに たずねられて こたえる（☆には 入れない） */
+  if(u.def)return kidTurn2(u);
   if(u.k==='greet')return {q:'Hello!',opts:[{t:'Hello!'},{t:'Hi!'}]};
   if(u.k==='feel')return {q:'How are you?',opts:['fine','happy','sleepy','hungry'].map(f=>({w:f,t:`I'm ${W[f].en}.`}))};
   if(u.k==='color')return {q:'What color do you like?',opts:shuffle(TOPICS.color.words()).slice(0,4).map(c=>({w:c,t:`I like ${W[c].en}.`}))};
@@ -1029,7 +1222,7 @@ function talkSession(u,hw){const rounds=talkRounds(u),two=GRADE>=3;
   async function speak(w,text,show){if(!alive())return;btxt.textContent=show===false?'・・・':text;btxt.classList.toggle('hide',show===false);lastLine={w,text};
     face.classList.add('talk');await say(cSay(w,text),{btn:bsay});face.classList.remove('talk');}
   bsay.onclick=()=>{if(lastLine){face.classList.add('talk');say(cSay(lastLine.w,lastLine.text),{btn:bsay}).then(()=>face.classList.remove('talk'));}};
-  function choose(opts){return new Promise(res=>{ask.innerHTML='';opts.forEach((o,i)=>{const b=h('button',{class:'qcard en',type:'button'},o.w?h('img',{src:W[o.w].img,alt:''}):null,o.t);b.onclick=()=>{ask.innerHTML='';res(o);};ask.append(b);});
+  function choose(opts){return new Promise(res=>{ask.innerHTML='';opts.forEach((o,i)=>{const b=h('button',{class:'qcard en',type:'button'},o.z?h('span',{class:'zoomi'},h('img',{src:W[o.w].img,alt:'',style:`transform:scale(2.6);transform-origin:${o.z}`})):o.w&&W[o.w].img?h('img',{src:W[o.w].img,alt:''}):null,o.t);b.onclick=()=>{ask.innerHTML='';res(o);};ask.append(b);});
     if(document.body.classList.contains('kb'))setTimeout(()=>{const f=ask.querySelector('button');if(f)f.focus({preventScroll:true});},60);});}
   async function kidSays(t){if(!alive())return;sTap();await say(kSay(t));}
   let MA=null;R.onQuit=()=>{R.alive=false;if(MA)MA.destroy();};
@@ -1053,22 +1246,27 @@ function talkSession(u,hw){const rounds=talkRounds(u),two=GRADE>=3;
         const o=await choose([{t:'Hi!'},{t:'Hello!'}]);await kidSays(o.t);if(!alive())return;}
       scene.textContent=r.scene?`🕒 ${r.scene}`:'';setFace(r.who);
       if(r.kind==='greet'){await speak(r.who,r.line,false);}
-      else{const o=await choose([{t:r.q,w:r.qpic}]);ask.append(h('div',{class:'qcard asked en'},'🙋 ',r.qpic?h('img',{src:W[r.qpic].img,alt:''}):null,r.q));await kidSays(o.t);if(!alive())return;await sleep(200);await speak(r.who,r.line,false);}
+      else if(r.kind==='req'||r.kind==='tell'){await speak(r.who,r.line,false);}
+      else{const o=await choose([{t:r.q,w:r.qpic,z:r.zoom}]);ask.append(h('div',{class:'qcard asked en'},'🙋 ',r.zoom?h('span',{class:'zoomi'},h('img',{src:W[r.qpic].img,alt:'',style:`transform:scale(2.6);transform-origin:${r.zoom}`})):r.qpic&&W[r.qpic].img?h('img',{src:W[r.qpic].img,alt:''}):null,r.q));await kidSays(o.t);if(!alive())return;await sleep(200);await speak(r.who,r.line,false);}
       if(!alive())return;
       const st=await memoStep(r);if(!alive())return;R.res.push({status:st});slots[i].querySelector('b').textContent=st==='miss'?'❔':'⭕';dots(i+1,R.res);memo.style.visibility='hidden';
       if(r.kind==='greet'){let other=pick(TOPICS.greet.words().filter(x=>x!==r.reply));
         for(;;){const o=await choose(shuffle([{t:W[r.reply].en.replace('.','!'),ok:true},{t:W[other].en.replace('.','!')}]));await kidSays(o.t);if(!alive())return;
           if(o.ok){setFace(r.who,'wow');sOk();break;}setFace(r.who,'think');fb.textContent='';scene.textContent=`🕒 ${r.scene}　おなじ あいさつを かえそう`;}}
-      else{const o=await choose(shuffle([{t:'Nice!'},{t:'Me, too!'},{t:'I see.'}]));await kidSays(o.t);if(!alive())return;setFace(r.who,'smile');}
+      else if(r.kind==='req'){await kidSays('Here you are.');if(!alive())return;setFace(r.who,'wow');await speak(r.who,'Thank you!');}
+      else{const o=await choose(shuffle((r.reply||['Nice!','Me, too!','I see.']).map(t=>({t}))));await kidSays(o.t);if(!alive())return;setFace(r.who,'smile');}
       const nx=rounds[i+1];if(!nx||nx.who!==r.who){await sleep(200);await speak(r.who,'Thank you. Bye!');if(!alive())return;await kidSays('Bye!');}}
-    if(two&&alive()){const kt=kidTurn(u);curWho='kate';house.src='assets/house_kate.webp';nm.textContent='Kate';setFace('kate');scene.textContent='💬 こんどは あなたが こたえる ばん';
+    const kt=two&&alive()?kidTurn(u):null;
+    if(kt){const host=kt.host||'kate';curWho=host;house.src=`assets/house_${host}.webp`;nm.textContent=NAME[host];setFace(host);scene.textContent='💬 こんどは あなたが こたえる ばん';
       slots.forEach(s=>s.classList.remove('cur'));
       if(kt.count){scene.textContent='';scene.append('✏️ かぞえて こたえよう',h('div',{style:'display:flex;flex-wrap:wrap;gap:4px;margin-top:4px'},range(1,kt.count).map(()=>h('img',{src:W.pencil.img,alt:'',style:'height:44px'}))));}
-      await speak('kate',kt.q);
+      if(kt.note)scene.textContent=kt.note;
+      if(kt.pic){scene.textContent='';scene.append(h('div',{class:'kpic'},kt.zoom?h('span',{class:'zoomi big'},h('img',{src:W[kt.pic].img,alt:'',style:`transform:scale(2.6);transform-origin:${kt.zoom}`})):cardEl({kind:'img',w:kt.pic})));}
+      await speak(host,kt.q);
       let opts=kt.opts,wrong=0;
-      for(;;){if(!alive())return;const o=await choose(opts);await kidSays(o.t);if(!alive())return;
-        if(o.ok===false){wrong++;setFace('kate','think');if(wrong>=2)opts=opts.filter(x=>x.ok!==false);await speak('kate','Hmm. Count again!');continue;}break;}
-      setFace('kate','wow');await speak('kate',u.k==='greet'?'Nice to meet you!':'Nice!');}
+      for(;;){if(!alive())return;const o=await choose(opts.map(x=>({...x,w:kt.pic||kt.note?null:x.w})));await kidSays(o.t);if(!alive())return;
+        if(o.ok===false){wrong++;setFace(host,'think');if(wrong>=2)opts=opts.filter(x=>x.ok!==false);await speak(host,u.def?'Hmm. Try again!':'Hmm. Count again!');continue;}break;}
+      setFace(host,'wow');await speak(host,u.k==='greet'?'Nice to meet you!':'Nice!');}
     if(!alive())return;finishTalk();})();
   async function finishTalk(){stopSay();const n=R.res.length,selfN=R.res.filter(r=>r.status==='self').length,id=u.id+'#talk',name=`${u.name}（インタビュー）`,lines=[];
     const got=award(id,name,'ともだちの むら',selfN>=3);
@@ -1150,19 +1348,22 @@ async function refreshWallet(){if(!Island.connected)return;try{const w=await Isl
 const ARRIVE=QS.get('arrive')==='balloon',START=QS.get('start')||'',HW=START==='note'?{n:+QS.get('n')||5,hw:QS.get('hw')||null}:null;
 /** 単元・コースの 宿題（共通仕様 13-4）：?start=<単元ID か コースID>&hw=<宿題ID>。わからない ID は ふつうに 島に つく */
 function startCourse(id,hw){const [base,course]=id.split('#');const m=base.match(/^eigo\.g(\d)\.(T|P)\.(\w+)$/);if(!m)return false;
-  if(m[2]==='T'){const u=units(+m[1]).find(x=>x.id===base);if(!u)return false;const c=course||'words';
+  if(m[2]==='T'){const u=units(+m[1]).find(x=>x.id===base);if(!u)return false;const c=course||'words';if(!u.courses.includes(c)&&c!=='words')return false;
+    if(+m[1]===3&&ugOf(GRADE)===4)VIEW_UG=3;
     if(c==='words')wordsSession(u,hw);else if(c==='game')bingoSession(u,hw);else if(c==='talk')talkSession(u,hw);else return false;return true;}
-  const u={id:base,k:m[3],name:m[3]==='sound1'?'はじめの おと':'ABCの なまえ'};if(m[3]==='sound1')sound1Session(u,hw);else if(m[3]==='upper')upperSession(u,hw);else return false;return true;}
+  const all=[...phonicsUnits()];const pu=all.find(x=>x.k===m[3]);if(!pu)return false;phonicsSession({...pu,id:base},hw);return true;}
 function start(){if(started)return;started=true;updGradePill();$('#sTitle').classList.remove('on');$('#hud').classList.add('on');tone([392,523,659],0.2);updHint(placeAt(P.node));
   if(HW){noteSession(HW.n,HW.hw);return;}
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
+if(QS.has('debug'))window.__eigo={openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'eigo'});
+  await loadImgList();
   if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.7.1',location.href).href);}catch(e){KIT=null;}
     try{const m=await import(new URL('../common/review.js?v=0.1.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));
