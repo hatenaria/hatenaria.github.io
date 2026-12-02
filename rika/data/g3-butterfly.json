@@ -1,0 +1,849 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.B.butterfly",
+ "grade": 3,
+ "unit": "チョウの かんさつ",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g3.B.butterfly.u1",
+   "key": "u1",
+   "name": "チョウの 育ち方"
+  },
+  {
+   "id": "rika.g3.B.butterfly.u2",
+   "key": "u2",
+   "name": "時期ごとの くらし"
+  },
+  {
+   "id": "rika.g3.B.butterfly.u3",
+   "key": "u3",
+   "name": "{成|せい}虫の 体"
+  },
+  {
+   "id": "rika.g3.B.butterfly.u4",
+   "key": "u4",
+   "name": "かい方と 調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.butterfly.order",
+   "label": "育つ じゅん"
+  },
+  {
+   "tag": "rika.g3.butterfly.larva",
+   "label": "よう虫の くらし"
+  },
+  {
+   "tag": "rika.g3.butterfly.pupa",
+   "label": "さなぎ"
+  },
+  {
+   "tag": "rika.g3.butterfly.egg",
+   "label": "たまご"
+  },
+  {
+   "tag": "rika.g3.butterfly.body",
+   "label": "{成|せい}虫の 体の つくり"
+  },
+  {
+   "tag": "rika.g3.butterfly.care",
+   "label": "かい方"
+  },
+  {
+   "tag": "rika.g3.butterfly.inquiry",
+   "label": "ぎもんの つかみ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "モンシロチョウが 育つ じゅんに ならべよう。",
+   "hints": [],
+   "explain": "モンシロチョウは、たまご→よう虫→さなぎ→{成|せい}虫の じゅんに 育ちます。",
+   "items": [
+    "たまご",
+    "よう虫",
+    "さなぎ",
+    "{成|せい}虫"
+   ],
+   "id": "rika.g3.butterfly.q01",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "no": "り3-307"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "たまご→よう虫→さなぎ→{成|せい}虫の じゅんに 育ちます。",
+   "text": "モンシロチョウは、たまご→[[0]]→[[1]]→{成|せい}虫の じゅんに 育つ。",
+   "blanks": [
+    {
+     "answer": "よう虫",
+     "options": [
+      "よう虫",
+      "さなぎ",
+      "子葉"
+     ]
+    },
+    {
+     "answer": "さなぎ",
+     "options": [
+      "よう虫",
+      "さなぎ",
+      "子葉"
+     ]
+    }
+   ],
+   "id": "rika.g3.butterfly.q02",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "no": "り3-308"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.egg",
+   "prompt": "モンシロチョウの たまごが 見つかりやすいのは どこですか。",
+   "hints": [],
+   "explain": "モンシロチョウは、よう虫の 食べ物に なる キャベツなどの 葉の うらに たまごを うみます。",
+   "options": [
+    "キャベツの 葉の うら",
+    "タンポポの 花の 中",
+    "石の 下の 土の 中",
+    "池の 水の 中"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q03",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "shuffle": true,
+   "no": "り3-309"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.egg",
+   "prompt": "モンシロチョウの たまごの 大きさは、およそ どれくらいですか。",
+   "hints": [],
+   "explain": "モンシロチョウの たまごは 1mmくらいの 大きさで、黄色っぽく、たてに 細長い 形を して います。",
+   "options": [
+    "1mmくらい",
+    "1cmくらい",
+    "5cmくらい",
+    "10cmくらい"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q04",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "shuffle": true,
+   "no": "り3-310"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "モンシロチョウは、たまごから かえると すぐに はねの ある すがたに なる。",
+   "hints": [],
+   "explain": "たまごから かえるのは よう虫です。よう虫は さなぎに なり、さなぎから はねの ある {成|せい}虫が 出て きます。",
+   "answer": false,
+   "id": "rika.g3.butterfly.q05",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "no": "り3-311"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "図の ア〜エは、モンシロチョウの いろいろな 時期の すがたです。育つ じゅんに ならべよう。",
+   "hints": [
+    "まず、たまごは どれかを 見つけよう。"
+   ],
+   "explain": "ウ（たまご）→エ（よう虫）→ア（さなぎ）→イ（{成|せい}虫）の じゅんに 育ちます。",
+   "items": [
+    "ウ",
+    "エ",
+    "ア",
+    "イ"
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_stages.webp",
+     "alt": "モンシロチョウの 4つの 時期の すがた"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.butterfly.q06",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "no": "り3-312"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.pupa",
+   "prompt": "さなぎは どれですか。",
+   "hints": [],
+   "explain": "糸で 体を ささえ、動かずに いるのが さなぎです。",
+   "options": [
+    {
+     "img": "assets/fig/card_g3_cho_egg.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_larva.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_pupa.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_adult.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 2,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_stages.webp",
+     "alt": "モンシロチョウの 4つの 時期の すがた"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.butterfly.q07",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "shuffle": true,
+   "no": "り3-313"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "葉を 食べ、皮を ぬいで 大きく なるのは、どの 時期ですか。",
+   "hints": [],
+   "explain": "よう虫は キャベツなどの 葉を 食べ、何回か 皮を ぬいで 大きく なります。",
+   "options": [
+    "よう虫",
+    "たまご",
+    "さなぎ",
+    "{成|せい}虫"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q08",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-314"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.pupa",
+   "prompt": "何も 食べずに、ほとんど 動かない 時期は どれですか。",
+   "hints": [],
+   "explain": "さなぎの 時期は、何も 食べず、ほとんど 動きません。中で {成|せい}虫の 体に かわって いきます。",
+   "options": [
+    "さなぎ",
+    "よう虫",
+    "{成|せい}虫",
+    "どの 時期も 食べる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q09",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-315"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "モンシロチョウの よう虫が 食べるのは どれですか。",
+   "hints": [],
+   "explain": "モンシロチョウの よう虫は、キャベツや アブラナなどの 葉を 食べます。",
+   "options": [
+    "キャベツなどの 葉",
+    "花の みつ",
+    "小さな 虫",
+    "木の みき"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q10",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-316"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫は、何を 食べますか。",
+   "hints": [],
+   "explain": "{成|せい}虫は、ストローのような 口を のばして、花の みつを すいます。",
+   "options": [
+    "花の みつ",
+    "キャベツの 葉",
+    "ほかの 虫",
+    "何も 食べない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q11",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-317"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "よう虫の ことと、{成|せい}虫の ことに 分けよう。",
+   "hints": [],
+   "explain": "よう虫は 葉を 食べ、皮を ぬいで 大きく なり、はねは ありません。{成|せい}虫は 花の みつを すい、はねで とび、たまごを うみます。",
+   "groups": [
+    "よう虫",
+    "{成|せい}虫"
+   ],
+   "items": [
+    {
+     "label": "葉を 食べる",
+     "group": 0
+    },
+    {
+     "label": "皮を ぬいで 大きく なる",
+     "group": 0
+    },
+    {
+     "label": "はねが ない",
+     "group": 0
+    },
+    {
+     "label": "花の みつを すう",
+     "group": 1
+    },
+    {
+     "label": "はねで とぶ",
+     "group": 1
+    },
+    {
+     "label": "たまごを うむ",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.butterfly.q12",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "no": "り3-318"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "よう虫は、皮を ぬぐ たびに 大きく なる。",
+   "hints": [],
+   "explain": "よう虫は、皮を ぬいで 大きく なる ことを くり返します。",
+   "answer": true,
+   "id": "rika.g3.butterfly.q13",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "no": "り3-319"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.pupa",
+   "prompt": "さなぎの 中では、どんな ことが おこって いますか。",
+   "hints": [],
+   "explain": "さなぎの 中では、はねの ある {成|せい}虫の 体が つくられて います。",
+   "options": [
+    "{成|せい}虫の 体が つくられて いる",
+    "たまごが つくられて いる",
+    "体が どんどん 小さく なって いる",
+    "何も おこって いない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q14",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-320"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫の 体は、いくつの 部分に 分かれて いますか。",
+   "hints": [],
+   "explain": "{成|せい}虫の 体は、頭・むね・はらの 3つの 部分に 分かれて います。",
+   "options": [
+    "3つ",
+    "2つ",
+    "4つ",
+    "分かれて いない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.butterfly.q15",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-321"
+  },
+  {
+   "kind": "number",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫の あしは 何本ですか。",
+   "hints": [],
+   "explain": "{成|せい}虫の あしは 6本で、すべて むねに ついて います。",
+   "answer": 6,
+   "unit": "本",
+   "id": "rika.g3.butterfly.q16",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-322"
+  },
+  {
+   "kind": "number",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫の はねは 何まいですか。",
+   "hints": [],
+   "explain": "{成|せい}虫の はねは 4まいで、むねに ついて います。",
+   "answer": 4,
+   "unit": "まい",
+   "id": "rika.g3.butterfly.q17",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-323"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫の あしと はねは、体の どこに ついて いますか。",
+   "hints": [],
+   "explain": "あし6本と はね4まいは、どちらも むねに ついて います。",
+   "options": [
+    "むね",
+    "頭",
+    "はら",
+    "あしは 頭、はねは はら"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q18",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "shuffle": true,
+   "no": "り3-324"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの {成|せい}虫の 頭に ある ものを、すべて えらぼう。",
+   "hints": [],
+   "explain": "頭には、目・しょっ角・口が あります。はねは むねに ついて います。",
+   "options": [
+    "目",
+    "しょっ角",
+    "口",
+    "はね"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.butterfly.q19",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-325"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "図は モンシロチョウの {成|せい}虫です。むねは ア〜ウの どれですか。",
+   "hints": [
+    "あしと はねが ついて いる ところだよ。"
+   ],
+   "explain": "イが むねです。あしと はねが ついて います。アは 頭、ウは はらです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_body.webp",
+     "alt": "モンシロチョウの せい虫を 上から 見た 図"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.butterfly.q20",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-326"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウは、こん虫の なかまで ある。",
+   "hints": [],
+   "explain": "体が 頭・むね・はらの 3つに 分かれ、むねに あしが 6本 あるので、こん虫の なかまです。",
+   "answer": true,
+   "id": "rika.g3.butterfly.q21",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-327"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g3.butterfly.care",
+   "prompt": "モンシロチョウの かい方と して、正しい ものを すべて えらぼう。",
+   "hints": [],
+   "explain": "たまごは 葉に ついた まま 持ち帰ります。はがすと こわれる ことが あります。葉は 毎日 新しく し、ふんは そうじします。",
+   "options": [
+    "たまごは、葉に ついた まま 入れ物に 入れる",
+    "よう虫の 葉は、毎日 新しい ものに かえる",
+    "入れ物の ふんは、そうじして きれいに する",
+    "たまごは、葉から はがして 持ち帰る"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.butterfly.q22",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u4#care",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-328"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.butterfly.care",
+   "prompt": "よう虫を 新しい 入れ物に うつす とき、どう しますか。",
+   "hints": [],
+   "explain": "よう虫は 体が やわらかいので、直せつ さわらず、のって いる 葉ごと うつします。",
+   "options": [
+    "よう虫が のって いる 葉ごと うつす",
+    "よう虫を 指で つまんで うつす",
+    "よう虫を 水で あらって から うつす",
+    "よう虫を ふって 落として うつす"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q23",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u4#care",
+   "shuffle": true,
+   "no": "り3-329"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.butterfly.care",
+   "prompt": "さなぎが 動かないので、時どき 指で つついて たしかめると よい。",
+   "hints": [],
+   "explain": "さなぎは 動かなくても 生きて います。さわらずに、そっと かんさつします。",
+   "answer": false,
+   "id": "rika.g3.butterfly.q24",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u4#care",
+   "no": "り3-330"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.butterfly.inquiry",
+   "prompt": "ゆいさんは、モンシロチョウの {成|せい}虫の はねが 4まいだと 分かりました。アゲハも 調べて「チョウの はねは 4まい」と まとめました。どんな ぎもんを 調べたのでしょう。",
+   "hints": [
+    "まとめの 文と ぎもんは、ぴったり 合うよ。"
+   ],
+   "explain": "モンシロチョウだけで なく アゲハも 調べて、「チョウの はねは 4まい」と まとめて いるので、「チョウの はねの 数は 何まいか」が ぎもんです。",
+   "options": [
+    "チョウの {成|せい}虫の はねの 数は、何まいだろうか",
+    "モンシロチョウの あしの 数は、何本だろうか",
+    "チョウは、どのように 育って いくのだろうか",
+    "アゲハの よう虫は、何を 食べるのだろうか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.q25",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u4#care",
+   "shuffle": true,
+   "no": "り3-331"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "アゲハと モンシロチョウを くらべました。育ち方で 同じ ことは どれですか。",
+   "hints": [],
+   "explain": "アゲハも モンシロチョウも、たまご→よう虫→さなぎ→{成|せい}虫の じゅんに 育ちます。よう虫の 食べ物は ちがいます（アゲハは ミカンなどの 葉）。",
+   "options": [
+    "どちらも たまご→よう虫→さなぎ→{成|せい}虫と 育つ",
+    "どちらも よう虫が キャベツを 食べる",
+    "どちらも さなぎに ならない",
+    "どちらも たまごの 色が 同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "shuffle": true,
+   "no": "り3-332"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "アゲハが たまごを うむのは、どんな 植物ですか。",
+   "hints": [],
+   "explain": "アゲハは、よう虫の 食べ物に なる ミカンや サンショウの なかまの 葉に たまごを うみます。",
+   "options": [
+    "ミカンや サンショウの なかま",
+    "キャベツや アブラナの なかま",
+    "イネや ススキの なかま",
+    "タンポポや ナズナの なかま"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-333"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "モンシロチョウの はらには、あしが 2本 ついて いる。",
+   "hints": [],
+   "explain": "あしは 6本とも むねに ついて います。はらには あしは ありません。",
+   "answer": false,
+   "id": "rika.g3.butterfly.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-334"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.butterfly.pupa",
+   "prompt": "さなぎから {成|せい}虫が 出て きた すぐ あとの はねは、どう なって いますか。",
+   "hints": [],
+   "explain": "出て きた ばかりの はねは ちぢんで いて、しばらく すると のびて 広がり、とべるように なります。",
+   "options": [
+    "ちぢんで いて、少しずつ のびて 広がる",
+    "はじめから ぴんと 広がって いる",
+    "はねは まだ 生えて いない",
+    "はねは 2まいだけ 出て いる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.butterfly.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-335"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-307",
+   "id": "rika.g3.butterfly.q01",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-308",
+   "id": "rika.g3.butterfly.q02",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-309",
+   "id": "rika.g3.butterfly.q03",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-310",
+   "id": "rika.g3.butterfly.q04",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-311",
+   "id": "rika.g3.butterfly.q05",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-312",
+   "id": "rika.g3.butterfly.q06",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-313",
+   "id": "rika.g3.butterfly.q07",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-314",
+   "id": "rika.g3.butterfly.q08",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-315",
+   "id": "rika.g3.butterfly.q09",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-316",
+   "id": "rika.g3.butterfly.q10",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-317",
+   "id": "rika.g3.butterfly.q11",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-318",
+   "id": "rika.g3.butterfly.q12",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-319",
+   "id": "rika.g3.butterfly.q13",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-320",
+   "id": "rika.g3.butterfly.q14",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-321",
+   "id": "rika.g3.butterfly.q15",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-322",
+   "id": "rika.g3.butterfly.q16",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-323",
+   "id": "rika.g3.butterfly.q17",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-324",
+   "id": "rika.g3.butterfly.q18",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-325",
+   "id": "rika.g3.butterfly.q19",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-326",
+   "id": "rika.g3.butterfly.q20",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-327",
+   "id": "rika.g3.butterfly.q21",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-328",
+   "id": "rika.g3.butterfly.q22",
+   "world": "いきものの もり／かい方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-329",
+   "id": "rika.g3.butterfly.q23",
+   "world": "いきものの もり／かい方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-330",
+   "id": "rika.g3.butterfly.q24",
+   "world": "いきものの もり／かい方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-331",
+   "id": "rika.g3.butterfly.q25",
+   "world": "いきものの もり／かい方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-332",
+   "id": "rika.g3.butterfly.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-333",
+   "id": "rika.g3.butterfly.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-334",
+   "id": "rika.g3.butterfly.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-335",
+   "id": "rika.g3.butterfly.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

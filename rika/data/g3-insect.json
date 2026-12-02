@@ -213,6 +213,12 @@
    "explain": "イがしょっ角です。においや、物に ふれた ことなどを 感じ取ります。アは 目、ウは 口です。",
    "id": "rika.g3.insect.q07",
    "hold": "figure",
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_head.webp",
+     "alt": "こん虫の 頭を 大きく した 図"
+    }
+   ],
    "tag": "rika.g3.insect.head",
    "set": "u1",
    "level": "basic",
@@ -251,6 +257,12 @@
    "explain": "ウは 体が 頭・むね・はらの 3つに 分かれ、むねに あしが 6本 あるので、こん虫です。アは あしが 8本、イは あしが たくさん あるので、こん虫では ありません。",
    "id": "rika.g3.insect.q09",
    "hold": "figure",
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_which.webp",
+     "alt": "3つの 生き物の 図"
+    }
+   ],
    "tag": "rika.g3.insect.identify",
    "set": "u2",
    "level": "basic",

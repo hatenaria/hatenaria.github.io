@@ -180,6 +180,36 @@
    "name": "物の 重さ",
    "file": "g3-weight.json",
    "order": 9
+  },
+  {
+   "key": "spring",
+   "id": "rika.g3.B.spring",
+   "grade": 3,
+   "area": "mori",
+   "strand": "life",
+   "name": "春の 生き物",
+   "file": "g3-spring.json",
+   "order": 1
+  },
+  {
+   "key": "butterfly",
+   "id": "rika.g3.B.butterfly",
+   "grade": 3,
+   "area": "mori",
+   "strand": "life",
+   "name": "チョウの かんさつ",
+   "file": "g3-butterfly.json",
+   "order": 3
+  },
+  {
+   "key": "plant",
+   "id": "rika.g3.B.plant",
+   "grade": 3,
+   "area": "mori",
+   "strand": "life",
+   "name": "植物の 育ち",
+   "file": "g3-plant.json",
+   "order": 2
   }
  ]
 }

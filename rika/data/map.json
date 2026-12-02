@@ -30,6 +30,27 @@
  ],
  "path": [
   {
+   "id": "rika.g3.B.spring",
+   "name": "春の 生き物",
+   "area": "mori",
+   "grade": 3,
+   "order": 1
+  },
+  {
+   "id": "rika.g3.B.plant",
+   "name": "植物の 育ち",
+   "area": "mori",
+   "grade": 3,
+   "order": 2
+  },
+  {
+   "id": "rika.g3.B.butterfly",
+   "name": "チョウの かんさつ",
+   "area": "mori",
+   "grade": 3,
+   "order": 3
+  },
+  {
    "id": "rika.g3.A.wind",
    "name": "風や ゴムの はたらき",
    "area": "misaki",
@@ -259,9 +280,12 @@
    "strand": "life",
    "grade": 3,
    "units": [
+    "rika.g3.B.spring",
+    "rika.g3.B.butterfly",
+    "rika.g3.B.plant",
     "rika.g3.B.insect"
    ],
-   "label": "じゅんびちゅう：春の生き物・チョウのかんさつ・植物の育ち"
+   "label": ""
   },
   {
    "strand": "earth",

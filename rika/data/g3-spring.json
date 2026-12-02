@@ -1,0 +1,778 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.B.spring",
+ "grade": 3,
+ "unit": "春の 生き物",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g3.B.spring.u1",
+   "key": "u1",
+   "name": "生き物の すがた"
+  },
+  {
+   "id": "rika.g3.B.spring.u2",
+   "key": "u2",
+   "name": "虫めがねの 使い方"
+  },
+  {
+   "id": "rika.g3.B.spring.u3",
+   "key": "u3",
+   "name": "かんさつの しかた"
+  },
+  {
+   "id": "rika.g3.B.spring.u4",
+   "key": "u4",
+   "name": "くらべて 気づく"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.spring.shape",
+   "label": "色・形・大きさ"
+  },
+  {
+   "tag": "rika.g3.spring.place",
+   "label": "生き物の いる 場所"
+  },
+  {
+   "tag": "rika.g3.spring.lens",
+   "label": "虫めがねの 使い方"
+  },
+  {
+   "tag": "rika.g3.spring.observe",
+   "label": "かんさつの しかたと 記ろく"
+  },
+  {
+   "tag": "rika.g3.spring.safety",
+   "label": "安全と 生き物の あつかい"
+  },
+  {
+   "tag": "rika.g3.spring.compare",
+   "label": "くらべて 見つける"
+  },
+  {
+   "tag": "rika.g3.spring.inquiry",
+   "label": "ぎもんの つかみ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "生き物は、色や 形、大きさなどの すがたが それぞれ ちがって います。",
+   "text": "身の まわりの 生き物は、色や [[0]]、[[1]]など、すがたが それぞれ ちがって いる。",
+   "blanks": [
+    {
+     "answer": "形",
+     "options": [
+      "形",
+      "大きさ",
+      "名前",
+      "ねだん"
+     ]
+    },
+    {
+     "answer": "大きさ",
+     "options": [
+      "形",
+      "大きさ",
+      "名前",
+      "ねだん"
+     ]
+    }
+   ],
+   "id": "rika.g3.spring.q01",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "no": "り3-280"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "同じ しゅるいの 生き物でも、大きさが ちがう ことが ある。",
+   "hints": [],
+   "explain": "同じ しゅるいでも、育ち方などに よって、大きさが ちがう ことが あります。",
+   "answer": true,
+   "id": "rika.g3.spring.q02",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "no": "り3-281"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "生き物を かんさつする とき、くらべると よい ところを、すべて えらぼう。",
+   "hints": [],
+   "explain": "色・形・大きさなどに 目を つけて くらべると、ちがいや にて いる ところが 分かります。",
+   "options": [
+    "色",
+    "形",
+    "大きさ",
+    "見つけた 人の 名前"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.spring.q03",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-282"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "タンポポと ナズナを くらべました。正しい ものは どれですか。",
+   "hints": [],
+   "explain": "タンポポは 黄色い 花、ナズナは 小さな 白い 花を つけます。生き物は、色や 形が それぞれ ちがいます。",
+   "options": [
+    "花の 色や 形が ちがう",
+    "花の 色も 形も まったく 同じ",
+    "どちらも 花が さかない",
+    "どちらも 生き物では ない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q04",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "shuffle": true,
+   "no": "り3-283"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g3.spring.place",
+   "prompt": "春に 見られる 生き物を、植物と 動物に 分けよう。",
+   "hints": [],
+   "explain": "タンポポ・ナズナ・ハルジオンは 植物、テントウムシ・ダンゴムシ・モンシロチョウは 動物です。",
+   "groups": [
+    "植物",
+    "動物"
+   ],
+   "items": [
+    {
+     "label": "タンポポ",
+     "group": 0
+    },
+    {
+     "label": "ナズナ",
+     "group": 0
+    },
+    {
+     "label": "ハルジオン",
+     "group": 0
+    },
+    {
+     "label": "テントウムシ",
+     "group": 1
+    },
+    {
+     "label": "ダンゴムシ",
+     "group": 1
+    },
+    {
+     "label": "モンシロチョウ",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.spring.q05",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "no": "り3-284"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.spring.place",
+   "prompt": "ダンゴムシを 見つけやすいのは、どんな ところですか。",
+   "hints": [],
+   "explain": "ダンゴムシは、石や 落ち葉の 下などの しめった ところに よく います。",
+   "options": [
+    "石や 落ち葉の 下の しめった ところ",
+    "日なたの かわいた すなの 上",
+    "教室の つくえの 中",
+    "水の 中の そこ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q06",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "shuffle": true,
+   "no": "り3-285"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.spring.place",
+   "prompt": "モンシロチョウが よく 見られるのは、どんな ところですか。",
+   "hints": [],
+   "explain": "モンシロチョウは、花の みつを すいに、花の さいて いる 畑や 野原に よく 来ます。",
+   "options": [
+    "花が さいて いる 畑や 野原",
+    "石の 下の しめった 土の 中",
+    "池の 水の 中",
+    "木の みきの 中"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q07",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "shuffle": true,
+   "no": "り3-286"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.spring.place",
+   "prompt": "生き物は、すむ 場所や 食べ物と かかわりあって 生きて いる。",
+   "hints": [],
+   "explain": "生き物は、すむ 場所や 食べ物と かかわりあって 生きて います。",
+   "answer": true,
+   "id": "rika.g3.spring.q08",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "no": "り3-287"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "手で 持てる 花を 虫めがねで 見る とき、どう しますか。",
+   "hints": [],
+   "explain": "手で 持てる 物は、虫めがねを 目に 近づけて 持ち、見る 物を 動かして、はっきり 見える ところで 止めます。",
+   "options": [
+    "虫めがねを 目に 近づけ、花を 動かして はっきり 見える ところで 止める",
+    "虫めがねを 花に くっつけ、目を 遠ざける",
+    "虫めがねを 目から はなし、虫めがねを 動かす",
+    "虫めがねを 目に 近づけ、自分が 走りながら 見る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q09",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "shuffle": true,
+   "no": "り3-288"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "地面に さいて いる 花など、動かせない 物を 虫めがねで 見る とき、どう しますか。",
+   "hints": [],
+   "explain": "動かせない 物は、虫めがねを 目に 近づけた まま、自分の 顔（体）を 前後に 動かして、はっきり 見える ところで 止めます。",
+   "options": [
+    "虫めがねを 目に 近づけた まま、顔を 動かす",
+    "花を ぬいて、手で 持って 動かす",
+    "虫めがねを 地面に おいて 見る",
+    "虫めがねを できるだけ 目から はなす"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q10",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "shuffle": true,
+   "no": "り3-289"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "虫めがねで 太陽を 見ては いけない。",
+   "hints": [],
+   "explain": "虫めがねで 太陽を 見ると、目を いためます。ぜったいに 見ては いけません。",
+   "answer": true,
+   "id": "rika.g3.spring.q11",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "no": "り3-290"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "虫めがねは 目に 近づけて 持ちます。",
+   "text": "虫めがねは [[0]]に 近づけて 持つ。",
+   "blanks": [
+    {
+     "answer": "目",
+     "options": [
+      "目",
+      "見る 物",
+      "地面"
+     ]
+    }
+   ],
+   "id": "rika.g3.spring.q12",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "no": "り3-291"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "虫めがねを 使うと、何が できますか。",
+   "hints": [],
+   "explain": "虫めがねを 使うと、小さな 物を 大きく して 見る ことが できます。",
+   "options": [
+    "小さな 物を 大きく 見る",
+    "遠くの 物を 近くに よせる",
+    "物の 重さを はかる",
+    "物の 温度を はかる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q13",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "shuffle": true,
+   "no": "り3-292"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "かんさつカードに 書いて おくと よい ことを、すべて えらぼう。",
+   "hints": [],
+   "explain": "かんさつした 日・天気・名前・気づいた ことを 書いて おくと、あとで くらべる ことが できます。",
+   "options": [
+    "かんさつした 日と 天気",
+    "見つけた 生き物の 名前",
+    "色・形・大きさで 気づいた こと",
+    "友だちの すきな 食べ物"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.spring.q14",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-293"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "生き物の 大きさを 正しく 記ろくする には、どう すると よいですか。",
+   "hints": [],
+   "explain": "ものさしで はかって 数で 書くと、大きさを 正しく 記ろくでき、くらべやすく なります。",
+   "options": [
+    "ものさしで はかって、数で 書く",
+    "「大きい」「小さい」と だけ 書く",
+    "自分の 手の 大きさと 思いで 決める",
+    "友だちに 聞いた 大きさを 書く"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q15",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "no": "り3-294"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "かんさつカードに 絵を かく とき、気を つける ことは 何ですか。",
+   "hints": [],
+   "explain": "見た とおりに、大きく くわしく かくと、色や 形が よく 分かる 記ろくに なります。",
+   "options": [
+    "見た とおりに、大きく くわしく かく",
+    "見て いない ところも、そうぞうで かく",
+    "できるだけ 小さく かく",
+    "色は ぜったいに ぬらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q16",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "no": "り3-295"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g3.spring.safety",
+   "prompt": "生き物を かんさつする ときに 気を つける ことを、すべて えらぼう。",
+   "hints": [],
+   "explain": "生き物は もとの 場所に もどし、さわったら 手を あらいます。さわると あぶない 生き物にも 気を つけます。花を たくさん つむのは よくありません。",
+   "options": [
+    "かんさつが おわったら、もとの 場所に もどす",
+    "さわった あとは、手を あらう",
+    "さわると あぶない 植物や 虫に 気を つける",
+    "めずらしい 花は、たくさん つんで 持ち帰る"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.spring.q17",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-296"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.spring.safety",
+   "prompt": "かんさつした 虫は、教室に ずっと とじこめて おくのが よい。",
+   "hints": [],
+   "explain": "かんさつが おわったら、生き物は もとの 場所に もどします。",
+   "answer": false,
+   "id": "rika.g3.spring.q18",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "no": "り3-297"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "生き物の かんさつの じゅんに ならべよう。",
+   "hints": [],
+   "explain": "見つけて、よく 見て、記ろくし、さいごに もとの 場所に もどします。",
+   "items": [
+    "生き物を 見つける",
+    "色・形・大きさを よく 見る",
+    "かんさつカードに 記ろくする",
+    "もとの 場所に もどす"
+   ],
+   "id": "rika.g3.spring.q19",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "no": "り3-298"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.spring.compare",
+   "prompt": "タンポポの 花と ハルジオンの 花を くらべたら、色が ちがう ことに 気づきました。この ように くらべる よさは 何ですか。",
+   "hints": [],
+   "explain": "くらべると、ちがいや にて いる ところが はっきり して、生き物の とくちょうが 分かります。",
+   "options": [
+    "ちがいや にて いる ところが 分かる",
+    "生き物の 名前が 分からなく なる",
+    "生き物が 大きく 育つ",
+    "かんさつの 時間が みじかく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q20",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "shuffle": true,
+   "no": "り3-299"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.spring.inquiry",
+   "prompt": "あやさんは、黄色い 花を さかせて いる 植物を 見つけて「タンポポかな」と 思いましたが、葉の 形が タンポポと ちがって いました。どんな ぎもんを 調べると よいですか。",
+   "hints": [
+    "花の 色は にて いるけれど、葉の 形が ちがったね。"
+   ],
+   "explain": "花の 色は 同じでも 葉の 形が ちがうので、「この 植物は タンポポなのか」を ぎもんに して 調べると よいです。",
+   "options": [
+    "黄色い 花が さく この 植物は、タンポポなのだろうか",
+    "タンポポは、何月に 花が さくのだろうか",
+    "黄色い 花は、どうして 黄色いのだろうか",
+    "この 植物の 高さは、何cmなのだろうか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q21",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "shuffle": true,
+   "no": "り3-300"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.spring.compare",
+   "prompt": "花の 色が 同じなら、かならず 同じ しゅるいの 植物で ある。",
+   "hints": [],
+   "explain": "花の 色が 同じでも、葉の 形や 高さが ちがえば、べつの しゅるいの ことが あります。いろいろな ところを くらべます。",
+   "answer": false,
+   "id": "rika.g3.spring.q22",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "no": "り3-301"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.spring.compare",
+   "prompt": "テントウムシと ダンゴムシの ちがいを 調べます。くらべ方と して よい ものは どれですか。",
+   "hints": [],
+   "explain": "色・形・大きさ・いる 場所などを ならべて くらべると、ちがいが よく 分かります。",
+   "options": [
+    "色・形・大きさ、いる 場所などを ならべて くらべる",
+    "どちらが 速く 走るかだけを くらべる",
+    "名前の 文字の 数を くらべる",
+    "くらべずに、べつべつに 1回 見る"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.q23",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "shuffle": true,
+   "no": "り3-302"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "同じ タンポポを、4月と 5月に かんさつしました。記ろくを くらべると 何が 分かりますか。",
+   "hints": [],
+   "explain": "同じ 生き物を 時間を おいて かんさつして くらべると、すがたが どう かわって いくかが 分かります。",
+   "options": [
+    "時間が たつと、すがたが どう かわるか",
+    "タンポポの 名前が どう かわるか",
+    "タンポポの 重さが 何gか",
+    "タンポポが 何本 あるか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "no": "り3-303"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.spring.place",
+   "prompt": "テントウムシが アブラムシの いる 草に よく いるのは なぜだと 考えられますか。",
+   "hints": [],
+   "explain": "テントウムシ（ナナホシテントウ）は アブラムシを 食べるので、アブラムシの いる 草に よく います。生き物は 食べ物と かかわりあって います。",
+   "options": [
+    "アブラムシを 食べ物に して いるから",
+    "その 草の 花の 色が すきだから",
+    "その 草の かげで ねむるから",
+    "その 草が いちばん 高いから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "shuffle": true,
+   "no": "り3-304"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "虫めがねで 見る とき、見る 物に 日光が よく 当たって いると、はっきり 見やすい。",
+   "hints": [],
+   "explain": "明るい ところで 見ると、はっきり 見やすく なります。ただし、虫めがねで 太陽を 見ては いけません。",
+   "answer": true,
+   "id": "rika.g3.spring.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "no": "り3-305"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.spring.inquiry",
+   "prompt": "ナズナと タンポポの どちらも、花の あとに たねが できて いました。次に 調べる ぎもんと して よい ものは どれですか。",
+   "hints": [],
+   "explain": "2つの 植物に にて いる ことに 気づいたので、「ほかの 植物も 同じか」を 調べると よいです。",
+   "options": [
+    "ほかの 植物も、花の あとに たねが できるのだろうか",
+    "ナズナの 名前は、だれが つけたのだろうか",
+    "タンポポは、何色が いちばん 多いのだろうか",
+    "ナズナは、どの 店で 売って いるのだろうか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.spring.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "shuffle": true,
+   "no": "り3-306"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-280",
+   "id": "rika.g3.spring.q01",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-281",
+   "id": "rika.g3.spring.q02",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-282",
+   "id": "rika.g3.spring.q03",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-283",
+   "id": "rika.g3.spring.q04",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-284",
+   "id": "rika.g3.spring.q05",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-285",
+   "id": "rika.g3.spring.q06",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-286",
+   "id": "rika.g3.spring.q07",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-287",
+   "id": "rika.g3.spring.q08",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-288",
+   "id": "rika.g3.spring.q09",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-289",
+   "id": "rika.g3.spring.q10",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-290",
+   "id": "rika.g3.spring.q11",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-291",
+   "id": "rika.g3.spring.q12",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-292",
+   "id": "rika.g3.spring.q13",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-293",
+   "id": "rika.g3.spring.q14",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-294",
+   "id": "rika.g3.spring.q15",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-295",
+   "id": "rika.g3.spring.q16",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-296",
+   "id": "rika.g3.spring.q17",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-297",
+   "id": "rika.g3.spring.q18",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-298",
+   "id": "rika.g3.spring.q19",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-299",
+   "id": "rika.g3.spring.q20",
+   "world": "いきものの もり／くらべて 気づく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-300",
+   "id": "rika.g3.spring.q21",
+   "world": "いきものの もり／くらべて 気づく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-301",
+   "id": "rika.g3.spring.q22",
+   "world": "いきものの もり／くらべて 気づく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-302",
+   "id": "rika.g3.spring.q23",
+   "world": "いきものの もり／くらべて 気づく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-303",
+   "id": "rika.g3.spring.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-304",
+   "id": "rika.g3.spring.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-305",
+   "id": "rika.g3.spring.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-306",
+   "id": "rika.g3.spring.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -1,0 +1,821 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.B.plant",
+ "grade": 3,
+ "unit": "植物の 育ち",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g3.B.plant.u1",
+   "key": "u1",
+   "name": "たねと め"
+  },
+  {
+   "id": "rika.g3.B.plant.u2",
+   "key": "u2",
+   "name": "体の つくり"
+  },
+  {
+   "id": "rika.g3.B.plant.u3",
+   "key": "u3",
+   "name": "花と 実"
+  },
+  {
+   "id": "rika.g3.B.plant.u4",
+   "key": "u4",
+   "name": "育ちの 記ろく"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.plant.seed",
+   "label": "たねと 子葉"
+  },
+  {
+   "tag": "rika.g3.plant.body",
+   "label": "根・くき・葉"
+  },
+  {
+   "tag": "rika.g3.plant.flower",
+   "label": "花・実・たね"
+  },
+  {
+   "tag": "rika.g3.plant.order",
+   "label": "植物の 育つ じゅん"
+  },
+  {
+   "tag": "rika.g3.plant.care",
+   "label": "育て方と かんさつ"
+  },
+  {
+   "tag": "rika.g3.plant.inquiry",
+   "label": "ぎもんの つかみ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "たねから めが 出て、はじめに 出る 葉を「子葉」と いいます。",
+   "text": "たねから めが 出て、はじめに 出る 葉を [[0]]と いう。",
+   "blanks": [
+    {
+     "answer": "子葉",
+     "options": [
+      "子葉",
+      "本葉",
+      "根",
+      "くき"
+     ]
+    }
+   ],
+   "id": "rika.g3.plant.q01",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-336"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "ホウセンカの 子葉は 何まいですか。",
+   "hints": [],
+   "explain": "ホウセンカや ヒマワリの 子葉は 2まいです。",
+   "options": [
+    "2まい",
+    "1まい",
+    "3まい",
+    "4まい"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g3.plant.q02",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-337"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "子葉の あとに 出て くる 葉は、子葉と 形が ちがう。",
+   "hints": [],
+   "explain": "子葉の あとに 出て くる 葉は、子葉とは 形が ちがいます。",
+   "answer": true,
+   "id": "rika.g3.plant.q03",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-338"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "たねの 大きさや 形は、植物に よって どう なって いますか。",
+   "hints": [],
+   "explain": "たねの 色・形・大きさは、植物の しゅるいに よって ちがいます。",
+   "options": [
+    "植物に よって ちがう",
+    "どの 植物も 同じ",
+    "どれも まん丸",
+    "どれも 1cmくらい"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q04",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "shuffle": true,
+   "no": "り3-339"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.care",
+   "prompt": "ホウセンカの たねを まいた あと、すぐに する ことは 何ですか。",
+   "hints": [],
+   "explain": "たねを まいたら 土を うすく かけ、水を やります。",
+   "options": [
+    "土を うすく かけて、水を やる",
+    "土を 強く ふみかためる",
+    "日の 当たらない ところに おく",
+    "水は やらずに おく"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q05",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "shuffle": true,
+   "no": "り3-340"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "図は、ホウセンカと ヒマワリの めが 出た ころの ようすです。ホウセンカの 子葉は ア〜エの どれですか。",
+   "hints": [
+    "子葉は、はじめに 出る 葉だよ。下の 方に あるね。"
+   ],
+   "explain": "アが ホウセンカの 子葉です。イは あとから 出た 葉です。ウは ヒマワリの 子葉、エは ヒマワリの 葉です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seedlings.webp",
+     "alt": "ホウセンカと ヒマワリの め"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q06",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-341"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "植物の 体は、根・くき・葉で できて います。",
+   "text": "植物の 体は、[[0]]・くき・葉で できて いる。",
+   "blanks": [
+    {
+     "answer": "根",
+     "options": [
+      "根",
+      "花びら",
+      "たね"
+     ]
+    }
+   ],
+   "id": "rika.g3.plant.q07",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-342"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "植物の 根は、どこに ありますか。",
+   "hints": [],
+   "explain": "根は 土の 中に あり、体を ささえたり、水を すい上げたり します。",
+   "options": [
+    "土の 中",
+    "くきの 先",
+    "葉の うら",
+    "花の 中"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q08",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "shuffle": true,
+   "no": "り3-343"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "葉は、植物の どこから 出て いますか。",
+   "hints": [],
+   "explain": "葉は くきから 出て います。",
+   "options": [
+    "くき",
+    "根",
+    "花",
+    "たね"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q09",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "shuffle": true,
+   "no": "り3-344"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "ホウセンカも ヒマワリも、体の つくりは 根・くき・葉で 同じで ある。",
+   "hints": [],
+   "explain": "植物の しゅるいが ちがっても、体は 根・くき・葉で できて います。",
+   "answer": true,
+   "id": "rika.g3.plant.q10",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-345"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "植物の しゅるいが ちがえば、葉の 形や 大きさも かならず 同じで ある。",
+   "hints": [],
+   "explain": "体の つくりは 同じでも、葉の 形や 大きさは 植物に よって ちがいます。",
+   "answer": false,
+   "id": "rika.g3.plant.q11",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-346"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "図は 土から 出した ホウセンカです。根は ア〜ウの どれですか。",
+   "hints": [],
+   "explain": "イが 根です。アは 葉、ウは くきです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_parts.webp",
+     "alt": "ホウセンカの 体の 全体"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q12",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-347"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "図は 土から 出した ヒマワリです。くきは ア〜ウの どれですか。",
+   "hints": [],
+   "explain": "アが くきです。イは 葉、ウは 根です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_parts2.webp",
+     "alt": "ヒマワリの 体の 全体"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q13",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-348"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.care",
+   "prompt": "植えかえる とき、根の まわりの 土を つけた まま 植えるのは なぜですか。",
+   "hints": [],
+   "explain": "根の まわりの 土を つけた まま 植えかえると、根を いためずに すみます。",
+   "options": [
+    "根を いためない ため",
+    "土を へらす ため",
+    "植物を 軽く する ため",
+    "根を 早く かれさせる ため"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q14",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "shuffle": true,
+   "no": "り3-349"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "花が さいた あと、何が できますか。",
+   "hints": [],
+   "explain": "花が さいた あと、実が できます。実の 中には たねが あります。",
+   "options": [
+    "実",
+    "子葉",
+    "根",
+    "さなぎ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q15",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "shuffle": true,
+   "no": "り3-350"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "花が さいた あとに 実が でき、実の 中には たねが できます。",
+   "text": "花が さいた あとに [[0]]が でき、その 中には [[1]]が できる。",
+   "blanks": [
+    {
+     "answer": "実",
+     "options": [
+      "実",
+      "たね",
+      "葉"
+     ]
+    },
+    {
+     "answer": "たね",
+     "options": [
+      "実",
+      "たね",
+      "葉"
+     ]
+    }
+   ],
+   "id": "rika.g3.plant.q16",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "no": "り3-351"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "ホウセンカの 実の 中に できた たねは、まいた たねと くらべて どうですか。",
+   "hints": [],
+   "explain": "実の 中には、はじめに まいた たねと にた たねが できます。",
+   "options": [
+    "にて いる",
+    "まったく ちがう",
+    "たねは できない",
+    "とても 大きい"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q17",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "shuffle": true,
+   "no": "り3-352"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "実が できた あと、ホウセンカは どう なって いきますか。",
+   "hints": [],
+   "explain": "実が できて たねを のこすと、植物は やがて かれて いきます。",
+   "options": [
+    "やがて かれて いく",
+    "もう一ど 子葉が 出る",
+    "いつまでも 大きく なって いく",
+    "根だけに なって 育つ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q18",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "shuffle": true,
+   "no": "り3-353"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "ひとつぶの たねから、たくさんの たねが できる。",
+   "hints": [],
+   "explain": "1つの 植物に たくさんの 実が でき、その 中に たくさんの たねが できます。",
+   "answer": true,
+   "id": "rika.g3.plant.q19",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "no": "り3-354"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "図の ア〜エの うち、ヒマワリの たねは どれですか。",
+   "hints": [],
+   "explain": "イが ヒマワリの たねです（しまもようの ある しずく形）。アは ホウセンカ、ウは オクラ、エは マリーゴールドです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seeds.webp",
+     "alt": "いろいろな 植物の たね"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q20",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "no": "り3-355"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g3.plant.order",
+   "prompt": "ホウセンカが 育つ じゅんに ならべよう。",
+   "hints": [],
+   "explain": "たね→子葉→葉が ふえる→花→実→かれる、の じゅんに 育ちます。",
+   "items": [
+    "たねを まく",
+    "子葉が 出る",
+    "葉が ふえ、くきが のびる",
+    "花が さく",
+    "実が できる",
+    "かれる"
+   ],
+   "id": "rika.g3.plant.q21",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "no": "り3-356"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.plant.care",
+   "prompt": "ホウセンカの 育ち方を 調べる とき、何を 記ろくすると くらべやすいですか。",
+   "hints": [],
+   "explain": "草たけや 葉の 数を はかって 記ろくすると、育ち方を 数で くらべられます。",
+   "options": [
+    "草たけ（高さ）や 葉の 数",
+    "見た 人の 名前だけ",
+    "その 日に 食べた もの",
+    "植木ばちの 色"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q22",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "shuffle": true,
+   "no": "り3-357"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.plant.care",
+   "prompt": "草たけを はかる とき、どこから どこまでを はかりますか。",
+   "hints": [],
+   "explain": "草たけは、土の ところから いちばん 上の 葉の つけね（くきの 先）までを はかります。",
+   "options": [
+    "土の ところから いちばん 上の 葉の つけねまで",
+    "植木ばちの 下から 葉の 先まで",
+    "根の 先から 花まで",
+    "いちばん 長い 葉の はしから はしまで"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q23",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "shuffle": true,
+   "no": "り3-358"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.plant.care",
+   "prompt": "植物の 育ちを くらべる ときは、毎回 同じ ところを はかる。",
+   "hints": [],
+   "explain": "毎回 同じ ところを はかると、正しく くらべる ことが できます。",
+   "answer": true,
+   "id": "rika.g3.plant.q24",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "no": "り3-359"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.plant.inquiry",
+   "prompt": "そうたさんは、ホウセンカも ヒマワリも 花が さいた あとに 実が できる ことに 気づきました。次に 調べる ぎもんと して よい ものは どれですか。",
+   "hints": [
+    "2つの 植物の にて いる ところに 気づいたね。"
+   ],
+   "explain": "2つに にて いる ことに 気づいたので、「ほかの 植物も 同じか」を 調べると よいです。",
+   "options": [
+    "ほかの 植物も、花が さいた あとに 実が できるのだろうか",
+    "ホウセンカの 花は、どうして 赤いのだろうか",
+    "ヒマワリの くきは、どうして 高いのだろうか",
+    "ほかの 植物の 葉の 形は どうだろうか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.q25",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "shuffle": true,
+   "no": "り3-360"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.plant.body",
+   "prompt": "ホウセンカの 根を 水に つけて おくと、どう なりますか。",
+   "hints": [],
+   "explain": "根は 土の 中の 水を すい上げ、体を ささえる はたらきを して います。",
+   "options": [
+    "根から 水を すい上げる",
+    "根から 水を はき出す",
+    "根が すぐに かれる",
+    "何も おこらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.plant.u2#body",
+   "shuffle": true,
+   "no": "り3-361"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "ホウセンカの じゅくした 実に さわると、どう なりますか。",
+   "hints": [],
+   "explain": "ホウセンカの じゅくした 実は、さわると はじけて たねを とばします。",
+   "options": [
+    "実が はじけて、たねが とび出す",
+    "実が とけて 水に なる",
+    "実の 中から 花が さく",
+    "さわっても 何も おこらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "shuffle": true,
+   "no": "り3-362"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.plant.order",
+   "prompt": "ヒマワリも ホウセンカと 同じように、たね→子葉→葉→花→実の じゅんに 育つ。",
+   "hints": [],
+   "explain": "ヒマワリも ホウセンカも、育ち方の じゅんは 同じです。",
+   "answer": true,
+   "id": "rika.g3.plant.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.plant.u4#record",
+   "no": "り3-363"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "たねを まいて めが 出た あと、日光の 当たる 場所に おくのは なぜですか。",
+   "hints": [],
+   "explain": "植物は、日光が よく 当たる 場所で 元気に 育ちます。",
+   "options": [
+    "日光が よく 当たる 方が 元気に 育つから",
+    "日光で 土が かたく なるから",
+    "日かげだと 水が いらないから",
+    "日光が 当たると 葉が 白く なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.plant.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "shuffle": true,
+   "no": "り3-364"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-336",
+   "id": "rika.g3.plant.q01",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-337",
+   "id": "rika.g3.plant.q02",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-338",
+   "id": "rika.g3.plant.q03",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-339",
+   "id": "rika.g3.plant.q04",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-340",
+   "id": "rika.g3.plant.q05",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-341",
+   "id": "rika.g3.plant.q06",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-342",
+   "id": "rika.g3.plant.q07",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-343",
+   "id": "rika.g3.plant.q08",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-344",
+   "id": "rika.g3.plant.q09",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-345",
+   "id": "rika.g3.plant.q10",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-346",
+   "id": "rika.g3.plant.q11",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-347",
+   "id": "rika.g3.plant.q12",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-348",
+   "id": "rika.g3.plant.q13",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-349",
+   "id": "rika.g3.plant.q14",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-350",
+   "id": "rika.g3.plant.q15",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-351",
+   "id": "rika.g3.plant.q16",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-352",
+   "id": "rika.g3.plant.q17",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-353",
+   "id": "rika.g3.plant.q18",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-354",
+   "id": "rika.g3.plant.q19",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-355",
+   "id": "rika.g3.plant.q20",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-356",
+   "id": "rika.g3.plant.q21",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-357",
+   "id": "rika.g3.plant.q22",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-358",
+   "id": "rika.g3.plant.q23",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-359",
+   "id": "rika.g3.plant.q24",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-360",
+   "id": "rika.g3.plant.q25",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-361",
+   "id": "rika.g3.plant.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-362",
+   "id": "rika.g3.plant.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-363",
+   "id": "rika.g3.plant.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-364",
+   "id": "rika.g3.plant.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}
