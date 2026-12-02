@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.32.1';
-import * as books from '../common/books.js?v=0.32.1';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.32.1';
-import * as classroom from '../common/classroom.js?v=0.32.1';
-import { showPicker } from '../common/book-picker.js?v=0.32.1';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.32.1';
+import * as store from '../common/store.js?v=0.32.2';
+import * as books from '../common/books.js?v=0.32.2';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.32.2';
+import * as classroom from '../common/classroom.js?v=0.32.2';
+import { showPicker } from '../common/book-picker.js?v=0.32.2';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.32.2';
 
-export const HOME_VERSION = '0.32.1';
+export const HOME_VERSION = '0.32.2';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -1484,10 +1484,18 @@ async function openSchool(tab = 'hw') {
 }
 function roomPolls(body, R) {
   const open = R.polls.filter((p) => p.state === '出す'), done = R.polls.filter((p) => p.state === 'おわり').slice().reverse();
-  if (cls.teacher) { // 先生の 冒険の書：入れない。いまの 数と 名前を 見るだけ。つくるのは 先生用ページ
-    body.append(h('p', { class: 'pnote tnote' }, '先生の 冒険の書です。多数決を つくる・しんせいを 見る・しめきるのは、先生用ページの「🏫 教室」から。ここでは 子どもと 同じ 画面で、いまの 数と 名前が 見られます（先生は 入れられません）。'));
-    if (!open.length && !done.length) body.append(h('p', { class: 'body small' }, 'いまは たすうけつは ないよ。'));
-    for (const p of open) body.append(pollCard(p));
+  if (cls.teacher) { // 先生の 冒険の書（0.32.2）：つくる・しんせいを 出す・しめきる。先生は 入れない
+    body.append(h('p', { class: 'pnote tnote' }, '先生の 冒険の書です。ここで 多数決を つくったり、子どもの しんせいを 出したり、しめきったり できます（先生は 入れられません）。いまの 数と 名前も 見られます。'),
+      h('div', { class: 'row', style: 'justify-content:flex-start;margin:4px 0 10px' }, h('button', { class: 'btn go', 'data-act': 'tpollnew', onclick: () => openPollFormT(null) }, '＋ 多数決を つくる')));
+    const reqs = R.polls.filter((p) => p.state === 'しんせい');
+    for (const p of reqs) body.append(h('div', { class: 'poll ask' }, h('h3', {}, '📝 しんせい：' + p.title),
+      h('p', { class: 'pmeta' }, `${p.ownerName || ''} より${p.memo ? '：' + p.memo : ''}`), h('p', {}, p.options.join(' ／ ')),
+      h('div', { class: 'row', style: 'justify-content:flex-start' }, h('button', { class: 'btn go', 'data-act': 'tpollok', onclick: () => openPollFormT(p) }, 'なおして 出す'),
+        h('button', { class: 'btn', 'data-act': 'tpollno', onclick: () => pollTState(p.id, 'やめた', 'この しんせいを 出さずに しまいますか？') }, '出さない'))));
+    if (!open.length && !done.length && !reqs.length) body.append(h('p', { class: 'body small' }, 'いまは たすうけつは ないよ。'));
+    for (const p of open) body.append(pollCard(p), h('div', { class: 'row', style: 'justify-content:flex-start;margin:-6px 0 12px' },
+      h('button', { class: 'btn small', 'data-act': 'tpollclose', onclick: () => pollTState(p.id, 'おわり', 'いま しめきって、みんなに 結果を 見せますか？') }, 'いま しめきる'),
+      h('button', { class: 'btn small', 'data-act': 'tpollstop', onclick: () => pollTState(p.id, 'やめた', 'この 多数決を けしますか？（子どもに 出なく なります）') }, 'けす')));
     if (done.length) body.append(h('h3', { class: 'sec' }, '✅ おわった たすうけつ'), ...done.map(pollCard));
     return;
   }
@@ -1533,6 +1541,49 @@ function pollCard(p) {
     h('p', { class: 'pmeta' }, `${p.voters}にんが いれたよ`));
   }
   return card;
+}
+async function pollTState(id, state, ask) {
+  if (!confirm(ask)) return;
+  const r = await classroom.pollT(book.id, { k: 'state', id, state });
+  if (r && r.ok) { cls.room = r.room; await saveClassRoom(); note(state === 'おわり' ? 'しめきりました' : 'けしました'); openSchool('poll'); }
+  else note((r && r.message) || 'おくれませんでした。あとで もう いちど ためしてください');
+}
+/** 先生の 冒険の書：多数決を つくる・しんせいを なおして 出す（0.32.2） */
+function openPollFormT(p) {
+  const pad = (x) => String(x).padStart(2, '0');
+  const d0 = new Date(Date.now() + 2 * 86400000); d0.setHours(15, 0, 0, 0);
+  const dl = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  openModal((m) => {
+    m.className = 'modal build school';
+    m.append(h('h2', {}, p ? '📝 しんせいを なおして 出す' : '＋ 多数決を つくる'));
+    const title = h('input', { class: 'todo-input pin', maxlength: '40', value: p?.title || '', placeholder: 'れい：おたのしみかいの あそびは なにが いい？', 'aria-label': '題' });
+    const mkOp = (i, v = '') => h('input', { class: 'todo-input pin', maxlength: '30', value: v, placeholder: `えらぶもの ${i + 1}`, 'aria-label': `えらぶもの ${i + 1}` });
+    const ops = (p?.options?.length ? p.options : ['', '', '', '']).map((v, i) => mkOp(i, v));
+    const opBox = h('div', { class: 'pops' }, ...ops);
+    const more = h('button', { class: 'btn small', 'data-act': 'pollmore', type: 'button', ...(ops.length >= 10 ? { disabled: '' } : {}) }, '＋ ふやす');
+    more.onclick = () => { if (ops.length >= 10) return; const x = mkOp(ops.length); ops.push(x); opBox.append(x); x.focus(); if (ops.length >= 10) more.disabled = true; };
+    const max = h('select', { class: 'psel', 'aria-label': 'えらべる 数' }, ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => h('option', { value: String(x), ...((p?.max || 1) === x ? { selected: '' } : {}) }, String(x))));
+    const named = h('input', { type: 'checkbox', ...(p?.named ? { checked: '' } : {}) });
+    const due = h('input', { class: 'todo-input', type: 'datetime-local', value: dl(p?.due || d0.getTime()), 'aria-label': 'しめきり' });
+    const err = h('p', { class: 'perr', role: 'status' });
+    const send = h('button', { class: 'btn go', 'data-act': 'tpollsend' }, '出す');
+    send.onclick = async () => {
+      const v = { id: p?.id || '', title: title.value.trim(), options: ops.map((x) => x.value.trim()).filter(Boolean), max: Number(max.value) || 1, named: named.checked, due: due.value };
+      if (!v.title) { err.textContent = '題を 書いてください'; return; }
+      if (v.options.length < 2) { err.textContent = 'えらぶものを 2つ 以上 書いてください'; return; }
+      if (v.max > v.options.length) { err.textContent = 'えらべる 数が、えらぶものの 数より 多いです'; return; }
+      if (!v.due) { err.textContent = 'しめきりを 入れてください'; return; }
+      send.disabled = true; send.textContent = 'おくって います…';
+      const r = await classroom.pollT(book.id, { k: 'save', poll: v });
+      if (r && r.ok) { cls.room = r.room; await saveClassRoom(); note('出しました'); openSchool('poll'); }
+      else { err.textContent = (r && r.message) || 'おくれませんでした。あとで もう いちど ためしてください'; send.disabled = false; send.textContent = '出す'; }
+    };
+    m.append(h('label', { class: 'plabel' }, '題'), title, h('label', { class: 'plabel' }, 'えらぶもの（2〜10こ）'), opBox, h('div', { class: 'row', style: 'justify-content:flex-start;margin:2px 0' }, more),
+      h('label', { class: 'pcheck' }, '1人 ', max, ' こまで えらべる'), h('label', { class: 'pcheck' }, named, ' きめい（担当の 子にも 名前を 見せる）'),
+      h('label', { class: 'plabel' }, 'しめきり'), due, err,
+      h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', onclick: () => openSchool('poll') }, 'もどる'), send));
+    requestAnimationFrame(() => title.focus());
+  });
 }
 async function saveClassRoom() { const R = cls.room; await store.update(`${book.id}/class`, (c) => c && ({ ...c, room: R })); }
 /** たすうけつを せんせいに おねがいする（たのまれた ときは id） */
@@ -1611,7 +1662,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.32.1'], ['t0', 'assets/home/xmas_tree0.webp?v=0.32.1'], ['t1', 'assets/home/xmas_tree1.webp?v=0.32.1'], ['t2', 'assets/home/xmas_tree2.webp?v=0.32.1'], ['t3', 'assets/home/xmas_tree3.webp?v=0.32.1']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.32.2'], ['t0', 'assets/home/xmas_tree0.webp?v=0.32.2'], ['t1', 'assets/home/xmas_tree1.webp?v=0.32.2'], ['t2', 'assets/home/xmas_tree2.webp?v=0.32.2'], ['t3', 'assets/home/xmas_tree3.webp?v=0.32.2']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -3197,7 +3248,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.32.1';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.32.2';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
