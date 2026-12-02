@@ -704,6 +704,111 @@
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
    "no": "り5-132"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.bend",
+   "prompt": "図は、曲がって​流れて​いる​川です。流れが​速く、岸が​けずられて​がけに​なって​いるのは、ア・イの​どちらですか。",
+   "hints": [
+    "曲がった​ところの​外側と​内側では、どちらの​流れが​速いかな。"
+   ],
+   "explain": "曲がった​ところの​外側（ア）は​流れが​速く、しん食の​はたらきが​大きいので、岸が​けずられて​がけに​なります。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_bend.webp",
+     "alt": "曲がって​流れる川"
+    }
+   ],
+   "id": "rika.g5.river.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-139"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.bend",
+   "prompt": "図のイに、石や​すなが​積もった​川原が​できるのは​なぜですか。",
+   "hints": [],
+   "explain": "曲がった​ところの​内側（イ）は​流れが​おそく、たい積の​はたらきが​大きいので、石や​すなが​積もって​川原が​できます。",
+   "options": [
+    "流れが​おそく、積もらせる​はたらきが​大きいから",
+    "流れが​速く、けずる​はたらきが​大きいから",
+    "川の​水が、イにだけ​流れこまないから",
+    "イの​土地が、まわりより​高いから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_bend.webp",
+     "alt": "曲がって​流れる川"
+    }
+   ],
+   "id": "rika.g5.river.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-140"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "図のア〜ウは、同じ​川の​上流・中流・下流の​どこかで​見られる​石です。下流で​見られる​石は​どれですか。",
+   "hints": [
+    "下流へ​流れて​くる​間に、石の​大きさや​形は​どう​なるかな。"
+   ],
+   "explain": "下流の​石は、小さく​丸みを​おびて​います（ウ）。上流の​石は​大きく​角ばって​います（ア）。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_stones.webp",
+     "alt": "上流・中流・下流の石"
+    }
+   ],
+   "id": "rika.g5.river.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-141"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "図のアの​ような​石が、下流へ​運ばれる​間に​ウの​ような​石に​なるのは​なぜですか。",
+   "hints": [],
+   "explain": "石は​流されながら​ほかの​石や​川底と​ぶつかり合い、角が​けずられて、小さく​丸く​なって​いきます。",
+   "options": [
+    "流されながら、ぶつかり合って​けずられるから",
+    "水に​とけて、少しずつ​小さく​なるから",
+    "川の​水が、石を​あたためるから",
+    "下流で、新しい​石が​生まれるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_stones.webp",
+     "alt": "上流・中流・下流の石"
+    }
+   ],
+   "id": "rika.g5.river.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "shuffle": true,
+   "no": "り5-142"
   }
  ],
  "numbers": [
@@ -886,6 +991,30 @@
    "id": "rika.g5.river.a5",
    "world": "ちそうの がけ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-139",
+   "id": "rika.g5.river.q26",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-140",
+   "id": "rika.g5.river.q27",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-141",
+   "id": "rika.g5.river.q28",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-142",
+   "id": "rika.g5.river.q29",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
   }
  ]
 }

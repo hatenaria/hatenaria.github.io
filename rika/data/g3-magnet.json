@@ -952,6 +952,59 @@
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
    "no": "り3-101"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "図の ア・イの ように、2本の じしゃくの はしを 近づけました。赤と 青は、ちがう {極|きょく}を 表して います。引き合うのは どちらですか。",
+   "hints": [
+    "ちがう {極|きょく}どうしと、同じ {極|きょく}どうしでは、どう なったかな。"
+   ],
+   "explain": "アは ちがう {極|きょく}どうし（赤と 青）が 向かい合って いるので 引き合います。イは 同じ {極|きょく}どうし（赤と 赤）なので しりぞけ合います。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_poles.webp",
+     "alt": "2組の ぼうじしゃく"
+    }
+   ],
+   "id": "rika.g3.magnet.q37",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-374"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "図の イで、右の じしゃくだけを 左右 反対向きに して、また 近づけました。どう なりますか。",
+   "hints": [
+    "反対向きに すると、左の じしゃくの 赤い はしと 向かい合うのは 何色かな。"
+   ],
+   "explain": "右の じしゃくを 反対向きに すると、青い はしが 左の じしゃくの 赤い はしと 向かい合います。ちがう {極|きょく}どうしなので 引き合います。",
+   "options": [
+    "引き合う",
+    "しりぞけ合う",
+    "何も おこらない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_poles.webp",
+     "alt": "2組の ぼうじしゃく"
+    }
+   ],
+   "id": "rika.g3.magnet.q38",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-375"
   }
  ],
  "numbers": [
@@ -1200,6 +1253,18 @@
    "id": "rika.g3.magnet.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-374",
+   "id": "rika.g3.magnet.q37",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-375",
+   "id": "rika.g3.magnet.q38",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
   }
  ]
 }

@@ -613,6 +613,60 @@
    "set": "adv",
    "skill": "rika.g3.A.wind.u2#rubber",
    "no": "り3-199"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "図の ように、送風きの 風を 車の {帆|ほ}に 当てます。風を 強く すると、車が 進む きょりは どう なりますか。",
+   "hints": [
+    "風が 強いと、物を うごかす はたらきは どう なったかな。"
+   ],
+   "explain": "風が 強いほど、物を うごかす はたらきが 大きく なるので、車は 長い きょりを 進みます。",
+   "options": [
+    "長く なる",
+    "みじかく なる",
+    "かわらない",
+    "後ろに 進む"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_wind_car.webp",
+     "alt": "送風きと {帆|ほ}を つけた 車"
+    }
+   ],
+   "id": "rika.g3.wind.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-376"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "図で、ゆかに 目もりの ついた テープを はって いるのは、何の ためですか。",
+   "hints": [],
+   "explain": "目もりを 読むと、車が どこまで 進んだかを 数字で くらべる ことが できます。",
+   "options": [
+    "車が 進んだ きょりを はかる ため",
+    "車が もっと 速く 走る ため",
+    "風の 向きを かえる ため",
+    "車が すべらない ように する ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_wind_car.webp",
+     "alt": "送風きと {帆|ほ}を つけた 車"
+    }
+   ],
+   "id": "rika.g3.wind.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-377"
   }
  ],
  "numbers": [
@@ -783,6 +837,18 @@
    "id": "rika.g3.wind.a4",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-376",
+   "id": "rika.g3.wind.q25",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-377",
+   "id": "rika.g3.wind.q26",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
   }
  ]
 }

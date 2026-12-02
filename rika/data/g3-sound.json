@@ -576,6 +576,60 @@
    "skill": "rika.g3.A.sound.u4#method",
    "shuffle": true,
    "no": "り3-253"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "図の ように、紙を のせた たいこを たたくと、紙が はねました。この ことから 分かる ことは どれですか。",
+   "hints": [
+    "紙が はねたのは、皮が どう なって いたからかな。"
+   ],
+   "explain": "紙が はねるのは、たいこの 皮が ふるえて いるからです。音が 出て いる とき、物は ふるえて います。",
+   "options": [
+    "音が 出て いる とき、皮が ふるえて いる",
+    "音が 出て いる とき、皮は 止まって いる",
+    "音は、はねた 紙から 出て いる",
+    "紙を のせると、音が 出なく なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_sound_drum.webp",
+     "alt": "紙を のせた たいこと ばち"
+    }
+   ],
+   "id": "rika.g3.sound.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-380"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "図の たいこを、さっきより 強く たたいて 大きな 音を 出しました。紙の はね方は どう なりますか。",
+   "hints": [],
+   "explain": "大きな 音の ときは、皮の ふるえも 大きく なるので、紙も 大きく はねます。",
+   "options": [
+    "大きく はねる",
+    "小さく はねる",
+    "はねなく なる",
+    "かわらない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_sound_drum.webp",
+     "alt": "紙を のせた たいこと ばち"
+    }
+   ],
+   "id": "rika.g3.sound.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "shuffle": true,
+   "no": "り3-381"
   }
  ],
  "numbers": [
@@ -740,6 +794,18 @@
    "id": "rika.g3.sound.a4",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-380",
+   "id": "rika.g3.sound.q24",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-381",
+   "id": "rika.g3.sound.q25",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
   }
  ]
 }

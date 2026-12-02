@@ -573,6 +573,58 @@
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
    "no": "り3-226"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "図の ア〜ウは、かがみで はね返した 日光を まとに 当てた ところです。まとが いちばん 明るく なるのは どれですか。",
+   "hints": [
+    "はね返した 日光が いくつ 重なって いるかな。"
+   ],
+   "explain": "ウは 3まいの かがみの 日光が 重なって いるので、いちばん 明るく なります。重ねる 日光が 多いほど 明るく なります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_light_mirror.webp",
+     "alt": "かがみで 日光を まとに 当てる 図"
+    }
+   ],
+   "id": "rika.g3.light.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-378"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "図の ア〜ウの まとを さわって くらべました。いちばん あたたかいのは どれですか。",
+   "hints": [],
+   "explain": "重ねる 日光が 多いほど、明るく なるだけで なく、あたたかく なります。いちばん 多く 重なって いる ウが いちばん あたたかく なります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_light_mirror.webp",
+     "alt": "かがみで 日光を まとに 当てる 図"
+    }
+   ],
+   "id": "rika.g3.light.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-379"
   }
  ],
  "numbers": [
@@ -737,6 +789,18 @@
    "id": "rika.g3.light.a4",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-378",
+   "id": "rika.g3.light.q24",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-379",
+   "id": "rika.g3.light.q25",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
   }
  ]
 }

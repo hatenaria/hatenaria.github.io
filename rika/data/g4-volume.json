@@ -578,6 +578,60 @@
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
    "no": "り4-157"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "図の​金ぞくの​球は、はじめ輪を​ぎりぎり​通りました。この​球を​熱すると、どう​なりますか。",
+   "hints": [
+    "金ぞくを​あたためると、体積は​どう​なったかな。"
+   ],
+   "explain": "金ぞくは​あたためると​体積が​大きく​なるので、熱した​球は​輪を​通らなく​なります。",
+   "options": [
+    "輪を​通らなく​なる",
+    "前より​楽に​輪を​通る",
+    "ぎりぎり​通る​まま​変わらない",
+    "球が​小さく​なって​落ちる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_ball_ring.webp",
+     "alt": "金ぞくの​球と輪"
+    }
+   ],
+   "id": "rika.g4.volume.q24",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-317"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "熱して​輪を​通らなく​なった​球を、ビーカーの​水で​冷やしました。どう​なりますか。",
+   "hints": [],
+   "explain": "金ぞくは​冷やすと​体積が​小さく​なり、もとに​もどるので、また​輪を​通る​ように​なります。",
+   "options": [
+    "また​輪を​通る​ように​なる",
+    "もっと​通りにくく​なる",
+    "球が​水を​すって​ふくらむ",
+    "何も​変わらない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_ball_ring.webp",
+     "alt": "金ぞくの​球と輪"
+    }
+   ],
+   "id": "rika.g4.volume.q25",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-318"
   }
  ],
  "numbers": [
@@ -742,6 +796,18 @@
    "id": "rika.g4.volume.a4",
    "world": "ふしぎ じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-317",
+   "id": "rika.g4.volume.q24",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-318",
+   "id": "rika.g4.volume.q25",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
   }
  ]
 }

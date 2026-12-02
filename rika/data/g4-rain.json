@@ -505,6 +505,84 @@
    "skill": "rika.g4.B.rain.u3#method",
    "shuffle": true,
    "no": "り4-258"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "図の​ように、アには​校庭の​土、イには​すな場の​すなを​同じ​量入れ、同じ​量の​水を​注ぎました。同じ​時間で、下の​入れ物に​水が​たくさん​たまったのは​どちらですか。",
+   "hints": [
+    "つぶの​大きいのは、土と​すなの​どちらかな。"
+   ],
+   "explain": "すな場の​すな（イ）は​つぶが​大きく、すき間も​大きいので、水が​はやく​しみこみ、下に​たくさん​たまります。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_soak.webp",
+     "alt": "土と​すなの​水の​しみこみ方の​実験"
+    }
+   ],
+   "id": "rika.g4.rain.q21",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "no": "り4-325"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "図の​実験の​結果から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "つぶの​大きい​すなの​方が、つぶの​小さい​土より、水が​はやく​しみこみました。つぶが​大きいほど、水は​しみこみやすく​なります。",
+   "options": [
+    "つぶが​大きいほど、水が​しみこみやすい",
+    "つぶが​小さいほど、水が​しみこみやすい",
+    "つぶの​大きさは、しみこみ方と​関係​ない",
+    "色が​こいほど、水が​しみこみやすい"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_soak.webp",
+     "alt": "土と​すなの​水の​しみこみ方の​実験"
+    }
+   ],
+   "id": "rika.g4.rain.q22",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "shuffle": true,
+   "no": "り4-326"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.rain.method",
+   "prompt": "図の​実験で、アとイで​同じに​して​いるじょうけんは​どれですか。",
+   "hints": [],
+   "explain": "くらべたいのは​つぶの​大きさなので、それ​以外の、注ぐ​水の​量や​入れる​量などは​同じに​します。",
+   "options": [
+    "注ぐ​水の​量と、入れた​土や​すなの量",
+    "入れた​土と​すなの、つぶの​大きさ",
+    "入れた​土と​すなの、色や​におい",
+    "何も​同じに​して​いない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_soak.webp",
+     "alt": "土と​すなの​水の​しみこみ方の​実験"
+    }
+   ],
+   "id": "rika.g4.rain.q23",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u3#method",
+   "shuffle": true,
+   "no": "り4-327"
   }
  ],
  "numbers": [
@@ -651,6 +729,24 @@
    "id": "rika.g4.rain.a4",
    "world": "ちそうの がけ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-325",
+   "id": "rika.g4.rain.q21",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-326",
+   "id": "rika.g4.rain.q22",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-327",
+   "id": "rika.g4.rain.q23",
+   "world": "ちそうの がけ／調べ方",
+   "level": "basic"
   }
  ]
 }

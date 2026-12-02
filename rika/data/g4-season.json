@@ -499,7 +499,6 @@
     }
    ],
    "answer": 3,
-   "hold": "figure",
    "id": "rika.g4.season.q23",
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
@@ -532,7 +531,6 @@
     }
    ],
    "answer": 3,
-   "hold": "figure",
    "id": "rika.g4.season.q24",
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
@@ -611,6 +609,100 @@
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
    "no": "り4-311"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g4.season.year",
+   "prompt": "カードを、ヘチマが​育つ​順に​ならべよう。",
+   "hints": [],
+   "explain": "ヘチマは、春に​芽を​出し、夏に​くきが​よく​のびて​花が​さき、実が​できます。寒く​なるとかれて、たねを​残します。",
+   "items": [
+    {
+     "img": "assets/fig/card_g4_hechima_sprout.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_grow.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_fruit.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_wither.webp",
+     "alt": "え"
+    }
+   ],
+   "id": "rika.g4.season.q25",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "no": "り4-331"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.plant",
+   "prompt": "寒く​なった​ころの​ヘチマの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "寒く​なると、ヘチマは​葉や​くきが​かれて、実の​中に​たねを​残します。",
+   "options": [
+    {
+     "img": "assets/fig/card_g4_hechima_sprout.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_grow.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_fruit.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_wither.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 3,
+   "id": "rika.g4.season.q26",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-332"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.season.plant",
+   "prompt": "あたたかく​なった​春の​ヘチマの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "春に​たねを​まくと、子葉が​出て、やがて​葉が​出て​きます。",
+   "options": [
+    {
+     "img": "assets/fig/card_g4_hechima_sprout.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_grow.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_fruit.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_hechima_wither.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q27",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-333"
   }
  ],
  "numbers": [
@@ -781,6 +873,24 @@
    "id": "rika.g4.season.a4",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-331",
+   "id": "rika.g4.season.q25",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-332",
+   "id": "rika.g4.season.q26",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-333",
+   "id": "rika.g4.season.q27",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
   }
  ]
 }

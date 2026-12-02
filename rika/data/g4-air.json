@@ -595,6 +595,85 @@
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
    "no": "り4-130"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "図のア〜ウは、空気を​とじこめた​ちゅうしゃ器の​ピストンを​おした​ようすです。手ごたえ（おし返す​力）が​いちばん​大きいのは​どれですか。",
+   "hints": [
+    "とじこめた​空気は、どれが​いちばん​おしちぢめられて​いるかな。"
+   ],
+   "explain": "とじこめた​空気は、おしちぢめられるほど、もとに​もどろうと​して​おし返す​力が​大きく​なります。いちばん​おしちぢめたウの​手ごたえが​いちばん​大きく​なります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_syringe.webp",
+     "alt": "空気を​とじこめた​ちゅうしゃ器​3本"
+    }
+   ],
+   "id": "rika.g4.air.q24",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "no": "り4-314"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "図のウの​ところで、ピストンから​手を​はなしました。ピストンは​どう​なりますか。",
+   "hints": [],
+   "explain": "おしちぢめられた​空気が​もとの​体積に​もどろうと​するので、ピストンは​上に​もどります。",
+   "options": [
+    "上にもどる",
+    "さらに​下がる",
+    "止まった​まま​動かない",
+    "下まで​一気に​下がる"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_syringe.webp",
+     "alt": "空気を​とじこめた​ちゅうしゃ器​3本"
+    }
+   ],
+   "id": "rika.g4.air.q25",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "no": "り4-315"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "図の​ちゅうしゃ器に、空気の​かわりに​水を​とじこめて、ピストンを​おしました。どう​なりますか。",
+   "hints": [],
+   "explain": "とじこめた​水は、おしても​体積が​ほとんど​変わらないので、ピストンは​ほとんど​下がりません。",
+   "options": [
+    "ピストンは​ほとんど​下がらない",
+    "アから​ウへと、同じ​ように​下がる",
+    "空気の​ときより、深く​下がる",
+    "水が​空気に​変わって、軽く​なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_syringe.webp",
+     "alt": "空気を​とじこめた​ちゅうしゃ器​3本"
+    }
+   ],
+   "id": "rika.g4.air.q26",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "shuffle": true,
+   "no": "り4-316"
   }
  ],
  "numbers": [
@@ -759,6 +838,24 @@
    "id": "rika.g4.air.a4",
    "world": "ふしぎ じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-314",
+   "id": "rika.g4.air.q24",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-315",
+   "id": "rika.g4.air.q25",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-316",
+   "id": "rika.g4.air.q26",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
   }
  ]
 }

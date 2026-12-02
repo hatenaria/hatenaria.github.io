@@ -559,6 +559,110 @@
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
    "no": "り4-182"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "図のア・イは、かん電池2ことモーターの​つなぎ方です。モーターが​速く​回るのは​どちらですか。",
+   "hints": [
+    "どちらの​つなぎ方の​方が、大きな​電流が​流れたかな。"
+   ],
+   "explain": "アは​直列つなぎで、かん電池1​この​ときより​大きな​電流が​流れるので、モーターが​速く​回ります。イの​へい列つなぎは、1​この​ときと​同じくらいの​速さです。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_series_parallel.webp",
+     "alt": "かん電池2ことモーターの​回路2つ"
+    }
+   ],
+   "id": "rika.g4.current.q22",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-319"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "図のイの​ようなかん電池の​つなぎ方を、何と​いいますか。",
+   "hints": [],
+   "explain": "2このかん電池の＋極どうし、−極どうしを​つないだ​つなぎ方を、へい列つなぎと​いいます。",
+   "options": [
+    "へい列​つなぎ",
+    "直列つなぎ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_series_parallel.webp",
+     "alt": "かん電池2ことモーターの​回路2つ"
+    }
+   ],
+   "id": "rika.g4.current.q23",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-320"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "図のアで、かん電池を​1こ​外しました。モーターは​どう​なりますか。",
+   "hints": [
+    "1こ​外すと、電気の​通り道は​つながって​いるかな。"
+   ],
+   "explain": "アの​直列つなぎでは、電気の​通り道が​1つの​輪なので、かん電池を​1こ​外すと​通り道が​切れて、モーターは​止まります。",
+   "options": [
+    "止まる",
+    "前より​速く​回る",
+    "同じ​速さで​回る",
+    "反対向きに​回る"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_series_parallel.webp",
+     "alt": "かん電池2ことモーターの​回路2つ"
+    }
+   ],
+   "id": "rika.g4.current.q24",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-321"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "図のイで、かん電池を​1こ​外しました。モーターは​どう​なりますか。",
+   "hints": [],
+   "explain": "イの​へい列つなぎでは、1こ​外しても、もう​1このかん電池との​通り道が​残るので、モーターは​回り​続けます。",
+   "options": [
+    "回り続ける",
+    "止まる",
+    "前より​速く​回る",
+    "反対向きに​回る"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_series_parallel.webp",
+     "alt": "かん電池2ことモーターの​回路2つ"
+    }
+   ],
+   "id": "rika.g4.current.q25",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-322"
   }
  ],
  "numbers": [
@@ -711,6 +815,30 @@
    "id": "rika.g4.current.a4",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-319",
+   "id": "rika.g4.current.q22",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-320",
+   "id": "rika.g4.current.q23",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-321",
+   "id": "rika.g4.current.q24",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-322",
+   "id": "rika.g4.current.q25",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
   }
  ]
 }

@@ -929,6 +929,74 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "no": "り6-103"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g6.lever.calc",
+   "prompt": "図の​てこの​左の​うでの​目もり2に、同じ​重さの​おもりを​3こ​つるしました。右の​うでの​目もり6に、同じ​おもりを​何こ​つるすと、水平に​つり合いますか。",
+   "hints": [
+    "（おもりの​数）×（支点からの​きょり）が、左右で​等しく​なれば​つり合うよ。"
+   ],
+   "explain": "左は 3×2＝6 です。右の​目もり6では 1×6＝6 に​なるので、1こで​つり合います。",
+   "answer": 1,
+   "unit": "こ",
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_balance.webp",
+     "alt": "目もりの​ついた​実験用てこ"
+    }
+   ],
+   "id": "rika.g6.lever.q37",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "no": "り6-107"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g6.lever.calc",
+   "prompt": "図の​てこで、右の​うでの​目もり3に​同じ​おもりを​つるします。何こ​つるすと、水平に​つり合いますか。",
+   "hints": [],
+   "explain": "左は 3×2＝6 です。右の​目もり3では 2×3＝6 に​なるので、2こで​つり合います。",
+   "answer": 2,
+   "unit": "こ",
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_balance.webp",
+     "alt": "目もりの​ついた​実験用てこ"
+    }
+   ],
+   "id": "rika.g6.lever.q38",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "no": "り6-108"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.lever.balance",
+   "prompt": "図の​てこの​右の​うでに、同じ​おもりを​1こだけ​つるして、水平に​つり合わせたいです。どの​目もりに​つるせば​よいですか。",
+   "hints": [],
+   "explain": "左は 3×2＝6 です。おもり1こなら、1×6＝6 と​なる​目もり6に​つるせば​つり合います。",
+   "options": [
+    "6",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_balance.webp",
+     "alt": "目もりの​ついた​実験用てこ"
+    }
+   ],
+   "id": "rika.g6.lever.q39",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "no": "り6-109"
   }
  ],
  "numbers": [
@@ -1176,6 +1244,24 @@
    "no": "り6-103",
    "id": "rika.g6.lever.q36",
    "world": "かざぐるまの みさき／てこを利用した道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-107",
+   "id": "rika.g6.lever.q37",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-108",
+   "id": "rika.g6.lever.q38",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-109",
+   "id": "rika.g6.lever.q39",
+   "world": "かざぐるまの みさき／てこのつり合い",
    "level": "basic"
   }
  ]

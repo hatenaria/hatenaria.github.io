@@ -506,6 +506,84 @@
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
    "no": "り4-283"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "図のア・イは、同じ​量の​水を​入れた​ビーカーの​一方にだけおおいを​して、数日​置いた​ようすです。水が​へったのは​どちらですか。",
+   "hints": [
+    "水面と、はじめの​水面の​印を​くらべて​みよう。"
+   ],
+   "explain": "おおいを​しなかったイは、水が​じょう発して​空気中に​出て​いったので、水が​へりました。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_evap.webp",
+     "alt": "おおいを​した​ビーカーと​しない​ビーカー"
+    }
+   ],
+   "id": "rika.g4.nwater.q22",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "no": "り4-328"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "図のアの​おおいの​内側に​ついた​水てきは、何が​もとに​なって​いますか。",
+   "hints": [],
+   "explain": "ビーカーの​水が​じょう発して​水じょう気に​なり、おおいの​内側で​冷やされて、また​水に​もどって​水てきに​なりました。",
+   "options": [
+    "ビーカーの​水が​じょう発した​水じょう気",
+    "おおいの​ラップから​しみ出た水",
+    "空気中の​ほこりが​とけた​もの",
+    "外から​しみこんで​きた​雨の水"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_evap.webp",
+     "alt": "おおいを​した​ビーカーと​しない​ビーカー"
+    }
+   ],
+   "id": "rika.g4.nwater.q23",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "no": "り4-329"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "図の​実験で、はじめに​水面の​高さに​印を​つけて​おくのは​なぜですか。",
+   "hints": [],
+   "explain": "はじめの​水面に​印を​つけて​おくと、数日後に​水が​どれだけ​へったかを、くらべる​ことが​できます。",
+   "options": [
+    "水が​どれだけ​へったかを、くらべる​ため",
+    "水が​あたたまりやすく​なる​ため",
+    "水が​じょう発しない​ように​する​ため",
+    "ビーカーが​たおれない​ように​する​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_evap.webp",
+     "alt": "おおいを​した​ビーカーと​しない​ビーカー"
+    }
+   ],
+   "id": "rika.g4.nwater.q24",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-330"
   }
  ],
  "numbers": [
@@ -658,6 +736,24 @@
    "id": "rika.g4.nwater.a4",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-328",
+   "id": "rika.g4.nwater.q22",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-329",
+   "id": "rika.g4.nwater.q23",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-330",
+   "id": "rika.g4.nwater.q24",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
   }
  ]
 }

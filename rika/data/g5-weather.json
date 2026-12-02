@@ -663,6 +663,86 @@
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
    "no": "り5-102"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "図は、3日間の​同じ​時こくの​雲の​ようすを、左から​1日目・2日目・3日目の​順に​ならべた​ものです。雲は​どの​向きへ​動いて​いますか。",
+   "hints": [
+    "雲は、九州から​日本の​どの​あたりへ​移って​いるかな。"
+   ],
+   "explain": "雲は、福岡付近→大阪付近→東京付近へと​移って​いるので、西から​東へ​動いて​います。日本付近の​天気は、およそ​西から​東へ​変わって​いきます。",
+   "options": [
+    "西から東へ",
+    "東から西へ",
+    "北から南へ",
+    "南から北へ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_cloud_map.webp",
+     "alt": "3日間の​雲の​ようすの​地図"
+    }
+   ],
+   "id": "rika.g5.weather.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "no": "り5-136"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.weather.westeast",
+   "prompt": "図の​1日目の​地図で、雨が​ふって​いると​考えられるのは、ア〜ウの​どこですか。",
+   "hints": [],
+   "explain": "1日目は、雲がアの​福岡付近に​かかって​いるので、アで​雨が​ふって​いると​考えられます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_cloud_map.webp",
+     "alt": "3日間の​雲の​ようすの​地図"
+    }
+   ],
+   "id": "rika.g5.weather.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u2#change",
+   "no": "り5-137"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.weather.forecast",
+   "prompt": "図の​3日目に​雨が​ふって​いると​考えられるのは、1日目の​地図のア〜ウの​どこですか。",
+   "hints": [
+    "3日目の​地図で、雲は​どこに​あるかな。"
+   ],
+   "explain": "3日目には、雲がウの​東京付近に​移って​いるので、ウで​雨が​ふって​いると​考えられます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_cloud_map.webp",
+     "alt": "3日間の​雲の​ようすの​地図"
+    }
+   ],
+   "id": "rika.g5.weather.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u3#forecast",
+   "no": "り5-138"
   }
  ],
  "numbers": [
@@ -845,6 +925,24 @@
    "id": "rika.g5.weather.a5",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-136",
+   "id": "rika.g5.weather.q26",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-137",
+   "id": "rika.g5.weather.q27",
+   "world": "ほしぞらの おか／天気の変わり方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-138",
+   "id": "rika.g5.weather.q28",
+   "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
   }
  ]
 }

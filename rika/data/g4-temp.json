@@ -572,6 +572,58 @@
    "skill": "rika.g4.B.temp.u3#cloudy",
    "shuffle": true,
    "no": "り4-208"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "図のア・イは、ある​2日間の​気温の​変わり方を、折れ線グラフに​表した​ものです。晴れの​日の​グラフは​どちらですか。",
+   "hints": [
+    "晴れの​日は、昼に​気温が​どう​なったかな。"
+   ],
+   "explain": "晴れの​日は、朝から​気温が​上がり、午後2時ごろに​いちばん​高く​なる​山の​形に​なります。イの​ように​変化が​小さいのは、くもりや​雨の​日です。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_temp_graph.webp",
+     "alt": "2日間の​気温の​折れ線グラフ"
+    }
+   ],
+   "id": "rika.g4.temp.q23",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "no": "り4-323"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "図のアの​日で、気温が​いちばん​高かったのは​何時ごろですか。",
+   "hints": [],
+   "explain": "アの​グラフで​いちばん​高い​点は、横じくの​14時（午後2時）です。晴れの​日は、午後2時ごろに​気温が​いちばん​高く​なります。",
+   "options": [
+    "午後2時ごろ",
+    "正午（12時）​ごろ",
+    "午前9時ごろ",
+    "午後4時ごろ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_temp_graph.webp",
+     "alt": "2日間の​気温の​折れ線グラフ"
+    }
+   ],
+   "id": "rika.g4.temp.q24",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "no": "り4-324"
   }
  ],
  "numbers": [
@@ -730,6 +782,18 @@
    "id": "rika.g4.temp.a4",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-323",
+   "id": "rika.g4.temp.q23",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-324",
+   "id": "rika.g4.temp.q24",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
   }
  ]
 }
