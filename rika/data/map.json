@@ -107,6 +107,20 @@
    "order": 11
   },
   {
+   "id": "rika.g4.B.season",
+   "name": "季節と生き物",
+   "area": "mori",
+   "grade": 4,
+   "order": 1
+  },
+  {
+   "id": "rika.g4.B.body",
+   "name": "動物のからだのつくりと運動",
+   "area": "mori",
+   "grade": 4,
+   "order": 2
+  },
+  {
    "id": "rika.g4.B.temp",
    "name": "天気と気温",
    "area": "oka",
@@ -121,11 +135,25 @@
    "order": 4
   },
   {
+   "id": "rika.g4.B.rain",
+   "name": "雨水のゆくえと地面のようす",
+   "area": "gake",
+   "grade": 4,
+   "order": 5
+  },
+  {
    "id": "rika.g4.B.moon",
    "name": "月や星の見え方",
    "area": "oka",
    "grade": 4,
    "order": 6
+  },
+  {
+   "id": "rika.g4.B.nwater",
+   "name": "自然のなかの水のすがた",
+   "area": "oka",
+   "grade": 4,
+   "order": 7
   },
   {
    "id": "rika.g4.A.air",
@@ -345,18 +373,22 @@
   {
    "strand": "life",
    "grade": 4,
-   "ready": false,
-   "label": "季節と生き物・動物のからだのつくりと運動",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g4.B.season",
+    "rika.g4.B.body"
+   ],
+   "label": ""
   },
   {
    "strand": "earth",
    "grade": 4,
    "units": [
     "rika.g4.B.temp",
-    "rika.g4.B.moon"
+    "rika.g4.B.rain",
+    "rika.g4.B.moon",
+    "rika.g4.B.nwater"
    ],
-   "label": "じゅんびちゅう：雨水のゆくえと地面のようす・自然のなかの水のすがた"
+   "label": ""
   },
   {
    "strand": "energy",

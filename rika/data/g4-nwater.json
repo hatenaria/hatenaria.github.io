@@ -1,0 +1,663 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.B.nwater",
+ "grade": 4,
+ "unit": "自然のなかの水のすがた",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g4.B.nwater.u1",
+   "key": "u1",
+   "name": "じょう発"
+  },
+  {
+   "id": "rika.g4.B.nwater.u2",
+   "key": "u2",
+   "name": "空気中の​水じょう気"
+  },
+  {
+   "id": "rika.g4.B.nwater.u3",
+   "key": "u3",
+   "name": "調べ方"
+  },
+  {
+   "id": "rika.g4.B.nwater.u4",
+   "key": "u4",
+   "name": "くらしと​水の​すがた"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.nwater.evap",
+   "label": "じょう発"
+  },
+  {
+   "tag": "rika.g4.nwater.vapor",
+   "label": "水じょう気"
+  },
+  {
+   "tag": "rika.g4.nwater.dew",
+   "label": "冷やされて​水に​もどる"
+  },
+  {
+   "tag": "rika.g4.nwater.method",
+   "label": "調べ方（おおい・印）"
+  },
+  {
+   "tag": "rika.g4.nwater.life",
+   "label": "くらしの​中の​水の​すがた"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "水が​ふっとうしなくても​水じょう気に​なって​出て​いく​ことを、じょう発と​いいます。",
+   "blanks": [
+    {
+     "answer": "じょう発",
+     "options": [
+      "じょう発",
+      "ふっとう",
+      "こおる"
+     ]
+    }
+   ],
+   "id": "rika.g4.nwater.q01",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "text": "水が、ふっとうしなくても​水面から​水じょう気に​なって​空気中に​出て​いく​ことを[[0]]という。",
+   "no": "り4-259"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "水は、100℃に​ならなくても​じょう発する。",
+   "hints": [],
+   "explain": "水は、ふっとうしなくても、水面から​少しずつ​じょう発して​います。",
+   "answer": true,
+   "id": "rika.g4.nwater.q02",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "no": "り4-260"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "じょう発した​水（水じょう気）は、目に​見える。",
+   "hints": [],
+   "explain": "水じょう気は​目に​見えない​気体です。",
+   "answer": false,
+   "id": "rika.g4.nwater.q03",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "no": "り4-261"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "外に​ほした​せんたく物が​かわくのは​なぜですか。",
+   "hints": [],
+   "explain": "せんたく物の​水が​じょう発して、水じょう気に​なって​空気中へ​出て​いくので、かわきます。",
+   "options": [
+    "ぬれて​いた​水が​じょう発したから",
+    "水が​せんたく物の​中で​消えたから",
+    "水が​こおったから",
+    "風が​水を​けしたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q04",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "shuffle": true,
+   "no": "り4-262"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "晴れた​日の​校庭の​水たまりが、時間が​たつと​小さく​なるのは​なぜですか。",
+   "hints": [],
+   "explain": "水たまりの​水は、じょう発して​空気中に​出て​いったり、地面に​しみこんだり​して、へって​いきます。",
+   "options": [
+    "水が​じょう発したり、地面に​しみこんだり​したから",
+    "日光で​水が​ふっとうして、なくなったから",
+    "水たまりの​水が、こおって​消えたから",
+    "水たまりが、ひくい​所へ​動いたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q05",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "shuffle": true,
+   "no": "り4-263"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "水が​じょう発しやすいのは​どんな​ときですか。",
+   "hints": [],
+   "explain": "日なたで​気温が​高いほど、水は​じょう発しやすく​なります。",
+   "options": [
+    "日なたで、気温が​高い​とき",
+    "日かげで、気温が​低い​とき",
+    "ふたを​して​いる​とき",
+    "夜で​とても​寒い​とき"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q06",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "shuffle": true,
+   "no": "り4-264"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "冷たい​水を​入れた​コップを、しばらく​外に​おいて​おくと、コップの​外がわに​水てきが​つきます。この​水てきは​どこから​来た​ものですか。",
+   "hints": [],
+   "explain": "空気中の​水じょう気が、冷たい​コップで​冷やされて​水に​もどった​ものです。",
+   "options": [
+    "空気中の​水じょう気が​冷やされて​水に​なった​もの",
+    "コップの​中の​水が​しみ​出した​もの",
+    "コップの​ガラスから​出て​きた​もの",
+    "雨が​ふって​きた​もの"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q07",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "no": "り4-265"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "空気中には、目に​見えない​水じょう気が​ふくまれて​いる。",
+   "hints": [],
+   "explain": "空気中には、じょう発した​水が​水じょう気と​なって​ふくまれて​います。",
+   "answer": true,
+   "id": "rika.g4.nwater.q08",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "no": "り4-266"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "冷やした​コップの​表面に​つく​水てきは、コップの​中の​水が​しみ​出した​もので​ある。",
+   "hints": [],
+   "explain": "コップの​中の​水が​しみ​出したのでは​なく、空気中の​水じょう気が​冷やされて​水に​なった​ものです。",
+   "answer": false,
+   "id": "rika.g4.nwater.q09",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "no": "り4-267"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "空気中の​水じょう気は、冷やされると​水に​もどります。",
+   "blanks": [
+    {
+     "answer": "冷や",
+     "options": [
+      "冷や",
+      "あたため",
+      "おしちぢめ"
+     ]
+    }
+   ],
+   "id": "rika.g4.nwater.q10",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "text": "空気中の​水じょう気は、[[0]]されると​水に​なる。",
+   "no": "り4-268"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "寒い​日に、まどガラスの​内がわが​水てきで​くもるのは​なぜですか。",
+   "hints": [],
+   "explain": "部屋の​空気中の​水じょう気が、外の​寒さで​冷えた​ガラスに​ふれて​冷やされ、水てきに​なります。",
+   "options": [
+    "部屋の​水じょう気が、冷たい​ガラスで​冷やされたから",
+    "外の​雨が、ガラスを​通って​しみこんだから",
+    "ガラス​その​ものから、水が​出て​きたから",
+    "ガラスが​あたたかく​なって、あせを​かいたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q11",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "no": "り4-269"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "水の​すがたの​変わり方を、じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "水は​じょう発して​水じょう気に​なり、冷やされると​また​水（水てき）に​もどります。",
+   "items": [
+    "水たまりの水",
+    "じょう発して​水じょう気に​なる",
+    "冷やされて​水てきに​なる"
+   ],
+   "id": "rika.g4.nwater.q12",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "no": "り4-270"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "ビーカーの​水が​自然に​じょう発するかを​調べます。どの​2つを​用意すると​よいですか。",
+   "hints": [],
+   "explain": "同じ​量の​水を​入れて​水面に​印を​つけ、おおいを​した​ものと​しない​ものを​くらべます。",
+   "options": [
+    "同じ​量の​水と​印。おおいの​ある​ものと、ない​もの",
+    "水の​量が​ちがう、おおいの​ない​もの2つ",
+    "印を​つけない、おおいの​ある​もの2つ",
+    "水を​入れないで、おおいを​した​もの2つ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q13",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-271"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "じょう発の​実験で、2つの​ビーカーを​おく​場所は​どう​しますか。",
+   "hints": [],
+   "explain": "くらべるのは「おおいが​あるか​ないか」なので、おく​場所は​同じに​します。",
+   "options": [
+    "同じ​場所に​おく",
+    "1つは​日なた、1つは​日かげに​おく",
+    "1つは​冷ぞう庫に​入れる",
+    "どこでも​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q14",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-272"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "おおいを​した​ビーカーの​内がわに​水てきが​ついて​いました。この​ことから​分かる​ことは​何ですか。",
+   "hints": [],
+   "explain": "ビーカーの​水が​じょう発して​水じょう気に​なり、おおいに​ふれて​冷やされ、水てきに​もどった​ことが​分かります。",
+   "options": [
+    "じょう発した​水じょう気が、おおいで​冷やされて​水に​もどった",
+    "おおいの​ビニールから、水が​しみ​出して​きた",
+    "外で​ふった​雨が、おおいの​内がわに​ついた",
+    "ビーカーの​水は、まったく​じょう発して​いない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q15",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-273"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "じょう発の​実験で、水面に​印を​つけるのは、水が​へったか​どうかを​調べる​ためで​ある。",
+   "hints": [],
+   "explain": "印を​つけて​おくと、時間が​たって​水面が​下がったか（水が​へったか）が​分かります。",
+   "answer": true,
+   "id": "rika.g4.nwater.q16",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "no": "り4-274"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "おおいを​しない​ビーカーの​水は、数日後に​印より​下がって​いました。分かる​ことは​何ですか。",
+   "hints": [],
+   "explain": "水が​じょう発して、水じょう気と​なって​空気中に​出て​いった​ため、水面が​下がりました。",
+   "options": [
+    "水が​じょう発して​空気中に​出て​いった",
+    "水が​ビーカーに​すいこまれた",
+    "水が​こおった",
+    "水がふえた"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q17",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-275"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.nwater.life",
+   "prompt": "寒い​日の​朝にきりが​出るのは​なぜですか。",
+   "hints": [],
+   "explain": "きりは、空気中の​水じょう気が​冷やされて、小さな​水の​つぶに​なって​空気中に​うかんで​いる​ものです。",
+   "options": [
+    "空気中の​水じょう気が​冷やされ、小さな​水の​つぶに​なったから",
+    "地面の​中から、水が​けむりの​ように​ふき出したから",
+    "空の​雲が、重く​なって​地面まで​落ちて​きたから",
+    "寒さで、じょう発が​とても​速く​なったから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q18",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u4#life",
+   "shuffle": true,
+   "no": "り4-276"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.nwater.life",
+   "prompt": "朝、草の​葉に​水てき（つゆ）が​ついて​いるのは​なぜですか。",
+   "hints": [],
+   "explain": "夜の​間に​冷えた​葉の​表面で、空気中の​水じょう気が​冷やされて​水てきに​なります。",
+   "options": [
+    "冷えた​葉の​表面で、空気中の​水じょう気が​水に​なったから",
+    "夜の​うちに、たくさんの​雨が​ふったから",
+    "葉の​中から、水が​しみ​出して​きたから",
+    "夜に、虫たちが​水を​運んで​おいたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q19",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u4#life",
+   "shuffle": true,
+   "no": "り4-277"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.nwater.life",
+   "prompt": "水は、地上と​空気中の​間で、すがたを​変えながら​めぐって​いる。",
+   "hints": [],
+   "explain": "水は​じょう発して​空気中に​いき、冷やされて​雨や​雪に​なって​地上に​もどる、と​すがたを​変えながら​めぐって​います。",
+   "answer": true,
+   "id": "rika.g4.nwater.q20",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u4#life",
+   "no": "り4-278"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.nwater.life",
+   "prompt": "ふたを​した​ガラスびんに​氷水を​入れて​外に​おいたら、外がわに​水てきが​つきました。びん全体の​重さは、水てきが​つく​前と​くらべて​どう​なりますか。",
+   "hints": [
+    "水てきは​どこから​来たのかな。"
+   ],
+   "explain": "空気中の​水じょう気が​水てきに​なって​びんに​ついたので、その​分だけ​重く​なります。",
+   "options": [
+    "重くなる",
+    "軽くなる",
+    "変わらない",
+    "0になる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.q21",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u4#life",
+   "shuffle": true,
+   "no": "り4-279"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "せんたく物が​早く​かわくのは、どんな​日ですか。",
+   "hints": [],
+   "explain": "晴れて​気温が​高く、風が​あると、水が​じょう発しやすく、早く​かわきます。",
+   "options": [
+    "晴れて、風が​ある日",
+    "くもりで、風が​ない日",
+    "雨の日",
+    "寒くて、しめった日"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "shuffle": true,
+   "no": "り4-280"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.nwater.life",
+   "prompt": "冬に​メガネを​かけて​外から​あたたかい​部屋に​入ると、レンズが​くもるのは​なぜですか。",
+   "hints": [],
+   "explain": "外で​冷えた​レンズに、部屋の​あたたかい​空気中の​水じょう気が​ふれて​冷やされ、小さな​水てきに​なって​くもります。",
+   "options": [
+    "冷えた​レンズで、部屋の​水じょう気が​冷やされるから",
+    "レンズの​ガラスの​中から、水が​出て​くるから",
+    "部屋の​空気が、とても​かわいて​いるから",
+    "外から​来た​レンズが、あたたかいから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.nwater.u4#life",
+   "shuffle": true,
+   "no": "り4-281"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "雲は、空気中の​水じょう気が​上空で​冷やされて、小さな​水や​氷の​つぶに​なった​もので​ある。",
+   "hints": [],
+   "explain": "上空で​冷やされた​水じょう気が、小さな​水や​氷の​つぶに​なって​うかんで​いるのが​雲です。",
+   "answer": true,
+   "id": "rika.g4.nwater.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "no": "り4-282"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.nwater.method",
+   "prompt": "水そうの​水が、ふたを​して​いないのに​いつの​まにか​へって​いました。この​水そうに​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "ふたを​して​いない​水そうの​水は、少しずつ​じょう発して​空気中に​出て​いきます。",
+   "options": [
+    "水が​じょう発して​空気中に​出て​いった",
+    "水が​水そうの​ガラスに​しみこんだ",
+    "水が​魚に​全部​飲まれた",
+    "水が​氷に​なった"
+   ],
+   "answer": 0,
+   "id": "rika.g4.nwater.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.nwater.u3#method",
+   "shuffle": true,
+   "no": "り4-283"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-259",
+   "id": "rika.g4.nwater.q01",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-260",
+   "id": "rika.g4.nwater.q02",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-261",
+   "id": "rika.g4.nwater.q03",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-262",
+   "id": "rika.g4.nwater.q04",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-263",
+   "id": "rika.g4.nwater.q05",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-264",
+   "id": "rika.g4.nwater.q06",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-265",
+   "id": "rika.g4.nwater.q07",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-266",
+   "id": "rika.g4.nwater.q08",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-267",
+   "id": "rika.g4.nwater.q09",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-268",
+   "id": "rika.g4.nwater.q10",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-269",
+   "id": "rika.g4.nwater.q11",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-270",
+   "id": "rika.g4.nwater.q12",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-271",
+   "id": "rika.g4.nwater.q13",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-272",
+   "id": "rika.g4.nwater.q14",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-273",
+   "id": "rika.g4.nwater.q15",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-274",
+   "id": "rika.g4.nwater.q16",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-275",
+   "id": "rika.g4.nwater.q17",
+   "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-276",
+   "id": "rika.g4.nwater.q18",
+   "world": "ほしぞらの おか／くらしと水のすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-277",
+   "id": "rika.g4.nwater.q19",
+   "world": "ほしぞらの おか／くらしと水のすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-278",
+   "id": "rika.g4.nwater.q20",
+   "world": "ほしぞらの おか／くらしと水のすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-279",
+   "id": "rika.g4.nwater.q21",
+   "world": "ほしぞらの おか／くらしと水のすがた",
+   "level": "basic"
+  },
+  {
+   "no": "り4-280",
+   "id": "rika.g4.nwater.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-281",
+   "id": "rika.g4.nwater.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-282",
+   "id": "rika.g4.nwater.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-283",
+   "id": "rika.g4.nwater.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

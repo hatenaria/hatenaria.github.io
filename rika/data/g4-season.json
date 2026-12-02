@@ -1,0 +1,786 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.B.season",
+ "grade": 4,
+ "unit": "季節と生き物",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g4.B.season.u1",
+   "key": "u1",
+   "name": "あたたかく​なると"
+  },
+  {
+   "id": "rika.g4.B.season.u2",
+   "key": "u2",
+   "name": "暑くなると"
+  },
+  {
+   "id": "rika.g4.B.season.u3",
+   "key": "u3",
+   "name": "すずしく​なると"
+  },
+  {
+   "id": "rika.g4.B.season.u4",
+   "key": "u4",
+   "name": "寒く​なると・1年を​ふり返る"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.season.animal",
+   "label": "季節と​動物の​活動"
+  },
+  {
+   "tag": "rika.g4.season.plant",
+   "label": "季節と​植物の​成長"
+  },
+  {
+   "tag": "rika.g4.season.temp",
+   "label": "季節と気温"
+  },
+  {
+   "tag": "rika.g4.season.year",
+   "label": "1年の変化"
+  },
+  {
+   "tag": "rika.g4.season.record",
+   "label": "記録と​調べ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.season.animal",
+   "prompt": "あたたかく​なる​春に​見られる​動物の​ようすは​どれですか。",
+   "hints": [],
+   "explain": "春にはオオカマキリの​たまごから​よう虫が​出て​きます。たまごを​うむのは​秋、ツバメが​南へ​帰るのも​秋です。",
+   "options": [
+    "オオカマキリの​たまごから、よう虫が​出て​くる",
+    "オオカマキリが、たまごを​うむ",
+    "ツバメが、南の​国へ​帰って​いく",
+    "カエルが、土の​中で​冬ごしを​する"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q01",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-284"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.season.plant",
+   "prompt": "春の​サクラの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "サクラは​春に​花が​さき、その​あと葉が​出て​きます。",
+   "options": [
+    "花が​さき、その​あと葉が​出て​くる",
+    "葉が​赤や​黄色に​色づく",
+    "葉が​全部​落ちて、えだに​芽だけが​ある",
+    "葉が​しげって、こい​緑色に​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q02",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-285"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.season.temp",
+   "prompt": "春に​なって​気温が​上がって​くると、動物の​活動が​さかんに​なり​始める。",
+   "hints": [],
+   "explain": "気温が​上がると、こん虫などが​活動を​始め、植物も​芽を​出して​育ち​始めます。",
+   "answer": true,
+   "id": "rika.g4.season.q03",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "no": "り4-286"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.season.animal",
+   "prompt": "春に​南の​国から​やって​きて、たまごを​うみ、子育てを​する​鳥は​どれですか。",
+   "hints": [],
+   "explain": "ツバメは​春に​南の​国から​やって​きて、巣を​つくって​子育てを​します。",
+   "options": [
+    "ツバメ",
+    "ハクチョウ",
+    "カラス",
+    "スズメ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q04",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-287"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.season.plant",
+   "prompt": "ヘチマの​たねを​まいて​育てるのは​いつごろですか。",
+   "hints": [],
+   "explain": "ヘチマは​寒さに​弱いので、あたたかく​なる​春に​たねを​まきます。",
+   "options": [
+    "春（あたたかく​なる​ころ）",
+    "秋（すずしく​なる​ころ）",
+    "冬（寒い​ころ）",
+    "いつでも​同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q05",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-288"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.season.animal",
+   "prompt": "暑く​なる​夏に​見られる​動物の​ようすは​どれですか。",
+   "hints": [],
+   "explain": "夏は​気温が​高く、こん虫などの​活動が​さかんで、オオカマキリの​よう虫も​大きく​育ちます。",
+   "options": [
+    "オオカマキリの​よう虫が​大きく​育つ",
+    "オオカマキリが​たまごの​中で​冬を​こす",
+    "ツバメが​南の​国から​来る",
+    "動物の​活動が​にぶく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q06",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u2#summer",
+   "shuffle": true,
+   "no": "り4-289"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.season.plant",
+   "prompt": "暑く​なる​夏の​ヘチマの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "夏は​気温が​高く、ヘチマの​くきが​ぐんぐん​のび、葉の​数も​ふえます。",
+   "options": [
+    "くきが​よく​のび、葉の​数が​ふえる",
+    "実が​かれて​茶色に​なる",
+    "芽が​出たばかりで​小さい",
+    "たねの​まま土の​中に​ある"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q07",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u2#summer",
+   "shuffle": true,
+   "no": "り4-290"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.season.temp",
+   "prompt": "1年の​うちで、気温が​いちばん​高いのは​夏で​ある。",
+   "hints": [],
+   "explain": "夏は​1年の​うちで​気温が​いちばん​高い​季節です。",
+   "answer": true,
+   "id": "rika.g4.season.q08",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u2#summer",
+   "no": "り4-291"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.season.plant",
+   "prompt": "ヘチマの​くきの​のび方は、春と​夏で​くらべると​どうですか。",
+   "hints": [],
+   "explain": "気温の​高い​夏の​方が、ヘチマの​くきは​よく​のびます。",
+   "options": [
+    "夏の​方が​よく​のびる",
+    "春の​方が​よく​のびる",
+    "どちらも​同じ",
+    "どちらも​のびない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q09",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u2#summer",
+   "shuffle": true,
+   "no": "り4-292"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.season.plant",
+   "prompt": "夏に​花がさ​いた​あと、ヘチマに​できる​ものは​何ですか。",
+   "hints": [],
+   "explain": "ヘチマは​夏に​花が​さき、その​あと実が​できます。",
+   "options": [
+    "実",
+    "子葉",
+    "芽",
+    "根だけ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q10",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u2#summer",
+   "shuffle": true,
+   "no": "り4-293"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.season.animal",
+   "prompt": "すずしく​なる​秋のオオカマキリの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "オオカマキリは​秋に​たまごを​うみ、その​たまごで​冬を​こします。",
+   "options": [
+    "たまごを​うむ",
+    "たまごから​よう虫が​出て​くる",
+    "よう虫が​大きく​育ち​始める",
+    "冬ごしの​場所から​出て​くる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q11",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-294"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.season.plant",
+   "prompt": "すずしく​なる​秋の​ヘチマの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "秋に​なると、ヘチマの​実が​大きく​なって​中に​たねが​でき、やがて​かれ​始めます。",
+   "options": [
+    "実が​大きく​なり、やがて​かれ​始める",
+    "たねを​まく​ところ",
+    "芽が​出たばかり",
+    "くきが​いちばん​よく​のびる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q12",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-295"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.season.plant",
+   "prompt": "秋の​サクラの​葉の​ようすは​どれですか。",
+   "hints": [],
+   "explain": "秋に​なると、サクラの​葉は​赤や​黄色に​色づき、落ち​始めます。",
+   "options": [
+    "色づいて、落ち​始める",
+    "芽が​出始める",
+    "花がさく",
+    "こい​緑色で​しげる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q13",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-296"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.season.animal",
+   "prompt": "秋に​なると、ツバメは​南の​国へ​帰って​いく。",
+   "hints": [],
+   "explain": "ツバメは​秋に​なると、あたたかい​南の​国へ​わたって​いきます。",
+   "answer": true,
+   "id": "rika.g4.season.q14",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "no": "り4-297"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.season.animal",
+   "prompt": "秋に​なると、こん虫の​数や​活動は​どう​なりますか。",
+   "hints": [],
+   "explain": "気温が​下がる​秋には、こん虫の​数が​へり、活動も​にぶく​なって​いきます。",
+   "options": [
+    "だんだん​少なく、にぶく​なる",
+    "だんだん​多く、さかんに​なる",
+    "夏と同じ",
+    "きゅうに​ふえる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q15",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-298"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.animal",
+   "prompt": "寒い​冬、オオカマキリは​どの​ように​すごして​いますか。",
+   "hints": [],
+   "explain": "オオカマキリは、秋に​うんだ​たまごの​すがたで​冬を​こします。",
+   "options": [
+    "たまごの​すがたで​冬を​こす",
+    "成虫の​すがたで​活動して​いる",
+    "よう虫が​大きく​育って​いる",
+    "さなぎに​なって​飛び回る"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q16",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-299"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.plant",
+   "prompt": "冬の​サクラの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "冬の​サクラは​葉が​落ちて​いますが、えだには​春に​そなえた​芽が​ついて​います。",
+   "options": [
+    "葉が​落ち、えだに​芽が​ついて​いる",
+    "花が​さいて​いる",
+    "葉が​しげって​いる",
+    "実が​たくさん​ついて​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q17",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-300"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.plant",
+   "prompt": "冬の​ヘチマは​どう​なって​いますか。",
+   "hints": [],
+   "explain": "ヘチマは​冬に​なると​かれますが、実の​中に​できた​たねが​次の​年に​そなえて​います。",
+   "options": [
+    "かれて、たねが​次の​年に​そなえて​いる",
+    "くきが、ぐんぐん​よく​のびて​いる",
+    "黄色い​花が、たくさん​さいて​いる",
+    "芽が、土から​出たばかりで​ある"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q18",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-301"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g4.season.temp",
+   "prompt": "季節を、気温が​高い​じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "1年の​うちでは、夏が​最も​高く、冬が​最も​低く​なります（春と​秋は、その​間です）。",
+   "items": [
+    "夏",
+    "春",
+    "冬"
+   ],
+   "id": "rika.g4.season.q19",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "no": "り4-302"
+  },
+  {
+   "kind": "group",
+   "set": "u4",
+   "tag": "rika.g4.season.animal",
+   "prompt": "冬ごしの​すがたで​分けよう。",
+   "hints": [],
+   "explain": "オオカマキリは​たまごで、ナナホシテントウは​成虫で、冬を​こします。",
+   "groups": [
+    "たまごで​冬ごし",
+    "成虫で​冬ごし"
+   ],
+   "items": [
+    {
+     "label": "オオカマキリ",
+     "group": 0
+    },
+    {
+     "label": "ナナホシテントウ",
+     "group": 1
+    }
+   ],
+   "id": "rika.g4.season.q20",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "no": "り4-303"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.year",
+   "prompt": "1年間の​生き物の​観察から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "気温が​高い​時期は​活動や​成長が​さかんで、気温が​低い​時期は​にぶく​なります。生き物の​ようすは​気温と​関係が​あります。",
+   "options": [
+    "動物の​活動や​植物の​成長は、気温と​関係が​ある",
+    "生き物の​ようすは​1年中​変わらない",
+    "気温と​生き物は​関係が​ない",
+    "冬が​生き物に​とって​いちばん​活動しやすい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q21",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-304"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.record",
+   "prompt": "1年間、同じ​木を​観察して​記録する​とき、大切な​ことは​何ですか。",
+   "hints": [],
+   "explain": "同じ​木を、日時や​気温と​いっしょに​続けて​記録すると、季節に​よる​変化と​気温の​関係が​よく​分かります。",
+   "options": [
+    "同じ​木を、日時・気温と​いっしょに​続けて​記録する",
+    "観察する​たびに、ちがう​木を​えらんで​記録する",
+    "木の​ようすだけ​記録し、気温は​記録しない",
+    "気に​なった​日に、1回だけ​記録すれば​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.q22",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-305"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.season.plant",
+   "prompt": "冬の​サクラの​えだは​どれですか。",
+   "hints": [],
+   "explain": "冬の​サクラは​葉が​落ち、えだに​芽だけが​ついて​います。",
+   "options": [
+    {
+     "img": "assets/fig/card_g4_sakura_spring.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_sakura_summer.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_sakura_autumn.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_sakura_winter.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 3,
+   "hold": "figure",
+   "id": "rika.g4.season.q23",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-306"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.season.animal",
+   "prompt": "秋のオオカマキリの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "オオカマキリは​秋に​たまごを​うみます。たまごの​まま冬を​こし、春に​よう虫が​出て​きます。",
+   "options": [
+    {
+     "img": "assets/fig/card_g4_mantis_egg.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_mantis_larva.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_mantis_adult.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g4_mantis_laying.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 3,
+   "hold": "figure",
+   "id": "rika.g4.season.q24",
+   "level": "basic",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-307"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.season.animal",
+   "prompt": "ナナホシテントウは、冬を​どの​ような​すがたで​すごしますか。",
+   "hints": [],
+   "explain": "ナナホシテントウは​成虫の​すがたで、落ち葉の​下などに​じっと​して​冬を​こします。",
+   "options": [
+    "成虫の​すがたで、落ち葉の​下などで​じっと​すごす",
+    "たまごの​すがたで、えだの​上で​すごす",
+    "よう虫の​すがたで、元気に​活動して​いる",
+    "さなぎの​すがたで、木の​上で​すごす"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.season.u3#autumn",
+   "shuffle": true,
+   "no": "り4-308"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.season.year",
+   "prompt": "冬に​サクラの​えだに​ついて​いる​芽は、何の​ために​ありますか。",
+   "hints": [],
+   "explain": "冬の​芽は、春に​あたたかく​なると​花や​葉を​出す​ための​ものです。",
+   "options": [
+    "春に​花や​葉を​出す​ため",
+    "冬の​間に​実を​つける​ため",
+    "寒さで​葉を​落とす​ため",
+    "虫の​えさに​なる​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.season.u4#winter",
+   "shuffle": true,
+   "no": "り4-309"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.season.plant",
+   "prompt": "ヘチマの​くきは、1日の​うちでも、気温の​高い​昼の​方が​よく​のびる。",
+   "hints": [],
+   "explain": "ふつう、気温の​高い​ときの​方が​植物は​よく​成長します。",
+   "answer": true,
+   "id": "rika.g4.season.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.season.u2#summer",
+   "no": "り4-310"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.season.temp",
+   "prompt": "ある​年の​春は、例年より​気温が​低い​日が​続きました。サクラの​花は​どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "サクラの​開花は​気温と​関係が​あり、気温が​低い​日が​続くと、さくのが​おそく​なります。",
+   "options": [
+    "さくのが​おそく​なる",
+    "さくのが​早く​なる",
+    "さかない",
+    "秋にさく"
+   ],
+   "answer": 0,
+   "id": "rika.g4.season.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.season.u1#spring",
+   "shuffle": true,
+   "no": "り4-311"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-284",
+   "id": "rika.g4.season.q01",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-285",
+   "id": "rika.g4.season.q02",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-286",
+   "id": "rika.g4.season.q03",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-287",
+   "id": "rika.g4.season.q04",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-288",
+   "id": "rika.g4.season.q05",
+   "world": "いきものの もり／あたたかくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-289",
+   "id": "rika.g4.season.q06",
+   "world": "いきものの もり／暑くなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-290",
+   "id": "rika.g4.season.q07",
+   "world": "いきものの もり／暑くなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-291",
+   "id": "rika.g4.season.q08",
+   "world": "いきものの もり／暑くなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-292",
+   "id": "rika.g4.season.q09",
+   "world": "いきものの もり／暑くなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-293",
+   "id": "rika.g4.season.q10",
+   "world": "いきものの もり／暑くなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-294",
+   "id": "rika.g4.season.q11",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-295",
+   "id": "rika.g4.season.q12",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-296",
+   "id": "rika.g4.season.q13",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-297",
+   "id": "rika.g4.season.q14",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-298",
+   "id": "rika.g4.season.q15",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-299",
+   "id": "rika.g4.season.q16",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-300",
+   "id": "rika.g4.season.q17",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-301",
+   "id": "rika.g4.season.q18",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-302",
+   "id": "rika.g4.season.q19",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-303",
+   "id": "rika.g4.season.q20",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-304",
+   "id": "rika.g4.season.q21",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-305",
+   "id": "rika.g4.season.q22",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-306",
+   "id": "rika.g4.season.q23",
+   "world": "いきものの もり／寒くなると・1年をふり返る",
+   "level": "basic"
+  },
+  {
+   "no": "り4-307",
+   "id": "rika.g4.season.q24",
+   "world": "いきものの もり／すずしくなると",
+   "level": "basic"
+  },
+  {
+   "no": "り4-308",
+   "id": "rika.g4.season.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-309",
+   "id": "rika.g4.season.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-310",
+   "id": "rika.g4.season.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-311",
+   "id": "rika.g4.season.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

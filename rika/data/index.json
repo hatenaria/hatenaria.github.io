@@ -250,6 +250,46 @@
    "name": "天気と気温",
    "file": "g4-temp.json",
    "order": 3
+  },
+  {
+   "key": "body",
+   "id": "rika.g4.B.body",
+   "grade": 4,
+   "area": "mori",
+   "strand": "life",
+   "name": "動物の​からだの​つくりと​運動",
+   "file": "g4-body.json",
+   "order": 2
+  },
+  {
+   "key": "rain",
+   "id": "rika.g4.B.rain",
+   "grade": 4,
+   "area": "gake",
+   "strand": "earth",
+   "name": "雨水の​ゆくえと​地面の​ようす",
+   "file": "g4-rain.json",
+   "order": 5
+  },
+  {
+   "key": "nwater",
+   "id": "rika.g4.B.nwater",
+   "grade": 4,
+   "area": "oka",
+   "strand": "earth",
+   "name": "自然の​なかの​水の​すがた",
+   "file": "g4-nwater.json",
+   "order": 7
+  },
+  {
+   "key": "season",
+   "id": "rika.g4.B.season",
+   "grade": 4,
+   "area": "mori",
+   "strand": "life",
+   "name": "季節と​生き物",
+   "file": "g4-season.json",
+   "order": 1
   }
  ]
 }

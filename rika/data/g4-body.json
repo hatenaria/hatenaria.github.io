@@ -1,0 +1,757 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.B.body",
+ "grade": 4,
+ "unit": "動物のからだのつくりと運動",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g4.B.body.u1",
+   "key": "u1",
+   "name": "ほねと​その​はたらき"
+  },
+  {
+   "id": "rika.g4.B.body.u2",
+   "key": "u2",
+   "name": "きん肉の​はたらき"
+  },
+  {
+   "id": "rika.g4.B.body.u3",
+   "key": "u3",
+   "name": "曲がる​ところ（関{節|せつ}）"
+  },
+  {
+   "id": "rika.g4.B.body.u4",
+   "key": "u4",
+   "name": "ほかの​動物の​からだ"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.body.bone",
+   "label": "ほねの​はたらき"
+  },
+  {
+   "tag": "rika.g4.body.muscle",
+   "label": "きん肉の​はたらき"
+  },
+  {
+   "tag": "rika.g4.body.joint",
+   "label": "関{節|せつ}"
+  },
+  {
+   "tag": "rika.g4.body.move",
+   "label": "からだが​動く​しくみ"
+  },
+  {
+   "tag": "rika.g4.body.animal",
+   "label": "ほかの​動物の​からだ"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.body.bone",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "かたい​部分には​ほね、やわらかい​部分には​きん肉が​あります。",
+   "blanks": [
+    {
+     "answer": "ほね",
+     "options": [
+      "ほね",
+      "きん肉",
+      "関{節|せつ}"
+     ]
+    },
+    {
+     "answer": "きん肉",
+     "options": [
+      "ほね",
+      "きん肉",
+      "関{節|せつ}"
+     ]
+    }
+   ],
+   "id": "rika.g4.body.q01",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u1#bone",
+   "text": "うでを​さわった​とき、かたい​部分には[[0]]があり、やわらかい​部分には[[1]]がある。",
+   "no": "り4-209"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g4.body.bone",
+   "prompt": "ほねの​はたらきを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "ほねは、からだを​ささえ、のうや​心ぞうなどを​守り、きん肉と​いっしょに​からだを​動かします。食べ物を​こなすのは​ほねでは​ありません。",
+   "options": [
+    "からだを​ささえる",
+    "からだの​中の​やわらかい​部分を​守る",
+    "きん肉と​いっしょに​からだを​動かす",
+    "食べ物を​こなす"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g4.body.q02",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u1#bone",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り4-210"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.body.bone",
+   "prompt": "頭の​ほねは、どんな​はたらきを​して​いますか。",
+   "hints": [],
+   "explain": "頭の​ほねは、中に​ある​やわらかい​のうを​守って​います。",
+   "options": [
+    "中に​あるの​うを​守る",
+    "食べ物を​運ぶ",
+    "からだを​曲げる",
+    "血をつくる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q03",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u1#bone",
+   "shuffle": true,
+   "no": "り4-211"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.body.bone",
+   "prompt": "むねの​ほね（ろっこつ）は、何を​守って​いますか。",
+   "hints": [],
+   "explain": "むねの​ほねは、かごの​ような​形で、心ぞうや​はいを​守って​います。",
+   "options": [
+    "心ぞうや、はい",
+    "のうや、目",
+    "口や、鼻",
+    "きん肉や、ひふ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q04",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u1#bone",
+   "shuffle": true,
+   "no": "り4-212"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.body.bone",
+   "prompt": "人の​からだには、たくさんの​ほねが​ある。",
+   "hints": [],
+   "explain": "人の​からだには、大小​合わせて​200こほどの​ほねが​あります。",
+   "answer": true,
+   "id": "rika.g4.body.q05",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u1#bone",
+   "no": "り4-213"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "うでを​曲げる​とき、うでの​内がわの​きん肉は​どう​なりますか。",
+   "hints": [],
+   "explain": "うでを​曲げる​とき、内がわの​きん肉は​ちぢみ、外がわの​きん肉は​ゆるみます。",
+   "options": [
+    "ちぢむ",
+    "ゆるむ",
+    "変わらない",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q06",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "shuffle": true,
+   "no": "り4-214"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "うでを​のばす​とき、うでの​内がわの​きん肉は​どう​なりますか。",
+   "hints": [],
+   "explain": "うでを​のばす​とき、内がわの​きん肉は​ゆるみ、外がわの​きん肉は​ちぢみます。",
+   "options": [
+    "ゆるむ",
+    "ちぢむ",
+    "かたくなる",
+    "変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q07",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "shuffle": true,
+   "no": "り4-215"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.body.move",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "からだは、ほねに​ついて​いる​きん肉が​ちぢんだり​ゆるんだり​する​ことで​動きます。",
+   "blanks": [
+    {
+     "answer": "きん肉",
+     "options": [
+      "きん肉",
+      "ほね",
+      "ひふ"
+     ]
+    }
+   ],
+   "id": "rika.g4.body.q08",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "text": "からだは、ほねに​ついて​いる[[0]]がちぢんだり​ゆるんだり​する​ことで​動く。",
+   "no": "り4-216"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "うでを​曲げる​ときは、内がわと​外がわの​きん肉が​両方とも​ちぢむ。",
+   "hints": [],
+   "explain": "曲げる​ときは、内がわが​ちぢみ、外がわは​ゆるみます。両方が​ちぢむ​わけでは​ありません。",
+   "answer": false,
+   "id": "rika.g4.body.q09",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "no": "り4-217"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "うでを​曲げた​ときと、のばした​ときの​内がわの​きん肉の​ようすに​分けよう。",
+   "hints": [],
+   "explain": "曲げる​ときは​内がわが​ちぢんで​外がわが​ゆるみ、のばす​ときは​外がわが​ちぢんで​内がわが​ゆるみます。",
+   "groups": [
+    "ちぢむ",
+    "ゆるむ"
+   ],
+   "items": [
+    {
+     "label": "曲げた​ときの​内がわ",
+     "group": 0
+    },
+    {
+     "label": "のばした​ときの​外がわ",
+     "group": 0
+    },
+    {
+     "label": "曲げた​ときの​外がわ",
+     "group": 1
+    },
+    {
+     "label": "のばした​ときの​内がわ",
+     "group": 1
+    }
+   ],
+   "id": "rika.g4.body.q10",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "no": "り4-218"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.move",
+   "prompt": "きん肉は、どこに​ついて​いますか。",
+   "hints": [],
+   "explain": "きん肉は​ほねに​ついて​いて、ちぢんだり​ゆるんだり​して​ほねを​動かします。",
+   "options": [
+    "ほね",
+    "ひふだけ",
+    "かみの毛",
+    "つめ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q11",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "shuffle": true,
+   "no": "り4-219"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "うでに​力を​入れて​曲げた​とき、内がわの​きん肉が​もり上がって​かたく​なるのは​なぜですか。",
+   "hints": [],
+   "explain": "きん肉は​ちぢむと​短く​太く​なり、かたく​なります。",
+   "options": [
+    "きん肉が​ちぢんで​いるから",
+    "ほねが​ふくらんで​いるから",
+    "ひふが​あつく​なるから",
+    "関節が​曲がらないから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q12",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "shuffle": true,
+   "no": "り4-220"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "ほねと​ほねの​つなぎ目で、曲がる​ところを​関{節|せつ}と​いいます。",
+   "blanks": [
+    {
+     "answer": "関{節|せつ}",
+     "options": [
+      "関{節|せつ}",
+      "きん肉",
+      "ほね"
+     ]
+    }
+   ],
+   "id": "rika.g4.body.q13",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "text": "ほねと​ほねの​つなぎ目で、からだが​曲がる​ところを[[0]]という。",
+   "no": "り4-221"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "関{節|せつ}が​ある​ところを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "ひじ・ひざ・手首には​関{節|せつ}が​あり、曲げる​ことが​できます。すねの​真ん中は​曲がりません。",
+   "options": [
+    "ひじ",
+    "ひざ",
+    "手首",
+    "すねの​真ん中"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g4.body.q14",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り4-222"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "からだは、関{節|せつ}の​ところでしか​曲がらない。",
+   "hints": [],
+   "explain": "ほねは​かたくて​曲がらないので、からだは​関{節|せつ}の​ところで​曲がります。",
+   "answer": true,
+   "id": "rika.g4.body.q15",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "no": "り4-223"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "指が​何か所も​曲がるのは​なぜですか。",
+   "hints": [],
+   "explain": "指には​関{節|せつ}が​いくつも​あるので、何か所も​曲げる​ことが​できます。",
+   "options": [
+    "指には​関{節|せつ}が​いくつも​あるから",
+    "指の​ほねが​やわらかいから",
+    "指には​きん肉が​ないから",
+    "指には​ほねが​ないから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q16",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "shuffle": true,
+   "no": "り4-224"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "図は​人の​ほねです。曲がる​ところ（関{節|せつ}）は、ア〜エの​どれですか。2つ​えらぼう。",
+   "hints": [],
+   "explain": "ア（手首）とウ（ひざ）が​関{節|せつ}です。イ（上うでの​ほねの​真ん中）やエ（すねの​ほねの​真ん中）は、ほねの​1本の​中なので​曲がりません。",
+   "options": [
+    "アとウ",
+    "イとエ",
+    "アとイ",
+    "ウとエ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_skeleton.webp",
+     "alt": "人の​ほねの図"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g4.body.q17",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "no": "り4-225"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "図は、うでを​曲げた​ときと​のばした​ときの​ほねと​きん肉です。ちぢんで​いる​きん肉を​2つ​えらんだ​組み合わせは​どれですか。",
+   "hints": [
+    "曲げた​ときは​内がわ、のばした​ときは​外がわが…。"
+   ],
+   "explain": "曲げた​ときは​内がわのア、のばした​ときは​外がわのエが​ちぢんで​います。",
+   "options": [
+    "アとエ",
+    "アとウ",
+    "イとウ",
+    "イとエ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_arm.webp",
+     "alt": "うでの​ほねと​きん肉の図"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g4.body.q18",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "no": "り4-226"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "ウサギが​走る​とき、人と​同じ​ように​何の​はたらきで​からだを​動かして​いますか。",
+   "hints": [],
+   "explain": "ウサギも​人と​同じ​ように、ほね・きん肉・関{節|せつ}の​はたらきで​からだを​動かして​います。",
+   "options": [
+    "ほね・きん肉・関{節|せつ}",
+    "ほねと、体の毛",
+    "きん肉と、ひふ",
+    "つめと、ひふと毛"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q19",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "no": "り4-227"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "イヌや​ネコにも、人と​同じ​ように​ほね・きん肉・関{節|せつ}が​ある。",
+   "hints": [],
+   "explain": "ほねの​ある​動物は、人と​同じ​ように、ほね・きん肉・関{節|せつ}の​はたらきで​動きます。",
+   "answer": true,
+   "id": "rika.g4.body.q20",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "no": "り4-228"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "魚は​どの​ように​して​からだを​動かして​いますか。",
+   "hints": [],
+   "explain": "魚にも​ほねと​きん肉が​あり、きん肉で​からだを​くねらせて​泳ぎます。",
+   "options": [
+    "ほねと​きん肉で、からだを​くねらせる",
+    "ほねが​なく、水に​おされて​動く",
+    "ひれだけで、きん肉は​使わない",
+    "口から​水を​はき出して​進む"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q21",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "no": "り4-229"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "ハトの​つばさの​中には​何が​ありますか。",
+   "hints": [],
+   "explain": "鳥の​つばさの​中にも​ほねと​きん肉が​あり、きん肉の​力で​はばたきます。",
+   "options": [
+    "ほねと​きん肉",
+    "空気だけ",
+    "水",
+    "何もない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.q22",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "no": "り4-230"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "ひざを​曲げる​とき、ももの​後ろがわの​きん肉は​どう​なりますか。",
+   "hints": [
+    "ひざも​うでと​同じ​しくみだよ。曲がる​方の​きん肉は…。"
+   ],
+   "explain": "ひざを​曲げる​ときは、曲がる​方（後ろがわ）の​きん肉が​ちぢみ、前がわの​きん肉が​ゆるみます。",
+   "options": [
+    "ちぢむ",
+    "ゆるむ",
+    "なくなる",
+    "変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "shuffle": true,
+   "no": "り4-231"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.body.bone",
+   "prompt": "赤ちゃんの​ころは、大人より​やわらかい​ほねが​多い。",
+   "hints": [],
+   "explain": "赤ちゃんの​ほねには​やわらかい​部分が​多く、成長するに​つれて​かたく​なって​いきます。",
+   "answer": true,
+   "id": "rika.g4.body.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.body.u1#bone",
+   "no": "り4-232"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.body.joint",
+   "prompt": "もし​関{節|せつ}が​なく、うでの​ほねが​1本だけだったら、どう​なるでしょう。",
+   "hints": [],
+   "explain": "関{節|せつ}が​ないと、ほねと​ほねの​つなぎ目が​ないので、うでを​曲げる​ことが​できません。",
+   "options": [
+    "うでを​曲げる​ことが​できない",
+    "うでが、どこでも​よく​曲がる",
+    "うでが、ひじ以外で​曲がる",
+    "ふだんと、何も​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.body.u3#joint",
+   "shuffle": true,
+   "no": "り4-233"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.body.animal",
+   "prompt": "バッタや​カブトムシの​からだの​かたい​部分は、人と​くらべて​どんな​ちがいが​ありますか。",
+   "hints": [],
+   "explain": "こん虫は、からだの​外がわが​かたいからで​おおわれて​います。人の​ように​中に​ほねが​ある​つくりとは​ちがいます。",
+   "options": [
+    "からだの​外がわが​かたい（外がわが​からで​おおわれる）",
+    "人と​同じく、からだの​中に​ほねが​ある",
+    "かたい​部分は​どこにも​ない",
+    "頭だけが​かたい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.body.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "no": "り4-234"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-209",
+   "id": "rika.g4.body.q01",
+   "world": "いきものの もり／ほねとそのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-210",
+   "id": "rika.g4.body.q02",
+   "world": "いきものの もり／ほねとそのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-211",
+   "id": "rika.g4.body.q03",
+   "world": "いきものの もり／ほねとそのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-212",
+   "id": "rika.g4.body.q04",
+   "world": "いきものの もり／ほねとそのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-213",
+   "id": "rika.g4.body.q05",
+   "world": "いきものの もり／ほねとそのはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-214",
+   "id": "rika.g4.body.q06",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-215",
+   "id": "rika.g4.body.q07",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-216",
+   "id": "rika.g4.body.q08",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-217",
+   "id": "rika.g4.body.q09",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-218",
+   "id": "rika.g4.body.q10",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-219",
+   "id": "rika.g4.body.q11",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-220",
+   "id": "rika.g4.body.q12",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-221",
+   "id": "rika.g4.body.q13",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-222",
+   "id": "rika.g4.body.q14",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-223",
+   "id": "rika.g4.body.q15",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-224",
+   "id": "rika.g4.body.q16",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-225",
+   "id": "rika.g4.body.q17",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-226",
+   "id": "rika.g4.body.q18",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-227",
+   "id": "rika.g4.body.q19",
+   "world": "いきものの もり／ほかの動物のからだ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-228",
+   "id": "rika.g4.body.q20",
+   "world": "いきものの もり／ほかの動物のからだ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-229",
+   "id": "rika.g4.body.q21",
+   "world": "いきものの もり／ほかの動物のからだ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-230",
+   "id": "rika.g4.body.q22",
+   "world": "いきものの もり／ほかの動物のからだ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-231",
+   "id": "rika.g4.body.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-232",
+   "id": "rika.g4.body.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-233",
+   "id": "rika.g4.body.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-234",
+   "id": "rika.g4.body.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -1,0 +1,656 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.B.rain",
+ "grade": 4,
+ "unit": "雨水のゆくえと地面のようす",
+ "area": "gake",
+ "units": [
+  {
+   "id": "rika.g4.B.rain.u1",
+   "key": "u1",
+   "name": "雨水の​流れ方"
+  },
+  {
+   "id": "rika.g4.B.rain.u2",
+   "key": "u2",
+   "name": "しみこみ方"
+  },
+  {
+   "id": "rika.g4.B.rain.u3",
+   "key": "u3",
+   "name": "調べ方"
+  },
+  {
+   "id": "rika.g4.B.rain.u4",
+   "key": "u4",
+   "name": "くらしと​雨水"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.rain.flow",
+   "label": "高い​所から​低い​所へ"
+  },
+  {
+   "tag": "rika.g4.rain.puddle",
+   "label": "水たまりの​できる所"
+  },
+  {
+   "tag": "rika.g4.rain.soak",
+   "label": "つぶの​大きさと​しみこみ方"
+  },
+  {
+   "tag": "rika.g4.rain.method",
+   "label": "じょうけんを​そろえた​実験"
+  },
+  {
+   "tag": "rika.g4.rain.life",
+   "label": "くらしと​雨水"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "地面に​流れる​雨水は、どの​ように​流れますか。",
+   "hints": [],
+   "explain": "雨水は、高い​所から​低い​所へ​流れます。",
+   "options": [
+    "高い​所から​低い​所へ",
+    "低い​所から​高い​所へ",
+    "平らな​所から​坂の​上へ",
+    "決まった​向きは​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q01",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "no": "り4-235"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "雨水は、高い​所から​低い​所へ​流れて​集まります。",
+   "blanks": [
+    {
+     "answer": "高い",
+     "options": [
+      "高い",
+      "低い"
+     ]
+    },
+    {
+     "answer": "低い",
+     "options": [
+      "高い",
+      "低い"
+     ]
+    }
+   ],
+   "id": "rika.g4.rain.q02",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "text": "雨水は、[[0]]所から[[1]]所へ​流れて​集まる。",
+   "no": "り4-236"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.puddle",
+   "prompt": "水たまりが​できやすいのは、どんな​所ですか。",
+   "hints": [],
+   "explain": "雨水は​低い​所に​集まるので、まわりより​低い​所に​水たまりが​できます。",
+   "options": [
+    "まわりより​低い所",
+    "まわりより​高い所",
+    "坂の​とちゅう",
+    "山の​てっぺん"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q03",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "no": "り4-237"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "地面の​かたむきを​調べる​ために、雨水の​流れて​いた​所に​とい（半分に​切ったつつ）を​おき、ビー玉を​のせました。ビー玉が​転がった​方は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "ビー玉は​低い​方へ​転がります。雨水も、ビー玉が​転がった​低い​方へ​流れて​いた​ことが​分かります。",
+   "options": [
+    "低く​なって​いる",
+    "高く​なって​いる",
+    "平らに​なって​いる",
+    "かたむきは​分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q04",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "no": "り4-238"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "雨水が​流れた​あとを​たどると、地面の​かたむきが​分かる。",
+   "hints": [],
+   "explain": "雨水は​高い​所から​低い​所へ​流れるので、流れた​あとから​地面の​高い・低いが​分かります。",
+   "answer": true,
+   "id": "rika.g4.rain.q05",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "no": "り4-239"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.puddle",
+   "prompt": "水平な​校庭で、一か所だけに​大きな​水たまりが​できました。その​場所に​ついて​考えられる​ことは​何ですか。",
+   "hints": [],
+   "explain": "目では​分かりにくくても、水たまりの​できる​所は​まわりより​少し​低く​なって​います。",
+   "options": [
+    "まわりより​少し​へこんで​低く​なって​いる",
+    "まわりより​少し​もり上がって​いる",
+    "土の​つぶが​とても​大きい",
+    "日当たりが​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q06",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "no": "り4-240"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "校庭の​土と​すな場の​すなに​同じ​量の​水を​流すと、水が​早く​しみこむのは​どちらですか。",
+   "hints": [
+    "虫めがねで​見ると、つぶの​大きさが​ちがうよ。"
+   ],
+   "explain": "すなは​つぶが​大きく、つぶと​つぶの​すき間が​大きいので、水が​早く​しみこみます。",
+   "options": [
+    "すな場の​すな",
+    "校庭の土",
+    "どちらも​同じ",
+    "どちらも​しみこまない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q07",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "shuffle": true,
+   "no": "り4-241"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "つぶが​大きいほど、すき間が​大きく、水が​早く​しみこみます。",
+   "blanks": [
+    {
+     "answer": "大きい",
+     "options": [
+      "大きい",
+      "小さい"
+     ]
+    }
+   ],
+   "id": "rika.g4.rain.q08",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "text": "つぶが[[0]]ほど、水は​早く​しみこむ。",
+   "no": "り4-242"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "じゃり（小石）・すな・校庭の​土を、水が​しみこむのが​早い​じゅんに​ならべると​どう​なりますか。",
+   "hints": [],
+   "explain": "つぶが​大きいほど​早く​しみこむので、じゃり→すな→土の​じゅんです。",
+   "options": [
+    "じゃり→すな→土",
+    "土→すな→じゃり",
+    "すな→土→じゃり",
+    "どれも同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q09",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "shuffle": true,
+   "no": "り4-243"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.rain.puddle",
+   "prompt": "つぶが​小さい​土の​地面ほど、水たまりが​できやすい。",
+   "hints": [],
+   "explain": "つぶが​小さいと​水が​しみこみにくいので、水たまりが​できやすく​なります。",
+   "answer": true,
+   "id": "rika.g4.rain.q10",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "no": "り4-244"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "雨上がりの​公園に、土の​道と​じゃりの​道が​あります。くつを​ぬらしにくいのは​どちらですか。",
+   "hints": [],
+   "explain": "じゃりは​つぶが​大きく​水が​早く​しみこむので、水たまりが​できにくく、くつが​ぬれにくいです。",
+   "options": [
+    "じゃりの道",
+    "土の道",
+    "どちらも​同じ",
+    "どちらも​ぬれない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q11",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "shuffle": true,
+   "no": "り4-245"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "水が​しみこむのが​早い​じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "つぶが​大きい​じゅん（じゃり→すな→ねん土の​多い​土）に、水が​早く​しみこみます。",
+   "items": [
+    "じゃり",
+    "すな",
+    "ねん土の​多い土"
+   ],
+   "id": "rika.g4.rain.q12",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "no": "り4-246"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.rain.method",
+   "prompt": "土と​すなの​水の​しみこみ方を​くらべる​実験で、同じに​するじょうけんは​どれですか。",
+   "hints": [],
+   "explain": "調べたい「つぶの​大きさ（種類）」だけを​変え、土や​すなの​量、流す​水の​量などは​同じに​します。",
+   "options": [
+    "土や​すなの​量と、流す​水の量",
+    "土や​すなの​種類",
+    "土や​すなの​種類と量",
+    "何も​同じに​しなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q13",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u3#method",
+   "shuffle": true,
+   "no": "り4-247"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.rain.method",
+   "prompt": "土と​すなに​水を​流す​実験で、すなには​少し、土には​たくさんの​水を​流して​しまいました。何が​よく​ないですか。",
+   "hints": [],
+   "explain": "流す​水の​量が​ちがうと、しみこみ方の​ちがいが「つぶの​大きさ」に​よる​ものか​分かりません。",
+   "options": [
+    "流す​水の​量が​ちがうので、正しく​くらべられない",
+    "流した​水の​温度が、分からなく​なる",
+    "土と​すなの​色が、ちがって​見える",
+    "くらべる​物が、2つしか​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q14",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u3#method",
+   "shuffle": true,
+   "no": "り4-248"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.rain.method",
+   "prompt": "しみこみ方の​早さを、何で​くらべると​よいですか。",
+   "hints": [],
+   "explain": "同じ​量の​水を​流し、下に​水が​たまるまでの​時間（または​一定時間に​たまった​量）で​くらべます。",
+   "options": [
+    "水が​下に​たまるまでの​時間",
+    "下に​たまった​水の色",
+    "入れた​土の​重さだけ",
+    "入れ物の​コップの形"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q15",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u3#method",
+   "shuffle": true,
+   "no": "り4-249"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.rain.method",
+   "prompt": "土と​すなの​しみこみ方を​くらべる​ときは、同じ​大きさ・同じ​あなの​入れ物を​使う。",
+   "hints": [],
+   "explain": "入れ物の​大きさや​あなの​数が​ちがうと、正しく​くらべられません。",
+   "answer": true,
+   "id": "rika.g4.rain.q16",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u3#method",
+   "no": "り4-250"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.rain.life",
+   "prompt": "道路の​はしに​みぞ（側​こう）が​あるのは​なぜですか。",
+   "hints": [],
+   "explain": "道路は​真ん中が​少し​高く、はしが​低く​つくられて​います。はしの​みぞに​雨水が​集まって​流れます。",
+   "options": [
+    "雨水を​集めて​流す​ため",
+    "道路を​高く​する​ため",
+    "車を​止める​ため",
+    "土を​ためる​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q17",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u4#life",
+   "shuffle": true,
+   "no": "り4-251"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.rain.life",
+   "prompt": "校庭の​すな場や​グラウンドに、水はけの​よい​すなや​小石を​まくのは​なぜですか。",
+   "hints": [],
+   "explain": "つぶの​大きい​すなや​小石は​水が​しみこみやすいので、水たまりが​できにくく​なります。",
+   "options": [
+    "水が​しみこみやすく、水たまりが​できにくいから",
+    "水を​ためて、小さな​池を​つくる​ため",
+    "地面を​かたく​して、高く​する​ため",
+    "地面の​色を、きれいに​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q18",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u4#life",
+   "shuffle": true,
+   "no": "り4-252"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.rain.life",
+   "prompt": "大雨の​とき、まわりより​低い​土地には​水が​集まりやすい。",
+   "hints": [],
+   "explain": "雨水は​高い​所から​低い​所へ​流れるので、低い​土地には​水が​集まりやすく、注意が​必要です。",
+   "answer": true,
+   "id": "rika.g4.rain.q19",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u4#life",
+   "no": "り4-253"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.rain.life",
+   "prompt": "雨の​日に、ベランダの​水が​はい水口へ​流れて​いくのは​なぜですか。",
+   "hints": [],
+   "explain": "ベランダは​わずかに​かたむいて​いて、はい​水口の​方が​低く​なって​いるので、水が​流れて​いきます。",
+   "options": [
+    "はい​水口の​方が​低く​なって​いるから",
+    "はい​水口が​水を​すいこむ​力が​あるから",
+    "ベランダが​平らだから",
+    "風が​ふいて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.q20",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u4#life",
+   "shuffle": true,
+   "no": "り4-254"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "花だんの​土に​水を​やると、なかなか​しみこまずに​たまって​しまいます。しみこみやすく​するには、どう​すると​よいですか。",
+   "hints": [],
+   "explain": "つぶの​大きい​すなや​小石を​まぜると、すき間が​大きく​なり、水が​しみこみやすく​なります。",
+   "options": [
+    "つぶの​大きい​すなや​小石を​まぜる",
+    "つぶの​細かい​ねん土を​まぜる",
+    "土を​強く​ふみ​かためる",
+    "水を​もっと​たくさん​やる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "shuffle": true,
+   "no": "り4-255"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "ビー玉を​のせても​転がらないほど​平らに​見える​道でも、雨水が​流れて​いました。どう​いう​ことが​考えられますか。",
+   "hints": [],
+   "explain": "ごく​わずかな​かたむきでも、雨水は​低い​方へ​流れます。",
+   "options": [
+    "目に​見えないほど​少し​かたむいて​いる",
+    "雨水は​平らでも​上へ​流れる",
+    "ビー玉が​こわれて​いた",
+    "風が​水を​おしたから​流れただけ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "no": "り4-256"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.rain.soak",
+   "prompt": "しみこんだ​雨水は、地下水と​なって、井戸や​川の​水の​もとに​なる​ことが​ある。",
+   "hints": [],
+   "explain": "地面に​しみこんだ​雨水は​地下水に​なり、わき水や​川の​水の​もとに​なります。",
+   "answer": true,
+   "id": "rika.g4.rain.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.rain.u2#soak",
+   "no": "り4-257"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.rain.method",
+   "prompt": "土と​すなの​しみこみ方を​調べたら、1回目と​2回目で​結果が​少し​ちがいました。どう​すると​よいですか。",
+   "hints": [],
+   "explain": "結果が​ばらつく​ことが​あるので、何回か​調べて​くらべ、まとめます。",
+   "options": [
+    "何回か​調べて、結果を​くらべて​まとめる",
+    "いちばん​はじめの​結果だけを​使う",
+    "自分の​予想に​合う​方だけを​使う",
+    "もう​調べるのを、やめて​しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g4.rain.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.rain.u3#method",
+   "shuffle": true,
+   "no": "り4-258"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-235",
+   "id": "rika.g4.rain.q01",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-236",
+   "id": "rika.g4.rain.q02",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-237",
+   "id": "rika.g4.rain.q03",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-238",
+   "id": "rika.g4.rain.q04",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-239",
+   "id": "rika.g4.rain.q05",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-240",
+   "id": "rika.g4.rain.q06",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-241",
+   "id": "rika.g4.rain.q07",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-242",
+   "id": "rika.g4.rain.q08",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-243",
+   "id": "rika.g4.rain.q09",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-244",
+   "id": "rika.g4.rain.q10",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-245",
+   "id": "rika.g4.rain.q11",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-246",
+   "id": "rika.g4.rain.q12",
+   "world": "ちそうの がけ／しみこみ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-247",
+   "id": "rika.g4.rain.q13",
+   "world": "ちそうの がけ／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-248",
+   "id": "rika.g4.rain.q14",
+   "world": "ちそうの がけ／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-249",
+   "id": "rika.g4.rain.q15",
+   "world": "ちそうの がけ／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-250",
+   "id": "rika.g4.rain.q16",
+   "world": "ちそうの がけ／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-251",
+   "id": "rika.g4.rain.q17",
+   "world": "ちそうの がけ／くらしと雨水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-252",
+   "id": "rika.g4.rain.q18",
+   "world": "ちそうの がけ／くらしと雨水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-253",
+   "id": "rika.g4.rain.q19",
+   "world": "ちそうの がけ／くらしと雨水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-254",
+   "id": "rika.g4.rain.q20",
+   "world": "ちそうの がけ／くらしと雨水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-255",
+   "id": "rika.g4.rain.a1",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-256",
+   "id": "rika.g4.rain.a2",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-257",
+   "id": "rika.g4.rain.a3",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-258",
+   "id": "rika.g4.rain.a4",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  }
+ ]
+}
