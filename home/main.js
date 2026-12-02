@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.33.0';
-import * as books from '../common/books.js?v=0.33.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.33.0';
-import * as classroom from '../common/classroom.js?v=0.33.0';
-import { showPicker } from '../common/book-picker.js?v=0.33.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.33.0';
+import * as store from '../common/store.js?v=0.34.0';
+import * as books from '../common/books.js?v=0.34.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.34.0';
+import * as classroom from '../common/classroom.js?v=0.34.0';
+import { showPicker } from '../common/book-picker.js?v=0.34.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.34.0';
 
-export const HOME_VERSION = '0.33.0';
+export const HOME_VERSION = '0.34.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -1462,6 +1462,7 @@ async function openSchool(tab = 'hw') {
     m.append(h('div', { class: 'hopts tabs room-tabs', role: 'tablist' }, ...ROOM_TABS.map(([k, label]) =>
       h('button', { class: 'btn xmat' + (tab === k ? ' on' : ''), role: 'tab', 'aria-selected': String(tab === k), 'data-tab': k, ...(tab === k ? { 'data-default': '' } : {}), onclick: () => openSchool(k) },
         label, k === 'poll' && nOpen ? h('span', { class: 'rbadge' }, String(nOpen)) : k === 'thx' && thxNewCount() ? h('span', { class: 'rbadge' }, String(thxNewCount())) : null))));
+    if (!cls.teacher && R.gifts && R.gifts.length) m.append(h('div', { class: 'giftbar' }, h('span', {}, '🎁 せんせいから ごほうびが とどいて いるよ'), h('button', { class: 'btn go small', 'data-act': 'giftopen', onclick: openGifts }, 'ひらく')));
     const body = h('div', { class: 'room-body', 'data-scroll': '1' });
     m.append(body);
     if (tab === 'hw') {
@@ -1472,20 +1473,156 @@ async function openSchool(tab = 'hw') {
     }
     if (tab === 'poll') roomPolls(body, R);
     if (tab === 'thx') roomThanks(body, R);
-    if (tab === 'wall') {
-      if (!R.board.length) body.append(h('p', { class: 'body small' }, 'まだ はりがみは ないよ。'));
-      for (const kind of ['クラスの めあて', 'かかり', 'そのほか']) {
-        const its = R.board.filter((b) => b.kind === kind); if (!its.length) continue;
-        body.append(h('h3', { class: 'sec' }, kind === 'クラスの めあて' ? '🎯 クラスの めあて' : kind === 'かかり' ? '🙋 かかりから' : '🧷 そのほか'),
-          h('div', { class: 'wall' }, ...its.map((b) => h('article', { class: 'poster' + (kind === 'クラスの めあて' ? ' goal' : '') }, h('h3', {}, b.title), b.body ? h('p', {}, ...linkify(b.body)) : null))));
-      }
-    }
+    if (tab === 'wall') roomWall(body, R);
     if (tab === 'memo') {
       if (!R.memory.length) body.append(h('p', { class: 'body small' }, 'まだ おもいでは ないよ。せんせいが かくと ここに ならぶよ。'));
       else body.append(h('ol', { class: 'timeline' }, ...R.memory.map((x) => h('li', {}, h('span', { class: 'tday' }, kanaDate(x.date)), h('span', { class: 'tmark' }, x.mark || '⭐'),
         h('div', {}, h('b', {}, x.title), x.body ? h('p', {}, x.body) : null)))));
     }
     m.append(h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', onclick: closeModal }, 'とじる')));
+  });
+}
+// ------------------------------------------------------------------ はりがみ（0.34.0：子どもが つくった 画像・PDF も。せんせいが みてから はられる）
+const b64url = (data, mime) => { const bin = atob(data), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([bytes], { type: mime })); };
+function roomWall(body, R) {
+  const mine = R.myPosters || [];
+  if (R.posterOn && !cls.teacher) {
+    const wait = mine.filter((x) => x.state === 'しんせい').length, max = R.posterWaitMax || 2;
+    body.append(h('div', { class: 'row', style: 'justify-content:flex-start;align-items:center;gap:12px;margin:2px 0 10px' },
+      h('button', { class: 'btn go', 'data-act': 'postnew', ...(wait >= max ? { disabled: '' } : {}), onclick: () => openPosterForm() }, '🖼 はりがみを おくる'),
+      h('span', { class: 'pmeta' }, wait >= max ? 'せんせいが みおわるまで まってね' : 'え（PNG・JPEG）か PDF を おくれるよ')));
+  }
+  for (const x of mine) body.append(h('div', { class: 'poll ' + (x.state === 'しんせい' ? 'wait' : 'ask') }, h('h3', {}, (x.state === 'しんせい' ? '📝 ' : '↩ ') + x.title),
+    h('p', {}, x.state === 'しんせい' ? 'せんせいが みて いるよ。もう すこし まってね。' : 'せんせいから もどされたよ。なおして もう いちど おくってね。')));
+  if (cls.teacher && R.posterOn) body.append(h('p', { class: 'pnote tnote' }, '先生の 冒険の書です。子どもが おくった はりがみは、先生用ページの「🏫 教室」で しょうにん すると ここに 出ます。'));
+  if (!R.board.length) body.append(h('p', { class: 'body small' }, 'まだ はりがみは ないよ。'));
+  for (const kind of ['クラスの めあて', 'かかり', 'そのほか']) {
+    const its = R.board.filter((b) => b.kind === kind); if (!its.length) continue;
+    body.append(h('h3', { class: 'sec' }, kind === 'クラスの めあて' ? '🎯 クラスの めあて' : kind === 'かかり' ? '🙋 かかりから' : '🧷 そのほか'),
+      h('div', { class: 'wall' }, ...its.map((b) => b.file ? posterCard(b) : h('article', { class: 'poster' + (kind === 'クラスの めあて' ? ' goal' : '') }, h('h3', {}, b.title), b.body ? h('p', {}, ...linkify(b.body)) : null))));
+  }
+}
+function posterCard(b) {
+  const pdf = b.file === 'application/pdf';
+  const pic = h('div', { class: 'ppic' }, h('span', { class: 'pload' }, pdf ? '📄' : 'よみこんで いるよ…'));
+  const card = h('article', { class: 'poster file' }, h('h3', {}, b.title), pic, b.mine ? h('p', { class: 'pmeta' }, '✔ あなたが つくった はりがみ') : null);
+  const open = h('button', { class: 'btn small', 'data-act': 'postopen', 'data-id': b.id, onclick: () => openPosterView(b) }, pdf ? '📄 ひらく' : '🔍 おおきく みる');
+  card.append(h('div', { class: 'row' }, open));
+  classroom.posterFile(book.id, b.id, pdf ? 'thumb' : 'full').then((r) => {
+    if (r && r.ok) pic.replaceChildren(h('img', { src: `data:${r.mime};base64,${r.data}`, alt: b.title }));
+    else if (!pdf) pic.replaceChildren(h('span', { class: 'pload' }, 'よみこめなかったよ'));
+  });
+  return card;
+}
+function openPosterView(b) {
+  const pdf = b.file === 'application/pdf';
+  openModal(async (m) => {
+    m.className = 'modal build school pview';
+    const box = h('div', { class: 'ttbox', 'data-scroll': '1' }, h('p', { class: 'body' }, 'よみこんで いるよ…'));
+    m.append(h('h2', {}, '🧷 ' + b.title), box, h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: () => openSchool('wall') }, 'もどる')));
+    const r = await classroom.posterFile(book.id, b.id, 'full');
+    if (!r || !r.ok) { box.replaceChildren(h('p', { class: 'body' }, 'よみこめなかったよ。あとで もう いちど ためしてね。')); return; }
+    const url = b64url(r.data, r.mime);
+    if (!pdf) box.replaceChildren(h('img', { class: 'ttimg', src: url, alt: b.title }));
+    else {
+      const a = h('a', { class: 'btn go', href: url, target: '_blank', rel: 'noopener', 'data-act': 'open-pdf' }, '📄 PDFを ひらく');
+      box.replaceChildren(a, h('p', { class: 'body small' }, 'べつの がめんで ひらくよ。みおわったら もどってきてね。'));
+      requestAnimationFrame(() => focusButton(a));
+    }
+  });
+}
+const POSTER_MAX = 4 * 1024 * 1024;
+/** 画像は 1600px・JPEG に ちいさく して おくる（Chromebook の 通信と せんせいの ドライブに やさしく） */
+async function shrinkImage(file) {
+  if (file.size <= 700 * 1024) { const bm0 = await createImageBitmap(file).catch(() => null); if (bm0 && Math.max(bm0.width, bm0.height) <= 1600) return file; }
+  const bmp = await createImageBitmap(file);
+  const sc = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * sc), hh = Math.round(bmp.height * sc);
+  const c = document.createElement('canvas'); c.width = w; c.height = hh;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, hh); g.drawImage(bmp, 0, 0, w, hh);
+  return await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.86));
+}
+const blobB64 = (blob) => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(blob); });
+function openPosterForm() {
+  let pick = null; // { blob, mime, url }
+  openModal((m) => {
+    m.className = 'modal build school';
+    m.append(h('h2', {}, '🖼 はりがみを おくる'));
+    const title = h('input', { class: 'todo-input pin', maxlength: '40', placeholder: 'れい：いきもの がかりの おしらせ', 'aria-label': 'だい' });
+    let kind = 'かかり';
+    const kinds = h('div', { class: 'hopts' }, ...[['かかり', '🙋 かかり'], ['そのほか', '🧷 そのほか']].map(([k, label]) => {
+      const b = h('button', { class: 'btn xmat' + (k === kind ? ' on' : ''), 'data-kind': k, 'aria-pressed': String(k === kind), type: 'button' }, label);
+      b.onclick = () => { kind = k; kinds.querySelectorAll('[data-kind]').forEach((y) => { const on = y.dataset.kind === kind; y.classList.toggle('on', on); y.setAttribute('aria-pressed', String(on)); }); };
+      return b;
+    }));
+    const file = h('input', { type: 'file', accept: 'image/png,image/jpeg,application/pdf', class: 'pfile', 'aria-label': 'ファイルを えらぶ' });
+    const prev = h('div', { class: 'ppic' }, h('span', { class: 'pload' }, 'まだ えらんで いないよ'));
+    const err = h('p', { class: 'perr' });
+    const send = h('button', { class: 'btn go', 'data-act': 'postsend', disabled: '' }, 'おくる');
+    const ok = () => { send.disabled = !(pick && title.value.trim()); };
+    title.oninput = ok;
+    file.onchange = async () => {
+      err.textContent = ''; pick = null; ok();
+      const f = file.files && file.files[0]; if (!f) return;
+      try {
+        if (f.type === 'application/pdf') {
+          if (f.size > POSTER_MAX) throw new Error('PDFが おおきすぎるよ（4MBまで）。ページを へらしてね。');
+          pick = { blob: f, mime: 'application/pdf' };
+          prev.replaceChildren(h('span', { class: 'pload' }, '📄 ' + f.name));
+        } else if (f.type === 'image/png' || f.type === 'image/jpeg') {
+          prev.replaceChildren(h('span', { class: 'pload' }, 'じゅんびして いるよ…'));
+          const blob = await shrinkImage(f);
+          if (blob.size > POSTER_MAX) throw new Error('えが おおきすぎるよ。');
+          pick = { blob, mime: blob.type === 'image/png' ? 'image/png' : 'image/jpeg' };
+          prev.replaceChildren(h('img', { src: URL.createObjectURL(blob), alt: '' }));
+        } else throw new Error('え（PNG・JPEG）か PDF を えらんでね。');
+        if (!title.value.trim()) title.value = f.name.replace(/\.[^.]+$/, '').slice(0, 40);
+      } catch (e) { prev.replaceChildren(h('span', { class: 'pload' }, 'まだ えらんで いないよ')); err.textContent = e.message || 'よみこめなかったよ'; file.value = ''; }
+      ok();
+    };
+    send.onclick = async () => {
+      send.disabled = true; send.textContent = 'おくって いるよ…'; err.textContent = '';
+      const r = await classroom.poster(book.id, { title: title.value.trim(), kind, mime: pick.mime, data: await blobB64(pick.blob) });
+      if (r && r.ok) {
+        const R = classRoom(); R.myPosters = [...(R.myPosters || []), { id: r.id, title: title.value.trim(), state: 'しんせい', file: pick.mime }];
+        await saveClassRoom(); note('おくったよ。せんせいが みてから はられるよ'); openSchool('wall'); return;
+      }
+      const why = { big: 'ファイルが おおきすぎるよ（4MBまで）', type: 'え（PNG・JPEG）か PDF を えらんでね', waiting: 'せんせいが みおわるまで まってね', off: 'いまは おくれないよ', short: 'だいを かいてね' };
+      err.textContent = why[r && r.code] || 'おくれなかったよ。あとで もう いちど ためしてね';
+      send.textContent = 'おくる'; ok();
+    };
+    m.append(h('p', { class: 'plabel' }, '① なにの はりがみ？'), kinds, h('p', { class: 'plabel' }, '② だい'), title,
+      h('p', { class: 'plabel' }, '③ ファイル（Canva などで つくった え か PDF）'), h('label', { class: 'btn sky pfilebtn' }, '📁 ファイルを えらぶ', file), prev, err,
+      h('p', { class: 'pnote' }, 'せんせいが みてから、みんなの かべに はられるよ。しゃしんや なまえ・じゅうしょなどは いれないでね。'),
+      h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', onclick: () => openSchool('wall') }, 'もどる'), send));
+  });
+}
+// ------------------------------------------------------------------ せんせいからの ごほうび（0.34.0）
+let giftShown = false;
+function checkGifts() {
+  const R = cls && !cls.invalid && !cls.teacher ? cls.room : null;
+  if (!R || !R.gifts || !R.gifts.length || giftShown) return;
+  if (modalOpen) { setTimeout(checkGifts, 1500); return; }
+  giftShown = true; openGifts();
+}
+function openGifts() {
+  const R = classRoom(), list = (R && R.gifts) || [];
+  if (!list.length) return;
+  const total = list.reduce((a, g) => a + g.coin, 0);
+  openModal((m) => {
+    m.className = 'modal build school gift';
+    const take = h('button', { class: 'btn go', 'data-act': 'gifttake', 'data-default': '' }, `🪙 ${total} うけとる`);
+    take.onclick = async () => {
+      take.disabled = true; take.textContent = 'うけとって いるよ…';
+      const r = await classroom.giftClaim(book.id, list.map((g) => g.id));
+      if (!r || !r.ok) { note('うけとれなかったよ。あとで もう いちど ためしてね'); take.disabled = false; take.textContent = `🪙 ${total} うけとる`; return; }
+      if (r.coin > 0) wallet = await store.update(`${book.id}/wallet`, (w) => { w = w || { coin: 0, materials: {} }; w.coin = (w.coin || 0) + r.coin; return w; }, { fallback: { coin: 0, materials: {} } });
+      R.gifts = []; await saveClassRoom(); renderHud(); closeModal();
+      if (r.coin > 0) note(`🪙 ${r.coin}コイン もらったよ`);
+    };
+    m.append(h('h2', {}, '🎁 せんせいから ごほうび'),
+      h('div', { class: 'giftlist', 'data-scroll': '1' }, ...list.map((g) => h('div', { class: 'giftrow' + (g.salary ? ' sal' : '') }, h('b', { class: 'gcoin' }, `🪙 ${g.coin}`),
+        h('div', {}, h('div', { class: 'gwhy' }, g.why || 'がんばったね'), g.note ? h('div', { class: 'gnote' }, '💬 ' + g.note) : null)))),
+      h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'later', onclick: closeModal }, 'あとで'), take));
   });
 }
 function roomPolls(body, R) {
@@ -1699,7 +1836,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.33.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.33.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.33.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.33.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.33.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.34.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.34.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.34.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.34.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.34.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -3285,7 +3422,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.33.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.34.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3393,10 +3530,10 @@ async function start() {
     if (modalOpen) { const wait = setInterval(() => { if (!modalOpen) { clearInterval(wait); openJoin(link); } }, 300); } else openJoin(link);
   }
   // 先生の設定とお知らせを読み直し、送れていない要約を送る（待たずに うしろで）
-  classroom.refresh(book.id).then((c) => { if (c) { cls = c; refreshHomework(); uploadIsland(); loadThxSeen(); } });
+  classroom.refresh(book.id).then((c) => { if (c) { cls = c; refreshHomework(); uploadIsland(); loadThxSeen(); checkGifts(); } });
   classroom.flush(book.id);
   classroom.flushBugs(book.id); // 🐞 の 知らせ（0.31.0）
   // テスト用
-  window.__home = { player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
+  window.__home = { openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
 }
 start();

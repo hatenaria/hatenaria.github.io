@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.33.0';
+import * as store from './store.js?v=0.34.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -237,6 +237,32 @@ export async function thanks(bookId, to, word) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url || cls.invalid) return null;
   try { return (await post(cls.url, { action: 'thanks', code: cls.code, number: cls.number, token: cls.token, to, word }, 15000)) || null; } catch { return null; }
+}
+
+/** はりがみを おくる（GAS 2.27.0）。v：{ title, kind, mime, data(base64) }。{ ok, id } か { ok:false, code:'type'|'big'|'waiting'|'off'|'short' } か null */
+export async function poster(bookId, v) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try { return (await post(cls.url, { action: 'poster', code: cls.code, number: cls.number, token: cls.token, ...v }, 60000)) || null; } catch { return null; }
+}
+const posterMem = new Map(); // 1回 読んだ はりがみの ファイル（この ページを ひらいて いる あいだだけ）
+/** はりがみの ファイル（k：'full'｜'thumb'）。{ ok, mime, data } か null */
+export async function posterFile(bookId, id, k = 'full') {
+  const key = `${bookId}|${id}|${k}`;
+  if (posterMem.has(key)) return posterMem.get(key);
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try {
+    const res = await post(cls.url, { action: 'posterFile', code: cls.code, number: cls.number, token: cls.token, id, k }, 40000);
+    if (res && res.ok) posterMem.set(key, res);
+    return res || null;
+  } catch { return null; }
+}
+/** せんせいからの ごほうびを うけとる（GAS 2.27.0）。{ ok, coin, items } か null */
+export async function giftClaim(bookId, ids) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try { return (await post(cls.url, { action: 'giftClaim', code: cls.code, number: cls.number, token: cls.token, ids }, 20000)) || null; } catch { return null; }
 }
 
 export async function useCode(bookId, key) {

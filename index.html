@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.33.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.33.0">
-<link rel="manifest" href="manifest.json?v=0.33.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.34.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.34.0">
+<link rel="manifest" href="manifest.json?v=0.34.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -209,6 +209,14 @@
   .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:4px 0 10px}
   .poster{background:#fffdf4;border-radius:6px;padding:12px 14px;box-shadow:0 3px 8px rgba(0,0,0,.12);transform:rotate(-.6deg)}.poster:nth-child(2n){transform:rotate(.7deg)}
   .poster.goal{background:#fff1f0}.poster h3{margin:0 0 6px;font-size:20px}.poster p{margin:0;font-size:17px;white-space:pre-wrap}
+  .poster.file{display:flex;flex-direction:column;gap:6px}.poster .row{margin:0;justify-content:flex-start}
+  .ppic{min-height:90px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;overflow:hidden}.ppic img{max-width:100%;max-height:340px;display:block}.pload{font-size:16px;color:#8a7a5a;padding:10px}.poster.file .ppic .pload:only-child{font-size:40px}
+  .pfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.pfilebtn{position:relative;display:inline-flex;margin:2px 0 8px;cursor:pointer}.pfilebtn:focus-within{outline:3px solid #3d8bfd;outline-offset:2px}
+  .modal:not(.pview) .ppic img{max-height:190px}.poster .ppic img{max-height:340px}
+  .giftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4c9;border:2px solid #f0c84a;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:18px;font-weight:bold}
+  .giftlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 10px}
+  .giftrow{display:flex;gap:14px;align-items:center;background:#fffbea;border-radius:12px;padding:10px 14px;border:2px solid #f3dc8a}.giftrow.sal{background:#eef8ff;border-color:#b9dcf5}
+  .gcoin{font-size:24px;white-space:nowrap}.gwhy{font-size:19px;font-weight:bold}.gnote{font-size:17px;color:#5a5040;margin-top:2px}
   .timeline{list-style:none;margin:6px 0;padding:0 0 0 8px;border-left:4px solid #f1c84b}
   .timeline li{display:grid;grid-template-columns:7.5em 2em 1fr;gap:6px;align-items:start;padding:6px 0 6px 8px;font-size:18px}
   .timeline .tday{color:#7a6a50;font-size:16px}.timeline p{margin:2px 0 0;font-size:16px}
@@ -345,6 +353,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.33.0"></script>
+<script type="module" src="home/main.js?v=0.34.0"></script>
 </body>
 </html>
