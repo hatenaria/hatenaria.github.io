@@ -107,11 +107,39 @@
    "order": 11
   },
   {
+   "id": "rika.g4.B.temp",
+   "name": "天気と気温",
+   "area": "oka",
+   "grade": 4,
+   "order": 3
+  },
+  {
+   "id": "rika.g4.A.current",
+   "name": "電流のはたらき",
+   "area": "misaki",
+   "grade": 4,
+   "order": 4
+  },
+  {
    "id": "rika.g4.B.moon",
    "name": "月や星の見え方",
    "area": "oka",
    "grade": 4,
    "order": 6
+  },
+  {
+   "id": "rika.g4.A.air",
+   "name": "とじこめた空気と水",
+   "area": "jikken",
+   "grade": 4,
+   "order": 8
+  },
+  {
+   "id": "rika.g4.A.volume",
+   "name": "物の体積と温度",
+   "area": "jikken",
+   "grade": 4,
+   "order": 9
   },
   {
    "id": "rika.g4.A.heat",
@@ -298,18 +326,21 @@
   {
    "strand": "energy",
    "grade": 4,
-   "ready": false,
-   "label": "電流のはたらき",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g4.A.current"
+   ],
+   "label": ""
   },
   {
    "strand": "particle",
    "grade": 4,
    "units": [
+    "rika.g4.A.air",
+    "rika.g4.A.volume",
     "rika.g4.A.heat",
     "rika.g4.A.water"
    ],
-   "label": "じゅんびちゅう：とじこめた空気と水・物の体積と温度"
+   "label": ""
   },
   {
    "strand": "life",
@@ -322,9 +353,10 @@
    "strand": "earth",
    "grade": 4,
    "units": [
+    "rika.g4.B.temp",
     "rika.g4.B.moon"
    ],
-   "label": "じゅんびちゅう：天気と気温・雨水のゆくえと地面のようす・自然のなかの水のすがた"
+   "label": "じゅんびちゅう：雨水のゆくえと地面のようす・自然のなかの水のすがた"
   },
   {
    "strand": "energy",

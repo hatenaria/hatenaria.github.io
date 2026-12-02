@@ -1,0 +1,747 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.A.volume",
+ "grade": 4,
+ "unit": "物の体積と温度",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g4.A.volume.u1",
+   "key": "u1",
+   "name": "空気の​体積と​温度"
+  },
+  {
+   "id": "rika.g4.A.volume.u2",
+   "key": "u2",
+   "name": "水の​体積と​温度"
+  },
+  {
+   "id": "rika.g4.A.volume.u3",
+   "key": "u3",
+   "name": "金ぞくの​体積と​温度"
+  },
+  {
+   "id": "rika.g4.A.volume.u4",
+   "key": "u4",
+   "name": "くらべ方と​くらし"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.volume.air",
+   "label": "空気の​体積と​温度"
+  },
+  {
+   "tag": "rika.g4.volume.water",
+   "label": "水の​体積と​温度"
+  },
+  {
+   "tag": "rika.g4.volume.metal",
+   "label": "金ぞくの​体積と​温度"
+  },
+  {
+   "tag": "rika.g4.volume.compare",
+   "label": "変わり方の​大きさの​ちがい"
+  },
+  {
+   "tag": "rika.g4.volume.life",
+   "label": "くらしの​中の​体積の​変化"
+  },
+  {
+   "tag": "rika.g4.volume.method",
+   "label": "調べ方と​安全"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "空気を​とじこめた​試験管を​湯に​入れると、空気の​体積は​どう​なりますか。",
+   "hints": [],
+   "explain": "空気は​あたためられると、体積が​大きく​なります。",
+   "options": [
+    "大きくなる",
+    "小さくなる",
+    "変わらない",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q01",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "no": "り4-131"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "空気を​とじこめた​試験管を​氷水に​入れると、空気の​体積は​どう​なりますか。",
+   "hints": [],
+   "explain": "空気は​冷やされると、体積が​小さく​なります。",
+   "options": [
+    "小さくなる",
+    "大きくなる",
+    "変わらない",
+    "水になる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q02",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "no": "り4-132"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "細い​ガラス管に​水を​少し​入れて​印に​し、空気を​とじこめた​試験管に​つけました。試験管を​湯で​あたためると、印の​水は​どう​なりますか。",
+   "hints": [
+    "中の​空気の​体積が​大きく​なると、印の​水は​おされて…。"
+   ],
+   "explain": "あたためられた​空気の​体積が​大きく​なり、印の​水を​おし上げるので、上に​動きます。",
+   "options": [
+    "上に動く",
+    "下に動く",
+    "動かない",
+    "消える"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q03",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "no": "り4-133"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "空気は、あたためると​体積が​大きく​なり、冷やすと​小さく​なります。",
+   "blanks": [
+    {
+     "answer": "大きく",
+     "options": [
+      "大きく",
+      "小さく"
+     ]
+    },
+    {
+     "answer": "小さく",
+     "options": [
+      "大きく",
+      "小さく"
+     ]
+    }
+   ],
+   "id": "rika.g4.volume.q04",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "text": "空気は、あたためると​体積が[[0]]なり、冷やすと​体積が[[1]]なる。",
+   "no": "り4-134"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "へこんだ​ピンポン玉を​湯に​入れると、元の​形に​もどる​ことが​あります。それは​なぜですか。",
+   "hints": [],
+   "explain": "中の​空気が​あたためられて​体積が​大きく​なり、内がわから​おし広げるので、元の​形に​もどります。",
+   "options": [
+    "中の​空気が​あたためられて、体積が​大きく​なるから",
+    "ピンポン玉が​湯を​すいこむから",
+    "湯が​ピンポン玉を​外から​おすから",
+    "ピンポン玉の​プラスチックが​とけるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q05",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "no": "り4-135"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "空の​ペットボトルに​ふたを​して​冷たい​水に​つけると、ペットボトルが​少し​へこむ​ことが​ある。",
+   "hints": [],
+   "explain": "中の​空気が​冷やされて​体積が​小さく​なるので、ペットボトルが​少し​へこむ​ことが​あります。",
+   "answer": true,
+   "id": "rika.g4.volume.q06",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "no": "り4-136"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.volume.water",
+   "prompt": "水を​いっぱいに​入れた​試験管に​ガラス管つきの​せんを​して、湯で​あたためました。ガラス管の​水面は​どう​なりますか。",
+   "hints": [],
+   "explain": "水も​あたためられると​体積が​大きく​なるので、水面は​少し​上がります。",
+   "options": [
+    "少し上がる",
+    "少し下がる",
+    "変わらない",
+    "大きく​下がる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q07",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u2#water",
+   "shuffle": true,
+   "no": "り4-137"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.volume.water",
+   "prompt": "水も​空気と​同じ​ように、あたためると​体積が​大きく​なり、冷やすと​小さく​なる。",
+   "hints": [],
+   "explain": "水も、温度に​よって​体積が​変わります。ただし、変わり方は​空気より​ずっと​小さいです。",
+   "answer": true,
+   "id": "rika.g4.volume.q08",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u2#water",
+   "no": "り4-138"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.volume.compare",
+   "prompt": "同じ​ように​あたためた​とき、体積の​変わり方が​大きいのは​どちらですか。",
+   "hints": [],
+   "explain": "空気の​方が、水よりも​体積の​変わり方が​ずっと​大きいです。",
+   "options": [
+    "空気",
+    "水",
+    "どちらも​同じ",
+    "どちらも​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q09",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u2#water",
+   "shuffle": true,
+   "no": "り4-139"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.volume.water",
+   "prompt": "水の​入った​試験管を​冷やすと、ガラス管の​水面は​どう​なりますか（水は​こおらないと​する）。",
+   "hints": [],
+   "explain": "水は​冷やされると​体積が​小さく​なるので、水面は​少し​下がります。",
+   "options": [
+    "少し下がる",
+    "少し上がる",
+    "変わらない",
+    "大きく​上がる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q10",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u2#water",
+   "shuffle": true,
+   "no": "り4-140"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.volume.compare",
+   "prompt": "空気と​水の​量を​変えた​3本の​試験管（ア：空気が​多い、イ：半分ずつ、ウ：水が​多い）を、同じ​ように​湯で​あたためました。印の​水が​いちばん​上まで​動くのは​どれですか。",
+   "hints": [
+    "体積の​変わり方が​大きいのは​空気と​水の​どちらかな。"
+   ],
+   "explain": "空気の​方が​体積の​変わり方が​大きいので、空気が​いちばん​多い​アの​印の​水が、いちばん​上まで​動きます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "どれも同じ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "id": "rika.g4.volume.q11",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u2#water",
+   "no": "り4-141"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "輪を​ぎりぎり​通る​金ぞくの​球を、ガスこんろで​熱しました。球は​輪を​通りますか。",
+   "hints": [],
+   "explain": "金ぞくの​球は、熱せられると​体積が​大きく​なるので、輪を​通らなく​なります。",
+   "options": [
+    "通らなく​なる",
+    "かんたんに​通る",
+    "ぎりぎり​通る",
+    "輪がとける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q12",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-142"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "熱して​輪を​通らなく​なった​金ぞくの​球を、水で​冷やしました。どう​なりますか。",
+   "hints": [],
+   "explain": "冷やすと​体積が​元に​もどるので、また​輪を​通る​ように​なります。",
+   "options": [
+    "また​輪を​通る​ように​なる",
+    "ますます​通らなく​なる",
+    "球が​小さく​われる",
+    "輪が​大きく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q13",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-143"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "金ぞくも、温度に​よって​体積が​変わります。",
+   "blanks": [
+    {
+     "answer": "大きく",
+     "options": [
+      "大きく",
+      "小さく"
+     ]
+    },
+    {
+     "answer": "小さく",
+     "options": [
+      "大きく",
+      "小さく"
+     ]
+    }
+   ],
+   "id": "rika.g4.volume.q14",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "text": "金ぞくも、あたためると​体積が[[0]]なり、冷やすと[[1]]なる。",
+   "no": "り4-144"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g4.volume.compare",
+   "prompt": "温度に​よる​体積の​変わり方が​大きい​じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "体積の​変わり方は、空気が​いちばん​大きく、次に​水、金ぞくは​とても​小さいです。",
+   "items": [
+    "空気",
+    "水",
+    "金ぞく"
+   ],
+   "id": "rika.g4.volume.q15",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "no": "り4-145"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "金ぞくの​体積の​変わり方は、目で​見て​分からないほど​小さい​ことが​多い。",
+   "hints": [],
+   "explain": "金ぞくの​体積の​変わり方は​とても​小さいですが、熱したり​冷やしたり​すると、少しずつ​変わって​います。",
+   "answer": true,
+   "id": "rika.g4.volume.q16",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "no": "り4-146"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "熱した​金ぞくの​球を、ふつうの​温度に​もどした​あとの​体積は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "温度が​元に​もどると、体積も​元に​もどります。",
+   "options": [
+    "熱する​前と​ほぼ​同じ",
+    "熱する​前より​大きい​まま",
+    "熱する​前より​小さい",
+    "半分になる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q17",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-147"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.volume.life",
+   "prompt": "鉄道の​レールの​つなぎ目に、少し​すき間が​あけて​あるのは​なぜですか。",
+   "hints": [],
+   "explain": "暑い​日には​金ぞくの​レールの​体積が​大きく​なって​のびるので、すき間を​あけて​おきます。",
+   "options": [
+    "夏に​レールが​のびても、ぶつからない​ように​する​ため",
+    "冬に​レールが​のび​すぎるのを、ふせぐ​ため",
+    "レールを​少しでも​軽く​して、運びやすく​する​ため",
+    "ふった​雨水を、すき間から​流す​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q18",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "shuffle": true,
+   "no": "り4-148"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.volume.life",
+   "prompt": "ガラスの​びんの​金ぞくの​ふたが​開かない​とき、ふたを​湯で​あたためると​開けやすく​なる​ことが​あります。それは​なぜですか。",
+   "hints": [],
+   "explain": "金ぞくは​ガラスより​温度に​よる​体積の​変わり方が​大きいので、あたためると​ふたが​少し​大きく​なり、開けやすく​なります。",
+   "options": [
+    "金ぞくの​ふたの​体積が​大きく​なるから",
+    "ガラスの​びんの​体積が​大きく​なるから",
+    "ふたが​やわらかくとけるから",
+    "中の​物が​冷えるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q19",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "shuffle": true,
+   "no": "り4-149"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.volume.life",
+   "prompt": "金ぞくの​流し台に​熱い​湯を​流すと、ボコッと​音が​して​へこむ​ことが​あります。考えられる​理由は​どれですか。",
+   "hints": [],
+   "explain": "金ぞくが​あたためられて​体積が​大きく​なり、形が​変わる​ときに​音が​する​ことが​あります。",
+   "options": [
+    "湯で​金ぞくが​あたためられ、体積が​大きく​なったから",
+    "流した​湯の​重さで、流し台が​強く​おされたから",
+    "熱い​湯が、流し台の​金ぞくを​とかしたから",
+    "流し台の​下の​空気が、急に​なくなったから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q20",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "shuffle": true,
+   "no": "り4-150"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.volume.method",
+   "prompt": "空気の​体積の​変わり方を​調べる​とき、試験管を​手で​にぎっただけでも、印の​水が​少し​動きました。それは​なぜですか。",
+   "hints": [],
+   "explain": "手の​温度でも​空気は​あたためられ、体積が​大きく​なります。空気は​温度に​よって​体積が​変わりやすいのです。",
+   "options": [
+    "手の​温度で、中の​空気が​あたためられたから",
+    "にぎった​手で、試験管を​強く​おしたから",
+    "手の​あせが、ガラス管の​中に​入ったから",
+    "中の​空気が、手のひらに​すいこまれたから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q21",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "shuffle": true,
+   "no": "り4-151"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.volume.method",
+   "prompt": "アルコールランプや​ガスこんろで​金ぞくの​球を​熱した​あと、気を​つける​ことは​何ですか。",
+   "hints": [],
+   "explain": "熱した​金ぞくは​見た​目では​熱さが​分かりません。冷めるまで​直せつ​さわらない​ように​します。",
+   "options": [
+    "冷めるまで​直せつ​さわらない",
+    "すぐに​手で​持って、温度を​たしかめる",
+    "ぬれた​手で​持つ",
+    "熱い​うちに​口に​近づける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.q22",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "shuffle": true,
+   "no": "り4-152"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.volume.life",
+   "prompt": "空気・水・金ぞくの​うち、温度に​よる​体積の​変わり方が​いちばん​小さいのは​空気で​ある。",
+   "hints": [],
+   "explain": "体積の​変わり方が​いちばん​小さいのは​金ぞくです。いちばん​大きいのは​空気です。",
+   "answer": false,
+   "id": "rika.g4.volume.q23",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u4#life",
+   "no": "り4-153"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.volume.water",
+   "prompt": "温度計の​えきだめの​えき（色を​つけた​灯油など）が、温度が​上がると​管の​中を​上がるのは​なぜですか。",
+   "hints": [],
+   "explain": "温度計は、えきが​あたためられると​体積が​大きく​なり、細い​管の​中を​上がる​ことを​利用して​います。",
+   "options": [
+    "あたためられて​えきの​体積が​大きく​なるから",
+    "えきが​気体に​なって​上へ​のぼるから",
+    "管の​ガラスが​ちぢむから",
+    "えきが​軽く​なって​うくから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.volume.u2#water",
+   "shuffle": true,
+   "no": "り4-154"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.volume.air",
+   "prompt": "ふたを​した​ペットボトルを​冷とう庫に​入れて​おくと、どう​なりますか。",
+   "hints": [],
+   "explain": "冷やされた​空気は​体積が​小さく​なるので、ペットボトルは​少し​へこみます。",
+   "options": [
+    "中の​空気の​体積が​小さく​なり、少し​へこむ",
+    "中の​空気の​体積が​大きく​なり、ふくらむ",
+    "中の​空気が​水に​変わる",
+    "何も​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "no": "り4-155"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.volume.life",
+   "prompt": "電線が​夏に​たるんで​いて、冬に​ぴんと​はって​いるのは、金ぞくの​体積が​温度で​変わるからで​ある。",
+   "hints": [],
+   "explain": "夏は​金ぞくの​電線が​のび、冬は​ちぢむので、夏の​方が​たるみます。",
+   "answer": true,
+   "id": "rika.g4.volume.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.volume.u4#life",
+   "no": "り4-156"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.volume.metal",
+   "prompt": "鉄の​ぼうと​アルミニウムのぼうを​同じ​ように​熱しました。言える​ことは​どれですか。",
+   "hints": [],
+   "explain": "金ぞくは​種類が​ちがっても、あたためると​体積が​大きく​なります（大きく​なり方は​少し​ちがいます）。",
+   "options": [
+    "どちらも​体積が​大きく​なる",
+    "鉄だけ​体積が​大きく​なる",
+    "アルミニウムだけ​体積が​小さく​なる",
+    "どちらも​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.volume.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.volume.u3#metal",
+   "shuffle": true,
+   "no": "り4-157"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-131",
+   "id": "rika.g4.volume.q01",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-132",
+   "id": "rika.g4.volume.q02",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-133",
+   "id": "rika.g4.volume.q03",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-134",
+   "id": "rika.g4.volume.q04",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-135",
+   "id": "rika.g4.volume.q05",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-136",
+   "id": "rika.g4.volume.q06",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-137",
+   "id": "rika.g4.volume.q07",
+   "world": "ふしぎ じっけんじょ／水の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-138",
+   "id": "rika.g4.volume.q08",
+   "world": "ふしぎ じっけんじょ／水の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-139",
+   "id": "rika.g4.volume.q09",
+   "world": "ふしぎ じっけんじょ／水の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-140",
+   "id": "rika.g4.volume.q10",
+   "world": "ふしぎ じっけんじょ／水の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-141",
+   "id": "rika.g4.volume.q11",
+   "world": "ふしぎ じっけんじょ／水の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-142",
+   "id": "rika.g4.volume.q12",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-143",
+   "id": "rika.g4.volume.q13",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-144",
+   "id": "rika.g4.volume.q14",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-145",
+   "id": "rika.g4.volume.q15",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-146",
+   "id": "rika.g4.volume.q16",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-147",
+   "id": "rika.g4.volume.q17",
+   "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-148",
+   "id": "rika.g4.volume.q18",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-149",
+   "id": "rika.g4.volume.q19",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-150",
+   "id": "rika.g4.volume.q20",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-151",
+   "id": "rika.g4.volume.q21",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-152",
+   "id": "rika.g4.volume.q22",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-153",
+   "id": "rika.g4.volume.q23",
+   "world": "ふしぎ じっけんじょ／くらべ方とくらし",
+   "level": "basic"
+  },
+  {
+   "no": "り4-154",
+   "id": "rika.g4.volume.a1",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-155",
+   "id": "rika.g4.volume.a2",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-156",
+   "id": "rika.g4.volume.a3",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-157",
+   "id": "rika.g4.volume.a4",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

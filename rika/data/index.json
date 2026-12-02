@@ -210,6 +210,46 @@
    "name": "植物の 育ち",
    "file": "g3-plant.json",
    "order": 2
+  },
+  {
+   "key": "air",
+   "id": "rika.g4.A.air",
+   "grade": 4,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "とじこめた​空気と水",
+   "file": "g4-air.json",
+   "order": 8
+  },
+  {
+   "key": "volume",
+   "id": "rika.g4.A.volume",
+   "grade": 4,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "物の​体積と​温度",
+   "file": "g4-volume.json",
+   "order": 9
+  },
+  {
+   "key": "current",
+   "id": "rika.g4.A.current",
+   "grade": 4,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "電流の​はたらき",
+   "file": "g4-current.json",
+   "order": 4
+  },
+  {
+   "key": "temp",
+   "id": "rika.g4.B.temp",
+   "grade": 4,
+   "area": "oka",
+   "strand": "earth",
+   "name": "天気と気温",
+   "file": "g4-temp.json",
+   "order": 3
   }
  ]
 }

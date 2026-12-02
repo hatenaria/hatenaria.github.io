@@ -1,0 +1,716 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.A.current",
+ "grade": 4,
+ "unit": "電流のはたらき",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g4.A.current.u1",
+   "key": "u1",
+   "name": "電流の向き"
+  },
+  {
+   "id": "rika.g4.A.current.u2",
+   "key": "u2",
+   "name": "かん電池の​つなぎ方"
+  },
+  {
+   "id": "rika.g4.A.current.u3",
+   "key": "u3",
+   "name": "けん流計の​使い方"
+  },
+  {
+   "id": "rika.g4.A.current.u4",
+   "key": "u4",
+   "name": "電気自動車を​つくる"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.current.dir",
+   "label": "電流の向き"
+  },
+  {
+   "tag": "rika.g4.current.motor",
+   "label": "モーターの​回る​向き"
+  },
+  {
+   "tag": "rika.g4.current.series",
+   "label": "直列つなぎ"
+  },
+  {
+   "tag": "rika.g4.current.parallel",
+   "label": "へい列​つなぎ"
+  },
+  {
+   "tag": "rika.g4.current.meter",
+   "label": "けん流計の​使い方"
+  },
+  {
+   "tag": "rika.g4.current.car",
+   "label": "つなぎ方の​くふう"
+  },
+  {
+   "tag": "rika.g4.current.safety",
+   "label": "安全"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.current.dir",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "電流は、かん電池の＋極から​出て、モーターなどを​通り、−極へ​流れます。",
+   "blanks": [
+    {
+     "answer": "＋",
+     "options": [
+      "＋",
+      "−"
+     ]
+    },
+    {
+     "answer": "−",
+     "options": [
+      "＋",
+      "−"
+     ]
+    }
+   ],
+   "id": "rika.g4.current.q01",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u1#dir",
+   "text": "かん電池の[[0]]極から​モーターを​通って[[1]]極へ​流れる​電気の​流れを、電流と​いう。",
+   "no": "り4-158"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.current.motor",
+   "prompt": "かん電池の​向きを​反対に​すると、モーターの​回る​向きは​どう​なりますか。",
+   "hints": [],
+   "explain": "かん電池の​向きを​反対に​すると​電流の​向きが​反対に​なり、モーターの​回る​向きも​反対に​なります。",
+   "options": [
+    "反対になる",
+    "変わらない",
+    "止まる",
+    "速くなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q02",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u1#dir",
+   "shuffle": true,
+   "no": "り4-159"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.current.dir",
+   "prompt": "電流の​向きが​変わると、モーターの​回る​向きも​変わる。",
+   "hints": [],
+   "explain": "モーターの​回る​向きは、電流の​向きに​よって​決まります。",
+   "answer": true,
+   "id": "rika.g4.current.q03",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u1#dir",
+   "no": "り4-160"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.current.dir",
+   "prompt": "電流の​流れる​向きと​して、正しい​ものは​どれですか。",
+   "hints": [],
+   "explain": "電流は、かん電池の＋極から​モーターを​通って−極へ​流れます。",
+   "options": [
+    "＋極→モーター→−極",
+    "−極→モーター→＋極",
+    "＋極からも−極からも、モーターへ​流れる",
+    "決まった​向きは​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q04",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u1#dir",
+   "shuffle": true,
+   "no": "り4-161"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "一方の＋極と​もう​一方の−極を​つないで、電気の​通り道が​ひとつながりに​なる​つなぎ方を、直列つなぎと​いいます。",
+   "blanks": [
+    {
+     "answer": "直列",
+     "options": [
+      "直列",
+      "へい列"
+     ]
+    }
+   ],
+   "id": "rika.g4.current.q05",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "text": "かん電池の＋極と​別のかん電池の−極を​つなぎ、ひとつながりに​する​つなぎ方を[[0]]つなぎと​いう。",
+   "no": "り4-162"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "かん電池2こを​直列つなぎに​すると、1​この​ときと​くらべて​モーターの​回り方は​どう​なりますか。",
+   "hints": [],
+   "explain": "直列つなぎに​すると​電流が​大きく​なるので、モーターは​1この​ときより​速く​回ります。",
+   "options": [
+    "速くなる",
+    "おそくなる",
+    "変わらない",
+    "止まる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q06",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-163"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "かん電池2こを​へい列つなぎに​すると、1​この​ときと​くらべて​モーターの​回り方は​どう​なりますか。",
+   "hints": [],
+   "explain": "へい列つなぎでは、電流の​大きさは​1この​ときと​ほぼ​同じなので、モーターの​回り方も​ほぼ​同じです。",
+   "options": [
+    "ほぼ同じ",
+    "速くなる",
+    "おそくなる",
+    "止まる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q07",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-164"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "直列つなぎと​へい列つなぎの​特ちょうに​分けよう。",
+   "hints": [],
+   "explain": "直列つなぎは​電池が​ひとつながりで​電流が​大きく​なります。へい列つなぎは​同じ​極どうしを​つなぎ、電流は​1この​ときと​ほぼ​同じです。",
+   "groups": [
+    "直列つなぎ",
+    "へい列​つなぎ"
+   ],
+   "items": [
+    {
+     "label": "電流が​1この​ときより​大きく​なる",
+     "group": 0
+    },
+    {
+     "label": "かん電池が​ひとつながりに​ならぶ",
+     "group": 0
+    },
+    {
+     "label": "電流は​1この​ときと​ほぼ​同じ",
+     "group": 1
+    },
+    {
+     "label": "かん電池が​横に​ならんで、それぞれの​極どうしを​つなぐ",
+     "group": 1
+    }
+   ],
+   "id": "rika.g4.current.q08",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-165"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "へい列つなぎの​回路で、かん電池を​1こ​はずしても、モーターは​回り​続けました。それは​なぜですか。",
+   "hints": [],
+   "explain": "へい列つなぎでは、それぞれのかん電池が​別々の​通り道で​モーターに​つながって​いるので、1こ​はずしても​回り​続けます。",
+   "options": [
+    "もう​1このかん電池から、電流が​流れ​続けるから",
+    "モーターに​電気が​たまって​いたから",
+    "どう線に​電気が​のこって​いたから",
+    "はずしたかん電池からも​電流が​流れるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q09",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-166"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "直列つなぎの​回路で、かん電池を​1こ​はずすと、モーターは​どう​なりますか。",
+   "hints": [],
+   "explain": "直列つなぎは​通り道が​ひとつながりなので、1こ​はずすと​回路が​切れて、モーターは​止まります。",
+   "options": [
+    "止まる",
+    "回り続ける",
+    "速くなる",
+    "反対に回る"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q10",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-167"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "かん電池を​2こに​すれば、つなぎ方に​関係​なく​モーターは​速く​回る。",
+   "hints": [],
+   "explain": "直列つなぎでは​速く​なりますが、へい列つなぎでは​1この​ときと​ほぼ​同じです。",
+   "answer": false,
+   "id": "rika.g4.current.q11",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-168"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g4.current.series",
+   "prompt": "モーターが​速く​回る​じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "直列つなぎが​いちばん​速く、へい列つなぎは​1こと​同じくらい、つなが​ないと​回りません。",
+   "items": [
+    "かん電池2​この​直列​つなぎ",
+    "かん電池2​この​へい列​つなぎ",
+    "かん電池を​つながない"
+   ],
+   "id": "rika.g4.current.q12",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u2#conn",
+   "no": "り4-169"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.current.meter",
+   "prompt": "けん流計で​調べられる​ことは​何ですか。",
+   "hints": [],
+   "explain": "けん流計の​はりの​ふれる​向きで​電流の​向き、ふれ​ぐあいで​電流の​大きさが​分かります。",
+   "options": [
+    "電流の​向きと​大きさ",
+    "電池の重さ",
+    "モーターの​温度",
+    "どう線の​長さ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q13",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "no": "り4-170"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.current.meter",
+   "prompt": "けん流計を​回路に​つなぐ​とき、正しい​つなぎ方は​どれですか。",
+   "hints": [],
+   "explain": "けん流計は、回路の​とちゅうに​入れて、電流が​通る​ように​ひとつながりに​つなぎます。",
+   "options": [
+    "回路の​とちゅうに​入れて、ひとつながりに​する",
+    "かん電池だけに、どう​線で​直せつ​つなぐ",
+    "モーターと​横に​ならべて、べつに​つなぐ",
+    "どう線を​つながずに、回路の​近くに​おく"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q14",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "no": "り4-171"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.current.safety",
+   "prompt": "けん流計は、かん電池だけに​つないでは​いけない。",
+   "hints": [],
+   "explain": "けん流計をかん電池だけに​つなぐと、大きな​電流が​流れて​こわれて​しまいます。",
+   "answer": true,
+   "id": "rika.g4.current.q15",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "no": "り4-172"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.current.meter",
+   "prompt": "かん電池の​向きを​反対に​すると、けん流計の​はりは​どう​なりますか。",
+   "hints": [],
+   "explain": "電流の​向きが​反対に​なるので、けん流計の​はりは​反対の​向きに​ふれます。",
+   "options": [
+    "反対の​向きに​ふれる",
+    "同じ​向きに​ふれる",
+    "ふれなく​なる",
+    "大きく​ふれる​ように​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q16",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "no": "り4-173"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.current.meter",
+   "prompt": "けん流計の​はりの​ふれが​大きいほど、何が​大きいと​いえますか。",
+   "hints": [],
+   "explain": "はりの​ふれが​大きいほど、流れて​いる​電流が​大きい​ことが​分かります。",
+   "options": [
+    "電流",
+    "どう線の​長さ",
+    "モーターの​重さ",
+    "かん電池の​大きさ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q17",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "no": "り4-174"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.current.car",
+   "prompt": "かん電池1​この​ときより​速く​走る​電気自動車に​したい。かん電池2こを​どう​つなぎますか。",
+   "hints": [],
+   "explain": "直列つなぎに​すると​電流が​大きく​なり、モーターが​速く​回るので、車も​速く​走ります。",
+   "options": [
+    "直列つなぎ",
+    "へい列​つなぎ",
+    "1こは​つながない",
+    "2ことも​モーターに​じかに​のせるだけ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q18",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u4#car",
+   "shuffle": true,
+   "no": "り4-175"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.current.car",
+   "prompt": "電気自動車が、思って​いたのと​反対の​後ろ向きに​走りました。どう​直しますか。",
+   "hints": [],
+   "explain": "電流の​向きを​反対に​すれば、モーターの​回る​向きも​反対に​なり、前向きに​走ります。",
+   "options": [
+    "かん電池の​向きを​反対に​する",
+    "かん電池を​もう​1こ​ふやす",
+    "タイヤを​大きく​する",
+    "どう線を​長く​する"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q19",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u4#car",
+   "shuffle": true,
+   "no": "り4-176"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.current.car",
+   "prompt": "かん電池2こで、1こと​同じ​速さの​まま​長い​時間​走らせたい。どう​つなぐと​よいですか。",
+   "hints": [
+    "へい列つなぎは、電流が​1こと​同じくらいだったね。"
+   ],
+   "explain": "へい列つなぎでは、速さは​1この​ときと​ほぼ​同じですが、2​この​電池で​電気を​分けて​使うので、長い​時間​走ります。",
+   "options": [
+    "へい列​つなぎ",
+    "直列つなぎ",
+    "1こだけ​つなぐ",
+    "つながない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.q20",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u4#car",
+   "shuffle": true,
+   "no": "り4-177"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g4.current.safety",
+   "prompt": "かん電池を​使う​ときに​気を​つける​ことを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "どう線だけで​つなぐと​熱く​なって​あぶないです。使い​終わったら​はずし、種類の​ちがう​電池は​まぜて​使いません。",
+   "options": [
+    "かん電池の＋極と−極を​どう線だけで​じかに​つながない",
+    "使い​終わったら​回路から​はずす",
+    "ちがう​種類の​電池を​まぜて​使わない",
+    "つなぎっぱなしに​して​おく"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g4.current.q21",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u4#car",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り4-178"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.current.series",
+   "prompt": "かん電池2こを​直列つなぎに​したのに、モーターが​回りませんでした。考えられる​わけは​どれですか。",
+   "hints": [],
+   "explain": "直列つなぎは＋極と−極を​つなぎます。同じ​極どうしを​つなぐと、電流が​うち消し​合って​流れません。",
+   "options": [
+    "2この​電池の、同じ​極どうしを​つないで​いた",
+    "モーターが、とても​軽い​ものだった",
+    "どう線の​色が、赤と​黒で​ちがって​いた",
+    "かん電池が、新し​すぎる​ものだった"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-179"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.current.meter",
+   "prompt": "けん流計の​切りかえスイッチ（電​じしゃく・モーター側と​豆電球側）は、はじめに​どちらに​しますか。",
+   "hints": [],
+   "explain": "どれくらいの​電流か​分からない​ときは、大きい​電流を​はかれる​側に​して​おき、はりの​ふれが​小さければ​切りかえます。",
+   "options": [
+    "大きい​電流を​はかる​側（電​じしゃく・モーター）",
+    "小さい​電流を​はかる​側（豆電球）",
+    "どちらの​側に​しても、かまわない",
+    "2つの​側の、ちょうど​まん中に​する"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "no": "り4-180"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.current.car",
+   "prompt": "光電池で​モーターを​回す​ときも、つなぐ​向きを​反対に​すると​回る​向きが​反対に​なる。",
+   "hints": [],
+   "explain": "光電池も＋極と−極が​あり、電流の​向きが​変わると​モーターの​回る​向きも​変わります。",
+   "answer": true,
+   "id": "rika.g4.current.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.current.u4#car",
+   "no": "り4-181"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.current.parallel",
+   "prompt": "同じ​明るさの​豆電球2こを、かん電池1こに​直列と​へい列で​それぞれ​つなぎました。豆電球1こ​1こが​明るいのは​どちらですか。",
+   "hints": [],
+   "explain": "豆電球を​へい列に​つなぐと、それぞれに​1この​ときと​同じくらいの​電流が​流れるので、直列より​明るく​なります。",
+   "options": [
+    "へい列​つなぎ",
+    "直列つなぎ",
+    "どちらも​同じ",
+    "どちらも​つかない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.current.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.current.u2#conn",
+   "shuffle": true,
+   "no": "り4-182"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-158",
+   "id": "rika.g4.current.q01",
+   "world": "かざぐるまの みさき／電流の向き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-159",
+   "id": "rika.g4.current.q02",
+   "world": "かざぐるまの みさき／電流の向き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-160",
+   "id": "rika.g4.current.q03",
+   "world": "かざぐるまの みさき／電流の向き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-161",
+   "id": "rika.g4.current.q04",
+   "world": "かざぐるまの みさき／電流の向き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-162",
+   "id": "rika.g4.current.q05",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-163",
+   "id": "rika.g4.current.q06",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-164",
+   "id": "rika.g4.current.q07",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-165",
+   "id": "rika.g4.current.q08",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-166",
+   "id": "rika.g4.current.q09",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-167",
+   "id": "rika.g4.current.q10",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-168",
+   "id": "rika.g4.current.q11",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-169",
+   "id": "rika.g4.current.q12",
+   "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-170",
+   "id": "rika.g4.current.q13",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-171",
+   "id": "rika.g4.current.q14",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-172",
+   "id": "rika.g4.current.q15",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-173",
+   "id": "rika.g4.current.q16",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-174",
+   "id": "rika.g4.current.q17",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-175",
+   "id": "rika.g4.current.q18",
+   "world": "かざぐるまの みさき／電気自動車をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り4-176",
+   "id": "rika.g4.current.q19",
+   "world": "かざぐるまの みさき／電気自動車をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り4-177",
+   "id": "rika.g4.current.q20",
+   "world": "かざぐるまの みさき／電気自動車をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り4-178",
+   "id": "rika.g4.current.q21",
+   "world": "かざぐるまの みさき／電気自動車をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り4-179",
+   "id": "rika.g4.current.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-180",
+   "id": "rika.g4.current.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-181",
+   "id": "rika.g4.current.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-182",
+   "id": "rika.g4.current.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

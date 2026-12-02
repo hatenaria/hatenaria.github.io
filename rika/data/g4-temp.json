@@ -1,0 +1,735 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.B.temp",
+ "grade": 4,
+ "unit": "天気と気温",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g4.B.temp.u1",
+   "key": "u1",
+   "name": "気温の​はかり方"
+  },
+  {
+   "id": "rika.g4.B.temp.u2",
+   "key": "u2",
+   "name": "晴れの​日の​気温"
+  },
+  {
+   "id": "rika.g4.B.temp.u3",
+   "key": "u3",
+   "name": "くもりや​雨の​日の​気温"
+  },
+  {
+   "id": "rika.g4.B.temp.u4",
+   "key": "u4",
+   "name": "グラフを​読む"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.temp.measure",
+   "label": "気温の​はかり方"
+  },
+  {
+   "tag": "rika.g4.temp.hyakuyo",
+   "label": "百葉箱"
+  },
+  {
+   "tag": "rika.g4.temp.sunny",
+   "label": "晴れの​日の​気温の​変化"
+  },
+  {
+   "tag": "rika.g4.temp.cloudy",
+   "label": "くもり・雨の​日の​気温の​変化"
+  },
+  {
+   "tag": "rika.g4.temp.graph",
+   "label": "折れ線グラフの​読み方"
+  },
+  {
+   "tag": "rika.g4.temp.compare",
+   "label": "天気と​気温の​関係"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "気温を​はかる​とき、温度計に​日光が​直せつ​当たらない​ように​するのは​なぜですか。",
+   "hints": [],
+   "explain": "日光が​直せつ​当たると​温度計​その​ものが​あたためられ、まわりの​空気の​温度（気温）を​正しく​はかれません。",
+   "options": [
+    "温度計が​あたためられ、正しい​気温が​はかれないから",
+    "目もりが​まぶしくて、正しく​読めないから",
+    "温度計の​ガラスが、こわれやすく​なるから",
+    "温度計の​えきの​色が、変わって​しまうから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q01",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "no": "り4-183"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "気温は、地面から​どれくらいの​高さでは​かりますか。",
+   "hints": [],
+   "explain": "気温は、地面から​1.2m〜1.5mくらいの​高さでは​かります。",
+   "options": [
+    "1.2m〜1.5mくらい",
+    "0.1m〜0.2mくらい",
+    "3m〜4mくらい",
+    "5m〜6mくらい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q02",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "no": "り4-184"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "気温を​はかる​場所と​して​正しい​ものを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "気温は、風通しが​よく、建物から​はなれた​所では​かります。屋上の​コンクリートの​上や​教室の​中は​向きません。",
+   "options": [
+    "風通しの​よい​校庭",
+    "建物から​はなれた所",
+    "日光が​直せつ​当たる​屋上の​コンクリートの上",
+    "だんぼうの​きいた​教室の中"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g4.temp.q03",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り4-185"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "気温を​はかる​場所と​して、正しく​ない​ものは​どれですか。",
+   "hints": [],
+   "explain": "教室の​中は、外の​気温とは​ちがうので、気温を​はかる​場所には​向きません。",
+   "options": [
+    "教室の中",
+    "風通しの​よい​校庭",
+    "建物から​はなれた​場所",
+    "地面から​1.2〜1.5mの​高さ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q04",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "no": "り4-186"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.hyakuyo",
+   "prompt": "百葉箱の​中に​温度計を​入れて​はかる​よさは​何ですか。",
+   "hints": [],
+   "explain": "百葉箱は、日光が​直せつ​当たらず、風通しが​よい​ように​つくられて​いるので、気温を​正しく​はかれます。",
+   "options": [
+    "日光が​当たらず、風通しが​よいので​正しく​はかれる",
+    "雨が​ふって​いる​ときだけ、気温を​はかれる",
+    "中の​温度計が​日光で​あたためられ、よく​分かる",
+    "ほかの​場所よりも、気温が​高く​出て​分かりやすい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q05",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "no": "り4-187"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.temp.hyakuyo",
+   "prompt": "百葉箱の​色が​白いのは、日光を​はね返して​中の​温度が​上がり​すぎない​ように​する​ためで​ある。",
+   "hints": [],
+   "explain": "白い​色は​日光を​はね返しやすいので、箱の​中が​日光で​あたためられにくく​なります。",
+   "answer": true,
+   "id": "rika.g4.temp.q06",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "no": "り4-188"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "1日の​気温の​変わり方を​調べる​とき、どう​はかると​よいですか。",
+   "hints": [],
+   "explain": "同じ​場所で、1時間ごとなど​決めた​時こくに​はかると、気温の​変わり方が​よく​分かります。",
+   "options": [
+    "同じ​場所で、決めた​時こくごとに​はかる",
+    "はかる​たびに、はかる​場所を​変える",
+    "1日に​1回だけ、朝に​はかる",
+    "気温が​高いと​感じた​時だけ​はかる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q07",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "no": "り4-189"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日の​1日の​気温は、いつごろ​いちばん​高く​なりますか。",
+   "hints": [],
+   "explain": "晴れた​日は、昼すぎ（午後2時ごろ）に​気温が​いちばん​高く​なる​ことが​多いです。",
+   "options": [
+    "昼すぎ（午後2時ごろ）",
+    "朝早く（午前6時ごろ）",
+    "夕方（午後6時ごろ）",
+    "夜中（午前0時ごろ）"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q08",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "shuffle": true,
+   "no": "り4-190"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日の​気温の​変わり方は​どうですか。",
+   "hints": [],
+   "explain": "晴れた​日は、朝夕は​低く、昼すぎに​高く​なり、1日の​気温の​変わり方が​大きいです。",
+   "options": [
+    "朝夕は​低く、昼すぎに​高く​なり、変わり方が​大きい",
+    "朝から​夜まで、1日中​ほとんど​変わらない",
+    "朝が​いちばん​高く、だんだん​下がって​いく",
+    "夜に​なるほど、どんどん​上がって​いく"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q09",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "shuffle": true,
+   "no": "り4-191"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日に、太陽が​いちばん​高く​なる​正午ごろに、気温も​いちばん​高く​なる。",
+   "hints": [
+    "日光で​地面が​あたためられ、その​地面が​空気を​あたためるので、少しおくれるよ。"
+   ],
+   "explain": "日光で​地面が​あたためられ、その​地面が​空気を​あたためるので、気温が​いちばん​高く​なるのは​正午より​少し​おくれた​昼すぎです。",
+   "answer": false,
+   "id": "rika.g4.temp.q10",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "no": "り4-192"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日の​1日の​気温を​折れ線グラフに​すると、どんな​形に​なりますか。",
+   "hints": [],
+   "explain": "朝夕が​低く​昼すぎが​高いので、晴れた​日の​グラフは​山の​ような​形に​なります。",
+   "options": [
+    "山の​ような形",
+    "谷の​ような形",
+    "ほとんど​平らな線",
+    "まっすぐ​下がる線"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q11",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "shuffle": true,
+   "no": "り4-193"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "晴れた​日は、気温の​変わり方が​大きく、昼すぎに​気温が​いちばん​高く​なります。",
+   "blanks": [
+    {
+     "answer": "大きく",
+     "options": [
+      "大きく",
+      "小さく"
+     ]
+    },
+    {
+     "answer": "昼すぎ",
+     "options": [
+      "昼すぎ",
+      "朝",
+      "夕方"
+     ]
+    }
+   ],
+   "id": "rika.g4.temp.q12",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "text": "晴れた​日は、気温の​変わり方が[[0]]、[[1]]に気温が​いちばん​高く​なる。",
+   "no": "り4-194"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日に、気温が​上がるのは​なぜですか。",
+   "hints": [],
+   "explain": "日光が​地面を​あたため、あたためられた​地面が​まわりの​空気を​あたためるので、気温が​上がります。",
+   "options": [
+    "日光が​地面を​あたため、その​地面が​空気を​あたためるから",
+    "空に​うかんだ​雲が、空気を​あたためるから",
+    "ふいて​くる​風が、遠くから​熱を​運ぶから",
+    "夜の​間に​たまった​熱が、昼に​出て​くるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q13",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "shuffle": true,
+   "no": "り4-195"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.temp.cloudy",
+   "prompt": "くもりや​雨の​日の​1日の​気温の​変わり方は​どうですか。",
+   "hints": [],
+   "explain": "くもりや​雨の​日は、雲が​日光を​さえぎるので、1日の​気温の​変わり方が​小さいです。",
+   "options": [
+    "変わり方が​小さい",
+    "変わり方が​大きい",
+    "昼すぎに​とても​高く​なる",
+    "朝が​いちばん​高い"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q14",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "shuffle": true,
+   "no": "り4-196"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.temp.cloudy",
+   "prompt": "くもりの​日に、気温が​あまり​上がらないのは​なぜですか。",
+   "hints": [],
+   "explain": "雲で​日光が​さえぎられるので、地面が​あまり​あたためられず、気温は​あまり​上がりません。",
+   "options": [
+    "雲が​日光を​さえぎり、地面が​あまり​あたためられないから",
+    "雲が​つめたい​熱を​出して、空気を​冷やすから",
+    "くもりの​日は、風が​まったく​ふかないから",
+    "くもりの​日は、まわりの​空気が​少なく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q15",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "shuffle": true,
+   "no": "り4-197"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g4.temp.compare",
+   "prompt": "晴れた​日と、くもり・雨の​日の​気温の​変わり方に​分けよう。",
+   "hints": [],
+   "explain": "晴れた​日は​変わり方が​大きく、グラフは​山の​形に​なります。くもりや​雨の​日は​変わり方が​小さく、グラフは​ほぼ​平らです。",
+   "groups": [
+    "晴れた日",
+    "くもり・雨の日"
+   ],
+   "items": [
+    {
+     "label": "1日の​気温の​変わり方が​大きい",
+     "group": 0
+    },
+    {
+     "label": "グラフが​山の​形に​なる",
+     "group": 0
+    },
+    {
+     "label": "1日の​気温の​変わり方が​小さい",
+     "group": 1
+    },
+    {
+     "label": "グラフが​ほぼ​平らに​なる",
+     "group": 1
+    }
+   ],
+   "id": "rika.g4.temp.q16",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "no": "り4-198"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.temp.cloudy",
+   "prompt": "雨の​日は、気温の​変わり方が​晴れの​日より​大きく​なる。",
+   "hints": [],
+   "explain": "雨の​日は​日光が​雲に​さえぎられるので、気温の​変わり方は​晴れの​日より​小さく​なります。",
+   "answer": false,
+   "id": "rika.g4.temp.q17",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "no": "り4-199"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "ある​日の​気温の​記録は「9時15℃、11時20℃、13時24℃、15時22℃」でした。この​日の​天気は​どれだと​考えられますか。",
+   "hints": [
+    "気温の​変わり方は​大きいかな、小さいかな。"
+   ],
+   "explain": "昼すぎに​向けて​気温が​大きく​上がって​いるので、晴れの​日だと​考えられます。",
+   "options": [
+    "晴れ",
+    "雨",
+    "くもり",
+    "分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q18",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "shuffle": true,
+   "no": "り4-200"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "ある​日の​気温の​記録は「9時14℃、11時15℃、13時15℃、15時14℃」でした。この​日の​天気は​どれだと​考えられますか。",
+   "hints": [],
+   "explain": "1日の​気温の​変わり方が​小さいので、くもりか​雨の​日だと​考えられます。",
+   "options": [
+    "くもりか雨",
+    "晴れ",
+    "とても​よい​晴れ",
+    "分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q19",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "shuffle": true,
+   "no": "り4-201"
+  },
+  {
+   "kind": "number",
+   "set": "u4",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "気温が​9時に​16℃、14時に​25℃でした。この​間に​気温は​何℃​上がりましたか。",
+   "hints": [],
+   "explain": "25−16＝9で、9℃​上がりました。",
+   "answer": 9,
+   "unit": "℃",
+   "id": "rika.g4.temp.q20",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "no": "り4-202"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "時こくと​気温の​変わり方を​表すのに、いちばん​向いて​いる​グラフは​どれですか。",
+   "hints": [],
+   "explain": "時こくと​ともに​変わって​いく​ようすは、折れ線グラフに​表すと​分かりやすいです。",
+   "options": [
+    "折れ線グラフ",
+    "ぼうグラフ",
+    "円グラフ",
+    "絵グラフ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q21",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "shuffle": true,
+   "no": "り4-203"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.temp.compare",
+   "prompt": "朝は​くもって​いて、午前10時ごろから​晴れた​日の​気温の​変わり方と​して、考えられる​ものは​どれですか。",
+   "hints": [],
+   "explain": "くもって​いる​間は​気温が​あまり​変わらず、晴れて​日光が​当たり​始めると、気温は​大きく​上がると​考えられます。",
+   "options": [
+    "10時ごろまでは​あまり​変わらず、その​あと​大きく​上がる",
+    "朝から​夕方まで、1日中​ほとんど​変わらない",
+    "朝が​いちばん​高く、その​あと​下がり​続ける",
+    "10時ごろから、急に​大きく​下がり​始める"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.q22",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "shuffle": true,
+   "no": "り4-204"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.temp.sunny",
+   "prompt": "晴れた​日の​夜に、くもりの​日の​夜より​気温が​下がりやすいのは​なぜですか。",
+   "hints": [],
+   "explain": "雲が​ない​晴れた​夜は、地面の​熱が​空へ​にげやすいので、気温が​下がりやすく​なります（雲は、ふとんの​ような​はたらきを​します）。",
+   "options": [
+    "雲が​ないと、地面の​熱が​空へ​にげやすいから",
+    "晴れた​夜は​風が​強いから",
+    "月が​地面を​冷やすから",
+    "雲が​地面を​あたためるのを​やめるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.temp.u2#sunny",
+   "shuffle": true,
+   "no": "り4-205"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.temp.measure",
+   "prompt": "気温を​はかる​とき、温度計に​息が​かからない​ように​するのは、息で​温度計が​あたためられるからで​ある。",
+   "hints": [],
+   "explain": "息は​あたたかいので、温度計に​かかると​正しい​気温が​はかれません。",
+   "answer": true,
+   "id": "rika.g4.temp.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "no": "り4-206"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.temp.graph",
+   "prompt": "2日間の​気温の​記録グラフが​あります。1日目は​山の​形、2日目は​ほぼ​平らでした。言える​ことは​どれですか。",
+   "hints": [],
+   "explain": "山の​形は​晴れの​日、ほぼ​平らなのは​くもりや​雨の​日の​気温の​変わり方です。",
+   "options": [
+    "1日目は​晴れ、2日目は​くもりか​雨だったと​考えられる",
+    "1日目は​くもり、2日目は​晴れだったと​考えられる",
+    "どちらも​晴れだった",
+    "グラフからは​何も​分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.temp.u4#graph",
+   "shuffle": true,
+   "no": "り4-207"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.temp.cloudy",
+   "prompt": "雨の​日の​朝の​気温と​昼の​気温の​差は、晴れの​日と​くらべて​どう​なりますか。",
+   "hints": [],
+   "explain": "雨の​日は​日光が​あまり​当たらないので、朝と​昼の​気温の​差は​晴れの​日より​小さく​なります。",
+   "options": [
+    "小さくなる",
+    "大きくなる",
+    "同じになる",
+    "0になる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.temp.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "shuffle": true,
+   "no": "り4-208"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-183",
+   "id": "rika.g4.temp.q01",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-184",
+   "id": "rika.g4.temp.q02",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-185",
+   "id": "rika.g4.temp.q03",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-186",
+   "id": "rika.g4.temp.q04",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-187",
+   "id": "rika.g4.temp.q05",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-188",
+   "id": "rika.g4.temp.q06",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-189",
+   "id": "rika.g4.temp.q07",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-190",
+   "id": "rika.g4.temp.q08",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-191",
+   "id": "rika.g4.temp.q09",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-192",
+   "id": "rika.g4.temp.q10",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-193",
+   "id": "rika.g4.temp.q11",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-194",
+   "id": "rika.g4.temp.q12",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-195",
+   "id": "rika.g4.temp.q13",
+   "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-196",
+   "id": "rika.g4.temp.q14",
+   "world": "ほしぞらの おか／くもりや雨の日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-197",
+   "id": "rika.g4.temp.q15",
+   "world": "ほしぞらの おか／くもりや雨の日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-198",
+   "id": "rika.g4.temp.q16",
+   "world": "ほしぞらの おか／くもりや雨の日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-199",
+   "id": "rika.g4.temp.q17",
+   "world": "ほしぞらの おか／くもりや雨の日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-200",
+   "id": "rika.g4.temp.q18",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-201",
+   "id": "rika.g4.temp.q19",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-202",
+   "id": "rika.g4.temp.q20",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-203",
+   "id": "rika.g4.temp.q21",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-204",
+   "id": "rika.g4.temp.q22",
+   "world": "ほしぞらの おか／グラフを読む",
+   "level": "basic"
+  },
+  {
+   "no": "り4-205",
+   "id": "rika.g4.temp.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-206",
+   "id": "rika.g4.temp.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-207",
+   "id": "rika.g4.temp.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-208",
+   "id": "rika.g4.temp.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -1,0 +1,764 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g4.A.air",
+ "grade": 4,
+ "unit": "とじこめた空気と水",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g4.A.air.u1",
+   "key": "u1",
+   "name": "とじこめた​空気"
+  },
+  {
+   "id": "rika.g4.A.air.u2",
+   "key": "u2",
+   "name": "とじこめた水"
+  },
+  {
+   "id": "rika.g4.A.air.u3",
+   "key": "u3",
+   "name": "空気でっぽう"
+  },
+  {
+   "id": "rika.g4.A.air.u4",
+   "key": "u4",
+   "name": "くらしと​調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g4.air.airvol",
+   "label": "おされた​空気の​体積"
+  },
+  {
+   "tag": "rika.g4.air.airforce",
+   "label": "空気の​おし返す力"
+  },
+  {
+   "tag": "rika.g4.air.water",
+   "label": "とじこめた水"
+  },
+  {
+   "tag": "rika.g4.air.compare",
+   "label": "空気と​水の​ちがい"
+  },
+  {
+   "tag": "rika.g4.air.gun",
+   "label": "空気でっぽうの​しくみ"
+  },
+  {
+   "tag": "rika.g4.air.life",
+   "label": "くらしの​中の​空気と水"
+  },
+  {
+   "tag": "rika.g4.air.method",
+   "label": "調べ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airvol",
+   "prompt": "ちゅうしゃ器に​空気を​とじこめて、ピストンを​おしました。中の​空気の​体積は​どう​なりますか。",
+   "hints": [],
+   "explain": "とじこめた​空気は、おされると​体積が​小さく​なります。",
+   "options": [
+    "小さくなる",
+    "大きくなる",
+    "変わらない",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q01",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "shuffle": true,
+   "no": "り4-104"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "ちゅうしゃ器の​空気を​おして​体積を​小さく​して​いくと、手に​かかる​手ごたえは​どう​なりますか。",
+   "hints": [],
+   "explain": "空気は、体積が​小さく​なるほど、もとに​もどろうと​して​おし返す​力が​大きく​なります。",
+   "options": [
+    "だんだん​大きく​なる",
+    "だんだん​小さく​なる",
+    "変わらない",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q02",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "shuffle": true,
+   "no": "り4-105"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "とじこめた​空気は​おされると​体積が​小さく​なり、体積が​小さく​なるほど、おし返す​力が​大きく​なります。",
+   "blanks": [
+    {
+     "answer": "小さく",
+     "options": [
+      "小さく",
+      "大きく"
+     ]
+    },
+    {
+     "answer": "大きく",
+     "options": [
+      "小さく",
+      "大きく"
+     ]
+    }
+   ],
+   "id": "rika.g4.air.q03",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "text": "とじこめた​空気は、おされると​体積が[[0]]なる。体積が​小さく​なるほど、おし返す​力は[[1]]なる。",
+   "no": "り4-106"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "空気を​とじこめた​ちゅうしゃ器の​ピストンを​おしこんだ​まま、手を​はなしました。ピストンは​どう​なりますか。",
+   "hints": [],
+   "explain": "おしちぢめられた​空気が、もとの​体積に​もどろうと​して​ピストンを​おし返すので、ピストンは​もとの​位置の​方へ​もどります。",
+   "options": [
+    "もとの​位置の​方へ​もどる",
+    "もっと​下へ​下がる",
+    "その​場所で​止まった​まま",
+    "ぬけて​外に​とび出す"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q04",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "shuffle": true,
+   "no": "り4-107"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g4.air.airvol",
+   "prompt": "とじこめた​空気は、おしちぢめる​ことが​できる。",
+   "hints": [],
+   "explain": "とじこめた​空気は、おすと​体積が​小さく​なる（おしちぢめられる）​せいしつが​あります。",
+   "answer": true,
+   "id": "rika.g4.air.q05",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "no": "り4-108"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "ちゅうしゃ器の​空気を​おしました。おし返す​力が​大きい​じゅんに​ならべよう。",
+   "hints": [],
+   "explain": "体積が​小さく​なるほど、おし返す​力は​大きく​なります。",
+   "items": [
+    "体積が​いちばん​小さい​とき",
+    "体積が​半分くらいの​とき",
+    "おす前"
+   ],
+   "id": "rika.g4.air.q06",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "no": "り4-109"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.air.airvol",
+   "prompt": "ちゅうしゃ器の​先を​指で​しっかり​ふさがずに、ピストンを​おしました。どう​なりますか。",
+   "hints": [],
+   "explain": "先を​ふさがないと​空気が​とじこめられず、外へ​にげるので、手ごたえは​ほとんど​なく​ピストンが​下がります。",
+   "options": [
+    "空気が​にげて、ピストンが​かんたんに​下がる",
+    "空気が​とじこめられ、ピストンが​おし返される",
+    "ピストンが​まったく​動かない",
+    "中の​空気が​ふえる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q07",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u1#air",
+   "shuffle": true,
+   "no": "り4-110"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.air.water",
+   "prompt": "ちゅうしゃ器に​水を​とじこめて、ピストンを​おしました。水の​体積は​どう​なりますか。",
+   "hints": [],
+   "explain": "とじこめた​水は、おしても​体積は​変わりません。水は​おしちぢめられません。",
+   "options": [
+    "変わらない",
+    "小さくなる",
+    "大きくなる",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q08",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "shuffle": true,
+   "no": "り4-111"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.air.water",
+   "prompt": "とじこめた​水は、おしちぢめる​ことが​できない。",
+   "hints": [],
+   "explain": "水は、おしても​体積が​変わらないので、おしちぢめる​ことは​できません。",
+   "answer": true,
+   "id": "rika.g4.air.q09",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "no": "り4-112"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "とじこめた​空気と、とじこめた​水の​せいしつに​分けよう。",
+   "hints": [],
+   "explain": "空気は​おすと​体積が​小さく​なり、手ごたえが​大きく​なります。水は​おしても​体積が​変わらず、ピストンは​ほとんど​動きません。",
+   "groups": [
+    "空気",
+    "水"
+   ],
+   "items": [
+    {
+     "label": "おすと​体積が​小さく​なる",
+     "group": 0
+    },
+    {
+     "label": "おしちぢめるほど​手ごたえが​大きく​なる",
+     "group": 0
+    },
+    {
+     "label": "おしても​体積が​変わらない",
+     "group": 1
+    },
+    {
+     "label": "ピストンが​ほとんど​動かない",
+     "group": 1
+    }
+   ],
+   "id": "rika.g4.air.q10",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "no": "り4-113"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "ちゅうしゃ器に、空気を​半分・水を​半分​とじこめて​ピストンを​おしました。体積が​小さく​なるのは​どちらですか。",
+   "hints": [
+    "おしちぢめられるのは​どちらだったかな。"
+   ],
+   "explain": "空気は​おしちぢめられますが、水は​おしちぢめられないので、体積が​小さく​なるのは​空気だけです。",
+   "options": [
+    "空気",
+    "水",
+    "空気と​水の​両方",
+    "どちらも​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q11",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "shuffle": true,
+   "no": "り4-114"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "ちゅうしゃ器に、空気を​半分・水を​半分​とじこめて​ピストンを​おしました。水面の​位置は​どう​なりますか。",
+   "hints": [],
+   "explain": "空気の​体積だけが​小さく​なるので、ピストンが​おし下げた​分だけ、水も​下に​ずれて​動きます。水の​体積は​変わりません。",
+   "options": [
+    "空気が​ちぢんだ​分だけ、ピストンと​ともに​下がる",
+    "ピストンを​おしても、まったく​動かない",
+    "空気に​おされて、ピストンより​上がる",
+    "水が​空気の​中に​とけて、消えて​しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q12",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "shuffle": true,
+   "no": "り4-115"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "空気は​おしちぢめられますが、水は​おしちぢめられません。",
+   "blanks": [
+    {
+     "answer": "水",
+     "options": [
+      "水",
+      "空気",
+      "すな"
+     ]
+    }
+   ],
+   "id": "rika.g4.air.q13",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "text": "とじこめた​空気は​おしちぢめられるが、とじこめた[[0]]はおしちぢめられない。",
+   "no": "り4-116"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうで、前の​玉が​とぶのは​なぜですか。",
+   "hints": [],
+   "explain": "おしぼうで​後ろの​玉を​おすと、間の​空気が​おしちぢめられ、もとに​もどろうと​する​力で​前の​玉が​おし出されます。",
+   "options": [
+    "おしちぢめられた​空気が、もとに​もどろうと​するから",
+    "後ろの​玉が、いきおい​よく​前の​玉に​ぶつかるから",
+    "つつの​中に​たまった​水が、玉を​おし出すから",
+    "おしぼうの​先が、前の​玉に​じかに​ふれるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q14",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "shuffle": true,
+   "no": "り4-117"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうでは、後ろの​玉が​前の​玉に​ふれる​前に、前の​玉が​とび出す。",
+   "hints": [],
+   "explain": "後ろの​玉が​前の​玉に​ふれる​前に、おしちぢめられた​空気の​力で​前の​玉が​とび出します。",
+   "answer": true,
+   "id": "rika.g4.air.q15",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "no": "り4-118"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうの​前の​玉を​遠くまで​とばすには、どう​すると​よいですか。",
+   "hints": [],
+   "explain": "いきおい​よく​おすと、空気が​強く​おしちぢめられ、おし返す​力が​大きく​なるので、玉は​遠くまで​とびます。",
+   "options": [
+    "おしぼうを、いきおい​よく​おす",
+    "おしぼうを、ゆっくり​おす",
+    "玉を​ゆるく​つめる",
+    "つつに​小さな​あなを​あける"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q16",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "shuffle": true,
+   "no": "り4-119"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうの​玉を​ゆるく​つめると、どう​なりますか。",
+   "hints": [],
+   "explain": "玉が​ゆるいと​空気が​すき間から​にげ、おしちぢめられないので、玉は​あまり​とびません。",
+   "options": [
+    "すき間から​空気が​にげて、玉は​あまり​とばない",
+    "玉は、ふだんよりも​遠くまで​とぶ",
+    "後ろの​玉だけが​前に​とぶ",
+    "玉の​とび方は​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q17",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "shuffle": true,
+   "no": "り4-120"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうの​つつの​中を、空気の​かわりに​水で​いっぱいに​しておしぼうを​おしました。前の​玉は​どう​なると​考えられますか。",
+   "hints": [
+    "水は​おしちぢめられるかな。"
+   ],
+   "explain": "水は​おしちぢめられないので、空気の​ように​もとに​もどろうと​する​力が​生まれず、玉は​いきおい​よく​とばずに​落ちます。",
+   "options": [
+    "いきおい​よく​とばず、すぐ​下に​落ちる",
+    "空気の​ときより​遠くへ​とぶ",
+    "空気の​ときと​同じ​ように​とぶ",
+    "後ろの​玉が​とび出す"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q18",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "shuffle": true,
+   "no": "り4-121"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g4.air.life",
+   "prompt": "とじこめた​空気の​せいしつを​利用して​いる​ものを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "タイヤ・ボール・エアーマットは、おしちぢめられた​空気が​おし返す​力を​利用して、はずんだり、しょうげきを​やわらげたり​して​います。",
+   "options": [
+    "自転車の​タイヤ",
+    "ボール",
+    "エアーマット",
+    "ガラスの​コップ"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g4.air.q19",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u4#life",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り4-122"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.air.life",
+   "prompt": "自転車の​タイヤに​空気を​たくさん​入れると、かたく​なるのは​なぜですか。",
+   "hints": [],
+   "explain": "たくさん​入れて​おしちぢめられた​空気ほど、おし返す​力が​大きく​なるので、タイヤは​かたく​なります。",
+   "options": [
+    "おしちぢめられた​空気が​おし返す​力が​大きく​なるから",
+    "タイヤの​ゴムが、かたい​物に​変わるから",
+    "空気が​水に​変わるから",
+    "タイヤが​冷たく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q20",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u4#life",
+   "shuffle": true,
+   "no": "り4-123"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g4.air.life",
+   "prompt": "水てっぽうで​水が​いきおい​よく​とび出すのは、水が​おしちぢめられて​もとに​もどるからで​ある。",
+   "hints": [],
+   "explain": "水は​おしちぢめられません。水てっぽうは、おした​力が​その​まま水に​つたわって、水が​おし出されます。",
+   "answer": false,
+   "id": "rika.g4.air.q21",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u4#life",
+   "no": "り4-124"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.air.method",
+   "prompt": "ちゅうしゃ器の​空気の​体積の​変わり方を​調べる​とき、目もりを​読むのは​どこですか。",
+   "hints": [],
+   "explain": "ピストンの​先（空気との​さかいめ）の​目もりを​読むと、空気の​体積が​分かります。",
+   "options": [
+    "ピストンの​先（空気との​さかいめ）",
+    "ピストンの​いちばん上",
+    "ちゅうしゃ器の​先の​あな",
+    "どこでも​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q22",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u4#life",
+   "shuffle": true,
+   "no": "り4-125"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.air.method",
+   "prompt": "空気でっぽうで​遊ぶ​ときに、気を​つける​ことは​何ですか。",
+   "hints": [],
+   "explain": "玉が​当たると​あぶないので、人に​向けて​うっては​いけません。",
+   "options": [
+    "人に​向けて​うたない",
+    "玉を​できるだけ​かたく​つめこむ",
+    "つつを​のぞきこんでから​うつ",
+    "顔の​近くで​うつ"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.q23",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u4#life",
+   "shuffle": true,
+   "no": "り4-126"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.air.airforce",
+   "prompt": "空気の​入った​ビニールぶくろの​口を​しっかり​しめて、上から​手で​おすと、どう​なりますか。",
+   "hints": [],
+   "explain": "ふくろの​中に​とじこめた​空気が​おしちぢめられ、もとに​もどろうと​して​手を​おし返します。",
+   "options": [
+    "ふくろが​手を​おし返す",
+    "ふくろが​どこまでも​へこむ",
+    "ふくろの​中の​空気が​ふえる",
+    "何も​感じない"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.air.u1#air",
+   "shuffle": true,
+   "no": "り4-127"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.air.compare",
+   "prompt": "空気と​水の​入った​ちゅうしゃ器の​先を​ふさぎ、ピストンを​おした​ところ、空気の​体積が​半分に​なりました。水の​体積は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "水は​おしちぢめられないので、空気の​体積が​半分に​なっても、水の​体積は​変わりません。",
+   "options": [
+    "変わらない",
+    "半分になる",
+    "2倍になる",
+    "なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.air.u2#water",
+   "shuffle": true,
+   "no": "り4-128"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g4.air.gun",
+   "prompt": "空気でっぽうの​つつを​長く​しても、おしぼうで​おしちぢめる​空気の​量が​ふえるだけで、空気の​せいしつは​同じで​ある。",
+   "hints": [],
+   "explain": "つつの​長さが​変わっても、とじこめた​空気が​おしちぢめられ、もとに​もどろうと​する​せいしつは​同じです。",
+   "answer": true,
+   "id": "rika.g4.air.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.air.u3#gun",
+   "no": "り4-129"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g4.air.life",
+   "prompt": "くつの​そこに​クッション用の​空気の​ふくろが​入って​いるのは​なぜですか。",
+   "hints": [],
+   "explain": "空気は​おしちぢめられ、おし返すので、着地の​ときの​しょうげきを​やわらげる​ことが​できます。",
+   "options": [
+    "空気が​おしちぢめられ、しょうげきを​やわらげるから",
+    "空気が​重いので、足が​がっしり​安定するから",
+    "空気が​くつの​中を​冷やして、むれないから",
+    "空気が​くつの​中の​水を​すい取って​くれるから"
+   ],
+   "answer": 0,
+   "id": "rika.g4.air.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g4.A.air.u4#life",
+   "shuffle": true,
+   "no": "り4-130"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り4-104",
+   "id": "rika.g4.air.q01",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-105",
+   "id": "rika.g4.air.q02",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-106",
+   "id": "rika.g4.air.q03",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-107",
+   "id": "rika.g4.air.q04",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-108",
+   "id": "rika.g4.air.q05",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-109",
+   "id": "rika.g4.air.q06",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-110",
+   "id": "rika.g4.air.q07",
+   "world": "ふしぎ じっけんじょ／とじこめた空気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-111",
+   "id": "rika.g4.air.q08",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-112",
+   "id": "rika.g4.air.q09",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-113",
+   "id": "rika.g4.air.q10",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-114",
+   "id": "rika.g4.air.q11",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-115",
+   "id": "rika.g4.air.q12",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-116",
+   "id": "rika.g4.air.q13",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-117",
+   "id": "rika.g4.air.q14",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-118",
+   "id": "rika.g4.air.q15",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-119",
+   "id": "rika.g4.air.q16",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-120",
+   "id": "rika.g4.air.q17",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-121",
+   "id": "rika.g4.air.q18",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-122",
+   "id": "rika.g4.air.q19",
+   "world": "ふしぎ じっけんじょ／くらしと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-123",
+   "id": "rika.g4.air.q20",
+   "world": "ふしぎ じっけんじょ／くらしと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-124",
+   "id": "rika.g4.air.q21",
+   "world": "ふしぎ じっけんじょ／くらしと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-125",
+   "id": "rika.g4.air.q22",
+   "world": "ふしぎ じっけんじょ／くらしと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-126",
+   "id": "rika.g4.air.q23",
+   "world": "ふしぎ じっけんじょ／くらしと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-127",
+   "id": "rika.g4.air.a1",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-128",
+   "id": "rika.g4.air.a2",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-129",
+   "id": "rika.g4.air.a3",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り4-130",
+   "id": "rika.g4.air.a4",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}
