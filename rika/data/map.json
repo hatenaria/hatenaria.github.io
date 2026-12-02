@@ -222,6 +222,13 @@
    "order": 7
   },
   {
+   "id": "rika.g5.B.human",
+   "name": "人のたんじょう",
+   "area": "mori",
+   "grade": 5,
+   "order": 8
+  },
+  {
    "id": "rika.g5.A.emag",
    "name": "電流がうみ出す力",
    "area": "misaki",
@@ -436,9 +443,10 @@
    "grade": 5,
    "units": [
     "rika.g5.B.sprout",
-    "rika.g5.B.medaka"
+    "rika.g5.B.medaka",
+    "rika.g5.B.human"
    ],
-   "label": "じゅんびちゅう：花から実へ・人のたんじょう"
+   "label": "じゅんびちゅう：花から実へ"
   },
   {
    "strand": "earth",

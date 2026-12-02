@@ -323,6 +323,16 @@
    ],
    "file": "g5-medaka.json",
    "order": 3
+  },
+  {
+   "key": "human",
+   "id": "rika.g5.B.human",
+   "grade": 5,
+   "area": "mori",
+   "strand": "life",
+   "name": "人の​たんじょう",
+   "file": "g5-human.json",
+   "order": 8
   }
  ]
 }

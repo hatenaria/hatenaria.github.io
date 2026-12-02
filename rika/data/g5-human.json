@@ -1,0 +1,1044 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.human",
+ "grade": 5,
+ "unit": "人のたんじょう",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g5.B.human.u1",
+   "key": "u1",
+   "name": "生命の​はじまり"
+  },
+  {
+   "id": "rika.g5.B.human.u2",
+   "key": "u2",
+   "name": "子宮の​中での​育ち"
+  },
+  {
+   "id": "rika.g5.B.human.u3",
+   "key": "u3",
+   "name": "母親との​つながり"
+  },
+  {
+   "id": "rika.g5.B.human.u4",
+   "key": "u4",
+   "name": "調べ方と​魚との​くらべ"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.human.start",
+   "label": "{卵|らん}と​精子・受精"
+  },
+  {
+   "tag": "rika.g5.human.grow",
+   "label": "子宮の​中での​育ち"
+  },
+  {
+   "tag": "rika.g5.human.birth",
+   "label": "うまれる​ときの​ようす"
+  },
+  {
+   "tag": "rika.g5.human.link",
+   "label": "たいばん・へ​そのお"
+  },
+  {
+   "tag": "rika.g5.human.fluid",
+   "label": "羊水の​はたらき"
+  },
+  {
+   "tag": "rika.g5.human.compare",
+   "label": "魚との​ちがい"
+  },
+  {
+   "tag": "rika.g5.human.method",
+   "label": "調べ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "女性の​体内で​つくられた​{卵|らん}（{卵|らん}子）と、男性の​体内で​つくられた​精子が​結びつく​ことを​受精と​いいます。",
+   "blanks": [
+    {
+     "answer": "{卵|らん}",
+     "options": [
+      "{卵|らん}",
+      "精子",
+      "受精"
+     ]
+    },
+    {
+     "answer": "精子",
+     "options": [
+      "精子",
+      "{卵|らん}",
+      "受精"
+     ]
+    },
+    {
+     "answer": "受精",
+     "options": [
+      "受精",
+      "成長",
+      "発芽"
+     ]
+    }
+   ],
+   "id": "rika.g5.human.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "text": "女性の​体内で​つくられた[[0]]と、男性の​体内で​つくられた[[1]]が結びつく​ことを[[2]]という。",
+   "no": "り5-251"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "{卵|らん}と​精子が​結びついて​できた​物を、何と​いいますか。",
+   "hints": [],
+   "explain": "{卵|らん}と​精子が​結びついた​物を​受精{卵|らん}と​いいます。受精{卵|らん}が​育って、人の​子どもに​なります。",
+   "options": [
+    "受精{卵|らん}",
+    "子宮",
+    "たいばん",
+    "羊水"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "shuffle": true,
+   "no": "り5-252"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "受精すると​人の​生命が​たんじょうし、受精{卵|らん}は​成長を​始める。",
+   "hints": [],
+   "explain": "{卵|らん}と​精子が​受精すると、人の​生命が​たんじょうします。受精{卵|らん}は、母親の​体内で​成長を​始めます。",
+   "answer": true,
+   "id": "rika.g5.human.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "no": "り5-253"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "人の​受精{卵|らん}の​大きさは、およそ​どれくらいですか。",
+   "hints": [
+    "メダカの​たまご（直径​およそ​1mm）より、ずっと​小さいよ。"
+   ],
+   "explain": "人の​受精{卵|らん}は​直径​およそ​0.1mmで、メダカの​たまご（およそ​1mm）より​ずっと​小さいです。",
+   "options": [
+    "直径​およそ​0.1mm",
+    "直径​およそ​1cm",
+    "直径​およそ​5cm",
+    "直径​およそ​10cm"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "shuffle": true,
+   "no": "り5-254"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "受精{卵|らん}が​育つのは、母親の​体の​中の​どこですか。",
+   "hints": [],
+   "explain": "受精{卵|らん}は、母親の​体の​中の​子宮で​育ちます。",
+   "options": [
+    "子宮",
+    "い（食べ物が​入る​ところ）",
+    "むね（はい）",
+    "せなか"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "shuffle": true,
+   "no": "り5-255"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "人も​メダカも、{卵|らん}（たまご）と​精子が​受精する​ことで、生命が​始まる。",
+   "hints": [],
+   "explain": "人も​メダカも、{卵|らん}（たまご）と​精子が​受精して、生命が​始まります。",
+   "answer": true,
+   "id": "rika.g5.human.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "no": "り5-256"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g5.human.grow",
+   "prompt": "カードを、子宮の​中で​子どもが​育つ​順に​ならべよう。",
+   "hints": [
+    "体の​大きさと、体の​形の​はっきりさに​注目しよう。"
+   ],
+   "explain": "はじめは​魚の​ような​形で​小さく、やがて​頭・手・足の​形が​はっきり​し、体を​動かす​ように​なり、子宮いっぱいの​大きさに​育って​うまれて​きます。",
+   "items": [
+    {
+     "img": "assets/fig/card_g5_human_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_4.webp",
+     "alt": "え"
+    }
+   ],
+   "id": "rika.g5.human.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "no": "り5-257"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.human.grow",
+   "prompt": "受精から​8週くらいで、頭・手・足の​形が​はっきり​して、人らしい​形に​なった​ころの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "受精から​8週くらいで、頭や​手足の​形が​はっきり​して、人らしい​形に​なります。",
+   "options": [
+    {
+     "img": "assets/fig/card_g5_human_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_4.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 1,
+   "id": "rika.g5.human.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-258"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.human.birth",
+   "prompt": "もう​すぐ​うまれる​ころの​子どもの​ようすは​どれですか。",
+   "hints": [],
+   "explain": "うまれる​前の​子どもは、子宮の​中いっぱいの​大きさに​育ち、頭を​下に​向けて​いる​ことが​多いです。",
+   "options": [
+    {
+     "img": "assets/fig/card_g5_human_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_human_4.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 3,
+   "id": "rika.g5.human.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-259"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g5.human.grow",
+   "prompt": "子宮の​中で​子どもが​育つ​ようすを、順に​ならべよう。",
+   "hints": [],
+   "explain": "受精から約4週で​心ぞうが​動き​始め、約8週で​人らしい​形に、約24週で​体を​よく​動かす​ように​なり、約36週で​子宮いっぱいの​大きさに​なります。",
+   "items": [
+    "魚の​ような​形で、心ぞうが​動き​始める",
+    "頭・手・足の​形が​はっきり​して​くる",
+    "体を​回したり、手足を​よく​動かしたり​する",
+    "子宮いっぱいの​大きさに​なる"
+   ],
+   "id": "rika.g5.human.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "no": "り5-260"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.human.birth",
+   "prompt": "人の​子どもは、受精してから​およそ​何週で​うまれて​きますか。",
+   "hints": [],
+   "explain": "人の​子どもは、受精してから​およそ​38週（約9か月）で、母親の​体から​うまれて​きます。",
+   "options": [
+    "およそ​38週",
+    "およそ​11週",
+    "およそ4週",
+    "およそ​100週"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-261"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.human.birth",
+   "prompt": "うまれたばかりの​人の​子どもの​ようすと​して、いちばん​近いのは​どれですか。",
+   "hints": [],
+   "explain": "うまれたばかりの​子どもは、身長​およそ​50cm、体重​およそ​3000g（3kg）です。",
+   "options": [
+    "身長​およそ​50cm、体重​およそ​3000g",
+    "身長​およそ​5cm、体重​およそ​30g",
+    "身長​およそ​1m、体重​およそ​10kg",
+    "身長​およそ​15cm、体重​およそ​300g"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-262"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.human.grow",
+   "prompt": "子宮の​中の​子どもは、心ぞうが​動き​始めると、手足も​動かす​ように​なる。",
+   "hints": [],
+   "explain": "心ぞうが​動き​始め、体の​形が​できて​くると、子宮の​中で​手足を​動かす​ように​なります。",
+   "answer": true,
+   "id": "rika.g5.human.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "no": "り5-263"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.human.birth",
+   "prompt": "うまれたばかりの​子どもは、すぐに​自分で​食べ物を​とって、ひとりで​生きて​いける。",
+   "hints": [],
+   "explain": "人の​子どもは、うまれた​あと​しばらくは、ちちを​飲んで​育ち、親の​世話を​受けて​成長します。",
+   "answer": false,
+   "id": "rika.g5.human.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "no": "り5-264"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "図のアは、子宮の​かべに​あって、母親から​養分などを​受けとる​ところです。何と​いいますか。",
+   "hints": [],
+   "explain": "アは​たいばんです。たいばんで、母親から​運ばれて​きた​養分などと、子どもから​出た​いらない​物が​受けわたされます。",
+   "options": [
+    "たいばん",
+    "へそのお",
+    "羊水",
+    "子宮"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_womb.webp",
+     "alt": "母親の​子宮の​中のたい児"
+    }
+   ],
+   "id": "rika.g5.human.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "no": "り5-265"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "図のイは、たいばんと​子どもの​へそを​つないで​います。何と​いいますか。",
+   "hints": [],
+   "explain": "イはへ​その​おです。へ​そのおは、たいばんと​子どもを​つなぎ、養分や​いらない​物を​運びます。",
+   "options": [
+    "へそのお",
+    "たいばん",
+    "羊水",
+    "血管"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_womb.webp",
+     "alt": "母親の​子宮の​中のたい児"
+    }
+   ],
+   "id": "rika.g5.human.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "no": "り5-266"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.human.fluid",
+   "prompt": "図のウの​液を​何と​いいますか。",
+   "hints": [],
+   "explain": "ウは​羊水です。子どもは、子宮の​中で​羊水に​ういて​います。",
+   "options": [
+    "羊水",
+    "たいばん",
+    "へそのお",
+    "血液"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_womb.webp",
+     "alt": "母親の​子宮の​中のたい児"
+    }
+   ],
+   "id": "rika.g5.human.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "no": "り5-267"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.human.fluid",
+   "prompt": "図のウの​液には、どんな​はたらきが​ありますか。",
+   "hints": [
+    "子どもは、ウの​液の​中に​ういて​いるね。"
+   ],
+   "explain": "羊水は、外から​受ける​しょうげきを​やわらげて、子どもを​守って​います。",
+   "options": [
+    "外からの​しょうげきから​子どもを​守る",
+    "子どもに、養分を​すべて​とどける",
+    "子どもの​体を、つめたく​冷やす",
+    "子どもの​体を、かたく​する"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_womb.webp",
+     "alt": "母親の​子宮の​中のたい児"
+    }
+   ],
+   "id": "rika.g5.human.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "no": "り5-268"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "図のアやイを​通して、母親から​子どもへ​わたされる​物を、すべて​えらぼう。",
+   "hints": [
+    "子どもが​育つ​ために​必要な​物は​何かな。"
+   ],
+   "explain": "母親から​子どもへは、養分や​酸素が​わたされます。子どもからは、いらない​物や​二酸化炭素が​母親へ​わたされます。",
+   "options": [
+    "養分",
+    "酸素",
+    "いらない物",
+    "二酸化炭素"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_womb.webp",
+     "alt": "母親の​子宮の​中のたい児"
+    }
+   ],
+   "id": "rika.g5.human.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-269"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "子どもは、へその​おとたいばんを​通して、母親から​養分などを​受けとり、いらない​物を​わたして​います。",
+   "blanks": [
+    {
+     "answer": "へそのお",
+     "options": [
+      "へそのお",
+      "羊水",
+      "口"
+     ]
+    }
+   ],
+   "id": "rika.g5.human.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "text": "子宮の​中の​子どもは、[[0]]を通して、母親から​養分などを​受けとり、いらない​物を​母親に​わたして​いる。",
+   "no": "り5-270"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "子宮の​中の​子どもは、口から​食べ物を​食べて​養分を​とって​いる。",
+   "hints": [
+    "子どもは、母親と​どこで​つながって​いたかな。"
+   ],
+   "explain": "子宮の​中の​子どもは​口から​食べ物を​食べません。へ​そのおを​通して、母親から​養分を​もらって​います。",
+   "answer": false,
+   "id": "rika.g5.human.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "no": "り5-271"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "うまれた​あとの​子どもの​へそは、へそのおが​ついて​いた​あとで​ある。",
+   "hints": [],
+   "explain": "うまれるとへ​そのおは​切られます。へそは、へそのおが​ついて​いた​あとです。",
+   "answer": true,
+   "id": "rika.g5.human.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "no": "り5-272"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g5.human.method",
+   "prompt": "人の​子どもが​母親の​体の​中で​どう​育つかを​調べる​方法と​して、よい​ものを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "本や​図かん、インターネット、病院の​人や​家族への​聞きとりなどで​調べます。調べた​ことは、何を​見たかを​記録して​おきます。",
+   "options": [
+    "本や​図かんで​調べる",
+    "インターネットで​調べる",
+    "病院の​人や​家族に​話を​聞く",
+    "自分で​考えて、思った​とおりに​まとめる"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.human.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-273"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.human.method",
+   "prompt": "インターネットで​調べた​ことを​まとめる​とき、気を​つける​ことは​どれですか。",
+   "hints": [],
+   "explain": "インターネットの​情報には、正しく​ない​ものも​あります。だれが​書いたのか、信用​できる​情報かを​確かめて​使います。",
+   "options": [
+    "だれが​書いた、どこの​情報かを​確かめる",
+    "いちばん​先に​出て​きた​情報だけを​使う",
+    "どの​情報も、すべて​正しいと​考える",
+    "調べた​場所は、書かなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "no": "り5-274"
+  },
+  {
+   "kind": "group",
+   "set": "u4",
+   "tag": "rika.g5.human.compare",
+   "prompt": "メダカだけ、人だけ、両方に​あてはまる​ことに​分けよう。",
+   "hints": [],
+   "explain": "メダカは​たまごの​中の​養分で​育ち、人は​子宮の​中で​へそのおを​通して​母親から​養分を​もらって​育ちます。受精して​生命が​始まる​こと、心ぞうが​動いて​育つ​ことは、どちらも​同じです。",
+   "groups": [
+    "メダカだけ",
+    "人だけ",
+    "両方"
+   ],
+   "items": [
+    {
+     "label": "たまごの​中の​養分で​育つ",
+     "group": 0
+    },
+    {
+     "label": "母親の​子宮の​中で​育つ",
+     "group": 1
+    },
+    {
+     "label": "へその​おから養分を​もらう",
+     "group": 1
+    },
+    {
+     "label": "{卵|らん}（たまご）と​精子が​受精して​生命が​始まる",
+     "group": 2
+    },
+    {
+     "label": "心ぞうが​動き、血液が​流れて​育つ",
+     "group": 2
+    }
+   ],
+   "id": "rika.g5.human.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u4#compare",
+   "no": "り5-275"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.human.compare",
+   "prompt": "メダカの​子どもが、たまごの​中で​育つ​ための​養分は​どこに​ありますか。",
+   "hints": [],
+   "explain": "メダカは、たまごの​中に​ある​養分を​使って​育ちます。人は、母親からへ​そのおを​通して​養分を​もらいます。",
+   "options": [
+    "たまごの中",
+    "母親の子宮",
+    "水そうの水",
+    "水草"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "no": "り5-276"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.human.compare",
+   "prompt": "受精してから​子どもが​うまれる（かえる）までの​期間が​長いのは​どちらですか。",
+   "hints": [],
+   "explain": "メダカは​水温25℃で​およそ​11日で​かえりますが、人は​およそ​38週​かかります。",
+   "options": [
+    "人",
+    "メダカ",
+    "どちらも​同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "no": "り5-277"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.human.start",
+   "prompt": "精子が​つくられるのは、どこですか。",
+   "hints": [],
+   "explain": "精子は​男性の​体内で​つくられ、{卵|らん}は​女性の​体内で​つくられます。",
+   "options": [
+    "男性の体内",
+    "女性の体内",
+    "子宮の中",
+    "たいばんの中"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u1#start",
+   "shuffle": true,
+   "no": "り5-278"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.human.birth",
+   "prompt": "うまれる​前の​子どもの​頭は、多くの​場合​どちらを​向いて​いますか。",
+   "hints": [],
+   "explain": "うまれる​前の​子どもは、多くの​場合、頭を​下（子宮の​出口の​方）に​向けて​います。",
+   "options": [
+    "下（子宮の​出口の方）",
+    "上（母親の​むねの方）",
+    "横（母親の​せなかの方）",
+    "決まった​向きは​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-279"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.human.link",
+   "prompt": "へそのおは、子どもの​口と​たいばんを​つないで​いる。",
+   "hints": [],
+   "explain": "へそのおは、子どもの​へそと​たいばんを​つないで​います。",
+   "answer": false,
+   "id": "rika.g5.human.q30",
+   "level": "basic",
+   "skill": "rika.g5.B.human.u3#link",
+   "no": "り5-280"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.human.method",
+   "prompt": "表は、動物が​1回に​うむ​たまごや​子どもの​およその​数です。\nヒト：1\nイヌ：5〜10\nアマガエル：500〜1500\nサケ：500〜2000\n「1回に​うむ​数は、親が​子育てを​するかと​関係して​いるのでは​ないか」と​いう​考えを​調べるには、何を​調べると​よいですか。",
+   "hints": [
+    "考えに​出て​くる​2つの​ことは​何と​何かな。"
+   ],
+   "explain": "「うむ​数」と「子育てを​するか」の​関係を​調べたいので、うむ​数が​ちがう​動物が​子育てを​するかを​調べます。",
+   "options": [
+    "うむ​数が​ちがう​動物が、子育てを​するか",
+    "うまれて​くる​子どもの​大きさや​重さ",
+    "子どもが​母親の​体の​中に​いる​期間",
+    "たまごや​子どもを​うむ​母親の​体重"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "no": "り5-281"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.human.compare",
+   "prompt": "サケは​1回に​何千もの​たまごを​うみますが、親に​なるまで​育つのは​わずかです。たくさん​うむ​ことの​よさと​して​考えられるのは​どれですか。",
+   "hints": [],
+   "explain": "親が​子育てを​しない​動物は、子どもが​食べられたり​して​育たない​ことが​多いので、たくさん​うむ​ことで、いくらかが​生き残って​親に​なります。",
+   "options": [
+    "食べられたり​しても、いくらかは​生き残れる",
+    "1つ​1つの​たまごが、とても​大きく​なる",
+    "親が​子育てを​しやすく​なる",
+    "たまごが​かえるまでの​日数が​短く​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.human.u4#compare",
+   "shuffle": true,
+   "no": "り5-282"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.human.link",
+   "prompt": "うまれた​あとの​子どもは、子宮の​中に​いた​ときと​ちがって、どの​ように​酸素を​とり入れますか。",
+   "hints": [],
+   "explain": "子宮の​中では​へそのおを​通して​酸素を​もらって​いましたが、うまれた​あとは​自分の​はいで、こきゅうして​酸素を​とり入れます。",
+   "options": [
+    "自分では​いで、こきゅうして​とり入れる",
+    "へそのおを​通して、とり入れる",
+    "羊水から、とり入れる",
+    "皮ふだけで、とり入れる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.human.u3#link",
+   "shuffle": true,
+   "no": "り5-283"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g5.human.link",
+   "prompt": "たいばんでは、母親の​血液と​子どもの​血液が、その​まま​まざり合って​いる。",
+   "hints": [],
+   "explain": "たいばんでは、母親と​子どもの​血液は​直接​まざらず、養分や​酸素、いらない​物だけが​受けわたされます。",
+   "answer": false,
+   "id": "rika.g5.human.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.human.u3#link",
+   "no": "り5-284"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.human.grow",
+   "prompt": "人の​受精{卵|らん}は​直径​およそ​0.1mmですが、うまれる​ときには​身長​およそ​50cmに​なります。およそ​何倍に​なって​いますか。",
+   "hints": [
+    "50cmを、mmに​なおして​みよう。"
+   ],
+   "explain": "50cmは​500mmです。500÷0.1＝5000なので、およそ​5000倍に​なります。",
+   "options": [
+    "およそ​5000倍",
+    "およそ​50倍",
+    "およそ​500倍",
+    "およそ​50000倍"
+   ],
+   "answer": 0,
+   "id": "rika.g5.human.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.human.u2#grow",
+   "shuffle": true,
+   "no": "り5-285"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-251",
+   "id": "rika.g5.human.q01",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-252",
+   "id": "rika.g5.human.q02",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-253",
+   "id": "rika.g5.human.q03",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-254",
+   "id": "rika.g5.human.q04",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-255",
+   "id": "rika.g5.human.q05",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-256",
+   "id": "rika.g5.human.q06",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-257",
+   "id": "rika.g5.human.q07",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-258",
+   "id": "rika.g5.human.q08",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-259",
+   "id": "rika.g5.human.q09",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-260",
+   "id": "rika.g5.human.q10",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-261",
+   "id": "rika.g5.human.q11",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-262",
+   "id": "rika.g5.human.q12",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-263",
+   "id": "rika.g5.human.q13",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-264",
+   "id": "rika.g5.human.q14",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-265",
+   "id": "rika.g5.human.q15",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-266",
+   "id": "rika.g5.human.q16",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-267",
+   "id": "rika.g5.human.q17",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-268",
+   "id": "rika.g5.human.q18",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-269",
+   "id": "rika.g5.human.q19",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-270",
+   "id": "rika.g5.human.q20",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-271",
+   "id": "rika.g5.human.q21",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-272",
+   "id": "rika.g5.human.q22",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-273",
+   "id": "rika.g5.human.q23",
+   "world": "いきものの もり／調べ方と魚とのくらべ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-274",
+   "id": "rika.g5.human.q24",
+   "world": "いきものの もり／調べ方と魚とのくらべ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-275",
+   "id": "rika.g5.human.q25",
+   "world": "いきものの もり／調べ方と魚とのくらべ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-276",
+   "id": "rika.g5.human.q26",
+   "world": "いきものの もり／調べ方と魚とのくらべ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-277",
+   "id": "rika.g5.human.q27",
+   "world": "いきものの もり／調べ方と魚とのくらべ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-278",
+   "id": "rika.g5.human.q28",
+   "world": "いきものの もり／生命のはじまり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-279",
+   "id": "rika.g5.human.q29",
+   "world": "いきものの もり／子宮の中での育ち",
+   "level": "basic"
+  },
+  {
+   "no": "り5-280",
+   "id": "rika.g5.human.q30",
+   "world": "いきものの もり／母親とのつながり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-281",
+   "id": "rika.g5.human.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-282",
+   "id": "rika.g5.human.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-283",
+   "id": "rika.g5.human.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-284",
+   "id": "rika.g5.human.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-285",
+   "id": "rika.g5.human.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}
