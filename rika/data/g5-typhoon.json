@@ -1,0 +1,960 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.typhoon",
+ "grade": 5,
+ "unit": "台風と天気の変化",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g5.B.typhoon.u1",
+   "key": "u1",
+   "name": "台風の​発生と​進み方"
+  },
+  {
+   "id": "rika.g5.B.typhoon.u2",
+   "key": "u2",
+   "name": "台風が​近づくと"
+  },
+  {
+   "id": "rika.g5.B.typhoon.u3",
+   "key": "u3",
+   "name": "台風の​めぐみと​災害"
+  },
+  {
+   "id": "rika.g5.B.typhoon.u4",
+   "key": "u4",
+   "name": "情報を​読む・そなえる"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.typhoon.shape",
+   "label": "台風の​雲の​ようす"
+  },
+  {
+   "tag": "rika.g5.typhoon.born",
+   "label": "台風が​発生する​場所"
+  },
+  {
+   "tag": "rika.g5.typhoon.path",
+   "label": "台風の​進み方"
+  },
+  {
+   "tag": "rika.g5.typhoon.weather",
+   "label": "台風が​近づいた​ときの​天気"
+  },
+  {
+   "tag": "rika.g5.typhoon.blessing",
+   "label": "台風の​めぐみ"
+  },
+  {
+   "tag": "rika.g5.typhoon.disaster",
+   "label": "台風に​よる​災害"
+  },
+  {
+   "tag": "rika.g5.typhoon.info",
+   "label": "雲画像・アメダスを​読む"
+  },
+  {
+   "tag": "rika.g5.typhoon.prepare",
+   "label": "災害への​そなえ"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.shape",
+   "prompt": "気象衛星の​雲画像で、台風の​雲は​どの​ように​見えますか。",
+   "hints": [],
+   "explain": "台風の​雲は、うずを​まいた​大きな​かたまりに​なって​いて、まん中に​雲の​ない「目」が​見える​ことも​あります。",
+   "options": [
+    "うずを​まいた、大きな​かたまりの雲",
+    "細長く、すじの​ように​のびた雲",
+    "小さな​雲が、ばらばらに​ちらばった雲",
+    "日本全体を​うすく​おおう、平らな雲"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-319"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.born",
+   "prompt": "台風は、主に​どこで​発生しますか。",
+   "hints": [],
+   "explain": "台風は、日本の​はるか​南の、あたたかい​海の​上で​発生します。",
+   "options": [
+    "日本の​南の、あたたかい​海の上",
+    "日本の​北の、つめたい​海の上",
+    "日本の​西の、大陸の上",
+    "日本の​高い​山の上"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-320"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "図は、ある​台風の​進路です。この​台風の​進み方と​して​正しいのは​どれですか。",
+   "hints": [
+    "点線の​矢印の、はじめの​向きと​終わりの​向きを​見よう。"
+   ],
+   "explain": "この​台風は、南の​海上で​発生して​北へ​進み、日本付近で​東（北東）へ​向きを​変えて​います。台風に​よく​見られる​進み方です。",
+   "options": [
+    "南の​海上から​北へ​進み、日本付近で​東へ​向きを​変えた",
+    "北の​海上から​南へ​進み、日本付近で​西へ​向きを​変えた",
+    "西の​大陸から​東へ、まっすぐ​進んだ",
+    "東の​海上から​西へ、まっすぐ​進んだ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_typhoon.webp",
+     "alt": "台風の​進路の​地図"
+    }
+   ],
+   "id": "rika.g5.typhoon.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-321"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "台風は​日本の​南の​方で​発生し、はじめは​西や​北の​方へ​動き、やがて​北や​東の​方へ​動く​ことが​多いです。",
+   "blanks": [
+    {
+     "answer": "南",
+     "options": [
+      "南",
+      "北",
+      "東"
+     ]
+    },
+    {
+     "answer": "西",
+     "options": [
+      "西",
+      "東",
+      "南"
+     ]
+    },
+    {
+     "answer": "東",
+     "options": [
+      "東",
+      "西",
+      "南"
+     ]
+    }
+   ],
+   "id": "rika.g5.typhoon.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "text": "台風は、日本の[[0]]の方で​発生し、はじめは[[1]]や北の​方へ​動き、やがて​北や[[2]]の方へ​動く​ことが​多い。",
+   "no": "り5-322"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "台風は、春の​天気と​同じ​ように、いつも​西から​東へ​まっすぐ​進む。",
+   "hints": [
+    "台風の​進路の​図を​思い出そう。"
+   ],
+   "explain": "台風は、はじめは​西や​北の​方へ​動き、日本付近で​北や​東の​方へ​向きを​変える​ことが​多く、西から​東へ​まっすぐ​進むとは​限りません。",
+   "answer": false,
+   "id": "rika.g5.typhoon.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "no": "り5-323"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.born",
+   "prompt": "日本に​台風が​よく​近づくのは、主に​どの​季節ですか。",
+   "hints": [],
+   "explain": "台風は、夏から​秋（特に​8月から​9月ごろ）に、日本へ​よく​近づきます。",
+   "options": [
+    "夏から秋",
+    "冬から春",
+    "冬だけ",
+    "春だけ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-324"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風が​近づくと、天気は​どう​なりますか。",
+   "hints": [],
+   "explain": "台風が​近づくと、強い​風が​ふいたり、短い​時間に​大雨が​ふったり​して、天気が​急に​大きく​変わります。",
+   "options": [
+    "強い​風が​ふき、大雨が​ふる",
+    "風が​やんで、よく​晴れる",
+    "気温が​下がって、雪が​ふる",
+    "天気は、ほとんど​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "no": "り5-325"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "台風が​近づくと、強い​風や​大雨で、天気の​ようすが​急に​大きく​変わる​ことが​あります。",
+   "blanks": [
+    {
+     "answer": "大雨",
+     "options": [
+      "大雨",
+      "雪",
+      "晴天"
+     ]
+    },
+    {
+     "answer": "天気",
+     "options": [
+      "天気",
+      "気温",
+      "季節"
+     ]
+    }
+   ],
+   "id": "rika.g5.typhoon.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "text": "台風が​近づくと、強い​風が​ふいたり、短い​時間に[[0]]がふったり​するなど、[[1]]のようすが​急に​大きく​変わる​ことが​ある。",
+   "no": "り5-326"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風が​通り​すぎると、天気は​回復して​晴れる​ことが​多い。",
+   "hints": [],
+   "explain": "台風が​通り​すぎて​雲が​去ると、天気は​回復して、晴れる​ことが​多く​なります。",
+   "answer": true,
+   "id": "rika.g5.typhoon.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "no": "り5-327"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風の​雲の​かたまりが、自分の​いる​地いきの​上に​かかって​いる​とき、天気は​どう​なって​いると​考えられますか。",
+   "hints": [],
+   "explain": "台風の​雲の​下では、強い​雨が​ふり、強い​風が​ふいて​いると​考えられます。",
+   "options": [
+    "強い​雨や​風に​なって​いる",
+    "よく​晴れて、風も​ない",
+    "雪が​ふって​いる",
+    "雲画像からは、何も​分からない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "no": "り5-328"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "図の​台風が、この​あと日本の​上を​進むと、大雨や​強い​風に​なる​地いきは​どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "台風が​進むと、台風の​雲も​動くので、大雨や​強い​風の​地いきも、台風の​進む​向きに​じゅんに​移って​いきます。",
+   "options": [
+    "台風の​進む​向きに、じゅんに​移って​いく",
+    "ずっと​同じ​地いきに​とどまる",
+    "進む​向きと​反対の​方へ​移って​いく",
+    "日本全体で、同時に​大雨に​なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_typhoon.webp",
+     "alt": "台風の​進路の​地図"
+    }
+   ],
+   "id": "rika.g5.typhoon.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "no": "り5-329"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風に​よって​起こると​考えられる​災害を、すべて​えらぼう。",
+   "hints": [],
+   "explain": "台風の​大雨に​よって、こう​水や​土しゃくずれが​起こる​ことが​あります。強い​風で、家や​木が​たおれる​ことも​あります。火山の​ふん火は、台風に​よる​ものでは​ありません。",
+   "options": [
+    "こう水",
+    "土しゃくずれ",
+    "強い​風で、家や​木が​たおれる",
+    "火山の​ふん火"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.typhoon.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-330"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.blessing",
+   "prompt": "台風が​もたらす「めぐみ」と​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "台風に​よる​大量の​雨で、ダムや​川の​水が​ふえ、水不足が​解消される​ことが​あります。",
+   "options": [
+    "大量の​雨で、水不足が​なくなる​ことが​ある",
+    "気温が​下がって、雪が​たくさん​ふる",
+    "強い​風で、作物が​よく​育つ",
+    "台風が​来ると、地しんが​へる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "shuffle": true,
+   "no": "り5-331"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風の​強い​風で、電線が​切れて​停電が​起こる​ことが​ある。",
+   "hints": [],
+   "explain": "台風の​強い​風で、電柱や​電線が​たおれたり​切れたり​して、停電が​起こる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g5.typhoon.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "no": "り5-332"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風が​もたらす​ことを、めぐみと​災害に​分けよう。",
+   "hints": [],
+   "explain": "大量の​雨は、水不足を​なくすなどの​めぐみにも​なりますが、こう​水や​土しゃくずれ、作物が​たおれるなどの​災害も​起こします。",
+   "groups": [
+    "めぐみ",
+    "災害"
+   ],
+   "items": [
+    {
+     "label": "水不足が​なくなる",
+     "group": 0
+    },
+    {
+     "label": "ダムに​水が​たまる",
+     "group": 0
+    },
+    {
+     "label": "川が​あふれて、こう​水に​なる",
+     "group": 1
+    },
+    {
+     "label": "山の​しゃ面で、土しゃくずれが​起こる",
+     "group": 1
+    },
+    {
+     "label": "強い​風で、作物が​たおれる",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.typhoon.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "no": "り5-333"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風の​大雨の​とき、川の​近くで​とくに​気を​つける​ことは​どれですか。",
+   "hints": [],
+   "explain": "大雨が​ふると、川の​水が​急に​ふえて、あふれる​ことが​あります。川には​近づかない​ように​します。",
+   "options": [
+    "川の​水が​急に​ふえて、あふれる​こと",
+    "川の​水が​こおって​しまう​こと",
+    "川の​水が​なくなって​しまう​こと",
+    "川の​魚が、ふえ​すぎる​こと"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "shuffle": true,
+   "no": "り5-334"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.info",
+   "prompt": "アメダスの​雨量情報から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "アメダスの​雨量情報を​見ると、それぞれの​地いきに、どれくらいの​雨が​ふったかが​分かります。",
+   "options": [
+    "どの​地いきに、どれくらい​雨が​ふったか",
+    "雲が、どんな​形を​して​いるか",
+    "台風が、どこで​発生したか",
+    "明日の​気温が、何度に​なるか"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "no": "り5-335"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.info",
+   "prompt": "雲画像で​台風の​雲が​九州の​上に​かかって​いる​日の​アメダスでは、どこで​多くの​雨が​ふって​いると​考えられますか。",
+   "hints": [],
+   "explain": "台風の​雲が​かかって​いる​地いきでは、雨が​たくさん​ふります。雲が​九州の​上に​あるので、九州で​多くの​雨が​ふって​いると​考えられます。",
+   "options": [
+    "九州",
+    "北海道",
+    "東北",
+    "関東"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "no": "り5-336"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "台風が​近づく​前に​して​おくと​よい​ことを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "ひなん場所を​確かめる​こと、飲み水や​食べ物の​用意、とび​そうな​物の​かたづけなどを​して​おきます。台風の​ときに​川や​海に​近づくのは、とても​きけんです。",
+   "options": [
+    "ひなん場所や、ひなんの​道を​確かめて​おく",
+    "飲み水や​食べ物、ライトを​用意して​おく",
+    "外の​とび​そうな​物を、家の​中に​しまう",
+    "川や​海の​ようすを、近くまで​見に​行く"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.typhoon.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-337"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "台風の​情報を​集めるのに、よい​方法は​どれですか。",
+   "hints": [],
+   "explain": "テレビや​ラジオ、インターネットの​気象情報で、台風の​進路や​強さ、けい報などを​確かめます。",
+   "options": [
+    "テレビや​インターネットの​気象情報を​見る",
+    "近所の​人の​うわさだけを​聞く",
+    "空の​ようすだけを​見て​決める",
+    "前の​年の​台風の​ことだけを​調べる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "no": "り5-338"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "台風が​近づいて​いる​ときは、川や​田んぼの​ようすを​見に​行かない。",
+   "hints": [],
+   "explain": "台風が​近づいて​いる​ときに​川や​田んぼを​見に​行くと、流されるなどの​きけんが​あります。安全な​場所に​いる​ように​します。",
+   "answer": true,
+   "id": "rika.g5.typhoon.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "no": "り5-339"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.info",
+   "prompt": "台風の​進路の​予報では、台風が​進む​可能性の​ある​はんいが、円で​表される​ことが​ある。",
+   "hints": [],
+   "explain": "台風の​進路の​予報では、台風の​中心が​進むと​考えられる​はんいが、円で​表されます。進むに​つれて​円は​大きく​なります。",
+   "answer": true,
+   "id": "rika.g5.typhoon.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "no": "り5-340"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.shape",
+   "prompt": "台風の​中心に​ある、雲が​ほとんど​ない​部分を​何と​いいますか。",
+   "hints": [],
+   "explain": "台風の​中心の、雲が​ほとんど​なく​風も​弱い​部分を「台風の​目」と​いいます。",
+   "options": [
+    "台風の目",
+    "台風のへそ",
+    "台風の口",
+    "台風の頭"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-341"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.typhoon.born",
+   "prompt": "台風は、日本の​北の、つめたい​海の​上で​発生する。",
+   "hints": [],
+   "explain": "台風は、日本の​南の、あたたかい​海の​上で​発生します。",
+   "answer": false,
+   "id": "rika.g5.typhoon.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "no": "り5-342"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風の​中心に​近い​ところほど、雨や​風は​どう​なる​ことが​多いですか。",
+   "hints": [],
+   "explain": "台風の​中心に​近い​ところほど、雨や​風が​強く​なる​ことが​多いです。",
+   "options": [
+    "強くなる",
+    "弱くなる",
+    "変わらない",
+    "雪に変わる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "no": "り5-343"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風が​近づくと、短い​時間に、ふだんの​何日分もの​雨が​ふる​ことが​ある。",
+   "hints": [],
+   "explain": "台風が​近づくと、短い​時間に​大量の​雨が​ふる​ことが​あり、災害の​原いんに​なります。",
+   "answer": true,
+   "id": "rika.g5.typhoon.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "no": "り5-344"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風の​大雨の​とき、土しゃくずれが​起こりやすいのは​どんな​場所ですか。",
+   "hints": [],
+   "explain": "大雨で​地面に​水が​しみこむと、山や​がけの​しゃ面が​くずれやすく​なります。",
+   "options": [
+    "山や​がけの​しゃ面の​近く",
+    "広く​平らな​公園の中",
+    "海から​遠い​平地の​まん中",
+    "高い​ビルの​屋上"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "shuffle": true,
+   "no": "り5-345"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "ハザードマップを​見ると​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "ハザードマップには、大雨の​ときに​水に​つかり​そうな​所や​土しゃくずれが​起こり​そうな​所、ひなん場所などが​かかれて​います。",
+   "options": [
+    "大雨で​水に​つかり​そうな​所や、ひなん場所",
+    "あしたの​天気と、1日の​気温",
+    "台風が​発生する​場所と、その​時期",
+    "雲画像の、うずの​形と​大きさ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "no": "り5-346"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "台風の​進路が、春の​雲の​動き（西から​東）と​ちがう​向きに​なるのは、なぜだと​考えられますか。",
+   "hints": [],
+   "explain": "台風は、その​ときの​上空の​風などに​流されて​動きます。日本の​南では​西や​北へ、日本付近では​上空の​西風に​のって​東へ​向きを​変えます。",
+   "options": [
+    "台風は、季節や​場所に​よって、ちがう​風に​流されるから",
+    "台風は、自分で​好きな​方へ​進めるから",
+    "台風は、山に​ぶつかると​必ず​反対へ​進むから",
+    "台風は、海の​上では​動かないから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-347"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "台風が​来て​いない​地いきでも、雨が​たくさん​ふる​ことが​あります。考えられる​ことは​どれですか。",
+   "hints": [],
+   "explain": "台風の​雲の​かたまりは​とても​大きく、中心から​はなれた​地いきにも​雨を​ふらせる​ことが​あります。",
+   "options": [
+    "台風の​雲の​かたまりは​大きく、はなれた​所にも​かかるから",
+    "台風が​来ないと、雨は​ふらない​はずだから",
+    "雨は​台風と​まったく​関係が​ないから",
+    "台風が、雨雲を​すべて​集めて​しまうから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "no": "り5-348"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.typhoon.disaster",
+   "prompt": "台風の​とき、海の​近くで、海面が​いつもより​高く​なって​海水が​陸地に​流れこむ​ことが​あります。その​主な​原いんは​どれですか。",
+   "hints": [],
+   "explain": "台風の​強い​風が​海水を​岸の​方へ​おし寄せる​ことなどで​海面が​高く​なり、海水が​陸地に​流れこむ​ことが​あります（高​しお）。",
+   "options": [
+    "強い​風で、海水が​おし寄せられるから",
+    "雨水が、すべて​海に​流れこむから",
+    "海の​水が、あたためられて​ふえるから",
+    "海の​水が、こおって​大きく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.typhoon.u3#disaster",
+   "shuffle": true,
+   "no": "り5-349"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "台風が​近づいて​大雨に​なり、住んで​いる​地いきに「ひなん」の​情報が​出ました。いちばん​よい​行動は​どれですか。",
+   "hints": [],
+   "explain": "ひなんの​情報が​出たら、明るく​安全な​うちに、早めに​家族と​ひなんします。",
+   "options": [
+    "家族と​いっしょに、早めに​安全な​所へ​ひなんする",
+    "雨が​やむまで、外の​ようすを​見に​行く",
+    "情報が​出ても、まだ​平気だと​考えて​ねる",
+    "川の​近くの、知り合いの​家へ​行く"
+   ],
+   "answer": 0,
+   "id": "rika.g5.typhoon.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "no": "り5-350"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.typhoon.path",
+   "prompt": "図の​台風は、日本付近で​向きを​東へ​変えた​あと、進む​速さが​速く​なる​ことが​多いです。日本付近で​台風が​東へ​向きを​変えるのは、何に​よる​ものですか。",
+   "hints": [
+    "日本付近の​天気が​西から​東へ​変わるのは、なぜだったかな。"
+   ],
+   "explain": "日本付近の​上空には、西から​東へ​強い​風が​ふいて​います。台風は​この​風に​のって、東へ​向きを​変え、速く​進む​ことが​多いです。",
+   "options": [
+    "上空を​ふく​西からの風",
+    "日本付近の​海の​水の​流れ",
+    "日本列島の​高い​山なみ",
+    "月が​海の​水を​引く力"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_typhoon.webp",
+     "alt": "台風の​進路の​地図"
+    }
+   ],
+   "id": "rika.g5.typhoon.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.typhoon.u1#path",
+   "shuffle": true,
+   "no": "り5-351"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-319",
+   "id": "rika.g5.typhoon.q01",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-320",
+   "id": "rika.g5.typhoon.q02",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-321",
+   "id": "rika.g5.typhoon.q03",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-322",
+   "id": "rika.g5.typhoon.q04",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-323",
+   "id": "rika.g5.typhoon.q05",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-324",
+   "id": "rika.g5.typhoon.q06",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-325",
+   "id": "rika.g5.typhoon.q07",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-326",
+   "id": "rika.g5.typhoon.q08",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-327",
+   "id": "rika.g5.typhoon.q09",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-328",
+   "id": "rika.g5.typhoon.q10",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-329",
+   "id": "rika.g5.typhoon.q11",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-330",
+   "id": "rika.g5.typhoon.q12",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-331",
+   "id": "rika.g5.typhoon.q13",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-332",
+   "id": "rika.g5.typhoon.q14",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-333",
+   "id": "rika.g5.typhoon.q15",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-334",
+   "id": "rika.g5.typhoon.q16",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-335",
+   "id": "rika.g5.typhoon.q17",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-336",
+   "id": "rika.g5.typhoon.q18",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-337",
+   "id": "rika.g5.typhoon.q19",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-338",
+   "id": "rika.g5.typhoon.q20",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-339",
+   "id": "rika.g5.typhoon.q21",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-340",
+   "id": "rika.g5.typhoon.q22",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-341",
+   "id": "rika.g5.typhoon.q23",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-342",
+   "id": "rika.g5.typhoon.q24",
+   "world": "ほしぞらの おか／台風の発生と進み方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-343",
+   "id": "rika.g5.typhoon.q25",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-344",
+   "id": "rika.g5.typhoon.q26",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-345",
+   "id": "rika.g5.typhoon.q27",
+   "world": "ほしぞらの おか／台風のめぐみと災害",
+   "level": "basic"
+  },
+  {
+   "no": "り5-346",
+   "id": "rika.g5.typhoon.q28",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-347",
+   "id": "rika.g5.typhoon.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-348",
+   "id": "rika.g5.typhoon.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-349",
+   "id": "rika.g5.typhoon.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-350",
+   "id": "rika.g5.typhoon.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-351",
+   "id": "rika.g5.typhoon.a5",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

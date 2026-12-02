@@ -218,6 +218,16 @@
    "order": 4
   },
   {
+   "id": "rika.g5.B.typhoon",
+   "name": [
+    "typhoon",
+    "台風と天気の変化"
+   ],
+   "area": "oka",
+   "grade": 5,
+   "order": 5
+  },
+  {
    "id": "rika.g5.B.river",
    "name": "流れる水のはたらき",
    "area": "gake",
@@ -464,9 +474,10 @@
    "grade": 5,
    "units": [
     "rika.g5.B.weather",
+    "rika.g5.B.typhoon",
     "rika.g5.B.river"
    ],
-   "label": "じゅんびちゅう：台風と天気の変化"
+   "label": ""
   },
   {
    "strand": "energy",

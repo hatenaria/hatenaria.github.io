@@ -346,6 +346,19 @@
    ],
    "file": "g5-flower.json",
    "order": 4
+  },
+  {
+   "key": "typhoon",
+   "id": "rika.g5.B.typhoon",
+   "grade": 5,
+   "area": "oka",
+   "strand": "earth",
+   "name": [
+    "typhoon",
+    "台風と天気の変化"
+   ],
+   "file": "g5-typhoon.json",
+   "order": 5
   }
  ]
 }
