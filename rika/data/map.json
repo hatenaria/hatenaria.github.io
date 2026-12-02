@@ -334,6 +334,13 @@
    "area": "jikken",
    "grade": 6,
    "order": 10
+  },
+  {
+   "id": "rika.g6.B.earth",
+   "name": "地球に生きる",
+   "area": "mori",
+   "grade": 6,
+   "order": 11
   }
  ],
  "strands": [
@@ -555,9 +562,10 @@
    "units": [
     "rika.g6.B.body",
     "rika.g6.B.plant",
-    "rika.g6.B.eco"
+    "rika.g6.B.eco",
+    "rika.g6.B.earth"
    ],
-   "label": "じゅんびちゅう：地球に生きる"
+   "label": ""
   },
   {
    "strand": "earth",

@@ -1,0 +1,860 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.earth",
+ "grade": 6,
+ "unit": "地球に生きる",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g6.B.earth.u1",
+   "key": "u1",
+   "name": "人の​くらしと​かん境"
+  },
+  {
+   "id": "rika.g6.B.earth.u2",
+   "key": "u2",
+   "name": "空気を​守る​くふう"
+  },
+  {
+   "id": "rika.g6.B.earth.u3",
+   "key": "u3",
+   "name": "水と​生き物を​守る​くふう"
+  },
+  {
+   "id": "rika.g6.B.earth.u4",
+   "key": "u4",
+   "name": "資料を​読んで​考える"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.earth.life",
+   "label": "くらしと​かん境の​かかわり"
+  },
+  {
+   "tag": "rika.g6.earth.air",
+   "label": "空気と​エネルギー"
+  },
+  {
+   "tag": "rika.g6.earth.car",
+   "label": "これからの​自動車"
+  },
+  {
+   "tag": "rika.g6.earth.water",
+   "label": "水を​守る​くふう"
+  },
+  {
+   "tag": "rika.g6.earth.nature",
+   "label": "生き物と​自然を​守る"
+  },
+  {
+   "tag": "rika.g6.earth.data",
+   "label": "グラフや​資料の​読み取り"
+  },
+  {
+   "tag": "rika.g6.earth.future",
+   "label": "これからの​生き方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g6.earth.life",
+   "prompt": "人が​生きて​いく​ために​欠かせない​自然の​ものを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "人は、空気・水・生き物（食べ物）が​ないと​生きて​いけません。宝石は、なくても​生きて​いけます。人は、空気・水・生き物・太陽の​光など、さまざまな​自然の​ものを​利用して​くらして​います。",
+   "options": [
+    "空気",
+    "水",
+    "生き物（食べ物など）",
+    "宝石"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.earth.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u1#life",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-327"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.earth.life",
+   "prompt": "石油や​石炭などを​燃やすと、空気中に​ふえる​気体は​どれですか。",
+   "hints": [],
+   "explain": "石油や​石炭、天然ガスなどの​化石燃料を​燃やすと、酸素が​使われて、二酸化炭素が​出ます。",
+   "options": [
+    "二酸化炭素",
+    "酸素",
+    "ちっ素",
+    "水素"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u1#life",
+   "shuffle": true,
+   "no": "り6-328"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.earth.life",
+   "prompt": "人は、自然に​手を​加えて​くらしを​便利に​して​きたが、その​ことで​かん境に​大きな​えいきょうを​あたえる​ことも​ある。",
+   "hints": [],
+   "explain": "森林を​切り開いたり、化石燃料を​大量に​使ったり​する​ことで、かん境に​大きな​えいきょうを​あたえて​います。",
+   "answer": true,
+   "id": "rika.g6.earth.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u1#life",
+   "no": "り6-329"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.earth.life",
+   "prompt": "森林を​大きく​切り開くと、どんな​えいきょうが​考えられますか。",
+   "hints": [],
+   "explain": "森林を​切り開くと、そこに​すむ​生き物が​すみかを​失ったり、二酸化炭素を​とり入れる​植物が​へったり​します。",
+   "options": [
+    "すみかを​失う​生き物が​いる",
+    "空気中の​酸素が、急に​ふえる",
+    "雨が、まったく​ふらなく​なる",
+    "川の​水が、きれいに​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u1#life",
+   "shuffle": true,
+   "no": "り6-330"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.earth.life",
+   "prompt": "私たちの​すむ​地球に​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "地球は​空気の​層に​つつまれ、日光と​豊かな​水に​めぐまれて​いて、数え​切れないほどの​生き物が​かかわり合って​生きて​います。",
+   "options": [
+    "空気の​層に​つつまれ、水に​めぐまれて​いる",
+    "空気が​なく、水も​ほとんど​ない",
+    "生き物は、人しか​すんで​いない",
+    "太陽の​光は、ほとんど​とどかない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u1#life",
+   "shuffle": true,
+   "no": "り6-331"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "発電の​方法を、燃料を​燃やす​ものと、自然の​はたらきを​利用して​燃料を​燃やさない​ものに​分けよう。",
+   "hints": [],
+   "explain": "火力発電は​石油や​天然ガスなどを​燃やします。太陽光・風力・水力・地熱発電は、自然の​はたらきを​利用し、燃料を​燃やしません。",
+   "groups": [
+    "燃料を​燃やす",
+    "燃料を​燃やさない"
+   ],
+   "items": [
+    {
+     "label": "火力発電",
+     "group": 0
+    },
+    {
+     "label": "太陽光発電",
+     "group": 1
+    },
+    {
+     "label": "風力発電",
+     "group": 1
+    },
+    {
+     "label": "水力発電",
+     "group": 1
+    },
+    {
+     "label": "地熱発電",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.earth.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "no": "り6-332"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "太陽光​発電や​風力発電の​よさと​して、正しいのは​どれですか。",
+   "hints": [],
+   "explain": "太陽光​発電や​風力発電は、発電する​ときに​二酸化炭素を​出しません。ただし、天気や​風に​よって​発電​できる​量が​変わります。",
+   "options": [
+    "発電する​ときに​二酸化炭素を​出さない",
+    "天気に​関係​なく、いつも​同じだけ​発電​できる",
+    "石油を​燃やして、たくさん​発電​できる",
+    "発電に、太陽や​風を​使わない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-333"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.car",
+   "prompt": "電気自動車の​特ちょうと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "電気自動車は、じゅう電した​電気で​モーターを​回して​走ります。走る​ときに​二酸化炭素を​出しません。",
+   "options": [
+    "電気で​モーターを​回して​走る",
+    "ガソリンだけで​走る",
+    "石炭を​燃やして​走る",
+    "水素を​燃やして​走る"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-334"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.car",
+   "prompt": "燃料電池自動車は、何を​利用して​電気を​つくり、走りますか。",
+   "hints": [],
+   "explain": "燃料電池自動車は、水素と​酸素から​水が​できる​ときに​電気を​つくり、その​電気で​モーターを​回して​走ります。",
+   "options": [
+    "水素と​酸素から​水が​できる​こと",
+    "ガソリンを​燃やす​こと",
+    "太陽の​光を​集める​こと",
+    "風の​力で​プロペラを​回す​こと"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-335"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.earth.car",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "これらの​自動車は、ガソリンを​燃やさない（または​少ない）ので、走る​ときに​出る​二酸化炭素の​量が​少なく​なります。",
+   "blanks": [
+    {
+     "answer": "二酸化炭素",
+     "options": [
+      "二酸化炭素",
+      "酸素",
+      "水"
+     ]
+    }
+   ],
+   "id": "rika.g6.earth.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "text": "電気自動車や​燃料電池自動車は、ガソリン自動車より、走る​ときに​出る[[0]]の量が​少ない。",
+   "no": "り6-336"
+  },
+  {
+   "kind": "multi",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "空気中の​二酸化炭素を​へらす​ために、くらしの​中で​できる​ことを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "電気を​大切に​使う、車を​使う​回数を​へらす、植物を​育てるなどで、二酸化炭素を​へらす​ことに​つながります。",
+   "options": [
+    "使って​いない​部屋の​電気を​消す",
+    "近くへは、歩きや​自転車で​行く",
+    "木や​草花を​植えて​育てる",
+    "暑い​日は、まどを​あけて​エアコンを​強く​する"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.earth.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-337"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "家庭で​使って​よごれた​水は、下水しょり​場で​どう​されますか。",
+   "hints": [],
+   "explain": "よごれた​水は、下水しょり​場で​び生物の​はたらきなどを​使って​きれいに​してから、川や​海に​もどされます。",
+   "options": [
+    "きれいに​してから​川や​海に​もどされる",
+    "その​まま川に​すてられる",
+    "すべて​地下に​うめられる",
+    "飲み水と​して、その​まま​使われる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "no": "り6-338"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "食器の​よごれを​ふき取ってから​洗うと、水の​よごれを​少なく​する​ことが​できる。",
+   "hints": [],
+   "explain": "油や​よごれを​ふき取ってから​洗うと、流す​水の​よごれが​へり、水を​守る​ことに​つながります。",
+   "answer": true,
+   "id": "rika.g6.earth.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "no": "り6-339"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "もともと​その​地いきに​いなかった​生き物が​持ちこまれて​ふえると、どんな​ことが​起こりますか。",
+   "hints": [],
+   "explain": "持ちこまれた​生き物（外来生物）が、もとから​いた​生き物を​食べたり、すみかを​うばったり​して、もとから​いた​生き物が​へる​ことが​あります。",
+   "options": [
+    "もとから​いた​生き物が​へる​ことが​ある",
+    "もとから​いた​生き物が、必ず​ふえる",
+    "何も​変わらない",
+    "すべての​生き物が、なかよく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "no": "り6-340"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "生き物が​すむ​豊かな​自然を​守る​ための​取り組みと​して、正しい​ものを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "植林、ごみ拾い、すみかを​残す​ことなどは​自然を​守る​取り組みです。外国の​生き物を​放すと、もとから​いる​生き物が​へる​ことが​あります。",
+   "options": [
+    "森林に​木を​植える",
+    "川や​海辺の​ごみを​拾う",
+    "生き物の​すみかに​なる​池や​林を​残す",
+    "外国の​生き物を、近くの​川に​放す"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.earth.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-341"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "ごみを​分別して​リサイクルする​ことは、資源を​大切に​する​ことに​つながる。",
+   "hints": [],
+   "explain": "分別して​リサイクルすると、物を再利用​でき、資源を​大切に​する​ことが​できます。",
+   "answer": true,
+   "id": "rika.g6.earth.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "no": "り6-342"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "海に​すてられた​プラスチックごみに​ついて、問題に​なって​いる​ことは​どれですか。",
+   "hints": [],
+   "explain": "プラスチックは​自然の​中で​なかなか​分解されず、海の​生き物が​食べたり、体に​からまったり​する​問題が​起きて​います。",
+   "options": [
+    "生き物が​食べたり、体に​からまったり​する",
+    "すぐに​水に​とけて、なくなる",
+    "海の​水が、きれいに​なる",
+    "魚の​えさと​して、役に​立つ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "no": "り6-343"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.earth.data",
+   "prompt": "過去500年間の「気温の​変化」と「空気中の​二酸化炭素の​割合の​変化」の​グラフを​見ると、どちらも​1900年ごろから​大きく​上がって​います。この​2つの​グラフから​考えられる​ことは​どれですか。",
+   "hints": [
+    "2つの​グラフが、同じ​ころに​同じ​ように​変わって​いるかを​見よう。"
+   ],
+   "explain": "どちらも​1900年ごろから​同じ​ように​大きく​上がって​いるので、かかわりが​あり​そうだと​考えられます。",
+   "options": [
+    "気温と​二酸化炭素の​割合には、かかわりが​あり​そうだ",
+    "気温と​二酸化炭素の​割合には、まったく​かかわりが​ない",
+    "二酸化炭素が​ふえると、気温は​下がる",
+    "500年前の​方が、気温が​高かった"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u4#data",
+   "shuffle": true,
+   "no": "り6-344"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.earth.data",
+   "prompt": "グラフで、2つの​ことが​同じ​ように​変化して​いれば、一方が​もう​一方の​原いんだと、必ず​言い切れる。",
+   "hints": [],
+   "explain": "同じ​ように​変化して​いても、それだけで​原いんとは​言い切れません。ほかの​資料や​実験などで、さらに​確かめる​ことが​大切です。",
+   "answer": false,
+   "id": "rika.g6.earth.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u4#data",
+   "no": "り6-345"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.earth.data",
+   "prompt": "インターネットで​かん境に​ついて​調べる​とき、気を​つける​ことは​どれですか。",
+   "hints": [],
+   "explain": "情報の​発信元が​信用​できるかを​確かめ、いくつかの​資料を​見くらべ、出典を​記録して​使います。",
+   "options": [
+    "国や​研究所など、信用​できる​発信元か​確かめる",
+    "いちばん​上に​出て​きた​情報だけを​使う",
+    "友だちの​うわさの​方を​信じる",
+    "調べた​ことは、出典を​書かずに​使う"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u4#data",
+   "shuffle": true,
+   "no": "り6-346"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.earth.future",
+   "prompt": "私たちが​これからも​地球で​くらし​続ける​ために、大切な​考え方は​どれですか。",
+   "hints": [],
+   "explain": "科学を​さらに​発展させ、上手に​利用して、自然と​ともに​生きて​いく​ことが​大切です。",
+   "options": [
+    "科学を​上手に​利用し、自然と​ともに​生きる",
+    "便利さの​ために、自然は​いくら​使っても​よい",
+    "科学を​使うのを、すべて​やめる",
+    "ほかの​国の​ことは、考えなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u4#data",
+   "shuffle": true,
+   "no": "り6-347"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.earth.future",
+   "prompt": "地しんや​火山の​ふん火などの​地球の​活動は、科学の​力で​止める​ことが​できる。",
+   "hints": [],
+   "explain": "地しんや​火山の​ふん火などの​地球の​活動は、人の​力で​止める​ことは​できません。そなえる​ことが​大切です。",
+   "answer": false,
+   "id": "rika.g6.earth.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u4#data",
+   "no": "り6-348"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "石油や​石炭などの​ように、大昔の​生き物の​からだが​もとに​なって​できた​燃料を​何と​いいますか。",
+   "hints": [],
+   "explain": "大昔の​生き物の​からだが、長い​時間を​かけて​変化して​できた​石油・石炭・天然ガスなどを、化石燃料と​いいます。",
+   "options": [
+    "化石燃料",
+    "燃料電池",
+    "木炭",
+    "水素"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-349"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "化石燃料には​限りが​あり、使い​続けると、いつか​なくなって​しまう。",
+   "hints": [],
+   "explain": "化石燃料は、できるまでに​とても​長い​時間が​かかるので、限りが​あります。大切に​使う​必要が​あります。",
+   "answer": true,
+   "id": "rika.g6.earth.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "no": "り6-350"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "水道の​水の​もとに​なって​いるのは​どれですか。",
+   "hints": [],
+   "explain": "水道の​水は、川や​ダム、地下の​水などを、じょう水場で​きれいに​して​つくられて​います。",
+   "options": [
+    "川や​ダム、地下の水",
+    "海の水だけ",
+    "雲から​直接​とった水",
+    "工場で​つくった水"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "no": "り6-351"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "買い物に​エコバッグを​持って​いくと、レジぶくろの​ごみを​へらす​ことが​できる。",
+   "hints": [],
+   "explain": "くり返し​使える​エコバッグを​使うと、使いすての​レジぶくろの​ごみを​へらす​ことが​できます。",
+   "answer": true,
+   "id": "rika.g6.earth.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "no": "り6-352"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.earth.car",
+   "prompt": "ハイブリッドカーの​特ちょうと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "ハイブリッドカーは、電気モーターと​ガソリンエンジンの​両方を​使って​走るので、ガソリン自動車より​二酸化炭素を​出す​量が​少なく​なります。",
+   "options": [
+    "電気モーターと​ガソリンエンジンの​両方を​使う",
+    "ガソリンを​使わず、水素だけで​走る",
+    "太陽の​光だけで​走る",
+    "ガソリンエンジンだけで、とても​速く​走る"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-353"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.earth.air",
+   "prompt": "電気自動車は​走る​ときに​二酸化炭素を​出しませんが、それでも​二酸化炭素と​関係が​あると​言えるのは​なぜですか。",
+   "hints": [],
+   "explain": "電気自動車に​じゅう電する​電気が、石油や​天然ガスを​燃やす​火力発電で​つくられて​いれば、そこで​二酸化炭素が​出ます。",
+   "options": [
+    "じゅう電する​電気を、火力発電で​つくる​ことが​あるから",
+    "電気自動車は、二酸化炭素を​燃料に​するから",
+    "タイヤから、二酸化炭素が​出るから",
+    "電気は、二酸化炭素で​できて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "no": "り6-354"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.earth.life",
+   "prompt": "植物を​育てる​ことが、二酸化炭素を​へらす​ことに​つながるのは​なぜですか。",
+   "hints": [],
+   "explain": "植物は、日光に​当たると​二酸化炭素を​とり入れて​酸素を​出すので、二酸化炭素を​へらす​ことに​つながります。",
+   "options": [
+    "日光に​当たると、二酸化炭素を​とり入れるから",
+    "植物は、二酸化炭素を​まったく​出さないから",
+    "植物は、空気中の​酸素を​とり入れるから",
+    "植物は、まわりの​空気を​冷やすから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.earth.u1#life",
+   "shuffle": true,
+   "no": "り6-355"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.earth.data",
+   "prompt": "ある​川の​水を​何年も​調べると、下水しょり​場が​できた​年から​水が​きれいに​なって​いました。この​ことから​考えられる​ことと​して、いちばん​よいのは​どれですか。",
+   "hints": [],
+   "explain": "しょり​場が​できた​時期と​水が​きれいに​なった​時期が​重なって​いるので、役立ったと​考えられます。ほかの​原いんが​ないかも​確かめると​よいです。",
+   "options": [
+    "下水しょり​場が、川の​水を​きれいに​するのに​役立ったと​考えられる",
+    "下水しょり​場の​せいで、川の​水が​よごれた",
+    "川の​水は、ほうって​おけば​必ず​きれいに​なる",
+    "下水しょり​場と​川の​水は、まったく​関係が​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.earth.u4#data",
+   "shuffle": true,
+   "no": "り6-356"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "1種類の​生き物が​いなく​なると、食物連さで​つながる​ほかの​生き物にも​えいきょうが​出る​ことが​あります。正しい​例は​どれですか。",
+   "hints": [],
+   "explain": "食べ物に​して​いた​生き物が​いなく​なると、それを​食べて​いた​動物は​へって​しまう​ことが​あります。生き物どうしは​つながって​います。",
+   "options": [
+    "食べ物に​して​いた​動物が、へって​しまう",
+    "ほかの​生き物は、まったく​えいきょうを​受けない",
+    "すべての​生き物が、急に​ふえる",
+    "植物だけが、いなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.earth.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "no": "り6-357"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-327",
+   "id": "rika.g6.earth.q01",
+   "world": "いきものの もり／人のくらしとかん境",
+   "level": "basic"
+  },
+  {
+   "no": "り6-328",
+   "id": "rika.g6.earth.q02",
+   "world": "いきものの もり／人のくらしとかん境",
+   "level": "basic"
+  },
+  {
+   "no": "り6-329",
+   "id": "rika.g6.earth.q03",
+   "world": "いきものの もり／人のくらしとかん境",
+   "level": "basic"
+  },
+  {
+   "no": "り6-330",
+   "id": "rika.g6.earth.q04",
+   "world": "いきものの もり／人のくらしとかん境",
+   "level": "basic"
+  },
+  {
+   "no": "り6-331",
+   "id": "rika.g6.earth.q05",
+   "world": "いきものの もり／人のくらしとかん境",
+   "level": "basic"
+  },
+  {
+   "no": "り6-332",
+   "id": "rika.g6.earth.q06",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-333",
+   "id": "rika.g6.earth.q07",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-334",
+   "id": "rika.g6.earth.q08",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-335",
+   "id": "rika.g6.earth.q09",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-336",
+   "id": "rika.g6.earth.q10",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-337",
+   "id": "rika.g6.earth.q11",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-338",
+   "id": "rika.g6.earth.q12",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-339",
+   "id": "rika.g6.earth.q13",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-340",
+   "id": "rika.g6.earth.q14",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-341",
+   "id": "rika.g6.earth.q15",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-342",
+   "id": "rika.g6.earth.q16",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-343",
+   "id": "rika.g6.earth.q17",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-344",
+   "id": "rika.g6.earth.q18",
+   "world": "いきものの もり／資料を読んで考える",
+   "level": "basic"
+  },
+  {
+   "no": "り6-345",
+   "id": "rika.g6.earth.q19",
+   "world": "いきものの もり／資料を読んで考える",
+   "level": "basic"
+  },
+  {
+   "no": "り6-346",
+   "id": "rika.g6.earth.q20",
+   "world": "いきものの もり／資料を読んで考える",
+   "level": "basic"
+  },
+  {
+   "no": "り6-347",
+   "id": "rika.g6.earth.q21",
+   "world": "いきものの もり／資料を読んで考える",
+   "level": "basic"
+  },
+  {
+   "no": "り6-348",
+   "id": "rika.g6.earth.q22",
+   "world": "いきものの もり／資料を読んで考える",
+   "level": "basic"
+  },
+  {
+   "no": "り6-349",
+   "id": "rika.g6.earth.q23",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-350",
+   "id": "rika.g6.earth.q24",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-351",
+   "id": "rika.g6.earth.q25",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-352",
+   "id": "rika.g6.earth.q26",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-353",
+   "id": "rika.g6.earth.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-354",
+   "id": "rika.g6.earth.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-355",
+   "id": "rika.g6.earth.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-356",
+   "id": "rika.g6.earth.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-357",
+   "id": "rika.g6.earth.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -432,6 +432,16 @@
    "name": "変わり​続ける​大地",
    "file": "g6-quake.json",
    "order": 7
+  },
+  {
+   "key": "earth6",
+   "id": "rika.g6.B.earth",
+   "grade": 6,
+   "area": "mori",
+   "strand": "life",
+   "name": "地球に​生きる",
+   "file": "g6-earth.json",
+   "order": 11
   }
  ]
 }
