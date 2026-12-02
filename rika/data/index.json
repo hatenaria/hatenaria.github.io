@@ -140,6 +140,46 @@
    "name": "大地の​つくり",
    "file": "g6-strata.json",
    "order": 6
+  },
+  {
+   "key": "wind",
+   "id": "rika.g3.A.wind",
+   "grade": 3,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "風や ゴムの はたらき",
+   "file": "g3-wind.json",
+   "order": 4
+  },
+  {
+   "key": "light",
+   "id": "rika.g3.A.light",
+   "grade": 3,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "太陽の 光",
+   "file": "g3-light.json",
+   "order": 7
+  },
+  {
+   "key": "sound",
+   "id": "rika.g3.A.sound",
+   "grade": 3,
+   "area": "misaki",
+   "strand": "energy",
+   "name": "音の せいしつ",
+   "file": "g3-sound.json",
+   "order": 8
+  },
+  {
+   "key": "weight",
+   "id": "rika.g3.A.weight",
+   "grade": 3,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "物の 重さ",
+   "file": "g3-weight.json",
+   "order": 9
   }
  ]
 }

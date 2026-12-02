@@ -1,0 +1,742 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.light",
+ "grade": 3,
+ "unit": "太陽の 光",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g3.A.light.u1",
+   "key": "u1",
+   "name": "はね返した 日光"
+  },
+  {
+   "id": "rika.g3.A.light.u2",
+   "key": "u2",
+   "name": "日光を 重ねる"
+  },
+  {
+   "id": "rika.g3.A.light.u3",
+   "key": "u3",
+   "name": "虫めがねで 集める"
+  },
+  {
+   "id": "rika.g3.A.light.u4",
+   "key": "u4",
+   "name": "安全と 調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.light.reflect",
+   "label": "日光の 進み方"
+  },
+  {
+   "tag": "rika.g3.light.overlap",
+   "label": "日光を 重ねた ときの 明るさと あたたかさ"
+  },
+  {
+   "tag": "rika.g3.light.lens",
+   "label": "虫めがねで 日光を 集める"
+  },
+  {
+   "tag": "rika.g3.light.safety",
+   "label": "安全な 使い方"
+  },
+  {
+   "tag": "rika.g3.light.inquiry",
+   "label": "調べる 問題の 見つけ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "かがみで はね返した 日光は、どのように 進みますか。",
+   "hints": [],
+   "explain": "かがみで はね返した 日光は、まっすぐ 進みます。",
+   "options": [
+    "まっすぐ 進む",
+    "くねくね 曲がって 進む",
+    "まるく 広がって 進む",
+    "すぐに 消えて しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "shuffle": true,
+   "no": "り3-200"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "かがみを 使うと、日光を はね返す ことが できる。",
+   "hints": [],
+   "explain": "かがみを 使うと、日光を はね返して、ちがう ところに 当てる ことが できます。",
+   "answer": true,
+   "id": "rika.g3.light.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "no": "り3-201"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "かがみで はね返した 日光を、かべの 上の 方に 当てたい。どう すると よいですか。",
+   "hints": [],
+   "explain": "かがみの 向きを かえると、はね返した 日光の 進む 向きが かわり、当てる 場所を かえられます。",
+   "options": [
+    "かがみの 向きを かえる",
+    "かがみを 小さい 物に かえる",
+    "かがみを 速く ふる",
+    "かがみに 紙を はる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "shuffle": true,
+   "no": "り3-202"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "かがみで はね返した 日光を、日かげの かべに 当てました。当たった ところは どう なりますか。",
+   "hints": [],
+   "explain": "はね返した 日光が 当たった ところは、明るく なります。",
+   "options": [
+    "明るく なる",
+    "暗く なる",
+    "色が 黒く なる",
+    "何も かわらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "shuffle": true,
+   "no": "り3-203"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "はね返した 日光が 当たった ところは、当たって いない ところと くらべて どう なりますか。",
+   "hints": [],
+   "explain": "日光が 当たった ところは、明るく なり、あたたかく なります。",
+   "options": [
+    "明るく、あたたかく なる",
+    "暗く、つめたく なる",
+    "明るいが、つめたく なる",
+    "何も かわらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "shuffle": true,
+   "no": "り3-204"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "かがみで はね返した 日光は、まっすぐ 進みます。",
+   "text": "かがみで はね返した 日光は、[[0]] 進む。",
+   "blanks": [
+    {
+     "answer": "まっすぐ",
+     "options": [
+      "まっすぐ",
+      "まがって",
+      "ぐるぐる"
+     ]
+    }
+   ],
+   "id": "rika.g3.light.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "no": "り3-205"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "はね返した 日光が 地面を 通る 道すじを 見ると、ぐにゃぐにゃに まがって いる。",
+   "hints": [],
+   "explain": "はね返した 日光の 通り道は、まっすぐに なって います。",
+   "answer": false,
+   "id": "rika.g3.light.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "no": "り3-206"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "かがみ 3まいで はね返した 日光を、かべの 同じ ところに 重ねました。1まいの ときと くらべて どう なりますか。",
+   "hints": [],
+   "explain": "はね返した 日光を 重ねる ほど、当たった ところは 明るく、あたたかく なります。",
+   "options": [
+    "もっと 明るく、あたたかく なる",
+    "暗く、つめたく なる",
+    "明るさも あたたかさも かわらない",
+    "明るく なるが、つめたく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "shuffle": true,
+   "no": "り3-207"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "はね返した 日光を 当てた まとが、あたたかい じゅんに ならべよう。",
+   "hints": [],
+   "explain": "日光を 重ねる ほど あたたかく なるので、3まい→2まい→1まいの じゅんに あたたかく なります。",
+   "items": [
+    "かがみ 3まい",
+    "かがみ 2まい",
+    "かがみ 1まい"
+   ],
+   "id": "rika.g3.light.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-208"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "日光を 重ねる ほど、当たった ところは 明るく、あたたかく なります。",
+   "text": "はね返した 日光を 重ねる ほど、当たった ところは [[0]]、[[1]] なる。",
+   "blanks": [
+    {
+     "answer": "明るく",
+     "options": [
+      "明るく",
+      "暗く",
+      "あたたかく",
+      "つめたく"
+     ]
+    },
+    {
+     "answer": "あたたかく",
+     "options": [
+      "明るく",
+      "暗く",
+      "あたたかく",
+      "つめたく"
+     ]
+    }
+   ],
+   "id": "rika.g3.light.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-209"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "はね返した 日光を 当てた ところの あたたかさを くらべたい。何を 使うと よいですか。",
+   "hints": [],
+   "explain": "温度計で 温度を はかると、あたたかさを 数で くらべられます。",
+   "options": [
+    "温度計",
+    "方{位|い}じしん",
+    "じしゃく",
+    "ものさし"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "shuffle": true,
+   "no": "り3-210"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "かがみの まい数を ふやして 日光を 重ねても、温度は かわらない。",
+   "hints": [],
+   "explain": "日光を 重ねる ほど、当たった ところの 温度は 高く なります。",
+   "answer": false,
+   "id": "rika.g3.light.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-211"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "3つの まとに、かがみ 1まい・2まい・3まいで 日光を 当てました。温度が いちばん 高く なるのは どれですか。",
+   "hints": [],
+   "explain": "いちばん 多く 日光を 重ねた 3まいの まとが、いちばん 温度が 高く なります。",
+   "options": [
+    "3まいで 当てた まと",
+    "1まいで 当てた まと",
+    "2まいで 当てた まと",
+    "どれも 同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "shuffle": true,
+   "no": "り3-212"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "虫めがねで 日光を 集めた ところを 小さく すると、どう なりますか。",
+   "hints": [],
+   "explain": "日光を 集めた ところを 小さく する ほど、明るく、あつく なります。",
+   "options": [
+    "明るく、あつく なる",
+    "暗く、つめたく なる",
+    "明るさも あつさも かわらない",
+    "暗く なるが、あつく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "shuffle": true,
+   "no": "り3-213"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "日光を 集めた ところを 小さく する ほど、明るく、あつく なります。",
+   "text": "虫めがねで 日光を 集めた ところを [[0]] する ほど、明るく あつく なる。",
+   "blanks": [
+    {
+     "answer": "小さく",
+     "options": [
+      "小さく",
+      "大きく",
+      "うすく"
+     ]
+    }
+   ],
+   "id": "rika.g3.light.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "no": "り3-214"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "虫めがねを 使うと、日光を 集める ことが できる。",
+   "hints": [],
+   "explain": "虫めがねを 使うと、日光を 1か所に 集める ことが できます。",
+   "answer": true,
+   "id": "rika.g3.light.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "no": "り3-215"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "虫めがねで 日光を 黒い 紙に 集めて、明るい ところを いちばん 小さく しました。しばらく すると、紙は どう なりますか。",
+   "hints": [],
+   "explain": "日光を 小さく 集める ととても あつく なるので、黒い 紙は こげて けむりが 出る ことが あります。",
+   "options": [
+    "こげて けむりが 出る",
+    "こおって かたく なる",
+    "しめって やわらかく なる",
+    "何も かわらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "shuffle": true,
+   "no": "り3-216"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "虫めがねと 紙の 間の きょりを かえると、明るい ところの 大きさが かわります。いちばん あつく なるのは どんな ときですか。",
+   "hints": [],
+   "explain": "明るい ところが いちばん 小さい ときに、日光が いちばん 集まって、いちばん あつく なります。",
+   "options": [
+    "明るい ところが いちばん 小さい とき",
+    "明るい ところが いちばん 大きい とき",
+    "明るい ところが 半分くらいの とき",
+    "大きさに かかわらず 同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "shuffle": true,
+   "no": "り3-217"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g3.light.safety",
+   "prompt": "虫めがねや かがみを 使う ときに、ぜったいに しては いけない ことを、すべて えらぼう。",
+   "hints": [],
+   "explain": "虫めがねで 太陽を 見たり、日光を 人の 顔に 当てたり、集めた 光を 見つめたり すると、目を いためます。かべに 当てるのは だいじょうぶです。",
+   "options": [
+    "虫めがねで 太陽を 見る",
+    "かがみで はね返した 日光を 人の 顔に 当てる",
+    "虫めがねで 集めた 日光を 長い 時間 見つめる",
+    "かがみで はね返した 日光を かべに 当てる"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.light.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-218"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.light.safety",
+   "prompt": "虫めがねで 日光を 集める とき、気を つける ことは 何ですか。",
+   "hints": [],
+   "explain": "集めた 日光は とても あつく、明るいので、人や 体に 当てたり、じっと 見つめたり しては いけません。",
+   "options": [
+    "集めた 光を 人や 自分の 体に 当てない",
+    "集めた 光を、じっと 長く 見つめる",
+    "虫めがねで、太陽を 直せつ 見る",
+    "できるだけ、紙に 顔を 近づける"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "no": "り3-219"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.light.safety",
+   "prompt": "かがみで はね返した 日光は、人の 顔に 当てても よい。",
+   "hints": [],
+   "explain": "はね返した 日光が 目に 入ると あぶないので、人の 顔に 当てては いけません。",
+   "answer": false,
+   "id": "rika.g3.light.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "no": "り3-220"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.light.inquiry",
+   "prompt": "まさとさんは、大きい 虫めがねの 方が、小さい 虫めがねより 早く 紙が こげたように 感じました。調べる 問題と して よい ものは どれですか。",
+   "hints": [
+    "大きさの ちがいに 気づいたね。"
+   ],
+   "explain": "虫めがねの 大きさの ちがいに 気づいたので、「大きい ほど 早く こがせるのか」を 調べると よいです。",
+   "options": [
+    "虫めがねが 大きい ほど、早く 紙を こがす ことが できるのか",
+    "虫めがねは、どうして ガラスで できて いるのか",
+    "黒い 紙は、虫めがね なしでも こげるのか",
+    "虫めがねを 使うと、虫が 大きく 見えるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "no": "り3-221"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.light.inquiry",
+   "prompt": "かがみ 1まいと 3まいで、まとの 温度を くらべます。同じに する ことは どれですか。",
+   "hints": [],
+   "explain": "かえるのは かがみの まい数だけです。当てる 時間や 温度計の いちなどは 同じに します。",
+   "options": [
+    "日光を 当てる 時間と、温度計の いち",
+    "かがみの まい数",
+    "かがみの まい数と 当てる 時間",
+    "どれも 同じに しなくて よい"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "no": "り3-222"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.light.reflect",
+   "prompt": "かがみで はね返した 日光が、もう 1まいの かがみに 当たりました。この 日光は どう なりますか。",
+   "hints": [],
+   "explain": "かがみに 当たった 日光は また はね返り、まっすぐ 進みます。かがみを つなぐと、日光を 遠くまで とどけられます。",
+   "options": [
+    "また はね返って、まっすぐ 進む",
+    "その かがみの 中で 消えて しまう",
+    "まるく 広がって 進む",
+    "こおって 止まる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.light.u1#reflect",
+   "shuffle": true,
+   "no": "り3-223"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.light.lens",
+   "prompt": "同じ 大きさで、ふちの 色だけが ちがう 2つの 虫めがねで 日光を 集めました。こげ方は どう なると 考えられますか。",
+   "hints": [
+    "日光を 集めて いるのは、ふちかな、レンズかな。"
+   ],
+   "explain": "日光を 集めて いるのは レンズです。大きさが 同じなら、ふちの 色が ちがっても こげ方は ほとんど 同じです。",
+   "options": [
+    "ほとんど 同じ",
+    "赤い ふちの 方が 早く こげる",
+    "青い ふちの 方が 早く こげる",
+    "どちらも こげない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.light.u3#lens",
+   "shuffle": true,
+   "no": "り3-224"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.light.overlap",
+   "prompt": "はね返した 日光が 当たった かべは、日なたと 同じように あたたかく なる。",
+   "hints": [],
+   "explain": "はね返した 日光にも、当たった ところを 明るく、あたたかく する はたらきが あります。",
+   "answer": true,
+   "id": "rika.g3.light.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.light.u2#overlap",
+   "no": "り3-225"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.light.lens",
+   "prompt": "虫めがねで 集めた 日光で、白い 紙と 黒い 紙を こがして くらべました。早く こげたのは どちらだと 考えられますか。",
+   "hints": [],
+   "explain": "黒い 紙の 方が 日光を よく うけて あつく なりやすいので、早く こげます。",
+   "options": [
+    "黒い 紙",
+    "白い 紙",
+    "どちらも 同じ",
+    "どちらも こげない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.light.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.light.u3#lens",
+   "shuffle": true,
+   "no": "り3-226"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-200",
+   "id": "rika.g3.light.q01",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-201",
+   "id": "rika.g3.light.q02",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-202",
+   "id": "rika.g3.light.q03",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-203",
+   "id": "rika.g3.light.q04",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-204",
+   "id": "rika.g3.light.q05",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-205",
+   "id": "rika.g3.light.q06",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-206",
+   "id": "rika.g3.light.q07",
+   "world": "かざぐるまの みさき／はね返した 日光",
+   "level": "basic"
+  },
+  {
+   "no": "り3-207",
+   "id": "rika.g3.light.q08",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-208",
+   "id": "rika.g3.light.q09",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-209",
+   "id": "rika.g3.light.q10",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-210",
+   "id": "rika.g3.light.q11",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-211",
+   "id": "rika.g3.light.q12",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-212",
+   "id": "rika.g3.light.q13",
+   "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-213",
+   "id": "rika.g3.light.q14",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-214",
+   "id": "rika.g3.light.q15",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-215",
+   "id": "rika.g3.light.q16",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-216",
+   "id": "rika.g3.light.q17",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-217",
+   "id": "rika.g3.light.q18",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-218",
+   "id": "rika.g3.light.q19",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-219",
+   "id": "rika.g3.light.q20",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-220",
+   "id": "rika.g3.light.q21",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-221",
+   "id": "rika.g3.light.q22",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-222",
+   "id": "rika.g3.light.q23",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-223",
+   "id": "rika.g3.light.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-224",
+   "id": "rika.g3.light.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-225",
+   "id": "rika.g3.light.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-226",
+   "id": "rika.g3.light.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

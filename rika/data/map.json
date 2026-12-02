@@ -30,6 +30,13 @@
  ],
  "path": [
   {
+   "id": "rika.g3.A.wind",
+   "name": "風や ゴムの はたらき",
+   "area": "misaki",
+   "grade": 3,
+   "order": 4
+  },
+  {
    "id": "rika.g3.B.insect",
    "name": "こん虫",
    "area": "mori",
@@ -42,6 +49,27 @@
    "area": "oka",
    "grade": 3,
    "order": 6
+  },
+  {
+   "id": "rika.g3.A.light",
+   "name": "太陽の 光",
+   "area": "misaki",
+   "grade": 3,
+   "order": 7
+  },
+  {
+   "id": "rika.g3.A.sound",
+   "name": "音の せいしつ",
+   "area": "misaki",
+   "grade": 3,
+   "order": 8
+  },
+  {
+   "id": "rika.g3.A.weight",
+   "name": "物の 重さ",
+   "area": "jikken",
+   "grade": 3,
+   "order": 9
   },
   {
    "id": "rika.g3.A.circuit",
@@ -211,17 +239,21 @@
    "strand": "energy",
    "grade": 3,
    "units": [
+    "rika.g3.A.wind",
+    "rika.g3.A.light",
+    "rika.g3.A.sound",
     "rika.g3.A.circuit",
     "rika.g3.A.magnet"
    ],
-   "label": "じゅんびちゅう：風やゴムのはたらき・太陽の光・音のせいしつ"
+   "label": ""
   },
   {
    "strand": "particle",
    "grade": 3,
-   "ready": false,
-   "label": "物の重さ",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g3.A.weight"
+   ],
+   "label": ""
   },
   {
    "strand": "life",

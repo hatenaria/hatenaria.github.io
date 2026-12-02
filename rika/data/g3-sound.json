@@ -1,0 +1,745 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.sound",
+ "grade": 3,
+ "unit": "音の せいしつ",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g3.A.sound.u1",
+   "key": "u1",
+   "name": "音が 出る とき"
+  },
+  {
+   "id": "rika.g3.A.sound.u2",
+   "key": "u2",
+   "name": "音の 大きさと ふるえ"
+  },
+  {
+   "id": "rika.g3.A.sound.u3",
+   "key": "u3",
+   "name": "音の つたわり方"
+  },
+  {
+   "id": "rika.g3.A.sound.u4",
+   "key": "u4",
+   "name": "調べ方と くらし"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.sound.vibrate",
+   "label": "音が 出る ときの ふるえ"
+  },
+  {
+   "tag": "rika.g3.sound.size",
+   "label": "音の 大きさと ふるえの 大きさ"
+  },
+  {
+   "tag": "rika.g3.sound.travel",
+   "label": "音が つたわる ときの ふるえ"
+  },
+  {
+   "tag": "rika.g3.sound.phone",
+   "label": "糸電話"
+  },
+  {
+   "tag": "rika.g3.sound.inquiry",
+   "label": "調べる 問題の 見つけ方"
+  },
+  {
+   "tag": "rika.g3.sound.life",
+   "label": "くらしの 中の 音"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "音が 出て いる 物は、どう なって いますか。",
+   "hints": [],
+   "explain": "音が 出て いる 物は、ふるえて います。",
+   "options": [
+    "ふるえて いる",
+    "止まって いる",
+    "あつく なって いる",
+    "つめたく なって いる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-227"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "音が 出て いる とき、物は ふるえて います。",
+   "text": "音が 出て いる とき、物は [[0]]。",
+   "blanks": [
+    {
+     "answer": "ふるえて いる",
+     "options": [
+      "ふるえて いる",
+      "止まって いる",
+      "ちぢんで いる"
+     ]
+    }
+   ],
+   "id": "rika.g3.sound.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "no": "り3-228"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "たいこを たたいて 音が 出て いる ときに、たいこの 上に 小さく 切った 紙を のせました。紙は どう なりますか。",
+   "hints": [],
+   "explain": "たいこが ふるえて いるので、のせた 紙が はねます。",
+   "options": [
+    "ぴょんぴょん はねる",
+    "動かずに じっと して いる",
+    "たいこに すいつく",
+    "こげて しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-229"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "鳴って いる トライアングルを、手で ぎゅっと にぎりました。音は どう なりますか。",
+   "hints": [
+    "にぎると、ふるえは どう なるかな。"
+   ],
+   "explain": "手で にぎると ふるえが 止まるので、音も 止まります。",
+   "options": [
+    "音が 止まる",
+    "音が 大きく なる",
+    "音が 高く なる",
+    "音は かわらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-230"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "物の ふるえを 止めると、音も 止まる。",
+   "hints": [],
+   "explain": "音は 物が ふるえる ことで 出るので、ふるえを 止めると 音も 止まります。",
+   "answer": true,
+   "id": "rika.g3.sound.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "no": "り3-231"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "音が 出て いる 物の ふるえを たしかめる やり方と して、よい ものは どれですか。",
+   "hints": [],
+   "explain": "そっと 手で ふれたり、紙を のせたり すると、ふるえて いる ことが 分かります。",
+   "options": [
+    "そっと 手で ふれて みる",
+    "音が 出る 前に、虫めがねで 見る",
+    "温度計で 温度を はかる",
+    "じしゃくを 近づける"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-232"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "音が 出て いる ときに ふるえて いる 物を、すべて えらぼう。",
+   "hints": [],
+   "explain": "たいこの 皮、ギターの げん、歌って いる ときの のどは、どれも ふるえて 音を 出して います。",
+   "options": [
+    "鳴って いる たいこの 皮",
+    "はじいた ギターの げん",
+    "歌って いる ときの のど",
+    "音の 出て いない 木の つくえ"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.sound.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-233"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "たいこを 強く たたいて 大きい 音を 出しました。弱く たたいた ときと くらべて、ふるえは どう なりますか。",
+   "hints": [],
+   "explain": "大きい 音が 出る ときほど、物の ふるえは 大きく なります。",
+   "options": [
+    "大きく なる",
+    "小さく なる",
+    "かわらない",
+    "なく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "shuffle": true,
+   "no": "り3-234"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "大きい 音が 出る ときは ふるえが 大きく、小さい 音が 出る ときは ふるえが 小さいです。",
+   "text": "大きい 音が 出る ときは、物の ふるえが [[0]]。",
+   "blanks": [
+    {
+     "answer": "大きい",
+     "options": [
+      "大きい",
+      "小さい",
+      "ない"
+     ]
+    }
+   ],
+   "id": "rika.g3.sound.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "no": "り3-235"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "小さい 音が 出て いる ときは、物の ふるえが 小さい。",
+   "hints": [],
+   "explain": "音が 小さい ときは、物の ふるえも 小さく なります。",
+   "answer": true,
+   "id": "rika.g3.sound.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "no": "り3-236"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "たいこに 紙を のせて たたきました。紙が いちばん 高く はねるのは、どんな ときですか。",
+   "hints": [],
+   "explain": "強く たたくと 大きい 音が 出て ふるえも 大きく なるので、紙は 高く はねます。",
+   "options": [
+    "強く たたいて 大きい 音が 出た とき",
+    "弱く たたいて 小さい 音が 出た とき",
+    "たたかずに しずかに して いる とき",
+    "音の 大きさに かかわらず 同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "shuffle": true,
+   "no": "り3-237"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "たいこの ふるえが 大きい じゅんに ならべよう。",
+   "hints": [],
+   "explain": "強く たたく ほど 大きい 音が 出て、ふるえも 大きく なります。",
+   "items": [
+    "とても 強く たたく",
+    "ふつうに たたく",
+    "弱く たたく"
+   ],
+   "id": "rika.g3.sound.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "no": "り3-238"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sound.size",
+   "prompt": "わゴムを はじいて 音を 出します。大きい 音を 出すには、どう すると よいですか。",
+   "hints": [],
+   "explain": "強く はじくと、わゴムの ふるえが 大きく なり、大きい 音が 出ます。",
+   "options": [
+    "強く はじく",
+    "弱く はじく",
+    "はじかずに 見て いる",
+    "わゴムを 手で にぎって おく"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u2#size",
+   "shuffle": true,
+   "no": "り3-239"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "糸電話で 話して いる とき、ぴんと はった 糸に そっと ふれると、どう なって いますか。",
+   "hints": [],
+   "explain": "糸電話では、声の ふるえが 糸を つたわって いくので、糸も ふるえて います。",
+   "options": [
+    "ふるえて いる",
+    "止まって いる",
+    "あたたかく なって いる",
+    "ちぢんで いる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-240"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "糸電話で 話して いる とき、とちゅうで 糸を 指で つまみました。どう なりますか。",
+   "hints": [
+    "糸を つまむと、ふるえは どう なるかな。"
+   ],
+   "explain": "糸を つまむと、糸の ふるえが 止まるので、音が つたわらなく なり 聞こえなく なります。",
+   "options": [
+    "音が 聞こえなく なる",
+    "音が 大きく 聞こえる",
+    "音が 高く 聞こえる",
+    "音は かわらない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-241"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.sound.travel",
+   "prompt": "音が つたわる ときは、音を つたえる 物も ふるえて いる。",
+   "hints": [],
+   "explain": "音は、物が ふるえる ことで つたわります。音を つたえる 糸や 鉄なども ふるえて います。",
+   "answer": true,
+   "id": "rika.g3.sound.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "no": "り3-242"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "糸電話の 糸を、ぴんと はった ときと たるませた ときでは、どちらが よく 聞こえますか。",
+   "hints": [],
+   "explain": "糸を ぴんと はると ふるえが よく つたわるので、よく 聞こえます。",
+   "options": [
+    "ぴんと はった とき",
+    "たるませた とき",
+    "どちらも 同じ",
+    "どちらも 聞こえない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-243"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.travel",
+   "prompt": "鉄ぼうの はしを 軽く たたき、はなれた ところで 鉄ぼうに 耳を 当てると、音が 聞こえました。この とき 鉄ぼうは どう なって いますか。",
+   "hints": [],
+   "explain": "音が つたわって いる 鉄ぼうは、ふるえて います。",
+   "options": [
+    "ふるえて いる",
+    "まったく ふるえて いない",
+    "あつく なって いる",
+    "まがって いる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-244"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "糸電話では、紙コップの ふるえが 糸を つたわって、相手の 紙コップを ふるわせます。",
+   "text": "糸電話では、声の ふるえが [[0]]を つたわって、相手に とどく。",
+   "blanks": [
+    {
+     "answer": "糸",
+     "options": [
+      "糸",
+      "空気だけ",
+      "手"
+     ]
+    }
+   ],
+   "id": "rika.g3.sound.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "no": "り3-245"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sound.inquiry",
+   "prompt": "ゆいさんは、大きい 声を 出すと、のどに 当てた 手に つよい ふるえを 感じました。調べる 問題と して よい ものは どれですか。",
+   "hints": [],
+   "explain": "大きい 声と ふるえの 強さに 気づいたので、「音の 大きさで ふるえ方が ちがうのか」を 調べると よいです。",
+   "options": [
+    "音の 大きさに よって、物の ふるえ方は ちがうのか",
+    "声は、何回 出す ことが できるのか",
+    "のどは、どうして あたたかいのか",
+    "音は、何色を して いるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u4#method",
+   "shuffle": true,
+   "no": "り3-246"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sound.inquiry",
+   "prompt": "ひかるさんは 鉄ぼうを 軽く たたき、はなれた ところの 友だちが 鉄ぼうに 手と 耳を 当てて 調べます。何を 調べて いるのでしょう。",
+   "hints": [],
+   "explain": "はなれた ところで 手を 当てて いるので、「音が つたわる とき、物も ふるえて いるのか」を 調べて います。",
+   "options": [
+    "音が つたわる とき、つたえる 物も ふるえて いるのか",
+    "鉄ぼうは、何で できて いるのか",
+    "鉄ぼうを たたくと、どんな 色に なるのか",
+    "鉄ぼうは、どれくらい 重いのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u4#method",
+   "shuffle": true,
+   "no": "り3-247"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.sound.life",
+   "prompt": "つくえに 耳を つけて、はしを 指で 軽く たたくと、音が 聞こえる。",
+   "hints": [],
+   "explain": "音は つくえの 木を ふるわせて つたわるので、耳を つけると 聞こえます。",
+   "answer": true,
+   "id": "rika.g3.sound.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u4#method",
+   "no": "り3-248"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sound.life",
+   "prompt": "鳴って いる 大だいこの 前に 立つと、体に ふるえを 感じる ことが あります。それは なぜですか。",
+   "hints": [],
+   "explain": "大だいこの 大きな ふるえが まわりに つたわって くるので、体にも ふるえを 感じます。",
+   "options": [
+    "大だいこの ふるえが、まわりに つたわって くるから",
+    "大だいこが、つめたい 風を 出して いるから",
+    "体が、音を 出して いるから",
+    "大だいこから、光が 出て いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u4#method",
+   "shuffle": true,
+   "no": "り3-249"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "糸電話の 糸を、とちゅうで 鉄の はり金に かえました。音は どう なると 考えられますか。",
+   "hints": [
+    "鉄ぼうも 音を つたえたね。"
+   ],
+   "explain": "鉄の はり金も ふるえて 音を つたえるので、聞こえます。",
+   "options": [
+    "聞こえる",
+    "まったく 聞こえなく なる",
+    "音が 止まって しまう",
+    "鉄が あつく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-250"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "1本の 糸電話の とちゅうに、もう 1本の 糸を むすびつけて 3人で 話しました。3人目の 人にも 声は 聞こえますか。",
+   "hints": [],
+   "explain": "糸の ふるえは、むすびつけた 糸にも つたわるので、3人目の 人にも 聞こえます。",
+   "options": [
+    "聞こえる",
+    "まったく 聞こえない",
+    "3人目だけ 大きく 聞こえる",
+    "話して いる 人にも 聞こえなく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "shuffle": true,
+   "no": "り3-251"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.sound.size",
+   "prompt": "音が 出て いても、ふるえが 小さすぎて、手で ふれても 分かりにくい ことが ある。",
+   "hints": [],
+   "explain": "小さい 音の ときは ふるえも 小さいので、手で ふれても 分かりにくい ことが あります。紙を のせる などの くふうを すると 分かります。",
+   "answer": true,
+   "id": "rika.g3.sound.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.sound.u2#size",
+   "no": "り3-252"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.sound.inquiry",
+   "prompt": "「音の 大きさで、たいこの ふるえ方は かわるのか」を 調べる とき、同じに する ことは どれですか。",
+   "hints": [],
+   "explain": "かえるのは たたく 強さ（音の 大きさ）だけです。たいこや 紙を のせる 場所は 同じに します。",
+   "options": [
+    "同じ たいこを 使い、紙を のせる 場所も 同じに する",
+    "たたく 強さを、毎回 同じに する",
+    "たいこを、毎回 ちがう 物に かえる",
+    "紙を のせる 場所を、毎回 かえる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.sound.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.sound.u4#method",
+   "shuffle": true,
+   "no": "り3-253"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-227",
+   "id": "rika.g3.sound.q01",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-228",
+   "id": "rika.g3.sound.q02",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-229",
+   "id": "rika.g3.sound.q03",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-230",
+   "id": "rika.g3.sound.q04",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-231",
+   "id": "rika.g3.sound.q05",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-232",
+   "id": "rika.g3.sound.q06",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-233",
+   "id": "rika.g3.sound.q07",
+   "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-234",
+   "id": "rika.g3.sound.q08",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-235",
+   "id": "rika.g3.sound.q09",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-236",
+   "id": "rika.g3.sound.q10",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-237",
+   "id": "rika.g3.sound.q11",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-238",
+   "id": "rika.g3.sound.q12",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-239",
+   "id": "rika.g3.sound.q13",
+   "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-240",
+   "id": "rika.g3.sound.q14",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-241",
+   "id": "rika.g3.sound.q15",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-242",
+   "id": "rika.g3.sound.q16",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-243",
+   "id": "rika.g3.sound.q17",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-244",
+   "id": "rika.g3.sound.q18",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-245",
+   "id": "rika.g3.sound.q19",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-246",
+   "id": "rika.g3.sound.q20",
+   "world": "かざぐるまの みさき／調べ方と くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-247",
+   "id": "rika.g3.sound.q21",
+   "world": "かざぐるまの みさき／調べ方と くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-248",
+   "id": "rika.g3.sound.q22",
+   "world": "かざぐるまの みさき／調べ方と くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-249",
+   "id": "rika.g3.sound.q23",
+   "world": "かざぐるまの みさき／調べ方と くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-250",
+   "id": "rika.g3.sound.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-251",
+   "id": "rika.g3.sound.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-252",
+   "id": "rika.g3.sound.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-253",
+   "id": "rika.g3.sound.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}

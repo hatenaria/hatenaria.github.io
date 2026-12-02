@@ -1,0 +1,718 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.weight",
+ "grade": 3,
+ "unit": "物の 重さ",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g3.A.weight.u1",
+   "key": "u1",
+   "name": "形と 重さ"
+  },
+  {
+   "id": "rika.g3.A.weight.u2",
+   "key": "u2",
+   "name": "物の しゅるいと 重さ"
+  },
+  {
+   "id": "rika.g3.A.weight.u3",
+   "key": "u3",
+   "name": "はかりの 使い方"
+  },
+  {
+   "id": "rika.g3.A.weight.u4",
+   "key": "u4",
+   "name": "調べ方と 考え方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.weight.shape",
+   "label": "形を かえた ときの 重さ"
+  },
+  {
+   "tag": "rika.g3.weight.split",
+   "label": "分けた ときの 重さ"
+  },
+  {
+   "tag": "rika.g3.weight.kind",
+   "label": "物の しゅるいと 重さ"
+  },
+  {
+   "tag": "rika.g3.weight.scale",
+   "label": "はかりの 使い方"
+  },
+  {
+   "tag": "rika.g3.weight.volume",
+   "label": "同じ 体{積|せき}で くらべる"
+  },
+  {
+   "tag": "rika.g3.weight.inquiry",
+   "label": "調べる 問題の 見つけ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "100gの ねん土を、まるめて ボールの 形に しました。重さは 何gに なりますか。",
+   "hints": [],
+   "explain": "物は、形を かえても 重さは かわりません。100gの ままです。",
+   "options": [
+    "100g",
+    "100gより 重い",
+    "100gより 軽い",
+    "はかって みないと 分からないが、かならず かわる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "no": "り3-254"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "物は、形を かえても 重さは かわらない。",
+   "hints": [],
+   "explain": "ねん土を まるめたり、平らに したり しても、重さは かわりません。",
+   "answer": true,
+   "id": "rika.g3.weight.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "no": "り3-255"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "50gの ねん土の 形を かえました。重さが 50gの ままの ものと、かわる ものに 分けよう。",
+   "hints": [
+    "全部 のせて いるか どうかを 見よう。"
+   ],
+   "explain": "形を かえても、全部 のせれば 重さは かわりません。半分だけ のせたり、ねん土を 足したり すると 重さが かわります。",
+   "groups": [
+    "50gの まま",
+    "50gでは なく なる"
+   ],
+   "items": [
+    {
+     "label": "まるめる",
+     "group": 0
+    },
+    {
+     "label": "平らに のばす",
+     "group": 0
+    },
+    {
+     "label": "細かく 分けて 全部 のせる",
+     "group": 0
+    },
+    {
+     "label": "半分に 切って かた方だけ のせる",
+     "group": 1
+    },
+    {
+     "label": "ねん土を 少し 足す",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.weight.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "no": "り3-256"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.split",
+   "prompt": "アルミニウムはくを 小さく ちぎって、全部 はかりに のせました。ちぎる 前と くらべて 重さは どう なりますか。",
+   "hints": [
+    "全部 のせて いるね。"
+   ],
+   "explain": "細かく 分けても、全部 のせれば 重さは かわりません。",
+   "options": [
+    "かわらない",
+    "重く なる",
+    "軽く なる",
+    "0gに なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "no": "り3-257"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "紙を くしゃくしゃに まるめました。広げて いた ときと くらべて 重さは どう なりますか。",
+   "hints": [],
+   "explain": "形を かえても、重さは かわりません。",
+   "options": [
+    "かわらない",
+    "重く なる",
+    "軽く なる",
+    "半分に なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "no": "り3-258"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "体重計に 立って のる ときと、しゃがんで のる ときでは、しゃがんだ 方が 重く なる。",
+   "hints": [],
+   "explain": "しせいを かえても、体の 重さは かわりません。",
+   "answer": false,
+   "id": "rika.g3.weight.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "no": "り3-259"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.split",
+   "prompt": "60gの ねん土を、同じ 大きさの 3つに 分けました。1つ分の 重さは 何gですか。",
+   "hints": [
+    "60gを 3つに 分けると…。"
+   ],
+   "explain": "全部で 60gなので、同じ 大きさの 3つに 分けると、1つ分は 20gです。",
+   "options": [
+    "20g",
+    "60g",
+    "30g",
+    "180g"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "no": "り3-260"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "同じ 大きさの 鉄・木・プラスチックの 物の 重さを くらべました。重さは どう なって いましたか。",
+   "hints": [],
+   "explain": "同じ 大きさ（体{積|せき}）でも、物に よって 重さは ちがいます。",
+   "options": [
+    "物に よって 重さが ちがった",
+    "どれも 同じ 重さだった",
+    "大きさが 同じなので くらべられない",
+    "どれも 0gだった"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "shuffle": true,
+   "no": "り3-261"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "同じ 体{積|せき}でも、物の しゅるいに よって 重さは ちがいます。",
+   "text": "同じ 体{積|せき}でも、物の しゅるいに よって 重さは [[0]]。",
+   "blanks": [
+    {
+     "answer": "ちがう",
+     "options": [
+      "ちがう",
+      "同じに なる",
+      "なく なる"
+     ]
+    }
+   ],
+   "id": "rika.g3.weight.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "no": "り3-262"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "同じ 大きさの 鉄の 玉と 木の 玉を くらべました。重いのは どちらですか。",
+   "hints": [],
+   "explain": "同じ 大きさなら、鉄の 方が 木より 重いです。",
+   "options": [
+    "鉄の 玉",
+    "木の 玉",
+    "どちらも 同じ",
+    "くらべられない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "shuffle": true,
+   "no": "り3-263"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "大きい 物は、どんな 物でも 小さい 物より 重い。",
+   "hints": [
+    "大きい 発ぽうスチロールと 小さい 鉄の 玉を 思いうかべよう。"
+   ],
+   "explain": "大きさだけでは 決まりません。物の しゅるいが ちがうと、小さくても 重い ことが あります。",
+   "answer": false,
+   "id": "rika.g3.weight.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "no": "り3-264"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.weight.volume",
+   "prompt": "しお・さとう・こむぎこを、同じ 大きさの 入れ物に すき間なく いっぱい 入れて 重さを はかりました。言える ことは どれですか。",
+   "hints": [],
+   "explain": "同じ 体{積|せき}に して くらべると、しお・さとう・こむぎこでは 重さが ちがいます。",
+   "options": [
+    "物に よって 重さが ちがう",
+    "どれも 同じ 重さに なる",
+    "入れ物の 大きさで 重さが かわる",
+    "こなは 重さを はかれない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "shuffle": true,
+   "no": "り3-265"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "同じ 大きさの 物を、重い じゅんに ならべよう。",
+   "hints": [],
+   "explain": "同じ 大きさなら、鉄→ねん土→木→発ぽうスチロールの じゅんに 重く なります。",
+   "items": [
+    "鉄",
+    "ねん土",
+    "木",
+    "発ぽうスチロール"
+   ],
+   "id": "rika.g3.weight.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "no": "り3-266"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "デジタルの はかりを 使う とき、物を のせる 前に する ことは 何ですか。",
+   "hints": [],
+   "explain": "物を のせる 前に、表じが「0」に なって いるかを たしかめます。",
+   "options": [
+    "表じが「0」に なって いるか たしかめる",
+    "はかりを 水で きれいに あらう",
+    "はかりを 少し かたむけて おく",
+    "はかりの 上に 手を のせて おく"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "no": "り3-267"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "はかりは、どんな ところに おいて 使いますか。",
+   "hints": [],
+   "explain": "はかりは、平らな ところに おいて 使います。",
+   "options": [
+    "平らな ところ",
+    "かたむいた ところ",
+    "やわらかい ふとんの 上",
+    "水の 中"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "no": "り3-268"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "こなを はかる ときに、紙を しいて から 表じを「0」に するのは なぜですか。",
+   "hints": [],
+   "explain": "紙を のせて「0」に すると、紙の 重さを ひいて、こなだけの 重さを はかれます。",
+   "options": [
+    "紙を のぞいた、こなだけの 重さを はかる ため",
+    "紙と こなを 合わせた 重さを はかる ため",
+    "こなが 少し 重く なるように する ため",
+    "はかりが 正しく 動くか ためす ため"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "no": "り3-269"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "はかりには、はかれる いちばん 重い 重さが 決まって いる。",
+   "hints": [],
+   "explain": "はかりには はかれる 重さの はんいが あり、それより 重い 物を のせると こわれる ことが あります。",
+   "answer": true,
+   "id": "rika.g3.weight.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "no": "り3-270"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "はかりに 物を のせる とき、正しい やり方は どれですか。",
+   "hints": [],
+   "explain": "はかりには、物を そっと のせます。落としたり、おさえたり すると 正しく はかれません。",
+   "options": [
+    "そっと のせる",
+    "上から 落とす",
+    "手で 上から おさえる",
+    "はかりを ゆらしながら のせる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "no": "り3-271"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.weight.inquiry",
+   "prompt": "けいさんは、同じ 1kgの ふくろなのに、しおと こむぎこでは ふくろの 大きさが ちがう ことに 気づきました。調べる 問題と して よい ものは どれですか。",
+   "hints": [],
+   "explain": "同じ 重さでも かさが ちがう ことに 気づいたので、「同じ 体{積|せき}で くらべると 重さは ちがうのか」を 調べると よいです。",
+   "options": [
+    "同じ 体{積|せき}の とき、物に よって 重さは ちがうのか",
+    "ふくろの 色や もように よって、重さは かわるのか",
+    "しおは、どこで どのように 作られて いるのか",
+    "こむぎこは、水に 入れると とけるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u4#method",
+   "shuffle": true,
+   "no": "り3-272"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.weight.volume",
+   "prompt": "物の しゅるいで 重さが ちがうかを くらべる とき、何を 同じに しますか。",
+   "hints": [],
+   "explain": "物の しゅるいで くらべる ときは、体{積|せき}（大きさ）を 同じに して くらべます。",
+   "options": [
+    "体{積|せき}（大きさ）",
+    "物の しゅるい",
+    "物の 色",
+    "物の 名前"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u4#method",
+   "shuffle": true,
+   "no": "り3-273"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "ねん土の 形を かえて 重さを くらべる 実けんで、気を つける ことは 何ですか。",
+   "hints": [],
+   "explain": "形だけを かえて くらべる ために、ねん土を 全部 はかります。足したり へらしたり しては いけません。",
+   "options": [
+    "ねん土を 少しも のこさず、全部 はかる",
+    "ねん土を 少し 足して から はかる",
+    "ねん土の 一部を すてて から はかる",
+    "はかる たびに、ちがう はかりを 使う"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u4#method",
+   "shuffle": true,
+   "no": "り3-274"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g3.weight.volume",
+   "prompt": "重さを くらべる ときは、手で 持った かんじだけで 決めると よい。",
+   "hints": [],
+   "explain": "手で 持った かんじでは 正しく くらべられません。はかりで はかって、数で くらべます。",
+   "answer": false,
+   "id": "rika.g3.weight.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u4#method",
+   "no": "り3-275"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "100gの 氷が ぜんぶ とけて 水に なりました。水の 重さは どう なりますか（水は こぼれて いない）。",
+   "hints": [
+    "すがたが かわっても、りょうは へって いないね。"
+   ],
+   "explain": "こぼれて いなければ、氷が 水に なっても 重さは かわらず 100gです。",
+   "options": [
+    "100g",
+    "100gより 重い",
+    "100gより 軽い",
+    "0g"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "no": "り3-276"
+  },
+  {
+   "kind": "number",
+   "tag": "rika.g3.weight.split",
+   "prompt": "30gの ねん土と 20gの ねん土を くっつけて 1つに しました。重さは 何gですか。",
+   "hints": [],
+   "explain": "30＋20＝50で、50gです。くっつけても 重さは へったり ふえたり しません。",
+   "answer": 50,
+   "unit": "g",
+   "id": "rika.g3.weight.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "no": "り3-277"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "大きい 発ぽうスチロールの 箱と、小さい 鉄の くぎ 1本。どちらが 重いかを 正しく 知るには、どう しますか。",
+   "hints": [],
+   "explain": "大きさや 見た目では 決められないので、はかりで はかって くらべます。",
+   "options": [
+    "はかりで それぞれの 重さを はかる",
+    "大きい 方が 重いと 決める",
+    "小さい 方が 重いと 決める",
+    "色で 決める"
+   ],
+   "answer": 0,
+   "id": "rika.g3.weight.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "shuffle": true,
+   "no": "り3-278"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.weight.volume",
+   "prompt": "すき間が できないように 入れないと、同じ 体{積|せき}に して くらべた ことに ならない。",
+   "hints": [],
+   "explain": "すき間が あると、その分 入って いる りょうが へります。すき間なく 入れて、同じ 体{積|せき}に して くらべます。",
+   "answer": true,
+   "id": "rika.g3.weight.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "no": "り3-279"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-254",
+   "id": "rika.g3.weight.q01",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-255",
+   "id": "rika.g3.weight.q02",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-256",
+   "id": "rika.g3.weight.q03",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-257",
+   "id": "rika.g3.weight.q04",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-258",
+   "id": "rika.g3.weight.q05",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-259",
+   "id": "rika.g3.weight.q06",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-260",
+   "id": "rika.g3.weight.q07",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-261",
+   "id": "rika.g3.weight.q08",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-262",
+   "id": "rika.g3.weight.q09",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-263",
+   "id": "rika.g3.weight.q10",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-264",
+   "id": "rika.g3.weight.q11",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-265",
+   "id": "rika.g3.weight.q12",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-266",
+   "id": "rika.g3.weight.q13",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-267",
+   "id": "rika.g3.weight.q14",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-268",
+   "id": "rika.g3.weight.q15",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-269",
+   "id": "rika.g3.weight.q16",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-270",
+   "id": "rika.g3.weight.q17",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-271",
+   "id": "rika.g3.weight.q18",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-272",
+   "id": "rika.g3.weight.q19",
+   "world": "ふしぎ じっけんじょ／調べ方と 考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-273",
+   "id": "rika.g3.weight.q20",
+   "world": "ふしぎ じっけんじょ／調べ方と 考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-274",
+   "id": "rika.g3.weight.q21",
+   "world": "ふしぎ じっけんじょ／調べ方と 考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-275",
+   "id": "rika.g3.weight.q22",
+   "world": "ふしぎ じっけんじょ／調べ方と 考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-276",
+   "id": "rika.g3.weight.a1",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-277",
+   "id": "rika.g3.weight.a2",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-278",
+   "id": "rika.g3.weight.a3",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-279",
+   "id": "rika.g3.weight.a4",
+   "world": "ふしぎ じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

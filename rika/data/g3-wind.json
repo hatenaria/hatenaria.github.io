@@ -1,0 +1,788 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g3.A.wind",
+ "grade": 3,
+ "unit": "風や ゴムの はたらき",
+ "area": "misaki",
+ "units": [
+  {
+   "id": "rika.g3.A.wind.u1",
+   "key": "u1",
+   "name": "風の はたらき"
+  },
+  {
+   "id": "rika.g3.A.wind.u2",
+   "key": "u2",
+   "name": "ゴムの はたらき"
+  },
+  {
+   "id": "rika.g3.A.wind.u3",
+   "key": "u3",
+   "name": "くらべ方と 調べ方"
+  },
+  {
+   "id": "rika.g3.A.wind.u4",
+   "key": "u4",
+   "name": "はたらきを 使った おもちゃ"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g3.wind.wind",
+   "label": "風の 強さと はたらき"
+  },
+  {
+   "tag": "rika.g3.wind.rubber",
+   "label": "ゴムの のばし方と はたらき"
+  },
+  {
+   "tag": "rika.g3.wind.twist",
+   "label": "ねじった ゴムの はたらき"
+  },
+  {
+   "tag": "rika.g3.wind.method",
+   "label": "同じに する ことと かえる こと"
+  },
+  {
+   "tag": "rika.g3.wind.inquiry",
+   "label": "調べる 問題の 見つけ方"
+  },
+  {
+   "tag": "rika.g3.wind.use",
+   "label": "くらしの 中の 風や ゴム"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "{帆|ほ}（風を うける ところ）を つけた 車に、強い 風と 弱い 風を 当てました。遠くまで 動くのは どちらですか。",
+   "hints": [],
+   "explain": "風が 強い ほど、物を 動かす はたらきが 大きく なるので、強い 風の 方が 遠くまで 動きます。",
+   "options": [
+    "強い 風",
+    "弱い 風",
+    "どちらも 同じ",
+    "どちらも 動かない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q01",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-172"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "風が 強い ほど、物を 動かす はたらきは 大きく なります。",
+   "text": "風が 強い ほど、物を 動かす はたらきは [[0]] なる。",
+   "blanks": [
+    {
+     "answer": "大きく",
+     "options": [
+      "大きく",
+      "小さく",
+      "かわらなく"
+     ]
+    }
+   ],
+   "id": "rika.g3.wind.q02",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "no": "り3-173"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "風には、物を 動かす はたらきが ある。",
+   "hints": [],
+   "explain": "風には、車や 風車など、物を 動かす はたらきが あります。",
+   "answer": true,
+   "id": "rika.g3.wind.q03",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "no": "り3-174"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "送風きの つまみを「弱」から「強」に かえると、{帆|ほ}を つけた 車の 進む きょりは どう なりますか。",
+   "hints": [],
+   "explain": "「強」に すると 風が 強く なり、物を 動かす はたらきが 大きく なるので、進む きょりは 長く なります。",
+   "options": [
+    "長く なる",
+    "みじかく なる",
+    "かわらない",
+    "後ろに 進む"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q04",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-175"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "風を うける {帆|ほ}が ない 車に 風を 当てても、ほとんど 動きませんでした。それは なぜですか。",
+   "hints": [],
+   "explain": "{帆|ほ}が あると 風を 広く うけて、風の はたらきを 生かせます。{帆|ほ}が ないと 風を うけにくく、ほとんど 動きません。",
+   "options": [
+    "風を うける ところが なく、風の 力を 生かせないから",
+    "車が、とても 重く なって しまったから",
+    "風が、車の 下を 通りぬけて 強く なったから",
+    "車の タイヤが、風で 外れて しまったから"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q05",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-176"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "{帆|ほ}を つけた 車が 進む きょりが 長い じゅんに ならべよう。",
+   "hints": [],
+   "explain": "風が 強い ほど 物を 動かす はたらきが 大きいので、強い→中くらい→弱いの じゅんに 遠くまで 進みます。",
+   "items": [
+    "強い 風",
+    "中くらいの 風",
+    "弱い 風"
+   ],
+   "id": "rika.g3.wind.q06",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "no": "り3-177"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "風が 弱く なると、物を 動かす はたらきは 大きく なる。",
+   "hints": [],
+   "explain": "風が 弱く なると、物を 動かす はたらきは 小さく なります。",
+   "answer": false,
+   "id": "rika.g3.wind.q07",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "no": "り3-178"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "わゴムで 車を 動かします。わゴムを 長く のばした ときと みじかく のばした ときでは、どちらが 遠くまで 動きますか。",
+   "hints": [],
+   "explain": "ゴムを 長く のばす ほど、物を 動かす はたらきが 大きく なるので、遠くまで 動きます。",
+   "options": [
+    "長く のばした とき",
+    "みじかく のばした とき",
+    "どちらも 同じ",
+    "どちらも 動かない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q08",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "shuffle": true,
+   "no": "り3-179"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "ゴムを 長く のばす ほど、物を 動かす はたらきは 大きく なります。",
+   "text": "ゴムを 長く のばす ほど、物を 動かす はたらきは [[0]] なる。",
+   "blanks": [
+    {
+     "answer": "大きく",
+     "options": [
+      "大きく",
+      "小さく",
+      "かわらなく"
+     ]
+    }
+   ],
+   "id": "rika.g3.wind.q09",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "no": "り3-180"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "のばした ゴムには、もとに もどろうと する はたらきが ある。",
+   "hints": [],
+   "explain": "のばした ゴムは、もとの 長さに もどろうと します。この はたらきで 物を 動かす ことが できます。",
+   "answer": true,
+   "id": "rika.g3.wind.q10",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "no": "り3-181"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "わゴムを 1本から 2本に ふやして、同じ 長さだけ のばしました。車の 進む きょりは どう なりますか。",
+   "hints": [
+    "ゴムが ふえると、もとに もどろうと する はたらきは どう なるかな。"
+   ],
+   "explain": "わゴムを ふやすと、もとに もどろうと する はたらきが 大きく なるので、車は 遠くまで 進みます。",
+   "options": [
+    "長く なる",
+    "みじかく なる",
+    "かわらない",
+    "車が 後ろに 動く"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q11",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "shuffle": true,
+   "no": "り3-182"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "わゴムで 動かした 車が、遠くまで 進む じゅんに ならべよう。",
+   "hints": [],
+   "explain": "ゴムを 長く のばす ほど はたらきが 大きいので、15cm→10cm→5cmの じゅんに 遠くまで 進みます。",
+   "items": [
+    "15cm のばす",
+    "10cm のばす",
+    "5cm のばす"
+   ],
+   "id": "rika.g3.wind.q12",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "no": "り3-183"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.wind.twist",
+   "prompt": "ねじった わゴムで プロペラを 回して 進む 車が あります。ねじる 回数を ふやすと、どう なりますか。",
+   "hints": [
+    "ねじった ゴムも、もとに もどろうと するよ。"
+   ],
+   "explain": "ねじる 回数を ふやす ほど、ゴムが もとに もどろうと する はたらきが 大きく なり、遠くまで 進みます。",
+   "options": [
+    "遠くまで 進む",
+    "進む きょりが みじかく なる",
+    "進む きょりは かわらない",
+    "プロペラが 回らなく なる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q13",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "shuffle": true,
+   "no": "り3-184"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "ゴムを 長く のばしすぎると、切れて あぶない ことが ある。",
+   "hints": [],
+   "explain": "ゴムを のばしすぎると 切れる ことが あります。人の いる 方に 向けたり、のばしすぎたり しないように します。",
+   "answer": true,
+   "id": "rika.g3.wind.q14",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "no": "り3-185"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "風の 強さに よって、車の 進む きょりが かわるかを 調べます。同じに する ことは どれですか。",
+   "hints": [
+    "かえるのは 風の 強さだけだよ。"
+   ],
+   "explain": "風の 強さだけを かえて、車や 走らせる 場所など ほかの ことは 同じに して くらべます。",
+   "options": [
+    "同じ 車を 使い、同じ 場所から 走らせる",
+    "風の 強さを、毎回 同じに する",
+    "車を、毎回 ちがう 車に かえる",
+    "走らせる 場所を、毎回 かえる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q15",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-186"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "ゴムを のばす 長さを かえて 車を 走らせる とき、同じに する ことは どれですか。",
+   "hints": [],
+   "explain": "のばす 長さだけを かえて、わゴムの 数や 車は 同じに して くらべます。",
+   "options": [
+    "わゴムの 数と 車",
+    "わゴムを のばす 長さ",
+    "わゴムの 数と のばす 長さ",
+    "どれも 同じに しなくて よい"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q16",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-187"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "車が 進んだ きょりを くらべる とき、どう すると よいですか。",
+   "hints": [
+    "くらべる ためには、何を そろえると よいかな。"
+   ],
+   "explain": "スタートの 線を 決めて、止まった ところまでの きょりを はかると、正しく くらべられます。",
+   "options": [
+    "スタートの 線を 決め、止まった ところまでを はかる",
+    "車が 走って いる とちゅうで、目で 見て 決める",
+    "毎回、スタートする 場所を かえて はかる",
+    "車が 止まる 前に、手で 止めて はかる"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q17",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-188"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "車を 1回だけ 走らせれば、正しく くらべる ことが できる。",
+   "hints": [],
+   "explain": "1回だけだと たまたまの ことも あるので、何回か 走らせて くらべます。",
+   "answer": false,
+   "id": "rika.g3.wind.q18",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "no": "り3-189"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.inquiry",
+   "prompt": "あおいさんは、わゴムを 2本に すると、1本の ときより 車が 遠くまで 進む ことに 気づきました。次に 調べる 問題として よい ものは どれですか。",
+   "hints": [
+    "気づいた ことを、さらに たしかめる 問題を 考えよう。"
+   ],
+   "explain": "わゴムの 数で 進む きょりが かわった ことから、「もっと ふやすと どう なるか」を 調べると よいです。",
+   "options": [
+    "わゴムの 数を 3本、4本と ふやすと、もっと 遠くまで 進むのか",
+    "わゴムは、何色が いちばん よく のびるのか",
+    "車の タイヤは、何こ あると よいのか",
+    "わゴムは、どこの 店で 売って いるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q19",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-190"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.inquiry",
+   "prompt": "まなさんは 30回、ゆうとさんは 60回 プロペラの ゴムを ねじって、同じ 車を 走らせます。どんな 問題を 調べて いるのでしょう。",
+   "hints": [
+    "2人で ちがう ことは 何かな。"
+   ],
+   "explain": "ちがうのは ねじる 回数だけなので、「ねじる 回数に よって、進む きょりは かわるのか」を 調べて います。",
+   "options": [
+    "ねじる 回数に よって、車の 進む きょりは かわるのか",
+    "ゴムは、何回まで ねじる ことが できるのか",
+    "プロペラの 色に よって、車の 速さは かわるのか",
+    "ねじった ゴムは、どれくらい 長く のびるのか"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q20",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-191"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g3.wind.use",
+   "prompt": "風の はたらきを 使って いる 物を、すべて えらぼう。",
+   "hints": [],
+   "explain": "こいのぼり・風車・ヨットは 風の はたらきを 使って います。ゴムでっぽうは ゴムの はたらきです。",
+   "options": [
+    "こいのぼり",
+    "風車",
+    "ヨット",
+    "ゴムでっぽう"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g3.wind.q21",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u4#toy",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り3-192"
+  },
+  {
+   "kind": "group",
+   "set": "u4",
+   "tag": "rika.g3.wind.use",
+   "prompt": "風の はたらきを 使う 物と、ゴムの はたらきを 使う 物に 分けよう。",
+   "hints": [],
+   "explain": "たこ・ヨット・風車は 風の はたらき、パチンコや ゴムで 動く 車、ゴムで とぶ 紙ひこうきは ゴムの はたらきを 使って います。",
+   "groups": [
+    "風の はたらき",
+    "ゴムの はたらき"
+   ],
+   "items": [
+    {
+     "label": "たこ",
+     "group": 0
+    },
+    {
+     "label": "ヨット",
+     "group": 0
+    },
+    {
+     "label": "風車",
+     "group": 0
+    },
+    {
+     "label": "パチンコ（ゴムで とばす おもちゃ）",
+     "group": 1
+    },
+    {
+     "label": "ゴムで 動く 車",
+     "group": 1
+    },
+    {
+     "label": "ゴムで とぶ 紙ひこうき",
+     "group": 1
+    }
+   ],
+   "id": "rika.g3.wind.q22",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u4#toy",
+   "no": "り3-193"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.wind.use",
+   "prompt": "ヨットが 速く 進むのは、どんな ときですか。",
+   "hints": [],
+   "explain": "{帆|ほ}に 強い 風を うける ほど、物を 動かす はたらきが 大きく なり、ヨットは 速く 進みます。",
+   "options": [
+    "{帆|ほ}に 強い 風を うける とき",
+    "風が まったく ふかない とき",
+    "{帆|ほ}を たたんで いる とき",
+    "{帆|ほ}に 弱い 風を うける とき"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u4#toy",
+   "shuffle": true,
+   "no": "り3-194"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "ゴムで 動く 車を、目当ての 線で ぴったり 止めたい。少し 先まで 行きすぎた ときは、どう すると よいですか。",
+   "hints": [],
+   "explain": "行きすぎた ときは、ゴムを のばす 長さを みじかく して、はたらきを 小さく します。",
+   "options": [
+    "ゴムを のばす 長さを 少し みじかく する",
+    "ゴムを のばす 長さを もっと 長く する",
+    "わゴムを 1本 ふやす",
+    "ゴムを のばさずに 手で おす"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u4#toy",
+   "shuffle": true,
+   "no": "り3-195"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "ゴムで 動く 車が、目当ての 線の 手前で 止まって しまいました。どう すると 線まで とどきますか。",
+   "hints": [],
+   "explain": "ゴムを 長く のばすと、物を 動かす はたらきが 大きく なり、遠くまで 進みます。",
+   "options": [
+    "ゴムを のばす 長さを 長く する",
+    "ゴムを のばす 長さを みじかく する",
+    "車に おもりを のせる",
+    "わゴムを 1本 へらす"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "shuffle": true,
+   "no": "り3-196"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "{帆|ほ}の 大きさが ちがう 2台の 車に、同じ 強さの 風を 当てました。遠くまで 進むのは どちらだと 考えられますか。",
+   "hints": [
+    "大きい {帆|ほ}は、風を どれくらい うけるかな。"
+   ],
+   "explain": "{帆|ほ}が 大きい ほど 風を たくさん うけるので、遠くまで 進むと 考えられます。",
+   "options": [
+    "{帆|ほ}が 大きい 車",
+    "{帆|ほ}が 小さい 車",
+    "どちらも 同じ",
+    "{帆|ほ}の 大きさは かんけい ない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-197"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g3.wind.method",
+   "prompt": "「風の 強さ」と「{帆|ほ}の 大きさ」の 2つを 同時に かえて 車を 走らせました。この やり方の よくない ところは どれですか。",
+   "hints": [],
+   "explain": "2つ 同時に かえると、きょりの ちがいが どちらに よる ものか 分かりません。かえるのは 1つだけに します。",
+   "options": [
+    "きょりが かわった わけが、どちらの せいか 分からない",
+    "車が、思ったより とても 速く 走って しまう",
+    "送風きの 風が、強く なりすぎて しまう",
+    "くらべ方と して、よくない ところは ない"
+   ],
+   "answer": 0,
+   "id": "rika.g3.wind.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "no": "り3-198"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g3.wind.twist",
+   "prompt": "プロペラの ゴムを 反対向きに ねじると、プロペラも 反対向きに 回る。",
+   "hints": [],
+   "explain": "ねじる 向きを 反対に すると、もどる 向きも 反対に なるので、プロペラも 反対向きに 回ります。",
+   "answer": true,
+   "id": "rika.g3.wind.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "no": "り3-199"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り3-172",
+   "id": "rika.g3.wind.q01",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-173",
+   "id": "rika.g3.wind.q02",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-174",
+   "id": "rika.g3.wind.q03",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-175",
+   "id": "rika.g3.wind.q04",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-176",
+   "id": "rika.g3.wind.q05",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-177",
+   "id": "rika.g3.wind.q06",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-178",
+   "id": "rika.g3.wind.q07",
+   "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-179",
+   "id": "rika.g3.wind.q08",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-180",
+   "id": "rika.g3.wind.q09",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-181",
+   "id": "rika.g3.wind.q10",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-182",
+   "id": "rika.g3.wind.q11",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-183",
+   "id": "rika.g3.wind.q12",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-184",
+   "id": "rika.g3.wind.q13",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-185",
+   "id": "rika.g3.wind.q14",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-186",
+   "id": "rika.g3.wind.q15",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-187",
+   "id": "rika.g3.wind.q16",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-188",
+   "id": "rika.g3.wind.q17",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-189",
+   "id": "rika.g3.wind.q18",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-190",
+   "id": "rika.g3.wind.q19",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-191",
+   "id": "rika.g3.wind.q20",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-192",
+   "id": "rika.g3.wind.q21",
+   "world": "かざぐるまの みさき／はたらきを 使った おもちゃ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-193",
+   "id": "rika.g3.wind.q22",
+   "world": "かざぐるまの みさき／はたらきを 使った おもちゃ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-194",
+   "id": "rika.g3.wind.q23",
+   "world": "かざぐるまの みさき／はたらきを 使った おもちゃ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-195",
+   "id": "rika.g3.wind.q24",
+   "world": "かざぐるまの みさき／はたらきを 使った おもちゃ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-196",
+   "id": "rika.g3.wind.a1",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-197",
+   "id": "rika.g3.wind.a2",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-198",
+   "id": "rika.g3.wind.a3",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-199",
+   "id": "rika.g3.wind.a4",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  }
+ ]
+}
