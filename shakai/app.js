@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.5.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.6.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -15,9 +15,10 @@ import * as H6 from './data/q-hist6.js';
 import * as S6 from './data/q-seiji6.js';
 import * as G5 from './data/q-5ge.js';
 import * as G5J from './data/q-5jou.js';
+import * as K4 from './data/q-4kurashi.js';
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6, S6, G5, G5J]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';
@@ -101,8 +102,8 @@ const SAY = {
   oka: '{地図|ちず}の おかへ ようこそ。{方位|ほうい}や {地図|ちず}の きごう、{世界|せかい}の {国|くに}を しらべよう。',
   stadium: 'とどうふけん スタジアムだよ。47の {都道府県|とどうふけん}の {場所|ばしょ}と {名前|なまえ}に ちょうせん！',
   tou: 'れきしの とうだよ。{下|した}の かいから {昔|むかし}の {時代|じだい}。{屋上|おくじょう}では {学|まな}んだ {時代|じだい}が まざるよ。',
-  nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。{日本|にっぽん}の {地形|ちけい}や {気候|きこう}、{各地|かくち}の くらし、{自然災害|しぜんさいがい}への そなえや {森林|しんりん}、{環境|かんきょう}を {守|まも}る {取|と}り{組|く}みを しらべよう。',
-  minato: 'くらしの {港|みなと}だよ。{食料生産|しょくりょうせいさん}や {工業|こうぎょう}、{情報|じょうほう}、{政治|せいじ}の しくみ、{世界|せかい}と {日本|にっぽん}の つながりを しらべよう。',
+  nohara: '{国|くに}と{町|まち}の {野原|のはら}だよ。{日本|にっぽん}の {地形|ちけい}や {気候|きこう}、{各地|かくち}の くらしや {伝統|でんとう}・{文化|ぶんか}、{自然災害|しぜんさいがい}への そなえや {森林|しんりん}、{環境|かんきょう}を {守|まも}る {取|と}り{組|く}みを しらべよう。',
+  minato: 'くらしの {港|みなと}だよ。{水|みず}や ごみ、{食料生産|しょくりょうせいさん}や {工業|こうぎょう}、{情報|じょうほう}、{政治|せいじ}の しくみ、{世界|せかい}と {日本|にっぽん}の つながりを しらべよう。',
 };
 const stampH = (st) => `<span class="stamp${st === 2 ? ' s2' : st === 1 ? ' s1' : ''}" aria-label="${st === 2 ? 'ていちゃく' : st === 1 ? 'クリア' : 'まだ'}">${st === 2 ? '★' : '☆'}</span>`;
 /** エリアの 中の ふくしゅう・ノート（左の はこ） */
@@ -386,6 +387,7 @@ const STRANDS = [
 ];
 const strandOf = (u) => {
   const n = +(u.id.match(/\.u(\d+)/) || [0, 0])[1];
+  if (u.strand) return u.strand;
   if (u.place === 'tou') return 'rekishi';
   if (u.grade === 5) return n >= 8 && n <= 18 ? 'gendai' : 'chiri';
   if (u.grade === 6) return 'gendai';
@@ -394,7 +396,7 @@ const strandOf = (u) => {
 // まだ 作って いない 単元（教科書の 単元名。ちずに「じゅんびちゅう」で 出す）
 const TODO = {
   3: { chiri: '市の 様子', gendai: '店・農家・工場の 仕事、火事や 事故から くらしを 守る', rekishi: '市の 様子と くらしの うつりかわり' },
-  4: { chiri: '県の 広がり、県内の 特色ある 地域', gendai: '水・ごみ、風水害から くらしを 守る', rekishi: '残したい もの、地域の 発展に つくした 人' },
+  4: { chiri: '県の 広がり', rekishi: '地域の 発展に つくした 人' },
 };
 export function openMap() {
   const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok');
