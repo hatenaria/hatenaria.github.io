@@ -1005,6 +1005,84 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "no": "り3-375"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "図の ように、ぼうじしゃくの まん中を 糸で つるすと、じしゃくは 止まりました。方{位|い}じしんの 赤い はりは 北を さして います。じしゃくの アの はしが さして いる 方{位|い}は どれですか。",
+   "hints": [
+    "アの はしと、方{位|い}じしんの 赤い はりの 向きを くらべよう。"
+   ],
+   "explain": "アの はしは、方{位|い}じしんの 赤い はりと 同じ 向きなので、北を さして います。北を さす はしが N{極|きょく}です。",
+   "options": [
+    "北",
+    "南",
+    "東",
+    "西"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_compass.webp",
+     "alt": "つるした ぼうじしゃくと 方{位|い}じしん"
+    }
+   ],
+   "id": "rika.g3.magnet.q39",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-382"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "図の じしゃくの アの はしは、何{極|きょく}ですか。",
+   "hints": [],
+   "explain": "自由に 動く じしゃくの 北を さす はしが N{極|きょく}、南を さす はしが S{極|きょく}です。アは 北を さして いるので N{極|きょく}です。",
+   "options": [
+    "N{極|きょく}",
+    "S{極|きょく}"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_compass.webp",
+     "alt": "つるした ぼうじしゃくと 方{位|い}じしん"
+    }
+   ],
+   "id": "rika.g3.magnet.q40",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-383"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.north",
+   "prompt": "図の じしゃくを 手で 少し 回してから、はなしました。じしゃくは どう なりますか。",
+   "hints": [],
+   "explain": "自由に 動く じしゃくは、何度 回しても、N{極|きょく}が 北、S{極|きょく}が 南を さして 止まります。",
+   "options": [
+    "また 同じ 向きで 止まる",
+    "回した 向きの まま 止まる",
+    "ずっと 回りつづける",
+    "たてに なって 止まる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_compass.webp",
+     "alt": "つるした ぼうじしゃくと 方{位|い}じしん"
+    }
+   ],
+   "id": "rika.g3.magnet.q41",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "shuffle": true,
+   "no": "り3-384"
   }
  ],
  "numbers": [
@@ -1263,6 +1341,24 @@
   {
    "no": "り3-375",
    "id": "rika.g3.magnet.q38",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-382",
+   "id": "rika.g3.magnet.q39",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-383",
+   "id": "rika.g3.magnet.q40",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-384",
+   "id": "rika.g3.magnet.q41",
    "world": "かざぐるまの みさき／Nきょくと Sきょく",
    "level": "basic"
   }

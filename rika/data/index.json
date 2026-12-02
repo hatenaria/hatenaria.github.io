@@ -300,6 +300,16 @@
    "name": "物のとけ方",
    "file": "g5-dissolve.json",
    "order": 7
+  },
+  {
+   "key": "sprout",
+   "id": "rika.g5.B.sprout",
+   "grade": 5,
+   "area": "mori",
+   "strand": "life",
+   "name": "植物の​発芽と​成長",
+   "file": "g5-sprout.json",
+   "order": 2
   }
  ]
 }

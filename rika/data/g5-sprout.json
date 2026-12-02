@@ -1,0 +1,1061 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.sprout",
+ "grade": 5,
+ "unit": "植物の発芽と成長",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g5.B.sprout.u1",
+   "key": "u1",
+   "name": "発芽の条件"
+  },
+  {
+   "id": "rika.g5.B.sprout.u2",
+   "key": "u2",
+   "name": "種子の​つくりと​養分"
+  },
+  {
+   "id": "rika.g5.B.sprout.u3",
+   "key": "u3",
+   "name": "成長の条件"
+  },
+  {
+   "id": "rika.g5.B.sprout.u4",
+   "key": "u4",
+   "name": "条件を​そろえた​実験"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.sprout.water",
+   "label": "発芽と水"
+  },
+  {
+   "tag": "rika.g5.sprout.air",
+   "label": "発芽と空気"
+  },
+  {
+   "tag": "rika.g5.sprout.temp",
+   "label": "発芽と温度"
+  },
+  {
+   "tag": "rika.g5.sprout.notneed",
+   "label": "発芽に​必要​ない物"
+  },
+  {
+   "tag": "rika.g5.sprout.seed",
+   "label": "種子の​つくり"
+  },
+  {
+   "tag": "rika.g5.sprout.starch",
+   "label": "子葉の​養分（でんぷん）"
+  },
+  {
+   "tag": "rika.g5.sprout.grow",
+   "label": "成長と​日光・肥料"
+  },
+  {
+   "tag": "rika.g5.sprout.method",
+   "label": "変える​条件と​変えない​条件"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g5.sprout.water",
+   "prompt": "種子が​発芽する​ために​必要な​条件を、3つ​えらぼう。",
+   "hints": [
+    "発芽の​実験で、発芽しなかったのは​どんな​ときだったかな。"
+   ],
+   "explain": "種子の​発芽には、水・空気・適当な​温度の​3つが​必要です。日光や​肥料は、発芽には​必要​ありません。",
+   "options": [
+    "水",
+    "空気",
+    "適当な温度",
+    "日光",
+    "肥料"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.sprout.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-182"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.sprout.water",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "種子の​発芽には、水・空気・適当な​温度が​必要です。",
+   "blanks": [
+    {
+     "answer": "水",
+     "options": [
+      "水",
+      "土",
+      "肥料"
+     ]
+    },
+    {
+     "answer": "温度",
+     "options": [
+      "温度",
+      "明るさ",
+      "広さ"
+     ]
+    }
+   ],
+   "id": "rika.g5.sprout.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "text": "種子が​発芽する​ためには、[[0]]・空気・適当な[[1]]が必要で​ある。",
+   "no": "り5-183"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.sprout.water",
+   "prompt": "図のア〜エの​うち、種子が​発芽すると​考えられるのは​どれですか。",
+   "hints": [
+    "水・空気・適当な​温度の​3つが​そろって​いるのは​どれかな。"
+   ],
+   "explain": "アは、水・空気・適当な​温度が​そろって​いるので​発芽します。イは​水が​なく、ウは​水に​しずんで​空気に​ふれず、エは​冷ぞう庫の​中で​温度が​低いので​発芽しません。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_germination.webp",
+     "alt": "だっし綿に​種子を​置いた​カップ4つ"
+    }
+   ],
+   "id": "rika.g5.sprout.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "no": "り5-184"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.sprout.water",
+   "prompt": "図のアとイを​くらべると、発芽に​何が​必要かを​調べる​ことが​できますか。",
+   "hints": [],
+   "explain": "アとイの​ちがいは、水が​あるか​ないかだけです。アは​発芽し、イは​発芽しないので、発芽には​水が​必要だと​分かります。",
+   "options": [
+    "水",
+    "空気",
+    "温度",
+    "日光"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_germination.webp",
+     "alt": "だっし綿に​種子を​置いた​カップ4つ"
+    }
+   ],
+   "id": "rika.g5.sprout.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-185"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.sprout.air",
+   "prompt": "図のアとウを​くらべると、発芽に​何が​必要かを​調べる​ことが​できますか。",
+   "hints": [
+    "ウは、種子が​水の​中に​しずんで​いるよ。"
+   ],
+   "explain": "ウは​種子が​水に​しずんで​いて、空気に​ふれて​いません。アとウを​くらべると、発芽には​空気が​必要だと​分かります。",
+   "options": [
+    "空気",
+    "水",
+    "温度",
+    "日光"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_germination.webp",
+     "alt": "だっし綿に​種子を​置いた​カップ4つ"
+    }
+   ],
+   "id": "rika.g5.sprout.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-186"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.sprout.temp",
+   "prompt": "図のアとエを​くらべると、発芽に​何が​必要かを​調べる​ことが​できますか。",
+   "hints": [],
+   "explain": "エは​冷ぞう庫の​中で、温度が​低く​なって​います。アとエを​くらべると、発芽には​適当な​温度が​必要だと​分かります。",
+   "options": [
+    "適当な温度",
+    "水",
+    "空気",
+    "肥料"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_germination.webp",
+     "alt": "だっし綿に​種子を​置いた​カップ4つ"
+    }
+   ],
+   "id": "rika.g5.sprout.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-187"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.sprout.notneed",
+   "prompt": "だっし綿に​水を​あたえれば、土が​なくても、インゲンマメの​種子は​発芽する。",
+   "hints": [],
+   "explain": "発芽に​必要なのは、水・空気・適当な​温度です。土が​なくても​発芽します。",
+   "answer": true,
+   "id": "rika.g5.sprout.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "no": "り5-188"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.sprout.notneed",
+   "prompt": "種子が​発芽する​ためには、日光が​必要で​ある。",
+   "hints": [
+    "暗い​冷ぞう庫の​中と​くらべた​実験では、箱を​かぶせて​暗く​した​種子は​発芽したかな。"
+   ],
+   "explain": "箱を​かぶせて​暗く​しても、水・空気・適当な​温度が​あれば​種子は​発芽します。発芽には​日光は​必要​ありません。",
+   "answer": false,
+   "id": "rika.g5.sprout.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "no": "り5-189"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.sprout.air",
+   "prompt": "水に​しずめた​種子は、水が​あるのに​発芽しませんでした。その​わけと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "水に​しずめると、種子は​空気に​ふれる​ことが​できません。発芽には​空気が​必要です。",
+   "options": [
+    "空気に​ふれて​いないから",
+    "水が​多すぎて、温度が​高いから",
+    "日光が​当たって​いないから",
+    "肥料が​水に​とけて​いないから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-190"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.seed",
+   "prompt": "図は、水に​ひたした​インゲンマメの​種子を​開いた​ものです。やがて​葉・くき・根に​なる​部分は、ア・イの​どちらですか。",
+   "hints": [
+    "小さい​部分と、大きい​部分が​あるね。"
+   ],
+   "explain": "イの​小さい​部分が、やがて​葉・くき・根に​なります。アの​大きい​部分は​子葉です。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_seed.webp",
+     "alt": "開いた​インゲンマメの​種子"
+    }
+   ],
+   "id": "rika.g5.sprout.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "no": "り5-191"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.seed",
+   "prompt": "図のアの​部分を​何と​いいますか。",
+   "hints": [],
+   "explain": "アの​大きい​部分を​子葉と​いいます。子葉には、発芽する​ための​養分が​ふくまれて​います。",
+   "options": [
+    "子葉",
+    "根",
+    "本葉",
+    "花びら"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_seed.webp",
+     "alt": "開いた​インゲンマメの​種子"
+    }
+   ],
+   "id": "rika.g5.sprout.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "shuffle": true,
+   "no": "り5-192"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "図で、発芽する​ための​養分が​ふくまれて​いるのは、ア・イの​どちらですか。",
+   "hints": [],
+   "explain": "アの​子葉には、でんぷんなどの​養分が​ふくまれて​いて、発芽する​ときに​使われます。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_seed.webp",
+     "alt": "開いた​インゲンマメの​種子"
+    }
+   ],
+   "id": "rika.g5.sprout.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "no": "り5-193"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "でんぷんが​あるか​どうかを​調べる​ときに​使う​薬品は​どれですか。",
+   "hints": [],
+   "explain": "ヨウ素液は、でんぷんに​ふれると​青むらさき色に​変わります。",
+   "options": [
+    "ヨウ素液",
+    "石{灰|かい}水",
+    "食塩水",
+    "リトマス紙"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "shuffle": true,
+   "no": "り5-194"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "発芽する​前の​インゲンマメの​子葉を​切って、ヨウ素液を​つけました。どう​なりますか。",
+   "hints": [],
+   "explain": "発芽する​前の​子葉には、でんぷんが​ふくまれて​いるので、ヨウ素液を​つけると​青むらさき色に​変わります。",
+   "options": [
+    "青むらさき色に​変わる",
+    "赤い​色に​変わる",
+    "白くにごる",
+    "色は​変わらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "shuffle": true,
+   "no": "り5-195"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "発芽して​育ち、しぼんだ​子葉に​ヨウ素液を​つけると、発芽前の​子葉と​くらべて​どう​なりますか。",
+   "hints": [
+    "子葉の​でんぷんは、何に​使われたかな。"
+   ],
+   "explain": "子葉の​でんぷんは、発芽や​成長する​ときに​使われるので、しぼんだ​子葉には​でんぷんが​ほとんど​残って​いません。その​ため、ヨウ素液の​色は​ほとんど​変わりません。",
+   "options": [
+    "色が​ほとんど​変わらない",
+    "もっと​こい​青むらさき色に​なる",
+    "発芽前と​同じくらいの​色に​なる",
+    "赤い​色に​変わる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "shuffle": true,
+   "no": "り5-196"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "子葉に​ふくまれる​でんぷんは、発芽する​ときの​養分と​して​使われます。",
+   "blanks": [
+    {
+     "answer": "でんぷん",
+     "options": [
+      "でんぷん",
+      "肥料",
+      "空気"
+     ]
+    },
+    {
+     "answer": "養分",
+     "options": [
+      "養分",
+      "水",
+      "日光"
+     ]
+    }
+   ],
+   "id": "rika.g5.sprout.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "text": "インゲンマメの​子葉には[[0]]がふくまれて​いて、発芽する​ときの[[1]]として​使われる。",
+   "no": "り5-197"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.sprout.seed",
+   "prompt": "発芽して​本葉が​出て​くると、子葉は​しだいに​しぼんで​いく。",
+   "hints": [],
+   "explain": "子葉の​養分が​使われるので、成長するに​つれて​子葉は​しぼんで​いきます。",
+   "answer": true,
+   "id": "rika.g5.sprout.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "no": "り5-198"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "同じくらいに​育った​インゲンマメの​一方を​日光に​当て、もう​一方に​箱を​かぶせて​育てました。日光に​当てた​方の​ようすは​どれですか。",
+   "hints": [],
+   "explain": "日光に​当てた​方は、葉の​緑色が​こく、数も​多く、くきも​太くて、よく​成長します。",
+   "options": [
+    "葉が​緑色で​こく、くきが​太くて、よく​育つ",
+    "葉が​黄色っぽく、くきが​細長く​のびる",
+    "箱を​かぶせた​方と、育ち方が​変わらない",
+    "すぐに​かれて、まったく​育たなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "shuffle": true,
+   "no": "り5-199"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "箱を​かぶせて​日光に​当てなかった​インゲンマメの​ようすと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "日光に​当てないと、葉は​黄色っぽく​なり、くきは​細く​のびて、じょうぶに​育ちません。",
+   "options": [
+    "葉が​黄色っぽく、くきが​細く​ひょろひょろ​のびる",
+    "葉が​緑色で​こく、くきが​太く​じょうぶに​なる",
+    "日光に​当てた​方より、葉の​数が​ずっと​多く​なる",
+    "花が​たくさん​さいて、実も​たくさん​できる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "shuffle": true,
+   "no": "り5-200"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "肥料を​入れた​水を​あたえた​インゲン​マメと、水だけを​あたえた​インゲンマメを​くらべました。よく​育つのは​どちらですか。",
+   "hints": [],
+   "explain": "肥料を​あたえると、植物は​よく​成長します。",
+   "options": [
+    "肥料を​入れた​水を​あたえた方",
+    "水だけを​あたえた方",
+    "どちらも​同じ​ように​育つ",
+    "どちらも、まったく​育たない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "shuffle": true,
+   "no": "り5-201"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "植物は、日光に​当てたり​肥料を​あたえたり​すると、よく​成長します。",
+   "blanks": [
+    {
+     "answer": "日光",
+     "options": [
+      "日光",
+      "雨",
+      "風"
+     ]
+    },
+    {
+     "answer": "肥料",
+     "options": [
+      "肥料",
+      "でんぷん",
+      "食塩"
+     ]
+    }
+   ],
+   "id": "rika.g5.sprout.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "text": "植物は、[[0]]に当てたり、[[1]]をあたえたり​すると、よく​成長する。",
+   "no": "り5-202"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "発芽した​あと、植物が​よく​成長する​ためには、日光や​肥料も​必要で​ある。",
+   "hints": [],
+   "explain": "発芽には​日光や​肥料は​必要​ありませんが、その​あと​よく​成長する​ためには、日光や​肥料が​必要です。",
+   "answer": true,
+   "id": "rika.g5.sprout.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "no": "り5-203"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "発芽にも、その​後の​成長にも​必要な​ことと、発芽には​必要​ないが​成長には​必要な​ことに​分けよう。",
+   "hints": [],
+   "explain": "水・空気・適当な​温度は、発芽にも​成長にも​必要です。日光と​肥料は、発芽には​必要​ありませんが、よく​成長する​ために​必要です。",
+   "groups": [
+    "発芽にも​成長にも​必要",
+    "成長にだけ​必要"
+   ],
+   "items": [
+    {
+     "label": "水",
+     "group": 0
+    },
+    {
+     "label": "適当な温度",
+     "group": 0
+    },
+    {
+     "label": "空気",
+     "group": 0
+    },
+    {
+     "label": "日光",
+     "group": 1
+    },
+    {
+     "label": "肥料",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.sprout.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "no": "り5-204"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "「発芽に​水が​必要か」を​調べます。変える​条件は​どれですか。",
+   "hints": [
+    "調べたい​ことだけを​変えるよ。"
+   ],
+   "explain": "調べたい​水の​条件だけを​変えます。空気や​温度などの​ほかの​条件は​同じに​します。",
+   "options": [
+    "水",
+    "空気",
+    "温度",
+    "種子の数"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "shuffle": true,
+   "no": "り5-205"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "「発芽に​空気が​必要か」を​調べます。変えない（同じに​する）​条件を​2つ​えらぼう。",
+   "hints": [],
+   "explain": "空気が​必要かを​調べるので、空気の​条件だけを​変え、水と​温度は​同じに​します。",
+   "options": [
+    "水",
+    "温度",
+    "空気"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g5.sprout.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-206"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "「発芽に​適当な​温度が​必要か」を​調べる​ため、一方を​冷ぞう庫に​入れました。もう​一方の​種子には、どう​するのが​よいですか。",
+   "hints": [
+    "冷ぞう庫の​中は、温度が​低いだけで​なく、どんな​ようすかな。"
+   ],
+   "explain": "冷ぞう庫の​中は​暗いので、もう​一方も​箱を​かぶせて​暗く​し、温度だけが​ちがう​ように​します。",
+   "options": [
+    "箱を​かぶせて​暗く​し、室内に​置く",
+    "日なたに​出して、日光に​当てる",
+    "水を​あたえずに、室内に​置く",
+    "水に​しずめて、室内に​置く"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "shuffle": true,
+   "no": "り5-207"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "肥料が​成長に​必要かを​調べます。2つの​インゲン​マメで、変える​条件は​どれですか。",
+   "hints": [],
+   "explain": "肥料の​ある​なしだけを​変え、日光・水・温度などの​ほかの​条件は​同じに​します。",
+   "options": [
+    "肥料を​あたえるか、あたえないか",
+    "日光に​当てるか、当てないか",
+    "水を​あたえるか、あたえないか",
+    "育てる​場所の​温度"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "shuffle": true,
+   "no": "り5-208"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "発芽の​実験で、種子を​1つだけで​なく、いくつか​使うのは​なぜですか。",
+   "hints": [],
+   "explain": "種子に​よっては、もともと​発芽しない​ものも​あります。いくつか​使うと、たしかな​結果が​得られます。",
+   "options": [
+    "1つだけだと、たまたまの​結果かも​しれないから",
+    "種子は、1つだけでは​発芽しないから",
+    "たくさん​使うと、早く​発芽するから",
+    "種子どうしで、養分を​分け合うから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "shuffle": true,
+   "no": "り5-209"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.sprout.method",
+   "prompt": "2つの​条件を​同時に​変えると、結果の​ちがいが​どちらの​条件に​よる​ものか​分からなく​なる。",
+   "hints": [],
+   "explain": "変える​条件は​1つだけに​します。2つ​以上​変えると、どの​条件に​よる​ちがいなのか​分からなく​なります。",
+   "answer": true,
+   "id": "rika.g5.sprout.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u4#method",
+   "no": "り5-210"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.sprout.water",
+   "prompt": "種子から​芽が​出る​ことを、発芽と​いう。",
+   "hints": [],
+   "explain": "種子から​芽や​根が​出る​ことを、発芽と​いいます。",
+   "answer": true,
+   "id": "rika.g5.sprout.q30",
+   "level": "basic",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "no": "り5-211"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "次の​4つの​育て方の​うち、肥料が​成長に​必要かを​調べるには、どれと​どれを​くらべますか。\nア：日光に​当て、水を​あたえる\nイ：箱を​かぶせ、水を​あたえる\nウ：日光に​当て、肥料を​入れた​水を​あたえる\nエ：箱を​かぶせ、肥料を​入れた​水を​あたえる",
+   "hints": [
+    "肥料の​ある​なしだけが​ちがう​組み合わせを​さがそう。"
+   ],
+   "explain": "アとウは、どちらも​日光に​当てて​いて、肥料の​ある​なしだけが​ちがいます（イとエの​くらべ方でも​調べられます）。",
+   "options": [
+    "アとウ",
+    "アとイ",
+    "イとウ",
+    "アとエ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "shuffle": true,
+   "no": "り5-212"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.sprout.grow",
+   "prompt": "次の​4つの​育て方で、イとウを​くらべても、肥料が​成長に​必要かを​調べる​ことが​できないのは​なぜですか。\nア：日光に​当て、水を​あたえる\nイ：箱を​かぶせ、水を​あたえる\nウ：日光に​当て、肥料を​入れた​水を​あたえる\nエ：箱を​かぶせ、肥料を​入れた​水を​あたえる",
+   "hints": [],
+   "explain": "イとウは、日光と​肥料の​2つの​条件が​ちがうので、育ち方の​ちがいが​どちらに​よる​ものか​分かりません。",
+   "options": [
+    "日光と​肥料の​2つの​条件が​ちがうから",
+    "肥料の​条件が​そろって​いるから",
+    "どちらにも​水を​あたえて​いるから",
+    "どちらも​室内に​置いて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.sprout.u3#grow",
+   "shuffle": true,
+   "no": "り5-213"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.sprout.notneed",
+   "prompt": "ある​種子は、土に​まいても​なかなか​発芽しませんでした。水・空気・温度の​条件は​そろって​いました。考えられる​ことと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "水・空気・適当な​温度が​そろって​いれば、ふつうは​発芽します。発芽しないのは、種子が​もともと​発芽する​力を​失って​いたなどの​理由が​考えられます。",
+   "options": [
+    "もともと​発芽する​力が​ない​種子だった",
+    "日光が​当たって​いなかった",
+    "肥料を​あたえて​いなかった",
+    "土の​色が​こすぎた"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-214"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.sprout.starch",
+   "prompt": "米や​ムギ、インゲンマメなど、種子を​食べ物に​して​いる​ことが​多いのは​なぜだと​考えられますか。",
+   "hints": [],
+   "explain": "種子には、発芽の​ための​でんぷんなどの​養分が​たくわえられて​いるので、人の​食べ物と​しても​役立って​います。",
+   "options": [
+    "種子には、でんぷんなどの​養分が​多いから",
+    "種子には、日光を​たくわえる​力が​あるから",
+    "種子は、どれも​水を​たくさん​ふくむから",
+    "種子は、肥料で​できて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.sprout.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.sprout.u2#seed",
+   "shuffle": true,
+   "no": "り5-215"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.sprout.temp",
+   "prompt": "図のエは​冷ぞう庫の​中です。アとエで、温度の​ほかに​ちがう​条件が​あるので、正しく​くらべられません。それは​何ですか。",
+   "hints": [
+    "冷ぞう庫の​戸を​しめると、中は​どう​なるかな。"
+   ],
+   "explain": "冷ぞう庫の​中は​暗いので、アは​明るさの​条件も​ちがって​います。アにも​箱を​かぶせて​暗く​すると、温度だけが​ちがう​実験に​なります。",
+   "options": [
+    "明るさ",
+    "水の量",
+    "空気",
+    "種子の数"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_germination.webp",
+     "alt": "だっし綿に​種子を​置いた​カップ4つ"
+    }
+   ],
+   "id": "rika.g5.sprout.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.sprout.u1#germ",
+   "shuffle": true,
+   "no": "り5-216"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-182",
+   "id": "rika.g5.sprout.q01",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-183",
+   "id": "rika.g5.sprout.q02",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-184",
+   "id": "rika.g5.sprout.q03",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-185",
+   "id": "rika.g5.sprout.q04",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-186",
+   "id": "rika.g5.sprout.q05",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-187",
+   "id": "rika.g5.sprout.q06",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-188",
+   "id": "rika.g5.sprout.q07",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-189",
+   "id": "rika.g5.sprout.q08",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-190",
+   "id": "rika.g5.sprout.q09",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-191",
+   "id": "rika.g5.sprout.q10",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-192",
+   "id": "rika.g5.sprout.q11",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-193",
+   "id": "rika.g5.sprout.q12",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-194",
+   "id": "rika.g5.sprout.q13",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-195",
+   "id": "rika.g5.sprout.q14",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-196",
+   "id": "rika.g5.sprout.q15",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-197",
+   "id": "rika.g5.sprout.q16",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-198",
+   "id": "rika.g5.sprout.q17",
+   "world": "いきものの もり／種子のつくりと養分",
+   "level": "basic"
+  },
+  {
+   "no": "り5-199",
+   "id": "rika.g5.sprout.q18",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-200",
+   "id": "rika.g5.sprout.q19",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-201",
+   "id": "rika.g5.sprout.q20",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-202",
+   "id": "rika.g5.sprout.q21",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-203",
+   "id": "rika.g5.sprout.q22",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-204",
+   "id": "rika.g5.sprout.q23",
+   "world": "いきものの もり／成長の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-205",
+   "id": "rika.g5.sprout.q24",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-206",
+   "id": "rika.g5.sprout.q25",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-207",
+   "id": "rika.g5.sprout.q26",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-208",
+   "id": "rika.g5.sprout.q27",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-209",
+   "id": "rika.g5.sprout.q28",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-210",
+   "id": "rika.g5.sprout.q29",
+   "world": "いきものの もり／条件をそろえた実験",
+   "level": "basic"
+  },
+  {
+   "no": "り5-211",
+   "id": "rika.g5.sprout.q30",
+   "world": "いきものの もり／発芽の条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-212",
+   "id": "rika.g5.sprout.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-213",
+   "id": "rika.g5.sprout.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-214",
+   "id": "rika.g5.sprout.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-215",
+   "id": "rika.g5.sprout.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-216",
+   "id": "rika.g5.sprout.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

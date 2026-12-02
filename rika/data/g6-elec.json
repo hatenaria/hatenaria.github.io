@@ -779,6 +779,85 @@
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
    "no": "り6-071"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "図のア〜ウの​うち、電気を​ためる​ことが​できる​器具は​どれですか。",
+   "hints": [
+    "ためた​電気を、あとで​使う​ことが​できる​器具だよ。"
+   ],
+   "explain": "イの​コンデンサーは、電気を​ためる​ことが​できます。アは​手回し発電機、ウは​発光ダイオードです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_generator.webp",
+     "alt": "手回し発電機・コンデンサー・発光ダイオードの​回路"
+    }
+   ],
+   "id": "rika.g6.elec.q30",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "no": "り6-110"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.handgen",
+   "prompt": "図のアの​手回し発電機の​ハンドルを、もっと​速く​回しました。どう​なりますか。",
+   "hints": [],
+   "explain": "手回し発電機は、ハンドルを​速く​回すほど、多くの​電気を​つくる​ことが​できます。",
+   "options": [
+    "つくられる​電気が​多く​なる",
+    "つくられる​電気が​少なく​なる",
+    "電気が​つくられなく​なる",
+    "何も​変わらない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_generator.webp",
+     "alt": "手回し発電機・コンデンサー・発光ダイオードの​回路"
+    }
+   ],
+   "id": "rika.g6.elec.q31",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "no": "り6-111"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.elec.store",
+   "prompt": "図のウの​発光ダイオードは、つなぐ​向きを​反対に​すると​どう​なりますか。",
+   "hints": [],
+   "explain": "発光ダイオードは、決まった​向きに​電流が​流れた​ときだけ​明かりが​つきます。長い​方の​足を​＋側に​つなぎます。",
+   "options": [
+    "明かりが​つかない",
+    "もっと​明るく​なる",
+    "同じ​明るさで​つく",
+    "色が​変わって​つく"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_generator.webp",
+     "alt": "手回し発電機・コンデンサー・発光ダイオードの​回路"
+    }
+   ],
+   "id": "rika.g6.elec.q32",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u2#store",
+   "shuffle": true,
+   "no": "り6-112"
   }
  ],
  "numbers": [
@@ -985,6 +1064,24 @@
    "id": "rika.g6.elec.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-110",
+   "id": "rika.g6.elec.q30",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-111",
+   "id": "rika.g6.elec.q31",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-112",
+   "id": "rika.g6.elec.q32",
+   "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
   }
  ]
 }

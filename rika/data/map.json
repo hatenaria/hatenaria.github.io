@@ -191,6 +191,13 @@
    "order": 1
   },
   {
+   "id": "rika.g5.B.sprout",
+   "name": "植物の発芽と成長",
+   "area": "mori",
+   "grade": 5,
+   "order": 2
+  },
+  {
    "id": "rika.g5.B.river",
    "name": "流れる水のはたらき",
    "area": "gake",
@@ -417,9 +424,10 @@
   {
    "strand": "life",
    "grade": 5,
-   "ready": false,
-   "label": "植物の発芽と成長・魚のたんじょう・花から実へ・人のたんじょう",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g5.B.sprout"
+   ],
+   "label": "じゅんびちゅう：魚のたんじょう・花から実へ・人のたんじょう"
   },
   {
    "strand": "earth",
