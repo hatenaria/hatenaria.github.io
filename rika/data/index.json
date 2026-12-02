@@ -290,6 +290,16 @@
    "name": "季節と​生き物",
    "file": "g4-season.json",
    "order": 1
+  },
+  {
+   "key": "dissolve",
+   "id": "rika.g5.A.dissolve",
+   "grade": 5,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "物のとけ方",
+   "file": "g5-dissolve.json",
+   "order": 7
   }
  ]
 }

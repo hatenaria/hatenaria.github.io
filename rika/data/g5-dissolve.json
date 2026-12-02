@@ -1,0 +1,1259 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.A.dissolve",
+ "grade": 5,
+ "unit": "物のとけ方",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g5.A.dissolve.u1",
+   "key": "u1",
+   "name": "水よう液と​重さ"
+  },
+  {
+   "id": "rika.g5.A.dissolve.u2",
+   "key": "u2",
+   "name": "とける​量と​水の​量・温度"
+  },
+  {
+   "id": "rika.g5.A.dissolve.u3",
+   "key": "u3",
+   "name": "とけた​物を​取り出す"
+  },
+  {
+   "id": "rika.g5.A.dissolve.u4",
+   "key": "u4",
+   "name": "器具の​使い方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.dissolve.solution",
+   "label": "水よう液とは"
+  },
+  {
+   "tag": "rika.g5.dissolve.weight",
+   "label": "とかす​前と​後の​重さ"
+  },
+  {
+   "tag": "rika.g5.dissolve.water",
+   "label": "水の​量と​とける量"
+  },
+  {
+   "tag": "rika.g5.dissolve.temp",
+   "label": "水の​温度と​とける量"
+  },
+  {
+   "tag": "rika.g5.dissolve.takeout",
+   "label": "とけた​物の​取り出し方"
+  },
+  {
+   "tag": "rika.g5.dissolve.filter",
+   "label": "ろ過の​しかた"
+  },
+  {
+   "tag": "rika.g5.dissolve.measure",
+   "label": "メスシリンダー・電子てんびんの​使い方"
+  },
+  {
+   "tag": "rika.g5.dissolve.method",
+   "label": "条件を​そろえた​実験"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.solution",
+   "prompt": "水よう液に​ついて、正しい​説明は​どれですか。",
+   "hints": [
+    "とか​した​食塩は、水の​中で​どう​なって​いたかな。"
+   ],
+   "explain": "物が​水に​とけた​液を​水よう液と​いいます。水よう液は​とう明（すき通って​いる）で、とけた​物は​液全体に​一様に​広がって​います。",
+   "options": [
+    "とう明で、とけた​物が​液全体に​広がって​いる",
+    "にごって​いて、底に​物が​しずんで​いる",
+    "色が​ついて​いる​液は、水よう液では​ない",
+    "時間が​たつと、底の​方だけが​こく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q01",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "shuffle": true,
+   "no": "り5-143"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.solution",
+   "prompt": "コーヒーシュガーを​水に​とかすと、茶色で​すき通った​液に​なった。この​液は​水よう液で​ある。",
+   "hints": [
+    "色が​あるか​どうかでは​なく、すき通って​いるか​どうかで​考えよう。"
+   ],
+   "explain": "色が​ついて​いても、すき通って​いて、とけた​物が​全体に​広がって​いれば​水よう液です。",
+   "answer": true,
+   "id": "rika.g5.dissolve.q02",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-144"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.solution",
+   "prompt": "食塩を​水にとか​して​長い​時間​置いて​おくと、食塩は​底の​方に​集まって、下の​方が​こく​なる。",
+   "hints": [],
+   "explain": "水に​とけた​物は、液全体に​一様に​広がって​いて、時間が​たっても​底の​方に​集まる​ことは​ありません。",
+   "answer": false,
+   "id": "rika.g5.dissolve.q03",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-145"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.solution",
+   "prompt": "水よう液と、水よう液では​ない​物に​分けよう。",
+   "hints": [],
+   "explain": "食塩・さとう・ミョウバンを​とかした​水は​すき通って​いるので​水よう液です。かたくり粉や​どろを​まぜた​水、牛にゅうは​にごって​いて、すき通って​いないので​水よう液では​ありません。",
+   "groups": [
+    "水よう液",
+    "水よう液では​ない"
+   ],
+   "items": [
+    {
+     "label": "食塩を​とかした水",
+     "group": 0
+    },
+    {
+     "label": "さとうを​とかした水",
+     "group": 0
+    },
+    {
+     "label": "ミョウバンを​とかした水",
+     "group": 0
+    },
+    {
+     "label": "かたくり粉を​まぜた​白い水",
+     "group": 1
+    },
+    {
+     "label": "どろを​まぜた水",
+     "group": 1
+    },
+    {
+     "label": "牛にゅう",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.dissolve.q04",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-146"
+  },
+  {
+   "kind": "number",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.weight",
+   "prompt": "水50gに​食塩5gを​入れて、すべてとか​しました。できた​食塩水の​重さは​何gですか。",
+   "hints": [
+    "食塩は​見えなく​なったけれど、なくなったのかな。"
+   ],
+   "explain": "物が​水に​とけても、とけた​物の​重さは​なく​なりません。50＋5＝55で、55gです。",
+   "answer": 55,
+   "unit": "g",
+   "id": "rika.g5.dissolve.q05",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-147"
+  },
+  {
+   "kind": "number",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.weight",
+   "prompt": "ビーカーに​水を​入れて​重さを​はかると​150gでした。そこに​ミョウバン10gを​入れて​すべてとか​し、ビーカーごと​重さを​はかると​何gですか。",
+   "hints": [],
+   "explain": "とかす​前の​全体の​重さと、とか​した​後の​全体の​重さは​等しく​なります。150＋10＝160で、160gです。",
+   "answer": 160,
+   "unit": "g",
+   "id": "rika.g5.dissolve.q06",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-148"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.weight",
+   "prompt": "物が​水に​とけて​見えなく​なると、その​物の​重さも​なくなる。",
+   "hints": [],
+   "explain": "物が​水に​とけて​見えなく​なっても、水の​中に​あるので、重さは​なく​なりません。",
+   "answer": false,
+   "id": "rika.g5.dissolve.q07",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "no": "り5-149"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.weight",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "水の​重さと​とかした​物の​重さを​合わせた​重さが、水よう液の​重さに​なるので、全体の​重さは​変わりません。",
+   "blanks": [
+    {
+     "answer": "変わらない",
+     "options": [
+      "変わらない",
+      "ふえる",
+      "へる"
+     ]
+    }
+   ],
+   "id": "rika.g5.dissolve.q08",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "text": "物が​水に​とけて​見えなく​なっても、全体の​重さは[[0]]。",
+   "no": "り5-150"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.dissolve.weight",
+   "prompt": "とかす​前と​後の​全体の​重さを​くらべる​実験で、気を​つける​ことは​どれですか。",
+   "hints": [],
+   "explain": "全体の​重さを​くらべるので、とかす​前に​のせて​いた​紙なども、とか​した​後に​いっしょに​はかります。",
+   "options": [
+    "とかす​物を​のせた​紙も、とか​した​後に​いっしょに​はかる",
+    "とか​した​後は、ビーカーだけを​はかれば​よい",
+    "とかす​前の​水の​重さは、はからなくて​よい",
+    "とか​した​後に、水を​少し​たしてから​はかる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q09",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u1#solution",
+   "shuffle": true,
+   "no": "り5-151"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.water",
+   "prompt": "決まった​量の​水に​食塩を​少しずつ​入れて​かきまぜ​続けると、どう​なりますか。",
+   "hints": [
+    "決まった​量の​水に​とける​量には、どんな​きまりが​あったかな。"
+   ],
+   "explain": "決まった​量の​水に​とける​物の​量には、限りが​あります。それを​こえると、とけ残りが​出ます。",
+   "options": [
+    "やがて​とけ残りが​出て、それ​以上​とけなく​なる",
+    "いくら​入れても、全部​とけ​続ける",
+    "はじめに​入れた​食塩まで、とけなく​なる",
+    "水が​へって​いき、最後は​なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q10",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-152"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.water",
+   "prompt": "水の​温度は​同じに​して、水の​量を​2倍に​すると、食塩が​とける​量は​どう​なりますか。",
+   "hints": [],
+   "explain": "水の​量を​ふやすと、とける​量も​ふえます。水の​量を​2倍に​すると、とける​量も​およそ​2倍に​なります。",
+   "options": [
+    "およそ​2倍に​なる",
+    "およそ​半分に​なる",
+    "変わらない",
+    "まったく​とけなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q11",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-153"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.water",
+   "prompt": "20℃の​水50mLに​ミョウバンを​すり切り​1ぱいずつ​入れると、2はいまで​とけました。20℃の​水を​100mLに​すると、何は​いまで​とけると​考えられますか。",
+   "hints": [
+    "水の​量が​何倍に​なったかな。"
+   ],
+   "explain": "水の​量を​2倍に​すると、とける​量も​およそ​2倍に​なるので、4はいまで​とけると​考えられます。",
+   "answer": 4,
+   "unit": "はい",
+   "id": "rika.g5.dissolve.q12",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "no": "り5-154"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "水の​温度を​上げると、食塩が​とける​量は​どう​なりますか。",
+   "hints": [],
+   "explain": "食塩は、水の​温度を​上げても、とける​量は​ほとんど​変わりません。",
+   "options": [
+    "ほとんど​変わらない",
+    "大きく​ふえる",
+    "大きくへる",
+    "まったく​とけなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q13",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-155"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "水の​温度を​上げると、ミョウバンが​とける​量は​どう​なりますか。",
+   "hints": [],
+   "explain": "ミョウバンは、水の​温度を​上げると、とける​量が​ふえます。",
+   "options": [
+    "ふえる",
+    "へる",
+    "ほとんど​変わらない",
+    "まったく​とけなく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q14",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-156"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "食塩だけ、ミョウバンだけ、両方に​あてはまる​ことに​分けよう。",
+   "hints": [],
+   "explain": "温度で​とける​量が​大きく​変わるのは​ミョウバンで、食塩は​ほとんど​変わりません。水の​量で​とける​量が​変わる​こと、とける​量に​限りが​ある​こと、重さが​変わらない​ことは、どちらにも​あてはまります。",
+   "groups": [
+    "食塩だけ",
+    "ミョウバンだけ",
+    "両方"
+   ],
+   "items": [
+    {
+     "label": "水の​温度を​上げても、とける​量は​ほとんど​変わらない",
+     "group": 0
+    },
+    {
+     "label": "水の​温度を​上げると、とける​量が​大きく​ふえる",
+     "group": 1
+    },
+    {
+     "label": "高い​温度で​とかした​液を​冷やすと、とけて​いた​物が​たくさん​出て​くる",
+     "group": 1
+    },
+    {
+     "label": "水の​量を​ふやすと、とける​量も​ふえる",
+     "group": 2
+    },
+    {
+     "label": "決まった​量の​水に​とける​量には、限りが​ある",
+     "group": 2
+    },
+    {
+     "label": "水に​とけても、全体の​重さは​変わらない",
+     "group": 2
+    }
+   ],
+   "id": "rika.g5.dissolve.q15",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "no": "り5-157"
+  },
+  {
+   "kind": "multi",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "とけ残った​ミョウバンを​全部と​かすには、どう​すれば​よいですか。2つ​えらぼう。",
+   "hints": [
+    "ミョウバンの​とける​量は、何に​よって​変わったかな。"
+   ],
+   "explain": "ミョウバンは、水の​温度を​上げても、水の​量を​ふやしても、とける​量が​ふえます。冷やすと、とける​量は​へって​しまいます。",
+   "options": [
+    "水の​温度を​上げる",
+    "水の​量を​ふやす",
+    "かきまぜずに、しばらく​置いて​おく",
+    "液を​氷水で​冷やす"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g5.dissolve.q16",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-158"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "とけ残った​食塩を​全部と​かすには、どう​するのが​よいですか。",
+   "hints": [
+    "食塩は、温度を​上げると​とける​量が​ふえたかな。"
+   ],
+   "explain": "食塩は、水の​温度を​上げても​とける​量が​ほとんど​変わらないので、水の​量を​ふやしてとか​します。",
+   "options": [
+    "水の​量を​ふやす",
+    "水の​温度を​上げる",
+    "液を​氷水で​冷やす",
+    "かきまぜずに​置いて​おく"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q17",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-159"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "表は、水50mLに​とける​食塩と​ミョウバンの​量（およその​量）です。40℃の​水50mLに​ミョウバンを​20g​入れて​よく​かきまぜると、とけ残りは​何gに​なりますか。",
+   "hints": [
+    "40℃の​水50mLには、ミョウバンは​何gまでとけるかな。"
+   ],
+   "explain": "40℃の​水50mLには​ミョウバンが​12gまでと​けるので、20－12＝8で、8gが​とけ残ります。",
+   "answer": 8,
+   "unit": "g",
+   "media": [
+    {
+     "table": {
+      "head": [
+       "水の温度",
+       "20℃",
+       "40℃",
+       "60℃"
+      ],
+      "rows": [
+       [
+        "食塩",
+        "18g",
+        "18g",
+        "19g"
+       ],
+       [
+        "ミョウバン",
+        "6g",
+        "12g",
+        "29g"
+       ]
+      ]
+     }
+    }
+   ],
+   "id": "rika.g5.dissolve.q18",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "no": "り5-160"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.dissolve.temp",
+   "prompt": "表は、水50mLに​とける​食塩と​ミョウバンの​量（およその​量）です。20℃から​60℃に​水の​温度を​上げた​とき、とける​量の​変わり方に​ついて​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "ミョウバンは​6gから​29gへと​大きく​ふえますが、食塩は​18gから​19gで、ほとんど​変わりません。",
+   "options": [
+    "ミョウバンは​大きく​ふえるが、食塩は​ほとんど​変わらない",
+    "食塩は​大きく​ふえるが、ミョウバンは​ほとんど​変わらない",
+    "どちらも​同じ​ように​大きく​ふえる",
+    "どちらも、とける​量が​へる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "table": {
+      "head": [
+       "水の温度",
+       "20℃",
+       "40℃",
+       "60℃"
+      ],
+      "rows": [
+       [
+        "食塩",
+        "18g",
+        "18g",
+        "19g"
+       ],
+       [
+        "ミョウバン",
+        "6g",
+        "12g",
+        "29g"
+       ]
+      ]
+     }
+    }
+   ],
+   "id": "rika.g5.dissolve.q19",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "shuffle": true,
+   "no": "り5-161"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "60℃の​水に​とけるだけ​ミョウバンを​とかした​液を、氷水で​冷やしました。どう​なりますか。",
+   "hints": [],
+   "explain": "ミョウバンは、温度が​下がると​とける​量が​へるので、とけ​きれなく​なった​ミョウバンが​つぶに​なって​出て​きます。",
+   "options": [
+    "ミョウバンの​つぶが​出て​くる",
+    "液が​にごって、どろの​ように​なる",
+    "何も​変わらない",
+    "液の​重さが​ふえる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q20",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-162"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "食塩の​水よう液から、とけて​いる​食塩を​取り出すには、どう​するのが​よいですか。",
+   "hints": [
+    "食塩は、温度が​変わっても​とける​量は​ほとんど​変わらなかったね。"
+   ],
+   "explain": "食塩は​冷やしても​ほとんど​出て​こないので、水を​じょう発させて​取り出します。",
+   "options": [
+    "液を​熱して、水を​じょう発させる",
+    "液を​氷水に​入れて、よく​冷やす",
+    "ろ紙を​使って、液を​ろ過する",
+    "液を​ガラスぼうで​よく​かきまぜる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q21",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-163"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "ミョウバンの​水よう液から​ミョウバンを​取り出す​方法を、2つ​えらぼう。",
+   "hints": [],
+   "explain": "ミョウバンは、液を​冷やしても、水を​じょう発させても​取り出せます。ろ過では、とけて​いる​物は​取り出せません。",
+   "options": [
+    "液を冷やす",
+    "液から​水を​じょう発させる",
+    "液を​ろ過する",
+    "液に​水を​たす"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g5.dissolve.q22",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-164"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "ろ過して​出て​きた​とう明な​液には、もう​何も​とけて​いない。",
+   "hints": [
+    "とけて​いる​物は、ろ紙を​通りぬけるかな。"
+   ],
+   "explain": "ろ過で​取りのぞけるのは、とけ残った​物だけです。とけて​いる​物は​ろ紙を​通りぬけるので、ろ過した​液にも​とけて​います。",
+   "answer": false,
+   "id": "rika.g5.dissolve.q23",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "no": "り5-165"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "ろ過を​すると、何と​何を​分ける​ことが​できますか。",
+   "hints": [],
+   "explain": "ろ過を​すると、とけ残った​固体は​ろ紙の​上に​残り、液は​ろ紙を​通りぬけるので、2つを​分ける​ことが​できます。",
+   "options": [
+    "液と、液に​とけ残った​固体",
+    "水と、水に​とけて​いる​食塩",
+    "食塩と、ミョウバン",
+    "冷たい​水と、あたたかい水"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q24",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-166"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "ろ過した​液に、まだ​ミョウバンが​とけて​いるかを​確かめたいです。よい​方法は​どれですか。",
+   "hints": [],
+   "explain": "とけて​いる​物は​目に​見えず、ろ紙も​通り​ぬけます。水を​じょう発させて、つぶが​残るか​どうかで​確かめます。",
+   "options": [
+    "液を​少し​とり、水を​じょう発させて​何か​残るか​見る",
+    "液の​色を、とても​注意して​よく​見る",
+    "もう​1度ろ過して、ろ紙に​何か​残るか​見る",
+    "液を​虫めがねで​見て、つぶを​さがす"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q25",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-167"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "図は、メスシリンダーの​目もりを​読む​ところです。目の​位置で​正しいのは、ア〜ウの​どれですか。",
+   "hints": [
+    "液面の​高さと​目の​高さの​関係を​考えよう。"
+   ],
+   "explain": "目もりは、液面と​同じ​高さから​真横に​見て​読みます。上から​見たり​下から​見たり​すると、正しく​読めません。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_mesucylinder.webp",
+     "alt": "メスシリンダーと​目の​位置"
+    }
+   ],
+   "id": "rika.g5.dissolve.q26",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "no": "り5-168"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "メスシリンダーの​液面は、まん中が​へこんで​います。目もりは、液面の​どこで​読みますか。",
+   "hints": [],
+   "explain": "メスシリンダーの​目もりは、へこんだ​液面の​いちばん​低い​ところを、真横から​見て​読みます。",
+   "options": [
+    "へこんだ​液面の、いちばん​低い​ところ",
+    "液面の​ふちの、いちばん​高い​ところ",
+    "低い​ところと​高い​ところの、まん中",
+    "どこで​読んでも、同じで​ある"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q27",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-169"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "メスシリンダーで​水を​50mL​はかりとります。50の​目もりの​少し​下まで​水を​入れた​あとは、どう​しますか。",
+   "hints": [],
+   "explain": "目もりの​少し​下まで​入れたら、スポイトで​少しずつ​入れて、ちょうど​50mLに​合わせます。",
+   "options": [
+    "スポイトで、少しずつ​水を​入れる",
+    "ビーカーから、いきおい​よく​水を​入れる",
+    "メスシリンダーを​ふって、液面を​平らに​する",
+    "その​まま50mLと​して​使う"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q28",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-170"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "メスシリンダーは、水平な​台の​上に​置いて​使う。",
+   "hints": [],
+   "explain": "かたむいて​いると​正しく​読めないので、メスシリンダーは​水平な​台の​上に​置いて​使います。",
+   "answer": true,
+   "id": "rika.g5.dissolve.q29",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "no": "り5-171"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "電子てんびんで​食塩の​重さを​はかります。薬を​包む​紙を​のせた​あと、食塩を​のせる​前に​する​ことは​どれですか。",
+   "hints": [],
+   "explain": "紙を​のせてから​表示を​0に​すると、紙の​重さを​のぞいた、食塩だけの​重さを​はかる​ことが​できます。",
+   "options": [
+    "表示を​0に​する​ボタンを​おす",
+    "紙の​上に、少しだけ​水を​たらす",
+    "電子てんびんの​位置を、少し​動かす",
+    "何も​せずに、すぐに​食塩を​のせる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q30",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-172"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "図の​ように、ろうとの​先の​とがった​方を、ビーカーの​かべに​つけるのは​なぜですか。",
+   "hints": [],
+   "explain": "ろうとの​先を​ビーカーの​かべに​つけると、ろ過した​液が​はね​散らずに、かべを​伝わって​静かに​流れます。",
+   "options": [
+    "液が​はねずに、かべを​伝わって​流れる​ため",
+    "ろうとが、たおれない​ように​する​ため",
+    "ビーカーの​液を、冷やす​ため",
+    "ろ紙が、やぶれない​ように​する​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_filter.webp",
+     "alt": "ろ過の​しかた"
+    }
+   ],
+   "id": "rika.g5.dissolve.q31",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-173"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "図の​ように、液を​ガラスぼうに​伝わらせて​注ぐのは​なぜですか。",
+   "hints": [],
+   "explain": "ガラスぼうに​伝わらせると、液が​とび散らずに、静かに​ろ紙の​中に​入ります。",
+   "options": [
+    "液が​とび散らず、静かに​ろ紙に​入る​ため",
+    "液を​早く​冷やす​ことが​できる​ため",
+    "液に​とける​物の​量が​ふえる​ため",
+    "ガラスぼうで​液を​かきまぜる​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_filter.webp",
+     "alt": "ろ過の​しかた"
+    }
+   ],
+   "id": "rika.g5.dissolve.q32",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-174"
+  },
+  {
+   "kind": "fill",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "ろ紙は​水で​ぬらして​ろうとに​ぴったり​つけます。ろうとの​先の​長い​方（とがった​方）を​ビーカーの​かべに​つけます。",
+   "blanks": [
+    {
+     "answer": "水",
+     "options": [
+      "水",
+      "食塩水",
+      "アルコール"
+     ]
+    },
+    {
+     "answer": "長い",
+     "options": [
+      "長い",
+      "短い"
+     ]
+    },
+    {
+     "answer": "かべ",
+     "options": [
+      "かべ",
+      "まん中",
+      "底"
+     ]
+    }
+   ],
+   "id": "rika.g5.dissolve.q33",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "text": "ろ紙は、おった​あと[[0]]でぬらして​ろうとに​つける。ろうとの​先の[[1]]方を、ビーカーの[[2]]につける。",
+   "no": "り5-175"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.method",
+   "prompt": "食塩と​さとうの​どちらが​水に​たくさんとけるかを​調べます。同じに​する​条件は​どれですか。",
+   "hints": [
+    "くらべたいのは、何の​ちがいかな。"
+   ],
+   "explain": "とかす​物の​種類だけを​変え、水の​量と​水の​温度は​同じに​して​くらべます。",
+   "options": [
+    "水の​量と、水の​温度",
+    "とかす​物の​種類",
+    "水の量だけ",
+    "何も​同じに​しなくて​よい"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.q34",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-176"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "うたさんは「ろ過した​ミョウバンの​液にも、まだ​ミョウバンが​とけて​いる」と​考えました。この​考えを​確かめる​実験と、考えが​正しい​ときの​結果の​組み合わせは​どれですか。",
+   "hints": [],
+   "explain": "とけて​いる​ミョウバンは、冷やすと​とける​量が​へるので、つぶに​なって​出て​きます。つぶが​出て​くれば、とけて​いた​ことが​分かります。",
+   "options": [
+    "液を​冷やす → つぶが​出て​くる",
+    "液を​冷やす → 何も​出て​こない",
+    "液を​もう​1度ろ過する → つぶが​ろ紙に​残る",
+    "液の​重さを​はかる → 0gに​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-177"
+  },
+  {
+   "kind": "number",
+   "tag": "rika.g5.dissolve.water",
+   "prompt": "表は、水50mLに​とける​食塩と​ミョウバンの​量（およその​量）です。20℃の​水100mLには、ミョウバンは​およそ​何gまで​とけますか。",
+   "hints": [
+    "水の​量が​2倍に​なると、とける​量は​どう​なったかな。"
+   ],
+   "explain": "20℃の​水50mLには​6g​とけます。水の​量が​2倍の​100mLなら、およそ​2倍の​12gまで​とけます。",
+   "answer": 12,
+   "unit": "g",
+   "media": [
+    {
+     "table": {
+      "head": [
+       "水の温度",
+       "20℃",
+       "40℃",
+       "60℃"
+      ],
+      "rows": [
+       [
+        "食塩",
+        "18g",
+        "18g",
+        "19g"
+       ],
+       [
+        "ミョウバン",
+        "6g",
+        "12g",
+        "29g"
+       ]
+      ]
+     }
+    }
+   ],
+   "id": "rika.g5.dissolve.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.dissolve.u2#amount",
+   "no": "り5-178"
+  },
+  {
+   "kind": "number",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "表は、水50mLに​とける​食塩と​ミョウバンの​量（およその​量）です。60℃の​水50mLに​ミョウバンを​25gとか​した​液を、40℃まで​冷やしました。出て​くる​ミョウバンは​およそ​何gですか。",
+   "hints": [],
+   "explain": "40℃の​水50mLには​12gまでしか​とけないので、25－12＝13で、およそ​13gが​出て​きます。",
+   "answer": 13,
+   "unit": "g",
+   "media": [
+    {
+     "table": {
+      "head": [
+       "水の温度",
+       "20℃",
+       "40℃",
+       "60℃"
+      ],
+      "rows": [
+       [
+        "食塩",
+        "18g",
+        "18g",
+        "19g"
+       ],
+       [
+        "ミョウバン",
+        "6g",
+        "12g",
+        "29g"
+       ]
+      ]
+     }
+    }
+   ],
+   "id": "rika.g5.dissolve.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "no": "り5-179"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "海の​水から​塩を​取り出すには、どう​するのが​よいですか。",
+   "hints": [],
+   "explain": "塩（食塩）は​冷やしても​ほとんど​出て​こないので、海の​水から​水を​じょう発させて​取り出します。",
+   "options": [
+    "海の​水を​熱して、水を​じょう発させる",
+    "海の​水を、こおるまで​冷やす",
+    "海の​水を、ろ紙で​ろ過する",
+    "海の​水に、真水を​たくさん​加える"
+   ],
+   "answer": 0,
+   "id": "rika.g5.dissolve.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-180"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.dissolve.takeout",
+   "prompt": "表は、水50mLに​とける​食塩と​ミョウバンの​量（およその​量）です。60℃の​水50mLに、食塩と​ミョウバンを​それぞれ18gずつとか​しました。2つの​液を​20℃まで​冷やすと、どう​なりますか。",
+   "hints": [],
+   "explain": "20℃の​水50mLには、食塩は​18gと​けるので​出て​きません。ミョウバンは​6gしか​とけないので、18－6＝12で、およそ​12gが​出て​きます。",
+   "options": [
+    "ミョウバンの​液だけ、つぶが​出て​くる",
+    "食塩の​液だけ、つぶが​出て​くる",
+    "どちらの​液からも、同じくらい​出て​くる",
+    "どちらの​液からも、何も​出て​こない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "table": {
+      "head": [
+       "水の温度",
+       "20℃",
+       "40℃",
+       "60℃"
+      ],
+      "rows": [
+       [
+        "食塩",
+        "18g",
+        "18g",
+        "19g"
+       ],
+       [
+        "ミョウバン",
+        "6g",
+        "12g",
+        "29g"
+       ]
+      ]
+     }
+    }
+   ],
+   "id": "rika.g5.dissolve.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-181"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-143",
+   "id": "rika.g5.dissolve.q01",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-144",
+   "id": "rika.g5.dissolve.q02",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-145",
+   "id": "rika.g5.dissolve.q03",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-146",
+   "id": "rika.g5.dissolve.q04",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-147",
+   "id": "rika.g5.dissolve.q05",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-148",
+   "id": "rika.g5.dissolve.q06",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-149",
+   "id": "rika.g5.dissolve.q07",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-150",
+   "id": "rika.g5.dissolve.q08",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-151",
+   "id": "rika.g5.dissolve.q09",
+   "world": "じっけんじょ／水よう液と重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-152",
+   "id": "rika.g5.dissolve.q10",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-153",
+   "id": "rika.g5.dissolve.q11",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-154",
+   "id": "rika.g5.dissolve.q12",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-155",
+   "id": "rika.g5.dissolve.q13",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-156",
+   "id": "rika.g5.dissolve.q14",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-157",
+   "id": "rika.g5.dissolve.q15",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-158",
+   "id": "rika.g5.dissolve.q16",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-159",
+   "id": "rika.g5.dissolve.q17",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-160",
+   "id": "rika.g5.dissolve.q18",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-161",
+   "id": "rika.g5.dissolve.q19",
+   "world": "じっけんじょ／とける量と水の量・温度",
+   "level": "basic"
+  },
+  {
+   "no": "り5-162",
+   "id": "rika.g5.dissolve.q20",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-163",
+   "id": "rika.g5.dissolve.q21",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-164",
+   "id": "rika.g5.dissolve.q22",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-165",
+   "id": "rika.g5.dissolve.q23",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-166",
+   "id": "rika.g5.dissolve.q24",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-167",
+   "id": "rika.g5.dissolve.q25",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
+  },
+  {
+   "no": "り5-168",
+   "id": "rika.g5.dissolve.q26",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-169",
+   "id": "rika.g5.dissolve.q27",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-170",
+   "id": "rika.g5.dissolve.q28",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-171",
+   "id": "rika.g5.dissolve.q29",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-172",
+   "id": "rika.g5.dissolve.q30",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-173",
+   "id": "rika.g5.dissolve.q31",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-174",
+   "id": "rika.g5.dissolve.q32",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-175",
+   "id": "rika.g5.dissolve.q33",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-176",
+   "id": "rika.g5.dissolve.q34",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-177",
+   "id": "rika.g5.dissolve.a1",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-178",
+   "id": "rika.g5.dissolve.a2",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-179",
+   "id": "rika.g5.dissolve.a3",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-180",
+   "id": "rika.g5.dissolve.a4",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-181",
+   "id": "rika.g5.dissolve.a5",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

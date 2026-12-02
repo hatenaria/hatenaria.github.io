@@ -198,6 +198,13 @@
    "order": 6
   },
   {
+   "id": "rika.g5.A.dissolve",
+   "name": "物のとけ方",
+   "area": "jikken",
+   "grade": 5,
+   "order": 7
+  },
+  {
    "id": "rika.g5.A.emag",
    "name": "電流がうみ出す力",
    "area": "misaki",
@@ -402,9 +409,10 @@
   {
    "strand": "particle",
    "grade": 5,
-   "ready": false,
-   "label": "物のとけ方",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g5.A.dissolve"
+   ],
+   "label": ""
   },
   {
    "strand": "life",
