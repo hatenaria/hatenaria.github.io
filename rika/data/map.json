@@ -198,6 +198,16 @@
    "order": 2
   },
   {
+   "id": "rika.g5.B.medaka",
+   "name": [
+    "medaka",
+    "魚のたんじょう"
+   ],
+   "area": "mori",
+   "grade": 5,
+   "order": 3
+  },
+  {
    "id": "rika.g5.B.river",
    "name": "流れる水のはたらき",
    "area": "gake",
@@ -425,9 +435,10 @@
    "strand": "life",
    "grade": 5,
    "units": [
-    "rika.g5.B.sprout"
+    "rika.g5.B.sprout",
+    "rika.g5.B.medaka"
    ],
-   "label": "じゅんびちゅう：魚のたんじょう・花から実へ・人のたんじょう"
+   "label": "じゅんびちゅう：花から実へ・人のたんじょう"
   },
   {
    "strand": "earth",

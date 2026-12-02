@@ -1,0 +1,1015 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.medaka",
+ "grade": 5,
+ "unit": "魚のたんじょう",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g5.B.medaka.u1",
+   "key": "u1",
+   "name": "メダカの​めすと​おす"
+  },
+  {
+   "id": "rika.g5.B.medaka.u2",
+   "key": "u2",
+   "name": "たまごの​中の​変化"
+  },
+  {
+   "id": "rika.g5.B.medaka.u3",
+   "key": "u3",
+   "name": "かえった​メダカと​食べ物"
+  },
+  {
+   "id": "rika.g5.B.medaka.u4",
+   "key": "u4",
+   "name": "けんび鏡の​使い方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.medaka.sex",
+   "label": "めすと​おすの​見分け方"
+  },
+  {
+   "tag": "rika.g5.medaka.keep",
+   "label": "メダカの​飼い方"
+  },
+  {
+   "tag": "rika.g5.medaka.fert",
+   "label": "受精と​たまご"
+  },
+  {
+   "tag": "rika.g5.medaka.egg",
+   "label": "たまごの​中の​変化"
+  },
+  {
+   "tag": "rika.g5.medaka.baby",
+   "label": "かえった​メダカの​養分"
+  },
+  {
+   "tag": "rika.g5.medaka.food",
+   "label": "水の​中の​小さな​生き物"
+  },
+  {
+   "tag": "rika.g5.medaka.scope",
+   "label": "けんび鏡の​使い方"
+  },
+  {
+   "tag": "rika.g5.medaka.method",
+   "label": "確かめ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "図の​上の​メダカの、アの​ひれを​何と​いいますか。",
+   "hints": [],
+   "explain": "アは、せなかに​ある​せびれです。",
+   "options": [
+    "せびれ",
+    "しりびれ",
+    "むなびれ",
+    "おびれ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_medaka.webp",
+     "alt": "メダカの​おす（上）と​めす（下）"
+    }
+   ],
+   "id": "rika.g5.medaka.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "no": "り5-217"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "図の​上の​メダカは、おすと​めすの​どちらですか。",
+   "hints": [
+    "アとイの​ひれの​形を​見て​みよう。"
+   ],
+   "explain": "上の​メダカは、せびれ（ア）に​切れこみが​あり、しりびれ（イ）が​平行四辺形に​近い​形を​して​いるので、おすです。",
+   "options": [
+    "おす",
+    "めす"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_medaka.webp",
+     "alt": "メダカの​おす（上）と​めす（下）"
+    }
+   ],
+   "id": "rika.g5.medaka.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "no": "り5-218"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "図の​下の​メダカが​めすだと​分かるのは、どんな​ところですか。",
+   "hints": [],
+   "explain": "めすは、せびれに​切れこみが​なく、しりびれの​後ろの​方が​短く​なって​います。また、はらが​ふくれて​います。",
+   "options": [
+    "せびれに​切れこみが​なく、しりびれの​後ろが​短い",
+    "せびれに​切れこみが​あり、しりびれが​大きい",
+    "ひれの​数が、おすより​少ない",
+    "目が、おすより​大きい"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_medaka.webp",
+     "alt": "メダカの​おす（上）と​めす（下）"
+    }
+   ],
+   "id": "rika.g5.medaka.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "no": "り5-219"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "メダカの​おすだけに​あてはまる​ことを、2つ​えらぼう。",
+   "hints": [
+    "ひれが​7まい​あるのは、おすだけかな。"
+   ],
+   "explain": "おすは、せびれに​切れこみが​あり、しりびれが​平行四辺形に​近い​形です。はらが​ふくれて​いるのは​めすの​特ちょうで、ひれが​7まい​あるのは​おすも​めすも​同じです。",
+   "options": [
+    "せびれに​切れこみが​ある",
+    "しりびれが​平行四辺形に​近い",
+    "はらが​ふくれて​いる",
+    "ひれが​7まい​ある"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g5.medaka.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-220"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "メダカの​おすと​めすの​特ちょうに​分けよう。",
+   "hints": [],
+   "explain": "おすは​せびれに​切れこみが​あり、しりびれが​平行四辺形に​近い​形です。めすは​せびれに​切れこみが​なく、しりびれの​後ろが​短く、はらが​ふくれて​います。",
+   "groups": [
+    "おす",
+    "めす"
+   ],
+   "items": [
+    {
+     "label": "せびれに​切れこみが​ある",
+     "group": 0
+    },
+    {
+     "label": "しりびれが​平行四辺形に​近い",
+     "group": 0
+    },
+    {
+     "label": "せびれに​切れこみが​ない",
+     "group": 1
+    },
+    {
+     "label": "しりびれの​後ろが​短い",
+     "group": 1
+    },
+    {
+     "label": "はらが​ふくれて​いる",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.medaka.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "no": "り5-221"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.medaka.keep",
+   "prompt": "メダカを​育てる​水そうは、どこに​置くのが​よいですか。",
+   "hints": [],
+   "explain": "水そうは、日光が​直接​当たらない​明るい​ところに​置きます。日光が​直接​当たると、水の​温度が​上がり​すぎる​ことが​あります。",
+   "options": [
+    "日光が​直接​当たらない、明るい​ところ",
+    "日光が​直接​よく​当たる、まどぎわ",
+    "光が​当たらない、暗い​戸だなの中",
+    "気温が​高く​なる、ストーブの​そば"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "no": "り5-222"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g5.medaka.keep",
+   "prompt": "メダカの​飼い方と​して​正しい​ものを、すべて​えらぼう。",
+   "hints": [],
+   "explain": "水道水は​1日ほど​くみ​置き​した​水を​使い、たまごを​うみつける​水草を​入れます。えさは​食べ残さないくらいの​量に​します。食べ残しは、水を​よごします。",
+   "options": [
+    "水道水は​くみ​置き​して​使う",
+    "水草を​入れる",
+    "えさは​食べ残さないくらいの​量を​あたえる",
+    "えさは、毎日​できるだけ​たくさん​あたえる"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g5.medaka.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-223"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.medaka.keep",
+   "prompt": "メダカに​たまごを​うませるには、どの​ように​して​飼いますか。",
+   "hints": [],
+   "explain": "めすが​うんだ​たまごと、おすが​出す​精子が​結びつく（受精する）と、たまごが​育ち​始めます。めすと​おすを​いっしょに​飼います。",
+   "options": [
+    "めすと​おすを、いっしょに​飼う",
+    "めすだけを、何びきか​飼う",
+    "おすだけを、何びきか​飼う",
+    "めすを​1ぴきだけで​飼う"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "no": "り5-224"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g5.medaka.fert",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "たまご（{卵|らん}）と​精子が​結びつく​ことを​受精と​いい、受精した​たまごを​受精{卵|らん}と​いいます。",
+   "blanks": [
+    {
+     "answer": "精子",
+     "options": [
+      "精子",
+      "養分",
+      "水草"
+     ]
+    },
+    {
+     "answer": "受精",
+     "options": [
+      "受精",
+      "発芽",
+      "成長"
+     ]
+    }
+   ],
+   "id": "rika.g5.medaka.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "text": "めすが​うんだ​たまごと、おすが​出す[[0]]が結びつく​ことを[[1]]という。[[1]]した​たまごを​受精{卵|らん}と​いう。",
+   "no": "り5-225"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.medaka.fert",
+   "prompt": "受精して​いない​たまごも、受精した​たまごと​同じ​ように​育って、子メダカが​かえる。",
+   "hints": [
+    "たまごが​育ち​始めるのは、何が​起きた​ときだったかな。"
+   ],
+   "explain": "受精して​いない​たまごは​育ちません。受精した​たまご（受精{卵|らん}）だけが​育ち​始めます。",
+   "answer": false,
+   "id": "rika.g5.medaka.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "no": "り5-226"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "カードを、メダカの​たまごの​中が​変化する​順に​ならべよう。",
+   "hints": [
+    "目や​心ぞうは、いつごろ​見えて​くるかな。"
+   ],
+   "explain": "うみつけられたばかりの​たまごには​あわの​ような​つぶが​多く、やがて​体の​もとが​できます。次に​目が​はっきり​して​心ぞうが​動き、血液が​流れる​ように​なり、最後は​たまごの​中で​体が​よく​動き、かえります。",
+   "items": [
+    {
+     "img": "assets/fig/card_g5_medaka_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_4.webp",
+     "alt": "え"
+    }
+   ],
+   "id": "rika.g5.medaka.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "no": "り5-227"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "目が​はっきり​して、心ぞうが​動き、血液が​流れて​いる​ようすが​見えるのは​どれですか。",
+   "hints": [],
+   "explain": "目が​黒く​はっきり​見え、心ぞうや​血液の​流れが​見えるのは、かえる​数日​前の​ようすです。",
+   "options": [
+    {
+     "img": "assets/fig/card_g5_medaka_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_4.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 2,
+   "id": "rika.g5.medaka.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "shuffle": true,
+   "no": "り5-228"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "うみつけられたばかりの​たまごは​どれですか。",
+   "hints": [],
+   "explain": "うみつけられたばかりの​たまごは、中に​あわの​ような​つぶが​たくさん​あり、まだ​体の​形は​見えません。",
+   "options": [
+    {
+     "img": "assets/fig/card_g5_medaka_1.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_2.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_3.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g5_medaka_4.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "shuffle": true,
+   "no": "り5-229"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "メダカの​たまごの​中が​変化する​順に​ならべよう。",
+   "hints": [],
+   "explain": "たまごの​中では、体の​もとが​でき、目や​心ぞうが​でき、体が​よく​動く​ように​なってから​かえります。",
+   "items": [
+    "あわの​ような​つぶが​多く​見える",
+    "体の​もとが​できて​くる",
+    "目が​はっきり​して、心ぞうが​動く",
+    "たまごの​中で​体が​よく​動き、かえる"
+   ],
+   "id": "rika.g5.medaka.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "no": "り5-230"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "水温が​25℃くらいの​とき、メダカの​受精{卵|らん}は、およそ​何日で​かえりますか。",
+   "hints": [],
+   "explain": "水温が​25℃くらいだと、メダカの​受精{卵|らん}は​およそ​11日で​かえります。",
+   "options": [
+    "およそ​11日",
+    "およそ1日",
+    "およそ​3か月",
+    "およそ1年"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "shuffle": true,
+   "no": "り5-231"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "メダカの​たまごの​中の​子メダカは、たまごの​中に​ある​養分を​使って​育つ。",
+   "hints": [],
+   "explain": "たまごの​中には​養分が​あり、子メダカは​その​養分を​使って​育ちます。",
+   "answer": true,
+   "id": "rika.g5.medaka.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "no": "り5-232"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "たまごの​変化を​観察する​とき、たまごは​どの​ように​すると​よいですか。",
+   "hints": [],
+   "explain": "たまごが​ついた​水草ごと​とり出し、水を​入れた​ペトリ皿などに​入れて​観察します。たまごが​かわかない​ように​します。",
+   "options": [
+    "水草ごと​とり出し、水を​入れた​ペトリ皿に​入れる",
+    "たまごを​かわかしてから、その​まま​見る",
+    "たまごを​指で​つまんで、強く​おさえる",
+    "たまごを、水の​ない​紙の​上に​のせる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "shuffle": true,
+   "no": "り5-233"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.medaka.baby",
+   "prompt": "かえったばかりの​メダカの​はらが​ふくらんで​いるのは​なぜですか。",
+   "hints": [],
+   "explain": "かえったばかりの​メダカの​はらの​中には​養分が​あり、しばらくは​その​養分を​使って​育ちます。",
+   "options": [
+    "はらの​中に​養分が​入って​いるから",
+    "えさを​たくさん​食べたから",
+    "空気を​すいこんで​いるから",
+    "水を​たくさん​飲んだから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "shuffle": true,
+   "no": "り5-234"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.medaka.baby",
+   "prompt": "かえったばかりの​メダカは、2〜3日の​間、えさを​食べなくても​生きて​いる。",
+   "hints": [],
+   "explain": "はらの​中の​養分を​使うので、かえってから​2〜3日は​えさを​食べずに​育ちます。",
+   "answer": true,
+   "id": "rika.g5.medaka.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "no": "り5-235"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.medaka.food",
+   "prompt": "池や​川の​水の​中に​いる​小さな​生き物は、メダカに​とって​何に​なって​いますか。",
+   "hints": [],
+   "explain": "水の​中には、ミジンコなどの​小さな​生き物が​いて、メダカの​食べ物に​なって​います。",
+   "options": [
+    "食べ物",
+    "すみか",
+    "たまご",
+    "てきから​身を​守る物"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "shuffle": true,
+   "no": "り5-236"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.medaka.food",
+   "prompt": "池の​水を​けんび鏡で​見ると​見られる、小さな​生き物は​どれですか。",
+   "hints": [],
+   "explain": "ミジンコは、目では​点にしか​見えないほど​小さな​生き物で、けんび鏡で​観察​できます。メダカの​食べ物に​なります。",
+   "options": [
+    "ミジンコ",
+    "アメンボ",
+    "ザリガニ",
+    "タニシ"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "shuffle": true,
+   "no": "り5-237"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g5.medaka.food",
+   "prompt": "池や​川の​水の​中には、目では​見えにくいほど​小さな​生き物が​たくさん​いる。",
+   "hints": [],
+   "explain": "水の​中には、ミジンコや​ミカヅキモなど、目では​見えにくい​小さな​生き物が​たくさん​います。",
+   "answer": true,
+   "id": "rika.g5.medaka.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "no": "り5-238"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "かいぼうけんび鏡を​使う​とき、はじめに​何を​して、見やすい​明るさに​しますか。",
+   "hints": [],
+   "explain": "はじめに​反しゃ鏡の​向きを​変えて、見やすい​明るさに​します。",
+   "options": [
+    "反しゃ鏡の​向きを​変える",
+    "調節ねじを、すばやく​回す",
+    "レンズに、水を​少し​つける",
+    "観察する​物を、ななめに​置く"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "shuffle": true,
+   "no": "り5-239"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "かいぼうけんび鏡の​使い方を、順に​ならべよう。",
+   "hints": [],
+   "explain": "明るさを​調節してから​観察する​物を​置き、最後に​レンズを​のぞきながら​調節ねじで​ピントを​合わせます。",
+   "items": [
+    "反しゃ鏡の​向きを​変えて、明るく​する",
+    "観察する​物を、ステージの​中央に​置く",
+    "レンズを​のぞきながら、ピントを​合わせる"
+   ],
+   "id": "rika.g5.medaka.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "no": "り5-240"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "かいぼうけんび鏡で、観察する​物は​どこに​置きますか。",
+   "hints": [],
+   "explain": "観察する​物は、ステージ（のせ台）の​中央に​置きます。",
+   "options": [
+    "ステージの​中央",
+    "ステージの​はし",
+    "反しゃ鏡の上",
+    "レンズの上"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "shuffle": true,
+   "no": "り5-241"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "けんび鏡を​使う​とき、日光が​直接​当たる​ところで​使っても​よい。",
+   "hints": [
+    "反しゃ鏡で​日光を​集めると、目は​どう​なるかな。"
+   ],
+   "explain": "日光が​直接​当たる​ところでは​使いません。反しゃ鏡で​集めた​日光が​目に​入ると、目を​いためて​しまいます。",
+   "answer": false,
+   "id": "rika.g5.medaka.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "no": "り5-242"
+  },
+  {
+   "kind": "fill",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "はじめに​横から​見ながら​対物レンズを​近づけて​おきます。のぞきながら​近づけると、レンズと​観察する​物が​ぶつかる​ことが​あるので、のぞきながらは​遠ざける​向きに​ねじを​回します。",
+   "blanks": [
+    {
+     "answer": "近づける",
+     "options": [
+      "近づける",
+      "遠ざける"
+     ]
+    },
+    {
+     "answer": "遠ざけて",
+     "options": [
+      "遠ざけて",
+      "近づけて"
+     ]
+    }
+   ],
+   "id": "rika.g5.medaka.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "text": "横から​見ながら​調節ねじを​回して、対物レンズを​観察する​物に[[0]]。その​あと、レンズを​のぞきながら、対物レンズを​観察する​物から​少しずつ[[1]]、はっきり​見える​ところで​止める。",
+   "no": "り5-243"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "けんび鏡で、もっと​大きく​して​見たい​とき、どう​しますか。",
+   "hints": [],
+   "explain": "倍率の​高い​レンズに​かえると、より​大きく​見る​ことが​できます。",
+   "options": [
+    "倍率の​高い​レンズに​かえる",
+    "反しゃ鏡を​はずして​見る",
+    "観察する​物を、もっと​小さく​切る",
+    "ステージを、ななめに​かたむける"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "shuffle": true,
+   "no": "り5-244"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.medaka.scope",
+   "prompt": "けんび鏡は、持ち運ぶ​とき、アームを​持ち、もう​一方の​手で​台を​ささえる。",
+   "hints": [],
+   "explain": "けんび鏡は​こわれやすいので、かた方の​手で​アームを​持ち、もう​かた方の​手で​台を​ささえて​運びます。",
+   "answer": true,
+   "id": "rika.g5.medaka.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.medaka.u4#scope",
+   "no": "り5-245"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.medaka.method",
+   "prompt": "うたさんは「かえったばかりの​メダカは、はらの​中の​養分で​生きて​いる」と​考えました。これを​確かめるには、何を​調べると​よいですか。",
+   "hints": [
+    "はらの​養分で​生きて​いるなら、えさが​なくても​どう​なるかな。"
+   ],
+   "explain": "はらの​養分で​生きて​いるなら、えさを​食べなくても​生きて​いる​はずです。それを​調べると​確かめられます。",
+   "options": [
+    "えさを​食べなくても​生きて​いるか",
+    "かえった​ときの​体の​大きさ",
+    "ほかの​魚の​はらも​ふくらんで​いるか",
+    "1日に​何時間​泳いで​いるか"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "shuffle": true,
+   "no": "り5-246"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.medaka.baby",
+   "prompt": "かえってから​数日​たった​メダカの​はらの​ふくらみが、小さく​なって​いました。考えられる​ことは​どれですか。",
+   "hints": [],
+   "explain": "はらの​中の​養分を​使って​育つので、数日​たつと​はらの​ふくらみは​小さく​なり、えさを​食べる​ように​なります。",
+   "options": [
+    "はらの​中の​養分を​使ったから",
+    "えさを​食べ​すぎたから",
+    "水の​温度が​上がったから",
+    "おすに​なったから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.medaka.u3#baby",
+   "shuffle": true,
+   "no": "り5-247"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.medaka.egg",
+   "prompt": "水温を​25℃に​した​水そうと、15℃に​した​水そうで​メダカの​受精{卵|らん}を​育てると、どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "メダカの​たまごは、水温が​低いと​育ち方が​おそく​なり、かえるまでに​多くの​日数が​かかります。",
+   "options": [
+    "15℃の​方が、かえるのが​おそい",
+    "15℃の​方が、かえるのが​早い",
+    "どちらも、同じ​日数で​かえる",
+    "25℃の​方は、まったく​かえらない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.medaka.u2#egg",
+   "shuffle": true,
+   "no": "り5-248"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.medaka.keep",
+   "prompt": "メダカの​水そうの​水を​かえる​とき、水そうの​水を​全部​すてて、くんだばかりの​水道水を​入れるのは​よく​ありません。なぜですか。",
+   "hints": [],
+   "explain": "水を​一度に​全部​かえると、水の​温度や​ようすが​急に​変わり、メダカが​弱る​ことが​あります。くみ​置き​した​水で、半分くらいずつ​かえます。",
+   "options": [
+    "水の​温度や​ようすが​急に​変わり、メダカが​弱るから",
+    "水道水には、メダカの​えさが​多すぎるから",
+    "水道水は、水そうに​入り​きらないから",
+    "メダカは、新しい​水が​きらいだから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "no": "り5-249"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.medaka.sex",
+   "prompt": "メダカと​ヒトは、どちらも​同じ​しくみで​命が​始まります。どんな​しくみですか。",
+   "hints": [],
+   "explain": "メダカも​ヒトも、たまご（{卵|らん}）と​精子が​受精して​受精{卵|らん}に​なり、育ち​始めます。",
+   "options": [
+    "たまご（{卵|らん}）と​精子が​受精する",
+    "たまご（{卵|らん}）だけで​育ち​始める",
+    "親の​体が、2つに​分かれる",
+    "水草から​生まれて​くる"
+   ],
+   "answer": 0,
+   "id": "rika.g5.medaka.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.medaka.u1#sex",
+   "shuffle": true,
+   "no": "り5-250"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-217",
+   "id": "rika.g5.medaka.q01",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-218",
+   "id": "rika.g5.medaka.q02",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-219",
+   "id": "rika.g5.medaka.q03",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-220",
+   "id": "rika.g5.medaka.q04",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-221",
+   "id": "rika.g5.medaka.q05",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-222",
+   "id": "rika.g5.medaka.q06",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-223",
+   "id": "rika.g5.medaka.q07",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-224",
+   "id": "rika.g5.medaka.q08",
+   "world": "いきものの もり／メダカのめすとおす",
+   "level": "basic"
+  },
+  {
+   "no": "り5-225",
+   "id": "rika.g5.medaka.q09",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-226",
+   "id": "rika.g5.medaka.q10",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-227",
+   "id": "rika.g5.medaka.q11",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-228",
+   "id": "rika.g5.medaka.q12",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-229",
+   "id": "rika.g5.medaka.q13",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-230",
+   "id": "rika.g5.medaka.q14",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-231",
+   "id": "rika.g5.medaka.q15",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-232",
+   "id": "rika.g5.medaka.q16",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-233",
+   "id": "rika.g5.medaka.q17",
+   "world": "いきものの もり／たまごの中の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り5-234",
+   "id": "rika.g5.medaka.q18",
+   "world": "いきものの もり／かえったメダカと食べ物",
+   "level": "basic"
+  },
+  {
+   "no": "り5-235",
+   "id": "rika.g5.medaka.q19",
+   "world": "いきものの もり／かえったメダカと食べ物",
+   "level": "basic"
+  },
+  {
+   "no": "り5-236",
+   "id": "rika.g5.medaka.q20",
+   "world": "いきものの もり／かえったメダカと食べ物",
+   "level": "basic"
+  },
+  {
+   "no": "り5-237",
+   "id": "rika.g5.medaka.q21",
+   "world": "いきものの もり／かえったメダカと食べ物",
+   "level": "basic"
+  },
+  {
+   "no": "り5-238",
+   "id": "rika.g5.medaka.q22",
+   "world": "いきものの もり／かえったメダカと食べ物",
+   "level": "basic"
+  },
+  {
+   "no": "り5-239",
+   "id": "rika.g5.medaka.q23",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-240",
+   "id": "rika.g5.medaka.q24",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-241",
+   "id": "rika.g5.medaka.q25",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-242",
+   "id": "rika.g5.medaka.q26",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-243",
+   "id": "rika.g5.medaka.q27",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-244",
+   "id": "rika.g5.medaka.q28",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-245",
+   "id": "rika.g5.medaka.q29",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-246",
+   "id": "rika.g5.medaka.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-247",
+   "id": "rika.g5.medaka.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-248",
+   "id": "rika.g5.medaka.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-249",
+   "id": "rika.g5.medaka.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-250",
+   "id": "rika.g5.medaka.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

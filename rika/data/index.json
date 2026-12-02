@@ -310,6 +310,19 @@
    "name": "植物の​発芽と​成長",
    "file": "g5-sprout.json",
    "order": 2
+  },
+  {
+   "key": "medaka",
+   "id": "rika.g5.B.medaka",
+   "grade": 5,
+   "area": "mori",
+   "strand": "life",
+   "name": [
+    "medaka",
+    "魚のたんじょう"
+   ],
+   "file": "g5-medaka.json",
+   "order": 3
   }
  ]
 }
