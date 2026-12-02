@@ -639,6 +639,58 @@
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
    "no": "り4-103"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.moon.phase",
+   "prompt": "図の ア〜エの うち、満月は​どれですか。",
+   "hints": [],
+   "explain": "アが​まん丸の​満月です。イとエは​半月、ウは​三日月です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_moon.webp",
+     "alt": "月の​形 4つ"
+    }
+   ],
+   "id": "rika.g4.moon.q27",
+   "level": "basic",
+   "skill": "rika.g4.B.moon.u2#phase",
+   "no": "り4-312"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.moon.phase",
+   "prompt": "図の ア〜エの うち、三日月は​どれですか。",
+   "hints": [],
+   "explain": "ウが、細い​弓の​ような​形の​三日​月です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_moon.webp",
+     "alt": "月の​形 4つ"
+    }
+   ],
+   "id": "rika.g4.moon.q28",
+   "level": "basic",
+   "skill": "rika.g4.B.moon.u2#phase",
+   "no": "り4-313"
   }
  ],
  "numbers": [
@@ -827,6 +879,18 @@
    "id": "rika.g4.moon.a5",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-312",
+   "id": "rika.g4.moon.q27",
+   "world": "ほしぞらの おか／月の形",
+   "level": "basic"
+  },
+  {
+   "no": "り4-313",
+   "id": "rika.g4.moon.q28",
+   "world": "ほしぞらの おか／月の形",
+   "level": "basic"
   }
  ]
 }

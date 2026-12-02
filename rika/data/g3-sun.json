@@ -771,6 +771,34 @@
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
    "no": "り3-171"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sun.shadow",
+   "prompt": "図の ように、太陽が 出て います。ぼうの かげが できるのは、ア〜エの どこですか。",
+   "hints": [
+    "かげは、太陽の どちらがわに できたかな。"
+   ],
+   "explain": "かげは、太陽の 反対がわに できます。太陽が 左上に あるので、かげは 右下の アに できます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_shadow.webp",
+     "alt": "太陽と ぼうと かげの こうほ"
+    }
+   ],
+   "id": "rika.g3.sun.q31",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u1#shadow",
+   "no": "り3-373"
   }
  ],
  "numbers": [
@@ -983,6 +1011,12 @@
    "id": "rika.g3.sun.a5",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-373",
+   "id": "rika.g3.sun.q31",
+   "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
   }
  ]
 }

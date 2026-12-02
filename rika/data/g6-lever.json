@@ -829,6 +829,106 @@
    "skill": "rika.g6.A.lever.u4#measure",
    "shuffle": true,
    "no": "り6-037"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.lever.points",
+   "prompt": "図の​てこで、支点はア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "台で​支えて​いるイが​支点です。手で​おして​いるアが​力点、すなぶくろを​つるして​いる​ウが​作用点です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever.webp",
+     "alt": "てこの図"
+    }
+   ],
+   "id": "rika.g6.lever.q33",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u1#points",
+   "no": "り6-100"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.lever.points",
+   "prompt": "図の​てこで、作用点はア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "すなぶくろを​つるして​いる​ウが​作用点です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever.webp",
+     "alt": "てこの図"
+    }
+   ],
+   "id": "rika.g6.lever.q34",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u1#points",
+   "no": "り6-101"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.lever.tools",
+   "prompt": "図のア〜ウの​うち、作用点が​支点と​力点の​間に​ある​道具は​どれですか。",
+   "hints": [],
+   "explain": "アの​せんぬきは、作用点が​間に​あります。イの​ピンセットは​力点が​間、ウの​くぎぬきは​支点が​間に​あります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_tools.webp",
+     "alt": "せんぬき・ピンセット・くぎぬき"
+    }
+   ],
+   "id": "rika.g6.lever.q35",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "no": "り6-102"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.lever.tools",
+   "prompt": "図のア〜ウの​うち、力点が​支点と​作用点の​間に​ある​道具は​どれですか。",
+   "hints": [],
+   "explain": "イの​ピンセットは、力点が​間に​あります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_tools.webp",
+     "alt": "せんぬき・ピンセット・くぎぬき"
+    }
+   ],
+   "id": "rika.g6.lever.q36",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "no": "り6-103"
   }
  ],
  "numbers": [
@@ -1053,6 +1153,30 @@
    "id": "rika.g6.lever.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-100",
+   "id": "rika.g6.lever.q33",
+   "world": "かざぐるまの みさき／てこの3つの点",
+   "level": "basic"
+  },
+  {
+   "no": "り6-101",
+   "id": "rika.g6.lever.q34",
+   "world": "かざぐるまの みさき／てこの3つの点",
+   "level": "basic"
+  },
+  {
+   "no": "り6-102",
+   "id": "rika.g6.lever.q35",
+   "world": "かざぐるまの みさき／てこを利用した道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-103",
+   "id": "rika.g6.lever.q36",
+   "world": "かざぐるまの みさき／てこを利用した道具",
+   "level": "basic"
   }
  ]
 }

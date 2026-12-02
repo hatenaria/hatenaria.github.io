@@ -698,6 +698,59 @@
    "skill": "rika.g5.A.pendulum.u3#other",
    "shuffle": true,
    "no": "り5-072"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.terms",
+   "prompt": "図で、「ふりこの​長さ」を​表して​いるのは、ア〜ウの​どれですか。",
+   "hints": [
+    "ふりこの​長さは、支点から​おもりの​どこまでだったかな。"
+   ],
+   "explain": "ふりこの​長さは、支点から​おもりの​中心までの​長さなので、アです。イは​おもりの​下の​はしまで、ウは​糸だけの​長さです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum.webp",
+     "alt": "ふりこの図"
+    }
+   ],
+   "id": "rika.g5.pendulum.q29",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "no": "り5-134"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.pendulum.terms",
+   "prompt": "図で、「ふれはば」を​表して​いるのは、ア〜エの​どれですか。",
+   "hints": [],
+   "explain": "ふれ​はばは、ふりこが​ふれる​大きさ（真下からの​角度）なので、エです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum.webp",
+     "alt": "ふりこの図"
+    }
+   ],
+   "id": "rika.g5.pendulum.q30",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u1#basic",
+   "no": "り5-135"
   }
  ],
  "numbers": [
@@ -898,6 +951,18 @@
    "id": "rika.g5.pendulum.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-134",
+   "id": "rika.g5.pendulum.q29",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-135",
+   "id": "rika.g5.pendulum.q30",
+   "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
   }
  ]
 }

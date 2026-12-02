@@ -175,7 +175,6 @@
      "alt": "ホウセンカと ヒマワリの め"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q06",
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
@@ -290,7 +289,6 @@
      "alt": "ホウセンカの 体の 全体"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q12",
    "level": "basic",
    "skill": "rika.g3.B.plant.u2#body",
@@ -316,7 +314,6 @@
      "alt": "ヒマワリの 体の 全体"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q13",
    "level": "basic",
    "skill": "rika.g3.B.plant.u2#body",
@@ -467,7 +464,6 @@
      "alt": "いろいろな 植物の たね"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q20",
    "level": "basic",
    "skill": "rika.g3.B.plant.u3#flower",
@@ -640,6 +636,108 @@
    "skill": "rika.g3.B.plant.u1#seed",
    "shuffle": true,
    "no": "り3-364"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g3.plant.order",
+   "prompt": "ホウセンカの カードを、育つ じゅんに ならべよう。",
+   "hints": [],
+   "explain": "たね→子葉→葉が ふえる→花→実→かれる、の じゅんに 育ちます。",
+   "items": [
+    {
+     "img": "assets/fig/card_g3_hou_1seed.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_2cotyledon.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_3leaves.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_4flower.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_5fruit.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_6wither.webp",
+     "alt": "え"
+    }
+   ],
+   "id": "rika.g3.plant.q26",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "no": "り3-369"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "花が さいた あと、実が できた ころの ホウセンカは どれですか。",
+   "hints": [],
+   "explain": "花が さいた あと、細長く ふくらんだ 実が できます。",
+   "options": [
+    {
+     "img": "assets/fig/card_g3_hou_3leaves.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_4flower.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_5fruit.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_6wither.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 2,
+   "id": "rika.g3.plant.q27",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "shuffle": true,
+   "no": "り3-370"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "子葉が 出た ころの ホウセンカは どれですか。",
+   "hints": [],
+   "explain": "たねから めが 出て、はじめに 出る 2まいの 葉が 子葉です。",
+   "options": [
+    {
+     "img": "assets/fig/card_g3_hou_1seed.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_2cotyledon.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_3leaves.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_hou_4flower.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 1,
+   "id": "rika.g3.plant.q28",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "shuffle": true,
+   "no": "り3-371"
   }
  ],
  "numbers": [
@@ -816,6 +914,24 @@
    "id": "rika.g3.plant.a4",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-369",
+   "id": "rika.g3.plant.q26",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-370",
+   "id": "rika.g3.plant.q27",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-371",
+   "id": "rika.g3.plant.q28",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
   }
  ]
 }

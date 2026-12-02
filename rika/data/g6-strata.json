@@ -628,6 +628,82 @@
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
    "no": "り6-099"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.strata.volcano",
+   "prompt": "図の​地層で、火山の​はたらきで​できた​層はア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "イの​白っぽい​層が​火山灰の​層で、火山の​はたらきで​できました。アは​れきの​層、ウは​どろの​層です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_strata.webp",
+     "alt": "がけの​地層の図"
+    }
+   ],
+   "id": "rika.g6.strata.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u3#volcano",
+   "no": "り6-104"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.strata.strata",
+   "prompt": "図の​地層で、いちばん​先に​できたと​考えられる​層はア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "地層は​下から​順に​積み重なるので、いちばん​下のアの​層が​先に​できたと​考えられます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_strata.webp",
+     "alt": "がけの​地層の図"
+    }
+   ],
+   "id": "rika.g6.strata.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u1#strata",
+   "no": "り6-105"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.fossil",
+   "prompt": "図のエの​ような​化石が​見つかった​層は、どこで​できたと​考えられますか（エは​貝の​化石）。",
+   "hints": [],
+   "explain": "貝は​海で​くらして​いたので、貝の​化石を​ふくむ​層は、海の​底で​できたと​考えられます。",
+   "options": [
+    "海の底",
+    "火山の火口",
+    "高い山の上",
+    "さばく"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_strata.webp",
+     "alt": "がけの​地層の図"
+    }
+   ],
+   "id": "rika.g6.strata.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "no": "り6-106"
   }
  ],
  "numbers": [
@@ -798,6 +874,24 @@
    "id": "rika.g6.strata.a5",
    "world": "ちそうの がけ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-104",
+   "id": "rika.g6.strata.q24",
+   "world": "ちそうの がけ／火山のはたらきでできた地層",
+   "level": "basic"
+  },
+  {
+   "no": "り6-105",
+   "id": "rika.g6.strata.q25",
+   "world": "ちそうの がけ／地層とつぶ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-106",
+   "id": "rika.g6.strata.q26",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
   }
  ]
 }

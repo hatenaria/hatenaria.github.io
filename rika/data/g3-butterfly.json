@@ -182,7 +182,6 @@
      "alt": "モンシロチョウの 4つの 時期の すがた"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.butterfly.q06",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
@@ -214,7 +213,6 @@
     }
    ],
    "answer": 2,
-   "hold": "figure",
    "id": "rika.g3.butterfly.q07",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
@@ -491,7 +489,6 @@
      "alt": "モンシロチョウの せい虫を 上から 見た 図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.butterfly.q20",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
@@ -662,6 +659,68 @@
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
    "no": "り3-335"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "カードを、モンシロチョウが 育つ じゅんに ならべよう。",
+   "hints": [],
+   "explain": "たまご→よう虫→さなぎ→{成|せい}虫の じゅんに 育ちます。",
+   "items": [
+    {
+     "img": "assets/fig/card_g3_cho_egg.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_larva.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_pupa.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_adult.webp",
+     "alt": "え"
+    }
+   ],
+   "id": "rika.g3.butterfly.q26",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "no": "り3-367"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "キャベツの 葉を 食べて、皮を ぬいで 大きく なる 時期は どれですか。",
+   "hints": [],
+   "explain": "葉を 食べて 大きく なるのは よう虫です。",
+   "options": [
+    {
+     "img": "assets/fig/card_g3_cho_egg.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_larva.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_pupa.webp",
+     "alt": "え"
+    },
+    {
+     "img": "assets/fig/card_g3_cho_adult.webp",
+     "alt": "え"
+    }
+   ],
+   "answer": 1,
+   "id": "rika.g3.butterfly.q27",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-368"
   }
  ],
  "numbers": [
@@ -838,6 +897,18 @@
    "id": "rika.g3.butterfly.a4",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-367",
+   "id": "rika.g3.butterfly.q26",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-368",
+   "id": "rika.g3.butterfly.q27",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
   }
  ]
 }

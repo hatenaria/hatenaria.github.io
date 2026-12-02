@@ -796,6 +796,34 @@
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
    "no": "り3-136"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "図の ア〜エの うち、明かりが つく つなぎ方を 2つ えらんだ 組み合わせは どれですか。",
+   "hints": [
+    "＋{極|きょく}から 豆電球を 通って −{極|きょく}まで、わの ように つながって いるかな。"
+   ],
+   "explain": "アと ウは、＋{極|きょく}・豆電球・−{極|きょく}が わの ように つながって います。イは 2本とも 同じ きょくに、エは 2本とも 豆電球の 横の ねじに つないで いるので つきません。",
+   "options": [
+    "アと ウ",
+    "アと イ",
+    "イと エ",
+    "ウと エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_circuit.webp",
+     "alt": "豆電球と かん電池の つなぎ方 4つ"
+    }
+   ],
+   "id": "rika.g3.circuit.q31",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-372"
   }
  ],
  "numbers": [
@@ -1008,6 +1036,12 @@
    "id": "rika.g3.circuit.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-372",
+   "id": "rika.g3.circuit.q31",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
   }
  ]
 }

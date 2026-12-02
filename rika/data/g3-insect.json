@@ -212,7 +212,6 @@
    ],
    "explain": "イがしょっ角です。においや、物に ふれた ことなどを 感じ取ります。アは 目、ウは 口です。",
    "id": "rika.g3.insect.q07",
-   "hold": "figure",
    "media": [
     {
      "img": "assets/fig/fig_g3_insect_head.webp",
@@ -256,7 +255,6 @@
    ],
    "explain": "ウは 体が 頭・むね・はらの 3つに 分かれ、むねに あしが 6本 あるので、こん虫です。アは あしが 8本、イは あしが たくさん あるので、こん虫では ありません。",
    "id": "rika.g3.insect.q09",
-   "hold": "figure",
    "media": [
     {
      "img": "assets/fig/fig_g3_insect_which.webp",
@@ -1548,6 +1546,65 @@
    "explain": "こん虫は、食べ物が あり、てきから かくれる ことが できる ところを すみかに して いる ことが 多いです。",
    "text": "こん虫は、[[0]]が あったり、てきから [[1]] ことが できたりする ところを、すみかに して いる ことが 多い。",
    "no": "り3-054"
+  },
+  {
+   "id": "rika.g3.insect.q55",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.mune",
+   "set": "u1",
+   "level": "basic",
+   "kind": "choice",
+   "prompt": "図は、トンボを 上から 見た ものです。むねは ア〜ウの どれですか。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_body.webp",
+     "alt": "トンボを 上から 見た 図"
+    }
+   ],
+   "hints": [
+    "あしと はねが ついて いる ところを さがそう。"
+   ],
+   "explain": "イが むねです。あし6本と はね 4まいは、どれも むねに ついて います。アは 頭、ウは はらです。",
+   "no": "り3-365"
+  },
+  {
+   "id": "rika.g3.insect.q56",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.parts",
+   "set": "u1",
+   "level": "basic",
+   "kind": "multi",
+   "prompt": "図の ア〜ウは、バッタ・チョウ・カブトムシです。3つに にて いる ことを、すべて えらぼう。",
+   "options": [
+    "体が 頭・むね・はらの 3つに 分かれて いる",
+    "あしが 6本 ある",
+    "しょっ角が 2本 ある",
+    "はねが すべて かたい"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "showCount": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_compare.webp",
+     "alt": "バッタ・チョウ・カブトムシの 図"
+    }
+   ],
+   "hints": [
+    "形や 色が ちがっても、体の つくりで くらべよう。"
+   ],
+   "explain": "3つとも こん虫なので、体が 頭・むね・はらに 分かれ、あしが 6本、しょっ角が 2本 あります。はねが かたいのは カブトムシの 前ばねだけです。",
+   "shuffle": true,
+   "no": "り3-366"
   }
  ],
  "format": "quiz-kit 0.2.0",
@@ -1593,8 +1650,7 @@
    "no": "り3-007",
    "id": "rika.g3.insect.q07",
    "world": "いきものの もり／こん虫の 体",
-   "level": "basic",
-   "hold": "figure"
+   "level": "basic"
   },
   {
    "no": "り3-008",
@@ -1606,8 +1662,7 @@
    "no": "り3-009",
    "id": "rika.g3.insect.q09",
    "world": "いきものの もり／こん虫の 見分け方",
-   "level": "basic",
-   "hold": "figure"
+   "level": "basic"
   },
   {
    "no": "り3-010",
@@ -1914,6 +1969,18 @@
    "id": "rika.g3.insect.a6",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-365",
+   "id": "rika.g3.insect.q55",
+   "world": "いきものの もり／こん虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-366",
+   "id": "rika.g3.insect.q56",
+   "world": "いきものの もり／こん虫の 体",
+   "level": "basic"
   }
  ]
 }

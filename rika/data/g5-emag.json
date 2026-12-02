@@ -886,6 +886,31 @@
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
    "no": "り5-039"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.emag.what",
+   "prompt": "図の​電{磁|じ}石の​回路で、鉄しんはア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "イが​鉄しんです。アは​コイル、ウは​方位{磁針|じしん}です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_emag.webp",
+     "alt": "電じしゃくの​回路"
+    }
+   ],
+   "id": "rika.g5.emag.q35",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u1#basic",
+   "no": "り5-133"
   }
  ],
  "numbers": [
@@ -1122,6 +1147,12 @@
    "id": "rika.g5.emag.a5",
    "world": "かざぐるまの みさき／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-133",
+   "id": "rika.g5.emag.q35",
+   "world": "かざぐるまの みさき／電{磁|じ}石のしくみ",
+   "level": "basic"
   }
  ]
 }

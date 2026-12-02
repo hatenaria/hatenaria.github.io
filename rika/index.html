@@ -113,6 +113,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #aMap:active{transform:translateY(3px)}
 body.lm-open #hud,body.lm-open #hint{visibility:hidden}
 #aHelp h3{font-size:21px;margin:8px 0 6px;color:var(--acd)}
+#quiz .qk-b img{max-width:170px;max-height:140px;border-radius:10px}
+#quiz .qk-media img{max-height:min(46vh,360px)}
 .howto{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
 .howto li{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border-radius:18px;padding:8px 14px;font-size:18px;line-height:1.6;font-weight:700;box-shadow:0 3px 0 var(--line)}
 .howto li>span:first-child{flex:none;width:28px;text-align:center}
@@ -296,7 +298,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.11.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.12.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -307,7 +309,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.11.0</div>
+  <div id="ver">りか アイランド v0.12.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -328,7 +330,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.11.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.12.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -454,7 +456,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.11.0',APP_ID='rika-island';
+const APP_VERSION='0.12.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
