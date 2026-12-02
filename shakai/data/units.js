@@ -6,6 +6,7 @@ import { UNIT_NAMES6, UNIT_TAGS6, TAGS as TAGS6 } from './q-seiji6.js';
 import { UNIT_NAMES5, UNIT_TAGS5, TAGS as TAGS5 } from './q-5ge.js';
 import { UNIT_NAMES5J, UNIT_TAGS5J, TAGS as TAGS5J } from './q-5jou.js';
 import { UNIT_NAMES4K, UNIT_TAGS4K, TAGS as TAGS4K } from './q-4kurashi.js';
+import { UNIT_NAMES3, UNIT_TAGS3, TAGS as TAGS3 } from './q-3machi.js';
 
 export const PLACES_INFO = {
   oka: { name: '地図の おか', ruby: '{地図|ちず}の おか' },
@@ -50,6 +51,13 @@ export const UNITS = [
       { id: 'shakai.g5.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.tairiku', 'sh.kaiyo', 'sh.ido', 'sh.nihon.ichi', 'sh.ryodo', 'sh.kuni'], boss: true },
     ],
   },
+  // 3年：市の 様子（地図の おか）、農家・工場・店（くらしの 港）、火事・事故・うつりかわり（国と町の 野原）
+  ...Object.keys(UNIT_NAMES3).map(Number).map((u) => {
+    const id = 'shakai.g3.u' + String(u).padStart(2, '0'), tg = UNIT_TAGS3[u], [name, ruby, place, strand] = UNIT_NAMES3[u];
+    const courses = tg.map((t, i) => ({ id: `${id}#${i + 1}`, name: TAGS3[t].label, ruby: TAGS3[t].ruby, tags: [t] }));
+    if (tg.length > 1) courses.push({ id: `${id}#${tg.length + 1}`, name: 'まとめ', ruby: 'まとめ', tags: tg.slice(), boss: true });
+    return { id, grade: 3, place, strand, name, ruby, book: '東京書籍 3年', courses };
+  }),
   // 4年：水・ごみ（くらしの 港）、自然災害・伝統・文化・特色ある 地域（国と町の 野原）。strand は 学習マップの 列
   ...Object.keys(UNIT_NAMES4K).map(Number).map((u) => {
     const id = 'shakai.g4.u' + String(u).padStart(2, '0'), tg = UNIT_TAGS4K[u], [name, ruby, place, strand] = UNIT_NAMES4K[u];

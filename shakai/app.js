@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.6.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.7.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -16,9 +16,10 @@ import * as S6 from './data/q-seiji6.js';
 import * as G5 from './data/q-5ge.js';
 import * as G5J from './data/q-5jou.js';
 import * as K4 from './data/q-4kurashi.js';
+import * as T3 from './data/q-3machi.js';
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';
@@ -233,7 +234,7 @@ function show() {
   box?.classList.toggle('two', hasMedia && wide());
   $('#lMain').classList.toggle('top', !!(q.kind === 'tap'));
   const op = $('#lQ .qk-opts'), isPic = (o) => o && typeof o === 'object' && o.img;
-  if (op && pq.options && pq.options.some(isPic)) op.classList.add('pic'); // 絵カードの 選択肢：大きな 絵を ならべる
+  if (op && (pq.options || pq.items || []).some(isPic)) { op.classList.add('pic'); $('#lQ .qk-row')?.classList.add('pic'); } // 絵カードの 選択肢・ならべかえ：大きな 絵を ならべる
   else if (op && pq.options && pq.options.some((o) => plainLen(o) > 12)) op.classList.add('long');
   setTimeout(() => { if (q.media && q.media.img) { const im = $('#lQ .qk-media img'); if (im) im.classList.add('kigo'); } }, 0);
   $('#lScroll').scrollTop = 0;
@@ -395,7 +396,6 @@ const strandOf = (u) => {
 };
 // まだ 作って いない 単元（教科書の 単元名。ちずに「じゅんびちゅう」で 出す）
 const TODO = {
-  3: { chiri: '市の 様子', gendai: '店・農家・工場の 仕事、火事や 事故から くらしを 守る', rekishi: '市の 様子と くらしの うつりかわり' },
   4: { chiri: '県の 広がり', rekishi: '地域の 発展に つくした 人' },
 };
 export function openMap() {
