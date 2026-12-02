@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.32.2';
-import * as books from '../common/books.js?v=0.32.2';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.32.2';
-import * as classroom from '../common/classroom.js?v=0.32.2';
-import { showPicker } from '../common/book-picker.js?v=0.32.2';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.32.2';
+import * as store from '../common/store.js?v=0.33.0';
+import * as books from '../common/books.js?v=0.33.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.33.0';
+import * as classroom from '../common/classroom.js?v=0.33.0';
+import { showPicker } from '../common/book-picker.js?v=0.33.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.33.0';
 
-export const HOME_VERSION = '0.32.2';
+export const HOME_VERSION = '0.33.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -373,7 +373,7 @@ function drawBuilding(o, t, px, py, now) {
   }
   drawLabel(t.name, px + W / 2, py + T * .05);
   if (t.soon) drawLabel('じゅんびちゅう', px + W / 2, py + H * .62, '#9a6a1c');
-  if (o.type === 'school' && (hwOpenCount() > 0 || pollOpenCount() > 0)) drawUnreadBadge(px + W / 2 + T * .9, py - T * .1, now);
+  if (o.type === 'school' && (hwOpenCount() > 0 || pollOpenCount() > 0 || thxNewCount() > 0)) drawUnreadBadge(px + W / 2 + T * .9, py - T * .1, now);
   if (o.type === 'todo' && missionReady()) drawUnreadBadge(px + W / 2 + T * .5, py - T * .1, now);
 }
 
@@ -1437,13 +1437,18 @@ function hwCard(hw) {
 }
 // ------------------------------------------------------------------ がっこう・教室（v0.32.0・仕様書 14-13）
 // しゅくだい・たすうけつ・はりがみ・おもいで を タブで。教室の 中身は 先生の シートから（クラスに 入って いるとき）
-const ROOM_TABS = [['hw', '📚 しゅくだい'], ['poll', '🗳 たすうけつ'], ['wall', '🧷 はりがみ'], ['memo', '📅 おもいで']];
+const ROOM_TABS = [['hw', '📚 しゅくだい'], ['poll', '🗳 たすうけつ'], ['thx', '💌 ありがとう'], ['wall', '🧷 はりがみ'], ['memo', '📅 おもいで']];
 const kanaDay = (ms) => { const d = new Date(ms); return `${d.getMonth() + 1}がつ ${d.getDate()}にち ${d.getHours()}じ${d.getMinutes() ? ' ' + d.getMinutes() + 'ふん' : ''}`; };
 const kanaDate = (s) => String(s || '').replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1がつ $2にち');
+// ありがとうカード（0.33.0・ためしばん）：まだ 見て いない カードの 数
+let thxSeen = null;
+async function loadThxSeen() { if (thxSeen === null) thxSeen = (await store.get(`${book.id}/thxSeen`)) || []; return thxSeen; }
+function thxNewCount() { const R = cls && !cls.invalid && !cls.teacher ? cls.room : null; if (!R || !R.thanks || thxSeen === null) return 0; return R.thanks.filter((t) => !thxSeen.includes(t.id)).length; }
 function pollOpenCount() { const R = cls && !cls.invalid && !cls.teacher ? cls.room : null; return R ? R.polls.filter((p) => (p.state === '出す' && !p.my.length) || p.state === 'たのむ').length : 0; } // がっこうの しるし
 function classRoom() { return cls && !cls.invalid ? (cls.room || (cls.room = { board: [], memory: [], polls: [] })) : null; }
 async function openSchool(tab = 'hw') {
   if (tab === 'hw') await refreshHomework();
+  if (book) await loadThxSeen();
   const R = classRoom();
   openModal((m) => {
     m.className = 'modal build school';
@@ -1456,7 +1461,7 @@ async function openSchool(tab = 'hw') {
     const nOpen = pollOpenCount();
     m.append(h('div', { class: 'hopts tabs room-tabs', role: 'tablist' }, ...ROOM_TABS.map(([k, label]) =>
       h('button', { class: 'btn xmat' + (tab === k ? ' on' : ''), role: 'tab', 'aria-selected': String(tab === k), 'data-tab': k, ...(tab === k ? { 'data-default': '' } : {}), onclick: () => openSchool(k) },
-        label, k === 'poll' && nOpen ? h('span', { class: 'rbadge' }, String(nOpen)) : null))));
+        label, k === 'poll' && nOpen ? h('span', { class: 'rbadge' }, String(nOpen)) : k === 'thx' && thxNewCount() ? h('span', { class: 'rbadge' }, String(thxNewCount())) : null))));
     const body = h('div', { class: 'room-body', 'data-scroll': '1' });
     m.append(body);
     if (tab === 'hw') {
@@ -1466,6 +1471,7 @@ async function openSchool(tab = 'hw') {
       body.append(h('p', { class: 'body small' }, 'ヒントなしで とけた もんだいを かぞえるよ。\nグランプリは、せんせいが ひらいた ときに みぎうえの「🏆 グランプリ」から あそべるよ。'));
     }
     if (tab === 'poll') roomPolls(body, R);
+    if (tab === 'thx') roomThanks(body, R);
     if (tab === 'wall') {
       if (!R.board.length) body.append(h('p', { class: 'body small' }, 'まだ はりがみは ないよ。'));
       for (const kind of ['クラスの めあて', 'かかり', 'そのほか']) {
@@ -1541,6 +1547,37 @@ function pollCard(p) {
     h('p', { class: 'pmeta' }, `${p.voters}にんが いれたよ`));
   }
   return card;
+}
+function roomThanks(body, R) {
+  if (cls.teacher) { body.append(h('p', { class: 'pnote tnote' }, '先生の 冒険の書です。ありがとうカードは 子どもどうしで おくります。だれが だれに おくったか、1人ずつの 数は、先生用ページの「🏫 教室」で 見られます。')); return; }
+  const list = R.thanks || [];
+  const left = R.thanksLeft ?? 0;
+  body.append(h('div', { class: 'row', style: 'justify-content:flex-start;align-items:center;gap:12px;margin:2px 0 10px' },
+    h('button', { class: 'btn go', 'data-act': 'thxnew', ...(left > 0 && (R.mates || []).length ? {} : { disabled: '' }), onclick: () => openThanksForm() }, '💌 カードを おくる'),
+    h('span', { class: 'pmeta' }, left > 0 ? `きょうは あと ${left}まい おくれるよ` : 'きょうは もう おくったよ。また あしたね')));
+  if (!list.length) body.append(h('p', { class: 'body small' }, 'まだ カードは とどいて いないよ。'));
+  else body.append(h('div', { class: 'thxlist' }, ...list.map((t) => h('div', { class: 'thx' + (thxSeen.includes(t.id) ? '' : ' new') },
+    h('div', { class: 'thxw' }, t.word), h('div', { class: 'thxf' }, `${t.from}さんより ・ ${kanaDate(localYmd(t.at))}`)))));
+  if (list.some((t) => !thxSeen.includes(t.id))) { thxSeen = [...new Set([...thxSeen, ...list.map((t) => t.id)])].slice(-200); store.set(`${book.id}/thxSeen`, thxSeen); }
+}
+function openThanksForm() {
+  const R = classRoom(); let to = null, word = null;
+  openModal((m) => {
+    m.className = 'modal build school';
+    m.append(h('h2', {}, '💌 ありがとうカード'));
+    const send = h('button', { class: 'btn go', 'data-act': 'thxsend', disabled: '' }, 'おくる');
+    const ok = () => { send.disabled = !(to && word); };
+    const mates = h('div', { class: 'thxmates' }, ...(R.mates || []).map((x) => { const b = h('button', { class: 'btn xmat', 'data-to': String(x.n), 'aria-pressed': 'false' }, x.name); b.onclick = () => { to = x.n; mates.querySelectorAll('[data-to]').forEach((y) => { const on = Number(y.dataset.to) === to; y.classList.toggle('on', on); y.setAttribute('aria-pressed', String(on)); }); ok(); }; return b; }));
+    const words = h('div', { class: 'thxwords' }, ...(R.words || []).map((w) => { const b = h('button', { class: 'btn xmat', 'data-word': w, 'aria-pressed': 'false' }, w); b.onclick = () => { word = w; words.querySelectorAll('[data-word]').forEach((y) => { const on = y.dataset.word === word; y.classList.toggle('on', on); y.setAttribute('aria-pressed', String(on)); }); ok(); }; return b; }));
+    send.onclick = async () => {
+      send.disabled = true; send.textContent = 'おくって いるよ…';
+      const r = await classroom.thanks(book.id, to, word);
+      if (r && r.ok) { R.thanksLeft = r.left; await saveClassRoom(); note('カードを おくったよ'); openSchool('thx'); }
+      else { note(r && r.code === 'limit' ? 'きょうは もう おくったよ。また あしたね' : 'おくれなかったよ。あとで もう いちど ためしてね'); send.disabled = false; send.textContent = 'おくる'; }
+    };
+    m.append(h('p', { class: 'plabel' }, '① だれに おくる？'), mates, h('p', { class: 'plabel' }, '② なんて つたえる？'), words,
+      h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', onclick: () => openSchool('thx') }, 'もどる'), send));
+  });
 }
 async function pollTState(id, state, ask) {
   if (!confirm(ask)) return;
@@ -1662,7 +1699,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.32.2'], ['t0', 'assets/home/xmas_tree0.webp?v=0.32.2'], ['t1', 'assets/home/xmas_tree1.webp?v=0.32.2'], ['t2', 'assets/home/xmas_tree2.webp?v=0.32.2'], ['t3', 'assets/home/xmas_tree3.webp?v=0.32.2']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.33.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.33.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.33.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.33.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.33.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -3248,7 +3285,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.32.2';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.33.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3356,7 +3393,7 @@ async function start() {
     if (modalOpen) { const wait = setInterval(() => { if (!modalOpen) { clearInterval(wait); openJoin(link); } }, 300); } else openJoin(link);
   }
   // 先生の設定とお知らせを読み直し、送れていない要約を送る（待たずに うしろで）
-  classroom.refresh(book.id).then((c) => { if (c) { cls = c; refreshHomework(); uploadIsland(); } });
+  classroom.refresh(book.id).then((c) => { if (c) { cls = c; refreshHomework(); uploadIsland(); loadThxSeen(); } });
   classroom.flush(book.id);
   classroom.flushBugs(book.id); // 🐞 の 知らせ（0.31.0）
   // テスト用

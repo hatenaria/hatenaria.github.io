@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.32.2';
+import * as store from './store.js?v=0.33.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -230,6 +230,13 @@ export async function pollT(bookId, v) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url || cls.invalid || !cls.teacher) return null;
   try { return (await post(cls.url, { action: 'pollT', code: cls.code, number: cls.number, token: cls.token, ...v }, 20000)) || null; } catch { return null; }
+}
+
+/** 教室：ありがとうカード（GAS 2.26.0）。{ ok, left } か { ok:false, code:'limit'|'bad' } か null */
+export async function thanks(bookId, to, word) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return null;
+  try { return (await post(cls.url, { action: 'thanks', code: cls.code, number: cls.number, token: cls.token, to, word }, 15000)) || null; } catch { return null; }
 }
 
 export async function useCode(bookId, key) {
