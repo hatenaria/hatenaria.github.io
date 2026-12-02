@@ -18,13 +18,13 @@
 import { rich } from './quiz-kit.js';
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
-export const LEARN_MAP_VERSION = '0.2.0';
+export const LEARN_MAP_VERSION = '0.3.0';
 
 const CSS = `
 .lm{position:fixed;inset:0;z-index:900;display:flex;align-items:stretch;justify-content:center;background:rgba(40,60,70,.35);padding:clamp(6px,1.4vh,12px);
   font-family:var(--qk-font,"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif);color:#4a3f30}
 .lm *{box-sizing:border-box}
-.lm-sheet{position:relative;width:min(1180px,100%);display:flex;flex-direction:column;border-radius:clamp(22px,4vh,34px);min-height:0;
+.lm-sheet{position:relative;width:min(1600px,100%);display:flex;flex-direction:column;border-radius:clamp(22px,4vh,34px);min-height:0;
   background:#fbf6e8 radial-gradient(#efe4c8 2px,transparent 2.5px) 0 0/22px 22px;box-shadow:0 6px 0 #e3d6bb,0 18px 40px rgba(0,0,0,.25);overflow:hidden}
 .lm-top{display:flex;align-items:center;gap:10px;padding:clamp(8px,1.6vh,16px) 16px clamp(4px,.8vh,8px);flex-wrap:wrap}
 .lm-tag{display:inline-block;padding:clamp(4px,.8vh,7px) 22px;border-radius:999px;background:var(--lm-ac);color:#fff;font-size:clamp(18px,3vh,23px);font-weight:900;transform:rotate(-2deg);box-shadow:0 4px 0 var(--lm-acd)}
@@ -50,7 +50,9 @@ const CSS = `
 .lm-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(4px,.8vh,8px);overflow:auto}
 .lm-u{flex:0 1 auto;display:flex;align-items:center;gap:8px;width:100%;min-height:clamp(34px,6vh,54px);padding:2px 8px;border-radius:clamp(12px,2vh,18px);background:#fbf6e8;text-align:left;font-size:clamp(12px,2.1vh,16px);font-weight:700;box-shadow:0 3px 0 #e8dcc4;transition:opacity .15s}
 .lm-u .no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:clamp(22px,3.6vh,32px);height:clamp(22px,3.6vh,32px);border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:clamp(11px,1.8vh,15px)}
-.lm-u .nm{flex:1;line-height:1.25;min-width:0}
+.lm-u .nm{flex:1;line-height:1.25;min-width:0;word-break:keep-all;overflow-wrap:anywhere} /* 0.3.0：ことばの 切れ目（空白）で 改行。入りきらない ときだけ 字の あいだで */
+.lm-list{container-type:inline-size}
+@container (max-width:180px){.lm-u .nm{word-break:normal;overflow-wrap:normal}} /* れつが せまい（たての iPad など）ときは、行が ふえすぎないよう 今までどおり */
 .lm-u .st{flex:none;width:clamp(22px,3.6vh,32px);height:clamp(22px,3.6vh,32px);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:clamp(12px,2vh,17px);border:3px solid #e8c766;color:#d9a520;background:#fff}
 .lm-u .st.s2{background:#f2c23c;border-color:#d9a520;color:#fff}
 .lm-u .st.s0{border-color:#e3d6bb;color:#cfc2a6}
