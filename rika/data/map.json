@@ -208,6 +208,16 @@
    "order": 3
   },
   {
+   "id": "rika.g5.B.flower",
+   "name": [
+    "flower",
+    "花から実へ"
+   ],
+   "area": "mori",
+   "grade": 5,
+   "order": 4
+  },
+  {
    "id": "rika.g5.B.river",
    "name": "流れる水のはたらき",
    "area": "gake",
@@ -444,9 +454,10 @@
    "units": [
     "rika.g5.B.sprout",
     "rika.g5.B.medaka",
+    "rika.g5.B.flower",
     "rika.g5.B.human"
    ],
-   "label": "じゅんびちゅう：花から実へ"
+   "label": ""
   },
   {
    "strand": "earth",

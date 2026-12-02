@@ -1,0 +1,1017 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g5.B.flower",
+ "grade": 5,
+ "unit": "花から実へ",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g5.B.flower.u1",
+   "key": "u1",
+   "name": "花のつくり"
+  },
+  {
+   "id": "rika.g5.B.flower.u2",
+   "key": "u2",
+   "name": "花粉と受粉"
+  },
+  {
+   "id": "rika.g5.B.flower.u3",
+   "key": "u3",
+   "name": "実が​できる​条件"
+  },
+  {
+   "id": "rika.g5.B.flower.u4",
+   "key": "u4",
+   "name": "けんび鏡の​使い方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g5.flower.parts",
+   "label": "花のつくり"
+  },
+  {
+   "tag": "rika.g5.flower.maleflower",
+   "label": "おばなと​めばな"
+  },
+  {
+   "tag": "rika.g5.flower.pollen",
+   "label": "花粉"
+  },
+  {
+   "tag": "rika.g5.flower.pollinate",
+   "label": "受粉と​花粉の​運ばれ方"
+  },
+  {
+   "tag": "rika.g5.flower.fruit",
+   "label": "実と​種子が​できる​条件"
+  },
+  {
+   "tag": "rika.g5.flower.bag",
+   "label": "ふくろを​かぶせる​実験"
+  },
+  {
+   "tag": "rika.g5.flower.scope",
+   "label": "けんび鏡の​使い方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.flower.parts",
+   "prompt": "図は​アサガオの​花を、たてに​切った​ものです。アの​部分を​何と​いいますか。",
+   "hints": [],
+   "explain": "アは、花の​まん中に​1本​ある​めしべです。",
+   "options": [
+    "めしべ",
+    "おしべ",
+    "花びら",
+    "がく"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_flower.webp",
+     "alt": "アサガオの​花の​たての​断面"
+    }
+   ],
+   "id": "rika.g5.flower.q01",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-286"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.flower.parts",
+   "prompt": "図のイの​部分を​何と​いいますか。",
+   "hints": [],
+   "explain": "イは、めしべの​まわりに​ある​おしべです。アサガオの​おしべは​5本​あります。",
+   "options": [
+    "おしべ",
+    "めしべ",
+    "花びら",
+    "がく"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_flower.webp",
+     "alt": "アサガオの​花の​たての​断面"
+    }
+   ],
+   "id": "rika.g5.flower.q02",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-287"
+  },
+  {
+   "kind": "match",
+   "set": "u1",
+   "tag": "rika.g5.flower.parts",
+   "prompt": "図のア〜エと、部分の​名前を​むすぼう。",
+   "hints": [],
+   "explain": "アは​めしべ、イは​おしべ、ウは​花びら、エは​がくです。",
+   "pairs": [
+    [
+     "ア",
+     "めしべ"
+    ],
+    [
+     "イ",
+     "おしべ"
+    ],
+    [
+     "ウ",
+     "花びら"
+    ],
+    [
+     "エ",
+     "がく"
+    ]
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_flower.webp",
+     "alt": "アサガオの​花の​たての​断面"
+    }
+   ],
+   "id": "rika.g5.flower.q03",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-288"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.flower.parts",
+   "prompt": "図の​アサガオの​花で、花粉が​出るのはア〜エの​どこですか。",
+   "hints": [
+    "花粉は、おしべの​先の​ふくろの​中で​つくられるよ。"
+   ],
+   "explain": "花粉は、イの​おしべの​先から​出ます。",
+   "options": [
+    "イ",
+    "ア",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_flower.webp",
+     "alt": "アサガオの​花の​たての​断面"
+    }
+   ],
+   "id": "rika.g5.flower.q04",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-289"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.flower.maleflower",
+   "prompt": "ヘチマの​花に​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "ヘチマには、おしべが​ある​おばなと、めしべが​ある​めばなの​2種類の​花が​あります。",
+   "options": [
+    "おばなと​めばなの​2種類の​花が​ある",
+    "1つの​花に、めしべと​おしべが​ある",
+    "めしべだけの​花しか​ない",
+    "おしべだけの​花しか​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q05",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "shuffle": true,
+   "no": "り5-290"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.flower.maleflower",
+   "prompt": "ヘチマの​めばなを​見分けるには、どこを​見ると​よいですか。",
+   "hints": [],
+   "explain": "めばなには、花の​下に​ふくらんだ​部分（めしべの​もとの​ふくらんだ​部分）が​あります。おばなには​ありません。",
+   "options": [
+    "花の​下（もと）に​ふくらみが​あるか",
+    "花びらの​色が​黄色いか​どうか",
+    "花びらの​数が​5まいか​どうか",
+    "つるが​のびて​いるか​どうか"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q06",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "shuffle": true,
+   "no": "り5-291"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g5.flower.maleflower",
+   "prompt": "ヘチマの​おばなと​めばなの​特ちょうに​分けよう。",
+   "hints": [],
+   "explain": "おばなには​おしべが​あって​花粉が​出ます。めばなには​めしべが​あり、花の​もとに​ふくらみが​あります。",
+   "groups": [
+    "おばな",
+    "めばな"
+   ],
+   "items": [
+    {
+     "label": "おしべが​ある",
+     "group": 0
+    },
+    {
+     "label": "花粉が​たくさん​出る",
+     "group": 0
+    },
+    {
+     "label": "めしべが​ある",
+     "group": 1
+    },
+    {
+     "label": "花の​もとに​ふくらみが​ある",
+     "group": 1
+    }
+   ],
+   "id": "rika.g5.flower.q07",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-292"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g5.flower.parts",
+   "prompt": "アサガオの​花は、1つの​花の​中に、めしべと​おしべの​両方が​ある。",
+   "hints": [],
+   "explain": "アサガオは、1つの​花の​中に、めしべと​おしべの​両方が​あります。",
+   "answer": true,
+   "id": "rika.g5.flower.q08",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u1#parts",
+   "no": "り5-293"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollinate",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "おしべの​先から​出た​花粉が、めしべの​先に​つく​ことを​受粉と​いいます。",
+   "blanks": [
+    {
+     "answer": "花粉",
+     "options": [
+      "花粉",
+      "種子",
+      "みつ"
+     ]
+    },
+    {
+     "answer": "受粉",
+     "options": [
+      "受粉",
+      "受精",
+      "発芽"
+     ]
+    }
+   ],
+   "id": "rika.g5.flower.q09",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "text": "おしべの​先から​出た[[0]]が、めしべの​先に​つく​ことを[[1]]という。",
+   "no": "り5-294"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollen",
+   "prompt": "めしべの​先は、べとべと​して​いて、花粉が​つきやすく​なって​いる。",
+   "hints": [],
+   "explain": "めしべの​先は​べとべと​して​いて、花粉が​つきやすい​つくりに​なって​います。",
+   "answer": true,
+   "id": "rika.g5.flower.q10",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "no": "り5-295"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollen",
+   "prompt": "図のア・イは、けんび鏡で​見た​2種類の​花粉です。とげの​ような​物が​たくさん​あるのは、どちらですか。",
+   "hints": [],
+   "explain": "アの​花粉は、まわりに​とげの​ような​物が​たくさん​あります。アは​アサガオの​花粉です。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pollen.webp",
+     "alt": "2種類の​花粉"
+    }
+   ],
+   "id": "rika.g5.flower.q11",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "no": "り5-296"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollinate",
+   "prompt": "図のイは、トウモロコシの​花粉です。トウモロコシの​花粉は、主に​何に​よって​運ばれますか。",
+   "hints": [
+    "イの​花粉は、小さくて​つるつる​して​いるね。"
+   ],
+   "explain": "トウモロコシの​花粉は、軽くて​さらさら​して​いて、風で​運ばれます。",
+   "options": [
+    "風",
+    "こん虫",
+    "水",
+    "鳥"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pollen.webp",
+     "alt": "2種類の​花粉"
+    }
+   ],
+   "id": "rika.g5.flower.q12",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "shuffle": true,
+   "no": "り5-297"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollinate",
+   "prompt": "ヘチマや​カボチャの​花粉は、主に​何に​よって​運ばれますか。",
+   "hints": [],
+   "explain": "ヘチマや​カボチャの​花粉は、花の​みつを​すいに​来た​ハチなどの​こん虫の​体に​ついて​運ばれます。",
+   "options": [
+    "こん虫",
+    "風",
+    "水",
+    "人の手"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q13",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "shuffle": true,
+   "no": "り5-298"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollen",
+   "prompt": "花粉を​観察する​とき、花粉を​どこに​つけますか。",
+   "hints": [],
+   "explain": "セロハンテープなどで​花粉を​とって、スライドガラスに​はりつけ、プレパラートに​して​観察します。",
+   "options": [
+    "スライドガラス",
+    "ペトリ皿の水",
+    "紙の上",
+    "ろ紙"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q14",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "shuffle": true,
+   "no": "り5-299"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g5.flower.pollinate",
+   "prompt": "花粉は、こん虫や​風などに​よって、ほかの​花の​めしべに​運ばれる​ことが​ある。",
+   "hints": [],
+   "explain": "花粉は、こん虫の​体に​ついたり、風に​のったり​して、めしべの​先に​運ばれます。",
+   "answer": true,
+   "id": "rika.g5.flower.q15",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "no": "り5-300"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.flower.fruit",
+   "prompt": "受粉すると、めしべの​どの​部分が​実に​なりますか。",
+   "hints": [],
+   "explain": "受粉すると、めしべの​もとの​ふくらんだ​部分が​育って​実に​なり、中に​種子が​できます。",
+   "options": [
+    "めしべの​もとの​ふくらんだ​部分",
+    "めしべの​先の​べとべと​した​部分",
+    "おしべの​先の​花粉が​出る​部分",
+    "がくと​花びらの​つけね"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q16",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-301"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.flower.fruit",
+   "prompt": "受粉しなかった​ヘチマの​めばなは、どう​なりますか。",
+   "hints": [],
+   "explain": "受粉しないと、めしべの​もとの​ふくらんだ​部分は​育たず、実は​できずに​かれて​しまいます。",
+   "options": [
+    "実が​できずに、かれる",
+    "大きな​実が​できる",
+    "おばなに​変わる",
+    "もう​1度さく"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q17",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-302"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g5.flower.fruit",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "受粉すると、めしべの​もとが​実に​なり、その​中に​種子が​できます。",
+   "blanks": [
+    {
+     "answer": "実",
+     "options": [
+      "実",
+      "花",
+      "葉"
+     ]
+    },
+    {
+     "answer": "種子",
+     "options": [
+      "種子",
+      "花粉",
+      "みつ"
+     ]
+    }
+   ],
+   "id": "rika.g5.flower.q18",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "text": "受粉すると、めしべの​もとが​育って[[0]]になり、その​中に[[1]]ができる。",
+   "no": "り5-303"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "花粉の​はたらきを​調べる​実験で、つぼみの​うちに​ふくろを​かぶせるのは​なぜですか。",
+   "hints": [
+    "調べたい​花に、思いがけない​花粉が​つかない​ように​するには…？"
+   ],
+   "explain": "つぼみの​うちに​ふくろを​かぶせると、こん虫や​風に​よって、ほかの​花の​花粉が​つくのを​ふせぐ​ことが​できます。",
+   "options": [
+    "ほかの​花の​花粉が​つかない​ように​する​ため",
+    "花が​早くさく​ように​する​ため",
+    "花を​あたためて、大きく​する​ため",
+    "こん虫が、みつを​すわない​ように​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q19",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-304"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "次の​日に​さき​そうな​めばなの​つぼみを​えらぶのは​なぜですか。",
+   "hints": [],
+   "explain": "さく前の​つぼみなら、まだ​受粉して​いないので、花粉を​つけるか​つけないかの​条件を​自分で​決められます。",
+   "options": [
+    "さく前なので、まだ​受粉して​いないから",
+    "つぼみの​方が、花粉が​たくさん​あるから",
+    "つぼみの​方が、実が​大きく​なるから",
+    "つぼみの​方が、ふくろが​軽いから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q20",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-305"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "花粉を​つけた​花に​実が​できるかを​調べる​手順を、順に​ならべよう。",
+   "hints": [],
+   "explain": "つぼみに​ふくろを​かぶせ、さいたら​花粉を​つけて​すぐに​ふくろを​かぶせ、しぼんだ​あとに​実が​できるかを​調べます。",
+   "items": [
+    "めばなの​つぼみに、ふくろを​かぶせる",
+    "花が​さいたら、めしべの​先に​花粉を​つける",
+    "すぐに、また​ふくろを​かぶせる",
+    "花が​しぼんだら、実が​できるか​調べる"
+   ],
+   "id": "rika.g5.flower.q21",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "no": "り5-306"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "花粉を​つける​花と、つけない​花で​実の​でき方を​くらべます。同じに​する​条件を​すべて​えらぼう。",
+   "hints": [],
+   "explain": "変えるのは「花粉を​つけるか、つけないか」だけです。ふくろの​かぶせ方や、使う​花、調べる​時期は​同じに​します。",
+   "options": [
+    "つぼみの​うちに​ふくろを​かぶせる",
+    "同じ​ヘチマで、同じ​ころに​さく​花を​使う",
+    "めしべの​先に​花粉を​つける",
+    "しぼんだ​あとに、ふくろを​はずす"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "id": "rika.g5.flower.q22",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り5-307"
+  },
+  {
+   "kind": "match",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "図の​けんび鏡のア〜オと、部分の​名前を​むすぼう。",
+   "hints": [],
+   "explain": "アは​接眼レンズ、イは​対物レンズ、ウは​ステージ、エは​反しゃ鏡、オは​調節ねじです。",
+   "pairs": [
+    [
+     "ア",
+     "接眼レンズ"
+    ],
+    [
+     "イ",
+     "対物レンズ"
+    ],
+    [
+     "ウ",
+     "ステージ"
+    ],
+    [
+     "エ",
+     "反しゃ鏡"
+    ],
+    [
+     "オ",
+     "調節ねじ"
+    ]
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_microscope.webp",
+     "alt": "けんび鏡"
+    }
+   ],
+   "id": "rika.g5.flower.q23",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "no": "り5-308"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "図の​けんび鏡で、見る​物（プレパラート）を​置くのはア〜オの​どこですか。",
+   "hints": [],
+   "explain": "プレパラートは、ウの​ステージに​置いて、クリップで​とめます。",
+   "options": [
+    "ウ",
+    "イ",
+    "エ",
+    "オ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_microscope.webp",
+     "alt": "けんび鏡"
+    }
+   ],
+   "id": "rika.g5.flower.q24",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "no": "り5-309"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "けんび鏡で​観察を​始める​とき、対物レンズの​倍率は​どう​して​おきますか。",
+   "hints": [
+    "広い​はんいが​見えるのは、どちらの​倍率かな。"
+   ],
+   "explain": "はじめは、見える​はんいが​広く​さがしやすい、いちばん​低い​倍率に​して​おきます。",
+   "options": [
+    "いちばん​低い​倍率に​する",
+    "いちばん​高い​倍率に​する",
+    "どの​倍率でも​よい",
+    "まん中の​倍率に​する"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q25",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "shuffle": true,
+   "no": "り5-310"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "けんび鏡の​使い方を、順に​ならべよう。",
+   "hints": [],
+   "explain": "低い​倍率に​し、明るさを​調節してから​プレパラートを​置きます。真横から​見ながら​近づけ、のぞきながら​遠ざけて​ピントを​合わせます。",
+   "items": [
+    "対物レンズを​いちばん​低い​倍率に​する",
+    "接眼レンズを​のぞきながら、反しゃ鏡で​明るく​する",
+    "ステージに​プレパラートを​置き、クリップで​とめる",
+    "真横から​見ながら、対物レンズと​プレパラートを​近づける",
+    "のぞきながら、プレパラートから​対物レンズを​遠ざけて​ピントを​合わせる"
+   ],
+   "id": "rika.g5.flower.q26",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "no": "り5-311"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "接眼レンズが​10倍、対物レンズが​40倍の​とき、けんび鏡の​倍率は​何倍ですか。",
+   "hints": [
+    "けんび鏡の​倍率は、2つの​レンズの​倍率を​かけ合わせるよ。"
+   ],
+   "explain": "けんび鏡の​倍率は、接眼レンズの​倍率×対物レンズの​倍率です。10×40＝400で、400倍です。",
+   "options": [
+    "400倍",
+    "50倍",
+    "30倍",
+    "4倍"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.q27",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "shuffle": true,
+   "no": "り5-312"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "接眼レンズを​のぞきながら、対物レンズを​プレパラートに​近づけて​ピントを​合わせる。",
+   "hints": [
+    "のぞきながら​近づけると、どんな​ことが​起き​そうかな。"
+   ],
+   "explain": "のぞきながら​近づけると、対物レンズと​プレパラートが​ぶつかる​ことが​あります。近づける​ときは​真横から​見て、のぞきながらは​遠ざける​向きに​ねじを​回します。",
+   "answer": false,
+   "id": "rika.g5.flower.q28",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "no": "り5-313"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "花粉を​つけた​あとの​花に、もう​1度ふくろを​かぶせるのは​なぜですか。",
+   "hints": [],
+   "explain": "ふくろを​かぶせないと、こん虫や​風に​よって​ほかの​花粉も​つき、つけた​花粉に​よって​実が​できたのか​分からなく​なります。",
+   "options": [
+    "つけた​花粉の​ほかに、別の​花粉が​つかない​ように​する​ため",
+    "つけた​花粉が、風で​とばない​ように​する​ため",
+    "花を​あたためて、早く​実を​つける​ため",
+    "ふくろを​かぶせて​おくと、実が​大きく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-314"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.flower.bag",
+   "prompt": "花粉を​つけない​方の​花は、花がさ​いた​あとも、ふくろを​かぶせた​ままに​して​おきます。なぜですか。",
+   "hints": [],
+   "explain": "ふくろを​はずすと、こん虫や​風で​花粉が​ついて​しまうかも​しれません。「花粉が​つかない」​条件を​守る​ため、かぶせた​ままに​します。",
+   "options": [
+    "花粉が​つかないと​いう​条件を​守る​ため",
+    "花が、すぐに​かれない​ように​する​ため",
+    "花粉が、ふくろの​中で​ふえる​ため",
+    "あとで​花粉を​つけるのを、わすれない​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-315"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.flower.fruit",
+   "prompt": "実験の​結果、花粉を​つけた​めばなには​実が​でき、つけなかった​めばなは​かれました。この​ことから​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "花粉を​つけるか​どうかだけが​ちがい、つけた​方にだけ​実が​できたので、実が​できるには​受粉が​必要だと​分かります。",
+   "options": [
+    "実が​できる​ためには、受粉が​必要で​ある",
+    "実が​できる​ためには、ふくろが​必要で​ある",
+    "花粉を​つけなくても、実は​できる",
+    "めばなは、すべて​実に​ならない"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.flower.u3#fruit",
+   "shuffle": true,
+   "no": "り5-316"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "けんび鏡で、見たい​物が、見えて​いる​はんいの​右上に​あります。まん中に​動かすには、プレパラートを​どちらへ​動かしますか。",
+   "hints": [
+    "けんび鏡では、見える​向きが​上下左右反対に​なって​いるよ。"
+   ],
+   "explain": "けんび鏡では​上下左右が​反対に​見えるので、右上に​見える​物を​まん中に​動かすには、プレパラートを​右上へ​動かします。",
+   "options": [
+    "右上",
+    "左下",
+    "左上",
+    "右下"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "shuffle": true,
+   "no": "り5-317"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g5.flower.pollinate",
+   "prompt": "トウモロコシの​花粉が、アサガオの​花粉より​小さく​軽く、数が​とても​多いのは​なぜだと​考えられますか。",
+   "hints": [],
+   "explain": "風で​運ばれる​花粉は、軽く​小さいので​遠くまで​とび、数が​多いので、めしべに​つく​見こみが​高く​なります。",
+   "options": [
+    "風で​遠くまで​運ばれて、めしべに​つく​ため",
+    "こん虫の​体に、つきやすく​する​ため",
+    "花の​中に、たくさん​ためて​おく​ため",
+    "水に​しずんで、運ばれる​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g5.flower.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g5.B.flower.u2#pollen",
+   "shuffle": true,
+   "no": "り5-318"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り5-286",
+   "id": "rika.g5.flower.q01",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-287",
+   "id": "rika.g5.flower.q02",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-288",
+   "id": "rika.g5.flower.q03",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-289",
+   "id": "rika.g5.flower.q04",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-290",
+   "id": "rika.g5.flower.q05",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-291",
+   "id": "rika.g5.flower.q06",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-292",
+   "id": "rika.g5.flower.q07",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-293",
+   "id": "rika.g5.flower.q08",
+   "world": "いきものの もり／花のつくり",
+   "level": "basic"
+  },
+  {
+   "no": "り5-294",
+   "id": "rika.g5.flower.q09",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-295",
+   "id": "rika.g5.flower.q10",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-296",
+   "id": "rika.g5.flower.q11",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-297",
+   "id": "rika.g5.flower.q12",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-298",
+   "id": "rika.g5.flower.q13",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-299",
+   "id": "rika.g5.flower.q14",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-300",
+   "id": "rika.g5.flower.q15",
+   "world": "いきものの もり／花粉と受粉",
+   "level": "basic"
+  },
+  {
+   "no": "り5-301",
+   "id": "rika.g5.flower.q16",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-302",
+   "id": "rika.g5.flower.q17",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-303",
+   "id": "rika.g5.flower.q18",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-304",
+   "id": "rika.g5.flower.q19",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-305",
+   "id": "rika.g5.flower.q20",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-306",
+   "id": "rika.g5.flower.q21",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-307",
+   "id": "rika.g5.flower.q22",
+   "world": "いきものの もり／実ができる条件",
+   "level": "basic"
+  },
+  {
+   "no": "り5-308",
+   "id": "rika.g5.flower.q23",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-309",
+   "id": "rika.g5.flower.q24",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-310",
+   "id": "rika.g5.flower.q25",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-311",
+   "id": "rika.g5.flower.q26",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-312",
+   "id": "rika.g5.flower.q27",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-313",
+   "id": "rika.g5.flower.q28",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-314",
+   "id": "rika.g5.flower.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-315",
+   "id": "rika.g5.flower.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-316",
+   "id": "rika.g5.flower.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-317",
+   "id": "rika.g5.flower.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り5-318",
+   "id": "rika.g5.flower.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

@@ -333,6 +333,19 @@
    "name": "人の​たんじょう",
    "file": "g5-human.json",
    "order": 8
+  },
+  {
+   "key": "flower",
+   "id": "rika.g5.B.flower",
+   "grade": 5,
+   "area": "mori",
+   "strand": "life",
+   "name": [
+    "flower",
+    "花から実へ"
+   ],
+   "file": "g5-flower.json",
+   "order": 4
   }
  ]
 }
