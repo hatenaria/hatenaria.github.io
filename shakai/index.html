@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.7.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.8.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -93,7 +93,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 [data-area=minato]{--ac:#4fb8cf;--acd:#2f8ea5;--acl:#dcf2f6}
 [data-area=tou]{--ac:#b99a62;--acd:#8f7340;--acl:#f4ecd9}
 [data-area=stadium]{--ac:#ee8a52;--acd:#c4642f;--acl:#fde9dc}
-html,body{font-family:var(--ui);color:var(--ink)}
+html,body{font-family:var(--ui);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;line-break:strict} /* ホームと 同じ 改行の きまり：ことばの 切れ目（空白）で 改行し、入りきらない ときだけ 字の あいだで 折り返す */
 button{font-family:inherit;color:inherit}
 .paper{background:var(--paper) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px}
 /* ---------- タイトル・しまの 上 ---------- */
@@ -167,16 +167,16 @@ button{font-family:inherit;color:inherit}
 .uhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;font-size:21px;font-weight:900;color:var(--ink)}
 .tagr{display:inline-block;font-size:14px;font-weight:900;background:var(--acl);color:var(--acd);border-radius:999px;padding:3px 12px}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.ubtn{position:relative;min-height:76px;border:none;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:20px;font-weight:900;color:var(--ink);
-  display:flex;align-items:center;gap:12px;padding:8px 12px 8px 10px;text-align:left}
+.ubtn{position:relative;min-height:76px;border:none;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:18px;font-weight:900;color:var(--ink);
+  display:flex;align-items:center;gap:10px;padding:8px 10px 8px 10px;text-align:left}
 .ubtn:hover{box-shadow:0 5px 0 var(--ac)}
 .ubtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
 .ubtn.shut{background:#f1ece2;color:#a39a88;box-shadow:0 5px 0 #ddd3c0}
 .ubtn.boss{background:#fff8e2}
-.ubtn .ico{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--acl);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--acd);font-weight:900}
-.ubtn .nm{flex:1;min-width:0;line-height:1.4}
+.ubtn .ico{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--acl);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--acd);font-weight:900}
+.ubtn .nm{flex:1;min-width:0;line-height:1.35}
 .ubtn .lk{display:block;font-size:14px;font-weight:700;color:#a39a88}
-.stamp{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:3px dashed #e3d6b8;color:transparent;display:flex;align-items:center;justify-content:center;font-size:26px;transform:rotate(-8deg);box-sizing:border-box}
+.stamp{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:3px dashed #e3d6b8;color:transparent;display:flex;align-items:center;justify-content:center;font-size:26px;transform:rotate(-8deg);box-sizing:border-box}
 .stamp.s1{border:3px solid #f2b844;color:#f2b844;background:#fff8e2}
 .stamp.s2{border:3px solid #e8962a;color:#fff;background:#f2b844;box-shadow:0 0 0 3px #fff8e2 inset}
 .nbox{border-radius:26px;padding:12px 14px;background:#fff;box-shadow:0 5px 0 var(--line);text-align:left}
@@ -292,6 +292,11 @@ body.lm-open [data-island=home]{display:none!important}
 #lesson .qk-row.pic .qk-b img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin:0;background:#fff}
 #lesson .qk-row.pic .qk-b span{font-size:16px;line-height:1.4}
 #lesson .qk-opts.pic:has(> .qk-b:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 出典：1つずつ 行を 分け、とちゅうで 折り返さない（せまい 画面だけ 折り返す） */
+.src span{display:block;white-space:nowrap}
+@media (max-width:420px){.src span{white-space:normal}}
+.where,.src{word-break:keep-all;overflow-wrap:anywhere} /* 分かち書きの すきまや 読点で だけ 折り返す */
+.w{display:inline-block;max-width:100%} /* ことばの まとまりは 1つの かたまりに（長すぎる ときだけ 中で 折り返す） */
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -312,7 +317,7 @@ body.lm-open [data-island=home]{display:none!important}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.7.0</div>
+  <div id="ver">しゃかいの しま v0.8.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -343,8 +348,8 @@ body.lm-open [data-island=home]{display:none!important}
 　{日|ひ}を あけて なんども できるように なったら、ノートから {出|で}られるよ。</p>
       <p class="lft fr">⑥「きょうの ふくしゅう」は、わすれそうな ころに {前|まえ}の もんだいを {出|だ}すよ。</p>
       <div class="grow" id="aGradeRow" hidden><span>なんねんせい？</span><select id="aGrade" aria-label="がくねん"><option value="3">3年生</option><option value="4">4年生</option><option value="5">5年生</option><option value="6">6年生</option></select></div>
-      <p class="small fr">いま あそべる ところ：{地図|ちず}の おか（3{年|ねん}・5{年|ねん}）、とどうふけん スタジアム（4{年|ねん}）、くらしの {港|みなと}・{国|くに}と{町|まち}の {野原|のはら}（5{年|ねん}・6{年|ねん}）、れきしの とう（6{年|ねん}）</p>
-      <p class="small">日本地図：地球地図日本（国土地理院）を加工して作成　世界地図：Natural Earth の データを もとに 作成</p>
+      <p class="small fr where">いま あそべる ところ：<span>{地図|ちず}の おか（3〜5{年|ねん}）、</span><span>とどうふけん スタジアム（4{年|ねん}）、</span><span>くらしの {港|みなと}（3〜6{年|ねん}）、</span><span>{国|くに}と{町|まち}の {野原|のはら}（3〜6{年|ねん}）、</span><span>れきしの とう（6{年|ねん}）</span></p>
+      <p class="small src"><span>日本地図：地球地図日本（国土地理院）を加工して作成</span><span>世界地図：Natural Earth の データを もとに 作成</span></p>
     </div>
     <div class="tbody" id="aRev" hidden>
       <p id="aRevText"></p>
@@ -477,7 +482,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.7.0',APP_ID='shakai-island';
+const APP_VERSION='0.8.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;

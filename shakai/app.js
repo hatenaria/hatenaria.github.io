@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.7.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.8.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -145,8 +145,8 @@ export async function openPlace(place) {
     const u0 = g.units[0];
     const rel = u0.grade < grade() ? '<span class="tagr">ふくしゅう</span>' : u0.grade > grade() ? '<span class="tagr">ちょうせん</span>' : '';
     sec.innerHTML = g.floor
-      ? `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${rubyHtml(F(FLOOR[g.floor]))}</div>`
-      : `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${rubyHtml(F(u0.ruby))}${stampH(unitStar(u0))}</div>`;
+      ? `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${wordsHtml(F(FLOOR[g.floor]))}</div>`
+      : `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${wordsHtml(F(u0.ruby))}${stampH(unitStar(u0))}</div>`;
     const row = document.createElement('div'); row.className = 'ulist';
     let no = 0;
     for (const u of g.units) for (const c of u.courses) {
@@ -154,7 +154,7 @@ export async function openPlace(place) {
       const open = await courseOpen(c), st = starOf(c.id);
       const nm = g.floor && u.courses.length === 1 ? u.ruby : c.ruby;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${rubyHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
@@ -396,7 +396,7 @@ const strandOf = (u) => {
 };
 // まだ 作って いない 単元（教科書の 単元名。ちずに「じゅんびちゅう」で 出す）
 const TODO = {
-  4: { chiri: '県の 広がり', rekishi: '地域の 発展に つくした 人' },
+  4: { rekishi: '地域の 発展に つくした 人' },
 };
 export function openMap() {
   const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok');
@@ -420,6 +420,8 @@ export function openMap() {
 }
 
 // ---------- こまごま ----------
+/** ことばの まとまり（空白で 区切った ところ）ごとに 包む：ルビの 前後で 折り返さず、空白の ところで 改行する（ホームの 改行の きまり） */
+export const wordsHtml = (s) => String(s).replace(/([^ ])（/g, '$1 （').split(/ +/).map((w) => `<span class="w">${rubyHtml(w)}</span>`).join(' ');
 export function rubyHtml(s) {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');

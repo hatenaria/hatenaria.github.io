@@ -20,7 +20,7 @@ export const UNIT_NAMES3 = {
   8: ['市の うつりかわり', '{市|し}の うつりかわり', 'nohara', 'rekishi'],
 };
 export const TAGS = {
-  'sh.3s.shisetsu': { label: '土地の 使われ方と 公共しせつ', ruby: '{土地|とち}の {使|つか}われ{方|かた}と {公共|こうきょう}しせつ', grade: 3 },
+  'sh.3s.shisetsu': { label: '市の 土地と 公共しせつ', ruby: '{市|し}の {土地|とち}と {公共|こうきょう}しせつ', grade: 3 },
   'sh.3s.noka': { label: 'ハウスで 育てる くふう', ruby: 'ハウスで {育|そだ}てる くふう', grade: 3 },
   'sh.3s.kojo': { label: '工場の くふう', ruby: '{工場|こうじょう}の くふう', grade: 3 },
   'sh.3s.mise': { label: 'いろいろな 店', ruby: 'いろいろな {店|みせ}', grade: 3 },
