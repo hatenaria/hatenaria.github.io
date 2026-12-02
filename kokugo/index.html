@@ -7,7 +7,8 @@
 <title>こくごの しま｜ハテナリア</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link id="pk-klee" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
 <style>
 /* =========================================================
    ハテナリアの 見た目（あつ森風）　共通の 決まりは handoff の「デザイン指針」
@@ -21,6 +22,7 @@
 :root{--paper:#fbf6e8;--dot:#efe3c4;--ink:#5b4636;--ink2:#8a7356;--line:#eadfc6;--shadow:#e0d0ad;
   --ac:#e88a8a;--acd:#c0606a;--acl:#fde8e8;
   --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
+  --kyokasho:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","YuKyokasho Yoko","游教科書体 横用","Klee One","BIZ UDPGothic",serif;
   --book:"Klee One","UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif}
 [data-area=kanji]{--ac:#6fb06d;--acd:#4a8a48;--acl:#e4f3df}
 [data-area=kotoba]{--ac:#4fb8cf;--acd:#2f8ea5;--acl:#dcf2f6}
@@ -286,17 +288,19 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .pdone{display:flex;align-items:center;gap:18px}.pdone img{width:120px}.pdone .big{font-size:26px;font-weight:900;margin:0 0 6px}
 .ptabs{gap:10px}.ptabs .pnote{flex:1;text-align:right}
 .pugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 10px}
-.pu{min-height:54px;border-radius:16px;padding:4px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;font-size:16px;line-height:1.25}
-.pu b{font-size:16px}.pu small{font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:.08em;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pugrid{--puh:54px}.pu{min-height:var(--puh);border-radius:16px;padding:4px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;line-height:1.3}
+.pu b{font-size:clamp(16px,calc(var(--puh) * .3),26px)}.pu small{font-size:clamp(13px,calc(var(--puh) * .26),24px);color:var(--ink2);font-weight:700;letter-spacing:.08em;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pu.on::before,.pkc.on::after{content:'✓';position:absolute;top:2px;right:8px;font-size:14px;color:var(--acd)}.pu,.pkc{position:relative}
-.pkgrid{display:flex;flex-wrap:wrap;gap:4px 14px;align-content:flex-start}
-.pkg{display:flex;flex-wrap:wrap;gap:5px;padding:2px;border-radius:14px;background:rgba(255,255,255,.45)}
-.pkc{min-width:0;width:46px;min-height:46px;padding:0;font-size:23px;border-radius:12px;box-shadow:0 3px 0 var(--shadow)}
+.pkgrid{--kc:46px;display:flex;flex-wrap:wrap;gap:calc(var(--kc) * .12) calc(var(--kc) * .3);align-content:flex-start;justify-content:center}
+.pkg{display:flex;flex-wrap:wrap;gap:calc(var(--kc) * .1);padding:2px;border-radius:14px;background:rgba(255,255,255,.45)}
+.pkc{min-width:0;width:var(--kc);min-height:var(--kc);height:var(--kc);padding:0;font-size:calc(var(--kc) * .56);border-radius:calc(var(--kc) * .24);box-shadow:0 3px 0 var(--shadow)}
 .pkc.on::after{top:-2px;right:2px;font-size:11px}
 .pcount{font-size:20px;font-weight:900;color:var(--acd);margin-left:auto}
 .pok[aria-disabled=true]{opacity:.5}
-/* プリントの 字：UDデジタル教科書体（Windows に 入って いる とき）。ない 端末では print-kit の 字の まま */
-body .pk-page.pk-page,.ptx{font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+/* 字形が 大切な 字：UDデジタル教科書体（Windows）→ 游教科書体（Mac）→ Klee One（無料。Chromebook）→ BIZ UDPゴシック。プリントは print-kit の font:'kyokasho'（14-12・0.4.1）*/
+/* 字形が 大切な ところ（漢字の 学習）も おなじ 字：かんじの 森の 問題文・こたえ、ワールドの 字の 一覧、プレテストの 字を えらぶ ボタン・単元の 字 */
+#quiz[data-area=kanji] .qk-media,#quiz[data-area=kanji] .qk-b,#area[data-area=kanji] .ubtn .ds,.pkc,.pu small,.punit small,
+.ptx{font-family:var(--kyokasho)}
 .nprint{display:flex;gap:8px}.nprint .nbtn{flex:1;min-height:50px;font-size:17px}
 #pre .pchip:focus-visible,#pre .pm:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
 #bBody .psg{flex:1;min-height:0}
@@ -327,7 +331,7 @@ body .pk-page.pk-page,.ptx{font-family:"UD デジタル 教科書体 N-R","UD Di
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.6.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.6.1" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -338,7 +342,7 @@ body .pk-page.pk-page,.ptx{font-family:"UD デジタル 教科書体 N-R","UD Di
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.6.0</div>
+  <div id="ver">こくごの しま v0.6.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -359,7 +363,7 @@ body .pk-page.pk-page,.ptx{font-family:"UD デジタル 教科書体 N-R","UD Di
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.6.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.6.1" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -482,7 +486,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.6.0',APP_ID='kokugo-island';
+const APP_VERSION='0.6.1',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -1221,18 +1225,24 @@ function renderPick(){const B=$('#pBody'),U=PRE().units,D=PS.draft,by=PS.pick;B.
   r.appendChild(pbtn('◀ もどる','pcancel',()=>{PS.pick=null;renderPre();const b=$('#pBody .ppick');if(b)b.focus({preventScroll:true});}));
   const ok=pbtn('✅ きめる','pok big',()=>{if(!cnt){toast('字を えらんでね');return;}D.by=by;PS.sel=D;PS.pick=null;
     ST.preSet=Object.assign(ST.preSet||{},{sel:PS.sel});saveST();renderPre();const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});});
-  r.appendChild(ok);if(!cnt)ok.setAttribute('aria-disabled','true');}
+  r.appendChild(ok);if(!cnt)ok.setAttribute('aria-disabled','true');fitPick();}
+/* えらぶ ボタンを、まどに ちょうど はいる いちばん 大きい サイズに（上に よって 下が あく のを ふせぐ） */
+function fitPick(){const box=$('#pre .sbody'),g=$('#pBody .pkgrid,#pBody .pugrid');if(!g||!box)return;
+  const k=g.classList.contains('pkgrid')?'--kc':'--puh',[lo,hi]=k==='--kc'?[40,120]:[50,130];
+  let a=lo,b=hi;while(b-a>1){const m=(a+b)>>1;g.style.setProperty(k,m+'px');if(box.scrollHeight<=box.clientHeight+1)a=m;else b=m;}
+  g.style.setProperty(k,a+'px');}
+addEventListener('resize',()=>{if(PS&&PS.pick&&$('#pre').classList.contains('on'))fitPick();});
 const PBYID=()=>{const m={};for(const k of ['read','write'])for(const x of PRE()[k])m[x.id+'|'+k]=x;return m;};
 async function preMake(){const kinds=PS.kind==='both'?['read','write']:[PS.kind],secs=[];
   for(const k of kinds){const qs=prePick(k,PS.n);if(qs.length)secs.push({kind:k,sub:preSub(k),end:preEnd(),ids:qs.map(x=>x.id)});}
   if(!secs.length){toast('この はんいには もんだいが ないよ');return;}
   ST.preSet={sel:PS.sel,kind:PS.kind,n:PS.n};ST.pre={day:ymd(),secs,checked:false};saveST();
   if(await prePrint(ST.pre))renderPre();}
-async function prePrint(L){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.3.0',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return false;}
+async function prePrint(L){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.4.1',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return false;}
   const M=PBYID(),sections=L.secs.map(s=>({sub:s.sub,questions:s.ids.map(id=>M[id+'|'+s.kind]).filter(Boolean)
     .map(x=>({id:x.id,no:x.no,kind:'kanji',mode:s.kind,text:preText(x.t,s.end)}))}));
   preLast=document.activeElement;
-  PK.openPrint({title:'かんじ プレテスト',layout:'tate',perPage:10,masu:15,sections,onClose:()=>{const b=preLast&&document.body.contains(preLast)?preLast:$('#pBody .pmake');if(b)b.focus({preventScroll:true});}});
+  PK.openPrint({font:'kyokasho',title:'かんじ プレテスト',layout:'tate',perPage:10,masu:15,sections,onClose:()=>{const b=preLast&&document.body.contains(preLast)?preLast:$('#pBody .pmake');if(b)b.focus({preventScroll:true});}});
   return true;}
 /* アプリで とく（よみ）：まえの プリントの よみが あれば それ、なければ 新しく えらぶ */
 function preApp(){const L=ST.pre,s=L&&L.secs.find(x=>x.kind==='read');
@@ -1284,7 +1294,7 @@ async function preFinish(){const L=ST.pre,M=PBYID(),byId={};for(const q of ALLQ)
   r.appendChild(pbtn('🖨 プレテストに もどる','pfwd big',()=>{PC=null;renderPre();setTimeout(()=>{const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});},40);}));
   PC=null;setTimeout(()=>{const b=$('#pBody .pfwd');if(b)b.focus({preventScroll:true});},40);}
 /* チャレンジ ノートを プリントに（14-12 の 3）：漢字は たて書きの テスト、ことばなどは よこ書きの プリント */
-async function printNote(area,kind){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.3.0',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return;}
+async function printNote(area,kind){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.4.1',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return;}
   const N=activeNotes(area).map(x=>x.tag),D=dueTags(area),tags=[...new Set([...N,...D.filter(t=>!N.includes(t))])];
   preLast=document.activeElement;const back=()=>{if(preLast&&document.body.contains(preLast))preLast.focus({preventScroll:true});};
   if(kind==='kanji'){const secs=[];
@@ -1292,11 +1302,11 @@ async function printNote(area,kind){try{PK=PK||await import(new URL('../common/p
       for(const t of tags){const c=PRE()[k].filter(x=>x.tag===t&&!used.has(x.id)).sort((a,b)=>(ST.seen[a.id]||0)-(ST.seen[b.id]||0))[0];if(c){qs.push(c);used.add(c.id);}if(qs.length>=20)break;}
       if(qs.length)secs.push({sub:`${PKIND[k]}　チャレンジ ノート`,questions:qs.map(x=>({id:x.id,no:x.no,kind:'kanji',mode:k,text:preText(x.t,PRE().units.length-1)}))});}
     if(!secs.length){toast('ノートに かんじが ないよ');return;}
-    PK.openPrint({title:'かんじ ノート プリント',layout:'tate',perPage:10,masu:15,sections:secs,onClose:back});return;}
+    PK.openPrint({font:'kyokasho',title:'かんじ ノート プリント',layout:'tate',perPage:10,masu:15,sections:secs,onClose:back});return;}
   const used=new Set(),qs=[];
   for(const t of tags){if(TAGL[t]&&TAGL[t].area==='kanji')continue;const q=pickTag(t,used,null);if(q&&!q._p&&!q.story){qs.push(q);used.add(q.id);}if(qs.length>=15)break;}
   if(!qs.length){toast('プリントに できる もんだいが ないよ');return;}
-  PK.openPrint({title:'こくご ノート プリント',sub:'チャレンジ ノートから',questions:qs.map(q=>Object.assign(prepQ(q),{explain:q.explain?conv(q.explain):undefined})),onClose:back});}
+  PK.openPrint({font:'kyokasho',title:'こくご ノート プリント',sub:'チャレンジ ノートから',questions:qs.map(q=>Object.assign(prepQ(q),{explain:q.explain?conv(q.explain):undefined})),onClose:back});}
 
 /* 宿題から（13-4・ホーム 0.28.0）：?start=note&n=&hw= → ノートの もんだい。?start=＜ワールドID＞&hw= → その ワールドを すぐ */
 const QP=new URLSearchParams(location.search);
