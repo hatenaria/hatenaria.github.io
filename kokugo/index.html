@@ -266,6 +266,12 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 #pre .sbody{display:flex;flex-direction:column;gap:12px}
 .prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .plab{min-width:92px;font-size:18px;font-weight:900;color:var(--ink2)}
+.gtabs{display:flex;gap:10px;grid-column:1/-1;margin-bottom:2px}
+.gtab{flex:1;min-height:48px;border:none;border-radius:999px;background:#fff;box-shadow:0 3px 0 var(--shadow);font:inherit;font-size:18px;font-weight:900;color:var(--ink2);cursor:pointer}
+.gtab[aria-pressed=true]{background:var(--acl,#e5f4e4);color:var(--ink);box-shadow:0 3px 0 var(--acd,#4d8f4b);outline:3px solid var(--ac,#6fb06d)}
+.gtab.gpre{flex:1.2;background:#ffd66b;box-shadow:0 3px 0 #d9a93a;color:var(--ink)}
+#arList.many .ubtn{min-height:62px;font-size:19px}#arList.many .ubtn .ico{width:44px;height:44px;font-size:19px}#arList.many{gap:9px 14px}
+.gtab:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
 .pchip{min-height:56px;min-width:64px;padding:0 18px;border:none;border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--shadow);font:inherit;font-size:19px;font-weight:900;color:var(--ink);cursor:pointer}
 .pchip.on{background:var(--acl);box-shadow:0 4px 0 var(--acd);outline:3px solid var(--ac)}
 .pchip.big{background:#ffd66b;box-shadow:0 5px 0 #d9a93a;min-height:62px;font-size:20px}
@@ -331,7 +337,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.6.2" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.7.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -342,7 +348,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.6.2</div>
+  <div id="ver">こくごの しま v0.7.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -363,7 +369,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.6.2" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.7.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -486,7 +492,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.6.2',APP_ID='kokugo-island';
+const APP_VERSION='0.7.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -787,16 +793,20 @@ async function openChizu(){if(lmClose)return;busy=true;held=null;path=[];lastFoc
   let m;try{m=await import(new URL('../common/learn-map.js',location.href).href);}catch(e){busy=false;toast('ちずを ひらけなかったよ');return;}
   const prog={};for(const id in WORLD)prog[id]={star:starOf(WORLD[id])};
   lmToUnit=false;tone([392,523],0.15);
-  lmClose=m.openLearnMap(learnMapData(),prog,{grade:Island.grade||1,ac:'#e88a8a',acd:'#c0606a',acl:'#fde8e8',
+  lmClose=m.openLearnMap(learnMapData(),prog,{grade:mapGrade(),ac:'#e88a8a',acd:'#c0606a',acl:'#fde8e8',
     onUnit:id=>{lmToUnit=true;const w=WORLD[id];if(w)startSet({mode:'unit',w});},
     onClose:()=>{lmClose=null;if(lmToUnit)return;busy=false;stepOffDoor();backFocus(lastFocus);}});}
 /* 共通の learn-map（ホーム 14-8）に わたす 形の データ。learn-map が スクロールなし・矢印キーに 対応したら、こちらへ 切りかえる */
 const AREA_COLOR={kanji:'#6fb06d',kotoba:'#4fb8cf',yomu:'#ef8fae',kaku:'#ee8a52',kiku:'#94c54a'};
 function learnMapData(){const areas=AREA_IDS.map(a=>({id:a,name:AREA_OF[a].name,color:AREA_COLOR[a]}));
   return {subject:'kokugo',title:'こくごの ちず',areas,
-    path:PATH1.filter(id=>WORLD[id]).map((id,i)=>({id,name:WORLD[id].name,area:WORLD[id].area,grade:1,order:i+1})),
+    path:PATH1.filter(id=>WORLD[id]).map((id,i)=>({id,name:WORLD[id].name,area:WORLD[id].area,grade:1,order:i+1}))
+      .concat((AREA_OF.kanji.worlds2||[]).map((w,i)=>({id:w.id,name:w.name,area:'kanji',grade:2,order:i+1}))),
     strands:STRANDS.map(s=>({id:s.id,name:s.name,note:s.sub||undefined})),
-    cells:STRANDS.flatMap(s=>[{strand:s.id,grade:1,units:s.w.filter(id=>WORLD[id])},...[2,3,4,5,6,7].map(g=>({strand:s.id,grade:g,label:s.g[g]||'',ready:false}))])};}
+    cells:STRANDS.flatMap(s=>[{strand:s.id,grade:1,units:s.w.filter(id=>WORLD[id])},...[2,3,4,5,6,7].map(g=>
+      g===2&&s.id==='moji'&&AREA_OF.kanji.worlds2?{strand:s.id,grade:2,units:AREA_OF.kanji.worlds2.map(w=>w.id)}:{strand:s.id,grade:g,label:s.g[g]||'',ready:false})])};}
+/* その 学年の データが まだ ない ときは、ある いちばん 上の 学年を 見せる */
+const mapGrade=()=>Math.min(Island.grade||1,AREA_OF.kanji&&AREA_OF.kanji.worlds2?2:1);
 
 /* =========================================================
    データ・ほぞん
@@ -810,12 +820,19 @@ const AREA_OF={},WORLD={},ALLQ=[],TAGL={};
 let STORIES={},STORY_NOTE='',KANJI_ALL='';
 async function loadData(){if(DATA)return DATA;const r=await fetch('data/g1.json?v='+APP_VERSION);DATA=await r.json();
   for(const t of DATA.tags)TAGL[t.tag]=t;
-  for(const a of DATA.areas){AREA_OF[a.id]=a;for(const w of a.worlds){w.area=a.id;WORLD[w.id]=w;
+  for(const a of DATA.areas){AREA_OF[a.id]=a;for(const w of a.worlds){w.area=a.id;w.grade=w.grade||1;WORLD[w.id]=w;
     if(w.kanji)KANJI_ALL+=w.kanji;
     if(w.stories){STORIES=w.stories;STORY_NOTE=w.storyNote||'';}
     if(w.type==='passage'){for(const p of w.passages)for(const q of p.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id,_p:p}));}
     else for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
+  /* 2年生より 上：2年の データ（いまは かんじの 森だけ）を 足す。1年の ワールドも のこす（ふくしゅう） */
+  if((Island.grade||1)>=2){try{const r2=await fetch('data/g2.json?v='+APP_VERSION);const G2=await r2.json();
+    for(const t of G2.tags){TAGL[t.tag]=t;DATA.tags.push(t);}
+    for(const a of G2.areas){const A=AREA_OF[a.id];if(!A)continue;A.worlds2=a.worlds;
+      for(const w of a.worlds){w.area=a.id;w.grade=2;WORLD[w.id]=w;for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
+    DATA.pretest2=G2.pretest;KG=2;}catch(e){console.warn('g2',e);}}
   return DATA;}
+let KG=1;   // かんじの 森で 見せる 学年（2年生より 上は 2年 と 1年を きりかえ）
 async function loadMods(){
   if(!KIT)KIT=await import(new URL('../common/quiz-kit.js',location.href).href);
   if(!RV)RV=await import(new URL('../common/review.js',location.href).href);}
@@ -941,16 +958,26 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
   $('#arTitle').textContent=`${AREA_EMOJI[id]||''} ${A.name}`;$('#arSay').textContent=NUSHI_SAY[id]||'';
   $('#arSub').textContent=id==='yomu'?'1つの 文章の もんだいを ぜんぶ ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★':'5もんの うち 4もん ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★';
   const L=$('#arList');L.innerHTML='';
-  A.worlds.forEach((w,i)=>{const s=starOf(w),cl=closedW.has(w.id),adv=/hatten$/.test(w.id);
+  const WS=A.worlds2&&KG===2?A.worlds2:A.worlds;
+  if(A.worlds2){const r=document.createElement('div');r.className='gtabs';r.setAttribute('role','group');r.setAttribute('aria-label','学年');
+    for(const g of [2,1]){const b=document.createElement('button');b.type='button';b.className='gtab';b.textContent=`${g}年の かん字`;b.setAttribute('aria-pressed',String(KG===g));
+      b.addEventListener('click',()=>{KG=g;renderArea();const f=$('#arList .gtab[aria-pressed="true"]');if(f)f.focus({preventScroll:true});});r.appendChild(b);}
+    L.appendChild(r);}
+  WS.forEach((w,i)=>{const s=starOf(w),cl=closedW.has(w.id),adv=/hatten$/.test(w.id);
     const b=document.createElement('button');b.type='button';b.className='ubtn';
     const ds=w.kanji?`<span class="ds">${esc([...w.kanji].join(' '))}</span>`:'';
     b.innerHTML=`<span class="ico">${adv?'🌟':i+1}</span><span class="nm">${esc(w.name)}${cl?'<span class="lk">🔒 せんせいが まだ ひらいて いないよ</span>':ds}</span>`+
       `<span class="stamp ${s===2?'s2':s===1?'s1':''}" aria-label="${s===2?'★':s===1?'☆':'まだ'}">${s===2?'★':'☆'}</span>`;
     b.disabled=cl;b.addEventListener('click',()=>{closeOvQuiet('#area');startSet({mode:'unit',w});});L.appendChild(b);});
   const X=$('#arExtra');X.innerHTML='';
-  if(id==='kanji'&&DATA.pretest){const b=document.createElement('button');b.type='button';b.className='ubtn';
+  if(id==='kanji'&&DATA.pretest){
+    /* 2年生より 上は ワールドが 多いので、プレテストは 学年タブの ならびに おく（スクロールなし） */
+    if(A.worlds2){const t=document.createElement('button');t.type='button';t.className='gtab gpre';t.textContent=`🖨 ${KG}年の プレテスト`;
+      t.addEventListener('click',()=>{closeOvQuiet('#area');openPre(KG);});L.querySelector('.gtabs').appendChild(t);}
+    else{const b=document.createElement('button');b.type='button';b.className='ubtn';
     b.innerHTML='<span class="ico">🖨</span><span class="nm">かんじ プレテスト<span class="ds">がっこうの テストの れんしゅう</span></span>';
-    b.addEventListener('click',()=>{closeOvQuiet('#area');openPre();});L.appendChild(b);}
+    b.addEventListener('click',()=>{closeOvQuiet('#area');openPre(1);});L.appendChild(b);}}
+  L.classList.toggle('many',WS.length>8);
   if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';b.className='ubtn';
     b.innerHTML='<span class="ico">📚</span><span class="nm">むかしばなしの ほんだな<span class="ds">よみもの（6つの おはなし）</span></span>';
     b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});L.appendChild(b);}
@@ -1141,7 +1168,10 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
                 よみは アプリで その まま とくことも できる。❌の 字は チャレンジ ノートへ（つぎの プレテストで おおめに 出る）
    ========================================================= */
 let PK=null,PS=null,PC=null,preLast=null;
-const PRE=()=>DATA.pretest;
+let PG=1;const PSS={};
+const PRE=()=>(PG===2&&DATA.pretest2)||DATA.pretest;
+const preKey=()=>PG===2?'preSet2':'preSet';
+const lastPre=()=>{const L=ST[PG===2?'pre2':'pre'];return L;};
 const PKIND={read:'よみ',write:'かき',both:'よみ と かき'};
 function unitIdx(){const m={};PRE().units.forEach((u,i)=>{for(const c of u.kanji)m[c]=i;});return m;}
 function unitName(i){const u=PRE().units[i];return `${u.book}「${u.name}」`;}
@@ -1151,12 +1181,12 @@ function preKanji(){const U=PRE().units;return PS.sel.by==='unit'?PS.sel.units.m
 function preEnd(){const m=unitIdx();return Math.max(0,...[...preKanji()].map(c=>m[c]??0));}   // ふりがなを はずす 字は、ここまでの 単元
 function preTargets(x){return [...(x.tg||(x.tg=[...x.t.matchAll(/\[\[([^|\]]+)\|/g)].map(m=>m[1]).join('')))];}
 function preIn(x,K){return preTargets(x).every(c=>K.has(c));}
-function preSub(kind){const U=PRE().units,sel=PS.sel,a=sel.units.slice().sort((x,y)=>x-y),nm=i=>`「${U[i].name}」`;let r;
+function preSub(kind){const U=PRE().units,sel=PS.sel,a=sel.units.slice().sort((x,y)=>x-y),nm=i=>`「${U[i].name}」`,GY=PG+'年';let r;
   if(sel.by==='kanji'){const k=[...sel.kanji];r=k.length<=8?k.join('・'):`えらんだ 字（${k.length}字）`;}
-  else if(a.length===1)r='1年'+nm(a[0]);
-  else if(a.every((v,i)=>v===i))r='1年'+nm(a[a.length-1])+'まで';
-  else if(a.every((v,i)=>!i||v===a[i-1]+1))r='1年'+nm(a[0])+'〜'+nm(a[a.length-1]);
-  else r='1年'+nm(a[0])+'ほか '+(a.length-1)+'たんげん';
+  else if(a.length===1)r=GY+nm(a[0]);
+  else if(a.every((v,i)=>v===i))r=GY+nm(a[a.length-1])+'まで';
+  else if(a.every((v,i)=>!i||v===a[i-1]+1))r=GY+nm(a[0])+'〜'+nm(a[a.length-1]);
+  else r=GY+nm(a[0])+'ほか '+(a.length-1)+'たんげん';
   return `${PKIND[kind]}　${r}`;}
 function preText(t,end){const m=unitIdx();return String(t).replace(RB,(s,k,y)=>[...k].every(c=>!(c in m)||m[c]<=end)?k:s);}
 function prePick(kind,n){const K=new Set(preKanji()),pool=PRE()[kind].filter(x=>preIn(x,K));
@@ -1169,15 +1199,15 @@ function prePick(kind,n){const K=new Set(preKanji()),pool=PRE()[kind].filter(x=>
   for(let r=0;r<8&&out.length<n;r++){let add=0;for(const k of tags){if(out.length>=n)break;if(by[k].length){out.push(by[k].shift());add++;}}if(!add)break;}
   return shuffle(out);}
 function preDefault(){let k=0;PRE().units.forEach((u,i)=>{if([...u.kanji].some(c=>LEARNED.has(c)))k=i;});return k;}
-async function openPre(){busy=true;held=null;path=[];arLast=arLast||document.activeElement;
+async function openPre(g){g=g||PG;if(g!==PG){PSS[PG]=PS;PS=PSS[g]||null;PG=g;}busy=true;held=null;path=[];arLast=arLast||document.activeElement;
   if(!(await ready()))return;
-  if(!PS){const s=ST.preSet||{},u=Math.min(s.u??preDefault(),PRE().units.length-1);
+  if(!PS){const s=ST[preKey()]||{},u=Math.min(s.u??preDefault(),PRE().units.length-1);
     PS={sel:s.sel||{by:'unit',units:s.only?[u]:[...Array(u+1).keys()],kanji:''},kind:s.kind||'read',n:s.n||10};}
   PC=null;renderPre();$('#pre').classList.add('on');tone([392,523],0.15);
   setTimeout(()=>{const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});},60);}
 function closePre(){$('#pre').classList.remove('on');PC=null;if(PS)PS.pick=null;openArea('kanji');}
 function pbtn(txt,cls,fn,on){const b=document.createElement('button');b.type='button';b.className='pchip '+(cls||'')+(on?' on':'');if(on!==undefined)b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=txt;b.addEventListener('click',fn);return b;}
-function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerHTML='';$('#pTitle').textContent='🖨 かんじ プレテスト';
+function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerHTML='';$('#pTitle').textContent=DATA.pretest2?`🖨 ${PG}年の かんじ プレテスト`:'🖨 かんじ プレテスト';
   const K=new Set(preKanji());
   const row=(lab)=>{const r=document.createElement('div');r.className='prow';r.innerHTML=`<span class="plab">${lab}</span>`;B.appendChild(r);return r;};
   const keep=sel=>{renderPre();const b=$('#pBody '+sel);if(b)b.focus({preventScroll:true});};
@@ -1195,7 +1225,7 @@ function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerH
   r=document.createElement('div');r.className='prow pacts';B.appendChild(r);
   r.appendChild(pbtn('🖨 プリントを つくる','pmake big',preMake));
   r.appendChild(pbtn('✏️ アプリで よみの テスト','papp big',()=>preApp()));
-  const L=ST.pre;
+  const L=lastPre();
   if(L&&L.secs&&L.secs.length){const box=document.createElement('div');box.className='plast';
     box.innerHTML=`<span>まえの プリント：${esc(L.day.slice(5).replace('-','/'))}　${esc(L.secs.map(s=>s.sub.split('　')[0]+' '+s.ids.length+'もん').join('・'))}${L.checked?'（こたえあわせ ずみ）':''}</span>`;
     box.appendChild(pbtn('🖨 もう一ど','pagain',()=>prePrint(L)));
@@ -1224,7 +1254,7 @@ function renderPick(){const B=$('#pBody'),U=PRE().units,D=PS.draft,by=PS.pick;B.
   const c=document.createElement('span');c.className='pcount';c.textContent=`${cnt}字`;r.appendChild(c);
   r.appendChild(pbtn('◀ もどる','pcancel',()=>{PS.pick=null;renderPre();const b=$('#pBody .ppick');if(b)b.focus({preventScroll:true});}));
   const ok=pbtn('✅ きめる','pok big',()=>{if(!cnt){toast('字を えらんでね');return;}D.by=by;PS.sel=D;PS.pick=null;
-    ST.preSet=Object.assign(ST.preSet||{},{sel:PS.sel});saveST();renderPre();const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});});
+    ST[preKey()]=Object.assign(ST[preKey()]||{},{sel:PS.sel});saveST();renderPre();const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});});
   r.appendChild(ok);if(!cnt)ok.setAttribute('aria-disabled','true');fitPick();}
 /* えらぶ ボタンを、まどに ちょうど はいる いちばん 大きい サイズに（上に よって 下が あく のを ふせぐ） */
 function fitPick(){const box=$('#pre .sbody'),g=$('#pBody .pkgrid,#pBody .pugrid');if(!g||!box)return;
@@ -1236,8 +1266,8 @@ const PBYID=()=>{const m={};for(const k of ['read','write'])for(const x of PRE()
 async function preMake(){const kinds=PS.kind==='both'?['read','write']:[PS.kind],secs=[];
   for(const k of kinds){const qs=prePick(k,PS.n);if(qs.length)secs.push({kind:k,sub:preSub(k),end:preEnd(),ids:qs.map(x=>x.id)});}
   if(!secs.length){toast('この はんいには もんだいが ないよ');return;}
-  ST.preSet={sel:PS.sel,kind:PS.kind,n:PS.n};ST.pre={day:ymd(),secs,checked:false};saveST();
-  if(await prePrint(ST.pre))renderPre();}
+  ST[preKey()]={sel:PS.sel,kind:PS.kind,n:PS.n};ST[PG===2?'pre2':'pre']={day:ymd(),secs,checked:false};saveST();
+  if(await prePrint(lastPre()))renderPre();}
 async function prePrint(L){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.4.1',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return false;}
   const M=PBYID(),sections=L.secs.map(s=>({sub:s.sub,questions:s.ids.map(id=>M[id+'|'+s.kind]).filter(Boolean)
     .map(x=>({id:x.id,no:x.no,kind:'kanji',mode:s.kind,text:preText(x.t,s.end)}))}));
@@ -1245,15 +1275,15 @@ async function prePrint(L){try{PK=PK||await import(new URL('../common/print-kit.
   PK.openPrint({font:'kyokasho',title:'かんじ プレテスト',layout:'tate',perPage:10,masu:15,sections,onClose:()=>{const b=preLast&&document.body.contains(preLast)?preLast:$('#pBody .pmake');if(b)b.focus({preventScroll:true});}});
   return true;}
 /* アプリで とく（よみ）：まえの プリントの よみが あれば それ、なければ 新しく えらぶ */
-function preApp(){const L=ST.pre,s=L&&L.secs.find(x=>x.kind==='read');
-  let ids=s?s.ids:null;if(!ids){ids=prePick('read',PS.n).map(x=>x.id);ST.preSet={sel:PS.sel,kind:PS.kind,n:PS.n};}
+function preApp(){const L=lastPre(),s=L&&L.secs.find(x=>x.kind==='read');
+  let ids=s?s.ids:null;if(!ids){ids=prePick('read',PS.n).map(x=>x.id);ST[preKey()]={sel:PS.sel,kind:PS.kind,n:PS.n};}
   const byId={};for(const q of ALLQ)byId[q.id]=q;const list=ids.map(id=>byId[id]).filter(Boolean);
   if(!list.length){toast('この はんいには もんだいが ないよ');return;}
   $('#pre').classList.remove('on');startSet({mode:'pre',area:'kanji',list:list.slice(0,20)});}
 /* こたえあわせ（紙）：1まいずつ（10もん）。こたえは 赤。⭕❌ を じぶんで つける */
 function preHtml(t,kind){return esc(t).replace(RB,'<ruby>$1<rt>$2</rt></ruby>')
   .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,k,y)=>kind==='write'?`<ruby><b class="pa sq">${k}</b><rt>${y}</rt></ruby>`:`<ruby><b class="pk">${k}</b><rt class="pa">${y}</rt></ruby>`);}
-function renderCheck(){const L=ST.pre,M=PBYID(),sheets=[];
+function renderCheck(){const L=lastPre(),M=PBYID(),sheets=[];
   for(const s of L.secs)for(let i=0;i<s.ids.length;i+=10)sheets.push({s,ids:s.ids.slice(i,i+10),from:i});
   const sh=sheets[PC.k],B=$('#pBody');B.innerHTML='';
   $('#pTitle').textContent=`✅ こたえあわせ　${sh.s.sub.split('　')[0]}`+(sheets.length>1?`（${PC.k+1}／${sheets.length}まいめ）`:'');
@@ -1274,7 +1304,7 @@ function renderCheck(){const L=ST.pre,M=PBYID(),sheets=[];
   if(PC.k<sheets.length-1)r.appendChild(pbtn('つぎの かみ ▶','pfwd big',()=>{PC.k++;renderCheck();setTimeout(()=>{const b=$('#pBody .pm');if(b)b.focus({preventScroll:true});},40);}));
   else r.appendChild(pbtn('✅ おわり','pfwd big',preFinish));
   setTimeout(()=>{if(!B.contains(document.activeElement)){const b=$('#pBody .pm');if(b)b.focus({preventScroll:true});}},40);}
-async function preFinish(){const L=ST.pre,M=PBYID(),byId={};for(const q of ALLQ)byId[q.id]=q;
+async function preFinish(){const L=lastPre(),M=PBYID(),byId={};for(const q of ALLQ)byId[q.id]=q;
   const now=Date.now(),add=[],clr=[],by={};let ok=0,ng=0;
   for(const [key,v] of Object.entries(PC.marks)){const [kind,id]=key.split('|'),x=M[id+'|'+kind],q=byId[id];if(!x)continue;
     const tag=x.tag,n=ST.notes[tag],active=n&&!n.cleared;ST.seen[id]=now;
@@ -1299,8 +1329,8 @@ async function printNote(area,kind){try{PK=PK||await import(new URL('../common/p
   preLast=document.activeElement;const back=()=>{if(preLast&&document.body.contains(preLast))preLast.focus({preventScroll:true});};
   if(kind==='kanji'){const secs=[];
     for(const k of ['read','write']){const used=new Set(),qs=[];
-      for(const t of tags){const c=PRE()[k].filter(x=>x.tag===t&&!used.has(x.id)).sort((a,b)=>(ST.seen[a.id]||0)-(ST.seen[b.id]||0))[0];if(c){qs.push(c);used.add(c.id);}if(qs.length>=20)break;}
-      if(qs.length)secs.push({sub:`${PKIND[k]}　チャレンジ ノート`,questions:qs.map(x=>({id:x.id,no:x.no,kind:'kanji',mode:k,text:preText(x.t,PRE().units.length-1)}))});}
+      for(const t of tags){const P=t.startsWith('k2')&&DATA.pretest2?DATA.pretest2:DATA.pretest;const c=P[k].filter(x=>x.tag===t&&!used.has(x.id)).sort((a,b)=>(ST.seen[a.id]||0)-(ST.seen[b.id]||0))[0];if(c){qs.push(c);used.add(c.id);}if(qs.length>=20)break;}
+      if(qs.length)secs.push({sub:`${PKIND[k]}　チャレンジ ノート`,questions:qs.map(x=>({id:x.id,no:x.no,kind:'kanji',mode:k,text:String(x.t).replace(RB,'$1')}))});}
     if(!secs.length){toast('ノートに かんじが ないよ');return;}
     PK.openPrint({font:'kyokasho',title:'かんじ ノート プリント',layout:'tate',perPage:10,masu:15,sections:secs,onClose:back});return;}
   const used=new Set(),qs=[];
