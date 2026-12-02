@@ -809,6 +809,57 @@
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
    "no": "り5-142"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.river.stone",
+   "prompt": "図のイの​ような、少し​丸みの​ある​中くらいの​石が​見られるのは、川の​どの​あたりですか。",
+   "hints": [],
+   "explain": "上流の​石は​大きく​角ばって​いて（ア）、下流へ​いくほど​小さく​丸く​なります（ウ）。イは​その​間の​中流の​石です。",
+   "options": [
+    "中流",
+    "上流",
+    "下流"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_stones.webp",
+     "alt": "上流・中流・下流の石"
+    }
+   ],
+   "id": "rika.g5.river.q30",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u3#river",
+   "no": "り5-356"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.river.disaster",
+   "prompt": "図のアの​ような​岸を​守る​ために、どんな​くふうが​されて​いますか。",
+   "hints": [],
+   "explain": "流れが​速い​外側の​岸は、けずられやすいので、ブロックや​コンクリートで​守る​ことが​あります。",
+   "options": [
+    "ブロックなどで、岸が​けずられない​ように​する",
+    "川の​流れを、すべて​止めて​しまう",
+    "岸に​生えた​木を、すべて​切って​しまう",
+    "川原の​石を、岸から​運び出して​しまう"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_river_bend.webp",
+     "alt": "曲がって​流れる川"
+    }
+   ],
+   "id": "rika.g5.river.q31",
+   "level": "basic",
+   "skill": "rika.g5.B.river.u4#disaster",
+   "shuffle": true,
+   "no": "り5-357"
   }
  ],
  "numbers": [
@@ -1014,6 +1065,18 @@
    "no": "り5-142",
    "id": "rika.g5.river.q29",
    "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-356",
+   "id": "rika.g5.river.q30",
+   "world": "ちそうの がけ／川の上流と下流",
+   "level": "basic"
+  },
+  {
+   "no": "り5-357",
+   "id": "rika.g5.river.q31",
+   "world": "ちそうの がけ／大雨とさい害",
    "level": "basic"
   }
  ]

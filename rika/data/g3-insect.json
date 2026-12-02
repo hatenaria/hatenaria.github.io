@@ -1605,6 +1605,115 @@
    "explain": "3つとも こん虫なので、体が 頭・むね・はらに 分かれ、あしが 6本、しょっ角が 2本 あります。はねが かたいのは カブトムシの 前ばねだけです。",
    "shuffle": true,
    "no": "り3-366"
+  },
+  {
+   "id": "rika.g3.insect.q57",
+   "skill": "rika.g3.B.insect.u1#head",
+   "tag": "rika.g3.insect.head",
+   "set": "u1",
+   "level": "basic",
+   "kind": "choice",
+   "prompt": "図の こん虫の 頭で、まわりの ようすを 見る ところは ア〜ウの どれですか。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_head.webp",
+     "alt": "こん虫の 頭を 大きく した 図"
+    }
+   ],
+   "hints": [
+    "左右に 1つずつ ある、大きな ものだよ。"
+   ],
+   "explain": "アの 目で、まわりの ようすを 見て います。イの しょっ角は、においや まわりの ようすを 感じとり、ウの 口で 食べ物を 食べます。",
+   "no": "り3-402"
+  },
+  {
+   "id": "rika.g3.insect.q58",
+   "skill": "rika.g3.B.insect.u2#identify",
+   "tag": "rika.g3.insect.identify",
+   "set": "u2",
+   "level": "basic",
+   "kind": "choice",
+   "prompt": "図の アの 生き物が こん虫では ない わけは どれですか。",
+   "options": [
+    "あしが 8本で、体が 2つに 分かれるから",
+    "体が、こん虫より ずっと 小さいから",
+    "体の 色が、こん虫と ちがうから",
+    "木や 草の 上に すんで いるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_which.webp",
+     "alt": "3つの 生き物の 図"
+    }
+   ],
+   "hints": [
+    "こん虫の あしの 数と、体の 分かれ方を 思い出そう。"
+   ],
+   "explain": "アの クモは、あしが 8本で、体が 2つに 分かれて いるので、こん虫では ありません。こん虫は、あしが 6本で、体が 頭・むね・はらの 3つに 分かれて います。",
+   "shuffle": true,
+   "no": "り3-403"
+  },
+  {
+   "id": "rika.g3.insect.q59",
+   "skill": "rika.g3.B.insect.u2#identify",
+   "tag": "rika.g3.insect.identify",
+   "set": "u2",
+   "level": "basic",
+   "kind": "choice",
+   "prompt": "図の イの ダンゴムシの あしは 何本ですか。",
+   "options": [
+    "14本",
+    "6本",
+    "8本",
+    "10本"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_which.webp",
+     "alt": "3つの 生き物の 図"
+    }
+   ],
+   "hints": [
+    "こん虫の あしの 数より、ずっと 多いよ。"
+   ],
+   "explain": "ダンゴムシの あしは 14本です。あしが 6本では ないので、こん虫では ありません。",
+   "shuffle": true,
+   "no": "り3-404"
+  },
+  {
+   "id": "rika.g3.insect.q60",
+   "skill": "rika.g3.B.insect.u1#body",
+   "tag": "rika.g3.insect.parts",
+   "set": "u1",
+   "level": "basic",
+   "kind": "choice",
+   "prompt": "図の トンボで、ふしが あって 細長い ウの 部分を 何と いいますか。",
+   "options": [
+    "はら",
+    "むね",
+    "頭"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_insect_body.webp",
+     "alt": "トンボを 上から 見た 図"
+    }
+   ],
+   "hints": [
+    "頭・むね・はらの どれかな。"
+   ],
+   "explain": "ウは はらです。トンボの はらは 細長く、ふしが あります。",
+   "shuffle": true,
+   "no": "り3-405"
   }
  ],
  "format": "quiz-kit 0.2.0",
@@ -1979,6 +2088,30 @@
   {
    "no": "り3-366",
    "id": "rika.g3.insect.q56",
+   "world": "いきものの もり／こん虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-402",
+   "id": "rika.g3.insect.q57",
+   "world": "いきものの もり／こん虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-403",
+   "id": "rika.g3.insect.q58",
+   "world": "いきものの もり／こん虫の 見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-404",
+   "id": "rika.g3.insect.q59",
+   "world": "いきものの もり／こん虫の 見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-405",
+   "id": "rika.g3.insect.q60",
    "world": "いきものの もり／こん虫の 体",
    "level": "basic"
   }

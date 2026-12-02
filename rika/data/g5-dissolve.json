@@ -1018,6 +1018,57 @@
    "skill": "rika.g5.A.dissolve.u3#takeout",
    "shuffle": true,
    "no": "り5-181"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.dissolve.measure",
+   "prompt": "図のアの​ように、上から​見て​目もりを​読むと、どう​なりますか。",
+   "hints": [],
+   "explain": "上から​見ると、液面が​目もりの​上の​方に​重なって​見えるので、本当の​量より​多く​読んで​しまいます。真横から​読みます。",
+   "options": [
+    "本当の​量より​多く​読んで​しまう",
+    "本当の​量より​少なく​読んで​しまう",
+    "正しく​読める"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_mesucylinder.webp",
+     "alt": "メスシリンダーと​目の​位置"
+    }
+   ],
+   "id": "rika.g5.dissolve.q35",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u4#tools",
+   "shuffle": true,
+   "no": "り5-358"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.dissolve.filter",
+   "prompt": "図の​ように、とけ残りの​ある​ミョウバンの​液を​ろ過しました。ろ紙の​上に​残るのは​どれですか。",
+   "hints": [],
+   "explain": "ろ紙の​上には、とけ残った​固体の​つぶが​残ります。とけて​いる​ミョウバンは、水と​いっしょに​ろ紙を​通りぬけます。",
+   "options": [
+    "とけ残った​ミョウバンの​つぶ",
+    "水に​とけて​いる​ミョウバン",
+    "ビーカーの水",
+    "何も​残らない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_filter.webp",
+     "alt": "ろ過の​しかた"
+    }
+   ],
+   "id": "rika.g5.dissolve.q36",
+   "level": "basic",
+   "skill": "rika.g5.A.dissolve.u3#takeout",
+   "shuffle": true,
+   "no": "り5-359"
   }
  ],
  "numbers": [
@@ -1254,6 +1305,18 @@
    "id": "rika.g5.dissolve.a5",
    "world": "じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-358",
+   "id": "rika.g5.dissolve.q35",
+   "world": "じっけんじょ／器具の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り5-359",
+   "id": "rika.g5.dissolve.q36",
+   "world": "じっけんじょ／とけた物を取り出す",
+   "level": "basic"
   }
  ]
 }

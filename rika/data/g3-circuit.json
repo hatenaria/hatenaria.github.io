@@ -824,6 +824,60 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
    "no": "り3-372"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.circuit.circuit",
+   "prompt": "図の イで 明かりが つかないのは なぜですか。",
+   "hints": [
+    "＋{極|きょく}に つながって いる どう線は あるかな。"
+   ],
+   "explain": "イは、2本の どう線が どちらも −{極|きょく}に ついて いて、＋{極|きょく}から −{極|きょく}までの わが できて いないので つきません。",
+   "options": [
+    "どう線が 2本とも −{極|きょく}に ついて いるから",
+    "ソケットを 使って つないで いるから",
+    "かん電池を 1こしか 使って いないから",
+    "どう線が、とても 長すぎるから"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_circuit.webp",
+     "alt": "豆電球と かん電池の つなぎ方 4つ"
+    }
+   ],
+   "id": "rika.g3.circuit.q32",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u1#circuit",
+   "no": "り3-386"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "図の ウは、ソケットを 使って いないのに 明かりが つきます。なぜですか。",
+   "hints": [],
+   "explain": "豆電球の 下の 先と 横の ねじに 1本ずつ つなぐと、電気の 通り道が わに なるので、ソケットが なくても つきます。",
+   "options": [
+    "下の 先と ねじに 1本ずつ つないで いるから",
+    "豆電球を、手で しっかりと にぎって いるから",
+    "どう線を、2本とも 横の ねじに つないだから",
+    "かん電池を、2こ つなげて 使って いるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_circuit.webp",
+     "alt": "豆電球と かん電池の つなぎ方 4つ"
+    }
+   ],
+   "id": "rika.g3.circuit.q33",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "no": "り3-387"
   }
  ],
  "numbers": [
@@ -1041,6 +1095,18 @@
    "no": "り3-372",
    "id": "rika.g3.circuit.q31",
    "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-386",
+   "id": "rika.g3.circuit.q32",
+   "world": "かざぐるまの みさき／明かりが つく つなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-387",
+   "id": "rika.g3.circuit.q33",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
    "level": "basic"
   }
  ]

@@ -721,6 +721,110 @@
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
    "no": "り3-368"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.pupa",
+   "prompt": "図の ア〜エの うち、何も 食べずに、じっと うごかない 時期は どれですか。",
+   "hints": [],
+   "explain": "アの さなぎの 時期は、何も 食べずに じっと して います。中で、{成|せい}虫の 体が つくられて います。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_stages.webp",
+     "alt": "モンシロチョウの 4つの 時期"
+    }
+   ],
+   "id": "rika.g3.butterfly.q28",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "no": "り3-392"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "図の ア〜エの うち、キャベツの 葉を 食べて 大きく なり、何回か 皮を ぬぐ 時期は どれですか。",
+   "hints": [],
+   "explain": "エの よう虫は、キャベツの 葉を 食べて 大きく なり、皮を ぬいで 育ちます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_stages.webp",
+     "alt": "モンシロチョウの 4つの 時期"
+    }
+   ],
+   "id": "rika.g3.butterfly.q29",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "no": "り3-393"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "図の モンシロチョウで、あしと はねが ついて いるのは ア〜ウの どこですか。",
+   "hints": [
+    "こん虫の あしと はねは、どこに ついて いたかな。"
+   ],
+   "explain": "あし6本と はね4まいは、どれも イの むねに ついて います。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_body.webp",
+     "alt": "モンシロチョウの せい虫"
+    }
+   ],
+   "id": "rika.g3.butterfly.q30",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-394"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "図の ウの 部分には ふしが あります。この 部分を 何と いいますか。",
+   "hints": [],
+   "explain": "ウは はらです。はらには ふしが あり、まげる ことが できます。",
+   "options": [
+    "はら",
+    "むね",
+    "頭"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_cho_body.webp",
+     "alt": "モンシロチョウの せい虫"
+    }
+   ],
+   "id": "rika.g3.butterfly.q31",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "no": "り3-395"
   }
  ],
  "numbers": [
@@ -908,6 +1012,30 @@
    "no": "り3-368",
    "id": "rika.g3.butterfly.q27",
    "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-392",
+   "id": "rika.g3.butterfly.q28",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-393",
+   "id": "rika.g3.butterfly.q29",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-394",
+   "id": "rika.g3.butterfly.q30",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-395",
+   "id": "rika.g3.butterfly.q31",
+   "world": "いきものの もり／{成|せい}虫の 体",
    "level": "basic"
   }
  ]

@@ -667,6 +667,32 @@
    "skill": "rika.g3.A.wind.u3#method",
    "shuffle": true,
    "no": "り3-377"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.wind.wind",
+   "prompt": "図の 送風きの 風を 弱く しました。車が 進む きょりは どう なりますか。",
+   "hints": [],
+   "explain": "風が 弱いと、物を うごかす はたらきが 小さく なるので、車の 進む きょりは みじかく なります。",
+   "options": [
+    "みじかく なる",
+    "長く なる",
+    "かわらない",
+    "後ろに 進む"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_wind_car.webp",
+     "alt": "送風きと {帆|ほ}を つけた 車"
+    }
+   ],
+   "id": "rika.g3.wind.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u1#wind",
+   "shuffle": true,
+   "no": "り3-389"
   }
  ],
  "numbers": [
@@ -848,6 +874,12 @@
    "no": "り3-377",
    "id": "rika.g3.wind.q26",
    "world": "かざぐるまの みさき／くらべ方と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-389",
+   "id": "rika.g3.wind.q27",
+   "world": "かざぐるまの みさき／風の はたらき",
    "level": "basic"
   }
  ]

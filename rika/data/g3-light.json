@@ -625,6 +625,32 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
    "no": "り3-379"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.light.inquiry",
+   "prompt": "図の ア〜ウで、まとの 明るさを くらべる とき、同じに して おく ことは どれですか。",
+   "hints": [],
+   "explain": "くらべたいのは かがみの 数なので、かがみの 大きさや まとまでの きょりは 同じに します。",
+   "options": [
+    "かがみの 大きさと、まとまでの きょり",
+    "まとに 当てる かがみの まい数",
+    "まとの 明るさを 見る 人の 数",
+    "くらべる 日の 天気と 時間"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_light_mirror.webp",
+     "alt": "かがみで 日光を まとに 当てる 図"
+    }
+   ],
+   "id": "rika.g3.light.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "no": "り3-390"
   }
  ],
  "numbers": [
@@ -800,6 +826,12 @@
    "no": "り3-379",
    "id": "rika.g3.light.q25",
    "world": "かざぐるまの みさき／日光を 重ねる",
+   "level": "basic"
+  },
+  {
+   "no": "り3-390",
+   "id": "rika.g3.light.q26",
+   "world": "かざぐるまの みさき／安全と 調べ方",
    "level": "basic"
   }
  ]

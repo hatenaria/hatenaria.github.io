@@ -1083,6 +1083,31 @@
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
    "no": "り3-384"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.magnet.poles",
+   "prompt": "図の アの 右の じしゃくの 青い はしに、べつの じしゃくの 青い はしを 近づけました。どう なりますか。",
+   "hints": [],
+   "explain": "青と 青は 同じ {極|きょく}どうしなので、しりぞけ合います。",
+   "options": [
+    "しりぞけ合う",
+    "引き合う",
+    "何も おこらない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_magnet_poles.webp",
+     "alt": "2組の ぼうじしゃく"
+    }
+   ],
+   "id": "rika.g3.magnet.q42",
+   "level": "basic",
+   "skill": "rika.g3.A.magnet.u2#pole",
+   "no": "り3-385"
   }
  ],
  "numbers": [
@@ -1359,6 +1384,12 @@
   {
    "no": "り3-384",
    "id": "rika.g3.magnet.q41",
+   "world": "かざぐるまの みさき／Nきょくと Sきょく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-385",
+   "id": "rika.g3.magnet.q42",
    "world": "かざぐるまの みさき／Nきょくと Sきょく",
    "level": "basic"
   }

@@ -799,6 +799,33 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
    "no": "り3-373"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "図の ぼうの かげが アに できて います。しばらく して、太陽が 右の 方へ 動きました。かげは どちらへ 動きますか。",
+   "hints": [
+    "かげは、いつも 太陽の どちらがわに できるかな。"
+   ],
+   "explain": "かげは 太陽の 反対がわに できるので、太陽が 右へ 動くと、かげは 左の 方へ 動きます。",
+   "options": [
+    "左の 方",
+    "右の 方",
+    "動かない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_shadow.webp",
+     "alt": "太陽と ぼうと かげの こうほ"
+    }
+   ],
+   "id": "rika.g3.sun.q32",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "no": "り3-388"
   }
  ],
  "numbers": [
@@ -1016,6 +1043,12 @@
    "no": "り3-373",
    "id": "rika.g3.sun.q31",
    "world": "ほしぞらの おか／かげの できる 向き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-388",
+   "id": "rika.g3.sun.q32",
+   "world": "ほしぞらの おか／太陽の 動き",
    "level": "basic"
   }
  ]

@@ -592,6 +592,56 @@
    "skill": "rika.g4.B.body.u4#animal",
    "shuffle": true,
    "no": "り4-234"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "図のイの​ところで、うでを​曲げる​ことが​できないのは​なぜですか。",
+   "hints": [],
+   "explain": "からだは、ほねと​ほねの​つなぎ目（関節）で​曲がります。イの​ところは​1本の​ほねの​とちゅうなので、曲がりません。",
+   "options": [
+    "イの​ところには​関節が​ないから",
+    "イの​ところには、ほねが​ないから",
+    "イの​ところには、きん肉が​ないから",
+    "イの​ところの​ほねが、やわらかいから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_skeleton.webp",
+     "alt": "人のほね"
+    }
+   ],
+   "id": "rika.g4.body.q23",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "shuffle": true,
+   "no": "り4-339"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.body.muscle",
+   "prompt": "図で、うでを​のばした​ときに​ゆるんで​いる​きん肉は、ウとエの​どちらですか。",
+   "hints": [],
+   "explain": "うでを​のばす​ときは、うでの​外側の​きん肉（エ）が​ちぢみ、内側の​きん肉（ウ）が​ゆるみます。",
+   "options": [
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_arm.webp",
+     "alt": "うでを​曲げた​ときと​のばした​ときの​きん肉"
+    }
+   ],
+   "id": "rika.g4.body.q24",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u2#muscle",
+   "no": "り4-340"
   }
  ],
  "numbers": [
@@ -750,6 +800,18 @@
    "id": "rika.g4.body.a4",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-339",
+   "id": "rika.g4.body.q23",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-340",
+   "id": "rika.g4.body.q24",
+   "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
   }
  ]
 }

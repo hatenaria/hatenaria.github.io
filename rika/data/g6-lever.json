@@ -997,6 +997,57 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "no": "り6-109"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.lever.easy",
+   "prompt": "図の​てこで、手で​おす​位置（ア）を​支点から​遠く​すると、手ごたえは​どう​なりますか。",
+   "hints": [],
+   "explain": "力点を​支点から​遠く​するほど、小さい​力で​持ち上げる​ことが​できます。",
+   "options": [
+    "小さくなる",
+    "大きくなる",
+    "変わらない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever.webp",
+     "alt": "てこの図"
+    }
+   ],
+   "id": "rika.g6.lever.q40",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "shuffle": true,
+   "no": "り6-358"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.lever.tools",
+   "prompt": "図のウの​くぎぬきの​ように、支点が​力点と​作用点の​間に​ある​道具は​どれですか。",
+   "hints": [],
+   "explain": "はさみは、くぎぬきと​同じ​ように、支点が​力点と​作用点の​間に​あります。",
+   "options": [
+    "はさみ",
+    "ピンセット",
+    "せんぬき",
+    "パンばさみ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_tools.webp",
+     "alt": "てこを​利用した​道具3つ"
+    }
+   ],
+   "id": "rika.g6.lever.q41",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "shuffle": true,
+   "no": "り6-359"
   }
  ],
  "numbers": [
@@ -1262,6 +1313,18 @@
    "no": "り6-109",
    "id": "rika.g6.lever.q39",
    "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-358",
+   "id": "rika.g6.lever.q40",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-359",
+   "id": "rika.g6.lever.q41",
+   "world": "かざぐるまの みさき／てこを利用した道具",
    "level": "basic"
   }
  ]

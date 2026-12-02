@@ -624,6 +624,31 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "no": "り4-324"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.temp.cloudy",
+   "prompt": "図のイの​日の​天気と​して​考えられるのは​どれですか。",
+   "hints": [],
+   "explain": "イの​ように、1日の​気温の​変化が​小さいのは、くもりや​雨の​日です。",
+   "options": [
+    "くもりや雨",
+    "1日中​よく​晴れて​いた",
+    "朝だけ​晴れて​いた"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_temp_graph.webp",
+     "alt": "2日間の​気温の​折れ線グラフ"
+    }
+   ],
+   "id": "rika.g4.temp.q25",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u3#cloudy",
+   "no": "り4-338"
   }
  ],
  "numbers": [
@@ -793,6 +818,12 @@
    "no": "り4-324",
    "id": "rika.g4.temp.q24",
    "world": "ほしぞらの おか／晴れの日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-338",
+   "id": "rika.g4.temp.q25",
+   "world": "ほしぞらの おか／くもりや雨の日の気温",
    "level": "basic"
   }
  ]

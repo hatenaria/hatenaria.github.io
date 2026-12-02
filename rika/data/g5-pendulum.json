@@ -751,6 +751,56 @@
    "level": "basic",
    "skill": "rika.g5.A.pendulum.u1#basic",
    "no": "り5-135"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.pendulum.length",
+   "prompt": "図の​ふりこの​長さ（ア）を​長く​すると、1往復する​時間は​どう​なりますか。",
+   "hints": [],
+   "explain": "ふりこの​1往復する​時間は、ふりこの​長さに​よって​変わり、長いほど​長く​なります。",
+   "options": [
+    "長くなる",
+    "短くなる",
+    "変わらない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum.webp",
+     "alt": "ふりこ"
+    }
+   ],
+   "id": "rika.g5.pendulum.q31",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u2#length",
+   "shuffle": true,
+   "no": "り5-354"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.pendulum.amp",
+   "prompt": "図のエ（ふれはば）を​大きく​すると、1往復する​時間は​どう​なりますか。",
+   "hints": [],
+   "explain": "ふりこの​1往復する​時間は、ふれ​はばを​変えても​ほとんど​変わりません。",
+   "options": [
+    "ほとんど​変わらない",
+    "今より​長く​なる",
+    "今より​短く​なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum.webp",
+     "alt": "ふりこ"
+    }
+   ],
+   "id": "rika.g5.pendulum.q32",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u3#other",
+   "shuffle": true,
+   "no": "り5-355"
   }
  ],
  "numbers": [
@@ -962,6 +1012,18 @@
    "no": "り5-135",
    "id": "rika.g5.pendulum.q30",
    "world": "かざぐるまの みさき／ふりこの1往復",
+   "level": "basic"
+  },
+  {
+   "no": "り5-354",
+   "id": "rika.g5.pendulum.q31",
+   "world": "かざぐるまの みさき／ふりこの長さと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-355",
+   "id": "rika.g5.pendulum.q32",
+   "world": "かざぐるまの みさき／重さ・ふれはばと時間",
    "level": "basic"
   }
  ]

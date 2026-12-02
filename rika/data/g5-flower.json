@@ -812,6 +812,32 @@
    "skill": "rika.g5.B.flower.u2#pollen",
    "shuffle": true,
    "no": "り5-318"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.flower.scope",
+   "prompt": "図のエの​反しゃ鏡は、何の​ために​使いますか。",
+   "hints": [],
+   "explain": "反しゃ鏡で​光を​集めて、見る​物を​下から​明るく​照らします。",
+   "options": [
+    "光を​集めて、見る​物を​明るく​する​ため",
+    "見る​物を、大きく​する​ため",
+    "ピントを、合わせる​ため",
+    "見る​物を、ステージに​とめる​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_microscope.webp",
+     "alt": "けんび鏡"
+    }
+   ],
+   "id": "rika.g5.flower.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.flower.u4#scope",
+   "shuffle": true,
+   "no": "り5-360"
   }
  ],
  "numbers": [
@@ -1012,6 +1038,12 @@
    "id": "rika.g5.flower.a5",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-360",
+   "id": "rika.g5.flower.q29",
+   "world": "いきものの もり／けんび鏡の使い方",
+   "level": "basic"
   }
  ]
 }

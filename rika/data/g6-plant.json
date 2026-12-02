@@ -685,6 +685,32 @@
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
    "no": "り6-203"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "図のイの​葉に、でんぷんが​なかったのは​なぜですか。",
+   "hints": [],
+   "explain": "イの​葉は​前の​日から​おおいを​して​いて​日光が​当たらなかったので、でんぷんが​つくられませんでした。",
+   "options": [
+    "日光が​当たらず、でんぷんが​つくられなかったから",
+    "葉が、でんぷんを​根に​送ったから",
+    "ヨウ素液が、葉に​入らなかったから",
+    "アルミニウムはくが、でんぷんを​消したから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_leaf_starch.webp",
+     "alt": "ヨウ素液で​調べた​2まいの葉"
+    }
+   ],
+   "id": "rika.g6.plant.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "shuffle": true,
+   "no": "り6-360"
   }
  ],
  "numbers": [
@@ -867,6 +893,12 @@
    "id": "rika.g6.plant.a5",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-360",
+   "id": "rika.g6.plant.q26",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
   }
  ]
 }

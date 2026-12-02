@@ -738,6 +738,158 @@
    "skill": "rika.g3.B.plant.u1#seed",
    "shuffle": true,
    "no": "り3-371"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "図の ホウセンカで、土の 中から 水を とり入れて いるのは ア〜ウの どれですか。",
+   "hints": [],
+   "explain": "イの 根は、土の 中に 広がり、水を とり入れて います。また、体を ささえて います。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_parts.webp",
+     "alt": "ホウセンカの 体"
+    }
+   ],
+   "id": "rika.g3.plant.q29",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-396"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.plant.body",
+   "prompt": "図の ヒマワリで、葉は ア〜ウの どれですか。",
+   "hints": [],
+   "explain": "イが 葉です。葉は くきに ついて います。アは くき、ウは 根です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_parts2.webp",
+     "alt": "ヒマワリの 体"
+    }
+   ],
+   "id": "rika.g3.plant.q30",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u2#body",
+   "no": "り3-397"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "図で、ヒマワリの 子葉の あとから 出て きた 葉は ア〜エの どれですか。",
+   "hints": [],
+   "explain": "エが、ヒマワリの 子葉（ウ）の あとから 出て きた 葉です。子葉とは 形が ちがいます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seedlings.webp",
+     "alt": "ホウセンカと ヒマワリの め"
+    }
+   ],
+   "id": "rika.g3.plant.q31",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-398"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "図の ホウセンカの アと イで、先に 出て くるのは どちらですか。",
+   "hints": [],
+   "explain": "たねから はじめに 出て くるのは 子葉（ア）です。そのあと、子葉とは 形の ちがう 葉（イ）が 出て きます。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seedlings.webp",
+     "alt": "ホウセンカと ヒマワリの め"
+    }
+   ],
+   "id": "rika.g3.plant.q32",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-399"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "図の ア〜エの うち、ホウセンカの たねは どれですか。",
+   "hints": [],
+   "explain": "アが ホウセンカの たねです。小さくて 茶色の まるい つぶです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seeds.webp",
+     "alt": "4しゅるいの たね"
+    }
+   ],
+   "id": "rika.g3.plant.q33",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-400"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.plant.seed",
+   "prompt": "図の ア〜エの うち、細長い ぼうのような 形の たねは どれですか。",
+   "hints": [],
+   "explain": "エの マリーゴールドの たねは、細長い ぼうのような 形を して います。たねの 形や 色は、植物に よって ちがいます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_seeds.webp",
+     "alt": "4しゅるいの たね"
+    }
+   ],
+   "id": "rika.g3.plant.q34",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u1#seed",
+   "no": "り3-401"
   }
  ],
  "numbers": [
@@ -930,6 +1082,42 @@
   {
    "no": "り3-371",
    "id": "rika.g3.plant.q28",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-396",
+   "id": "rika.g3.plant.q29",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-397",
+   "id": "rika.g3.plant.q30",
+   "world": "いきものの もり／体の つくり",
+   "level": "basic"
+  },
+  {
+   "no": "り3-398",
+   "id": "rika.g3.plant.q31",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-399",
+   "id": "rika.g3.plant.q32",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-400",
+   "id": "rika.g3.plant.q33",
+   "world": "いきものの もり／たねと め",
+   "level": "basic"
+  },
+  {
+   "no": "り3-401",
+   "id": "rika.g3.plant.q34",
    "world": "いきものの もり／たねと め",
    "level": "basic"
   }

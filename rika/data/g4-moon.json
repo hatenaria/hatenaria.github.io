@@ -691,6 +691,86 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
    "no": "り4-313"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.moon.moonmove",
+   "prompt": "図のアの​満月は、夕方、どの​方位の​空から​のぼって​きますか。",
+   "hints": [],
+   "explain": "満月は、夕方に​東の​空から​のぼり、真夜中に​南の​空を​通って、明け方に​西の​空へ​しずみます。",
+   "options": [
+    "東",
+    "西",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_moon.webp",
+     "alt": "月の​形 4つ"
+    }
+   ],
+   "id": "rika.g4.moon.q29",
+   "level": "basic",
+   "skill": "rika.g4.B.moon.u1#moonmove",
+   "no": "り4-334"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.moon.moonmove",
+   "prompt": "図のウの​三日​月は、夕方、どの​方位の​空に​見えますか。",
+   "hints": [],
+   "explain": "三日​月は、夕方、西の​空の​低い​所に​見え、しばらく​すると​しずんで​いきます。",
+   "options": [
+    "西",
+    "東",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_moon.webp",
+     "alt": "月の​形 4つ"
+    }
+   ],
+   "id": "rika.g4.moon.q30",
+   "level": "basic",
+   "skill": "rika.g4.B.moon.u1#moonmove",
+   "no": "り4-335"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.moon.phase",
+   "prompt": "図のイの​半月は、午後3時ごろ東の​空に​見えました。夕方6時ごろには、どの​方位の​空に​見えますか。",
+   "hints": [
+    "月も​太陽と​同じ​ように、東から​南の​方へ​動くよ。"
+   ],
+   "explain": "月は、東の​方から​のぼり、南の​空の​高い​所を​通って、西の​方へ​しずみます。夕方6時ごろには​南の​空に​見えます。",
+   "options": [
+    "南",
+    "東",
+    "西",
+    "北"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_moon.webp",
+     "alt": "月の​形 4つ"
+    }
+   ],
+   "id": "rika.g4.moon.q31",
+   "level": "basic",
+   "skill": "rika.g4.B.moon.u2#phase",
+   "no": "り4-336"
   }
  ],
  "numbers": [
@@ -889,6 +969,24 @@
   {
    "no": "り4-313",
    "id": "rika.g4.moon.q28",
+   "world": "ほしぞらの おか／月の形",
+   "level": "basic"
+  },
+  {
+   "no": "り4-334",
+   "id": "rika.g4.moon.q29",
+   "world": "ほしぞらの おか／月の動き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-335",
+   "id": "rika.g4.moon.q30",
+   "world": "ほしぞらの おか／月の動き",
+   "level": "basic"
+  },
+  {
+   "no": "り4-336",
+   "id": "rika.g4.moon.q31",
    "world": "ほしぞらの おか／月の形",
    "level": "basic"
   }

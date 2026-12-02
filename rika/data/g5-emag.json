@@ -911,6 +911,58 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "no": "り5-133"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.emag.pole",
+   "prompt": "図のウの​方位{磁針|じしん}を、コイルの​はしの​近くに​置いて​いるのは​何を​調べる​ためですか。",
+   "hints": [],
+   "explain": "方位{磁針|じしん}の​はりの​向きで、電{磁|じ}石の​はしが​N極か​S極かを​調べる​ことが​できます。",
+   "options": [
+    "電{磁|じ}石の極",
+    "電流の​大きさ",
+    "コイルの​まき数",
+    "鉄しんの​重さ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_emag.webp",
+     "alt": "電じしゃくの​回路"
+    }
+   ],
+   "id": "rika.g5.emag.q36",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u2#pole",
+   "shuffle": true,
+   "no": "り5-352"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.emag.onoff",
+   "prompt": "図の​回路の​スイッチを​切りました。ウの​方位{磁針|じしん}の​はりは​どう​なりますか。",
+   "hints": [],
+   "explain": "スイッチを​切ると​電流が​流れなく​なり、電{磁|じ}石の​はたらきが​なくなるので、はりは​もとの​ように​北を​さします。",
+   "options": [
+    "もとの​ように​北を​さす",
+    "コイルの​方を​さした​まま​止まる",
+    "くるくる​回り​続ける",
+    "はりが​動かなく​なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_emag.webp",
+     "alt": "電じしゃくの​回路"
+    }
+   ],
+   "id": "rika.g5.emag.q37",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u1#basic",
+   "shuffle": true,
+   "no": "り5-353"
   }
  ],
  "numbers": [
@@ -1151,6 +1203,18 @@
   {
    "no": "り5-133",
    "id": "rika.g5.emag.q35",
+   "world": "かざぐるまの みさき／電{磁|じ}石のしくみ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-352",
+   "id": "rika.g5.emag.q36",
+   "world": "かざぐるまの みさき／電{磁|じ}石の極",
+   "level": "basic"
+  },
+  {
+   "no": "り5-353",
+   "id": "rika.g5.emag.q37",
    "world": "かざぐるまの みさき／電{磁|じ}石のしくみ",
    "level": "basic"
   }

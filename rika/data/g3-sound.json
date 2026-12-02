@@ -630,6 +630,32 @@
    "skill": "rika.g3.A.sound.u2#size",
    "shuffle": true,
    "no": "り3-381"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.sound.vibrate",
+   "prompt": "図の たいこを たたいた あと、手で 皮を おさえて 音を 止めました。紙は どう なりますか。",
+   "hints": [],
+   "explain": "皮を おさえると ふるえが 止まり、音も 止まります。だから、紙も はねなく なります。",
+   "options": [
+    "はねなく なる",
+    "もっと 大きく はねる",
+    "高く とび上がる",
+    "くるくる 回る"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_sound_drum.webp",
+     "alt": "紙を のせた たいこと ばち"
+    }
+   ],
+   "id": "rika.g3.sound.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u1#vibrate",
+   "shuffle": true,
+   "no": "り3-391"
   }
  ],
  "numbers": [
@@ -805,6 +831,12 @@
    "no": "り3-381",
    "id": "rika.g3.sound.q25",
    "world": "かざぐるまの みさき／音の 大きさと ふるえ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-391",
+   "id": "rika.g3.sound.q26",
+   "world": "かざぐるまの みさき／音が 出る とき",
    "level": "basic"
   }
  ]
