@@ -10,7 +10,7 @@
 
 import { rich, answerText } from './quiz-kit.js?v=0.31.1';
 
-export const PRINT_KIT_VERSION = '0.4.0'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
+export const PRINT_KIT_VERSION = '0.4.1'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
@@ -31,7 +31,7 @@ const CSS = `
 .pk-page{display:flex;flex-direction:column}
 .pk-yoko .pk-page{width:210mm;height:297mm;padding:12mm 14mm 14mm}
 .pk-tate .pk-page{width:297mm;height:210mm;padding:10mm 12mm 14mm}
-.pk-kyo .pk-page{font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
+.pk-kyo .pk-page{font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","Klee One","BIZ UDPGothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif}
 .pk-head{flex:none;display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 10px;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:8px}
 .pk-head h1{font-size:18pt;margin:0;flex:1 1 auto;line-height:1.3}.pk-fs{display:flex;gap:12px;margin-left:auto}.pk-head h1 small{display:block;font-size:10.5pt;font-weight:400;color:#555}
 .pk-head .pk-f{font-size:11pt;white-space:nowrap}.pk-head .pk-f span{display:inline-block;border-bottom:1px solid #333;min-width:34mm;height:7mm;vertical-align:bottom}
@@ -275,7 +275,12 @@ export function openPrint(o = {}) {
   const qs = secs.flatMap((x) => x.qs), skipped = secs.reduce((t, x) => t + x.n - x.qs.length, 0);
   const back = document.activeElement;
   const bg = document.createElement('div'); bg.className = 'pk-bg ' + (o.layout === 'tate' ? 'pk-tate' : 'pk-yoko'); bg.setAttribute('data-island', 'print');
-  if (o.font === 'kyokasho') bg.classList.add('pk-kyo'); // 0.4.0：教科書体（Windows の UD デジタル 教科書体。ない 端末では 今の 字）
+  // 0.4.0：教科書体。Windows は UD デジタル 教科書体、ない 端末（Chromebook など）は ウェブフォントの Klee One（0.4.1・依頼者の 決定）。
+  // Klee One は 使う 字の ぶんだけ 読みこむ（UD デジタル 教科書体が ある 端末では 読みこまない）
+  if (o.font === 'kyokasho') {
+    bg.classList.add('pk-kyo');
+    if (!document.getElementById('pk-klee')) { const l = document.createElement('link'); l.id = 'pk-klee'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap'; document.head.appendChild(l); }
+  }
   if (Number(o.masu) > 0) bg.style.setProperty('--pk-masu', Math.min(25, Math.max(8, Number(o.masu))) + 'mm'); // 書きの ますの 大きさ（mm。0.3.0）
   bg.innerHTML = `<div class="pk-bar" role="toolbar" aria-label="プリント">
       <button type="button" class="pk-go">🖨 いんさつ する</button>
@@ -302,7 +307,12 @@ export function openPrint(o = {}) {
     try { back?.focus?.({ preventScroll: true }); } catch { /* */ }
     o.onClose?.();
   }
-  go.addEventListener('click', () => { bg.classList.toggle('pk-hideans', !(bg.querySelector('.pk-withans')?.checked ?? false)); window.print(); });
+  go.addEventListener('click', async () => {
+    bg.classList.toggle('pk-hideans', !(bg.querySelector('.pk-withans')?.checked ?? false));
+    // 字が そろってから 刷る（読みこめない ときも 3秒で 刷る）
+    try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch { /* */ }
+    window.print();
+  });
   bg.querySelector('.pk-x').addEventListener('click', close);
   function key(e) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
