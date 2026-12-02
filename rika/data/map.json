@@ -284,11 +284,35 @@
    "order": 3
   },
   {
+   "id": "rika.g6.B.eco",
+   "name": [
+    "eco",
+    "生き物どうしのかかわり"
+   ],
+   "area": "mori",
+   "grade": 6,
+   "order": 4
+  },
+  {
+   "id": "rika.g6.B.moon",
+   "name": "月の形と太陽",
+   "area": "oka",
+   "grade": 6,
+   "order": 5
+  },
+  {
    "id": "rika.g6.B.strata",
    "name": "大地のつくり",
    "area": "gake",
    "grade": 6,
    "order": 6
+  },
+  {
+   "id": "rika.g6.B.quake",
+   "name": "変わり続ける大地",
+   "area": "gake",
+   "grade": 6,
+   "order": 7
   },
   {
    "id": "rika.g6.A.lever",
@@ -303,6 +327,13 @@
    "area": "misaki",
    "grade": 6,
    "order": 9
+  },
+  {
+   "id": "rika.g6.A.solution",
+   "name": "水よう液の性質とはたらき",
+   "area": "jikken",
+   "grade": 6,
+   "order": 10
   }
  ],
  "strands": [
@@ -513,26 +544,30 @@
    "strand": "particle",
    "grade": 6,
    "units": [
-    "rika.g6.A.burn"
+    "rika.g6.A.burn",
+    "rika.g6.A.solution"
    ],
-   "label": "じゅんびちゅう：水よう液の性質とはたらき"
+   "label": ""
   },
   {
    "strand": "life",
    "grade": 6,
    "units": [
     "rika.g6.B.body",
-    "rika.g6.B.plant"
+    "rika.g6.B.plant",
+    "rika.g6.B.eco"
    ],
-   "label": "じゅんびちゅう：生き物どうしのかかわり・地球に生きる"
+   "label": "じゅんびちゅう：地球に生きる"
   },
   {
    "strand": "earth",
    "grade": 6,
    "units": [
-    "rika.g6.B.strata"
+    "rika.g6.B.moon",
+    "rika.g6.B.strata",
+    "rika.g6.B.quake"
    ],
-   "label": "じゅんびちゅう：月の形と太陽・変わり続ける大地"
+   "label": ""
   }
  ]
 }

@@ -1,0 +1,954 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.A.solution",
+ "grade": 6,
+ "unit": "水よう液の性質とはたらき",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g6.A.solution.u1",
+   "key": "u1",
+   "name": "とけて​いる物"
+  },
+  {
+   "id": "rika.g6.A.solution.u2",
+   "key": "u2",
+   "name": "酸性・中性・アルカリ性"
+  },
+  {
+   "id": "rika.g6.A.solution.u3",
+   "key": "u3",
+   "name": "金属を​とかす​水よう液"
+  },
+  {
+   "id": "rika.g6.A.solution.u4",
+   "key": "u4",
+   "name": "安全な​あつかいと​見分け方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.solution.solid",
+   "label": "固体が​とけた​水よう液"
+  },
+  {
+   "tag": "rika.g6.solution.gas",
+   "label": "気体が​とけた​水よう液"
+  },
+  {
+   "tag": "rika.g6.solution.litmus",
+   "label": "リトマス紙と​性質"
+  },
+  {
+   "tag": "rika.g6.solution.metal",
+   "label": "金属を​とかす​はたらき"
+  },
+  {
+   "tag": "rika.g6.solution.change",
+   "label": "とけた​金属の​変化"
+  },
+  {
+   "tag": "rika.g6.solution.safe",
+   "label": "安全な​あつかい"
+  },
+  {
+   "tag": "rika.g6.solution.identify",
+   "label": "水よう液の​見分け方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.solution.solid",
+   "prompt": "水よう液を​少し​とって​熱し、水を​じょう発させました。白い​固体が​残ったのは​どれですか。",
+   "hints": [],
+   "explain": "食塩水は​固体（食塩）が​とけて​いるので、水を​じょう発させると​白い​固体が​残ります。炭酸水・塩酸・アンモニア水は​気体が​とけて​いるので、何も​残りません。",
+   "options": [
+    "食塩水",
+    "炭酸水",
+    "うすい塩酸",
+    "アンモニア水"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q01",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "shuffle": true,
+   "no": "り6-266"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g6.solution.gas",
+   "prompt": "固体が​とけて​いる​水よう液と、気体が​とけて​いる​水よう液に​分けよう。",
+   "hints": [],
+   "explain": "食塩水・重そう水・石灰水は​固体が​とけた​水よう液、炭酸水（二酸化炭素）・塩酸（塩化水素）・アンモニア水（アンモニア）は​気体が​とけた​水よう液です。",
+   "groups": [
+    "固体が​とけて​いる",
+    "気体が​とけて​いる"
+   ],
+   "items": [
+    {
+     "label": "食塩水",
+     "group": 0
+    },
+    {
+     "label": "重そう水",
+     "group": 0
+    },
+    {
+     "label": "石灰水",
+     "group": 0
+    },
+    {
+     "label": "炭酸水",
+     "group": 1
+    },
+    {
+     "label": "うすい塩酸",
+     "group": 1
+    },
+    {
+     "label": "アンモニア水",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.solution.q02",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "no": "り6-267"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.solution.gas",
+   "prompt": "炭酸水に​とけて​いる​気体は​何ですか。",
+   "hints": [],
+   "explain": "炭酸水には​二酸化炭素が​とけて​います。炭酸水から​出て​くる​あわを​石灰水に​通すと、白く​にごります。",
+   "options": [
+    "二酸化炭素",
+    "酸素",
+    "ちっ素",
+    "アンモニア"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q03",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "shuffle": true,
+   "no": "り6-268"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.solution.gas",
+   "prompt": "炭酸水から​出て​くる​あわを​集めて​石灰水に​入れて​ふると、どう​なりますか。",
+   "hints": [],
+   "explain": "あわは​二酸化炭素なので、石灰水が​白く​にごります。",
+   "options": [
+    "白くにごる",
+    "変化しない",
+    "黄色くなる",
+    "赤くなる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q04",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "shuffle": true,
+   "no": "り6-269"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.solution.gas",
+   "prompt": "水には、気体が​とける​ことも​ある。",
+   "hints": [],
+   "explain": "炭酸水（二酸化炭素）や​アンモニア水（アンモニア）の​ように、水には​気体も​とけます。",
+   "answer": true,
+   "id": "rika.g6.solution.q05",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "no": "り6-270"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.solution.solid",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "じょう発させても​何も​残らないのは、気体が​とけて​いるからです。気体は、水が​じょう発する​ときに​空気中に​出て​いきます。",
+   "blanks": [
+    {
+     "answer": "気体",
+     "options": [
+      "気体",
+      "固体",
+      "液体"
+     ]
+    }
+   ],
+   "id": "rika.g6.solution.q06",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "text": "アンモニア水や​塩酸、炭酸水は、じょう発させても​何も​残らないので、[[0]]がとけて​いる​水よう液で​ある。",
+   "no": "り6-271"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.solution.gas",
+   "prompt": "においが​する​水よう液は​どれですか。",
+   "hints": [],
+   "explain": "アンモニア水や​塩酸は、つんと​した​においが​します。においは、手で​あおいで​かぎます。",
+   "options": [
+    "アンモニア水",
+    "食塩水",
+    "重そう水",
+    "石灰水"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q07",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "shuffle": true,
+   "no": "り6-272"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "図のア〜ウは、3つの​水よう液で​調べた​青色と​赤色の​リトマス紙の​色の​変化です。酸性の​水よう液は​どれですか。",
+   "hints": [
+    "酸性の​水よう液では、何色の​リトマス紙が​何色に​変わったかな。"
+   ],
+   "explain": "アは​青色の​リトマス紙が​赤く​変わって​いるので、酸性です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_solution.webp",
+     "alt": "3つの​水よう液で​調べた​リトマス紙の​色の​変化"
+    }
+   ],
+   "id": "rika.g6.solution.q08",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "no": "り6-273"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "図のウの​水よう液の​性質は​どれですか。",
+   "hints": [],
+   "explain": "ウは​赤色の​リトマス紙が​青く​変わって​いるので、アルカリ性です。",
+   "options": [
+    "アルカリ性",
+    "酸性",
+    "中性"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_solution.webp",
+     "alt": "3つの​水よう液で​調べた​リトマス紙の​色の​変化"
+    }
+   ],
+   "id": "rika.g6.solution.q09",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "no": "り6-274"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "図のイの​ように、どちらの​色の​リトマス紙も​変わらない​水よう液は​どれですか。",
+   "hints": [],
+   "explain": "どちらの​色も​変わらないのは​中性の​水よう液です。食塩水は​中性です。",
+   "options": [
+    "食塩水",
+    "うすい塩酸",
+    "アンモニア水",
+    "炭酸水"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_solution.webp",
+     "alt": "3つの​水よう液で​調べた​リトマス紙の​色の​変化"
+    }
+   ],
+   "id": "rika.g6.solution.q10",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "shuffle": true,
+   "no": "り6-275"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "水よう液を、性質で​分けよう。",
+   "hints": [],
+   "explain": "塩酸・炭酸水は​酸性、食塩水・さとう水は​中性、アンモニア水・石灰水・重そう水は​アルカリ性です。",
+   "groups": [
+    "酸性",
+    "中性",
+    "アルカリ性"
+   ],
+   "items": [
+    {
+     "label": "うすい塩酸",
+     "group": 0
+    },
+    {
+     "label": "炭酸水",
+     "group": 0
+    },
+    {
+     "label": "食塩水",
+     "group": 1
+    },
+    {
+     "label": "さとう水",
+     "group": 1
+    },
+    {
+     "label": "アンモニア水",
+     "group": 2
+    },
+    {
+     "label": "石灰水",
+     "group": 2
+    },
+    {
+     "label": "重そう水",
+     "group": 2
+    }
+   ],
+   "id": "rika.g6.solution.q11",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "no": "り6-276"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "青→赤は​酸性、赤→青は​アルカリ性、どちらも​変わらないのは​中性です。",
+   "blanks": [
+    {
+     "answer": "酸性",
+     "options": [
+      "酸性",
+      "アルカリ性",
+      "中性"
+     ]
+    },
+    {
+     "answer": "アルカリ性",
+     "options": [
+      "アルカリ性",
+      "酸性",
+      "中性"
+     ]
+    }
+   ],
+   "id": "rika.g6.solution.q12",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "text": "青色の​リトマス紙が​赤く​変わるのは[[0]]、赤色の​リトマス紙が​青く​変わるのは[[1]]の水よう液で​ある。",
+   "no": "り6-277"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "リトマス紙を​手で​持たずに、ピンセットで​持つのは​なぜですか。",
+   "hints": [],
+   "explain": "手に​ついて​いる​あせなどで、リトマス紙の​色が​変わる​ことが​あるので、ピンセットで​持ちます。",
+   "options": [
+    "手の​あせなどで、色が​変わる​ことが​あるから",
+    "リトマス紙が、とても​あついから",
+    "リトマス紙が、とても​かたいから",
+    "リトマス紙は、手に​くっつくから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q13",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "shuffle": true,
+   "no": "り6-278"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "1つの​水よう液を​調べた​あと、次の​水よう液を​調べる​前に​ガラスぼうを​どう​しますか。",
+   "hints": [],
+   "explain": "前の​水よう液が​まざらない​ように、ガラスぼうは​1回ごとに​水で​洗ってから​使います。",
+   "options": [
+    "水で​洗ってから​使う",
+    "その​まま​使う",
+    "火で​あぶってから​使う",
+    "新しい​リトマス紙で​ふく"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q14",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "shuffle": true,
+   "no": "り6-279"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "うすい​塩酸に​アルミニウムを​入れると、どう​なりますか。",
+   "hints": [],
+   "explain": "うすい​塩酸に​アルミニウムを​入れると、あわ（気体）を​出しながら​とけて​いきます。",
+   "options": [
+    "あわを​出して​とける",
+    "何も​変化しない",
+    "赤く​なって​固まる",
+    "アルミニウムが​大きく​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q15",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "no": "り6-280"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "うすい​塩酸に​鉄を​入れると、あわを​出して​とける。",
+   "hints": [],
+   "explain": "うすい​塩酸は、鉄や​アルミニウムなどの​金属を​とかします。",
+   "answer": true,
+   "id": "rika.g6.solution.q16",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "no": "り6-281"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.change",
+   "prompt": "アルミニウムが​とけた​塩酸の​液を​じょう発させると、何が​残りますか。",
+   "hints": [],
+   "explain": "じょう発させると​白い​固体が​残ります。この​固体は​アルミニウムとは​ちがう​物です。",
+   "options": [
+    "白い固体",
+    "アルミニウムと​同じ​銀色の物",
+    "何も​残らない",
+    "黒いこな"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q17",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "no": "り6-282"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.change",
+   "prompt": "アルミニウムが​とけた​塩酸の​液から​出て​きた​白い​固体を、うすい​塩酸に​入れました。どう​なりますか。",
+   "hints": [
+    "もとの​アルミニウムと​同じ​ように​なるかな。"
+   ],
+   "explain": "白い​固体は、あわを​出さずに​とけます。あわを​出して​とけた​もとの​アルミニウムとは​ちがう​物だと​分かります。",
+   "options": [
+    "あわを​出さずに​とける",
+    "あわを​出して​とける",
+    "とけないで​残る",
+    "赤くなる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q18",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "no": "り6-283"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.solution.change",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "水よう液には、金属を​別の​物に​変える​性質を​もつ​ものが​あります。取り出した​物は、もとの​金属とは​ちがう​物です。",
+   "blanks": [
+    {
+     "answer": "別の物に変える",
+     "options": [
+      "別の物に変える",
+      "大きくする",
+      "かたくする"
+     ]
+    },
+    {
+     "answer": "ちがう",
+     "options": [
+      "ちがう",
+      "同じ",
+      "重い"
+     ]
+    }
+   ],
+   "id": "rika.g6.solution.q19",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "text": "水よう液には、金属を[[0]]性質を​もつ​ものが​ある。金属が​とけた​液から​取り出した​物は、もとの​金属とは[[1]]物に​なって​いる。",
+   "no": "り6-284"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "食塩水に​アルミニウムを​入れると、あわを​出して​とける。",
+   "hints": [],
+   "explain": "食塩水に​アルミニウムを​入れても、あわは​出ず、とけません。",
+   "answer": false,
+   "id": "rika.g6.solution.q20",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "no": "り6-285"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g6.solution.safe",
+   "prompt": "薬品や​水よう液の​あつかい方で、正しい​ものを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "保護めがねを​つけ、皮ふや​目、口に​入らない​ように​し、むやみに​まぜません。使った​液は、先生の​指示に​したがって​決められた​入れ物に​集めます。",
+   "options": [
+    "保護めがねを​つける",
+    "皮ふに​ついたり、目や​口に​入ったり​しない​ように​する",
+    "むやみに​まぜ合わせない",
+    "使った​液は、その​まま流し場に​すてる"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.solution.q21",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-286"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.solution.safe",
+   "prompt": "水よう液の​においを​調べる​ときは、どう​しますか。",
+   "hints": [],
+   "explain": "鼻を​近づけて​直接​かがず、手で​あおいで​においを​かぎます。",
+   "options": [
+    "手で​あおいで​かぐ",
+    "鼻を​近づけて、思いきり​すいこむ",
+    "口に​少しだけ​入れて​調べる",
+    "においは​調べては​いけない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q22",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "shuffle": true,
+   "no": "り6-287"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.solution.safe",
+   "prompt": "水よう液が​手に​ついた​ときは、すぐに​多くの​水で​洗い流す。",
+   "hints": [],
+   "explain": "水よう液が​手に​ついたら、すぐに​多くの​水で​洗い流し、先生に​知らせます。",
+   "answer": true,
+   "id": "rika.g6.solution.q23",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "no": "り6-288"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.solution.identify",
+   "prompt": "見た​目が​同じ「炭酸水」と「食塩水」を​見分ける​方法と​して、よい​ものは​どれですか。",
+   "hints": [],
+   "explain": "じょう発させると、食塩水は​白い​固体が​残り、炭酸水は​何も​残りません。リトマス紙で​調べても​見分けられます（炭酸水は​酸性、食塩水は​中性）。",
+   "options": [
+    "少し​じょう発させて、何か​残るか​調べる",
+    "どちらも、とう明か​どうかを​見る",
+    "色が、ついて​いるか​どうかを​見る",
+    "同じ​量を、手で​ふれて​くらべる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q24",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "shuffle": true,
+   "no": "り6-289"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "石灰水は、何性の​水よう液ですか。",
+   "hints": [],
+   "explain": "石灰水は、赤色の​リトマス紙を​青く​変えるので、アルカリ性です。",
+   "options": [
+    "アルカリ性",
+    "酸性",
+    "中性"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q25",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "shuffle": true,
+   "no": "り6-290"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.solution.solid",
+   "prompt": "水よう液を​熱して​じょう発させる​ときは、顔を​近づけ​すぎない​ように​する。",
+   "hints": [],
+   "explain": "液が​はねたり、気体が​出たり​する​ことが​あるので、顔を​近づけ​すぎない​ように​し、保護めがねを​つけます。",
+   "answer": true,
+   "id": "rika.g6.solution.q26",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u1#solute",
+   "no": "り6-291"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "うすい​塩酸に​入れても、とけない​物は​どれですか。",
+   "hints": [],
+   "explain": "うすい​塩酸は​鉄や​アルミニウムなどの​金属を​とかしますが、ガラスは​とかしません。だから、ガラスの​器具を​使って​実験します。",
+   "options": [
+    "ガラス",
+    "鉄",
+    "アルミニウム"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.q27",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "no": "り6-292"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.solution.identify",
+   "prompt": "5つの​水よう液（食塩水・うすい​塩酸・アンモニア水・重そう水・炭酸水）が​あります。リトマス紙で​赤色が​青く​変わり、じょう発させると​白い​固体が​残ったのは​どれですか。",
+   "hints": [
+    "アルカリ性で、固体が​とけて​いる​水よう液だよ。"
+   ],
+   "explain": "赤→青なので​アルカリ性（アンモニア水か​重そう水）、白い​固体が​残ったので​固体が​とけて​いる​重そう水です。",
+   "options": [
+    "重そう水",
+    "アンモニア水",
+    "食塩水",
+    "うすい塩酸"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "shuffle": true,
+   "no": "り6-293"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.solution.identify",
+   "prompt": "うすい​塩酸と​炭酸水は、どちらも​酸性で、じょう発させても​何も​残りません。この​2つを​見分ける​方法と​して、よい​ものは​どれですか。",
+   "hints": [],
+   "explain": "うすい​塩酸は​アルミニウムを​あわを​出してとか​しますが、炭酸水は​とかしません。（ふって​出た​あわを​石灰水に​通す​方法でも​見分けられます。）",
+   "options": [
+    "アルミニウムを​入れて、とけるか​調べる",
+    "リトマス紙で、色の​変化を​調べる",
+    "少し​とって、じょう発させる",
+    "液の​色やに​ごりを、見て​くらべる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.solution.u4#safe",
+   "shuffle": true,
+   "no": "り6-294"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.solution.change",
+   "prompt": "アルミニウムが​とけた​液から​取り出した​固体が、もとの​アルミニウムと​ちがう​物だと​言える​理由と​して、正しいのは​どれですか。",
+   "hints": [],
+   "explain": "もとの​アルミニウムは​銀色で、塩酸に​あわを​出して​とけますが、取り出した​固体は​白く、あわを​出さずに​とけます。性質が​ちがうので​別の​物と​言えます。",
+   "options": [
+    "色や、塩酸に​入れた​ときの​とけ方が​ちがうから",
+    "取り出した​固体の​方が、重さが​軽いから",
+    "取り出すのに、時間が​かかったから",
+    "同じ​塩酸を​使ったから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "no": "り6-295"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "雨水を​調べると、少し​酸性を​示す​ことが​あります。考えられる​理由は​どれですか。",
+   "hints": [],
+   "explain": "空気中の​二酸化炭素などが​雨水に​とけると、炭酸水の​ように、少し​酸性に​なります。",
+   "options": [
+    "空気中の​二酸化炭素などが、雨水に​とけるから",
+    "雨水に、食塩が​たくさん​とけて​いるから",
+    "雨水に、アルミニウムが​とけて​いるから",
+    "雨水は、空の​上で​こおって​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.solution.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "shuffle": true,
+   "no": "り6-296"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g6.solution.litmus",
+   "prompt": "むらさきキャベツの​液を​使っても、水よう液の​性質を​調べる​ことが​できる。",
+   "hints": [],
+   "explain": "むらさきキャベツの​液は、酸性では​赤っぽく、アルカリ性では​緑や​黄色っぽく、色が​変わるので、性質を​調べる​ことが​できます。",
+   "answer": true,
+   "id": "rika.g6.solution.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.solution.u2#litmus",
+   "no": "り6-297"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-266",
+   "id": "rika.g6.solution.q01",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-267",
+   "id": "rika.g6.solution.q02",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-268",
+   "id": "rika.g6.solution.q03",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-269",
+   "id": "rika.g6.solution.q04",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-270",
+   "id": "rika.g6.solution.q05",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-271",
+   "id": "rika.g6.solution.q06",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-272",
+   "id": "rika.g6.solution.q07",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-273",
+   "id": "rika.g6.solution.q08",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-274",
+   "id": "rika.g6.solution.q09",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-275",
+   "id": "rika.g6.solution.q10",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-276",
+   "id": "rika.g6.solution.q11",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-277",
+   "id": "rika.g6.solution.q12",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-278",
+   "id": "rika.g6.solution.q13",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-279",
+   "id": "rika.g6.solution.q14",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-280",
+   "id": "rika.g6.solution.q15",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-281",
+   "id": "rika.g6.solution.q16",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-282",
+   "id": "rika.g6.solution.q17",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-283",
+   "id": "rika.g6.solution.q18",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-284",
+   "id": "rika.g6.solution.q19",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-285",
+   "id": "rika.g6.solution.q20",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-286",
+   "id": "rika.g6.solution.q21",
+   "world": "じっけんじょ／安全なあつかいと見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-287",
+   "id": "rika.g6.solution.q22",
+   "world": "じっけんじょ／安全なあつかいと見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-288",
+   "id": "rika.g6.solution.q23",
+   "world": "じっけんじょ／安全なあつかいと見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-289",
+   "id": "rika.g6.solution.q24",
+   "world": "じっけんじょ／安全なあつかいと見分け方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-290",
+   "id": "rika.g6.solution.q25",
+   "world": "じっけんじょ／酸性・中性・アルカリ性",
+   "level": "basic"
+  },
+  {
+   "no": "り6-291",
+   "id": "rika.g6.solution.q26",
+   "world": "じっけんじょ／とけている物",
+   "level": "basic"
+  },
+  {
+   "no": "り6-292",
+   "id": "rika.g6.solution.q27",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-293",
+   "id": "rika.g6.solution.a1",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-294",
+   "id": "rika.g6.solution.a2",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-295",
+   "id": "rika.g6.solution.a3",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-296",
+   "id": "rika.g6.solution.a4",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-297",
+   "id": "rika.g6.solution.a5",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

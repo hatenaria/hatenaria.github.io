@@ -1,0 +1,918 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.moon",
+ "grade": 6,
+ "unit": "月の形と太陽",
+ "area": "oka",
+ "units": [
+  {
+   "id": "rika.g6.B.moon.u1",
+   "key": "u1",
+   "name": "月と​太陽の​ようす"
+  },
+  {
+   "id": "rika.g6.B.moon.u2",
+   "key": "u2",
+   "name": "月の​形と​位置"
+  },
+  {
+   "id": "rika.g6.B.moon.u3",
+   "key": "u3",
+   "name": "形が​変わる​わけ"
+  },
+  {
+   "id": "rika.g6.B.moon.u4",
+   "key": "u4",
+   "name": "モデル実験と​観察"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.moon.feature",
+   "label": "月と​太陽の​特ちょう"
+  },
+  {
+   "tag": "rika.g6.moon.light",
+   "label": "月が​光って​見える​わけ"
+  },
+  {
+   "tag": "rika.g6.moon.phase",
+   "label": "月の​形の​変わり方"
+  },
+  {
+   "tag": "rika.g6.moon.position",
+   "label": "日ぼつ​直後の​月の​位置"
+  },
+  {
+   "tag": "rika.g6.moon.reason",
+   "label": "太陽と​月の​位置関係"
+  },
+  {
+   "tag": "rika.g6.moon.model",
+   "label": "ボールと​ライトの​モデル"
+  },
+  {
+   "tag": "rika.g6.moon.observe",
+   "label": "観察の​しかた"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.moon.feature",
+   "prompt": "自分で​強い​光を​出して​いるのは、月と​太陽の​どちらですか。",
+   "hints": [],
+   "explain": "太陽は​自ら​強い​光を​出して​います。月は​自分では​光を​出さず、太陽の​光を​受けて​光って​見えます。",
+   "options": [
+    "太陽",
+    "月",
+    "両方",
+    "どちらでも​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "shuffle": true,
+   "no": "り6-235"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.moon.light",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "月は、太陽の​光を​受けて、その​光が​当たって​いる​部分が​明るく​見えます。",
+   "blanks": [
+    {
+     "answer": "太陽",
+     "options": [
+      "太陽",
+      "地球",
+      "星"
+     ]
+    }
+   ],
+   "id": "rika.g6.moon.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "text": "月は、自分では​光を​出さず、[[0]]の光を​受けて、光って​見える。",
+   "no": "り6-236"
+  },
+  {
+   "kind": "group",
+   "set": "u1",
+   "tag": "rika.g6.moon.feature",
+   "prompt": "月だけ、太陽だけ、両方に​あてはまる​ことに​分けよう。",
+   "hints": [],
+   "explain": "自ら光を​出すのは​太陽だけ、形が​変わって​見えるのと​クレーターが​あるのは​月だけです。東から​西へ​動いて​見える​こと、球形で​ある​ことは​どちらにも​あてはまります。",
+   "groups": [
+    "月だけ",
+    "太陽だけ",
+    "両方"
+   ],
+   "items": [
+    {
+     "label": "自ら​強い​光を​出して​いる",
+     "group": 1
+    },
+    {
+     "label": "日に​よって​形が​変わって​見える",
+     "group": 0
+    },
+    {
+     "label": "表面に​クレーターと​呼ばれる​くぼみが​ある",
+     "group": 0
+    },
+    {
+     "label": "東の​方から​出て、南の​空を​通り、西の​方へ​しずむ",
+     "group": 2
+    },
+    {
+     "label": "丸い​形（球形）を​して​いる",
+     "group": 2
+    }
+   ],
+   "id": "rika.g6.moon.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "no": "り6-237"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.moon.feature",
+   "prompt": "月の​表面に​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "月の​表面は​岩や​砂で​おおわれ、クレーターと​呼ばれる​丸い​くぼみが​たくさん​あります。空気や​水は​ほとんど​ありません。",
+   "options": [
+    "岩や​砂で​おおわれ、クレーターが​ある",
+    "海と​同じ​ように、水で​おおわれて​いる",
+    "空気が​たくさん​あり、雲も​できる",
+    "植物の​森が、広がって​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "shuffle": true,
+   "no": "り6-238"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.moon.feature",
+   "prompt": "月も​太陽も、東の​方から​出て、南の​空を​通り、西の​方へ​しずむ​ように​見える。",
+   "hints": [],
+   "explain": "地球が​回って​いるので、月も​太陽も、東から​出て​南の​空を​通り、西へ​しずむ​ように​見えます。",
+   "answer": true,
+   "id": "rika.g6.moon.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "no": "り6-239"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.moon.light",
+   "prompt": "月の​光って​見える​側には、何が​ありますか。",
+   "hints": [],
+   "explain": "月は​太陽の​光を​受けて​光るので、月の​光って​見える​側に​太陽が​あります。",
+   "options": [
+    "太陽",
+    "地球",
+    "北極星",
+    "何もない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "shuffle": true,
+   "no": "り6-240"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "図のア〜ウは、ある​日の​日ぼつ​直後に​見えた​月です。満月は​どれですか。",
+   "hints": [],
+   "explain": "ウは​全体が​明るく​見える​満月です。日ぼつ​直後の​満月は、東の​空の​低い​所に​見えます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "alt": "日ぼつ​直後に​見える​3つの月"
+    }
+   ],
+   "id": "rika.g6.moon.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "no": "り6-241"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.moon.position",
+   "prompt": "図のアの​ような​三日​月が、日ぼつ​直後に​見えるのは​どの​方位の​空ですか。",
+   "hints": [
+    "三日月の​光って​いる​側は、太陽が​しずんだ​方を​向いて​いるね。"
+   ],
+   "explain": "日ぼつ​直後の​三日​月は、太陽が​しずんだ​西の​空の​低い​所に​見えます。光って​いる​側が​太陽の​方を​向いて​います。",
+   "options": [
+    "西",
+    "東",
+    "南",
+    "北"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "alt": "日ぼつ​直後に​見える​3つの月"
+    }
+   ],
+   "id": "rika.g6.moon.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-242"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "図のイの​月は、右半分が​光って​います。日ぼつ​直後に、どの​方位の​空に​見えますか。",
+   "hints": [],
+   "explain": "右半分が​光る​半月（上げんの​月）は、日ぼつ​直後には​南の​空に​見えます。",
+   "options": [
+    "南",
+    "東",
+    "西",
+    "北"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "alt": "日ぼつ​直後に​見える​3つの月"
+    }
+   ],
+   "id": "rika.g6.moon.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-243"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "日ぼつ​直後に​見える​月の​形は、日が​たつに​つれて​どう​変わりますか。図のア〜ウを、見える​順に​ならべよう。",
+   "hints": [],
+   "explain": "三日月（ア）→右半分が​光る​半月（イ）→満月（ウ）の​順に、光って​見える​部分が​少しずつ​ふえて​いきます。",
+   "items": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "alt": "日ぼつ​直後に​見える​3つの月"
+    }
+   ],
+   "id": "rika.g6.moon.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "no": "り6-244"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.moon.position",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "日ぼつ​直後に​見える​月は、日ごとに​西から​東の​方へ​位置が​変わり、光って​見える​部分が​ふえて​満月に​近づいて​いきます。",
+   "blanks": [
+    {
+     "answer": "東",
+     "options": [
+      "東",
+      "西",
+      "北"
+     ]
+    },
+    {
+     "answer": "ふえて",
+     "options": [
+      "ふえて",
+      "へって",
+      "変わらずに"
+     ]
+    }
+   ],
+   "id": "rika.g6.moon.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "text": "日ぼつ​直後に​見える​月は、日が​たつに​つれて、見える​位置が[[0]]の方へ​動き、光って​見える​部分が[[1]]いく。",
+   "no": "り6-245"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "月が​見えなく​なる（太陽と​同じ​方向に​ある）​ときの​月を​何と​いいますか。",
+   "hints": [],
+   "explain": "月が​太陽と​同じ​方向に​あって、地球から​光って​見える​部分が​ない​ときの​月を​新月と​いいます。",
+   "options": [
+    "新月",
+    "満月",
+    "三日月",
+    "半月"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-246"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "新月から​次の​新月まで、およそ​何日​かかりますか。",
+   "hints": [],
+   "explain": "月の​形は、およそ​1か月（約30日）で、新月→三日月→半月→満月→半月→新月と​くり返します。",
+   "options": [
+    "およそ​30日",
+    "およそ7日",
+    "およそ​15日",
+    "およそ​365日"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-247"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "月の​形が​日に​よって​変わって​見えるのは​なぜですか。",
+   "hints": [],
+   "explain": "太陽と​月の​位置関係が​少しずつ​変わるので、地球から​見た、太陽の​光が​当たって​明るく​見える​部分が​変わり、形が​変わって​見えます。",
+   "options": [
+    "太陽と​月の​位置関係が​変わり、光が​当たって​見える​部分が​変わるから",
+    "月が、自分で​出す​光の​強さを​変えるから",
+    "月が、日に​よって​大きく​なったり​小さく​なったり​するから",
+    "地球の​かげに、毎日月が​かくれるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "shuffle": true,
+   "no": "り6-248"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "太陽と​月の​位置関係が​変わり、太陽の​光が​当たって​明るく​見える​部分が​変わる​ため、月の​形が​変わって​見えます。",
+   "blanks": [
+    {
+     "answer": "太陽",
+     "options": [
+      "太陽",
+      "星",
+      "雲"
+     ]
+    },
+    {
+     "answer": "太陽の光",
+     "options": [
+      "太陽の光",
+      "地球の光",
+      "星の光"
+     ]
+    }
+   ],
+   "id": "rika.g6.moon.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "text": "月の​形が​日に​よって​変わって​見えるのは、[[0]]と月の​位置関係が​毎日​少しずつ​変わって​いき、[[1]]が当たって​明るく​見える​部分が​変わるからで​ある。",
+   "no": "り6-249"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "月の​形が​変わって​見えるのは、月​その​ものの​形が​変わって​いるからで​ある。",
+   "hints": [],
+   "explain": "月その​ものは​いつも​丸い​球形です。太陽の​光が​当たって​明るく​見える​部分が​変わるので、形が​変わって​見えます。",
+   "answer": false,
+   "id": "rika.g6.moon.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "no": "り6-250"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "満月の​とき、太陽・地球・月は​どの​ように​ならんで​いますか。",
+   "hints": [],
+   "explain": "満月の​ときは、地球から​見て​月が​太陽と​反対側に​あり、太陽・地球・月の​順に​ほぼ​一直線に​ならびます。だから​日ぼつ​直後に​東の​空に​見えます。",
+   "options": [
+    "太陽・地球・月の​順に、ほぼ​一直線",
+    "太陽・月・地球の​順に、ほぼ​一直線",
+    "3つが、三角形の​形に​ならぶ",
+    "3つの​位置には、決まりが​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "shuffle": true,
+   "no": "り6-251"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "新月の​とき、月は​地球から​見て​どの​方向に​ありますか。",
+   "hints": [],
+   "explain": "新月の​とき、月は​太陽と​同じ​方向に​あり、地球からは​光が​当たって​いない​側が​見えるので、月は​見えません。",
+   "options": [
+    "太陽と​同じ​方向",
+    "太陽と​反対の​方向",
+    "太陽と​直角の​方向",
+    "北極星と​同じ​方向"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "shuffle": true,
+   "no": "り6-252"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.moon.model",
+   "prompt": "ボールを​月、ライトを​太陽に​見立てて​月の​見え方を​調べる​実験で、自分（観察する​人）は​何の​役ですか。",
+   "hints": [],
+   "explain": "ボールを​月、ライトを​太陽に​見立てると、まん中で​見る​人は​地球から​月を​見て​いる​役に​なります。",
+   "options": [
+    "地球",
+    "月",
+    "太陽",
+    "星"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "shuffle": true,
+   "no": "り6-253"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.moon.model",
+   "prompt": "モデル実験で、ライトと​反対側に​ボールを​持って​きて​見ると、ボールは​どの​ように​見えますか。",
+   "hints": [
+    "満月の​ときの​位置関係を​思い出そう。"
+   ],
+   "explain": "ライト（太陽）と​反対側に​ボール（月）が​あると、光が​当たって​いる​面が​全部​見えるので、満月の​ように​全体が​明るく​見えます。",
+   "options": [
+    "全体が​明るく​見える",
+    "全体が​暗く​見える",
+    "右半分だけ​明るく​見える",
+    "左はしだけ​細く​明るく​見える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "shuffle": true,
+   "no": "り6-254"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.moon.model",
+   "prompt": "モデル実験で、ボールを​ライトと​ほぼ​同じ​方向に​持って​きて​見ると、ボールは​どの​ように​見えますか。",
+   "hints": [],
+   "explain": "ライトと​同じ​方向に​ボールが​あると、光が​当たって​いない​側を​見る​ことに​なるので、新月の​ように​ほとんど​見えません。",
+   "options": [
+    "ほとんど​暗く​見える",
+    "全体が​明るく​見える",
+    "右半分だけ​明るく​見える",
+    "下半分だけ​明るく​見える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "shuffle": true,
+   "no": "り6-255"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.moon.observe",
+   "prompt": "月の​位置を​観察する​とき、高さ（角度）を​調べるのに、にぎりこぶしを​使う​ことが​あります。うでを​のばした​にぎりこぶし1つ​分は、およそ​何度ですか。",
+   "hints": [],
+   "explain": "うでを​のばした​ときの​にぎりこぶし1つ​分は、およそ​10度です。",
+   "options": [
+    "およそ​10度",
+    "およそ1度",
+    "およそ​45度",
+    "およそ​90度"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "shuffle": true,
+   "no": "り6-256"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.moon.observe",
+   "prompt": "月の​位置を​何日か​続けて​観察する​ときは、毎回、同じ​場所で、同じ​時こくに​観察する。",
+   "hints": [],
+   "explain": "位置の​変わり方を​くらべるので、観察する​場所や​時こくを​そろえます。",
+   "answer": true,
+   "id": "rika.g6.moon.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "no": "り6-257"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.moon.observe",
+   "prompt": "太陽を​観察する​ときに、しては​いけない​ことは​どれですか。",
+   "hints": [],
+   "explain": "太陽を​直接​見たり、望遠鏡や​虫めがねで​見たり​すると、目を​いためて​しまいます。必ず​しゃ光板を​使います。",
+   "options": [
+    "目で​直接​見たり、望遠鏡で​見たり​する",
+    "しゃ光板を​使って​見る",
+    "太陽の​位置を​方位じしんで​調べる",
+    "かげの​向きを​記録する"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u4#model",
+   "shuffle": true,
+   "no": "り6-258"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.moon.feature",
+   "prompt": "月の​大きさ（直径）は、太陽と​くらべて​どうですか。",
+   "hints": [],
+   "explain": "月の​直径は、太陽の​およそ​400分の​1です。太陽は​とても​遠くに​あるので、空では​月と​同じくらいの​大きさに​見えます。",
+   "options": [
+    "太陽より​ずっと​小さい",
+    "太陽より​ずっと​大きい",
+    "太陽と​ほぼ​同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u1#feature",
+   "shuffle": true,
+   "no": "り6-259"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.moon.position",
+   "prompt": "日ぼつ​直後に​見える​月の​位置は、日が​たつに​つれて、西の​方から​東の​方へ​変わって​いく。",
+   "hints": [],
+   "explain": "日ぼつ​直後の​月は、三日月の​ころは​西の​空、半月の​ころは​南の​空、満月の​ころは​東の​空と、日ごとに​東の​方へ​位置が​変わります。",
+   "answer": true,
+   "id": "rika.g6.moon.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "no": "り6-260"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "日ぼつ​直後に、南の​空に​右半分が​光る​半月が​見えました。この​とき、太陽は​どの​方位に​ありますか。",
+   "hints": [
+    "月の​光って​いる​側に​太陽が​あるよ。"
+   ],
+   "explain": "日ぼつ​直後なので、太陽は​西の​地平線の​すぐ​下に​あります。だから、南の​空の​月は​西側（右側）が​光って​見えます。",
+   "options": [
+    "西（地平線の​すぐ下）",
+    "東（地平線の​すぐ下）",
+    "南（月の​すぐ上）",
+    "北（空の​高い所）"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "shuffle": true,
+   "no": "り6-261"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.moon.position",
+   "prompt": "満月は、真夜中ごろ、どの​方位の​空に​見えますか。",
+   "hints": [],
+   "explain": "満月は​日ぼつの​ころ東から​出て、真夜中ごろ南の​空の​高い​所に​見え、明け方に​西へ​しずみます。",
+   "options": [
+    "南の​空の​高い所",
+    "東の​空の​低い所",
+    "西の​空の​低い所",
+    "北の​空の​高い所"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-262"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.moon.phase",
+   "prompt": "日の​出前の​東の​空に、細い​月が​見えました。光って​いるのは​どちら​側ですか。",
+   "hints": [],
+   "explain": "日の​出前は、太陽が​東の​地平線の​すぐ​下に​あるので、月は​太陽の​ある​東側（左下）が​光って​見えます。",
+   "options": [
+    "左側（東側）の​下の方",
+    "右側（西側）の​下の方",
+    "全体",
+    "光って​見えない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-263"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.moon.reason",
+   "prompt": "日ぼつ​直後の​三日​月が、西の​空の​低い​所に​見えるのは​なぜですか。",
+   "hints": [],
+   "explain": "三日月の​とき、月は​地球から​見て​太陽に​近い​方向に​あるので、日ぼつ​直後に、太陽の​しずんだ​西の​空の​低い​所に​見えます。",
+   "options": [
+    "月が、しずんだ​太陽に​近い​方向に​あるから",
+    "月が、太陽と​反対の​方向に​あるから",
+    "月は、いつも​西の​空にしか​出ないから",
+    "三日​月は、とても​重いから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.moon.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.moon.u3#reason",
+   "shuffle": true,
+   "no": "り6-264"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.moon.position",
+   "prompt": "図のイの​月が​見えた​日から、およそ​1週間後の​日ぼつ​直後には、どんな​月が、どの​方位に​見えると​考えられますか。",
+   "hints": [],
+   "explain": "イの​半月（上げんの​月）から​およそ​1週間で、満月に​なります。日ぼつ​直後の​満月は​東の​空に​見えます。",
+   "options": [
+    "満月が​東の​空に",
+    "三日​月が​西の​空に",
+    "半月が​南の​空に",
+    "月は​見えない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "alt": "日ぼつ​直後に​見える​3つの月"
+    }
+   ],
+   "id": "rika.g6.moon.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.moon.u2#phase",
+   "shuffle": true,
+   "no": "り6-265"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-235",
+   "id": "rika.g6.moon.q01",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-236",
+   "id": "rika.g6.moon.q02",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-237",
+   "id": "rika.g6.moon.q03",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-238",
+   "id": "rika.g6.moon.q04",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-239",
+   "id": "rika.g6.moon.q05",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-240",
+   "id": "rika.g6.moon.q06",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-241",
+   "id": "rika.g6.moon.q07",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-242",
+   "id": "rika.g6.moon.q08",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-243",
+   "id": "rika.g6.moon.q09",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-244",
+   "id": "rika.g6.moon.q10",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-245",
+   "id": "rika.g6.moon.q11",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-246",
+   "id": "rika.g6.moon.q12",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-247",
+   "id": "rika.g6.moon.q13",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-248",
+   "id": "rika.g6.moon.q14",
+   "world": "ほしぞらの おか／形が変わるわけ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-249",
+   "id": "rika.g6.moon.q15",
+   "world": "ほしぞらの おか／形が変わるわけ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-250",
+   "id": "rika.g6.moon.q16",
+   "world": "ほしぞらの おか／形が変わるわけ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-251",
+   "id": "rika.g6.moon.q17",
+   "world": "ほしぞらの おか／形が変わるわけ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-252",
+   "id": "rika.g6.moon.q18",
+   "world": "ほしぞらの おか／形が変わるわけ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-253",
+   "id": "rika.g6.moon.q19",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-254",
+   "id": "rika.g6.moon.q20",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-255",
+   "id": "rika.g6.moon.q21",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-256",
+   "id": "rika.g6.moon.q22",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-257",
+   "id": "rika.g6.moon.q23",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-258",
+   "id": "rika.g6.moon.q24",
+   "world": "ほしぞらの おか／モデル実験と観察",
+   "level": "basic"
+  },
+  {
+   "no": "り6-259",
+   "id": "rika.g6.moon.q25",
+   "world": "ほしぞらの おか／月と太陽のようす",
+   "level": "basic"
+  },
+  {
+   "no": "り6-260",
+   "id": "rika.g6.moon.q26",
+   "world": "ほしぞらの おか／月の形と位置",
+   "level": "basic"
+  },
+  {
+   "no": "り6-261",
+   "id": "rika.g6.moon.a1",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-262",
+   "id": "rika.g6.moon.a2",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-263",
+   "id": "rika.g6.moon.a3",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-264",
+   "id": "rika.g6.moon.a4",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-265",
+   "id": "rika.g6.moon.a5",
+   "world": "ほしぞらの おか／はってん",
+   "level": "adv"
+  }
+ ]
+}

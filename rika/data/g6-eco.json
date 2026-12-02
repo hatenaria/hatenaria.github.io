@@ -1,0 +1,883 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.eco",
+ "grade": 6,
+ "unit": "生き物どうしのかかわり",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g6.B.eco.u1",
+   "key": "u1",
+   "name": "食べ物を​通した​かかわり"
+  },
+  {
+   "id": "rika.g6.B.eco.u2",
+   "key": "u2",
+   "name": "空気を​通した​かかわり"
+  },
+  {
+   "id": "rika.g6.B.eco.u3",
+   "key": "u3",
+   "name": "水を​通した​かかわり"
+  },
+  {
+   "id": "rika.g6.B.eco.u4",
+   "key": "u4",
+   "name": "調べ方と​考え方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.eco.chain",
+   "label": "食べる・食べられるの​関係"
+  },
+  {
+   "tag": "rika.g6.eco.producer",
+   "label": "養分を​つくる​植物"
+  },
+  {
+   "tag": "rika.g6.eco.air",
+   "label": "酸素と​二酸化炭素"
+  },
+  {
+   "tag": "rika.g6.eco.plantair",
+   "label": "植物と空気"
+  },
+  {
+   "tag": "rika.g6.eco.water",
+   "label": "生き物と水"
+  },
+  {
+   "tag": "rika.g6.eco.cycle",
+   "label": "水の​じゅんかん"
+  },
+  {
+   "tag": "rika.g6.eco.method",
+   "label": "実験の​方法と​確かめ方"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "図のア〜オの​生き物を、「食べられる​物」から「食べる​物」の​順に​ならべよう。",
+   "hints": [
+    "はじめは、日光を​受けて​自分で​養分を​つくる​生き物だよ。"
+   ],
+   "explain": "イネ（ア）を​バッタ（イ）が​食べ、バッタを​カエル（ウ）が​食べ、カエルを​ヘビ（エ）が​食べ、ヘビを​タカ（オ）が​食べます。",
+   "items": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ",
+    "オ"
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_food_chain.webp",
+     "alt": "5つの​生き物（植物と​動物）"
+    }
+   ],
+   "id": "rika.g6.eco.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "no": "り6-204"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "図のア〜オの​うち、日光に​当たって、自分で​養分を​つくる​ことが​できるのは​どれですか。",
+   "hints": [],
+   "explain": "アの​イネ（植物）は、日光に​当たって​でんぷんなどの​養分を​自分で​つくります。動物は​自分で​養分を​つくれません。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ",
+    "オ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_food_chain.webp",
+     "alt": "5つの​生き物（植物と​動物）"
+    }
+   ],
+   "id": "rika.g6.eco.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "no": "り6-205"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "生き物どうしの「食べる」「食べられる」と​いう​関係の​つながりを、食物連さと​いいます。",
+   "blanks": [
+    {
+     "answer": "食物連さ",
+     "options": [
+      "食物連さ",
+      "呼吸",
+      "蒸散"
+     ]
+    }
+   ],
+   "id": "rika.g6.eco.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "text": "生き物どうしは、「食べる」「食べられる」と​いう​関係で​つながって​いる。この​ような​つながりを[[0]]という。",
+   "no": "り6-206"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "動物が、植物や​ほかの​動物を​食べるのは​なぜですか。",
+   "hints": [],
+   "explain": "動物は​自分で​養分を​つくる​ことが​できないので、植物や​ほかの​動物を​食べて、その​中の​養分を​とり入れて​います。",
+   "options": [
+    "自分で​養分を​つくる​ことが​できないから",
+    "植物より、体が​大きいから",
+    "日光を、あびる​ことが​できないから",
+    "水を、飲む​ことが​できないから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "shuffle": true,
+   "no": "り6-207"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "食べ物を​たどって​いくと、どの​動物も、もとは​植物を​食べ物に​して​いる​ことに​なる。",
+   "hints": [],
+   "explain": "肉食の​動物も、食べられる​動物を​たどって​いくと、植物に​いきつきます。食べ物の​もとは​植物です。",
+   "answer": true,
+   "id": "rika.g6.eco.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "no": "り6-208"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "池の​中の「メダカ・ミジンコ・小さな​植物（ミカヅキモなど）」の​関係で​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "小さな​植物を​ミジンコが​食べ、ミジンコを​メダカが​食べます。水の​中にも​食物連さが​あります。",
+   "options": [
+    "小さな​植物 → ミジンコ → メダカ の​順に​食べられる",
+    "メダカ → ミジンコ → 小さな​植物 の​順に​食べられる",
+    "ミジンコ → 小さな​植物 → メダカ の​順に​食べられる",
+    "3つの​間には、食べる・食べられるの​関係は​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "shuffle": true,
+   "no": "り6-209"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "人も、食物連さの​中に​いて、植物や​ほかの​動物を​食べて​生きて​いる。",
+   "hints": [],
+   "explain": "人も、米や​野菜などの​植物や、魚や​肉などの​動物を​食べて、養分を​とり入れて​います。",
+   "answer": true,
+   "id": "rika.g6.eco.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "no": "り6-210"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.eco.plantair",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "植物は、日光に​当たると、空気中の​二酸化炭素を​とり入れて、酸素を​出します。",
+   "blanks": [
+    {
+     "answer": "二酸化炭素",
+     "options": [
+      "二酸化炭素",
+      "酸素",
+      "ちっ素"
+     ]
+    },
+    {
+     "answer": "酸素",
+     "options": [
+      "酸素",
+      "二酸化炭素",
+      "ちっ素"
+     ]
+    }
+   ],
+   "id": "rika.g6.eco.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "text": "植物は、日光に​当たると、[[0]]をとり入れて、[[1]]を出す。",
+   "no": "り6-211"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.eco.air",
+   "prompt": "人や​動物が​呼吸で​とり入れる​気体は​どれですか。",
+   "hints": [],
+   "explain": "人や​動物は、呼吸で​酸素を​とり入れ、二酸化炭素を​出して​います。",
+   "options": [
+    "酸素",
+    "二酸化炭素",
+    "ちっ素",
+    "水じょう気"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "shuffle": true,
+   "no": "り6-212"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.eco.plantair",
+   "prompt": "植物は、日光が​当たって​いない​ときも、呼吸を​して​酸素を​とり入れて​いる。",
+   "hints": [],
+   "explain": "植物も、昼も​夜も​呼吸を​して​います。日光が​当たって​いる​ときは、二酸化炭素を​とり入れて​酸素を​出す​はたらきが、呼吸より​大きく​なります。",
+   "answer": true,
+   "id": "rika.g6.eco.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "no": "り6-213"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.eco.air",
+   "prompt": "植物に​日光を​当てる​前と​後で、ポリエチレンの​ふくろの​中の​空気を​気体検知管で​調べました。日光に​当てた​後は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "日光に​当たると、植物は​二酸化炭素を​とり入れて​酸素を​出すので、ふくろの​中の​酸素が​ふえ、二酸化炭素が​へります。",
+   "options": [
+    "酸素が​ふえ、二酸化炭素が​へる",
+    "酸素が​へり、二酸化炭素が​ふえる",
+    "酸素も​二酸化炭素も​変わらない",
+    "酸素も​二酸化炭素も​なくなる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "shuffle": true,
+   "no": "り6-214"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g6.eco.air",
+   "prompt": "主に​とり入れる​気体は​どちらか、分けよう。",
+   "hints": [],
+   "explain": "人や​動物（水中の​メダカも）は​呼吸で​酸素を​とり入れます。日光に​当たって​いる​植物は、二酸化炭素を​とり入れて​酸素を​出します。",
+   "groups": [
+    "酸素を​とり入れる",
+    "二酸化炭素を​とり入れる"
+   ],
+   "items": [
+    {
+     "label": "人の呼吸",
+     "group": 0
+    },
+    {
+     "label": "ウサギの​呼吸",
+     "group": 0
+    },
+    {
+     "label": "メダカの​呼吸",
+     "group": 0
+    },
+    {
+     "label": "日光に​当たって​いる​植物の葉",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.eco.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "no": "り6-215"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.eco.air",
+   "prompt": "人や​動物、植物は、空気を​通して、たがいに​かかわり合って​生きて​いる。",
+   "hints": [],
+   "explain": "動物が​出した​二酸化炭素を​植物が​とり入れ、植物が​出した​酸素を​動物が​とり入れて​います。",
+   "answer": true,
+   "id": "rika.g6.eco.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "no": "り6-216"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.eco.water",
+   "prompt": "人の​体の​重さの​うち、水が​しめる​割合は、およそ​どれくらいですか。",
+   "hints": [],
+   "explain": "人の​体の​重さの​およそ​60％（子どもは​もう​少し​多い）は​水です。生き物の​体には、多くの​水が​ふくまれて​います。",
+   "options": [
+    "およそ​60％",
+    "およそ​10％",
+    "およそ​30％",
+    "およそ​95％"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "shuffle": true,
+   "no": "り6-217"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.eco.water",
+   "prompt": "生き物は、体の​中に​ある​水に​よって、体の​はたらきを​保って​生きて​いる。",
+   "hints": [],
+   "explain": "生き物の​体には​多くの​水が​ふくまれて​いて、養分を​運ぶなど、水に​よって​体の​はたらきが​保たれて​います。",
+   "answer": true,
+   "id": "rika.g6.eco.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "no": "り6-218"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g6.eco.cycle",
+   "prompt": "水の​じゅんかんの​一例を、順に​ならべよう。",
+   "hints": [],
+   "explain": "海や​川の​水が​じょう発して​水じょう気に​なり、上空で​冷やされて​雲に​なり、雨や​雪と​なって​ふり、川を​流れて​海に​もどります。",
+   "items": [
+    "海の​水が​じょう発して、水じょう気に​なる",
+    "水じょう気が​冷やされて、雲に​なる",
+    "雨や​雪に​なって、地上に​ふる",
+    "川を​流れて、また​海に​もどる"
+   ],
+   "id": "rika.g6.eco.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "no": "り6-219"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.eco.cycle",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "水は、じょう発して​水じょう気や​雲に​なり、雨や​雪と​なって​ふり、地上と​空の​間を​めぐって​います。",
+   "blanks": [
+    {
+     "answer": "じょう発",
+     "options": [
+      "じょう発",
+      "ふっとう",
+      "ろ過"
+     ]
+    },
+    {
+     "answer": "雨",
+     "options": [
+      "雨",
+      "酸素",
+      "日光"
+     ]
+    }
+   ],
+   "id": "rika.g6.eco.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "text": "水は、海や​川から[[0]]して​水じょう気や​雲に​なったり、[[1]]となって​地上に​ふったり​して、地上と​空の​間を​めぐって​いる。",
+   "no": "り6-220"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.eco.water",
+   "prompt": "植物が、根から​とり入れた​水を​出して​いるのは​どこからですか。",
+   "hints": [],
+   "explain": "植物は、根から​とり入れた​水を、主に​葉の​気こうから​水じょう気と​して​出して​います（蒸散）。",
+   "options": [
+    "葉の気こう",
+    "花びら",
+    "たね",
+    "根の先"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "shuffle": true,
+   "no": "り6-221"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.eco.method",
+   "prompt": "「水草が​酸素を​出す」​ことを​調べる​実験で、はじめに​ペットボトルの​水に​ストローで​息を​よく​ふきこむのは​なぜですか。",
+   "hints": [
+    "はいた​息に​多く​ふくまれる​気体は​何だったかな。"
+   ],
+   "explain": "息には​二酸化炭素が​多く​ふくまれます。水草が​二酸化炭素を​とり入れて​酸素を​出す​ようすを​調べる​ため、水に​二酸化炭素を​多くとか​して​おきます。",
+   "options": [
+    "水に、二酸化炭素を​多く​とかす​ため",
+    "水に、酸素を​多く​とかす​ため",
+    "水の​温度を、上げる​ため",
+    "水を、ゆらして​まぜる​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "no": "り6-222"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.eco.method",
+   "prompt": "水草を​入れた​容器を​日光に​当てると、上の​方に​気体が​たまりました。この​気体が​酸素だと​確かめるには、どう​なれば​よいですか。",
+   "hints": [],
+   "explain": "酸素には​物を​燃やす​はたらきが​あるので、火の​ついた​線こうが​ほのおを​上げて、はげしく​燃えます。",
+   "options": [
+    "火の​ついた​線こうを​近づけると、ほのおを​上げて​燃える",
+    "火の​ついた​線こうを​近づけると、すぐに​火が​消える",
+    "石灰水を​入れて​ふると、白く​にごる",
+    "ヨウ素液を​入れると、青むらさき色に​なる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "no": "り6-223"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.eco.method",
+   "prompt": "水草が​日光に​当たると​酸素を​出すかを​調べる​とき、くらべる​実験と​して​よい​ものは​どれですか。",
+   "hints": [],
+   "explain": "「日光に​当てるか​どうか」だけを​変え、ほかの​条件は​同じに​して​くらべます。",
+   "options": [
+    "同じ​ように​して、日光の​当たらない​所に​置く",
+    "水草を​入れずに、日光に​当てる",
+    "水草を​ふやして、日光に​当てる",
+    "水の​量を​へらして、日光に​当てる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "no": "り6-224"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "ある​池で​メダカが​急に​へると、メダカを​食べる​生き物にも​えいきょうが​出る​ことが​ある。",
+   "hints": [],
+   "explain": "生き物どうしは​食物連さで​つながって​いるので、ある​生き物の​数が​変わると、ほかの​生き物にも​えいきょうが​出ます。",
+   "answer": true,
+   "id": "rika.g6.eco.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "no": "り6-225"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "ウサギが​食べ物に​して​いるのは​どれですか。",
+   "hints": [],
+   "explain": "ウサギは、草や​木の葉などの​植物を​食べて​います。",
+   "options": [
+    "草や木の葉",
+    "バッタや​カエル",
+    "ヘビやタカ",
+    "魚や貝"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "shuffle": true,
+   "no": "り6-226"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.eco.plantair",
+   "prompt": "二酸化炭素を​とり入れて、酸素を​出す​はたらきが​できるのは​どれですか。",
+   "hints": [],
+   "explain": "日光に​当たって​いる​植物は、二酸化炭素を​とり入れて​酸素を​出します。動物や​人は、呼吸で​酸素を​とり入れます。",
+   "options": [
+    "日光に​当たって​いる​植物",
+    "元気に​走って​いる​動物",
+    "ぐっすり​ねむって​いる人",
+    "秋に​かれて​落ちた葉"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u2#air",
+   "shuffle": true,
+   "no": "り6-227"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.eco.water",
+   "prompt": "植物は、水を​あたえなくても、日光さえ​あれば​育つ。",
+   "hints": [],
+   "explain": "植物も​水が​ないと​育ちません。水は、生き物が​生きて​いくのに​欠かせない​物です。",
+   "answer": false,
+   "id": "rika.g6.eco.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "no": "り6-228"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.eco.cycle",
+   "prompt": "空に​うかぶ​雲は、何が​集まって​できて​いますか。",
+   "hints": [],
+   "explain": "雲は、水じょう気が​上空で​冷やされて​できた、小さな​水や​氷の​つぶが​集まった​ものです。",
+   "options": [
+    "小さな​水や​氷の​つぶ",
+    "空気中の​けむり",
+    "二酸化炭素",
+    "小さな​砂の​つぶ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u3#water",
+   "shuffle": true,
+   "no": "り6-229"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "図のウの​カエルが​急に​へると、しばらくの​間、イの​バッタの​数は​どう​なると​考えられますか。",
+   "hints": [
+    "バッタを​食べる​生き物が​へると…？"
+   ],
+   "explain": "バッタを​食べる​カエルが​へると、食べられる​バッタが​へるので、バッタの​数は​しばらくの​間ふえると​考えられます。",
+   "options": [
+    "ふえる",
+    "へる",
+    "変わらない",
+    "いなくなる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_food_chain.webp",
+     "alt": "5つの​生き物（植物と​動物）"
+    }
+   ],
+   "id": "rika.g6.eco.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.eco.u1#food",
+   "shuffle": true,
+   "no": "り6-230"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.eco.plantair",
+   "prompt": "もし​地球上から​植物が​なくなると、空気は​どう​なって​いくと​考えられますか。",
+   "hints": [],
+   "explain": "植物が​酸素を​出さなく​なり、動物の​呼吸や​物が​燃える​ことで​酸素が​使われ​続けるので、酸素が​へり、二酸化炭素が​ふえて​いくと​考えられます。",
+   "options": [
+    "酸素が​へり、二酸化炭素が​ふえて​いく",
+    "酸素が​ふえ、二酸化炭素が​へって​いく",
+    "空気は、まったく​変わらない",
+    "ちっ素が​なくなって​いく"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.eco.u2#air",
+   "shuffle": true,
+   "no": "り6-231"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.eco.method",
+   "prompt": "水草の​実験で、容器の​中に​空気が​残らない​ように​水で​満たすのは​なぜですか。",
+   "hints": [],
+   "explain": "はじめに​空気が​残って​いると、あとで​たまった​気体が、水草が​出した​物なのか、もとの​空気なのか​分からなく​なります。",
+   "options": [
+    "たまった​気体が、水草から​出た​物だと​分かる​ように​する​ため",
+    "水草が、空気に​ふれて、かれ​ない​ように​する​ため",
+    "容器が、水に​うかない​ように​する​ため",
+    "水の​温度を、変えない​ように​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "no": "り6-232"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.eco.cycle",
+   "prompt": "地球上の​水が​めぐり​続ける​ために、もとに​なって​いる​エネルギーは​何ですか。",
+   "hints": [],
+   "explain": "太陽の​光や​熱に​よって​海や​川の​水が​じょう発し、雲に​なり、雨に​なって​めぐって​います。水の​じゅんかんの​もとは​太陽です。",
+   "options": [
+    "太陽の​光や熱",
+    "月の光",
+    "火山の​熱だけ",
+    "風の力だけ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.eco.u3#water",
+   "shuffle": true,
+   "no": "り6-233"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "海の​食物連さで、もとに​なって​いる​生き物は​どれですか。",
+   "hints": [],
+   "explain": "海でも、日光を​受けて​養分を​つくる​小さな​植物（植物プランクトン）が​もとに​なり、それを​小さな​動物、魚…と​食べて​いきます。",
+   "options": [
+    "水中の​小さな​植物（プランクトン）",
+    "大きくて​強い、肉食の魚",
+    "海を​泳ぐ、イルカや​クジラ",
+    "魚を​食べる、海の​鳥たち"
+   ],
+   "answer": 0,
+   "id": "rika.g6.eco.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.eco.u1#food",
+   "shuffle": true,
+   "no": "り6-234"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-204",
+   "id": "rika.g6.eco.q01",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-205",
+   "id": "rika.g6.eco.q02",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-206",
+   "id": "rika.g6.eco.q03",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-207",
+   "id": "rika.g6.eco.q04",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-208",
+   "id": "rika.g6.eco.q05",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-209",
+   "id": "rika.g6.eco.q06",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-210",
+   "id": "rika.g6.eco.q07",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-211",
+   "id": "rika.g6.eco.q08",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-212",
+   "id": "rika.g6.eco.q09",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-213",
+   "id": "rika.g6.eco.q10",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-214",
+   "id": "rika.g6.eco.q11",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-215",
+   "id": "rika.g6.eco.q12",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-216",
+   "id": "rika.g6.eco.q13",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-217",
+   "id": "rika.g6.eco.q14",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-218",
+   "id": "rika.g6.eco.q15",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-219",
+   "id": "rika.g6.eco.q16",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-220",
+   "id": "rika.g6.eco.q17",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-221",
+   "id": "rika.g6.eco.q18",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-222",
+   "id": "rika.g6.eco.q19",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-223",
+   "id": "rika.g6.eco.q20",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-224",
+   "id": "rika.g6.eco.q21",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-225",
+   "id": "rika.g6.eco.q22",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-226",
+   "id": "rika.g6.eco.q23",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-227",
+   "id": "rika.g6.eco.q24",
+   "world": "いきものの もり／空気を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-228",
+   "id": "rika.g6.eco.q25",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-229",
+   "id": "rika.g6.eco.q26",
+   "world": "いきものの もり／水を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-230",
+   "id": "rika.g6.eco.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-231",
+   "id": "rika.g6.eco.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-232",
+   "id": "rika.g6.eco.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-233",
+   "id": "rika.g6.eco.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-234",
+   "id": "rika.g6.eco.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

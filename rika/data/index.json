@@ -389,6 +389,49 @@
    "name": "植物の​からだの​はたらき",
    "file": "g6-plant.json",
    "order": 3
+  },
+  {
+   "key": "eco",
+   "id": "rika.g6.B.eco",
+   "grade": 6,
+   "area": "mori",
+   "strand": "life",
+   "name": [
+    "eco",
+    "生き物どうしのかかわり"
+   ],
+   "file": "g6-eco.json",
+   "order": 4
+  },
+  {
+   "key": "moon6",
+   "id": "rika.g6.B.moon",
+   "grade": 6,
+   "area": "oka",
+   "strand": "earth",
+   "name": "月の​形と​太陽",
+   "file": "g6-moon.json",
+   "order": 5
+  },
+  {
+   "key": "solution",
+   "id": "rika.g6.A.solution",
+   "grade": 6,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "水よう液の​性質と​はたらき",
+   "file": "g6-solution.json",
+   "order": 10
+  },
+  {
+   "key": "quake",
+   "id": "rika.g6.B.quake",
+   "grade": 6,
+   "area": "gake",
+   "strand": "earth",
+   "name": "変わり​続ける​大地",
+   "file": "g6-quake.json",
+   "order": 7
   }
  ]
 }

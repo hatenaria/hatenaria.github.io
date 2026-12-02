@@ -1,0 +1,836 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.quake",
+ "grade": 6,
+ "unit": "変わり続ける大地",
+ "area": "gake",
+ "units": [
+  {
+   "id": "rika.g6.B.quake.u1",
+   "key": "u1",
+   "name": "地しんと​大地の​変化"
+  },
+  {
+   "id": "rika.g6.B.quake.u2",
+   "key": "u2",
+   "name": "火山と​大地の​変化"
+  },
+  {
+   "id": "rika.g6.B.quake.u3",
+   "key": "u3",
+   "name": "災害と​めぐみ"
+  },
+  {
+   "id": "rika.g6.B.quake.u4",
+   "key": "u4",
+   "name": "調べ方と​そなえ"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.quake.quake",
+   "label": "地しんに​よる​変化"
+  },
+  {
+   "tag": "rika.g6.quake.fault",
+   "label": "断層"
+  },
+  {
+   "tag": "rika.g6.quake.volcano",
+   "label": "火山の​ふん火に​よる​変化"
+  },
+  {
+   "tag": "rika.g6.quake.ash",
+   "label": "火山灰"
+  },
+  {
+   "tag": "rika.g6.quake.disaster",
+   "label": "地しん・火山の​災害"
+  },
+  {
+   "tag": "rika.g6.quake.blessing",
+   "label": "火山の​めぐみ"
+  },
+  {
+   "tag": "rika.g6.quake.distrib",
+   "label": "火山や​地しんが​起きる​場所"
+  },
+  {
+   "tag": "rika.g6.quake.prepare",
+   "label": "調べ方と​そなえ"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.quake.fault",
+   "prompt": "図のアの​ように、大地に​ずれが​できて、地層が​食いちがって​いる​所を​何と​いいますか。",
+   "hints": [],
+   "explain": "アは​断層です。大地に​大きな​力が​加わって​ずれが​でき、断層が​できる​ときに​地しんが​起こります。",
+   "options": [
+    "断層",
+    "地層",
+    "しゅう曲",
+    "クレーター"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_earthquake.webp",
+     "alt": "大地の​ずれと、積もった​火山灰の​断面"
+    }
+   ],
+   "id": "rika.g6.quake.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "shuffle": true,
+   "no": "り6-298"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.quake.fault",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "大地に​ずれ（断層）が​生じる​ときに、地しんが​起こります。",
+   "blanks": [
+    {
+     "answer": "ずれ（断層）",
+     "options": [
+      "ずれ（断層）",
+      "あな（火口）",
+      "くぼみ（谷）"
+     ]
+    },
+    {
+     "answer": "地しん",
+     "options": [
+      "地しん",
+      "ふん火",
+      "大雨"
+     ]
+    }
+   ],
+   "id": "rika.g6.quake.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "text": "大地に​大きな​力が​加わり、[[0]]ができる​ときに、[[1]]が起こる。",
+   "no": "り6-299"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g6.quake.quake",
+   "prompt": "地しんに​よって​起こる​大地の​変化を、すべて​えらぼう。",
+   "hints": [],
+   "explain": "地しんに​よって、地​われが​できたり、がけが​くずれたり、土地が​もち上がったり​しずんだり​します。よう岩は​火山の​ふん火に​よる​ものです。",
+   "options": [
+    "地われが​できる",
+    "がけが​くずれる",
+    "土地が​もち上がったり、しずんだり​する",
+    "よう岩が​流れ出す"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.quake.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-300"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.quake.fault",
+   "prompt": "断層は、地表に​現れる​ことも​ある。",
+   "hints": [],
+   "explain": "大きな​地しんの​ときに、断層が​地表に​現れ、土地の​ずれが​見られる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g6.quake.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "no": "り6-301"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.quake.quake",
+   "prompt": "地しんで​海の​底の​土地が​動くと、つ​波が​起こる​ことが​ある。",
+   "hints": [],
+   "explain": "海の​底の​土地が​地しんで​大きく​動くと、海の​水が​もち上げられて、つ​波が​起こる​ことが​あります。",
+   "answer": true,
+   "id": "rika.g6.quake.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "no": "り6-302"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "火山の​ふん火では、よう岩や​火山灰が​ふき出され、大地の​ようすが​変わります。",
+   "blanks": [
+    {
+     "answer": "よう岩",
+     "options": [
+      "よう岩",
+      "海水",
+      "氷"
+     ]
+    },
+    {
+     "answer": "火山灰",
+     "options": [
+      "火山灰",
+      "どろ水",
+      "かみなり"
+     ]
+    }
+   ],
+   "id": "rika.g6.quake.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "text": "火山が​ふん火すると、火口から[[0]]や[[1]]がふき出され、大地が​おおわれたり、新たな​土地が​できたり​する。",
+   "no": "り6-303"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.ash",
+   "prompt": "図のイは、火山の​ふん火で​ふき出された​物が​積もった​層です。何が​積もった​ものですか。",
+   "hints": [],
+   "explain": "イは、ふん火で​ふき出された​火山灰が​積もった​層です。",
+   "options": [
+    "火山灰",
+    "川が​運んだ砂",
+    "どろ",
+    "貝がら"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_earthquake.webp",
+     "alt": "大地の​ずれと、積もった​火山灰の​断面"
+    }
+   ],
+   "id": "rika.g6.quake.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "no": "り6-304"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.ash",
+   "prompt": "火山灰の​つぶを、けんび鏡で​見ました。どの​ように​見えますか。",
+   "hints": [],
+   "explain": "火山灰の​つぶは、流れる​水で​運ばれて​いないので、角ばって​います。とう明な​ガラスの​ような​つぶも​見られます。",
+   "options": [
+    "角ばって​いて、ガラスの​ような​物も​ある",
+    "丸みを​おびて​いて、すべすべ​して​いる",
+    "どの​つぶも、同じ​形の​正方形",
+    "生き物の​形が、はっきり​見える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "no": "り6-305"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "火山の​ふん火で、新しい​島や​山が​できる​ことは​ありますか。",
+   "hints": [],
+   "explain": "よう岩や​火山灰が​積もって、新しい​島が​できたり、山が​できたり​する​ことが​あります。",
+   "options": [
+    "よう岩などが​積もって、できる​ことが​ある",
+    "ふん火では、土地は​決して​できない",
+    "火山灰は、すべて​海に​とけて​なくなる",
+    "島は、地しんでしか​できない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "no": "り6-306"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "火山の​ふん火で​流れ出た​よう岩が、冷えて​固まると、岩石に​なる。",
+   "hints": [],
+   "explain": "よう岩は、冷えて​固まると​岩石に​なり、新しい​大地を​つくります。",
+   "answer": true,
+   "id": "rika.g6.quake.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "no": "り6-307"
+  },
+  {
+   "kind": "group",
+   "set": "u3",
+   "tag": "rika.g6.quake.disaster",
+   "prompt": "地しんと、火山の​ふん火の​どちらが​主な​原いんか、分けよう。",
+   "hints": [],
+   "explain": "つ波や​えき状化は​地しん、火山灰が​降り積もる​ことや​よう岩が​流れ出す​ことは​火山の​ふん火が​主な​原いんです。",
+   "groups": [
+    "地しん",
+    "火山の​ふん火"
+   ],
+   "items": [
+    {
+     "label": "つ波が​おし寄せる",
+     "group": 0
+    },
+    {
+     "label": "地面が​やわらかく​なり、建物が​しずむ（えき状化）",
+     "group": 0
+    },
+    {
+     "label": "火山灰が​建物や​作物に​降り積もる",
+     "group": 1
+    },
+    {
+     "label": "よう岩で​建物が​おおわれる",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.quake.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "no": "り6-308"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g6.quake.blessing",
+   "prompt": "火山の​めぐみと​して、正しい​ものを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "火山が​ある​ことで、温泉や​美しい​景色、地熱発電などの​めぐみが​あります。つ​波は​地しんなどに​よる​災害です。",
+   "options": [
+    "温泉",
+    "美しい​景色（観光地）",
+    "地熱を​使った​発電",
+    "つ波"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.quake.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-309"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.quake.disaster",
+   "prompt": "火山灰が​降り積もると、どんな​困る​ことが​起こりますか。",
+   "hints": [],
+   "explain": "火山灰が​降り積もると、作物が​かれたり、道路や​線路が​使えなく​なったり、目や​のどを​いためたり​します。",
+   "options": [
+    "作物が​かれたり、交通が​止まったり​する",
+    "水不足が、すぐに​なくなる",
+    "気温が、急に​上がり​続ける",
+    "土地が、海に​しずんで​しまう"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "shuffle": true,
+   "no": "り6-310"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.quake.distrib",
+   "prompt": "日本の​火山や​地しんに​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "地しんは​日本中の​広い​はんいで​起きて​います。火山は、陸地にも​海底にも、連なる​ように​分布して​います。",
+   "options": [
+    "地しんは​日本中の​広い​はんいで​起きて​いる",
+    "地しんは、日本の​ある​1か所でしか​起きない",
+    "日本には、火山が​1つも​ない",
+    "火山は、海の​底には​1つも​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "shuffle": true,
+   "no": "り6-311"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.quake.distrib",
+   "prompt": "日本は​火山が​多く、地しんも​よく​起こる​国で​ある。",
+   "hints": [],
+   "explain": "日本には​多くの​火山が​あり、地しんも​よく​起こります。",
+   "answer": true,
+   "id": "rika.g6.quake.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "no": "り6-312"
+  },
+  {
+   "kind": "multi",
+   "set": "u4",
+   "tag": "rika.g6.quake.prepare",
+   "prompt": "地しんや​火山に​よる​大地の​変化を​調べる​方法と​して、適切な​ものを​すべて​えらぼう。",
+   "hints": [],
+   "explain": "記録や​資料を​使って​調べ、地図などに​まとめます。地しんや​ふん火の​直後に​現地へ​行くのは、とても​きけんです。",
+   "options": [
+    "これまでの​地しんや​ふん火の​記録を​調べる",
+    "図かんや​コンピューターで、変化の​ようすが​分かる​記録を​集める",
+    "調べた​ことを、地図などに​記録する",
+    "地しんや​ふん火が​起きたら、すぐに​現地へ​見に​行く"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.quake.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u4#prepare",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-313"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.quake.prepare",
+   "prompt": "地しんに​そなえて、家で​できる​ことは​どれですか。",
+   "hints": [],
+   "explain": "家具を​固定する、飲み水や​食べ物を​用意する、ひなん場所を​確かめて​おくなどの​そなえを​します。",
+   "options": [
+    "家具が​たおれない​ように​固定する",
+    "家具を​高く​積み上げて​おく",
+    "飲み水を、すべて​捨てて​おく",
+    "ひなん場所は、その​ときに​考える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u4#prepare",
+   "shuffle": true,
+   "no": "り6-314"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.quake.prepare",
+   "prompt": "ハザードマップを​見ると、何が​分かりますか。",
+   "hints": [],
+   "explain": "ハザードマップには、つ​波や​火山の​ふん火、土しゃくずれなどで​ひがいが​出そうな​場所や、ひなん場所などが​かかれて​います。",
+   "options": [
+    "きけんな​場所や、ひなん場所",
+    "明日の​天気と、1日の​気温",
+    "日本の​火山の、高さの​じゅん",
+    "次の​地しんが​起きる​日時"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u4#prepare",
+   "shuffle": true,
+   "no": "り6-315"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.quake.prepare",
+   "prompt": "大きな​地しんが​起きた​日時を、前​もって​正確に​予想する​ことは​できる。",
+   "hints": [],
+   "explain": "今の​科学でも、地しんが​起きる​日時を​前もって​正確に​予想する​ことは​できません。だから、ふだんからの​そなえが​大切です。",
+   "answer": false,
+   "id": "rika.g6.quake.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u4#prepare",
+   "no": "り6-316"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "火山が​ふん火した​とき、火口から​流れ出る、どろどろに​とけた​物を​何と​いいますか。",
+   "hints": [],
+   "explain": "地下の​高温で​とけた​物が​地表に​流れ出た​ものを、よう岩と​いいます。",
+   "options": [
+    "よう岩",
+    "火山灰",
+    "砂",
+    "どろ水"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "no": "り6-317"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.quake.ash",
+   "prompt": "火山灰は、風に​運ばれて、火山から​遠く​はなれた​所にも​積もる​ことが​ある。",
+   "hints": [],
+   "explain": "火山灰は​細かくて​軽いので、風に​運ばれて、火山から​遠く​はなれた​所にも​降り積もります。",
+   "answer": true,
+   "id": "rika.g6.quake.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "no": "り6-318"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.quake.disaster",
+   "prompt": "地しんの​ゆれで、うめ立て​地などの​地面が​やわらかく​なり、建物が​かたむいたり​しずんだり​する​ことを​何と​いいますか。",
+   "hints": [],
+   "explain": "地しんの​ゆれで、水を​ふくんだ​砂の​地面が​どろ水の​ように​なる​ことを、えき状化と​いいます。",
+   "options": [
+    "えき状化",
+    "ふん火",
+    "断層",
+    "つ波"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "shuffle": true,
+   "no": "り6-319"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.quake.prepare",
+   "prompt": "海の​近くで​大きな​地しんが​起きた​とき、まず​とる​行動と​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "つ波が​来るかも​しれないので、すぐに​高い​所へ​ひなんします。海の​ようすを​見に​行っては​いけません。",
+   "options": [
+    "すぐに​高い​所へ​ひなんする",
+    "海の​ようすを​見に​行く",
+    "家に​もどって​荷物を​まとめる",
+    "ゆれが​おさまるまで​海岸に​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u4#prepare",
+   "shuffle": true,
+   "no": "り6-320"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.quake.quake",
+   "prompt": "日本では、地しんが​1年に​何回も​起きて​いる。",
+   "hints": [],
+   "explain": "日本では、小さな​ものも​ふくめると、地しんが​1年に​何回も​起きて​います。",
+   "answer": true,
+   "id": "rika.g6.quake.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "no": "り6-321"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.quake.fault",
+   "prompt": "図のアの​左右で、同じ​地層の​高さが​ずれて​います。この​ことから​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "同じ​地層が​食いちがって​いるのは、大地に​大きな​力が​加わって、断層に​そって​土地が​ずれたからです。",
+   "options": [
+    "大地に​大きな​力が​加わり、土地が​ずれた",
+    "水の​流れで、地層が​積もった",
+    "火山灰が、左側にだけ​積もった",
+    "地層は、もとから​ななめに​できる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_earthquake.webp",
+     "alt": "大地の​ずれと、積もった​火山灰の​断面"
+    }
+   ],
+   "id": "rika.g6.quake.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "shuffle": true,
+   "no": "り6-322"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.quake.ash",
+   "prompt": "はなれた​2つの​がけで、同じ​特ちょうの​火山灰の​層が​見つかりました。この​ことから​考えられる​ことは​どれですか。",
+   "hints": [],
+   "explain": "火山灰は、1回の​ふん火で​広い​はんいに​同時に​降り積もるので、同じ​火山灰の​層は、同じ​ころに​積もったと​考えられます。",
+   "options": [
+    "2つの​層は、同じ​ころに​積もった",
+    "2つの​がけは、まったく​関係が​ない",
+    "火山灰は、水の​中で​できた",
+    "2つの​がけで、同じ​日に​地しんが​あった"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "no": "り6-323"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.quake.blessing",
+   "prompt": "地いきに​ある、今は​活動して​いない​火山を​利用して、人が​楽しめる​しせつを​つくります。火山の​どんな​ところを​利用した​しせつと​して、適切な​ものは​どれですか。",
+   "hints": [],
+   "explain": "温泉は、火山の​地下の​熱で​温められた​地下水を​利用した​ものです。火山の​めぐみを​安全に​生かす​ことが​できます。",
+   "options": [
+    "地下の​熱を​利用した​温泉しせつ",
+    "火口の​中に、子どもの​遊び場を​つくる",
+    "火山灰を、学校の​校庭に​しきつめる",
+    "断層の​上に、高い​ビルを​建てる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "shuffle": true,
+   "no": "り6-324"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.quake.quake",
+   "prompt": "海岸で、昔の​波打ち​ぎわの​あとが、今の​海面より​高い​所に​見つかりました。考えられる​ことは​どれですか。",
+   "hints": [],
+   "explain": "地しんなどに​よって​土地が​もち上がると、昔の​波打ち​ぎわの​あとが、今の​海面より​高い​所に​残ります。",
+   "options": [
+    "地しんなどで、土地が​もち上がった",
+    "海の​水が、昔より​ふえた",
+    "波が、昔より​高く​なった",
+    "がけが、くずれて​低く​なった"
+   ],
+   "answer": 0,
+   "id": "rika.g6.quake.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.quake.u1#quake",
+   "shuffle": true,
+   "no": "り6-325"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g6.quake.distrib",
+   "prompt": "火山の​近くでは、温泉が​わき出て​いる​ことが​多い。",
+   "hints": [],
+   "explain": "火山の​地下には​熱い​マグマが​あり、その​熱で​温められた​地下水が​温泉と​して​わき出ます。",
+   "answer": true,
+   "id": "rika.g6.quake.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.quake.u3#disaster",
+   "no": "り6-326"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-298",
+   "id": "rika.g6.quake.q01",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-299",
+   "id": "rika.g6.quake.q02",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-300",
+   "id": "rika.g6.quake.q03",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-301",
+   "id": "rika.g6.quake.q04",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-302",
+   "id": "rika.g6.quake.q05",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-303",
+   "id": "rika.g6.quake.q06",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-304",
+   "id": "rika.g6.quake.q07",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-305",
+   "id": "rika.g6.quake.q08",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-306",
+   "id": "rika.g6.quake.q09",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-307",
+   "id": "rika.g6.quake.q10",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-308",
+   "id": "rika.g6.quake.q11",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-309",
+   "id": "rika.g6.quake.q12",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-310",
+   "id": "rika.g6.quake.q13",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-311",
+   "id": "rika.g6.quake.q14",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-312",
+   "id": "rika.g6.quake.q15",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-313",
+   "id": "rika.g6.quake.q16",
+   "world": "ちそうの がけ／調べ方とそなえ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-314",
+   "id": "rika.g6.quake.q17",
+   "world": "ちそうの がけ／調べ方とそなえ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-315",
+   "id": "rika.g6.quake.q18",
+   "world": "ちそうの がけ／調べ方とそなえ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-316",
+   "id": "rika.g6.quake.q19",
+   "world": "ちそうの がけ／調べ方とそなえ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-317",
+   "id": "rika.g6.quake.q20",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-318",
+   "id": "rika.g6.quake.q21",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-319",
+   "id": "rika.g6.quake.q22",
+   "world": "ちそうの がけ／災害とめぐみ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-320",
+   "id": "rika.g6.quake.q23",
+   "world": "ちそうの がけ／調べ方とそなえ",
+   "level": "basic"
+  },
+  {
+   "no": "り6-321",
+   "id": "rika.g6.quake.q24",
+   "world": "ちそうの がけ／地しんと大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-322",
+   "id": "rika.g6.quake.a1",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-323",
+   "id": "rika.g6.quake.a2",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-324",
+   "id": "rika.g6.quake.a3",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-325",
+   "id": "rika.g6.quake.a4",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-326",
+   "id": "rika.g6.quake.a5",
+   "world": "ちそうの がけ／はってん",
+   "level": "adv"
+  }
+ ]
+}
