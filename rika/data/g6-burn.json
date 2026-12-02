@@ -1,0 +1,905 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.A.burn",
+ "grade": 6,
+ "unit": "物の燃え方と空気",
+ "area": "jikken",
+ "units": [
+  {
+   "id": "rika.g6.A.burn.u1",
+   "key": "u1",
+   "name": "燃え​続けるには"
+  },
+  {
+   "id": "rika.g6.A.burn.u2",
+   "key": "u2",
+   "name": "空気の​成分と​燃える​はたらき"
+  },
+  {
+   "id": "rika.g6.A.burn.u3",
+   "key": "u3",
+   "name": "燃える​前と​後の​空気"
+  },
+  {
+   "id": "rika.g6.A.burn.u4",
+   "key": "u4",
+   "name": "調べ方と​道具"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.burn.flow",
+   "label": "空気の​入れかわりと​燃え方"
+  },
+  {
+   "tag": "rika.g6.burn.air",
+   "label": "空気の成分"
+  },
+  {
+   "tag": "rika.g6.burn.gas",
+   "label": "酸素・ちっ素・二酸化炭素の​はたらき"
+  },
+  {
+   "tag": "rika.g6.burn.change",
+   "label": "燃える​前と​後の​空気"
+  },
+  {
+   "tag": "rika.g6.burn.lime",
+   "label": "石灰水"
+  },
+  {
+   "tag": "rika.g6.burn.tube",
+   "label": "気体検知管"
+  },
+  {
+   "tag": "rika.g6.burn.method",
+   "label": "結果から​言える​こと"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "図のア〜ウの​ように、集気びんの​中で​ろうそくを​燃やしました。ろうそくが​いちばん​長く​燃え​続けるのは​どれですか。",
+   "hints": [
+    "空気が​入れかわるのは、どれかな。"
+   ],
+   "explain": "ウは、下の​すき間から​空気が​入り、上から​出て​いくので、空気が​入れかわり​続け、ろうそくが​燃え​続けます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_candle.webp",
+     "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ"
+    }
+   ],
+   "id": "rika.g6.burn.q01",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "no": "り6-113"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "図のイの​ように、ふたを​した​集気びんの​中の​ろうそくは​どう​なりますか。",
+   "hints": [],
+   "explain": "ふたを​すると、新しい​空気が​入らないので、しばらく​すると​ろうそくの​火は​消えます。",
+   "options": [
+    "しばらく​すると​火が​消える",
+    "いつまでも​燃え​続ける",
+    "ほのおが​大きく​なり​続ける",
+    "火が​つかない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_candle.webp",
+     "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ"
+    }
+   ],
+   "id": "rika.g6.burn.q02",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-114"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "図の​ウで、線こうの​けむりは​どの​ように​動きますか。",
+   "hints": [
+    "あたためられた​空気は、上と​下の​どちらへ​動くかな。"
+   ],
+   "explain": "ろうそくで​あたためられた​空気は​上へ​動いて​上の​口から​出て​いき、下の​すき間から​新しい​空気が​入って​きます。けむりも​その​流れに​のって​動きます。",
+   "options": [
+    "下の​すき間から​入り、上の​口から​出て​いく",
+    "上の​口から​入り、下の​すき間から​出て​いく",
+    "びんの​中に​入らず、外を​流れる",
+    "びんの​中で​止まった​まま​動かない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_candle.webp",
+     "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ"
+    }
+   ],
+   "id": "rika.g6.burn.q03",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-115"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "物が​燃え​続ける​ためには、新しい​空気が​入り、古い​空気が​出て​いって、空気が​入れかわる​ことが​必要です。",
+   "blanks": [
+    {
+     "answer": "入れかわる",
+     "options": [
+      "入れかわる",
+      "止まっている",
+      "あたたまる"
+     ]
+    }
+   ],
+   "id": "rika.g6.burn.q04",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "text": "物が​燃え​続けるには、空気が[[0]]ことが​必要で​ある。",
+   "no": "り6-116"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "キャンプで​まきを​組んで​燃やす​とき、まきどうしの​間に​すき間を​あけるのは​なぜですか。",
+   "hints": [],
+   "explain": "すき間を​あけると、空気が​通りやすく​なって​入れかわるので、まきが​よく​燃えます。",
+   "options": [
+    "空気が​入れかわりやすく​なるから",
+    "まきが​軽く​なるから",
+    "火が​早く​消える​ように​する​ため",
+    "けむりが​出なく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q05",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-117"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "上の​口を​あけた​集気びんでも、底に​すき間が​ないと、ろうそくの​火は​やがて​消える​ことが​ある。",
+   "hints": [],
+   "explain": "底に​すき間が​ないと​空気が​入れかわりにくく、火が​弱く​なって​消える​ことが​あります。",
+   "answer": true,
+   "id": "rika.g6.burn.q06",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "no": "り6-118"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.burn.air",
+   "prompt": "空気の​成分で、いちばん​多い​気体は​何ですか。",
+   "hints": [],
+   "explain": "空気は、体積で​およそ​78％が​ちっ素、およそ​21％が​酸素で、二酸化炭素は​およそ​0.04％です。",
+   "options": [
+    "ちっ素",
+    "酸素",
+    "二酸化炭素",
+    "水じょう気"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q07",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "shuffle": true,
+   "no": "り6-119"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.burn.air",
+   "prompt": "空気の​中の​酸素の​割合は、およそ​どれくらいですか。",
+   "hints": [],
+   "explain": "空気の​およそ​21％（およそ​5分の​1）が​酸素です。",
+   "options": [
+    "およそ​21％",
+    "およそ​78％",
+    "およそ​50％",
+    "およそ​0.04％"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q08",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "shuffle": true,
+   "no": "り6-120"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.burn.air",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "空気は、およそ​5分の​4が​ちっ素、およそ​5分の​1が​酸素です。",
+   "blanks": [
+    {
+     "answer": "ちっ素",
+     "options": [
+      "ちっ素",
+      "酸素",
+      "二酸化炭素"
+     ]
+    },
+    {
+     "answer": "酸素",
+     "options": [
+      "酸素",
+      "ちっ素",
+      "二酸化炭素"
+     ]
+    }
+   ],
+   "id": "rika.g6.burn.q09",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "text": "空気の​体積の​およそ​5分の​4は[[0]]で、およそ​5分の​1は[[1]]である。",
+   "no": "り6-121"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "酸素を​入れた​集気びんの​中に、火の​ついた​ろうそくを​入れると​どう​なりますか。",
+   "hints": [],
+   "explain": "酸素には​物を​燃やす​はたらきが​あるので、酸素の​中では​ろうそくが​はげしく​燃えます。",
+   "options": [
+    "ほのおが​大きく​なり、はげしく​燃える",
+    "すぐに​火が​消える",
+    "空気の​中と​同じ​ように​燃える",
+    "ろうそくが​とけて​消える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q10",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "shuffle": true,
+   "no": "り6-122"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "物を​燃やす​はたらきが​ある​気体と、ない​気体に​分けよう。",
+   "hints": [],
+   "explain": "物を​燃やす​はたらきが​あるのは​酸素です。ちっ素や​二酸化炭素には、物を​燃やす​はたらきは​ありません。",
+   "groups": [
+    "燃やす​はたらきが​ある",
+    "燃やす​はたらきが​ない"
+   ],
+   "items": [
+    {
+     "label": "酸素",
+     "group": 0
+    },
+    {
+     "label": "ちっ素",
+     "group": 1
+    },
+    {
+     "label": "二酸化炭素",
+     "group": 1
+    }
+   ],
+   "id": "rika.g6.burn.q11",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "no": "り6-123"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "ちっ素を​入れた​集気びんの​中では、ろうそくの​火は​すぐに​消える。",
+   "hints": [],
+   "explain": "ちっ素には​物を​燃やす​はたらきが​ないので、ろうそくの​火は​すぐに​消えます。",
+   "answer": true,
+   "id": "rika.g6.burn.q12",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "no": "り6-124"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "二酸化炭素には、物を​燃やす​はたらきが​ある。",
+   "hints": [],
+   "explain": "二酸化炭素には、物を​燃やす​はたらきは​ありません。",
+   "answer": false,
+   "id": "rika.g6.burn.q13",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "no": "り6-125"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.burn.change",
+   "prompt": "ろうそくが​燃えた​あとの​集気びんの​空気は、燃える​前と​くらべて​どう​なって​いますか。",
+   "hints": [],
+   "explain": "物が​燃えると、酸素の​一部が​使われて、二酸化炭素が​できます。",
+   "options": [
+    "酸素が​へり、二酸化炭素が​ふえて​いる",
+    "酸素が​ふえ、二酸化炭素が​へって​いる",
+    "酸素も​二酸化炭素も、変わらない",
+    "酸素が​すべて​なくなって​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q14",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-126"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.burn.change",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "物が​燃えると、空気中の​酸素の​一部が​使われて、二酸化炭素が​できます。",
+   "blanks": [
+    {
+     "answer": "酸素",
+     "options": [
+      "酸素",
+      "ちっ素",
+      "二酸化炭素"
+     ]
+    },
+    {
+     "answer": "二酸化炭素",
+     "options": [
+      "二酸化炭素",
+      "酸素",
+      "ちっ素"
+     ]
+    }
+   ],
+   "id": "rika.g6.burn.q15",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "text": "ろうそくや​木が​燃えると、空気中の[[0]]の一部が​使われて、[[1]]ができる。",
+   "no": "り6-127"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.burn.change",
+   "prompt": "ろうそくの​火が​消えた​あとの​集気びんの​中には、酸素が​まったく​ない。",
+   "hints": [
+    "火が​消えた​あとの​酸素の​割合を、気体検知管で​はかった​結果を​思い出そう。"
+   ],
+   "explain": "火が​消えた​あとも、酸素は​およそ​17％​残って​います。酸素の​割合が​少なく​なると、物は​燃え​続けられなく​なります。",
+   "answer": false,
+   "id": "rika.g6.burn.q16",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "no": "り6-128"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.burn.change",
+   "prompt": "ろうそくが​燃える​前と​後で、割合が​ほとんど​変わらない​気体は​どれですか。",
+   "hints": [],
+   "explain": "ちっ素は​燃える​ことに​関係しないので、燃える​前と​後で​割合は​ほとんど​変わりません。",
+   "options": [
+    "ちっ素",
+    "酸素",
+    "二酸化炭素"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q17",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-129"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.burn.change",
+   "prompt": "木を​燃やした​あとに​残る​物は、何ですか。",
+   "hints": [],
+   "explain": "木や​紙が​燃えると、二酸化炭素などが​でき、あとに​灰が​残ります。",
+   "options": [
+    "灰",
+    "水だけ",
+    "何も​残らない",
+    "酸素"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q18",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-130"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.burn.lime",
+   "prompt": "二酸化炭素が​あるか​どうかを​調べるのに​使う​液は​どれですか。",
+   "hints": [],
+   "explain": "石灰水は、二酸化炭素に​ふれると​白く​にごります。",
+   "options": [
+    "石灰水",
+    "ヨウ素液",
+    "食塩水",
+    "さとう水"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q19",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u4#tools",
+   "shuffle": true,
+   "no": "り6-131"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.burn.lime",
+   "prompt": "図のア・イは、石灰水を​入れた​ふくろに、まわりの​空気とは​いた​空気を​それぞれ​入れて​ふった​ものです。ろうそくを​燃やした​あとの​空気を​入れて​ふると、どちらと​同じ​ように​なりますか。",
+   "hints": [
+    "燃やした​あとの​空気には、何が​ふえて​いるかな。"
+   ],
+   "explain": "ろうそくを​燃やした​あとの​空気には​二酸化炭素が​ふえて​いるので、イの​ように​石灰水が​白く​にごります。",
+   "options": [
+    "イ",
+    "ア"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_breath_bag.webp",
+     "alt": "石灰水を​入れた​ふくろ2つ"
+    }
+   ],
+   "id": "rika.g6.burn.q20",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u4#tools",
+   "no": "り6-132"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.burn.tube",
+   "prompt": "気体検知管を​使うと、何が​分かりますか。",
+   "hints": [],
+   "explain": "気体検知管を​使うと、空気中の​酸素や​二酸化炭素の​割合（体積の​割合）を​調べる​ことが​できます。",
+   "options": [
+    "空気中の​酸素や​二酸化炭素の​割合",
+    "集気びんの​中の​空気の​重さ",
+    "集気びんの​中の​空気の​温度",
+    "集気びんの​中の​空気の​におい"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q21",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u4#tools",
+   "shuffle": true,
+   "no": "り6-133"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g6.burn.tube",
+   "prompt": "気体検知管の​使い方を、順に​ならべよう。",
+   "hints": [],
+   "explain": "両はしを​折り、けがを​しない​ように​カバーを​つけてから、採取器に​とりつけて​気体を​とりこみ、決められた​時間が​たってから​色の​変わった​ところの​目もりを​読みます。",
+   "items": [
+    "検知管の​両はしを​折る",
+    "折り口に​カバー（ゴムの​キャップ）を​つける",
+    "気体採取器に​検知管を​とりつけ、ハンドルを​引く",
+    "決められた​時間が​たってから​目もりを​読む"
+   ],
+   "id": "rika.g6.burn.q22",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u4#tools",
+   "no": "り6-134"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.burn.tube",
+   "prompt": "酸素用の​検知管は、使った​あとに​熱く​なるので、すぐに​さわらない。",
+   "hints": [],
+   "explain": "酸素用の​検知管は、使うと​熱く​なります。冷えるまで​さわらない​ように​します。",
+   "answer": true,
+   "id": "rika.g6.burn.q23",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u4#tools",
+   "no": "り6-135"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "石灰水を​白く​にごらせる​気体は​どれですか。",
+   "hints": [],
+   "explain": "二酸化炭素には、石灰水を​白く​にごらせる​性質が​あります。",
+   "options": [
+    "二酸化炭素",
+    "酸素",
+    "ちっ素",
+    "水じょう気"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q24",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "shuffle": true,
+   "no": "り6-136"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "ろうそくの​ほのおの​近くに​火の​ついた​線こうを​近づけると、けむりは​どう​動きますか。",
+   "hints": [],
+   "explain": "ほのおで​あたためられた​空気は​上へ​動くので、けむりも​ほのおの​上の​方へ​のぼって​いきます。",
+   "options": [
+    "ほのおの​上の​方へ​のぼって​いく",
+    "ほのおの​下の​方へ​おりて​いく",
+    "その​場から、まったく​動かない",
+    "横向きに、まっすぐ​進んで​いく"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q25",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-137"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.burn.lime",
+   "prompt": "木炭を​燃やした​あとの​集気びんに​石灰水を​入れて​ふると、どう​なりますか。",
+   "hints": [],
+   "explain": "木炭が​燃えると​二酸化炭素が​できるので、石灰水は​白く​にごります。",
+   "options": [
+    "白くにごる",
+    "変化しない",
+    "赤くなる",
+    "黄色くなる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.q26",
+   "level": "basic",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-138"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.burn.method",
+   "prompt": "石灰水で​調べると、燃えた​あとの​空気だけが​白く​にごりました。この​結果だけから​言える​ことは​どれですか。",
+   "hints": [
+    "石灰水で​分かるのは、どの​気体の​ことだったかな。"
+   ],
+   "explain": "石灰水で​分かるのは​二酸化炭素の​ことだけです。酸素が​へったか​どうかは、気体検知管などで​調べないと​言えません。",
+   "options": [
+    "燃えた​あとの​空気には、二酸化炭素が​ふえて​いる",
+    "燃えた​あとの​空気は、酸素が​へって​いる",
+    "燃えた​あとの​空気には、酸素が​まったく​ない",
+    "燃えた​あとの​空気には、ちっ素が​ない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-139"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.burn.change",
+   "prompt": "燃える​前の​空気で、酸素​およそ​21％、二酸化炭素​およそ​0.04％でした。燃えた​あとの​空気の​割合と​して、いちばん​近いのは​どれですか。",
+   "hints": [],
+   "explain": "ろうそくが​燃えると、酸素は​およそ​17％まで​へり、二酸化炭素は​およそ​3％に​ふえます。酸素は​なくなる​わけでは​ありません。",
+   "options": [
+    "酸素​およそ​17％、二酸化炭素​およそ​3％",
+    "酸素​およそ​0％、二酸化炭素​およそ​21％",
+    "酸素​およそ​21％、二酸化炭素​およそ​0.04％",
+    "酸素​およそ​25％、二酸化炭素​およそ​0％"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.burn.u3#change",
+   "shuffle": true,
+   "no": "り6-140"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "ろうそくの​火が​消えた​集気びんに、もう​一度火の​ついた​ろうそくを​入れると、どう​なりますか。",
+   "hints": [],
+   "explain": "火が​消えた​あとの​空気は、酸素の​割合が​少なく​なって​いるので、新しい​ろうそくを​入れても、すぐに​火が​消えます。",
+   "options": [
+    "すぐに​火が​消える",
+    "はげしく​燃える",
+    "しばらく​燃え​続ける",
+    "前より​長く​燃える"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-141"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.burn.gas",
+   "prompt": "火事の​ときに、火に​砂や​消火器の​あわを​かけると​火が​消えるのは​なぜですか。",
+   "hints": [],
+   "explain": "砂や​あわで​燃えて​いる​物を​おおうと、新しい​空気（酸素）が​ふれなく​なるので、火が​消えます。",
+   "options": [
+    "燃えて​いる​物に、新しい​空気が​ふれなく​なるから",
+    "砂や​あわに、酸素が​たくさん​ふくまれるから",
+    "燃えて​いる​物の、重さが​ふえるから",
+    "燃えて​いる​物が、大きく​なるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.burn.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.burn.u2#gas",
+   "shuffle": true,
+   "no": "り6-142"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.burn.flow",
+   "prompt": "図のアの​ように、底に​すき間が​なく​上の​口だけが​あいて​いる​集気びんで、ろうそくを​長く​燃やすには、どう​すると​よいですか。",
+   "hints": [],
+   "explain": "底に​すき間を​つくると、下から​新しい​空気が​入り、上から​出て​いく​流れが​できて、空気が​入れかわり​続けます。",
+   "options": [
+    "底に​すき間を​つくって、下から​空気を​入れる",
+    "上の​口に、ガラスの​ふたを​する",
+    "ろうそくを、もっと​短い​物に​する",
+    "集気びんの​内側を、水で​ぬらす"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_candle.webp",
+     "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ"
+    }
+   ],
+   "id": "rika.g6.burn.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.burn.u1#flow",
+   "shuffle": true,
+   "no": "り6-143"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-113",
+   "id": "rika.g6.burn.q01",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-114",
+   "id": "rika.g6.burn.q02",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-115",
+   "id": "rika.g6.burn.q03",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-116",
+   "id": "rika.g6.burn.q04",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-117",
+   "id": "rika.g6.burn.q05",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-118",
+   "id": "rika.g6.burn.q06",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-119",
+   "id": "rika.g6.burn.q07",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-120",
+   "id": "rika.g6.burn.q08",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-121",
+   "id": "rika.g6.burn.q09",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-122",
+   "id": "rika.g6.burn.q10",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-123",
+   "id": "rika.g6.burn.q11",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-124",
+   "id": "rika.g6.burn.q12",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-125",
+   "id": "rika.g6.burn.q13",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-126",
+   "id": "rika.g6.burn.q14",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-127",
+   "id": "rika.g6.burn.q15",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-128",
+   "id": "rika.g6.burn.q16",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-129",
+   "id": "rika.g6.burn.q17",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-130",
+   "id": "rika.g6.burn.q18",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-131",
+   "id": "rika.g6.burn.q19",
+   "world": "じっけんじょ／調べ方と道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-132",
+   "id": "rika.g6.burn.q20",
+   "world": "じっけんじょ／調べ方と道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-133",
+   "id": "rika.g6.burn.q21",
+   "world": "じっけんじょ／調べ方と道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-134",
+   "id": "rika.g6.burn.q22",
+   "world": "じっけんじょ／調べ方と道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-135",
+   "id": "rika.g6.burn.q23",
+   "world": "じっけんじょ／調べ方と道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-136",
+   "id": "rika.g6.burn.q24",
+   "world": "じっけんじょ／空気の成分と燃えるはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り6-137",
+   "id": "rika.g6.burn.q25",
+   "world": "じっけんじょ／燃え続けるには",
+   "level": "basic"
+  },
+  {
+   "no": "り6-138",
+   "id": "rika.g6.burn.q26",
+   "world": "じっけんじょ／燃える前と後の空気",
+   "level": "basic"
+  },
+  {
+   "no": "り6-139",
+   "id": "rika.g6.burn.a1",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-140",
+   "id": "rika.g6.burn.a2",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-141",
+   "id": "rika.g6.burn.a3",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-142",
+   "id": "rika.g6.burn.a4",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-143",
+   "id": "rika.g6.burn.a5",
+   "world": "じっけんじょ／はってん",
+   "level": "adv"
+  }
+ ]
+}

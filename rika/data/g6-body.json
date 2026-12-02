@@ -1,0 +1,929 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.body",
+ "grade": 6,
+ "unit": "動物のからだのはたらき",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g6.B.body.u1",
+   "key": "u1",
+   "name": "呼吸"
+  },
+  {
+   "id": "rika.g6.B.body.u2",
+   "key": "u2",
+   "name": "消化と吸収"
+  },
+  {
+   "id": "rika.g6.B.body.u3",
+   "key": "u3",
+   "name": "血液の​じゅんかん"
+  },
+  {
+   "id": "rika.g6.B.body.u4",
+   "key": "u4",
+   "name": "からだの​つながりと​調べ方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.body.breath",
+   "label": "呼吸と肺"
+  },
+  {
+   "tag": "rika.g6.body.digest",
+   "label": "消化管と​消化"
+  },
+  {
+   "tag": "rika.g6.body.saliva",
+   "label": "だ液の​はたらき"
+  },
+  {
+   "tag": "rika.g6.body.absorb",
+   "label": "吸収"
+  },
+  {
+   "tag": "rika.g6.body.blood",
+   "label": "心臓と血液"
+  },
+  {
+   "tag": "rika.g6.body.pulse",
+   "label": "はく動と​脈はく"
+  },
+  {
+   "tag": "rika.g6.body.organs",
+   "label": "かん臓・じん臓など"
+  },
+  {
+   "tag": "rika.g6.body.method",
+   "label": "実験の条件"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "図のア・イは、石灰水を​入れた​ふくろに、まわりの​空気とは​いた​空気を​それぞれ​入れて​ふった​ものです。は​いた​空気を​入れたのは​どちらですか。",
+   "hints": [
+    "石灰水が​白く​にごるのは、何が​ふくまれて​いる​ときかな。"
+   ],
+   "explain": "はいた​空気には​二酸化炭素が​多く​ふくまれて​いるので、イの​ように​石灰水が​白く​にごります。",
+   "options": [
+    "イ",
+    "ア"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_breath_bag.webp",
+     "alt": "石灰水を​入れた​ふくろ2つ"
+    }
+   ],
+   "id": "rika.g6.body.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "no": "り6-144"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "すう​空気と​くらべて、は​いた​空気は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "呼吸に​よって、空気中の​酸素の​一部が​とり入れられ、二酸化炭素が​出されるので、は​いた​空気は​酸素が​へり、二酸化炭素が​ふえて​います。",
+   "options": [
+    "酸素が​へり、二酸化炭素が​ふえて​いる",
+    "酸素が​ふえ、二酸化炭素が​へって​いる",
+    "酸素も​二酸化炭素も​変わらない",
+    "酸素が​まったく​なくなって​いる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "shuffle": true,
+   "no": "り6-145"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "人は​呼吸に​よって、酸素を​とり入れ、二酸化炭素を​はき出して​います。",
+   "blanks": [
+    {
+     "answer": "酸素",
+     "options": [
+      "酸素",
+      "二酸化炭素",
+      "ちっ素"
+     ]
+    },
+    {
+     "answer": "二酸化炭素",
+     "options": [
+      "二酸化炭素",
+      "酸素",
+      "ちっ素"
+     ]
+    }
+   ],
+   "id": "rika.g6.body.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "text": "呼吸に​よって、空気中の[[0]]の一部を​とり入れ、[[1]]をはき出して​いる。",
+   "no": "り6-146"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "図のイは、すった​空気から​酸素を​とり入れ、二酸化炭素を​出す​ところです。何と​いいますか。",
+   "hints": [],
+   "explain": "イは​肺です。肺で、空気中の​酸素が​血液に​とり入れられ、血液中の​二酸化炭素が​出されます。",
+   "options": [
+    "肺",
+    "心臓",
+    "気管",
+    "かん臓"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lung_heart.webp",
+     "alt": "人の​むねの​中（肺と​心臓）"
+    }
+   ],
+   "id": "rika.g6.body.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "shuffle": true,
+   "no": "り6-147"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "図のアは、口や​鼻から​すった​空気が​通る​管です。何と​いいますか。",
+   "hints": [],
+   "explain": "アは​気管です。すった​空気は​気管を​通って、左右の​肺に​入ります。",
+   "options": [
+    "気管",
+    "食道",
+    "血管",
+    "小腸"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lung_heart.webp",
+     "alt": "人の​むねの​中（肺と​心臓）"
+    }
+   ],
+   "id": "rika.g6.body.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "shuffle": true,
+   "no": "り6-148"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "はいた​空気の​中にも、酸素は​ふくまれて​いる。",
+   "hints": [
+    "はいた​空気を​気体検知管で​調べた​結果を​思い出そう。"
+   ],
+   "explain": "はいた​空気にも、酸素は​およそ​17％​ふくまれて​います。すった​空気の​酸素の​一部が​とり入れられるだけです。",
+   "answer": true,
+   "id": "rika.g6.body.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "no": "り6-149"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.body.breath",
+   "prompt": "魚は、えらで​水の​中に​とけて​いる​酸素を​とり入れて​いる。",
+   "hints": [],
+   "explain": "魚は、えらを​通して、水の​中に​とけて​いる​酸素を​とり入れ、二酸化炭素を​出して​います。",
+   "answer": true,
+   "id": "rika.g6.body.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u1#breath",
+   "no": "り6-150"
+  },
+  {
+   "kind": "match",
+   "set": "u2",
+   "tag": "rika.g6.body.digest",
+   "prompt": "図のア〜オと、部分の​名前を​むすぼう。",
+   "hints": [],
+   "explain": "アは​口、イは​食道、ウは​胃、エは​小腸、オは​大腸です。口から​こう門までの、食べ物の​通り道を​消化管と​いいます。",
+   "pairs": [
+    [
+     "ア",
+     "口"
+    ],
+    [
+     "イ",
+     "食道"
+    ],
+    [
+     "ウ",
+     "胃"
+    ],
+    [
+     "エ",
+     "小腸"
+    ],
+    [
+     "オ",
+     "大腸"
+    ]
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_digest.webp",
+     "alt": "人の消化管"
+    }
+   ],
+   "id": "rika.g6.body.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "no": "り6-151"
+  },
+  {
+   "kind": "order",
+   "set": "u2",
+   "tag": "rika.g6.body.digest",
+   "prompt": "食べ物が​通る​順に​ならべよう。",
+   "hints": [],
+   "explain": "食べ物は、口→食道→胃→小腸→大腸の​順に​通り、こう​門から​出されます。",
+   "items": [
+    "口",
+    "食道",
+    "胃",
+    "小腸",
+    "大腸"
+   ],
+   "id": "rika.g6.body.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "no": "り6-152"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.body.absorb",
+   "prompt": "図で、消化された​養分が​主に​吸収されるのはア〜オの​どこですか。",
+   "hints": [
+    "とても​長くて、内側に​ひだが​たくさん​ある​部分だよ。"
+   ],
+   "explain": "エの​小腸で、消化された​養分が​水と​いっしょに​吸収され、血液に​入ります。",
+   "options": [
+    "エ",
+    "ウ",
+    "オ",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_digest.webp",
+     "alt": "人の消化管"
+    }
+   ],
+   "id": "rika.g6.body.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "no": "り6-153"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.body.absorb",
+   "prompt": "図のオでは、主に​何が​吸収されますか。",
+   "hints": [],
+   "explain": "オの​大腸では、主に​水が​吸収されます。吸収されなかった​物は、こう​門から​ふんと​して​出されます。",
+   "options": [
+    "水",
+    "でんぷん",
+    "酸素",
+    "血液"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_digest.webp",
+     "alt": "人の消化管"
+    }
+   ],
+   "id": "rika.g6.body.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "shuffle": true,
+   "no": "り6-154"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.body.digest",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "食べ物を​吸収されやすい​物に​変える​ことを​消化と​いいます。だ液には、でんぷんを​別の​物に​変える​はたらきが​あります。",
+   "blanks": [
+    {
+     "answer": "消化",
+     "options": [
+      "消化",
+      "呼吸",
+      "吸収"
+     ]
+    },
+    {
+     "answer": "だ液",
+     "options": [
+      "だ液",
+      "血液",
+      "胃液"
+     ]
+    }
+   ],
+   "id": "rika.g6.body.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "text": "食べ物を、からだに​吸収されやすい​物に​変える​ことを[[0]]という。口から​出る[[1]]には、でんぷんを​別の​物に​変える​はたらきが​ある。",
+   "no": "り6-155"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.body.saliva",
+   "prompt": "でんぷんに​だ液を​まぜて、体温くらいの​温度に​して​しばらく​置きました。ヨウ素液を​加えた​ときの​色は​どう​なりますか。",
+   "hints": [
+    "だ液は、でんぷんを​どう​する​はたらきが​あったかな。"
+   ],
+   "explain": "だ液の​はたらきで、でんぷんが​別の​物に​変わるので、ヨウ素液を​加えても​青むらさき色に​なりません。",
+   "options": [
+    "変わらない",
+    "青むらさき色",
+    "赤色",
+    "白くにごる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "shuffle": true,
+   "no": "り6-156"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.body.saliva",
+   "prompt": "だ液の​はたらきを​調べる​実験で、でんぷんの​液を​入れた​試験管を約40℃の​湯に​つけるのは​なぜですか。",
+   "hints": [],
+   "explain": "だ液は​体の​中で​はたらくので、体温に​近い約40℃に​して​調べます。",
+   "options": [
+    "体の​中と​同じくらいの​温度に​する​ため",
+    "液を​ふっとうさせる​ため",
+    "でんぷんを​こおらせる​ため",
+    "液の​色を​変える​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "shuffle": true,
+   "no": "り6-157"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.body.digest",
+   "prompt": "胃では、胃液に​よって​食べ物が​消化される。",
+   "hints": [],
+   "explain": "胃から​出る​胃液などの​消化液に​よって、食べ物は​消化されます。",
+   "answer": true,
+   "id": "rika.g6.body.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u2#digest",
+   "no": "り6-158"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.body.blood",
+   "prompt": "図のウは、血液を​全身に​送り出す​ポンプの​はたらきを​して​います。何と​いいますか。",
+   "hints": [],
+   "explain": "ウは​心臓です。心臓は、ちぢんだり​ゆるんだり​して、血液を​全身に​送り出して​います。",
+   "options": [
+    "心臓",
+    "肺",
+    "かん臓",
+    "胃"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lung_heart.webp",
+     "alt": "人の​むねの​中（肺と​心臓）"
+    }
+   ],
+   "id": "rika.g6.body.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "no": "り6-159"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g6.body.blood",
+   "prompt": "血液が​全身に​運んで​いる​物を、すべて​えらぼう。",
+   "hints": [],
+   "explain": "血液は、酸素や​養分を​全身に​運び、全身で​できた​二酸化炭素や​いらなく​なった​物を​運び出して​います。消化されなかった​食べ物の​かすは、血液では​なく、大腸を​通って​こう門から​出されます。",
+   "options": [
+    "酸素",
+    "養分",
+    "二酸化炭素",
+    "消化されなかった​食べ物の​かす"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "id": "rika.g6.body.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "showCount": false,
+   "no": "り6-160"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.body.pulse",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "心臓の​動きを​はく動、はく動が​血管を​つたわって​手首などで​感じられる​ものを​脈はくと​いいます。",
+   "blanks": [
+    {
+     "answer": "はく動",
+     "options": [
+      "はく動",
+      "脈はく",
+      "呼吸"
+     ]
+    },
+    {
+     "answer": "脈はく",
+     "options": [
+      "脈はく",
+      "はく動",
+      "呼吸"
+     ]
+    }
+   ],
+   "id": "rika.g6.body.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "text": "心臓が​規則​正しく​ちぢんだり​ゆるんだり​する​動きを[[0]]という。その​動きが​血管を​つたわって、手首などで​感じられる​ものを[[1]]という。",
+   "no": "り6-161"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.body.pulse",
+   "prompt": "運動した​あと、はく動の​回数は​どう​なりますか。",
+   "hints": [],
+   "explain": "運動すると、からだが​たくさんの​酸素や​養分を​必要と​するので、心臓の​はく動が​ふえ、血液を​多く​送り出します。",
+   "options": [
+    "ふえる",
+    "へる",
+    "変わらない",
+    "止まる"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "no": "り6-162"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.body.pulse",
+   "prompt": "1分間の​はく動の​数と、脈はくの​数は、ほぼ​同じで​ある。",
+   "hints": [],
+   "explain": "脈はくは、心臓の​はく動が​血管を​つたわった​ものなので、その​数は​ほぼ​同じです。",
+   "answer": true,
+   "id": "rika.g6.body.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "no": "り6-163"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.body.blood",
+   "prompt": "血液は、どこを​通って​全身を​めぐって​いますか。",
+   "hints": [],
+   "explain": "血液は、心臓から​送り出され、血管を​通って​全身を​めぐり、また​心臓に​もどって​きます。",
+   "options": [
+    "血管",
+    "気管",
+    "食道",
+    "消化管"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "no": "り6-164"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.body.organs",
+   "prompt": "吸収した​養分の​一部を​一時​たくわえ、必要な​ときに​全身に​送り出すのは​どこですか。",
+   "hints": [],
+   "explain": "かん臓は、吸収した​養分の​一部を​一時​たくわえ、必要な​ときに​全身に​送り出します。",
+   "options": [
+    "かん臓",
+    "じん臓",
+    "肺",
+    "大腸"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u4#organs",
+   "shuffle": true,
+   "no": "り6-165"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.body.organs",
+   "prompt": "血液の​中から​いらなく​なった​物を​とりのぞいて、にょうを​つくるのは​どこですか。",
+   "hints": [],
+   "explain": "じん臓は、血液の​中の​いらなく​なった​物を​とりのぞいて、にょうを​つくります。にょうは、ぼうこうに​ためられてから​出されます。",
+   "options": [
+    "じん臓",
+    "かん臓",
+    "心臓",
+    "胃"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u4#organs",
+   "shuffle": true,
+   "no": "り6-166"
+  },
+  {
+   "kind": "group",
+   "set": "u4",
+   "tag": "rika.g6.body.organs",
+   "prompt": "呼吸・消化・血液の​じゅんかんの​うち、主に​どの​はたらきに​かかわる​部分か​分けよう。",
+   "hints": [],
+   "explain": "肺と​気管は​呼吸、胃と​小腸は​消化（と​吸収）、心臓と​血管は​血液の​じゅんかんに​かかわって​います。",
+   "groups": [
+    "呼吸",
+    "消化",
+    "血液の​じゅんかん"
+   ],
+   "items": [
+    {
+     "label": "肺",
+     "group": 0
+    },
+    {
+     "label": "気管",
+     "group": 0
+    },
+    {
+     "label": "胃",
+     "group": 1
+    },
+    {
+     "label": "小腸",
+     "group": 1
+    },
+    {
+     "label": "心臓",
+     "group": 2
+    },
+    {
+     "label": "血管",
+     "group": 2
+    }
+   ],
+   "id": "rika.g6.body.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u4#organs",
+   "no": "り6-167"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.body.organs",
+   "prompt": "からだの​中の​いろいろな​部分は、血液に​よって​つながり、たがいに​関わり合って​はたらいて​いる。",
+   "hints": [],
+   "explain": "肺で​とり入れた​酸素や​小腸で​吸収した​養分は、血液に​よって​全身に​運ばれます。からだの​部分は、たがいに​関わり合って​はたらいて​います。",
+   "answer": true,
+   "id": "rika.g6.body.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.body.u4#organs",
+   "no": "り6-168"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.body.method",
+   "prompt": "「よく​かむと、だ液で​でんぷんが​早く​変化する」かを​調べます。ご飯つぶを​入れた​ふくろを​2つ​用意し、同じ​量の​だ液を​入れて、アは​ご飯つぶを​指で​軽く​おさえ、イは​ご飯つぶを​つぶしました。アを​軽く​おさえるのは、イと​何の​条件を​そろえる​ためですか。",
+   "hints": [],
+   "explain": "イは​つぶす​ときに​指で​ふくろを​おさえるので、だ液が​まざります。アも​軽く​おさえて、だ液との​まざり方を​そろえます。かえる​条件は「つぶすか​どうか」だけです。",
+   "options": [
+    "だ液との​まざり方",
+    "ふくろの​温度",
+    "調べる時間",
+    "ご飯つぶの数"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.body.u2#digest",
+   "shuffle": true,
+   "no": "り6-169"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.body.method",
+   "prompt": "ヨウ素液で​青むらさき色に​した​ご飯つぶを​ふくろ2つに​入れ、同じ​量の​だ液を​加えて、アは​つぶさずに​軽く​おさえ、イは​つぶしました。「よく​かむと、でんぷんが​早く​変化する」と​いう​考えが​正しければ、ヨウ素液の​色は​どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "よく​かむ（つぶす）と​だ液が​よく​まざり、でんぷんが​早く​変化するので、イの​方が​早く​ヨウ素液の​青むらさき色が​消えると​考えられます。",
+   "options": [
+    "つぶしたイの​方が、早く​青むらさき色が​消える",
+    "つぶさない​アの​方が、早く​青むらさき色が​消える",
+    "どちらも​同じ​ように、青むらさき色が​消える",
+    "どちらも、ずっと​青むらさき色の​まま"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.body.u2#digest",
+   "shuffle": true,
+   "no": "り6-170"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.body.blood",
+   "prompt": "肺から​心臓に​もどって​くる​血液と、全身から​心臓に​もどって​くる​血液を​くらべると、酸素を​多く​ふくんで​いるのは​どちらですか。",
+   "hints": [],
+   "explain": "肺で​酸素を​とり入れた​血液が​心臓に​もどるので、肺から​もどる​血液の​方が​酸素を​多く​ふくんで​います。",
+   "options": [
+    "肺から​もどって​くる​血液",
+    "全身から​もどって​くる​血液",
+    "どちらも​同じ",
+    "どちらにも、酸素は​ふくまれない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "no": "り6-171"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.body.blood",
+   "prompt": "小腸からかん臓へ​向かう​血液に、とくに​多く​ふくまれて​いるのは​何ですか。",
+   "hints": [],
+   "explain": "小腸で​吸収された​養分は​血液に​入り、かん臓へ​運ばれます。",
+   "options": [
+    "吸収された​養分",
+    "肺で​とり入れた​酸素",
+    "にょうの​もとに​なる物",
+    "空気中の​ちっ素"
+   ],
+   "answer": 0,
+   "id": "rika.g6.body.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.body.u3#blood",
+   "shuffle": true,
+   "no": "り6-172"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g6.body.breath",
+   "prompt": "肺には​筋肉が​ないので、肺だけで​空気を​すいこむ​ことは​できない。",
+   "hints": [],
+   "explain": "肺には​筋肉が​なく、まわりの​ろっ骨や​横かくまくなどが​動く​ことで、肺が​ふくらんだり​ちぢんだり​して、空気が​出入りします。",
+   "answer": true,
+   "id": "rika.g6.body.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.body.u1#breath",
+   "no": "り6-173"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-144",
+   "id": "rika.g6.body.q01",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-145",
+   "id": "rika.g6.body.q02",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-146",
+   "id": "rika.g6.body.q03",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-147",
+   "id": "rika.g6.body.q04",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-148",
+   "id": "rika.g6.body.q05",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-149",
+   "id": "rika.g6.body.q06",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-150",
+   "id": "rika.g6.body.q07",
+   "world": "いきものの もり／呼吸",
+   "level": "basic"
+  },
+  {
+   "no": "り6-151",
+   "id": "rika.g6.body.q08",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-152",
+   "id": "rika.g6.body.q09",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-153",
+   "id": "rika.g6.body.q10",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-154",
+   "id": "rika.g6.body.q11",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-155",
+   "id": "rika.g6.body.q12",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-156",
+   "id": "rika.g6.body.q13",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-157",
+   "id": "rika.g6.body.q14",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-158",
+   "id": "rika.g6.body.q15",
+   "world": "いきものの もり／消化と吸収",
+   "level": "basic"
+  },
+  {
+   "no": "り6-159",
+   "id": "rika.g6.body.q16",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-160",
+   "id": "rika.g6.body.q17",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-161",
+   "id": "rika.g6.body.q18",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-162",
+   "id": "rika.g6.body.q19",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-163",
+   "id": "rika.g6.body.q20",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-164",
+   "id": "rika.g6.body.q21",
+   "world": "いきものの もり／血液のじゅんかん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-165",
+   "id": "rika.g6.body.q22",
+   "world": "いきものの もり／からだのつながりと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-166",
+   "id": "rika.g6.body.q23",
+   "world": "いきものの もり／からだのつながりと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-167",
+   "id": "rika.g6.body.q24",
+   "world": "いきものの もり／からだのつながりと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-168",
+   "id": "rika.g6.body.q25",
+   "world": "いきものの もり／からだのつながりと調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-169",
+   "id": "rika.g6.body.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-170",
+   "id": "rika.g6.body.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-171",
+   "id": "rika.g6.body.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-172",
+   "id": "rika.g6.body.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-173",
+   "id": "rika.g6.body.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

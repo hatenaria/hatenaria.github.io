@@ -359,6 +359,36 @@
    ],
    "file": "g5-typhoon.json",
    "order": 5
+  },
+  {
+   "key": "burn",
+   "id": "rika.g6.A.burn",
+   "grade": 6,
+   "area": "jikken",
+   "strand": "particle",
+   "name": "物の​燃え方と​空気",
+   "file": "g6-burn.json",
+   "order": 1
+  },
+  {
+   "key": "body6",
+   "id": "rika.g6.B.body",
+   "grade": 6,
+   "area": "mori",
+   "strand": "life",
+   "name": "動物の​からだの​はたらき",
+   "file": "g6-body.json",
+   "order": 2
+  },
+  {
+   "key": "plant6",
+   "id": "rika.g6.B.plant",
+   "grade": 6,
+   "area": "mori",
+   "strand": "life",
+   "name": "植物の​からだの​はたらき",
+   "file": "g6-plant.json",
+   "order": 3
   }
  ]
 }

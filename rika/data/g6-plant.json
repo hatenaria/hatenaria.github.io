@@ -1,0 +1,872 @@
+{
+ "version": "0.5.0",
+ "format": "quiz-kit 0.2.0",
+ "subject": "rika",
+ "unitId": "rika.g6.B.plant",
+ "grade": 6,
+ "unit": "植物のからだのはたらき",
+ "area": "mori",
+ "units": [
+  {
+   "id": "rika.g6.B.plant.u1",
+   "key": "u1",
+   "name": "水の通り道"
+  },
+  {
+   "id": "rika.g6.B.plant.u2",
+   "key": "u2",
+   "name": "葉から​出て​いく水"
+  },
+  {
+   "id": "rika.g6.B.plant.u3",
+   "key": "u3",
+   "name": "日光と​でんぷん"
+  },
+  {
+   "id": "rika.g6.B.plant.u4",
+   "key": "u4",
+   "name": "実験の​計画と​考え方"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "rika.g6.plant.water",
+   "label": "根・くき・葉の​水の​通り道"
+  },
+  {
+   "tag": "rika.g6.plant.transpire",
+   "label": "蒸散"
+  },
+  {
+   "tag": "rika.g6.plant.stomata",
+   "label": "気こう"
+  },
+  {
+   "tag": "rika.g6.plant.starch",
+   "label": "日光と​でんぷん"
+  },
+  {
+   "tag": "rika.g6.plant.iodine",
+   "label": "でんぷんの​調べ方"
+  },
+  {
+   "tag": "rika.g6.plant.method",
+   "label": "実験の​条件と​理由"
+  }
+ ],
+ "questions": [
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "図は、根を​赤い​色水に​つけて​おいた​ホウセンカの​くきを、横と​縦に​切った​ものです。赤く​なって​いる​部分は​何ですか。",
+   "hints": [],
+   "explain": "赤く​なって​いる​部分は、根から​とり入れた​水が​通る​管（水の​通り道）です。",
+   "options": [
+    "水の通り道",
+    "養分を​ためる所",
+    "空気の​通り道",
+    "くきの皮"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_stem_cut.webp",
+     "alt": "赤い​色水に​さした​ホウセンカの​くきの​切り口"
+    }
+   ],
+   "id": "rika.g6.plant.q01",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "shuffle": true,
+   "no": "り6-174"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "ホウ​センカの​根を​色水に​つけて​おくと、どこが​色水で​そまりますか。",
+   "hints": [],
+   "explain": "根から​とり入れられた​水は、根・くき・葉に​ある​水の​通り道を​通って、からだ全体に​運ばれます。",
+   "options": [
+    "根・くき・葉の​水の​通り道",
+    "根の​先の​部分だけ",
+    "花びらの​部分だけ",
+    "くきの​表面の​皮だけ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q02",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "shuffle": true,
+   "no": "り6-175"
+  },
+  {
+   "kind": "fill",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "植物は​根から​水を​とり入れ、くきの​水の​通り道を​通して、葉などからだ​全体に​運んで​います。",
+   "blanks": [
+    {
+     "answer": "根",
+     "options": [
+      "根",
+      "葉",
+      "花"
+     ]
+    },
+    {
+     "answer": "葉",
+     "options": [
+      "葉",
+      "根",
+      "土"
+     ]
+    }
+   ],
+   "id": "rika.g6.plant.q03",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "text": "植物は、[[0]]から​水を​とり入れ、くきの​中の​水の​通り道を​通って、[[1]]まで​運んで​いる。",
+   "no": "り6-176"
+  },
+  {
+   "kind": "tf",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "水の​通り道は、根・くき・葉で​つながって​いる。",
+   "hints": [],
+   "explain": "水の​通り道は、根から​くき、葉まで、ひとつながりに​なって​います。",
+   "answer": true,
+   "id": "rika.g6.plant.q04",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "no": "り6-177"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "根から​とり入れた​水が​通る​順に​ならべよう。",
+   "hints": [],
+   "explain": "水は、根→くき→葉と​運ばれ、葉から​水じょう気に​なって​空気中に​出て​いきます。",
+   "items": [
+    "根",
+    "くき",
+    "葉",
+    "空気中"
+   ],
+   "id": "rika.g6.plant.q05",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "no": "り6-178"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "図のア・イは、葉の​ついた​植物と、葉を​とった​植物に​ふくろを​かぶせて、日光に​当てた​ものです。ふくろの​内側が​たくさん​くもったのは​どちらですか。",
+   "hints": [
+    "水は、主に​植物の​どこから​出て​いくかな。"
+   ],
+   "explain": "葉から​水が​水じょう気に​なって​出て​いくので、葉の​ついたアの​ふくろの​内側が​たくさん​くもります。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_plant_bag.webp",
+     "alt": "ふくろを​かぶせた​植物2つ"
+    }
+   ],
+   "id": "rika.g6.plant.q06",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "no": "り6-179"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "図の​実験から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "葉を​とったイの​ふくろは​ほとんど​くもらなかったので、水は​主に​葉から​出て​いく​ことが​分かります。",
+   "options": [
+    "水は、主に​葉から​出て​いく",
+    "水は、主に​くきから​出て​いく",
+    "水は、主に​根から​出て​いく",
+    "水は、植物から​出て​いかない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_plant_bag.webp",
+     "alt": "ふくろを​かぶせた​植物2つ"
+    }
+   ],
+   "id": "rika.g6.plant.q07",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-180"
+  },
+  {
+   "kind": "fill",
+   "set": "u2",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "植物の​葉から、水が​水じょう気に​なって​出て​いく​ことを​蒸散と​いいます。",
+   "blanks": [
+    {
+     "answer": "水じょう気",
+     "options": [
+      "水じょう気",
+      "氷",
+      "酸素"
+     ]
+    },
+    {
+     "answer": "蒸散",
+     "options": [
+      "蒸散",
+      "呼吸",
+      "消化"
+     ]
+    }
+   ],
+   "id": "rika.g6.plant.q08",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "text": "根から​とり入れられた​水は、主に​葉から[[0]]になって​空気中に​出て​いく。この​ことを[[1]]という。",
+   "no": "り6-181"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.plant.stomata",
+   "prompt": "図は、けんび鏡で​見た​葉の​表面です。アの​小さな​穴を​何と​いいますか。",
+   "hints": [],
+   "explain": "アは​気こうです。葉の​表面に​たくさん​ある​小さな​穴で、ここから​水が​水じょう気に​なって​出て​いきます。",
+   "options": [
+    "気こう",
+    "水の通り道",
+    "根毛",
+    "さいぼう"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_leaf_stomata.webp",
+     "alt": "けんび鏡で​見た​葉の​表面"
+    }
+   ],
+   "id": "rika.g6.plant.q09",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-182"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.plant.stomata",
+   "prompt": "気こうは、主に​葉の​表面に​ある。",
+   "hints": [],
+   "explain": "気こうは、主に​葉の​表面（とくに​裏側）に​たくさん​あります。",
+   "answer": true,
+   "id": "rika.g6.plant.q10",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "no": "り6-183"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "ふくろを​かぶせる​実験で、ふくろの​口を​くきの​ところで​しっかり​しばるのは​なぜですか。",
+   "hints": [],
+   "explain": "ふくろの​口を​しっかり​しばると、土などから​出た​水じょう気が​ふくろに​入らず、植物から​出た​水だけを​調べる​ことが​できます。",
+   "options": [
+    "土や​はちからの​水じょう気が​入らない​ように​する​ため",
+    "ふくろが、風で​とばない​ように​する​ため",
+    "植物が、たおれない​ように​する​ため",
+    "日光が、よく​当たる​ように​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q11",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-184"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "図のア・イは、日光に​当てた​葉と、アルミニウムはくで​おおって​日光に​当てなかった​葉を、ヨウ素液で​調べた​ものです。日光に​当てた​葉は​どちらですか。",
+   "hints": [
+    "ヨウ素液が​青むらさき色に​なるのは、何が​ある​ときかな。"
+   ],
+   "explain": "アは​青むらさき色に​なって​いるので、でんぷんが​あります。日光に​当てた​葉では、でんぷんが​できます。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_leaf_starch.webp",
+     "alt": "ヨウ素液で​調べた​2まいの葉"
+    }
+   ],
+   "id": "rika.g6.plant.q12",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "no": "り6-185"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "図の​結果から​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "日光に​当てた​葉だけに​でんぷんが​あったので、葉に​日光が​当たると​でんぷんが​できる​ことが​分かります。",
+   "options": [
+    "葉に​日光が​当たると、でんぷんが​できる",
+    "葉に​日光が​当たると、でんぷんが​なくなる",
+    "日光に​関係​なく、でんぷんが​できる",
+    "アルミニウムはくから、でんぷんが​できる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_leaf_starch.webp",
+     "alt": "ヨウ素液で​調べた​2まいの葉"
+    }
+   ],
+   "id": "rika.g6.plant.q13",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "shuffle": true,
+   "no": "り6-186"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "hints": [],
+   "explain": "植物の​葉に​日光が​当たると、でんぷんが​できます。植物は、成長する​ための​養分を​自分で​つくって​います。",
+   "blanks": [
+    {
+     "answer": "でんぷん",
+     "options": [
+      "でんぷん",
+      "二酸化炭素",
+      "水じょう気"
+     ]
+    },
+    {
+     "answer": "養分",
+     "options": [
+      "養分",
+      "水",
+      "酸素"
+     ]
+    }
+   ],
+   "id": "rika.g6.plant.q14",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "text": "植物の​葉に​日光が​当たると、[[0]]ができる。植物は、成長する​ための[[1]]を自分で​つくって​いる。",
+   "no": "り6-187"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g6.plant.iodine",
+   "prompt": "葉に​でんぷんが​あるかを​調べる​手順を、順に​ならべよう。",
+   "hints": [],
+   "explain": "葉を​湯で​やわらかく​し、ろ紙に​はさんで​たたいて​葉の​でんぷんを​ろ紙に​うつし、ヨウ素液に​つけて​色の​変化を​見ます（たたき染め）。",
+   "items": [
+    "葉を​湯に​入れて、やわらかく​する",
+    "葉を​ろ紙に​はさんで、木づちで​たたく",
+    "ろ紙を、うすい​ヨウ素液に​つける",
+    "色の​変化を​見る"
+   ],
+   "id": "rika.g6.plant.q15",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "no": "り6-188"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.plant.iodine",
+   "prompt": "葉を​エタノールに​つけて​調べる​方法で、エタノールに​つけるのは​なぜですか。",
+   "hints": [],
+   "explain": "エタノールで​葉の​緑色を​ぬくと、ヨウ素液に​よる​色の​変化が​見やすく​なります。",
+   "options": [
+    "葉の​緑色を​ぬいて、色を​見やすく​する​ため",
+    "葉に、でんぷんを​つくらせる​ため",
+    "葉を、かたく​して​切りやすく​する​ため",
+    "葉を、冷やして​かれにくく​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q16",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "shuffle": true,
+   "no": "り6-189"
+  },
+  {
+   "kind": "tf",
+   "set": "u3",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "植物も、動物と​同じ​ように、呼吸を​して​酸素を​とり入れ、二酸化炭素を​出して​いる。",
+   "hints": [],
+   "explain": "植物も​呼吸を​して​います。日光が​当たって​いる​ときは、呼吸とは​別に、二酸化炭素を​とり入れて​酸素を​出す​はたらきも​して​います。",
+   "answer": true,
+   "id": "rika.g6.plant.q17",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "no": "り6-190"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.plant.method",
+   "prompt": "日光と​でんぷんの​関係を​調べる​実験で、前の​日の​午後から​葉を​アルミニウムはくで​おおって​おくのは​なぜですか。",
+   "hints": [
+    "調べる​前から​葉に​でんぷんが​あったら、どう​なるかな。"
+   ],
+   "explain": "前の​日から​日光に​当てないで​おくと、葉の​でんぷんは​なく​なります。そう​すると、次の​日に​見つかった​でんぷんが、その​日に​できた​ものだと​分かります。",
+   "options": [
+    "葉に​ある​でんぷんを、なくして​おく​ため",
+    "葉に、でんぷんを​ためて​おく​ため",
+    "葉を、あたためて​おく​ため",
+    "葉が、かれ​ない​ように​する​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q18",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u4#method",
+   "shuffle": true,
+   "no": "り6-191"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.plant.method",
+   "prompt": "晴れた​日の​朝、おおいを​とって​すぐに​調べた​葉（ア）に​でんぷんが​なかった​ことは、何を​確かめる​ためですか。",
+   "hints": [],
+   "explain": "朝の​時点で​でんぷんが​ない​ことを​確かめて​おくと、その​あと日光に​当てた​葉で​見つかった​でんぷんが、日光に​当てて​できた​ものだと​言えます。",
+   "options": [
+    "朝の​時点で、葉に​でんぷんが​ない​こと",
+    "朝の​時点で、葉に​でんぷんが​ある​こと",
+    "日光が、葉に​当たって​いた​こと",
+    "葉が、かれて​いない​こと"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q19",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u4#method",
+   "shuffle": true,
+   "no": "り6-192"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.plant.method",
+   "prompt": "おおいを​とって​日光に​当てる​葉と、おおいを​した​ままの​葉を​くらべます。変える​条件は​どれですか。",
+   "hints": [],
+   "explain": "かえる条件は、日光に​当てるか​どうかだけです。葉の​大きさや​植物、調べる​時こくは​同じに​します。",
+   "options": [
+    "日光に​当てるか、当てないか",
+    "使う​葉の​大きさや形",
+    "使う​植物の​種類や​かぶ",
+    "調べる​時こくや​日にち"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q20",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u4#method",
+   "shuffle": true,
+   "no": "り6-193"
+  },
+  {
+   "kind": "tf",
+   "set": "u4",
+   "tag": "rika.g6.plant.method",
+   "prompt": "どの​葉の​実験か​分かる​ように、葉に​切りこみを​入れるなどの​目印を​つけて​おく。",
+   "hints": [],
+   "explain": "3まいの​葉は​見た​目が​同じなので、切りこみなどの​目印を​つけて、どの​葉か​区別​できる​ように​します。",
+   "answer": true,
+   "id": "rika.g6.plant.q21",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u4#method",
+   "no": "り6-194"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.plant.water",
+   "prompt": "図の​左は、くきを​横に​切った​切り口です。赤く​そまった​水の​通り道は、どの​ように​ならんで​いますか。",
+   "hints": [],
+   "explain": "ホウ​センカの​くきでは、水の​通り道が、切り口の​まわりに​輪の​ように​ならんで​います。",
+   "options": [
+    "輪の​ように、まわりに​ならんで​いる",
+    "まん中に、1つだけ​ある",
+    "切り口の​全体に、広がって​いる",
+    "どこにも​見られない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_stem_cut.webp",
+     "alt": "赤い​色水に​さした​ホウセンカの​くきの​切り口"
+    }
+   ],
+   "id": "rika.g6.plant.q22",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u1#water",
+   "shuffle": true,
+   "no": "り6-195"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.plant.stomata",
+   "prompt": "気こうから、空気中に​出て​いく​物は​どれですか。",
+   "hints": [],
+   "explain": "根から​運ばれて​きた​水は、気こうから​水じょう気に​なって​出て​いきます。",
+   "options": [
+    "水じょう気",
+    "でんぷん",
+    "花粉",
+    "土"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q23",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-196"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "蒸散は、日光が​よく​当たって​いる​ときに、さかんに​行われる。",
+   "hints": [],
+   "explain": "日光が​よく​当たって​いる​ときは、気こうが​開いて、蒸散が​さかんに​行われます。",
+   "answer": true,
+   "id": "rika.g6.plant.q24",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "no": "り6-197"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.plant.iodine",
+   "prompt": "でんぷんが​あると、ヨウ素液は​何色に​変わりますか。",
+   "hints": [],
+   "explain": "ヨウ素液は、でんぷんに​ふれると​青むらさき色に​変わります。",
+   "options": [
+    "青むらさき色",
+    "赤色",
+    "黄色",
+    "白色"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "shuffle": true,
+   "no": "り6-198"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.plant.method",
+   "prompt": "うたさんは「前の​日の​午後に​アルミニウムはくで​おおえば、前の​日には​葉に​でんぷんが​できない。朝のアの​葉に​でんぷんが​あれば、イの​葉の​でんぷんは​今日​つくられたと​言える」と​言いました。正しく​ないのは​どこですか。",
+   "hints": [],
+   "explain": "朝のアの​葉に​でんぷんが​ない​ことを​確かめて、はじめて、日光に​当てたイの​葉の​でんぷんが​その​日に​できた​ものだと​言えます。",
+   "options": [
+    "「アの​葉に​でんぷんが​あれば」→「なければ」",
+    "「前の​日の​午後に」→「前の​日の​朝に」",
+    "「でんぷんが​できない」→「できる」",
+    "「今日​つくられた」→「前の​日に​つくられた」"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.a1",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.plant.u4#method",
+   "shuffle": true,
+   "no": "り6-199"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "同じくらいの​大きさの、葉の​多い​木と​少ない​木が​あります。蒸散で​より​多くの​水を​出すのは​どちらだと​考えられますか。",
+   "hints": [],
+   "explain": "蒸散は​主に​葉の​気こうから​行われるので、葉が​多いほど​多くの​水を​出すと​考えられます。",
+   "options": [
+    "葉の多い木",
+    "葉の​少ない木",
+    "どちらも​同じ",
+    "どちらも​出さない"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.a2",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-200"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.plant.water",
+   "prompt": "切り花を​長持ちさせる​ために、水の​中で​くきの​先を​切り​なおす​ことが​あります。なぜだと​考えられますか。",
+   "hints": [],
+   "explain": "水の​中で​切ると、水の​通り道に​空気が​入りにくく、水を​よく​吸い上げる​ことが​できます。",
+   "options": [
+    "通り道に​空気が​入らず、水を​吸いやすく​する​ため",
+    "くきを​短く​して、花を​軽く​する​ため",
+    "花の​色を、もっと​こく​する​ため",
+    "くきの​切り口から、養分を​出す​ため"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.a3",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.plant.u1#water",
+   "shuffle": true,
+   "no": "り6-201"
+  },
+  {
+   "kind": "tf",
+   "tag": "rika.g6.plant.starch",
+   "prompt": "ジャガイモの​いもに​たくわえられて​いる​でんぷんは、葉で​つくられた​でんぷんが​もとに​なって​いる。",
+   "hints": [],
+   "explain": "葉で​日光を​受けて​つくられた​でんぷんは、水に​とける​物に​変わって​運ばれ、いもなどに​たくわえられます。",
+   "answer": true,
+   "id": "rika.g6.plant.a4",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.plant.u3#starch",
+   "no": "り6-202"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.plant.transpire",
+   "prompt": "夏の​暑い​日に、木かげが​すずしく​感じられる​理由の​1つと​して​考えられる​ことは​どれですか。",
+   "hints": [],
+   "explain": "葉から​水が​水じょう気に​なって​出て​いく​とき、まわりの​熱を​うばうので、木の​まわりが​すずしく​なります（日かげに​なる​ことも​理由の​1つです）。",
+   "options": [
+    "葉から​蒸散した​水が、まわりの​熱を​うばうから",
+    "木が、つめたい​空気を​つくって​いるから",
+    "木の​根が、地面を​冷やして​いるから",
+    "木の葉が、雨を​ためて​いるから"
+   ],
+   "answer": 0,
+   "id": "rika.g6.plant.a5",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.B.plant.u2#transpire",
+   "shuffle": true,
+   "no": "り6-203"
+  }
+ ],
+ "numbers": [
+  {
+   "no": "り6-174",
+   "id": "rika.g6.plant.q01",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-175",
+   "id": "rika.g6.plant.q02",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-176",
+   "id": "rika.g6.plant.q03",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-177",
+   "id": "rika.g6.plant.q04",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-178",
+   "id": "rika.g6.plant.q05",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-179",
+   "id": "rika.g6.plant.q06",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-180",
+   "id": "rika.g6.plant.q07",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-181",
+   "id": "rika.g6.plant.q08",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-182",
+   "id": "rika.g6.plant.q09",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-183",
+   "id": "rika.g6.plant.q10",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-184",
+   "id": "rika.g6.plant.q11",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-185",
+   "id": "rika.g6.plant.q12",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-186",
+   "id": "rika.g6.plant.q13",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-187",
+   "id": "rika.g6.plant.q14",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-188",
+   "id": "rika.g6.plant.q15",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-189",
+   "id": "rika.g6.plant.q16",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-190",
+   "id": "rika.g6.plant.q17",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-191",
+   "id": "rika.g6.plant.q18",
+   "world": "いきものの もり／実験の計画と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-192",
+   "id": "rika.g6.plant.q19",
+   "world": "いきものの もり／実験の計画と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-193",
+   "id": "rika.g6.plant.q20",
+   "world": "いきものの もり／実験の計画と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-194",
+   "id": "rika.g6.plant.q21",
+   "world": "いきものの もり／実験の計画と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-195",
+   "id": "rika.g6.plant.q22",
+   "world": "いきものの もり／水の通り道",
+   "level": "basic"
+  },
+  {
+   "no": "り6-196",
+   "id": "rika.g6.plant.q23",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-197",
+   "id": "rika.g6.plant.q24",
+   "world": "いきものの もり／葉から出ていく水",
+   "level": "basic"
+  },
+  {
+   "no": "り6-198",
+   "id": "rika.g6.plant.q25",
+   "world": "いきものの もり／日光とでんぷん",
+   "level": "basic"
+  },
+  {
+   "no": "り6-199",
+   "id": "rika.g6.plant.a1",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-200",
+   "id": "rika.g6.plant.a2",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-201",
+   "id": "rika.g6.plant.a3",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-202",
+   "id": "rika.g6.plant.a4",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-203",
+   "id": "rika.g6.plant.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  }
+ ]
+}

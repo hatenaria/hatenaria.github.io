@@ -263,6 +263,27 @@
    "order": 10
   },
   {
+   "id": "rika.g6.A.burn",
+   "name": "物の燃え方と空気",
+   "area": "jikken",
+   "grade": 6,
+   "order": 1
+  },
+  {
+   "id": "rika.g6.B.body",
+   "name": "動物のからだのはたらき",
+   "area": "mori",
+   "grade": 6,
+   "order": 2
+  },
+  {
+   "id": "rika.g6.B.plant",
+   "name": "植物のからだのはたらき",
+   "area": "mori",
+   "grade": 6,
+   "order": 3
+  },
+  {
    "id": "rika.g6.B.strata",
    "name": "大地のつくり",
    "area": "gake",
@@ -491,16 +512,19 @@
   {
    "strand": "particle",
    "grade": 6,
-   "ready": false,
-   "label": "物の燃え方と空気・水よう液の性質とはたらき",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g6.A.burn"
+   ],
+   "label": "じゅんびちゅう：水よう液の性質とはたらき"
   },
   {
    "strand": "life",
    "grade": 6,
-   "ready": false,
-   "label": "動物のからだのはたらき・植物のからだのはたらき・生き物どうしのかかわり・地球に生きる",
-   "soon": "じゅんびちゅう"
+   "units": [
+    "rika.g6.B.body",
+    "rika.g6.B.plant"
+   ],
+   "label": "じゅんびちゅう：生き物どうしのかかわり・地球に生きる"
   },
   {
    "strand": "earth",
