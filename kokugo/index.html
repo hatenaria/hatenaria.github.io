@@ -330,6 +330,69 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   .psg .ln{font-size:21px}#quiz .qk-b{min-height:58px;font-size:20px}#quiz .qk-prompt{font-size:21px;margin-bottom:10px}p.stem{font-size:24px}
   .talk .tx{font-size:18px}.ubtn{min-height:66px}.aside .nushi{width:120px}
 }
+
+/* ---- かきとり テスト ---- */
+#ktRoot{flex:1;min-height:0;display:flex;flex-direction:column}
+.ktbar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.ktbar .sp{flex:1}.kttitle{font-size:20px;font-weight:900;background:#fff;border-radius:999px;padding:8px 18px;box-shadow:0 3px 0 var(--shadow)}
+.ktbody{flex:1;min-height:0;display:grid;gap:12px 18px;padding:4px 18px 16px}
+.ktq{grid-template-columns:auto auto;justify-content:center;grid-template-rows:1fr auto;grid-template-areas:"card pad" "card btns"}
+.ktq .ktcard{grid-area:card}.ktq .ktpadbox{grid-area:pad}.ktq .ktbtns{grid-area:btns}
+.ktcard{background:#fff;border-radius:24px;box-shadow:0 4px 0 var(--shadow);padding:18px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;overflow:hidden}
+.ktno{font-weight:900;font-size:20px;background:#ffd66b;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:0 0 auto}
+.ktsen{writing-mode:vertical-rl;font-family:var(--kyokasho);font-size:clamp(26px,4.4vh,40px);line-height:1.9;letter-spacing:.06em;flex:1;min-height:0}
+.ktsen rt{font-size:.42em;letter-spacing:0}
+.ktb{display:inline-block;width:1.25em;height:1.25em;border:3px solid var(--ink);background:#fff;vertical-align:middle;margin:.08em 0;position:relative;cursor:pointer;border-radius:3px}
+.ktb.cur{background:#fff1c9;border-color:#f0a04b;box-shadow:0 0 0 4px #f0a04b55}
+.ktb svg{position:absolute;inset:0;width:100%;height:100%}
+.ktpadbox{min-height:0;min-width:0;display:grid;place-items:center}
+.ktpad{display:block;background:#fff;border:4px solid var(--ink);border-radius:10px;touch-action:none;cursor:crosshair}
+.ktpad .g{stroke:#d9cdb6;stroke-width:.5;stroke-dasharray:2 2}
+.ktpad .model path{fill:none;stroke:#e6dfd2;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+.ktpad .hint path{fill:none;stroke:#f0a04b;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ktpad .hint.anim path{stroke-dasharray:200;stroke-dashoffset:200;animation:ktdraw 1s ease forwards}
+.ktpad .hint circle{fill:#f0a04b}
+@keyframes ktdraw{to{stroke-dashoffset:0}}
+.ktpad .ink polyline,.ktth polyline{fill:none;stroke:var(--ink);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.ktpad .ink polyline.bad,.ktth polyline.bad{stroke:#e05a4f}
+.ktpad .ink polyline.fade{stroke:#e05a4f;opacity:.6;transition:opacity .6s}
+.ktpad .num text{font-size:5px;fill:#3b82f6;font-weight:900;font-family:system-ui}
+.ktth{display:block}.ktth path.m{fill:none;stroke:#e9e2d4;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}.ktth polyline{stroke-width:5}
+.ktbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.ktbtn{display:inline-flex;align-items:center;text-decoration:none;min-height:56px;padding:0 20px;border:none;border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--shadow);font:inherit;font-size:19px;font-weight:900;color:var(--ink);cursor:pointer}
+.ktbtn.main{background:#ffd66b;box-shadow:0 5px 0 #d9a93a}
+.ktbtn:disabled{opacity:.4;cursor:default}.ktbtn.hide{display:none}
+.ktbtn:focus-visible,.ktcell:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
+.ktbig{font-family:var(--kyokasho);font-size:clamp(60px,12vh,120px);line-height:1}
+.ktmsg{font-size:18px;font-weight:700;text-align:center;max-width:12em}.ktmsg.ok{color:#2f7d3f}.ktmsg.ng{color:#d0453a}
+.ktprac .ktcard{justify-content:center}
+.ktres{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"score det" "grid det" "btns btns"}
+.ktscore{grid-area:score;display:flex;align-items:baseline;gap:8px}
+.ktscore b{font-size:56px;color:#d0453a;line-height:1}.ktscore span{font-size:22px;font-weight:900}.ktscore small{margin-left:14px;font-size:18px;font-weight:700;color:var(--ink2)}
+.ktgrid{grid-area:grid;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:8px;min-height:0}
+.ktcell{position:relative;border:none;border-radius:16px;background:#fff;box-shadow:0 3px 0 var(--shadow);padding:4px;display:flex;align-items:center;justify-content:center;min-height:0;cursor:pointer;font:inherit}
+.ktcell .n{position:absolute;left:8px;top:4px;font-weight:900;font-size:14px;color:var(--ink2)}
+.ktcell .mk{position:absolute;right:6px;top:0;font-size:26px;font-weight:900}
+.ktcell.o .mk{color:#d0453a}.ktcell.a .mk{color:#e08a1e}.ktcell.x .mk{color:#3b82f6}
+.ktcell.sel{box-shadow:0 0 0 4px #f0a04b}
+.ktcell .ths{display:flex;gap:2px;width:100%;height:100%;align-items:center;justify-content:center;padding:14px 4px 2px}
+.ktcell .ths svg{height:100%;width:100%;min-width:0}
+.ktdet{grid-area:det;background:#fff;border-radius:24px;box-shadow:0 4px 0 var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:hidden}
+.ktdq{font-family:var(--kyokasho);font-size:22px;line-height:1.7}.ktdq .mk{font-family:inherit;font-weight:900}.ktdq .mk.o{color:#d0453a}.ktdq .mk.a{color:#e08a1e}.ktdq .mk.x{color:#3b82f6}
+.ktans{color:#d0453a;font-weight:600}
+.ktdk{display:flex;gap:10px;justify-content:center;flex:1;min-height:0}
+.ktdk figure{margin:0;display:flex;flex-direction:column;align-items:center;min-height:0;height:100%}
+.ktdk figure svg{height:100%;max-height:220px;width:auto;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;background:#fff}
+.ktdk figcaption{font-family:var(--kyokasho);font-size:20px}
+.ktdi{margin:0;padding-left:1.2em;font-size:17px;line-height:1.5}.ktdi li.x{color:#2a5fb0}.ktdi li.a{color:#b06b12}
+.ktres .ktbtns{grid-area:btns}
+.kttoast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:#3b3128ee;color:#fff;padding:10px 16px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
+.kttoast.on{opacity:1}
+.ktbody.port.ktq{grid-template-columns:1fr;justify-content:stretch;grid-template-rows:auto 1fr auto;grid-template-areas:"card" "pad" "btns"}
+.ktbody.port .ktcard{flex-direction:row;padding:10px 14px}
+.ktbody.port .ktsen{writing-mode:horizontal-tb;font-size:clamp(22px,3.4vh,32px);line-height:1.8}
+.ktbody.port.ktres{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr) auto;grid-template-areas:"score" "grid" "det" "btns"}
+@media (max-width:620px),(max-height:560px){.ktbtn{min-height:46px;font-size:16px;padding:0 14px}.kttitle{font-size:16px;padding:6px 12px}.ktbar{padding:8px 10px 4px}.ktbody{padding:2px 10px 10px;gap:8px}.ktscore b{font-size:40px}.ktdq{font-size:18px}.ktdi{font-size:15px}}
 </style>
 </head>
 <body>
@@ -337,7 +400,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.7.1" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.8.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -348,7 +411,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.7.1</div>
+  <div id="ver">こくごの しま v0.8.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -369,7 +432,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.7.1" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.8.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -400,6 +463,10 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
     <div class="sbar"><span class="ntag big" id="pTitle">🖨 かんじ プレテスト</span><span class="sp"></span><button class="xbtn" id="pClose" type="button">✕ とじる</button></div>
     <div class="sbody" id="pBody"></div>
   </div>
+</div>
+
+<div id="kt" class="sheet" role="dialog" aria-modal="true" aria-label="かきとり テスト" data-area="kanji">
+  <div class="sin paper"><div id="ktRoot"></div></div>
 </div>
 
 <div id="quiz" class="sheet" role="dialog" aria-modal="true" aria-labelledby="qHead">
@@ -492,7 +559,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.7.1',APP_ID='kokugo-island';
+const APP_VERSION='0.8.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -604,7 +671,7 @@ function enter(p){held=null;path=[];if(p.id==='annai')openChizu();else if(p.id==
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
-const OVS=['#go','#annai','#area','#books','#pre','#quiz'];
+const OVS=['#go','#annai','#area','#books','#pre','#kt','#quiz'];
 addEventListener('keydown',e=>{document.body.classList.add('kb');
   if(['bgr-open','lm-open','pk-open'].some(c=>document.body.classList.contains(c)))return;   // 🐞 の 画面・learn-map・プリントの あいだは 島は キーを つかわない
   const open=OVS.find(s=>$(s).classList.contains('on'));
@@ -661,7 +728,7 @@ function openGo(){busy=true;held=null;goLast=document.activeElement;const L=$('#
 function closeGo(){$('#go').classList.remove('on');busy=false;if(goLast&&document.body.contains(goLast))goLast.focus({preventScroll:true});}
 $('#gClose').addEventListener('click',closeGo);
 $('#go').addEventListener('pointerdown',e=>{if(e.target.id==='go')closeGo();});
-function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#area')closeArea();else if(sel==='#books')closeBooks();else if(sel==='#pre')closePre();}
+function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#area')closeArea();else if(sel==='#books')closeBooks();else if(sel==='#pre')closePre();else if(sel==='#kt')closeKT();}
 
 /* ---------- 音・おしらせ ---------- */
 let ac=null;
@@ -1225,6 +1292,7 @@ function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerH
   r=document.createElement('div');r.className='prow pacts';B.appendChild(r);
   r.appendChild(pbtn('🖨 プリントを つくる','pmake big',preMake));
   r.appendChild(pbtn('✏️ アプリで よみの テスト','papp big',()=>preApp()));
+  if(nw)r.appendChild(pbtn('✍️ アプリで かきとり テスト','pkt big',()=>ktStart()));
   const L=lastPre();
   if(L&&L.secs&&L.secs.length){const box=document.createElement('div');box.className='plast';
     box.innerHTML=`<span>まえの プリント：${esc(L.day.slice(5).replace('-','/'))}　${esc(L.secs.map(s=>s.sub.split('　')[0]+' '+s.ids.length+'もん').join('・'))}${L.checked?'（こたえあわせ ずみ）':''}</span>`;
@@ -1323,6 +1391,39 @@ async function preFinish(){const L=lastPre(),M=PBYID(),byId={};for(const q of AL
   B.appendChild(d);const r=document.createElement('div');r.className='prow pacts';B.appendChild(r);
   r.appendChild(pbtn('🖨 プレテストに もどる','pfwd big',()=>{PC=null;renderPre();setTimeout(()=>{const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});},40);}));
   PC=null;setTimeout(()=>{const b=$('#pBody .pfwd');if(b)b.focus({preventScroll:true});},40);}
+/* かきとり テスト（アプリで 書く）：プレテストと おなじ はんい・もんだい数。字の 形と 書きじゅんを はんてい
+   ふだんは 読みこまず、ひらいた ときだけ kakitori/ の ファイルを 読む（KanjiVG CC BY-SA 3.0） */
+let KTL=null;
+function ktLoad(){if(KTL)return KTL;
+  const add=src=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src=src+'?v='+APP_VERSION;s.onload=ok;s.onerror=ng;document.head.appendChild(s);});
+  KTL=add('kakitori/data.js').then(()=>add('kakitori/judge.js')).then(()=>add('kakitori/kt.js')).catch(e=>{KTL=null;throw e;});return KTL;}
+function ktHtml(t){return esc(t).replace(RB,'<ruby>$1<rt>$2</rt></ruby>')
+  .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,k,y)=>`<ruby class="ktt">${[...k].map((c,i)=>`<span class="ktb" data-c="${i}"></span>`).join('')}<rt>${y}</rt></ruby>`);}
+async function ktStart(o){o=o||{};
+  try{await ktLoad();}catch(e){toast('かきとり テストを ひらけなかったよ');return;}
+  const qs=prePick('write',PS.n),end=preEnd();
+  if(!qs.length){toast('この はんいには もんだいが ないよ');return;}
+  ST[preKey()]=Object.assign(ST[preKey()]||{},{sel:PS.sel,kind:PS.kind,n:PS.n});saveST();
+  const items=qs.map(x=>{const m=x.t.match(/\[\[([^|\]]+)\|([^\]]+)\]\]/);return {id:x.id,tag:x.tag,no:x.no,ans:m[1],yomi:m[2],html:ktHtml(preText(x.t,end))};})
+    .filter(it=>[...it.ans].every(c=>typeof KDATA!=='undefined'&&KDATA[c]));
+  if(!items.length){toast('この はんいには もんだいが ないよ');return;}
+  $('#pre').classList.remove('on');$('#kt').classList.add('on');tone([392,523],0.15);
+  const root=$('#ktRoot');if(root._ktCleanup)root._ktCleanup();
+  KTUI.test(root,items,{title:`${PG}年 かきとり テスト`,homeUrl:o.hw&&Island.homeUrl,onExit:closeKT,onAgain:o.hw?null:()=>{closeKT(true);ktStart();},onFinish:res=>ktFinish(res,o.hw)});}
+function closeKT(again){const root=$('#ktRoot');if(root._ktCleanup)root._ktCleanup();root.innerHTML='';$('#kt').classList.remove('on');
+  if(again)return;renderPre();$('#pre').classList.add('on');setTimeout(()=>{const b=$('#pBody .pkt');if(b)b.focus({preventScroll:true});},40);}
+async function ktFinish(res,hw){const byId={};for(const q of ALLQ)byId[q.id]=q;
+  const now=Date.now(),by={};
+  for(const r of res){const tag=r.tag,n=ST.notes[tag],active=n&&!n.cleared,q=byId[r.id];ST.seen[r.id]=now;
+    const w=q&&q._w,b=w?(by[w]=by[w]||{id:w,self:0,hint:0,miss:0,review:0,correct:0,total:0}):null;
+    if(r.ok){if(active&&RV.wouldClear(ST.mem[tag],'self')){n.cleared=true;n.clearedAt=ymd();}RV.update(ST.mem,tag,'self');if(b){b.self++;b.correct++;b.total++;if(active)b.review++;}}
+    else{RV.update(ST.mem,tag,'miss');if(!active)ST.notes[tag]={since:ymd(),cleared:false};if(b){b.miss++;b.total++;}}}
+  const sum={day:ymd(),grade:PG,n:res.length,ok:res.filter(r=>r.ok).length,ng:res.filter(r=>!r.ok).map(r=>r.ans).join('')};sum.score=Math.round(100*sum.ok/Math.max(1,sum.n));
+  ST[PG===2?'kt2':'kt']=sum;
+  await saveST();
+  /* 先生へ：点数と ✕の 字だけ（書いた 字の 形は おくらない） */
+  if(Island.connected){try{await Island.record({minutes:Math.max(1,Math.round(res.length/3)),mode:'review',hw:hw||undefined,kt:{grade:sum.grade,n:sum.n,ok:sum.ok,score:sum.score,ng:sum.ng},skills:Object.values(by),notes:notesPayload(),due:RV.dueList(ST.mem)});}catch(e){}}
+  tone(res.every(r=>r.ok)?[523,659,784,1047]:[523,659],0.2);}
 /* チャレンジ ノートを プリントに（14-12 の 3）：漢字は たて書きの テスト、ことばなどは よこ書きの プリント */
 async function printNote(area,kind){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.4.1',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return;}
   const N=activeNotes(area).map(x=>x.tag),D=dueTags(area),tags=[...new Set([...N,...D.filter(t=>!N.includes(t))])];
@@ -1343,6 +1444,12 @@ const QP=new URLSearchParams(location.search);
 async function startFromHomework(){const st=QP.get('start');if(!st)return false;
   const hw=(QP.get('hw')||'').slice(0,60);
   if(st==='note'){const n=Math.max(1,Math.min(20,parseInt(QP.get('n'),10)||5));$('#sTitle').classList.remove('on');await startSet({mode:'note',n,hw});return true;}
+  /* かきとり テスト：?start=kt&g=＜学年＞&u=＜単元の 番号,…＞ か &k=＜字＞ &n=10|20 &hw= */
+  if(st==='kt'){await loadData();const gq=QP.get('g')||'1';if(!(gq==='1'||(gq==='2'&&DATA.pretest2)))return false;const g=+gq;if(g!==PG){PSS[PG]=PS;PS=null;PG=g;}
+    const U=PRE().units,u=(QP.get('u')||'').split(',').map(x=>parseInt(x,10)).filter(i=>i>=0&&i<U.length),all=U.map(x=>x.kanji).join(''),k=[...(QP.get('k')||'')].filter(c=>all.includes(c)).join('');
+    if(!u.length&&!k)return false;
+    PS={sel:u.length?{by:'unit',units:u,kanji:''}:{by:'kanji',units:[],kanji:k},kind:'write',n:QP.get('n')==='20'?20:10};
+    $('#sTitle').classList.remove('on');busy=true;await ktStart({hw});return true;}
   await loadData();const w=WORLD[st];if(!w)return false;
   $('#sTitle').classList.remove('on');await startSet({mode:'unit',w,hw});return true;}
 

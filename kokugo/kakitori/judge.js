@@ -79,24 +79,19 @@ const KJ = (() => {
     for (const p of B) for (let j = 1; j < A.length; j++) m = Math.min(m, ptSegDist(p, A[j - 1], A[j]));
     return m;
   }
-  function relation(A, B, E = END) {
+  // 2本の画の関係。hit=交わる点があるか、pa/pb=その点から それぞれの画の近いほうの はしまでの長さ（つき出しの長さ）
+  function relation(A, B) {
     const ca = cum(A), cb = cum(B), La = ca[ca.length - 1], Lb = cb[cb.length - 1];
     let hit = null;
     for (let i = 1; i < A.length && !hit; i++) for (let j = 1; j < B.length; j++) {
       const r = segInt(A[i - 1], A[i], B[j - 1], B[j]);
-      if (r) { const sa = ca[i - 1] + r[0] * (ca[i] - ca[i - 1]), sb = cb[j - 1] + r[1] * (cb[j] - cb[j - 1]); hit = [sa, sb]; break; }
+      if (r) { hit = [ca[i - 1] + r[0] * (ca[i] - ca[i - 1]), cb[j - 1] + r[1] * (cb[j] - cb[j - 1])]; break; }
     }
-    if (hit) {
-      const ea = Math.min(hit[0], La - hit[0]), eb = Math.min(hit[1], Lb - hit[1]);
-      if (ea > E && eb > E) return { r: 'X', d: 0 };
-      return { r: 'T', d: 0, endA: ea <= E, endB: eb <= E };
-    }
+    if (hit) return { hit: true, pa: Math.min(hit[0], La - hit[0]), pb: Math.min(hit[1], Lb - hit[1]), La, Lb, d: 0 };
     const d = minDist(A, B);
-    if (d >= 5) return { r: 'N', d };
-    const nearB = q => { let m = 1e9; for (let j = 1; j < B.length; j++) m = Math.min(m, ptSegDist(q, B[j - 1], B[j])); return m; };
-    const nearA = q => { let m = 1e9; for (let j = 1; j < A.length; j++) m = Math.min(m, ptSegDist(q, A[j - 1], A[j])); return m; };
-    const endA = Math.min(nearB(A[0]), nearB(A[A.length - 1])) < 6, endB = Math.min(nearA(B[0]), nearA(B[B.length - 1])) < 6;
-    return { r: 'T', d, endA, endB };
+    const near = (q, P) => { let m = 1e9; for (let j = 1; j < P.length; j++) m = Math.min(m, ptSegDist(q, P[j - 1], P[j])); return m; };
+    return { hit: false, pa: 0, pb: 0, La, Lb, d,
+      endA: Math.min(near(A[0], B), near(A[A.length - 1], B)) < d + 4, endB: Math.min(near(B[0], A), near(B[B.length - 1], A)) < d + 4 };
   }
 
   // テンプレート
@@ -143,26 +138,43 @@ const KJ = (() => {
     const { S, rel } = tmpl(k), out = [];
     const U = strokes.map(s => resample(s, 64));
     for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
-      const t = rel[i + '-' + j]; if (t.r === 'N' && t.d > 12) continue;
-      const strict = relation(U[i], U[j], 9), loose = relation(U[i], U[j], 3);
-      if (t.r === 'X' && loose.r !== 'X') out.push({ lv: 'x', s: [i, j], m: `${i + 1}画目と ${j + 1}画目は 交わるよ。` });
-      else if (t.r === 'T' && strict.r === 'X') {
-        const who = t.endA && !t.endB ? i : (t.endB && !t.endA ? j : null);
-        out.push({ lv: 'x', s: [i, j], m: who === null ? `${i + 1}画目と ${j + 1}画目が つき出て いるよ。` : `${who + 1}画目が つき出て いるよ。` });
+      const t = rel[i + '-' + j], u = relation(U[i], U[j]);
+      const touchT = t.hit || t.d < 5;
+      if (t.hit && t.pa >= 10 && t.pb >= 10) {                        // はっきり交わる画
+        if (!u.hit || Math.min(u.pa, u.pb) < 1.5) out.push({ lv: 'x', key: 'X' + i + '-' + j, s: [i, j], m: `${i + 1}画目と ${j + 1}画目は 交わるよ。` });
+      } else if (touchT) {                                              // つく画（どちらかの はしが もう一方に つく）
+        const endA = t.hit ? t.pa < 7 : t.endA, endB = t.hit ? t.pb < 7 : t.endB;
+        const corner = endA && endB;   // 角（はしどうしが つく）は ゆるめに
+        const lim = (tp, L) => corner ? Math.max(14, tp + 12, 0.3 * L) : Math.max(9, tp + 8, 0.12 * L);
+        const outA = u.hit && endA && u.pa >= lim(t.hit ? t.pa : 0, u.La);
+        const outB = u.hit && endB && u.pb >= lim(t.hit ? t.pb : 0, u.Lb);
+        if (outA || outB) out.push({ lv: 'x', key: 'P' + i + '-' + j, s: [i, j], m: outA && outB ? `${i + 1}画目と ${j + 1}画目が つき出て いるよ。` : `${(outA ? i : j) + 1}画目が つき出て いるよ。` });
+        else if (!u.hit && u.d > GAP) out.push({ lv: 'x', key: 'G' + i + '-' + j, s: [i, j], m: `${i + 1}画目と ${j + 1}画目を つけよう。` });
+      } else if (t.d >= 6 && u.hit && u.pa > 8 && u.pb > 8) {           // はなれている画が 大きく交わった
+        out.push({ lv: 'x', key: 'N' + i + '-' + j, s: [i, j], m: `${i + 1}画目と ${j + 1}画目は 交わらないよ。` });
       }
-      else if (t.r === 'T' && loose.r === 'N' && loose.d > GAP) out.push({ lv: 'x', s: [i, j], m: `${i + 1}画目と ${j + 1}画目を つけよう。` });
-      else if (t.r === 'N' && t.d >= 6 && strict.r === 'X') out.push({ lv: 'x', s: [i, j], m: `${i + 1}画目と ${j + 1}画目は 交わらないよ。` });
     }
-    // 横画どうしの 長い・短い
-    const horiz = s => { const a = s.dense[0], b = s.dense[s.dense.length - 1]; return Math.abs(b[0] - a[0]) > 3 * Math.abs(b[1] - a[1]); };
+    // 上下に かさなる 横画どうしの 長い・短い（はっきり差がある ものだけ）
+    const ends = s => [s.dense[0], s.dense[s.dense.length - 1]];
+    const horiz = s => { const [a, b] = ends(s); return Math.abs(b[0] - a[0]) > 3 * Math.abs(b[1] - a[1]); };
+    const span = s => { const xs = s.dense.map(p => p[0]); return [Math.min(...xs), Math.max(...xs), s.dense.reduce((a, p) => a + p[1], 0) / s.dense.length]; };
     for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
       if (!horiz(S[i]) || !horiz(S[j])) continue;
-      const tr = S[i].len / S[j].len; if (tr > 0.8 && tr < 1.25) continue;
+      const a = span(S[i]), b = span(S[j]);
+      const ov = Math.min(a[1], b[1]) - Math.max(a[0], b[0]), short = Math.min(a[1] - a[0], b[1] - b[0]);
+      if (ov < 0.6 * short || Math.abs(a[2] - b[2]) > 40) continue;
+      // あいだに ほかの横画が はさまる組は くらべない（となりあう横画だけ）
+      const between = S.some((s3, m) => m !== i && m !== j && horiz(s3) && (() => { const c = span(s3); return c[2] > Math.min(a[2], b[2]) + 2 && c[2] < Math.max(a[2], b[2]) - 2 && Math.min(c[1], a[1]) - Math.max(c[0], a[0]) > 0; })());
+      if (between) continue;
+      const tr = S[i].len / S[j].len; if (tr > 0.7 && tr < 1 / 0.7) continue;
       const ur = arcLen(U[i]) / arcLen(U[j]);
-      if ((tr < 1) !== (ur < 1)) out.push({ lv: 'x', s: [i, j], m: `${tr < 1 ? j + 1 : i + 1}画目を 長く 書こう。` });
+      if ((tr < 1 && ur > 1.1) || (tr > 1 && ur < 1 / 1.1)) out.push({ lv: 'x', key: 'L' + i + '-' + j, s: [i, j], m: `${tr < 1 ? j + 1 : i + 1}画目を 長く 書こう。` });
     }
     // はね（ゆるめ：わすれたら △）
-    S.forEach((s, i) => { if (s.hook && !hookOf(strokes[i])) out.push({ lv: 'a', s: [i], m: `${i + 1}画目は はねるよ。` }); });
+    S.forEach((s, i) => { if (s.hook && !hookOf(strokes[i])) out.push({ lv: 'a', key: 'H' + i, s: [i], m: `${i + 1}画目は はねるよ。` }); });
+    // ぶれで まちがえやすい ところ（前もって ためし書きで しらべた もの）は △ に
+    const soft = (KDATA[k] && KDATA[k].soft) || [];
+    out.forEach(x => { if (x.lv === 'x' && soft.includes(x.key)) x.lv = 'a'; });
     return out;
   }
 

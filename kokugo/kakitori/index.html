@@ -127,7 +127,7 @@ main.port #result li:not(:first-child){display:none}
 <script>
 (() => {
   const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
-  const KS = Object.keys(KDATA);
+  const KS = [...(new URLSearchParams(location.search).get('k') || '十田中土王小水子手右左')].filter(k => KDATA[k]);
   const st = { k: KS[0], mode: 'ren', strokes: [], idx: 0, miss: 0, model: true, checked: false, cleared: {} };
   try { Object.assign(st.cleared, JSON.parse(localStorage.getItem('kakitori.cleared') || '{}')); } catch (e) {}
   const save = () => { try { localStorage.setItem('kakitori.cleared', JSON.stringify(st.cleared)); } catch (e) {} };
