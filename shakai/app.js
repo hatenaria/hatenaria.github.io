@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.21.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.21.2'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -523,7 +523,8 @@ export function openMap() {
 
 // ---------- こまごま ----------
 /** ことばの まとまり（空白で 区切った ところ）ごとに 包む：ルビの 前後で 折り返さず、空白の ところで 改行する（ホームの 改行の きまり） */
-export const wordsHtml = (s) => String(s).replace(/([^ ])（/g, '$1 （').split(/ +/).map((w) => `<span class="w">${rubyHtml(w)}</span>`).join(' ');
+// 「：」「、」の あとも ことばの 切れ目に する（先生が つくる コース名「ためし：ハテナ村の 用水」など）
+export const wordsHtml = (s) => String(s).replace(/([^ ])（/g, '$1 （').replace(/([：、])(?! )/g, '$1 ').split(/ +/).filter(Boolean).map((w) => `<span class="w">${rubyHtml(w)}</span>`).join(' ');
 export function rubyHtml(s) {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   return esc(s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
