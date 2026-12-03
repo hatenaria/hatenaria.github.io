@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.36.0</div>
+  <div id="proto">さんすう アイランド v0.37.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2666,7 +2666,7 @@ function qkMount(p){if(L&&L.stone)setAreaColor(L.stone.area||(L.stone.world&&L.s
   L.qctl=QKIT.mountQuestion(box,Object.assign({},p.qk,{no:probNo(p,L.skill)}),{furigana:'show',theme:'island',showHint:false,showNo:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;L.qkVal=r.value;if(r.correct)answer(p.ans);else answer('__ng__');}});}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,p.skill||L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=kidHTML(p.html);$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -2708,7 +2708,7 @@ function answer(v){
   const tg=errTag(p,v);REC.errs.push({skill:p.skill,key:p.key,tag:tg,v,ts:Date.now()});if(REC.errs.length>300)REC.errs.splice(0,REC.errs.length-300);
   const nk=noteOnErr(p.skill,tg,p);if(nk)(L.noteNew=L.noteNew||[]).push(nk);L.simFor=p;L.lastTag=tg;
   if(L.wrong===0){memAnswer(p,'miss',tg); // その場で やりなおし：セットの おわりに、おなじ タグの ちがう もんだいを もう1問（1セット 2問まで。☆には かぞえない）
-    if(!p.redo&&(L.redoN||0)<2&&!['chest','seal'].includes(L.mode)){const q=similarP(p,L.set.map(x=>x.key));if(q){L.set.push({...q,skill:p.skill,redo:true,isReview:false});L.redoN=(L.redoN||0)+1;}}}
+    if(!p.redo&&(L.redoN||0)<2&&!['chest','seal','test'].includes(L.mode)){const q=similarP(p,L.set.map(x=>x.key));if(q){L.set.push({...q,skill:p.skill,redo:true,isReview:false});L.redoN=(L.redoN||0)+1;}}}
   L.wrong++;tone([330,262],0.2);L.lock=true;const card=$('#qcard');card.classList.add('ng');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
   setTimeout(()=>{if(!L)return;card.classList.remove('ng');setBox('');L.lock=false;
     if(p.qk&&p.qk.kind==='choice'&&(p.qk.options||[]).length===2&&!L.reveal){reveal();}
@@ -2750,6 +2750,10 @@ async function showResult(){
   if(R.mode==='chest'){(S.chests=S.chests||{})[R.chest]=today;got='chest';lines.push('たからばこが ひらいた！ ふくしゅう できたね');}
   else if(R.mode==='seal'){got=selfN+(RS.filter(r=>r.status==='hint').length)>=2?'seal':'sealfail';lines.push(got==='seal'?'🔓 ふういんが とけた！ かいだんを おりられるよ':'ふういんは まだ かたい…。もう いちど ちょうせんしよう');}
   else if(R.mode==='note'){got='note';lines.push(R.adv?`🚀 チャレンジ もんだい おわり！ ${selfN}もん じぶんで できたね`:`📒 チャレンジ ノートの れんしゅう おわり！ ${selfN}もん じぶんで できたね`);}
+  else if(R.mode==='test'&&R.test){got='test';const k={chi:[0,0,0],shi:[0,0,0]};R.res.filter(r=>!r.p.redo).forEach(r=>{const o=k[r.p.kan||'chi'];o[1]++;if(r.status==='self')o[0]++;else if(r.status==='hint')o[2]++;});
+    const T2=(S.tests=S.tests||{}),arr=(T2[R.test.id]=T2[R.test.id]||[]);arr.push({d:today,chi:k.chi,shi:k.shi});if(arr.length>5)arr.splice(0,arr.length-5);R.testRes={unit:R.test.id,name:plain(R.test.name),chi:{self:k.chi[0],hint:k.chi[2],total:k.chi[1]},shi:{self:k.shi[0],hint:k.shi[2],total:k.shi[1]}};
+    lines.push(`📝 まとめテスト おわり！`);for(const c of ['chi','shi'])if(k[c][1])lines.push(`${KAN_KID[c]}　${testStars(k[c][0],k[c][1])}　${k[c][1]}もん中 ${k[c][0]}もん じぶんで できた`);
+    const weak=['chi','shi'].filter(c=>k[c][1]&&k[c][0]/k[c][1]<0.8);if(weak.length)lines.push(`まちがえた もんだいは チャレンジ ノートに かいたよ。れんしゅう してから もう いちど テストしてみよう`);}
   else if(R.mode==='review'){got='note';lines.push(`🔁 きょうの ふくしゅう おわり！ ${selfN}もん じぶんで できたね`);}
   else if(selfN>=clearNeed(RS.length)){
     if(!S.cleared.includes(sid)){S.cleared.push(sid);S.clearDay[sid]=today;got='clear';lines.push(`☆ 「${nm}」を クリア！ べつの ひにも できたら ★に なるよ`);}
@@ -2766,7 +2770,7 @@ async function showResult(){
   const cnt={self:0,hint:0,review:0};R.res.forEach(r=>cnt[r.status]++);
   // skills[].review＝ノート（宿題の チャレンジ ノート・発展もんだい）を 自分で といた 数。答えを 見た 数は reveal
   try{const by={};R.res.forEach(r=>{const id=skillId(r.p.skill||R.skill),o=by[id]||(by[id]={id,correct:0,total:0,self:0,hint:0,reveal:0,review:0});o[r.status==='review'?'reveal':r.status]++;o.total++;if(r.status==='self')o.correct++;if(R.mode==='note'&&r.status==='self')o.review++;});
-    await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:Object.values(by),notes:notesForRecord(),due:Rv.dueList(S.mem||{}),mode:R.mode==='note'?(R.adv?'advanced':'note'):R.mode==='review'?'review':'unit',...(R.hw?{homework:R.hw}:{})});}catch(e){}
+    await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),skills:Object.values(by),notes:notesForRecord(),due:Rv.dueList(S.mem||{}),mode:R.mode==='note'?(R.adv?'advanced':'note'):R.mode==='review'?'review':R.mode==='test'?'test':'unit',...(R.testRes?{test:R.testRes}:{}),...(R.hw?{homework:R.hw}:{})});}catch(e){}
   let gain=null;try{gain=await Island.reward(R.res.length);}catch(e){}
   if(gain){lines.push(`🪙 コイン ＋${gain.coin}　🔷 さんすうの そざい ＋${gain.material}${gain.bonus?'（きょう はじめての さんすうで ＋2こ！）':''}`);updCoin();}
   $('#resGain').innerHTML=lines.join('<br>');
@@ -2814,15 +2818,49 @@ function drawNushi(c,s){const X=sx(s.x)+T/2,by=sy(s.y+1),st=stageState(s.stage),
   if(w&&hasCrown(w)){if(IMG.crown)drawImgFoot(c,IMG.crown,X,by-T*1.45,T*0.5);else c.fillText('👑',X,by-T*1.42);}
   else if(st==='mastered')c.fillText('★',X,by-T*1.42);else if(st==='clear'){c.fillStyle='#b8860b';c.fillText('☆',X,by-T*1.42);}
   label(c,'👑 まとめ',X,by+Math.max(12,Math.round(T*0.24))*0.9,Math.max(12,Math.round(T*0.24)),'#4a2a5a');}
+/* ===== まとめテスト（v0.37.0）：単元の おわりに 10もん。前半＝知識・技能、後半＝思考・判断・表現 =====
+   ☆・★・クリアには かんけい しない。けっかは S.tests に のこし、Island.record で 先生にも おくる（mode:'test'） */
+const KANTEN_SHI=/^(qs|qp|qf|qm|qn|qx)_/,KANTEN_SHI2=new Set(['qi_area4','qi_vol5','qi_gai6','wadd','wsub','story']);
+const kanten=k=>KANTEN_SHI.test(k)||KANTEN_SHI2.has(k)?'shi':'chi';
+const KAN_NAME={chi:'知識・技能',shi:'思考・判断・表現'},KAN_KID={chi:'📘 しる・できる',shi:'💡 かんがえる'};
+function testOpen(w){return worldOpen(w)&&stageState(w.boss)!=='locked';}
+/* 中身の 問題の しゅるい（kind）ごとに 思考・判断・表現と みなす もの（v0.37.0） */
+const KANTEN_ITEM=(()=>{const o={},add=(k,ks)=>{o[k]=new Set(ks.split(','));};
+  add('calc100','w');add('shape','feat');add('volume','cm,df');add('area','cm');add('make','tri,stick');add('count','diff');add('count2','diff');
+  add('g2u','pr,p3');add('g19_2_1','c4');add('g19_2_7','c1,c2,c3');add('g19_2_16','c3');add('g19_2_19','c1,c2,c3');add('g19_2_20','c1,c3');add('g19_2_21','c3');add('g19_2_18','c3');add('g19_2_2','c2');
+  add('g3m','dist,split,inc,dec');add('g3r','dn,up');add('g19_3_倍','c1,c2,c3');add('g19_3_18','c1,c2,c3,c4');add('g19_3_2','c2,c4');
+  add('g4dv','rule');add('g19_4_9','c2,c6');add('g19_4_倍1','c1,c2,c3');add('g19_4_倍2','c1,c2,c3');add('g19_4_倍3','c1,c2,c3');add('g19_4_19','c1,c2,c3,c4');add('g19_4_2','c3,c5');add('g19_4_7','c3,c4');add('g19_4_20','c1,c2,c3');
+  add('g5bs','w');add('g19_5_14','c3,c6');add('g19_5_15','c2,c3');add('g19_5_19','c5');add('g19_5_6','c1,c5,c6');add('g19_5_倍','c1,c2,c3,c4');add('g19_5_13','c1,c4');add('g19_5_17','c1,c4,c5');add('g19_5_4','c2,c3,c4');add('g19_5_20','c1,c2,c3');
+  add('g19_6_1','c1,c4');add('g19_6_倍','c1,c2,c3');add('g19_6_6','c3,c4,c5');add('g19_6_7','c1,c2,c3,c4,c5,c6');add('g19_6_14','c1,c3,c4');return o;})();
+function testSrc(w){const plays=[...new Set(w.stages.filter(x=>x.play).map(x=>x.play))],src={chi:[],shi:[]};
+  for(const k of plays){const st=k===w.skill?w.boss:w.stages.find(x=>x.play===k);if(!st)continue;
+    if(kanten(k)==='shi'){src.shi.push({k,st});continue;}
+    const sk=KANTEN_ITEM[k];if(!sk){src.chi.push({k,st});continue;}
+    const P=poolOf(k,st.pred)||[],f=(want)=>p=>(!st.pred||st.pred(p))&&sk.has(p.kind)===want;
+    if(P.some(f(true)))src.shi.push({k,st:{...st,pred:f(true),band:null,boss:true}});
+    if(P.some(f(false)))src.chi.push({k,st:{...st,pred:f(false),band:null,boss:true}});}
+  return src;}
+function testSet(w){const src=testSrc(w),shiN=src.shi.length?(src.chi.length?4:10):0,chiN=10-shiN,out=[],used=new Set();
+  const take=(list,n,kan)=>{const cnt=new Map();list.forEach(e=>cnt.set(e,0));for(let i=0;i<n;i++)cnt.set(list[i%list.length],cnt.get(list[i%list.length])+1);
+    for(const [e,c] of cnt){if(!c)continue;const set=genStageSet(e.k,e.st,c+3)||[];let got=0;
+      for(const p of set){if(got>=c)break;if(p.isReview||used.has(e.k+'|'+p.key))continue;used.add(e.k+'|'+p.key);out.push(Object.assign({},p,{skill:e.k,kan,isReview:false}));got++;}}};
+  // 知識・技能は 単元の 中心の 問題を おおめに
+  const main=src.chi.find(e=>e.k===w.skill);take(main&&src.chi.length>1?[main,...src.chi]:src.chi,chiN,'chi');if(shiN)take(src.shi,shiN,'shi');
+  return [...out.filter(p=>p.kan==='chi'),...out.filter(p=>p.kan==='shi')];}
+function startTest(w){const set=testSet(w);if(!set.length){toast('この たんげんの テストは じゅんびちゅう');return;}
+  startLesson(set[0].skill,null,{n:set.length,mode:'test',set});if(L){L.test=w;$('#lSkill').innerHTML=`${kidHTML(w.raw||w.name)}　📝 まとめテスト`;}}
+function testStars(s,n){const r=n?s/n:0;return r>=0.8?'★★★':r>=0.5?'★★☆':'★☆☆';}
+function lastTest(w){const t=(S.tests||{})[w.id];return t&&t.length?t[t.length-1]:null;}
 function nushiTalk(s){if(s.hub){const ws=(worldsOf(s.stage.area)||[]).filter(x=>['open','clear','mastered'].includes(stageState(x.boss)));
     if(ws.length>1){startDialog([{n:NUSHI[s.stage.area],t:'ゴゴ……。どの たんげんの ちえくらべを する？'}],[...ws.slice(-3).map(x=>x.name),'やめる'],i=>{const w=ws.slice(-3)[i];if(w)nushiTalk({stage:w.boss});});return;}}
   const w=s.stage.world,N=NUSHI[w.area]||'ぬし',st=stageState(s.stage);
   if(st==='locked'){startDialog([{n:N,t:worldOpen(w)?`ゴゴ……（ねむっている）\n「${w.name}」の ${MARU[0]}〜${MARU[w.stages.length-1]}の いしに ☆が つくと\nめを さますようだ。`:'ゴゴ……（ふかく ねむっている）'}]);return;}
-  if(st==='open'){startDialog([{n:N,t:`ゴゴゴ……。わしは この どうくつの ぬし、${N}。`},{n:N,t:`「${w.name}」の ちえくらべを しよう。\n5もん中 4もん じぶんで とけたら みとめよう。`}],['ちえくらべ する','やめる'],i=>{if(i===0)startLesson(w.skill,w.boss);});return;}
+  if(st==='open'){startDialog([{n:N,t:`ゴゴゴ……。わしは この どうくつの ぬし、${N}。`},{n:N,t:`「${w.name}」の ちえくらべを しよう。\n5もん中 4もん じぶんで とけたら みとめよう。`}],['ちえくらべ する','まとめテスト','やめる'],i=>{if(i===0)startLesson(w.skill,w.boss);else if(i===1)startTest(w);});return;}
   const sn=stampsOf(w),best=fluBest(w.skill),fl=FLUENCY.has(w.skill);
   const info=`「${w.name}」\nれんしゅう スタンプ ${Math.min(sn,10)} / 10${hasCrown(w)?'　👑':''}${fl?`\n1ぷんチャレンジ さいこう ${best==null?'―':best+'てん'}`:''}`;
-  const ch=fl?['1ぷんチャレンジ','ちえくらべ（まとめ）','やめる']:['ちえくらべ（まとめ）','やめる'];
-  startDialog([{n:N,t:`おお、きたか。${info}`}],ch,i=>{const c=ch[i];if(c==='1ぷんチャレンジ')startFluency(w);else if(c.startsWith('ちえくらべ'))startLesson(w.skill,w.boss);});}
+  const lt=lastTest(w),ti=lt?`\n📝 まとめテスト　${KAN_KID.chi} ${testStars(lt.chi[0],lt.chi[1])}${lt.shi[1]?`　${KAN_KID.shi} ${testStars(lt.shi[0],lt.shi[1])}`:''}`:'';
+  const ch=fl?['1ぷんチャレンジ','ちえくらべ（まとめ）','まとめテスト','やめる']:['ちえくらべ（まとめ）','まとめテスト','やめる'];
+  startDialog([{n:N,t:`おお、きたか。${info}${ti}`}],ch,i=>{const c=ch[i];if(c==='1ぷんチャレンジ')startFluency(w);else if(c==='まとめテスト')startTest(w);else if(c.startsWith('ちえくらべ'))startLesson(w.skill,w.boss);});}
 /* =========================================================
    1ぷんチャレンジ（けいさん1分チャレンジの しくみ）：せいせき＝せいかい－まちがい（0より したは 0）
    まとめに ☆が ついた ワールドで、ぬしの ところから できる。やりきると その日の スタンプ
@@ -3070,6 +3108,7 @@ function openTablet(a){setAreaColor(a);const ws=worldsOf(a)||[],list=$('#tbList'
       if(x.boss)b.classList.add('boss');if(st==='locked')b.classList.add('lock');if(st==='open'&&!nowSet){b.classList.add('now');nowSet=true;}
       b.addEventListener('click',()=>{if(st==='locked'){toast(x.boss?'①から じゅんに ☆を とると ひらくよ':'まえの いしで ☆を とると ひらくよ');return;}closeTablet();
         if(x.boss)nushiTalk({stage:x});else startLesson(x.play,x);});row.appendChild(b);});
+    if(testOpen(w)){const lt=lastTest(w),b=document.createElement('button');b.type='button';b.classList.add('boss');b.innerHTML=`📝 まとめテスト${lt?` ${testStars(lt.chi[0]+lt.shi[0],lt.chi[1]+lt.shi[1])}`:''}`;b.addEventListener('click',()=>{closeTablet();startTest(w);});row.appendChild(b);}
     d.appendChild(row);list.appendChild(d);});
   busy=true;held=null;$('#hud').classList.remove('on');$('#tablet').classList.add('on');}
 function closeTablet(){$('#tablet').classList.remove('on');busy=false;$('#hud').classList.add('on');}
@@ -3789,6 +3828,8 @@ Object.assign(SKILLS,S2);
 [[1,'math.g1.B.shape','kata1','かたちの なかま（しゃしん）',6],[2,'math.g2.B.u21','hako2','はこの 形（しゃしん）',10],[4,'math.g4.B.u18','rittai4','直方体と 立方体（しゃしん）',8],[5,'math.g5.B.u19','rittai5','角柱と 円柱（しゃしん）',19]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen(g,t,i),n);qkAdd(wid,nm,k);});
 /* 写真の 広さ・体積・およその 形（v0.35.0。いちばん あとに たす） */
 [[4,'math.g4.B.u14','area4','広さの たんい（しゃしん）',9],[5,'math.g5.B.u16','vol5','体積の 見当（しゃしん）',9],[6,'math.g6.B.u10','gai6','およその 形（しゃしん）',10]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen3(g,t,i),n);qkAdd(wid,nm,k);});
+/* 思考・判断・表現（2）：のこりの 単元（v0.37.0。いちばん あとに たす） */
+[[1,'math.g1.A.num10','num10','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.order','order','なんにん いるかな',10],[1,'math.g1.A.num20','num20','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.addcarry','addc','しきと けいさんの しかた',10],[1,'math.g1.A.subborrow','subb','しきと けいさんの しかた',10],[1,'math.g1.C.clock','clock1','はやい じこく・おそい じこく',8],[1,'math.g1.C.clock2','clock2','ちかい じこくは どちら',8],[2,'math.g2.A.num1000','n1000','□に 入る 数字',8],[2,'math.g2.A.add3d','add3d','お話と しき・答えの 大きさ',10],[2,'math.g2.A.kuku2','kuku2','お話と かけ算の しき',10],[2,'math.g2.A.num10000','n10000','□に 入る 数字',8],[3,'math.g3.A.big','big3','□に 入る 数字',8],[3,'math.g3.A.dec','dec3','□に 入る 数字',8],[3,'math.g3.A.mul2','mul2','答えの 見当',10],[3,'math.g3.A.frac','frac3','□に 入る 数',8],[4,'math.g4.A.dec','dec4','□に 入る 数字',8],[4,'math.g4.A.decmd','decmd4','お話と 式（×か ÷か）',10],[4,'math.g4.A.frac','frac4','□に 入る 数',6],[5,'math.g5.A.seisu','seisu5','□に 入る 数字',8],[5,'math.g5.A.frac','frac5','お話と 式',10],[5,'math.g5.A.fdec','fdec5','□に 入る 数',6],[6,'math.g6.A.fint','fint6','お話と 式',10],[6,'math.g6.A.mixcalc','mix6','分数と 小数の そろえ方',10]].forEach(([g,wid,t,nm,n])=>{const k='qx_'+t;qkSkill(k,wid,nm,i=>thinkX(g,t,i),n);qkAdd(wid,nm,k);});
 
 
 WORLDS[2]={keisan:[
@@ -4761,12 +4802,12 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
    けいさんスタジアム（1分チャレンジ）の 技能は 学年が ないので「さK-」。
    かぎが 8字を こえる ときは、かぎから 作る 4字の しるし（FNV-1a）。 */
 const NO_TABLE={
-  1:'compose,add,sub,addcarry,subborrow,num10,order,num20,add3,num100,calc100,length,volume,area,clock,clock2,count,shape,make,wadd,wsub,story,count2,qo_n100,qs_ten1,qs_sub1,qs_story1,qf_pen1,qp_tbl1,qp_need1,qi_kata1',
-  2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21,qi_hako2',
-  3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18',
-  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4,qi_area4',
-  5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20,qi_rittai5,qi_vol5',
-  6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14,qi_gai6',
+  1:'compose,add,sub,addcarry,subborrow,num10,order,num20,add3,num100,calc100,length,volume,area,clock,clock2,count,shape,make,wadd,wsub,story,count2,qo_n100,qs_ten1,qs_sub1,qs_story1,qf_pen1,qp_tbl1,qp_need1,qi_kata1,qx_num10,qx_order,qx_num20,qx_addc,qx_subb,qx_clock1,qx_clock2',
+  2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21,qi_hako2,qx_n1000,qx_add3d,qx_kuku2,qx_n10000',
+  3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18,qx_big3,qx_dec3,qx_mul2,qx_frac3',
+  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4,qi_area4,qx_dec4,qx_decmd4,qx_frac4',
+  5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20,qi_rittai5,qi_vol5,qx_seisu5,qx_frac5,qx_fdec5',
+  6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14,qi_gai6,qx_fint6,qx_mix6',
   K:'k1m_add1,k1m_add2,k1m_add3,k1m_add4,k1m_sub1,k1m_sub2,k1m_sub3,k1m_sub4,k1m_mul1,k1m_mul2,k1m_mul3,k1m_div1,k1m_div2,k1m_div3,k1m_div4,k1m_div5,k1m_div6'};
 const NO_IDX={};for(const g in NO_TABLE)NO_TABLE[g].split(',').forEach((k,i)=>{NO_IDX[k]=[g,i+1];});
 function noHash(t){let h=2166136261;for(const c of String(t)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return (h%1679616).toString(36).padStart(4,'0');}
@@ -4775,7 +4816,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.36.0';
+const ISLAND_VERSION='0.37.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4979,6 +5020,63 @@ function imgGen(g,type,i){const r=QR(i*7919+type.length*131+g);
     if(q==='name'||!s.n){const o=['三角柱','四角柱','六角柱','円柱','球'];return qChoiceM(g,`im.rittai5.${s.f}`,'この 立体の 名前は どれですか。',solidImg(s),o,o.indexOf(s.k5),['底面の 形を 見よう。','底面が 三角形なら 三角柱、円なら 円柱。どこから 見ても 円なのが 球。'],`${s.k5}。`);}
     const n=s.n,Q={fn:['面の 数',n+2,`底面 2つと 側面 ${n}つで ${n+2}`],vn:['頂点の 数',2*n,`${n}×2＝${2*n}`],en:['辺の 数',3*n,`${n}×3＝${3*n}`]}[q];const o=qshuf(r,[...new Set([Q[1],n+2,2*n,3*n,n+1])].slice(0,4)).map(String);
     return qChoiceM(g,`im.rittai5.${s.f}.${q}`,`この ${s.k5}の ${Q[0]}は いくつですか。`,solidImg(s),o,o.indexOf(String(Q[1])),[`底面は ${['','','','三角形','四角形','','六角形'][n]}。`,'面は 底面 2つと 側面。頂点・辺は 上と 下の 底面に ある。'],`${Q[2]}。`);}
+  return null;}
+/* ===== 思考・判断・表現の もんだい（2）：のこりの 計算・数・時計の 単元（v0.37.0） ===== */
+const frH=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const natC=(key,html,opts,ai,hints,exp)=>({kind:'choice',key,html,read:html.replace(/<[^>]+>/g,'').replace(/\s+/g,' '),choices:opts.map((l,j)=>({v:j,label:String(l)})),ans:ai,hints,exp});
+function digitQ(g,key,tpl,val,cond,lo,hi,word,hint2){const o=[];for(let d=lo;d<=hi;d++)o.push({t:String(d),ok:cond(val(d))});if(!o.some(x=>x.ok)||o.every(x=>x.ok))return null;
+  return qMulti(g,key,`${tpl}。□に 入る ${word||'数字'}を ぜんぶ えらぼう。`,o,['□に 数字を 1つずつ 入れて、じょうけんに 合うか たしかめよう。',hint2||'大きい くらいから じゅんに くらべよう。'],`${o.filter(x=>x.ok).map(x=>x.t).join('、')}。`);}
+function thinkX(g,type,i){const r=QR(i*7907+type.length*977+g*31),R=(a,b)=>qri(r,a,b),SH=a=>qshuf(r,a);
+  if(type==='num10'||type==='num20'){const base=type==='num10'?0:10,lo=base+R(1,4),hi=lo+R(3,4),o=[];for(let x=lo-1;x<=hi+1;x++)o.push({t:String(x),ok:x>lo&&x<hi});
+    return qMulti(g,`qx.${type}.${lo}.${hi}`,`${lo}より おおきく ${hi}より ちいさい かずを ぜんぶ えらぼう。`,o,['かずの せんで、'+lo+'と '+hi+'の あいだを みよう。',`${lo}も ${hi}も はいらないよ。`],`${o.filter(x=>x.ok).map(x=>x.t).join('、')}。`);}
+  if(type==='order'){const a=R(2,6),b=R(2,6),n=R(6,10),k=R(2,n-1);
+    if(i%2===0){const ans=a+b-1,o=SH([ans,ans+1,ans-1]);return qChoiceM(g,`qx.order.ab.${a}.${b}`,`まえから ${a}ばんめと、うしろから ${b}ばんめが おなじ ひとです。ぜんぶで なんにん いますか。`,null,o.map(x=>x+'にん'),o.indexOf(ans),['○を かいて ならべて みよう。','おなじ ひとを 2かい かぞえて いないかな？'],`○で かくと ${ans}にん。${a}＋${b}だと おなじ ひとを 2かい かぞえて しまうよ。`);}
+    const ans=n-k+1,o=SH([ans,ans-1,ans+1]);return qChoiceM(g,`qx.order.nk.${n}.${k}`,`${n}にん ならんで います。まえから ${k}ばんめの ひとは、うしろから なんばんめですか。`,null,o.map(x=>x+'ばんめ'),o.indexOf(ans),['○を '+n+'こ かいて みよう。','うしろから じゅんに かぞえよう。'],`うしろから ${ans}ばんめ。`);}
+  if(type==='addc'){const a=R(6,9),b=R(11-a,9),s=a+b;
+    if(i%2===0){const o=SH([`${a} ＋ ${b}`,`${a} － ${b}`,`${b} － ${s-10}`]);return qChoiceM(g,`qx.addc.st.${a}.${b}`,`あかい はなが ${a}ほん、しろい はなが ${b}ほん あります。あわせて なんぼんですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな けいさんかな？','あわせる ときは たしざん。'],`あわせるので たしざん。${a} ＋ ${b} ＝ ${s}。`);}
+    const ok=`${a}に ${10-a}を たして 10。のこりの ${b-(10-a)}で ${s}`,o=SH([ok,`${a}に ${b}を たして 10。のこりの ${s-10}で ${s}`,`${a}から ${10-a}を ひいて 10。のこりの ${b-(10-a)}で ${s}`]);
+    return qChoiceM(g,`qx.addc.mt.${a}.${b}`,`${a} ＋ ${b}の けいさんの しかたで、ただしいのは どれ？`,null,o,o.indexOf(ok),[`${a}は あと いくつで 10に なるかな？`,`${b}を ${10-a}と ${b-(10-a)}に わけよう。`],`${a}に ${10-a}を たして 10、10と ${b-(10-a)}で ${s}。`);}
+  if(type==='subb'){const a=R(11,18),b=R(a-9,9),d=a-b;
+    if(i%2===0){const o=SH([`${a} － ${b}`,`${a} ＋ ${b}`,`${b} － ${a-10}`]);return qChoiceM(g,`qx.subb.st.${a}.${b}`,`あめが ${a}こ あります。${b}こ たべると、のこりは なんこですか。しきは どれ？`,null,o,o.indexOf(`${a} － ${b}`),['「のこりは」は どんな けいさんかな？','へる ときは ひきざん。'],`のこりを もとめるので ひきざん。${a} － ${b} ＝ ${d}。`);}
+    const ok=`10から ${b}を ひいて ${10-b}。${10-b}と ${a-10}で ${d}`,o=SH([ok,`${a-10}から ${b}を ひいて ${d}`,`10から ${b}を ひいて ${10-b}。${10-b}から ${a-10}を ひいて ${10-b-(a-10)}`]);
+    return qChoiceM(g,`qx.subb.mt.${a}.${b}`,`${a} － ${b}の けいさんの しかたで、ただしいのは どれ？`,null,o,o.indexOf(ok),[`${a}を 10と ${a-10}に わけよう。`,`10から ${b}を ひいて、のこりと ${a-10}を あわせよう。`],`10から ${b}を ひいて ${10-b}、${10-b}と ${a-10}で ${d}。`);}
+  if(type==='clock1'){const h=R(6,9),T=[[h,0],[h,30],[h+1,0],[h-1,30]],pick=SH(T).slice(0,3),key=x=>x[0]*60+x[1],lab=x=>`${x[0]}じ${x[1]?'はん':''}`,early=i%2===0,best=pick.slice().sort((a,b)=>early?key(a)-key(b):key(b)-key(a))[0],o=pick.map(lab);
+    return qChoiceM(g,`qx.clock1.${early?'e':'l'}.${pick.map(lab).join('')}`,`いちばん ${early?'はやい':'おそい'} じこくは どれ？`,null,o,o.indexOf(lab(best)),['とけいの はりを おもいうかべよう。','「はん」は 30ぷん。7じはんは 7じの あと、8じの まえ。'],`${lab(best)}が いちばん ${early?'はやい':'おそい'}。`);}
+  if(type==='clock2'){const h=R(7,10),m1=5*R(1,5),m2=5*R(7,11),near=i%2===0;
+    const o=SH([`${h}じ${m1}ぷん`,`${h}じ${m2}ぷん`]),ans=near?`${h}じ${m2}ぷん`:`${h}じ${m1}ぷん`;
+    return qChoiceM(g,`qx.clock2.${near?'n':'f'}.${h}.${m1}.${m2}`,near?`${h+1}じに ちかいのは どちら？`:`${h}じに ちかいのは どちら？`,null,o,o.indexOf(ans),['ながい はりが どこに あるか おもいうかべよう。',near?`あと なんぷんで ${h+1}じに なるか かぞえよう。`:`${h}じから なんぷん たったか くらべよう。`],near?`${h}じ${m2}ぷんは あと ${60-m2}ぷんで ${h+1}じ。`:`${h}じ${m1}ぷんは ${h}じから ${m1}ぷん。`);}
+  if(type==='n1000'){const H=R(2,8),O=R(0,9),th=H*100+10*R(3,6)+R(0,9),big=i%2===0;return digitQ(g,`qx.n1000.${H}.${O}.${th}.${big}`,`${H}□${O}は ${th}より ${big?'大きい':'小さい'}`,d=>H*100+d*10+O,v=>big?v>th:v<th,Math.max(0,Math.floor(th/10)%10-3),Math.min(9,Math.floor(th/10)%10+2));}
+  if(type==='n10000'){const T=R(2,8),O=R(10,99),th=T*1000+100*R(3,6)+R(0,99),big=i%2===0;return digitQ(g,`qx.n10000.${T}.${O}.${th}.${big}`,`${T}□${String(O).padStart(2,'0')}は ${th}より ${big?'大きい':'小さい'}`,d=>T*1000+d*100+O,v=>big?v>th:v<th,Math.max(0,Math.floor(th/100)%10-3),Math.min(9,Math.floor(th/100)%10+2));}
+  if(type==='big3'){const M=R(2,8),rest=R(100,999),th=M*10000+1000*R(3,6)+R(0,999),big=i%2===0;return digitQ(g,`qx.big3.${M}.${rest}.${th}.${big}`,`${M}□${rest}は ${th}より ${big?'大きい':'小さい'}`,d=>M*10000+d*1000+rest,v=>big?v>th:v<th,Math.max(0,Math.floor(th/1000)%10-3),Math.min(9,Math.floor(th/1000)%10+2));}
+  if(type==='dec3'){const I=R(1,8),t=R(3,6),big=i%2===0;return digitQ(g,`qx.dec3.${I}.${t}.${big}`,`${I}.□は ${I}.${t}より ${big?'大きい':'小さい'}`,d=>d,v=>big?v>t:v<t,Math.max(0,t-3),Math.min(9,t+3),'数字','0.1が いくつ分か くらべよう。');}
+  if(type==='dec4'){const I=R(1,8),a=R(1,8),t=R(3,6),big=i%2===0;return digitQ(g,`qx.dec4.${I}.${a}.${t}.${big}`,`${I}.${a}□は ${I}.${a}${t}より ${big?'大きい':'小さい'}`,d=>d,v=>big?v>t:v<t,Math.max(0,t-3),Math.min(9,t+3),'数字','0.01が いくつ分か くらべよう。');}
+  if(type==='seisu5'){const a=R(1,4),b=R(1,9),th=10*a+R(3,6),big=i%2===0;return digitQ(g,`qx.seisu5.${a}.${b}.${th}.${big}`,`${a}.□${b}を 10倍した 数は ${th}より ${big?'大きい':'小さい'}`,d=>10*a+d+b/10,v=>big?v>th:v<th,Math.max(0,th%10-3),Math.min(9,th%10+2),'数字','10倍すると、小数点が 右に 1けた うつるよ。');}
+  if(type==='frac3'){const d=R(5,9),k=R(1,d-3),cnt=d-1-k,o=SH([cnt,cnt+1,cnt-1,cnt+2].filter(x=>x>0)).slice(0,4);
+    return natC(`qx.frac3.${d}.${k}`,`${frH('□',d)} が ${frH(k,d)} より 大きく、1より 小さい とき、□に 入る 数は いくつ ありますか。`,o,o.indexOf(cnt),[`${d}分の1が いくつ分かで くらべよう。`,`1は ${d}分の${d}。`],`${k+1}から ${d-1}までで ${cnt}こ。`);}
+  if(type==='frac4'){const d=R(3,8),cnt=d-1,o=SH([cnt,cnt+1,cnt-1,d]).filter((x,j,a)=>x>0&&a.indexOf(x)===j).slice(0,4);
+    return natC(`qx.frac4.${d}`,`${frH('□',d)} が 1より 大きく 2より 小さい とき、□に 入る 数は いくつ ありますか。`,o,o.indexOf(cnt),[`1は ${d}分の${d}、2は ${d}分の${2*d}。`,`${d+1}から ${2*d-1}まで。`],`1＝${d}/${d}、2＝${2*d}/${d}なので、□は ${d+1}から ${2*d-1}までの ${cnt}こ。`);}
+  if(type==='fdec5'){const D=[[4,0.5,1],[5,0.5,1],[10,0.3,0.7],[8,0.5,1],[4,0.25,0.9],[5,0.3,1]][i%6],[d,lo,hi]=D,ks=[];for(let k=1;k<=2*d;k++)if(k/d>lo&&k/d<hi)ks.push(k);const cnt=ks.length,o=SH([cnt,cnt+1,cnt-1,cnt+2].filter(x=>x>0)).slice(0,4);
+    return natC(`qx.fdec5.${d}.${lo}.${hi}`,`${frH('□',d)} が ${lo}より 大きく ${hi}より 小さい とき、□に 入る 整数は いくつ ありますか。`,o,o.indexOf(cnt),['分数を 小数に なおして くらべよう。',`□÷${d} を 計算して みよう。`],`□は ${ks.join('、')}の ${cnt}こ。`);}
+  if(type==='add3d'){if(i%2===0){const a=R(150,499),b=R(110,399),mode=R(0,1);
+      if(mode){const o=SH([`${a} ＋ ${b}`,`${a} － ${b}`,`${a+b} － ${b}`]);return qChoiceM(g,`qx.add3d.st.a.${a}.${b}`,`${a}円の 本と ${b}円の ノートを 買います。あわせて なん円ですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな 計算かな？','あわせる ときは たし算。'],`あわせるので たし算。${a} ＋ ${b} ＝ ${a+b}。`);}
+      const c=a+b,o=SH([`${c} － ${b}`,`${c} ＋ ${b}`,`${b} － ${a%100}`]);return qChoiceM(g,`qx.add3d.st.s.${c}.${b}`,`${c}円 もって います。${b}円の ノートを 買うと、のこりは なん円ですか。しきは どれ？`,null,o,o.indexOf(`${c} － ${b}`),['「のこりは」は どんな 計算かな？','へる ときは ひき算。'],`のこりなので ひき算。${c} － ${b} ＝ ${a}。`);}
+    const L=SH([[R(5,6)*100+R(10,90),R(4,5)*100+R(10,90)],[R(2,3)*100+R(10,90),R(3,4)*100+R(10,90)],[R(1,2)*100+R(10,90),R(5,6)*100+R(10,90)]]),o=L.map(([x,y])=>`${x} ＋ ${y}`),ans=L.findIndex(([x,y])=>x+y>1000),cnt=L.filter(([x,y])=>x+y>1000).length;
+    if(cnt!==1)return null;return qChoiceM(g,`qx.add3d.big.${o.join('|')}`,'答えが 1000より 大きく なるのは どれ？',null,o,ans,['百の くらいだけで 考えて みよう。','百の くらいを たして 10より 大きく なるかな？'],`${o[ans]} ＝ ${L[ans][0]+L[ans][1]}。`);}
+  if(type==='kuku2'){const a=R(6,9),b=R(2,9);if(a===b)return null;const N=SH([['ふくろ','こ'],['はこ','本'],['さら','こ'],['人','まい']])[0],o=SH([`${a} × ${b}`,`${b} × ${a}`,`${a} ＋ ${b}`]);
+    return qChoiceM(g,`qx.kuku2.${a}.${b}.${N[0]}`,`1${N[0]==='人'?'人':N[0]}に ${a}${N[1]}ずつ、${b}${N[0]==='人'?'人':N[0]}分 あります。ぜんぶで なん${N[1]}ですか。しきは どれ？`,null,o,o.indexOf(`${a} × ${b}`),['「1つ分の 数 × いくつ分」で 考えよう。',`1つ分は ${a}${N[1]}、いくつ分は ${b}。`],`1つ分が ${a}${N[1]}で ${b}つ分なので ${a} × ${b} ＝ ${a*b}。`);}
+  if(type==='mul2'){const a=10*R(2,9)+SH([-1,1,2,-2])[0],b=10*R(2,9)+SH([-1,1,-2,2])[0],ra=Math.round(a/10)*10,rb=Math.round(b/10)*10,e=ra*rb,o=SH([e,e*10,e/10]);
+    return qChoiceM(g,`qx.mul2.${a}.${b}`,`${a} × ${b} の 答えに いちばん 近いのは どれ？`,null,o.map(String),o.indexOf(e),['何十と 何十の かけ算と みて 考えよう。',`${a}を ${ra}、${b}を ${rb}と みよう。`],`${ra} × ${rb} ＝ ${e}。${a} × ${b} ＝ ${a*b}で、${e}に いちばん 近い。`);}
+  if(type==='decmd4'){const x=R(12,49)/10,n=R(3,8),mul=i%2===0;
+    if(mul){const o=SH([`${x} × ${n}`,`${x} ÷ ${n}`,`${n} ÷ ${x}`]);return qChoiceM(g,`qx.decmd4.m.${x}.${n}`,`1mの 重さが ${x}kgの ぼうが あります。この ぼう ${n}mの 重さは なんkgですか。式は どれ？`,null,o,o.indexOf(`${x} × ${n}`),['1mの 重さの いくつ分かな？','1つ分 × いくつ分 で もとめよう。'],`1mの ${n}つ分なので ${x} × ${n}。`);}
+    const y=Math.round(x*n*10)/10,o=SH([`${y} ÷ ${n}`,`${y} × ${n}`,`${n} ÷ ${y}`]);return qChoiceM(g,`qx.decmd4.d.${y}.${n}`,`${y}Lの ジュースを ${n}人で 同じように 分けます。1人分は なんLですか。式は どれ？`,null,o,o.indexOf(`${y} ÷ ${n}`),['同じように 分ける ときの 計算は？','わられる数は 全部の りょう、わる数は 人数。'],`同じように 分けるので わり算。${y} ÷ ${n}。`);}
+  if(type==='frac5'){const d1=R(3,8),d2=R(3,8),a=R(1,d1-1),b=R(1,d2-1);if(d1===d2||a/d1===b/d2)return null;const A=frH(a,d1),B=frH(b,d2),big=a/d1>b/d2,add=i%2===0;
+    const L=add?[`${A} ＋ ${B}`,`${big?A:B} － ${big?B:A}`,`${A} × ${B}`]:[`${big?A:B} － ${big?B:A}`,`${A} ＋ ${B}`,`${big?B:A} － ${big?A:B}`],o=SH([0,1,2]);
+    return natC(`qx.frac5.${add?'a':'s'}.${a}.${d1}.${b}.${d2}`,add?`${A}Lの 水と ${B}Lの 水を あわせると、なんLに なりますか。式は どれ？`:`${A}Lの 水と ${B}Lの 水の ちがいは なんLですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[add?'「あわせると」は どんな 計算かな？':'「ちがい」は どんな 計算かな？',add?'たし算。分母が ちがう ときは 通分して 計算するよ。':'大きい ほうから 小さい ほうを ひくよ。'],add?'あわせるので たし算。':'ちがいなので、大きい ほうから 小さい ほうを ひく。');}
+  if(type==='fint6'){const d=R(3,9),a=R(1,d-1),n=R(2,6),mul=i%2===0,A=frH(a,d);if(gcdQ(a,d)>1)return null;
+    const L=mul?[`${A} × ${n}`,`${A} ÷ ${n}`,`${n} ÷ ${A}`]:[`${A} ÷ ${n}`,`${A} × ${n}`,`${n} ÷ ${A}`],o=SH([0,1,2]);
+    return natC(`qx.fint6.${mul?'m':'d'}.${a}.${d}.${n}`,mul?`1mの 重さが ${A}kgの ぼうが あります。この ぼう ${n}mの 重さは なんkgですか。式は どれ？`:`${A}Lの ジュースを ${n}人で 同じように 分けます。1人分は なんLですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[mul?'1mの 重さの いくつ分かな？':'同じように 分ける ときの 計算は？',mul?'1つ分 × いくつ分。':'全部の りょう ÷ 人数。'],mul?`1mの ${n}つ分なので かけ算。`:'同じように 分けるので わり算。');}
+  if(type==='mix6'){const d=SH([3,6,7,9,2,4,5,8])[0],a=R(1,d-1),dec=SH([0.5,0.2,0.4,0.25,0.75])[0];if(gcdQ(a,d)>1)return null;const fin=[2,4,5,8].includes(d),o=['分数に そろえる','小数に そろえる','どちらでも できる'];
+    return natC(`qx.mix6.${a}.${d}.${dec}`,`${frH(a,d)} ＋ ${dec} を 計算します。正しく 計算できる そろえ方は どれですか。`,o,fin?2:0,['分数を 小数に なおすと、わり切れるかな？',`${a} ÷ ${d} を 計算して みよう。`],fin?`${a}/${d}は ${a/d}と 小数で あらわせるので、どちらでも できる。`:`${a}/${d}は 小数で ぴったり あらわせない（わり切れない）ので、分数に そろえる。`);}
   return null;}
 /* ===== 写真の 画像（画像依頼セット03。v0.35.0）：4年 広さ・5年 体積・6年 およその 形 ===== */
 const PIMG3=n=>`img/s03/s03_${n}.webp`;
@@ -5468,7 +5566,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
-window.__sq={bugInfo,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+window.__sq={bugInfo,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
