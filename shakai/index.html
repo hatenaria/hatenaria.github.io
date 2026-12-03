@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.22.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.22.2（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -95,7 +95,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
 [data-area=minato]{--ac:#4fb8cf;--acd:#2f8ea5;--acl:#dcf2f6}
 [data-area=tou]{--ac:#b99a62;--acd:#8f7340;--acl:#f4ecd9}
 [data-area=stadium]{--ac:#ee8a52;--acd:#c4642f;--acl:#fde9dc}
-html,body{font-family:var(--ui);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;line-break:strict} /* ホームと 同じ 改行の きまり：ことばの 切れ目（空白）で 改行し、入りきらない ときだけ 字の あいだで 折り返す */
+html,body{font-family:var(--ui);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;line-break:strict} /* ホームと 同じ 改行の きまり：ことばの 切れ目（空白）で 改行し、入りきらない ときだけ 字の あいだで 折り返す */
 button{font-family:inherit;color:inherit}
 .paper{background:var(--paper) radial-gradient(var(--dot) 1.6px,transparent 1.8px) 0 0/22px 22px}
 /* ---------- タイトル・しまの 上 ---------- */
@@ -297,7 +297,7 @@ body.lm-open [data-island=home]{display:none!important}
 /* 出典：1つずつ 行を 分け、とちゅうで 折り返さない（せまい 画面だけ 折り返す） */
 .src span{display:block;white-space:nowrap}
 @media (max-width:420px){.src span{white-space:normal}}
-.where,.src{word-break:keep-all;overflow-wrap:anywhere} /* 分かち書きの すきまや 読点で だけ 折り返す */
+.where,.src{word-break:keep-all;overflow-wrap:break-word} /* 分かち書きの すきまや 読点で だけ 折り返す */
 .w{display:inline-block;max-width:100%} /* ことばの まとまりは 1つの かたまりに（長すぎる ときだけ 中で 折り返す） */
 /* 📝 まとめテスト */
 .ulist.trow{margin-top:10px}
@@ -326,7 +326,7 @@ body.lm-open [data-island=home]{display:none!important}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.22.1</div>
+  <div id="ver">しゃかいの しま v0.22.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -496,7 +496,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.22.1',APP_ID='shakai-island';
+const APP_VERSION='0.22.2',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
