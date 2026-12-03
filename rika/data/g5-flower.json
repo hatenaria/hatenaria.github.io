@@ -83,6 +83,7 @@
    "id": "rika.g5.flower.q01",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-286"
   },
   {
@@ -109,6 +110,7 @@
    "id": "rika.g5.flower.q02",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-287"
   },
   {
@@ -145,6 +147,7 @@
    "id": "rika.g5.flower.q03",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-288"
   },
   {
@@ -173,6 +176,7 @@
    "id": "rika.g5.flower.q04",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-289"
   },
   {
@@ -193,6 +197,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-290"
   },
   {
@@ -213,6 +218,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-291"
   },
   {
@@ -247,6 +253,7 @@
    "id": "rika.g5.flower.q07",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-292"
   },
   {
@@ -260,6 +267,7 @@
    "id": "rika.g5.flower.q08",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
+   "kan": "chi",
    "no": "り5-293"
   },
   {
@@ -291,6 +299,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
    "text": "おしべの​先から​出た[[0]]が、めしべの​先に​つく​ことを[[1]]という。",
+   "kan": "chi",
    "no": "り5-294"
   },
   {
@@ -304,6 +313,7 @@
    "id": "rika.g5.flower.q10",
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
+   "kan": "chi",
    "no": "り5-295"
   },
   {
@@ -328,6 +338,7 @@
    "id": "rika.g5.flower.q11",
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
+   "kan": "chi",
    "no": "り5-296"
   },
   {
@@ -356,6 +367,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-297"
   },
   {
@@ -376,6 +388,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-298"
   },
   {
@@ -396,6 +409,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-299"
   },
   {
@@ -409,6 +423,7 @@
    "id": "rika.g5.flower.q15",
    "level": "basic",
    "skill": "rika.g5.B.flower.u2#pollen",
+   "kan": "chi",
    "no": "り5-300"
   },
   {
@@ -429,6 +444,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-301"
   },
   {
@@ -449,6 +465,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-302"
   },
   {
@@ -480,6 +497,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
    "text": "受粉すると、めしべの​もとが​育って[[0]]になり、その​中に[[1]]ができる。",
+   "kan": "chi",
    "no": "り5-303"
   },
   {
@@ -502,6 +520,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-304"
   },
   {
@@ -522,6 +541,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-305"
   },
   {
@@ -540,6 +560,7 @@
    "id": "rika.g5.flower.q21",
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
+   "kan": "chi",
    "no": "り5-306"
   },
   {
@@ -565,6 +586,7 @@
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り5-307"
   },
   {
@@ -605,6 +627,7 @@
    "id": "rika.g5.flower.q23",
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
+   "kan": "chi",
    "no": "り5-308"
   },
   {
@@ -631,6 +654,7 @@
    "id": "rika.g5.flower.q24",
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
+   "kan": "chi",
    "no": "り5-309"
   },
   {
@@ -653,6 +677,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-310"
   },
   {
@@ -672,6 +697,7 @@
    "id": "rika.g5.flower.q26",
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
+   "kan": "chi",
    "no": "り5-311"
   },
   {
@@ -694,6 +720,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-312"
   },
   {
@@ -709,6 +736,7 @@
    "id": "rika.g5.flower.q28",
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
+   "kan": "chi",
    "no": "り5-313"
   },
   {
@@ -729,6 +757,7 @@
    "set": "adv",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-314"
   },
   {
@@ -749,6 +778,7 @@
    "set": "adv",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-315"
   },
   {
@@ -769,6 +799,7 @@
    "set": "adv",
    "skill": "rika.g5.B.flower.u3#fruit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-316"
   },
   {
@@ -791,6 +822,7 @@
    "set": "adv",
    "skill": "rika.g5.B.flower.u4#scope",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-317"
   },
   {
@@ -811,6 +843,7 @@
    "set": "adv",
    "skill": "rika.g5.B.flower.u2#pollen",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-318"
   },
   {
@@ -837,6 +870,7 @@
    "level": "basic",
    "skill": "rika.g5.B.flower.u4#scope",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-360"
   }
  ],

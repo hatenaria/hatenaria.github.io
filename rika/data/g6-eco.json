@@ -84,6 +84,7 @@
    "id": "rika.g6.eco.q01",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
    "no": "り6-204"
   },
   {
@@ -111,6 +112,7 @@
    "id": "rika.g6.eco.q02",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
    "no": "り6-205"
   },
   {
@@ -134,6 +136,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
    "text": "生き物どうしは、「食べる」「食べられる」と​いう​関係で​つながって​いる。この​ような​つながりを[[0]]という。",
+   "kan": "chi",
    "no": "り6-206"
   },
   {
@@ -154,6 +157,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-207"
   },
   {
@@ -167,6 +171,7 @@
    "id": "rika.g6.eco.q05",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
    "no": "り6-208"
   },
   {
@@ -187,6 +192,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-209"
   },
   {
@@ -200,6 +206,7 @@
    "id": "rika.g6.eco.q07",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
    "no": "り6-210"
   },
   {
@@ -231,6 +238,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
    "text": "植物は、日光に​当たると、[[0]]をとり入れて、[[1]]を出す。",
+   "kan": "chi",
    "no": "り6-211"
   },
   {
@@ -251,6 +259,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-212"
   },
   {
@@ -264,6 +273,7 @@
    "id": "rika.g6.eco.q10",
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
+   "kan": "chi",
    "no": "り6-213"
   },
   {
@@ -284,6 +294,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-214"
   },
   {
@@ -318,6 +329,7 @@
    "id": "rika.g6.eco.q12",
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
+   "kan": "chi",
    "no": "り6-215"
   },
   {
@@ -331,6 +343,7 @@
    "id": "rika.g6.eco.q13",
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
+   "kan": "chi",
    "no": "り6-216"
   },
   {
@@ -351,6 +364,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-217"
   },
   {
@@ -364,6 +378,7 @@
    "id": "rika.g6.eco.q15",
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
+   "kan": "chi",
    "no": "り6-218"
   },
   {
@@ -382,6 +397,7 @@
    "id": "rika.g6.eco.q16",
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
+   "kan": "chi",
    "no": "り6-219"
   },
   {
@@ -413,6 +429,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
    "text": "水は、海や​川から[[0]]して​水じょう気や​雲に​なったり、[[1]]となって​地上に​ふったり​して、地上と​空の​間を​めぐって​いる。",
+   "kan": "chi",
    "no": "り6-220"
   },
   {
@@ -433,6 +450,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-221"
   },
   {
@@ -455,6 +473,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-222"
   },
   {
@@ -475,6 +494,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-223"
   },
   {
@@ -495,6 +515,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-224"
   },
   {
@@ -508,6 +529,7 @@
    "id": "rika.g6.eco.q22",
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
+   "kan": "chi",
    "no": "り6-225"
   },
   {
@@ -528,6 +550,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-226"
   },
   {
@@ -548,6 +571,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-227"
   },
   {
@@ -561,6 +585,7 @@
    "id": "rika.g6.eco.q25",
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
+   "kan": "chi",
    "no": "り6-228"
   },
   {
@@ -581,6 +606,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-229"
   },
   {
@@ -609,6 +635,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-230"
   },
   {
@@ -629,6 +656,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u2#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-231"
   },
   {
@@ -649,6 +677,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-232"
   },
   {
@@ -669,6 +698,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u3#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-233"
   },
   {
@@ -689,6 +719,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-234"
   }
  ],

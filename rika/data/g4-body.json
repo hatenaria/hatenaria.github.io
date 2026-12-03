@@ -80,6 +80,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u1#bone",
    "text": "うでを​さわった​とき、かたい​部分には[[0]]があり、やわらかい​部分には[[1]]がある。",
+   "kan": "chi",
    "no": "り4-209"
   },
   {
@@ -105,6 +106,7 @@
    "skill": "rika.g4.B.body.u1#bone",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-210"
   },
   {
@@ -125,6 +127,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u1#bone",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-211"
   },
   {
@@ -145,6 +148,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u1#bone",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-212"
   },
   {
@@ -158,6 +162,7 @@
    "id": "rika.g4.body.q05",
    "level": "basic",
    "skill": "rika.g4.B.body.u1#bone",
+   "kan": "chi",
    "no": "り4-213"
   },
   {
@@ -178,6 +183,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-214"
   },
   {
@@ -198,6 +204,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-215"
   },
   {
@@ -221,6 +228,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
    "text": "からだは、ほねに​ついて​いる[[0]]がちぢんだり​ゆるんだり​する​ことで​動く。",
+   "kan": "chi",
    "no": "り4-216"
   },
   {
@@ -234,6 +242,7 @@
    "id": "rika.g4.body.q09",
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
+   "kan": "chi",
    "no": "り4-217"
   },
   {
@@ -268,6 +277,7 @@
    "id": "rika.g4.body.q10",
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
+   "kan": "chi",
    "no": "り4-218"
   },
   {
@@ -288,6 +298,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-219"
   },
   {
@@ -308,6 +319,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-220"
   },
   {
@@ -331,6 +343,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
    "text": "ほねと​ほねの​つなぎ目で、からだが​曲がる​ところを[[0]]という。",
+   "kan": "chi",
    "no": "り4-221"
   },
   {
@@ -356,6 +369,7 @@
    "skill": "rika.g4.B.body.u3#joint",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-222"
   },
   {
@@ -369,6 +383,7 @@
    "id": "rika.g4.body.q15",
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
+   "kan": "chi",
    "no": "り4-223"
   },
   {
@@ -389,6 +404,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-224"
   },
   {
@@ -415,6 +431,7 @@
    "id": "rika.g4.body.q17",
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
+   "kan": "chi",
    "no": "り4-225"
   },
   {
@@ -443,6 +460,7 @@
    "id": "rika.g4.body.q18",
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
+   "kan": "shi",
    "no": "り4-226"
   },
   {
@@ -463,6 +481,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u4#animal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-227"
   },
   {
@@ -476,6 +495,7 @@
    "id": "rika.g4.body.q20",
    "level": "basic",
    "skill": "rika.g4.B.body.u4#animal",
+   "kan": "chi",
    "no": "り4-228"
   },
   {
@@ -496,6 +516,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u4#animal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-229"
   },
   {
@@ -516,6 +537,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u4#animal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-230"
   },
   {
@@ -538,6 +560,7 @@
    "set": "adv",
    "skill": "rika.g4.B.body.u2#muscle",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-231"
   },
   {
@@ -551,6 +574,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.body.u1#bone",
+   "kan": "shi",
    "no": "り4-232"
   },
   {
@@ -571,6 +595,7 @@
    "set": "adv",
    "skill": "rika.g4.B.body.u3#joint",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-233"
   },
   {
@@ -591,6 +616,7 @@
    "set": "adv",
    "skill": "rika.g4.B.body.u4#animal",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-234"
   },
   {
@@ -617,6 +643,7 @@
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-339"
   },
   {
@@ -641,6 +668,7 @@
    "id": "rika.g4.body.q24",
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
+   "kan": "chi",
    "no": "り4-340"
   }
  ],

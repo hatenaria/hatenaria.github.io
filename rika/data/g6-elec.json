@@ -92,6 +92,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "text": "手回し発電機の[[0]]を回したり、光電池に[[1]]を当てたり​すると、電気を​つくる​ことが​できる。",
+   "kan": "chi",
    "no": "り6-038"
   },
   {
@@ -112,6 +113,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-039"
   },
   {
@@ -134,6 +136,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-040"
   },
   {
@@ -154,6 +157,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-041"
   },
   {
@@ -167,6 +171,7 @@
    "id": "rika.g6.elec.q05",
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
+   "kan": "chi",
    "no": "り6-042"
   },
   {
@@ -191,6 +196,7 @@
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-043"
   },
   {
@@ -211,6 +217,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-044"
   },
   {
@@ -231,6 +238,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-045"
   },
   {
@@ -244,6 +252,7 @@
    "id": "rika.g6.elec.q09",
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
+   "kan": "chi",
    "no": "り6-046"
   },
   {
@@ -264,6 +273,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-047"
   },
   {
@@ -286,6 +296,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-048"
   },
   {
@@ -308,6 +319,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-049"
   },
   {
@@ -321,6 +333,7 @@
    "id": "rika.g6.elec.q13",
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
+   "kan": "chi",
    "no": "り6-050"
   },
   {
@@ -345,6 +358,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "text": "電気は、コンデンサーや[[0]]などに​ためる​ことが​できる。",
+   "kan": "chi",
    "no": "り6-051"
   },
   {
@@ -375,6 +389,7 @@
    "id": "rika.g6.elec.q15",
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
+   "kan": "chi",
    "no": "り6-052"
   },
   {
@@ -395,6 +410,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-053"
   },
   {
@@ -441,6 +457,7 @@
    "id": "rika.g6.elec.q17",
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
+   "kan": "chi",
    "no": "り6-054"
   },
   {
@@ -461,6 +478,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-055"
   },
   {
@@ -483,6 +501,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-056"
   },
   {
@@ -503,6 +522,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-057"
   },
   {
@@ -523,6 +543,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-058"
   },
   {
@@ -536,6 +557,7 @@
    "id": "rika.g6.elec.q22",
    "level": "basic",
    "skill": "rika.g6.A.elec.u3#convert",
+   "kan": "chi",
    "no": "り6-059"
   },
   {
@@ -556,6 +578,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-060"
   },
   {
@@ -576,6 +599,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-061"
   },
   {
@@ -601,6 +625,7 @@
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-062"
   },
   {
@@ -621,6 +646,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-063"
   },
   {
@@ -643,6 +669,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-064"
   },
   {
@@ -663,6 +690,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-065"
   },
   {
@@ -676,6 +704,7 @@
    "id": "rika.g6.elec.q29",
    "level": "basic",
    "skill": "rika.g6.A.elec.u4#program",
+   "kan": "chi",
    "no": "り6-066"
   },
   {
@@ -696,6 +725,7 @@
    "set": "adv",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-067"
   },
   {
@@ -718,6 +748,7 @@
    "set": "adv",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-068"
   },
   {
@@ -736,6 +767,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.A.elec.u4#program",
+   "kan": "shi",
    "no": "り6-069"
   },
   {
@@ -758,6 +790,7 @@
    "set": "adv",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-070"
   },
   {
@@ -778,6 +811,7 @@
    "set": "adv",
    "skill": "rika.g6.A.elec.u3#convert",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-071"
   },
   {
@@ -805,6 +839,7 @@
    "id": "rika.g6.elec.q30",
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
+   "kan": "chi",
    "no": "り6-110"
   },
   {
@@ -831,6 +866,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u1#generate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-111"
   },
   {
@@ -857,6 +893,7 @@
    "level": "basic",
    "skill": "rika.g6.A.elec.u2#store",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-112"
   }
  ],

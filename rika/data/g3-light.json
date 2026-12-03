@@ -69,6 +69,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-200"
   },
   {
@@ -82,6 +83,7 @@
    "id": "rika.g3.light.q02",
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
+   "kan": "chi",
    "no": "り3-201"
   },
   {
@@ -102,6 +104,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-202"
   },
   {
@@ -122,6 +125,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-203"
   },
   {
@@ -142,6 +146,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-204"
   },
   {
@@ -165,6 +170,7 @@
    "id": "rika.g3.light.q06",
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
+   "kan": "chi",
    "no": "り3-205"
   },
   {
@@ -178,6 +184,7 @@
    "id": "rika.g3.light.q07",
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",
+   "kan": "chi",
    "no": "り3-206"
   },
   {
@@ -198,6 +205,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-207"
   },
   {
@@ -215,6 +223,7 @@
    "id": "rika.g3.light.q09",
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "chi",
    "no": "り3-208"
   },
   {
@@ -248,6 +257,7 @@
    "id": "rika.g3.light.q10",
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "chi",
    "no": "り3-209"
   },
   {
@@ -268,6 +278,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-210"
   },
   {
@@ -281,6 +292,7 @@
    "id": "rika.g3.light.q12",
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "chi",
    "no": "り3-211"
   },
   {
@@ -301,6 +313,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-212"
   },
   {
@@ -321,6 +334,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-213"
   },
   {
@@ -344,6 +358,7 @@
    "id": "rika.g3.light.q15",
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
+   "kan": "chi",
    "no": "り3-214"
   },
   {
@@ -357,6 +372,7 @@
    "id": "rika.g3.light.q16",
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
+   "kan": "chi",
    "no": "り3-215"
   },
   {
@@ -377,6 +393,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-216"
   },
   {
@@ -397,6 +414,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-217"
   },
   {
@@ -422,6 +440,7 @@
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-218"
   },
   {
@@ -442,6 +461,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-219"
   },
   {
@@ -455,6 +475,7 @@
    "id": "rika.g3.light.q21",
    "level": "basic",
    "skill": "rika.g3.A.light.u4#safety",
+   "kan": "chi",
    "no": "り3-220"
   },
   {
@@ -477,6 +498,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-221"
   },
   {
@@ -497,6 +519,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-222"
   },
   {
@@ -517,6 +540,7 @@
    "set": "adv",
    "skill": "rika.g3.A.light.u1#reflect",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-223"
   },
   {
@@ -539,6 +563,7 @@
    "set": "adv",
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-224"
   },
   {
@@ -552,6 +577,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "shi",
    "no": "り3-225"
   },
   {
@@ -572,6 +598,7 @@
    "set": "adv",
    "skill": "rika.g3.A.light.u3#lens",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-226"
   },
   {
@@ -599,6 +626,7 @@
    "id": "rika.g3.light.q24",
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "chi",
    "no": "り3-378"
   },
   {
@@ -624,6 +652,7 @@
    "id": "rika.g3.light.q25",
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
+   "kan": "chi",
    "no": "り3-379"
   },
   {
@@ -650,6 +679,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-390"
   }
  ],

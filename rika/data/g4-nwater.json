@@ -72,6 +72,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
    "text": "水が、ふっとうしなくても​水面から​水じょう気に​なって​空気中に​出て​いく​ことを[[0]]という。",
+   "kan": "chi",
    "no": "り4-259"
   },
   {
@@ -85,6 +86,7 @@
    "id": "rika.g4.nwater.q02",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
+   "kan": "chi",
    "no": "り4-260"
   },
   {
@@ -98,6 +100,7 @@
    "id": "rika.g4.nwater.q03",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
+   "kan": "chi",
    "no": "り4-261"
   },
   {
@@ -118,6 +121,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-262"
   },
   {
@@ -138,6 +142,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-263"
   },
   {
@@ -158,6 +163,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u1#evap",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-264"
   },
   {
@@ -178,6 +184,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-265"
   },
   {
@@ -191,6 +198,7 @@
    "id": "rika.g4.nwater.q08",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
+   "kan": "chi",
    "no": "り4-266"
   },
   {
@@ -204,6 +212,7 @@
    "id": "rika.g4.nwater.q09",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
+   "kan": "chi",
    "no": "り4-267"
   },
   {
@@ -227,6 +236,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
    "text": "空気中の​水じょう気は、[[0]]されると​水に​なる。",
+   "kan": "chi",
    "no": "り4-268"
   },
   {
@@ -247,6 +257,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-269"
   },
   {
@@ -264,6 +275,7 @@
    "id": "rika.g4.nwater.q12",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
+   "kan": "chi",
    "no": "り4-270"
   },
   {
@@ -284,6 +296,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-271"
   },
   {
@@ -304,6 +317,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-272"
   },
   {
@@ -324,6 +338,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-273"
   },
   {
@@ -337,6 +352,7 @@
    "id": "rika.g4.nwater.q16",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
+   "kan": "chi",
    "no": "り4-274"
   },
   {
@@ -357,6 +373,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-275"
   },
   {
@@ -377,6 +394,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-276"
   },
   {
@@ -397,6 +415,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-277"
   },
   {
@@ -410,6 +429,7 @@
    "id": "rika.g4.nwater.q20",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u4#life",
+   "kan": "chi",
    "no": "り4-278"
   },
   {
@@ -432,6 +452,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-279"
   },
   {
@@ -452,6 +473,7 @@
    "set": "adv",
    "skill": "rika.g4.B.nwater.u1#evap",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-280"
   },
   {
@@ -472,6 +494,7 @@
    "set": "adv",
    "skill": "rika.g4.B.nwater.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-281"
   },
   {
@@ -485,6 +508,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.nwater.u2#vapor",
+   "kan": "shi",
    "no": "り4-282"
   },
   {
@@ -505,6 +529,7 @@
    "set": "adv",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-283"
   },
   {
@@ -531,6 +556,7 @@
    "id": "rika.g4.nwater.q22",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
+   "kan": "chi",
    "no": "り4-328"
   },
   {
@@ -557,6 +583,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-329"
   },
   {
@@ -583,6 +610,7 @@
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-330"
   }
  ],

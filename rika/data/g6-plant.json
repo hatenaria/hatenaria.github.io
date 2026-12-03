@@ -79,6 +79,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-174"
   },
   {
@@ -99,6 +100,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-175"
   },
   {
@@ -130,6 +132,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
    "text": "植物は、[[0]]から​水を​とり入れ、くきの​中の​水の​通り道を​通って、[[1]]まで​運んで​いる。",
+   "kan": "chi",
    "no": "り6-176"
   },
   {
@@ -143,6 +146,7 @@
    "id": "rika.g6.plant.q04",
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
+   "kan": "chi",
    "no": "り6-177"
   },
   {
@@ -161,6 +165,7 @@
    "id": "rika.g6.plant.q05",
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
+   "kan": "chi",
    "no": "り6-178"
   },
   {
@@ -187,6 +192,7 @@
    "id": "rika.g6.plant.q06",
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
+   "kan": "chi",
    "no": "り6-179"
   },
   {
@@ -213,6 +219,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-180"
   },
   {
@@ -244,6 +251,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
    "text": "根から​とり入れられた​水は、主に​葉から[[0]]になって​空気中に​出て​いく。この​ことを[[1]]という。",
+   "kan": "chi",
    "no": "り6-181"
   },
   {
@@ -270,6 +278,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-182"
   },
   {
@@ -283,6 +292,7 @@
    "id": "rika.g6.plant.q10",
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
+   "kan": "chi",
    "no": "り6-183"
   },
   {
@@ -303,6 +313,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-184"
   },
   {
@@ -329,6 +340,7 @@
    "id": "rika.g6.plant.q12",
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
+   "kan": "chi",
    "no": "り6-185"
   },
   {
@@ -355,6 +367,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-186"
   },
   {
@@ -386,6 +399,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
    "text": "植物の​葉に​日光が​当たると、[[0]]ができる。植物は、成長する​ための[[1]]を自分で​つくって​いる。",
+   "kan": "chi",
    "no": "り6-187"
   },
   {
@@ -404,6 +418,7 @@
    "id": "rika.g6.plant.q15",
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
+   "kan": "chi",
    "no": "り6-188"
   },
   {
@@ -424,6 +439,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-189"
   },
   {
@@ -437,6 +453,7 @@
    "id": "rika.g6.plant.q17",
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
+   "kan": "chi",
    "no": "り6-190"
   },
   {
@@ -459,6 +476,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-191"
   },
   {
@@ -479,6 +497,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-192"
   },
   {
@@ -499,6 +518,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-193"
   },
   {
@@ -512,6 +532,7 @@
    "id": "rika.g6.plant.q21",
    "level": "basic",
    "skill": "rika.g6.B.plant.u4#method",
+   "kan": "chi",
    "no": "り6-194"
   },
   {
@@ -538,6 +559,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u1#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-195"
   },
   {
@@ -558,6 +580,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-196"
   },
   {
@@ -571,6 +594,7 @@
    "id": "rika.g6.plant.q24",
    "level": "basic",
    "skill": "rika.g6.B.plant.u2#transpire",
+   "kan": "chi",
    "no": "り6-197"
   },
   {
@@ -591,6 +615,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-198"
   },
   {
@@ -611,6 +636,7 @@
    "set": "adv",
    "skill": "rika.g6.B.plant.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-199"
   },
   {
@@ -631,6 +657,7 @@
    "set": "adv",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-200"
   },
   {
@@ -651,6 +678,7 @@
    "set": "adv",
    "skill": "rika.g6.B.plant.u1#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-201"
   },
   {
@@ -664,6 +692,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.B.plant.u3#starch",
+   "kan": "shi",
    "no": "り6-202"
   },
   {
@@ -684,6 +713,7 @@
    "set": "adv",
    "skill": "rika.g6.B.plant.u2#transpire",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-203"
   },
   {
@@ -710,6 +740,7 @@
    "level": "basic",
    "skill": "rika.g6.B.plant.u3#starch",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-360"
   }
  ],

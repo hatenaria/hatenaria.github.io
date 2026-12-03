@@ -96,6 +96,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "text": "コイルに​鉄しんを​入れて​電流を​流すと、[[0]]のはたらきを​もつ​ように​なる。これを[[1]]という。",
+   "kan": "chi",
    "no": "り5-001"
   },
   {
@@ -116,6 +117,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-002"
   },
   {
@@ -129,6 +131,7 @@
    "id": "rika.g5.emag.q03",
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
+   "kan": "chi",
    "no": "り5-003"
   },
   {
@@ -151,6 +154,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-004"
   },
   {
@@ -173,6 +177,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-005"
   },
   {
@@ -199,6 +204,7 @@
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-006"
   },
   {
@@ -219,6 +225,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-007"
   },
   {
@@ -239,6 +246,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-008"
   },
   {
@@ -259,6 +267,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-009"
   },
   {
@@ -281,6 +290,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-010"
   },
   {
@@ -294,6 +304,7 @@
    "id": "rika.g5.emag.q11",
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
+   "kan": "chi",
    "no": "り5-011"
   },
   {
@@ -316,6 +327,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-012"
   },
   {
@@ -336,6 +348,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-013"
   },
   {
@@ -358,6 +371,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-014"
   },
   {
@@ -394,6 +408,7 @@
    "id": "rika.g5.emag.q15",
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
+   "kan": "chi",
    "no": "り5-015"
   },
   {
@@ -414,6 +429,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-016"
   },
   {
@@ -434,6 +450,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-017"
   },
   {
@@ -460,6 +477,7 @@
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-018"
   },
   {
@@ -482,6 +500,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-019"
   },
   {
@@ -504,6 +523,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-020"
   },
   {
@@ -526,6 +546,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-021"
   },
   {
@@ -546,6 +567,7 @@
    "id": "rika.g5.emag.q22",
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
+   "kan": "chi",
    "no": "り5-022"
   },
   {
@@ -568,6 +590,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-023"
   },
   {
@@ -581,6 +604,7 @@
    "id": "rika.g5.emag.q24",
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
+   "kan": "chi",
    "no": "り5-024"
   },
   {
@@ -603,6 +627,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-025"
   },
   {
@@ -623,6 +648,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-026"
   },
   {
@@ -645,6 +671,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-027"
   },
   {
@@ -667,6 +694,7 @@
    "id": "rika.g5.emag.q28",
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
+   "kan": "chi",
    "no": "り5-028"
   },
   {
@@ -680,6 +708,7 @@
    "id": "rika.g5.emag.q29",
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
+   "kan": "chi",
    "no": "り5-029"
   },
   {
@@ -697,6 +726,7 @@
    "id": "rika.g5.emag.q30",
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
+   "kan": "chi",
    "no": "り5-030"
   },
   {
@@ -717,6 +747,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-031"
   },
   {
@@ -742,6 +773,7 @@
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-032"
   },
   {
@@ -764,6 +796,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-033"
   },
   {
@@ -784,6 +817,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-034"
   },
   {
@@ -797,6 +831,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g5.A.emag.u1#basic",
+   "kan": "shi",
    "no": "り5-035"
   },
   {
@@ -819,6 +854,7 @@
    "set": "adv",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-036"
   },
   {
@@ -841,6 +877,7 @@
    "set": "adv",
    "skill": "rika.g5.A.emag.u3#strength",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-037"
   },
   {
@@ -863,6 +900,7 @@
    "set": "adv",
    "skill": "rika.g5.A.emag.u4#use",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-038"
   },
   {
@@ -885,6 +923,7 @@
    "set": "adv",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-039"
   },
   {
@@ -910,6 +949,7 @@
    "id": "rika.g5.emag.q35",
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
+   "kan": "chi",
    "no": "り5-133"
   },
   {
@@ -936,6 +976,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-352"
   },
   {
@@ -962,6 +1003,7 @@
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-353"
   }
  ],

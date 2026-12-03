@@ -69,6 +69,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-284"
   },
   {
@@ -89,6 +90,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-285"
   },
   {
@@ -102,6 +104,7 @@
    "id": "rika.g4.season.q03",
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
+   "kan": "chi",
    "no": "り4-286"
   },
   {
@@ -122,6 +125,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-287"
   },
   {
@@ -142,6 +146,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-288"
   },
   {
@@ -162,6 +167,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u2#summer",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-289"
   },
   {
@@ -182,6 +188,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u2#summer",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-290"
   },
   {
@@ -195,6 +202,7 @@
    "id": "rika.g4.season.q08",
    "level": "basic",
    "skill": "rika.g4.B.season.u2#summer",
+   "kan": "chi",
    "no": "り4-291"
   },
   {
@@ -215,6 +223,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u2#summer",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-292"
   },
   {
@@ -235,6 +244,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u2#summer",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-293"
   },
   {
@@ -255,6 +265,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-294"
   },
   {
@@ -275,6 +286,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-295"
   },
   {
@@ -295,6 +307,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-296"
   },
   {
@@ -308,6 +321,7 @@
    "id": "rika.g4.season.q14",
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
+   "kan": "chi",
    "no": "り4-297"
   },
   {
@@ -328,6 +342,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-298"
   },
   {
@@ -348,6 +363,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-299"
   },
   {
@@ -368,6 +384,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-300"
   },
   {
@@ -388,6 +405,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-301"
   },
   {
@@ -405,6 +423,7 @@
    "id": "rika.g4.season.q19",
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
+   "kan": "chi",
    "no": "り4-302"
   },
   {
@@ -431,6 +450,7 @@
    "id": "rika.g4.season.q20",
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
+   "kan": "chi",
    "no": "り4-303"
   },
   {
@@ -451,6 +471,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-304"
   },
   {
@@ -471,6 +492,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-305"
   },
   {
@@ -503,6 +525,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-306"
   },
   {
@@ -535,6 +558,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-307"
   },
   {
@@ -555,6 +579,7 @@
    "set": "adv",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-308"
   },
   {
@@ -575,6 +600,7 @@
    "set": "adv",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-309"
   },
   {
@@ -588,6 +614,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.season.u2#summer",
+   "kan": "shi",
    "no": "り4-310"
   },
   {
@@ -608,6 +635,7 @@
    "set": "adv",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-311"
   },
   {
@@ -638,6 +666,7 @@
    "id": "rika.g4.season.q25",
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
+   "kan": "chi",
    "no": "り4-331"
   },
   {
@@ -670,6 +699,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-332"
   },
   {
@@ -702,6 +732,7 @@
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-333"
   }
  ],

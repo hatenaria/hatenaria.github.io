@@ -93,7 +93,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-001"
+   "no": "り3-001",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -114,7 +115,8 @@
     "ムネ"
    ],
    "kana": true,
-   "no": "り3-002"
+   "no": "り3-002",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -130,7 +132,8 @@
    "kind": "number",
    "answer": 6,
    "unit": "本",
-   "no": "り3-003"
+   "no": "り3-003",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -158,7 +161,8 @@
    "kind": "multi",
    "showCount": false,
    "shuffle": true,
-   "no": "り3-004"
+   "no": "り3-004",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#body",
@@ -173,7 +177,8 @@
    "set": "u1",
    "level": "basic",
    "kind": "tf",
-   "no": "り3-005"
+   "no": "り3-005",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#head",
@@ -195,7 +200,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-006"
+   "no": "り3-006",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#head",
@@ -222,7 +228,8 @@
    "set": "u1",
    "level": "basic",
    "kind": "choice",
-   "no": "り3-007"
+   "no": "り3-007",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u1#head",
@@ -237,7 +244,8 @@
    "set": "u1",
    "level": "basic",
    "kind": "tf",
-   "no": "り3-008"
+   "no": "り3-008",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -265,7 +273,8 @@
    "set": "u2",
    "level": "basic",
    "kind": "choice",
-   "no": "り3-009"
+   "no": "り3-009",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -288,7 +297,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-010"
+   "no": "り3-010",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -316,7 +326,8 @@
    "kind": "multi",
    "showCount": false,
    "shuffle": true,
-   "no": "り3-011"
+   "no": "り3-011",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -338,7 +349,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-012"
+   "no": "り3-012",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -353,7 +365,8 @@
    "set": "u2",
    "level": "basic",
    "kind": "tf",
-   "no": "り3-013"
+   "no": "り3-013",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -415,7 +428,8 @@
      ]
     }
    },
-   "no": "り3-014"
+   "no": "り3-014",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -436,7 +450,8 @@
     "せい虫"
    ],
    "kind": "order",
-   "no": "り3-015"
+   "no": "り3-015",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -456,7 +471,8 @@
     "サナギ"
    ],
    "kana": true,
-   "no": "り3-016"
+   "no": "り3-016",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -478,7 +494,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-017"
+   "no": "り3-017",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -500,7 +517,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-018"
+   "no": "り3-018",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -522,7 +540,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-019"
+   "no": "り3-019",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -544,7 +563,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-020"
+   "no": "り3-020",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -572,7 +592,8 @@
    "kind": "multi",
    "showCount": false,
    "shuffle": true,
-   "no": "り3-021"
+   "no": "り3-021",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -625,7 +646,8 @@
     }
    },
    "shuffle": true,
-   "no": "り3-022"
+   "no": "り3-022",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -647,7 +669,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-023"
+   "no": "り3-023",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -669,7 +692,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-024"
+   "no": "り3-024",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -691,7 +715,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-025"
+   "no": "り3-025",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -706,7 +731,8 @@
    "set": "u4",
    "level": "basic",
    "kind": "tf",
-   "no": "り3-026"
+   "no": "り3-026",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -728,7 +754,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-027"
+   "no": "り3-027",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -748,7 +775,8 @@
     "元の 場所に かえす"
    ],
    "kind": "order",
-   "no": "り3-028"
+   "no": "り3-028",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -770,7 +798,8 @@
    "level": "basic",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-029"
+   "no": "り3-029",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u4#observe",
@@ -797,7 +826,8 @@
    "kind": "multi",
    "showCount": false,
    "shuffle": true,
-   "no": "り3-030"
+   "no": "り3-030",
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -819,7 +849,8 @@
    "set": "adv",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-055"
+   "no": "り3-055",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -841,7 +872,8 @@
    "set": "adv",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-056"
+   "no": "り3-056",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u4#habitat",
@@ -863,7 +895,8 @@
    "set": "adv",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-057"
+   "no": "り3-057",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -890,7 +923,8 @@
    "kind": "multi",
    "showCount": false,
    "shuffle": true,
-   "no": "り3-058"
+   "no": "り3-058",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u3#growth",
@@ -905,7 +939,8 @@
    "level": "adv",
    "set": "adv",
    "kind": "tf",
-   "no": "り3-059"
+   "no": "り3-059",
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -927,7 +962,8 @@
    "set": "adv",
    "kind": "choice",
    "shuffle": true,
-   "no": "り3-060"
+   "no": "り3-060",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q31",
@@ -969,7 +1005,8 @@
    ],
    "explain": "こん虫の 体は、前から 頭・むね・はら の じゅんに 3つに 分かれて います。",
    "text": "こん虫の体は、前から じゅんに [[0]]・[[1]]・[[2]] の3つの部分に分かれている。",
-   "no": "り3-031"
+   "no": "り3-031",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q32",
@@ -992,7 +1029,8 @@
    ],
    "explain": "はらには ふしが いくつも あり、のびたり ちぢんだり します。あしや はねは ついて いません。",
    "shuffle": true,
-   "no": "り3-032"
+   "no": "り3-032",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q33",
@@ -1014,7 +1052,8 @@
    ],
    "explain": "トンボの はね 4まいも、あし6本も、すべて むねに ついて います。",
    "shuffle": true,
-   "no": "り3-033"
+   "no": "り3-033",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q34",
@@ -1029,7 +1068,8 @@
     "あしの つけねを よく 見よう。"
    ],
    "explain": "こん虫の あしは、6本とも むねから 出て います。はらから 出て いる ように 見えても、つけねは むねです。",
-   "no": "り3-034"
+   "no": "り3-034",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q35",
@@ -1058,7 +1098,8 @@
     "のこりの 2つは、人の 体と 同じ はたらきだよ。"
    ],
    "explain": "目で まわりを 見て、しょっ角で においや ふれた ことを 感じ、口で 食べ物を 食べます。3つとも 頭に あります。",
-   "no": "り3-035"
+   "no": "り3-035",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q36",
@@ -1081,7 +1122,8 @@
    ],
    "explain": "頭には 目・しょっ角・口が あります。あしは むねに ついて います。",
    "shuffle": true,
-   "no": "り3-036"
+   "no": "り3-036",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q37",
@@ -1096,7 +1138,8 @@
     "しょっ角は、体の いちばん 前から のびて いるよ。"
    ],
    "explain": "しょっ角は 頭に ついて います。",
-   "no": "り3-037"
+   "no": "り3-037",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q38",
@@ -1141,7 +1184,8 @@
     "あしが 6本で、体が 頭・むね・はらに 分かれて いれば こん虫だよ。"
    ],
    "explain": "アリ・カブトムシ・セミは、あしが 6本で 体が 3つに 分かれて いるので こん虫です。クモは あしが 8本、ダンゴムシや ムカデは あしが たくさん あるので、こん虫では ありません。",
-   "no": "り3-038"
+   "no": "り3-038",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q39",
@@ -1162,7 +1206,8 @@
     "カブトムシは、モンシロチョウと 同じ 育ち方を するよ。"
    ],
    "explain": "カブトムシも、たまご → よう虫 → さなぎ → せい虫 の じゅんに 育ちます。",
-   "no": "り3-039"
+   "no": "り3-039",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q40",
@@ -1184,7 +1229,8 @@
    ],
    "explain": "たまごから よう虫（青虫）が 出て きます。よう虫は 皮を ぬいで 大きく なり、さなぎに なります。",
    "shuffle": true,
-   "no": "り3-040"
+   "no": "り3-040",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q41",
@@ -1199,7 +1245,8 @@
     "さなぎの 口や あしは、動いて いたかな。"
    ],
    "explain": "さなぎの 間は、何も 食べずに じっと して います。中で せい虫の 体が できて いきます。",
-   "no": "り3-041"
+   "no": "り3-041",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q42",
@@ -1222,7 +1269,8 @@
    ],
    "explain": "よう虫は、何回か 皮を ぬいで 大きく なります。その あと さなぎに なります。",
    "shuffle": true,
-   "no": "り3-042"
+   "no": "り3-042",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q43",
@@ -1267,7 +1315,8 @@
     "トンボ・バッタ・コオロギは、よう虫が せい虫に にた すがただよ。"
    ],
    "explain": "チョウや カブトムシは さなぎに なります。トンボ・バッタ・コオロギは、さなぎに ならずに せい虫に なります。",
-   "no": "り3-043"
+   "no": "り3-043",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q44",
@@ -1290,7 +1339,8 @@
    ],
    "explain": "まとめは、調べた 問題への 答えに なって います。「こん虫の せい虫の あしは 何本か」と いう 問題だから、「どれも 6本」と まとめられます。",
    "shuffle": true,
-   "no": "り3-044"
+   "no": "り3-044",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q45",
@@ -1313,7 +1363,8 @@
    ],
    "explain": "さなぎに なるか どうかは、育ち方の ちがいです。だから、この 予想は「コオロギは どの ように 育つのか」と いう 問題に ついての 予想です。コオロギは、さなぎに ならずに せい虫に なります。",
    "shuffle": true,
-   "no": "り3-045"
+   "no": "り3-045",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q46",
@@ -1336,7 +1387,8 @@
    ],
    "explain": "バッタは 葉を かみ切り、チョウは 長い 口で 花の みつを すい、カブトムシは ブラシの ような 口で 木の しるを なめます。口の 形は、食べる 物と かんけいが あると 考えられます。",
    "shuffle": true,
-   "no": "り3-046"
+   "no": "り3-046",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q47",
@@ -1389,7 +1441,8 @@
    ],
    "explain": "3しゅるいとも、体の 部分は 3つ、あしは 6本で 同じです。はねは、アリには なく、しゅるいに よって ちがうので、まとめには 入れられません。",
    "shuffle": true,
-   "no": "り3-047"
+   "no": "り3-047",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q48",
@@ -1404,7 +1457,8 @@
     "1ぴきだけで、ほかの チョウも 同じと 言えるかな。"
    ],
    "explain": "1しゅるい、1ぴきだけでは、ほかの チョウも 同じか わかりません。アゲハなど ほかの チョウも 調べてから まとめます。",
-   "no": "り3-048"
+   "no": "り3-048",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q49",
@@ -1427,7 +1481,8 @@
    ],
    "explain": "育ち方を たしかめるには、よう虫を 育てて、せい虫に なるまでの すがたの かわり方を かんさつします。カブトムシは、さなぎに なってから せい虫に なります。",
    "shuffle": true,
-   "no": "り3-049"
+   "no": "り3-049",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q50",
@@ -1450,7 +1505,8 @@
    ],
    "explain": "モンシロチョウは、よう虫の 食べ物に なる キャベツなどの 葉に たまごを うみます。葉の うらがわを よく 見ると 見つかります。",
    "shuffle": true,
-   "no": "り3-050"
+   "no": "り3-050",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q51",
@@ -1465,7 +1521,8 @@
     "たまごは とても 小さくて、こわれやすいよ。"
    ],
    "explain": "たまごは 葉から はがさず、葉ごと 持ち帰ります。はがすと、たまごが こわれて しまう ことが あります。",
-   "no": "り3-051"
+   "no": "り3-051",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q52",
@@ -1488,7 +1545,8 @@
    ],
    "explain": "よう虫は やわらかく、さわると きずつく ことが あります。のって いる 葉ごと、新しい 葉を 入れた 入れ物に うつします。",
    "shuffle": true,
-   "no": "り3-052"
+   "no": "り3-052",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q53",
@@ -1511,7 +1569,8 @@
    ],
    "explain": "手で 持てる 物は、見る 物を 動かします。動かせない 物は、虫めがねを 前後に 動かして、はっきり 見える ところで 止めます。虫めがねで 太陽を 見ては いけません。",
    "shuffle": true,
-   "no": "り3-053"
+   "no": "り3-053",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q54",
@@ -1545,7 +1604,8 @@
    ],
    "explain": "こん虫は、食べ物が あり、てきから かくれる ことが できる ところを すみかに して いる ことが 多いです。",
    "text": "こん虫は、[[0]]が あったり、てきから [[1]] ことが できたりする ところを、すみかに して いる ことが 多い。",
-   "no": "り3-054"
+   "no": "り3-054",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q55",
@@ -1571,7 +1631,8 @@
     "あしと はねが ついて いる ところを さがそう。"
    ],
    "explain": "イが むねです。あし6本と はね 4まいは、どれも むねに ついて います。アは 頭、ウは はらです。",
-   "no": "り3-365"
+   "no": "り3-365",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q56",
@@ -1604,7 +1665,8 @@
    ],
    "explain": "3つとも こん虫なので、体が 頭・むね・はらに 分かれ、あしが 6本、しょっ角が 2本 あります。はねが かたいのは カブトムシの 前ばねだけです。",
    "shuffle": true,
-   "no": "り3-366"
+   "no": "り3-366",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q57",
@@ -1630,7 +1692,8 @@
     "左右に 1つずつ ある、大きな ものだよ。"
    ],
    "explain": "アの 目で、まわりの ようすを 見て います。イの しょっ角は、においや まわりの ようすを 感じとり、ウの 口で 食べ物を 食べます。",
-   "no": "り3-402"
+   "no": "り3-402",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q58",
@@ -1658,7 +1721,8 @@
    ],
    "explain": "アの クモは、あしが 8本で、体が 2つに 分かれて いるので、こん虫では ありません。こん虫は、あしが 6本で、体が 頭・むね・はらの 3つに 分かれて います。",
    "shuffle": true,
-   "no": "り3-403"
+   "no": "り3-403",
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q59",
@@ -1686,7 +1750,8 @@
    ],
    "explain": "ダンゴムシの あしは 14本です。あしが 6本では ないので、こん虫では ありません。",
    "shuffle": true,
-   "no": "り3-404"
+   "no": "り3-404",
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q60",
@@ -1713,7 +1778,8 @@
    ],
    "explain": "ウは はらです。トンボの はらは 細長く、ふしが あります。",
    "shuffle": true,
-   "no": "り3-405"
+   "no": "り3-405",
+   "kan": "chi"
   }
  ],
  "format": "quiz-kit 0.2.0",

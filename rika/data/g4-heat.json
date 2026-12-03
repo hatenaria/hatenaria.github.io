@@ -75,6 +75,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-041"
   },
   {
@@ -94,6 +95,7 @@
    "id": "rika.g4.heat.q02",
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
+   "kan": "chi",
    "no": "り4-042"
   },
   {
@@ -116,6 +118,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-043"
   },
   {
@@ -131,6 +134,7 @@
    "id": "rika.g4.heat.q04",
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
+   "kan": "chi",
    "no": "り4-044"
   },
   {
@@ -151,6 +155,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-045"
   },
   {
@@ -173,6 +178,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-046"
   },
   {
@@ -196,6 +202,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
    "text": "金ぞくは、熱した​ところから[[0]]にあたたまって​いく。",
+   "kan": "chi",
    "no": "り4-047"
   },
   {
@@ -218,6 +225,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-048"
   },
   {
@@ -238,6 +246,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-049"
   },
   {
@@ -251,6 +260,7 @@
    "id": "rika.g4.heat.q10",
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
+   "kan": "chi",
    "no": "り4-050"
   },
   {
@@ -273,6 +283,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-051"
   },
   {
@@ -292,6 +303,7 @@
    "id": "rika.g4.heat.q12",
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
+   "kan": "chi",
    "no": "り4-052"
   },
   {
@@ -312,6 +324,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-053"
   },
   {
@@ -332,6 +345,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-054"
   },
   {
@@ -347,6 +361,7 @@
    "id": "rika.g4.heat.q15",
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
+   "kan": "chi",
    "no": "り4-055"
   },
   {
@@ -367,6 +382,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-056"
   },
   {
@@ -389,6 +405,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-057"
   },
   {
@@ -402,6 +419,7 @@
    "id": "rika.g4.heat.q18",
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
+   "kan": "chi",
    "no": "り4-058"
   },
   {
@@ -424,6 +442,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-059"
   },
   {
@@ -444,6 +463,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-060"
   },
   {
@@ -488,6 +508,7 @@
    "id": "rika.g4.heat.q21",
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
+   "kan": "chi",
    "no": "り4-061"
   },
   {
@@ -508,6 +529,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-062"
   },
   {
@@ -521,6 +543,7 @@
    "id": "rika.g4.heat.q23",
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
+   "kan": "chi",
    "no": "り4-063"
   },
   {
@@ -541,6 +564,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-064"
   },
   {
@@ -563,6 +587,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-065"
   },
   {
@@ -576,6 +601,7 @@
    "id": "rika.g4.heat.q26",
    "level": "basic",
    "skill": "rika.g4.A.heat.u4#life",
+   "kan": "chi",
    "no": "り4-066"
   },
   {
@@ -598,6 +624,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-067"
   },
   {
@@ -618,6 +645,7 @@
    "level": "basic",
    "skill": "rika.g4.A.heat.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-068"
   },
   {
@@ -640,6 +668,7 @@
    "set": "adv",
    "skill": "rika.g4.A.heat.u3#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-069"
   },
   {
@@ -660,6 +689,7 @@
    "set": "adv",
    "skill": "rika.g4.A.heat.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-070"
   },
   {
@@ -682,6 +712,7 @@
    "set": "adv",
    "skill": "rika.g4.A.heat.u1#metal",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-071"
   },
   {
@@ -702,6 +733,7 @@
    "set": "adv",
    "skill": "rika.g4.A.heat.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-072"
   }
  ],

@@ -79,6 +79,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-137"
   },
   {
@@ -92,6 +93,7 @@
    "id": "rika.g3.sun.q02",
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
+   "kan": "chi",
    "no": "り3-138"
   },
   {
@@ -114,6 +116,7 @@
    "id": "rika.g3.sun.q03",
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
+   "kan": "chi",
    "no": "り3-139"
   },
   {
@@ -136,6 +139,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-140"
   },
   {
@@ -158,6 +162,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-141"
   },
   {
@@ -181,6 +186,7 @@
    "id": "rika.g3.sun.q06",
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
+   "kan": "chi",
    "no": "り3-142"
   },
   {
@@ -201,6 +207,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-143"
   },
   {
@@ -220,6 +227,7 @@
    "id": "rika.g3.sun.q08",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-144"
   },
   {
@@ -240,6 +248,7 @@
    "id": "rika.g3.sun.q09",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-145"
   },
   {
@@ -260,6 +269,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-146"
   },
   {
@@ -279,6 +289,7 @@
    "id": "rika.g3.sun.q11",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-147"
   },
   {
@@ -299,6 +310,7 @@
    "id": "rika.g3.sun.q12",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-148"
   },
   {
@@ -312,6 +324,7 @@
    "id": "rika.g3.sun.q13",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-149"
   },
   {
@@ -325,6 +338,7 @@
    "id": "rika.g3.sun.q14",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-150"
   },
   {
@@ -347,6 +361,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-151"
   },
   {
@@ -367,6 +382,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-152"
   },
   {
@@ -411,6 +427,7 @@
    "id": "rika.g3.sun.q17",
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
+   "kan": "chi",
    "no": "り3-153"
   },
   {
@@ -431,6 +448,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-154"
   },
   {
@@ -453,6 +471,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-155"
   },
   {
@@ -466,6 +485,7 @@
    "id": "rika.g3.sun.q20",
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
+   "kan": "chi",
    "no": "り3-156"
   },
   {
@@ -488,6 +508,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-157"
   },
   {
@@ -508,6 +529,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-158"
   },
   {
@@ -530,6 +552,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-159"
   },
   {
@@ -550,6 +573,7 @@
    "id": "rika.g3.sun.q24",
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
+   "kan": "chi",
    "no": "り3-160"
   },
   {
@@ -572,6 +596,7 @@
    "id": "rika.g3.sun.q25",
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
+   "kan": "chi",
    "no": "り3-161"
   },
   {
@@ -594,6 +619,7 @@
    "id": "rika.g3.sun.q26",
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
+   "kan": "chi",
    "no": "り3-162"
   },
   {
@@ -614,6 +640,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-163"
   },
   {
@@ -627,6 +654,7 @@
    "id": "rika.g3.sun.q28",
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
+   "kan": "chi",
    "no": "り3-164"
   },
   {
@@ -647,6 +675,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-165"
   },
   {
@@ -669,6 +698,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-166"
   },
   {
@@ -691,6 +721,7 @@
    "set": "adv",
    "skill": "rika.g3.B.sun.u2#move",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-167"
   },
   {
@@ -713,6 +744,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "shi",
    "no": "り3-168"
   },
   {
@@ -735,6 +767,7 @@
    "set": "adv",
    "skill": "rika.g3.B.sun.u4#tools",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-169"
   },
   {
@@ -748,6 +781,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.sun.u3#temp",
+   "kan": "shi",
    "no": "り3-170"
   },
   {
@@ -770,6 +804,7 @@
    "set": "adv",
    "skill": "rika.g3.B.sun.u1#shadow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-171"
   },
   {
@@ -798,6 +833,7 @@
    "id": "rika.g3.sun.q31",
    "level": "basic",
    "skill": "rika.g3.B.sun.u1#shadow",
+   "kan": "chi",
    "no": "り3-373"
   },
   {
@@ -825,6 +861,7 @@
    "id": "rika.g3.sun.q32",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
    "no": "り3-388"
   }
  ],

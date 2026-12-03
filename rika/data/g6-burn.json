@@ -84,6 +84,7 @@
    "id": "rika.g6.burn.q01",
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
+   "kan": "chi",
    "no": "り6-113"
   },
   {
@@ -110,6 +111,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-114"
   },
   {
@@ -138,6 +140,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-115"
   },
   {
@@ -161,6 +164,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "text": "物が​燃え​続けるには、空気が[[0]]ことが​必要で​ある。",
+   "kan": "chi",
    "no": "り6-116"
   },
   {
@@ -181,6 +185,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-117"
   },
   {
@@ -194,6 +199,7 @@
    "id": "rika.g6.burn.q06",
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
+   "kan": "chi",
    "no": "り6-118"
   },
   {
@@ -214,6 +220,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-119"
   },
   {
@@ -234,6 +241,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-120"
   },
   {
@@ -265,6 +273,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
    "text": "空気の​体積の​およそ​5分の​4は[[0]]で、およそ​5分の​1は[[1]]である。",
+   "kan": "chi",
    "no": "り6-121"
   },
   {
@@ -285,6 +294,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-122"
   },
   {
@@ -315,6 +325,7 @@
    "id": "rika.g6.burn.q11",
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
+   "kan": "chi",
    "no": "り6-123"
   },
   {
@@ -328,6 +339,7 @@
    "id": "rika.g6.burn.q12",
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
+   "kan": "chi",
    "no": "り6-124"
   },
   {
@@ -341,6 +353,7 @@
    "id": "rika.g6.burn.q13",
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
+   "kan": "chi",
    "no": "り6-125"
   },
   {
@@ -361,6 +374,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-126"
   },
   {
@@ -392,6 +406,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "text": "ろうそくや​木が​燃えると、空気中の[[0]]の一部が​使われて、[[1]]ができる。",
+   "kan": "chi",
    "no": "り6-127"
   },
   {
@@ -407,6 +422,7 @@
    "id": "rika.g6.burn.q16",
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
+   "kan": "chi",
    "no": "り6-128"
   },
   {
@@ -426,6 +442,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-129"
   },
   {
@@ -446,6 +463,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-130"
   },
   {
@@ -466,6 +484,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-131"
   },
   {
@@ -492,6 +511,7 @@
    "id": "rika.g6.burn.q20",
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
+   "kan": "chi",
    "no": "り6-132"
   },
   {
@@ -512,6 +532,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-133"
   },
   {
@@ -530,6 +551,7 @@
    "id": "rika.g6.burn.q22",
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
+   "kan": "chi",
    "no": "り6-134"
   },
   {
@@ -543,6 +565,7 @@
    "id": "rika.g6.burn.q23",
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
+   "kan": "chi",
    "no": "り6-135"
   },
   {
@@ -563,6 +586,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-136"
   },
   {
@@ -583,6 +607,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-137"
   },
   {
@@ -603,6 +628,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-138"
   },
   {
@@ -625,6 +651,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-139"
   },
   {
@@ -645,6 +672,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-140"
   },
   {
@@ -665,6 +693,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-141"
   },
   {
@@ -685,6 +714,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u2#gas",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-142"
   },
   {
@@ -711,6 +741,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-143"
   }
  ],

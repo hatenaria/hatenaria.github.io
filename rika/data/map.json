@@ -199,30 +199,21 @@
   },
   {
    "id": "rika.g5.B.medaka",
-   "name": [
-    "medaka",
-    "魚のたんじょう"
-   ],
+   "name": "魚のたんじょう",
    "area": "mori",
    "grade": 5,
    "order": 3
   },
   {
    "id": "rika.g5.B.flower",
-   "name": [
-    "flower",
-    "花から実へ"
-   ],
+   "name": "花から実へ",
    "area": "mori",
    "grade": 5,
    "order": 4
   },
   {
    "id": "rika.g5.B.typhoon",
-   "name": [
-    "typhoon",
-    "台風と天気の変化"
-   ],
+   "name": "台風と天気の変化",
    "area": "oka",
    "grade": 5,
    "order": 5
@@ -285,10 +276,7 @@
   },
   {
    "id": "rika.g6.B.eco",
-   "name": [
-    "eco",
-    "生き物どうしのかかわり"
-   ],
+   "name": "生き物どうしのかかわり",
    "area": "mori",
    "grade": 6,
    "order": 4

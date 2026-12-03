@@ -87,6 +87,7 @@
    "id": "rika.g5.medaka.q01",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
+   "kan": "chi",
    "no": "り5-217"
   },
   {
@@ -113,6 +114,7 @@
    "id": "rika.g5.medaka.q02",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
+   "kan": "chi",
    "no": "り5-218"
   },
   {
@@ -139,6 +141,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-219"
   },
   {
@@ -165,6 +168,7 @@
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-220"
   },
   {
@@ -203,6 +207,7 @@
    "id": "rika.g5.medaka.q05",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
+   "kan": "chi",
    "no": "り5-221"
   },
   {
@@ -223,6 +228,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-222"
   },
   {
@@ -248,6 +254,7 @@
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-223"
   },
   {
@@ -268,6 +275,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-224"
   },
   {
@@ -299,6 +307,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
    "text": "めすが​うんだ​たまごと、おすが​出す[[0]]が結びつく​ことを[[1]]という。[[1]]した​たまごを​受精{卵|らん}と​いう。",
+   "kan": "chi",
    "no": "り5-225"
   },
   {
@@ -314,6 +323,7 @@
    "id": "rika.g5.medaka.q10",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
+   "kan": "chi",
    "no": "り5-226"
   },
   {
@@ -346,6 +356,7 @@
    "id": "rika.g5.medaka.q11",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
+   "kan": "chi",
    "no": "り5-227"
   },
   {
@@ -378,6 +389,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-228"
   },
   {
@@ -410,6 +422,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-229"
   },
   {
@@ -428,6 +441,7 @@
    "id": "rika.g5.medaka.q14",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
+   "kan": "chi",
    "no": "り5-230"
   },
   {
@@ -448,6 +462,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-231"
   },
   {
@@ -461,6 +476,7 @@
    "id": "rika.g5.medaka.q16",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
+   "kan": "chi",
    "no": "り5-232"
   },
   {
@@ -481,6 +497,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u2#egg",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-233"
   },
   {
@@ -501,6 +518,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-234"
   },
   {
@@ -514,6 +532,7 @@
    "id": "rika.g5.medaka.q19",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u3#baby",
+   "kan": "chi",
    "no": "り5-235"
   },
   {
@@ -534,6 +553,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-236"
   },
   {
@@ -554,6 +574,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-237"
   },
   {
@@ -567,6 +588,7 @@
    "id": "rika.g5.medaka.q22",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u3#baby",
+   "kan": "chi",
    "no": "り5-238"
   },
   {
@@ -587,6 +609,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-239"
   },
   {
@@ -604,6 +627,7 @@
    "id": "rika.g5.medaka.q24",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
+   "kan": "chi",
    "no": "り5-240"
   },
   {
@@ -624,6 +648,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-241"
   },
   {
@@ -639,6 +664,7 @@
    "id": "rika.g5.medaka.q26",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
+   "kan": "chi",
    "no": "り5-242"
   },
   {
@@ -668,6 +694,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
    "text": "横から​見ながら​調節ねじを​回して、対物レンズを​観察する​物に[[0]]。その​あと、レンズを​のぞきながら、対物レンズを​観察する​物から​少しずつ[[1]]、はっきり​見える​ところで​止める。",
+   "kan": "chi",
    "no": "り5-243"
   },
   {
@@ -688,6 +715,7 @@
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-244"
   },
   {
@@ -701,6 +729,7 @@
    "id": "rika.g5.medaka.q29",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
+   "kan": "chi",
    "no": "り5-245"
   },
   {
@@ -723,6 +752,7 @@
    "set": "adv",
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-246"
   },
   {
@@ -743,6 +773,7 @@
    "set": "adv",
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-247"
   },
   {
@@ -763,6 +794,7 @@
    "set": "adv",
    "skill": "rika.g5.B.medaka.u2#egg",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-248"
   },
   {
@@ -783,6 +815,7 @@
    "set": "adv",
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-249"
   },
   {
@@ -803,6 +836,7 @@
    "set": "adv",
    "skill": "rika.g5.B.medaka.u1#sex",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-250"
   }
  ],

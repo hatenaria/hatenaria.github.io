@@ -73,6 +73,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-227"
   },
   {
@@ -96,6 +97,7 @@
    "id": "rika.g3.sound.q02",
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
+   "kan": "chi",
    "no": "り3-228"
   },
   {
@@ -116,6 +118,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-229"
   },
   {
@@ -138,6 +141,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-230"
   },
   {
@@ -151,6 +155,7 @@
    "id": "rika.g3.sound.q05",
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
+   "kan": "chi",
    "no": "り3-231"
   },
   {
@@ -171,6 +176,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-232"
   },
   {
@@ -196,6 +202,7 @@
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-233"
   },
   {
@@ -216,6 +223,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-234"
   },
   {
@@ -239,6 +247,7 @@
    "id": "rika.g3.sound.q09",
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
+   "kan": "chi",
    "no": "り3-235"
   },
   {
@@ -252,6 +261,7 @@
    "id": "rika.g3.sound.q10",
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
+   "kan": "chi",
    "no": "り3-236"
   },
   {
@@ -272,6 +282,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-237"
   },
   {
@@ -289,6 +300,7 @@
    "id": "rika.g3.sound.q12",
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
+   "kan": "chi",
    "no": "り3-238"
   },
   {
@@ -309,6 +321,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-239"
   },
   {
@@ -329,6 +342,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-240"
   },
   {
@@ -351,6 +365,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-241"
   },
   {
@@ -364,6 +379,7 @@
    "id": "rika.g3.sound.q16",
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
+   "kan": "chi",
    "no": "り3-242"
   },
   {
@@ -384,6 +400,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-243"
   },
   {
@@ -404,6 +421,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-244"
   },
   {
@@ -427,6 +445,7 @@
    "id": "rika.g3.sound.q19",
    "level": "basic",
    "skill": "rika.g3.A.sound.u3#travel",
+   "kan": "chi",
    "no": "り3-245"
   },
   {
@@ -447,6 +466,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-246"
   },
   {
@@ -467,6 +487,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u4#method",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-247"
   },
   {
@@ -480,6 +501,7 @@
    "id": "rika.g3.sound.q22",
    "level": "basic",
    "skill": "rika.g3.A.sound.u4#method",
+   "kan": "chi",
    "no": "り3-248"
   },
   {
@@ -500,6 +522,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-249"
   },
   {
@@ -522,6 +545,7 @@
    "set": "adv",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-250"
   },
   {
@@ -542,6 +566,7 @@
    "set": "adv",
    "skill": "rika.g3.A.sound.u3#travel",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-251"
   },
   {
@@ -555,6 +580,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.A.sound.u2#size",
+   "kan": "shi",
    "no": "り3-252"
   },
   {
@@ -575,6 +601,7 @@
    "set": "adv",
    "skill": "rika.g3.A.sound.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-253"
   },
   {
@@ -603,6 +630,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-380"
   },
   {
@@ -629,6 +657,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u2#size",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-381"
   },
   {
@@ -655,6 +684,7 @@
    "level": "basic",
    "skill": "rika.g3.A.sound.u1#vibrate",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-391"
   }
  ],

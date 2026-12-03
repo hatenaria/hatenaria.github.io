@@ -77,6 +77,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-104"
   },
   {
@@ -97,6 +98,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-105"
   },
   {
@@ -126,6 +128,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
    "text": "とじこめた​空気は、おされると​体積が[[0]]なる。体積が​小さく​なるほど、おし返す​力は[[1]]なる。",
+   "kan": "chi",
    "no": "り4-106"
   },
   {
@@ -146,6 +149,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-107"
   },
   {
@@ -159,6 +163,7 @@
    "id": "rika.g4.air.q05",
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
+   "kan": "chi",
    "no": "り4-108"
   },
   {
@@ -176,6 +181,7 @@
    "id": "rika.g4.air.q06",
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
+   "kan": "chi",
    "no": "り4-109"
   },
   {
@@ -196,6 +202,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-110"
   },
   {
@@ -216,6 +223,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-111"
   },
   {
@@ -229,6 +237,7 @@
    "id": "rika.g4.air.q09",
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
+   "kan": "chi",
    "no": "り4-112"
   },
   {
@@ -263,6 +272,7 @@
    "id": "rika.g4.air.q10",
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
+   "kan": "chi",
    "no": "り4-113"
   },
   {
@@ -285,6 +295,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-114"
   },
   {
@@ -305,6 +316,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-115"
   },
   {
@@ -328,6 +340,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
    "text": "とじこめた​空気は​おしちぢめられるが、とじこめた[[0]]はおしちぢめられない。",
+   "kan": "chi",
    "no": "り4-116"
   },
   {
@@ -348,6 +361,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u3#gun",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-117"
   },
   {
@@ -361,6 +375,7 @@
    "id": "rika.g4.air.q15",
    "level": "basic",
    "skill": "rika.g4.A.air.u3#gun",
+   "kan": "chi",
    "no": "り4-118"
   },
   {
@@ -381,6 +396,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u3#gun",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-119"
   },
   {
@@ -401,6 +417,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u3#gun",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-120"
   },
   {
@@ -423,6 +440,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u3#gun",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-121"
   },
   {
@@ -448,6 +466,7 @@
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-122"
   },
   {
@@ -468,6 +487,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-123"
   },
   {
@@ -481,6 +501,7 @@
    "id": "rika.g4.air.q21",
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",
+   "kan": "chi",
    "no": "り4-124"
   },
   {
@@ -501,6 +522,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-125"
   },
   {
@@ -521,6 +543,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-126"
   },
   {
@@ -541,6 +564,7 @@
    "set": "adv",
    "skill": "rika.g4.A.air.u1#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-127"
   },
   {
@@ -561,6 +585,7 @@
    "set": "adv",
    "skill": "rika.g4.A.air.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-128"
   },
   {
@@ -574,6 +599,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.A.air.u3#gun",
+   "kan": "shi",
    "no": "り4-129"
   },
   {
@@ -594,6 +620,7 @@
    "set": "adv",
    "skill": "rika.g4.A.air.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-130"
   },
   {
@@ -621,6 +648,7 @@
    "id": "rika.g4.air.q24",
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
+   "kan": "chi",
    "no": "り4-314"
   },
   {
@@ -647,6 +675,7 @@
    "id": "rika.g4.air.q25",
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
+   "kan": "chi",
    "no": "り4-315"
   },
   {
@@ -673,6 +702,7 @@
    "level": "basic",
    "skill": "rika.g4.A.air.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-316"
   }
  ],

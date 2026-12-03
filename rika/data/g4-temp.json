@@ -73,6 +73,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-183"
   },
   {
@@ -93,6 +94,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-184"
   },
   {
@@ -117,6 +119,7 @@
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-185"
   },
   {
@@ -137,6 +140,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-186"
   },
   {
@@ -157,6 +161,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-187"
   },
   {
@@ -170,6 +175,7 @@
    "id": "rika.g4.temp.q06",
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
+   "kan": "chi",
    "no": "り4-188"
   },
   {
@@ -190,6 +196,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-189"
   },
   {
@@ -210,6 +217,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-190"
   },
   {
@@ -230,6 +238,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-191"
   },
   {
@@ -245,6 +254,7 @@
    "id": "rika.g4.temp.q10",
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
+   "kan": "chi",
    "no": "り4-192"
   },
   {
@@ -265,6 +275,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-193"
   },
   {
@@ -295,6 +306,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "text": "晴れた​日は、気温の​変わり方が[[0]]、[[1]]に気温が​いちばん​高く​なる。",
+   "kan": "chi",
    "no": "り4-194"
   },
   {
@@ -315,6 +327,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-195"
   },
   {
@@ -335,6 +348,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u3#cloudy",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-196"
   },
   {
@@ -355,6 +369,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u3#cloudy",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-197"
   },
   {
@@ -389,6 +404,7 @@
    "id": "rika.g4.temp.q16",
    "level": "basic",
    "skill": "rika.g4.B.temp.u3#cloudy",
+   "kan": "chi",
    "no": "り4-198"
   },
   {
@@ -402,6 +418,7 @@
    "id": "rika.g4.temp.q17",
    "level": "basic",
    "skill": "rika.g4.B.temp.u3#cloudy",
+   "kan": "chi",
    "no": "り4-199"
   },
   {
@@ -424,6 +441,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-200"
   },
   {
@@ -444,6 +462,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-201"
   },
   {
@@ -458,6 +477,7 @@
    "id": "rika.g4.temp.q20",
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
+   "kan": "chi",
    "no": "り4-202"
   },
   {
@@ -478,6 +498,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-203"
   },
   {
@@ -498,6 +519,7 @@
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-204"
   },
   {
@@ -518,6 +540,7 @@
    "set": "adv",
    "skill": "rika.g4.B.temp.u2#sunny",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-205"
   },
   {
@@ -531,6 +554,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.temp.u1#measure",
+   "kan": "shi",
    "no": "り4-206"
   },
   {
@@ -551,6 +575,7 @@
    "set": "adv",
    "skill": "rika.g4.B.temp.u4#graph",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-207"
   },
   {
@@ -571,6 +596,7 @@
    "set": "adv",
    "skill": "rika.g4.B.temp.u3#cloudy",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-208"
   },
   {
@@ -597,6 +623,7 @@
    "id": "rika.g4.temp.q23",
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
+   "kan": "chi",
    "no": "り4-323"
   },
   {
@@ -623,6 +650,7 @@
    "id": "rika.g4.temp.q24",
    "level": "basic",
    "skill": "rika.g4.B.temp.u2#sunny",
+   "kan": "chi",
    "no": "り4-324"
   },
   {
@@ -648,6 +676,7 @@
    "id": "rika.g4.temp.q25",
    "level": "basic",
    "skill": "rika.g4.B.temp.u3#cloudy",
+   "kan": "shi",
    "no": "り4-338"
   }
  ],

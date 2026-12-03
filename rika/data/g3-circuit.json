@@ -87,6 +87,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-102"
   },
   {
@@ -111,6 +112,7 @@
    "id": "rika.g3.circuit.q02",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "chi",
    "no": "り3-103"
   },
   {
@@ -126,6 +128,7 @@
    "id": "rika.g3.circuit.q03",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "chi",
    "no": "り3-104"
   },
   {
@@ -166,6 +169,7 @@
    "id": "rika.g3.circuit.q04",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "chi",
    "no": "り3-105"
   },
   {
@@ -188,6 +192,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-106"
   },
   {
@@ -208,6 +213,7 @@
    "id": "rika.g3.circuit.q06",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "chi",
    "no": "り3-107"
   },
   {
@@ -221,6 +227,7 @@
    "id": "rika.g3.circuit.q07",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "chi",
    "no": "り3-108"
   },
   {
@@ -243,6 +250,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-109"
   },
   {
@@ -263,6 +271,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-110"
   },
   {
@@ -307,6 +316,7 @@
    "id": "rika.g3.circuit.q10",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
+   "kan": "chi",
    "no": "り3-111"
   },
   {
@@ -320,6 +330,7 @@
    "id": "rika.g3.circuit.q11",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
+   "kan": "chi",
    "no": "り3-112"
   },
   {
@@ -342,6 +353,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-113"
   },
   {
@@ -369,6 +381,7 @@
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-114"
   },
   {
@@ -389,6 +402,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-115"
   },
   {
@@ -411,6 +425,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-116"
   },
   {
@@ -426,6 +441,7 @@
    "id": "rika.g3.circuit.q16",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
+   "kan": "chi",
    "no": "り3-117"
   },
   {
@@ -450,6 +466,7 @@
    "id": "rika.g3.circuit.q17",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
+   "kan": "chi",
    "no": "り3-118"
   },
   {
@@ -470,6 +487,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-119"
   },
   {
@@ -490,6 +508,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-120"
   },
   {
@@ -503,6 +522,7 @@
    "id": "rika.g3.circuit.q20",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
+   "kan": "chi",
    "no": "り3-121"
   },
   {
@@ -525,6 +545,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-122"
   },
   {
@@ -545,6 +566,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-123"
   },
   {
@@ -567,6 +589,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-124"
   },
   {
@@ -580,6 +603,7 @@
    "id": "rika.g3.circuit.q24",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
+   "kan": "chi",
    "no": "り3-125"
   },
   {
@@ -602,6 +626,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-126"
   },
   {
@@ -628,6 +653,7 @@
    "skill": "rika.g3.A.circuit.u4#safety",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-127"
   },
   {
@@ -648,6 +674,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-128"
   },
   {
@@ -668,6 +695,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-129"
   },
   {
@@ -690,6 +718,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-130"
   },
   {
@@ -705,6 +734,7 @@
    "id": "rika.g3.circuit.q30",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",
+   "kan": "chi",
    "no": "り3-131"
   },
   {
@@ -727,6 +757,7 @@
    "set": "adv",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-132"
   },
   {
@@ -740,6 +771,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.A.circuit.u2#conduct",
+   "kan": "shi",
    "no": "り3-133"
   },
   {
@@ -762,6 +794,7 @@
    "set": "adv",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-134"
   },
   {
@@ -775,6 +808,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.A.circuit.u3#bulb",
+   "kan": "shi",
    "no": "り3-135"
   },
   {
@@ -795,6 +829,7 @@
    "set": "adv",
    "skill": "rika.g3.A.circuit.u2#conduct",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-136"
   },
   {
@@ -823,6 +858,7 @@
    "id": "rika.g3.circuit.q31",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "shi",
    "no": "り3-372"
   },
   {
@@ -851,6 +887,7 @@
    "id": "rika.g3.circuit.q32",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
+   "kan": "shi",
    "no": "り3-386"
   },
   {
@@ -877,6 +914,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u3#bulb",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-387"
   }
  ],

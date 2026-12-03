@@ -81,6 +81,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-073"
   },
   {
@@ -101,6 +102,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-074"
   },
   {
@@ -123,6 +125,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-075"
   },
   {
@@ -136,6 +139,7 @@
    "id": "rika.g5.weather.q04",
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
+   "kan": "chi",
    "no": "り5-076"
   },
   {
@@ -160,6 +164,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "text": "天気の​変化には、雲の​量や[[0]]が関係して​いる。",
+   "kan": "chi",
    "no": "り5-077"
   },
   {
@@ -180,6 +185,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-078"
   },
   {
@@ -200,6 +206,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-079"
   },
   {
@@ -220,6 +227,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-080"
   },
   {
@@ -242,6 +250,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-081"
   },
   {
@@ -255,6 +264,7 @@
    "id": "rika.g5.weather.q10",
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
+   "kan": "chi",
    "no": "り5-082"
   },
   {
@@ -277,6 +287,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-083"
   },
   {
@@ -310,6 +321,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
    "text": "日本付近の​雲は、およそ[[0]]から[[1]]へ動き、天気も​雲の​動きに​つれて​変わる。",
+   "kan": "chi",
    "no": "り5-084"
   },
   {
@@ -330,6 +342,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-085"
   },
   {
@@ -355,6 +368,7 @@
    "skill": "rika.g5.B.weather.u3#forecast",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り5-086"
   },
   {
@@ -377,6 +391,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-087"
   },
   {
@@ -397,6 +412,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-088"
   },
   {
@@ -410,6 +426,7 @@
    "id": "rika.g5.weather.q17",
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
+   "kan": "shi",
    "no": "り5-089"
   },
   {
@@ -432,6 +449,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-090"
   },
   {
@@ -452,6 +470,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-091"
   },
   {
@@ -472,6 +491,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-092"
   },
   {
@@ -492,6 +512,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-093"
   },
   {
@@ -512,6 +533,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-094"
   },
   {
@@ -532,6 +554,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-095"
   },
   {
@@ -545,6 +568,7 @@
    "id": "rika.g5.weather.q24",
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
+   "kan": "chi",
    "no": "り5-096"
   },
   {
@@ -565,6 +589,7 @@
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-097"
   },
   {
@@ -585,6 +610,7 @@
    "set": "adv",
    "skill": "rika.g5.B.weather.u2#change",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-098"
   },
   {
@@ -605,6 +631,7 @@
    "set": "adv",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-099"
   },
   {
@@ -618,6 +645,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g5.B.weather.u1#cloud",
+   "kan": "shi",
    "no": "り5-100"
   },
   {
@@ -640,6 +668,7 @@
    "set": "adv",
    "skill": "rika.g5.B.weather.u3#forecast",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-101"
   },
   {
@@ -662,6 +691,7 @@
    "set": "adv",
    "skill": "rika.g5.B.weather.u4#read",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-102"
   },
   {
@@ -690,6 +720,7 @@
    "id": "rika.g5.weather.q26",
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
+   "kan": "chi",
    "no": "り5-136"
   },
   {
@@ -715,6 +746,7 @@
    "id": "rika.g5.weather.q27",
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
+   "kan": "shi",
    "no": "り5-137"
   },
   {
@@ -742,6 +774,7 @@
    "id": "rika.g5.weather.q28",
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
+   "kan": "shi",
    "no": "り5-138"
   }
  ],

@@ -317,10 +317,7 @@
    "grade": 5,
    "area": "mori",
    "strand": "life",
-   "name": [
-    "medaka",
-    "魚のたんじょう"
-   ],
+   "name": "魚の​たんじょう",
    "file": "g5-medaka.json",
    "order": 3
   },
@@ -340,10 +337,7 @@
    "grade": 5,
    "area": "mori",
    "strand": "life",
-   "name": [
-    "flower",
-    "花から実へ"
-   ],
+   "name": "花から実へ",
    "file": "g5-flower.json",
    "order": 4
   },
@@ -353,10 +347,7 @@
    "grade": 5,
    "area": "oka",
    "strand": "earth",
-   "name": [
-    "typhoon",
-    "台風と天気の変化"
-   ],
+   "name": "台風と​天気の​変化",
    "file": "g5-typhoon.json",
    "order": 5
   },
@@ -396,10 +387,7 @@
    "grade": 6,
    "area": "mori",
    "strand": "life",
-   "name": [
-    "eco",
-    "生き物どうしのかかわり"
-   ],
+   "name": "生き物どうしの​かかわり",
    "file": "g6-eco.json",
    "order": 4
   },

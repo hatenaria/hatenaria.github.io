@@ -81,6 +81,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-319"
   },
   {
@@ -101,6 +102,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-320"
   },
   {
@@ -129,6 +131,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-321"
   },
   {
@@ -168,6 +171,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "text": "台風は、日本の[[0]]の方で​発生し、はじめは[[1]]や北の​方へ​動き、やがて​北や[[2]]の方へ​動く​ことが​多い。",
+   "kan": "chi",
    "no": "り5-322"
   },
   {
@@ -183,6 +187,7 @@
    "id": "rika.g5.typhoon.q05",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
+   "kan": "chi",
    "no": "り5-323"
   },
   {
@@ -203,6 +208,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-324"
   },
   {
@@ -223,6 +229,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-325"
   },
   {
@@ -254,6 +261,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "text": "台風が​近づくと、強い​風が​ふいたり、短い​時間に[[0]]がふったり​するなど、[[1]]のようすが​急に​大きく​変わる​ことが​ある。",
+   "kan": "chi",
    "no": "り5-326"
   },
   {
@@ -267,6 +275,7 @@
    "id": "rika.g5.typhoon.q09",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
+   "kan": "chi",
    "no": "り5-327"
   },
   {
@@ -287,6 +296,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-328"
   },
   {
@@ -313,6 +323,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-329"
   },
   {
@@ -338,6 +349,7 @@
    "skill": "rika.g5.B.typhoon.u3#disaster",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り5-330"
   },
   {
@@ -358,6 +370,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-331"
   },
   {
@@ -371,6 +384,7 @@
    "id": "rika.g5.typhoon.q14",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u3#disaster",
+   "kan": "chi",
    "no": "り5-332"
   },
   {
@@ -409,6 +423,7 @@
    "id": "rika.g5.typhoon.q15",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u3#disaster",
+   "kan": "chi",
    "no": "り5-333"
   },
   {
@@ -429,6 +444,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-334"
   },
   {
@@ -449,6 +465,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-335"
   },
   {
@@ -469,6 +486,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-336"
   },
   {
@@ -494,6 +512,7 @@
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-337"
   },
   {
@@ -514,6 +533,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-338"
   },
   {
@@ -527,6 +547,7 @@
    "id": "rika.g5.typhoon.q21",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
+   "kan": "chi",
    "no": "り5-339"
   },
   {
@@ -540,6 +561,7 @@
    "id": "rika.g5.typhoon.q22",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
+   "kan": "chi",
    "no": "り5-340"
   },
   {
@@ -560,6 +582,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-341"
   },
   {
@@ -573,6 +596,7 @@
    "id": "rika.g5.typhoon.q24",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u1#path",
+   "kan": "chi",
    "no": "り5-342"
   },
   {
@@ -593,6 +617,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-343"
   },
   {
@@ -606,6 +631,7 @@
    "id": "rika.g5.typhoon.q26",
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u2#weather",
+   "kan": "chi",
    "no": "り5-344"
   },
   {
@@ -626,6 +652,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-345"
   },
   {
@@ -646,6 +673,7 @@
    "level": "basic",
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-346"
   },
   {
@@ -666,6 +694,7 @@
    "set": "adv",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-347"
   },
   {
@@ -686,6 +715,7 @@
    "set": "adv",
    "skill": "rika.g5.B.typhoon.u2#weather",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-348"
   },
   {
@@ -706,6 +736,7 @@
    "set": "adv",
    "skill": "rika.g5.B.typhoon.u3#disaster",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-349"
   },
   {
@@ -726,6 +757,7 @@
    "set": "adv",
    "skill": "rika.g5.B.typhoon.u4#prepare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-350"
   },
   {
@@ -754,6 +786,7 @@
    "set": "adv",
    "skill": "rika.g5.B.typhoon.u1#path",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-351"
   }
  ],

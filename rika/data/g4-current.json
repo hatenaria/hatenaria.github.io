@@ -86,6 +86,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u1#dir",
    "text": "かん電池の[[0]]極から​モーターを​通って[[1]]極へ​流れる​電気の​流れを、電流と​いう。",
+   "kan": "chi",
    "no": "り4-158"
   },
   {
@@ -106,6 +107,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u1#dir",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-159"
   },
   {
@@ -119,6 +121,7 @@
    "id": "rika.g4.current.q03",
    "level": "basic",
    "skill": "rika.g4.A.current.u1#dir",
+   "kan": "chi",
    "no": "り4-160"
   },
   {
@@ -139,6 +142,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u1#dir",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-161"
   },
   {
@@ -161,6 +165,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
    "text": "かん電池の＋極と​別のかん電池の−極を​つなぎ、ひとつながりに​する​つなぎ方を[[0]]つなぎと​いう。",
+   "kan": "chi",
    "no": "り4-162"
   },
   {
@@ -181,6 +186,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-163"
   },
   {
@@ -201,6 +207,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-164"
   },
   {
@@ -235,6 +242,7 @@
    "id": "rika.g4.current.q08",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-165"
   },
   {
@@ -255,6 +263,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-166"
   },
   {
@@ -275,6 +284,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-167"
   },
   {
@@ -288,6 +298,7 @@
    "id": "rika.g4.current.q11",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-168"
   },
   {
@@ -305,6 +316,7 @@
    "id": "rika.g4.current.q12",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-169"
   },
   {
@@ -325,6 +337,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-170"
   },
   {
@@ -345,6 +358,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-171"
   },
   {
@@ -358,6 +372,7 @@
    "id": "rika.g4.current.q15",
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
+   "kan": "chi",
    "no": "り4-172"
   },
   {
@@ -378,6 +393,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-173"
   },
   {
@@ -398,6 +414,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-174"
   },
   {
@@ -418,6 +435,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u4#car",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-175"
   },
   {
@@ -438,6 +456,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u4#car",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-176"
   },
   {
@@ -460,6 +479,7 @@
    "level": "basic",
    "skill": "rika.g4.A.current.u4#car",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-177"
   },
   {
@@ -485,6 +505,7 @@
    "skill": "rika.g4.A.current.u4#car",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-178"
   },
   {
@@ -505,6 +526,7 @@
    "set": "adv",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-179"
   },
   {
@@ -525,6 +547,7 @@
    "set": "adv",
    "skill": "rika.g4.A.current.u3#meter",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-180"
   },
   {
@@ -538,6 +561,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.A.current.u4#car",
+   "kan": "shi",
    "no": "り4-181"
   },
   {
@@ -558,6 +582,7 @@
    "set": "adv",
    "skill": "rika.g4.A.current.u2#conn",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-182"
   },
   {
@@ -584,6 +609,7 @@
    "id": "rika.g4.current.q22",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-319"
   },
   {
@@ -608,6 +634,7 @@
    "id": "rika.g4.current.q23",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-320"
   },
   {
@@ -636,6 +663,7 @@
    "id": "rika.g4.current.q24",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-321"
   },
   {
@@ -662,6 +690,7 @@
    "id": "rika.g4.current.q25",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
+   "kan": "chi",
    "no": "り4-322"
   }
  ],

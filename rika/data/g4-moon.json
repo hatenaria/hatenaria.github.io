@@ -72,6 +72,7 @@
    "id": "rika.g4.moon.q01",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
+   "kan": "chi",
    "no": "り4-073"
   },
   {
@@ -92,6 +93,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-074"
   },
   {
@@ -105,6 +107,7 @@
    "id": "rika.g4.moon.q03",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
+   "kan": "chi",
    "no": "り4-075"
   },
   {
@@ -127,6 +130,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-076"
   },
   {
@@ -149,6 +153,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-077"
   },
   {
@@ -162,6 +167,7 @@
    "id": "rika.g4.moon.q06",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
+   "kan": "chi",
    "no": "り4-078"
   },
   {
@@ -175,6 +181,7 @@
    "id": "rika.g4.moon.q07",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-079"
   },
   {
@@ -190,6 +197,7 @@
    "id": "rika.g4.moon.q08",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-080"
   },
   {
@@ -210,6 +218,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-081"
   },
   {
@@ -236,6 +245,7 @@
    "id": "rika.g4.moon.q10",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-082"
   },
   {
@@ -255,6 +265,7 @@
    "id": "rika.g4.moon.q11",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-083"
   },
   {
@@ -275,6 +286,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-084"
   },
   {
@@ -288,6 +300,7 @@
    "id": "rika.g4.moon.q13",
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
+   "kan": "chi",
    "no": "り4-085"
   },
   {
@@ -310,6 +323,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-086"
   },
   {
@@ -323,6 +337,7 @@
    "id": "rika.g4.moon.q15",
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
+   "kan": "chi",
    "no": "り4-087"
   },
   {
@@ -336,6 +351,7 @@
    "id": "rika.g4.moon.q16",
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
+   "kan": "chi",
    "no": "り4-088"
   },
   {
@@ -356,6 +372,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-089"
   },
   {
@@ -379,6 +396,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
    "text": "夏の​夜空で、こと{座|ざ}の​ベガ、わし{座|ざ}の​アルタイル、はくちょう{座|ざ}の​デネブを​むすんで​できる​三角形を[[0]]という。",
+   "kan": "chi",
    "no": "り4-090"
   },
   {
@@ -399,6 +417,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-091"
   },
   {
@@ -421,6 +440,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-092"
   },
   {
@@ -448,6 +468,7 @@
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り4-093"
   },
   {
@@ -468,6 +489,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-094"
   },
   {
@@ -488,6 +510,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-095"
   },
   {
@@ -508,6 +531,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-096"
   },
   {
@@ -521,6 +545,7 @@
    "id": "rika.g4.moon.q25",
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
+   "kan": "chi",
    "no": "り4-097"
   },
   {
@@ -541,6 +566,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-098"
   },
   {
@@ -563,6 +589,7 @@
    "set": "adv",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-099"
   },
   {
@@ -585,6 +612,7 @@
    "set": "adv",
    "skill": "rika.g4.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-100"
   },
   {
@@ -605,6 +633,7 @@
    "set": "adv",
    "skill": "rika.g4.B.moon.u3#stars",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-101"
   },
   {
@@ -618,6 +647,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.moon.u3#stars",
+   "kan": "shi",
    "no": "り4-102"
   },
   {
@@ -638,6 +668,7 @@
    "set": "adv",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-103"
   },
   {
@@ -664,6 +695,7 @@
    "id": "rika.g4.moon.q27",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-312"
   },
   {
@@ -690,6 +722,7 @@
    "id": "rika.g4.moon.q28",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-313"
   },
   {
@@ -716,6 +749,7 @@
    "id": "rika.g4.moon.q29",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
+   "kan": "chi",
    "no": "り4-334"
   },
   {
@@ -742,6 +776,7 @@
    "id": "rika.g4.moon.q30",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
+   "kan": "chi",
    "no": "り4-335"
   },
   {
@@ -770,6 +805,7 @@
    "id": "rika.g4.moon.q31",
    "level": "basic",
    "skill": "rika.g4.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り4-336"
   }
  ],

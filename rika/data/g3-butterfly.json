@@ -75,6 +75,7 @@
    "id": "rika.g3.butterfly.q01",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
+   "kan": "chi",
    "no": "り3-307"
   },
   {
@@ -106,6 +107,7 @@
    "id": "rika.g3.butterfly.q02",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
+   "kan": "chi",
    "no": "り3-308"
   },
   {
@@ -126,6 +128,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-309"
   },
   {
@@ -146,6 +149,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-310"
   },
   {
@@ -159,6 +163,7 @@
    "id": "rika.g3.butterfly.q05",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
+   "kan": "chi",
    "no": "り3-311"
   },
   {
@@ -185,6 +190,7 @@
    "id": "rika.g3.butterfly.q06",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
+   "kan": "chi",
    "no": "り3-312"
   },
   {
@@ -217,6 +223,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-313"
   },
   {
@@ -237,6 +244,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-314"
   },
   {
@@ -257,6 +265,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-315"
   },
   {
@@ -277,6 +286,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-316"
   },
   {
@@ -297,6 +307,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-317"
   },
   {
@@ -339,6 +350,7 @@
    "id": "rika.g3.butterfly.q12",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
+   "kan": "chi",
    "no": "り3-318"
   },
   {
@@ -352,6 +364,7 @@
    "id": "rika.g3.butterfly.q13",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
+   "kan": "chi",
    "no": "り3-319"
   },
   {
@@ -372,6 +385,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-320"
   },
   {
@@ -392,6 +406,7 @@
    "id": "rika.g3.butterfly.q15",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-321"
   },
   {
@@ -406,6 +421,7 @@
    "id": "rika.g3.butterfly.q16",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-322"
   },
   {
@@ -420,6 +436,7 @@
    "id": "rika.g3.butterfly.q17",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-323"
   },
   {
@@ -440,6 +457,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-324"
   },
   {
@@ -465,6 +483,7 @@
    "skill": "rika.g3.B.butterfly.u3#body",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-325"
   },
   {
@@ -492,6 +511,7 @@
    "id": "rika.g3.butterfly.q20",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-326"
   },
   {
@@ -505,6 +525,7 @@
    "id": "rika.g3.butterfly.q21",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-327"
   },
   {
@@ -530,6 +551,7 @@
    "skill": "rika.g3.B.butterfly.u4#care",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-328"
   },
   {
@@ -550,6 +572,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u4#care",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-329"
   },
   {
@@ -563,6 +586,7 @@
    "id": "rika.g3.butterfly.q24",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u4#care",
+   "kan": "shi",
    "no": "り3-330"
   },
   {
@@ -585,6 +609,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u4#care",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-331"
   },
   {
@@ -605,6 +630,7 @@
    "set": "adv",
    "skill": "rika.g3.B.butterfly.u1#growth",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-332"
   },
   {
@@ -625,6 +651,7 @@
    "set": "adv",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-333"
   },
   {
@@ -638,6 +665,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "shi",
    "no": "り3-334"
   },
   {
@@ -658,6 +686,7 @@
    "set": "adv",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-335"
   },
   {
@@ -688,6 +717,7 @@
    "id": "rika.g3.butterfly.q26",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u1#growth",
+   "kan": "chi",
    "no": "り3-367"
   },
   {
@@ -720,6 +750,7 @@
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-368"
   },
   {
@@ -746,6 +777,7 @@
    "id": "rika.g3.butterfly.q28",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
+   "kan": "chi",
    "no": "り3-392"
   },
   {
@@ -772,6 +804,7 @@
    "id": "rika.g3.butterfly.q29",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u2#life",
+   "kan": "chi",
    "no": "り3-393"
   },
   {
@@ -799,6 +832,7 @@
    "id": "rika.g3.butterfly.q30",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-394"
   },
   {
@@ -824,6 +858,7 @@
    "id": "rika.g3.butterfly.q31",
    "level": "basic",
    "skill": "rika.g3.B.butterfly.u3#body",
+   "kan": "chi",
    "no": "り3-395"
   }
  ],

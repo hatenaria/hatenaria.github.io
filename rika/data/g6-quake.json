@@ -87,6 +87,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-298"
   },
   {
@@ -118,6 +119,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
    "text": "大地に​大きな​力が​加わり、[[0]]ができる​ときに、[[1]]が起こる。",
+   "kan": "chi",
    "no": "り6-299"
   },
   {
@@ -143,6 +145,7 @@
    "skill": "rika.g6.B.quake.u1#quake",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-300"
   },
   {
@@ -156,6 +159,7 @@
    "id": "rika.g6.quake.q04",
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
+   "kan": "chi",
    "no": "り6-301"
   },
   {
@@ -169,6 +173,7 @@
    "id": "rika.g6.quake.q05",
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
+   "kan": "chi",
    "no": "り6-302"
   },
   {
@@ -200,6 +205,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
    "text": "火山が​ふん火すると、火口から[[0]]や[[1]]がふき出され、大地が​おおわれたり、新たな​土地が​できたり​する。",
+   "kan": "chi",
    "no": "り6-303"
   },
   {
@@ -226,6 +232,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-304"
   },
   {
@@ -246,6 +253,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-305"
   },
   {
@@ -266,6 +274,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-306"
   },
   {
@@ -279,6 +288,7 @@
    "id": "rika.g6.quake.q10",
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
+   "kan": "chi",
    "no": "り6-307"
   },
   {
@@ -313,6 +323,7 @@
    "id": "rika.g6.quake.q11",
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",
+   "kan": "chi",
    "no": "り6-308"
   },
   {
@@ -338,6 +349,7 @@
    "skill": "rika.g6.B.quake.u3#disaster",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-309"
   },
   {
@@ -358,6 +370,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-310"
   },
   {
@@ -378,6 +391,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-311"
   },
   {
@@ -391,6 +405,7 @@
    "id": "rika.g6.quake.q15",
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",
+   "kan": "chi",
    "no": "り6-312"
   },
   {
@@ -416,6 +431,7 @@
    "skill": "rika.g6.B.quake.u4#prepare",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り6-313"
   },
   {
@@ -436,6 +452,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u4#prepare",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-314"
   },
   {
@@ -456,6 +473,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u4#prepare",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-315"
   },
   {
@@ -469,6 +487,7 @@
    "id": "rika.g6.quake.q19",
    "level": "basic",
    "skill": "rika.g6.B.quake.u4#prepare",
+   "kan": "shi",
    "no": "り6-316"
   },
   {
@@ -489,6 +508,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-317"
   },
   {
@@ -502,6 +522,7 @@
    "id": "rika.g6.quake.q21",
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
+   "kan": "chi",
    "no": "り6-318"
   },
   {
@@ -522,6 +543,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-319"
   },
   {
@@ -542,6 +564,7 @@
    "level": "basic",
    "skill": "rika.g6.B.quake.u4#prepare",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-320"
   },
   {
@@ -555,6 +578,7 @@
    "id": "rika.g6.quake.q24",
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
+   "kan": "chi",
    "no": "り6-321"
   },
   {
@@ -581,6 +605,7 @@
    "set": "adv",
    "skill": "rika.g6.B.quake.u1#quake",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-322"
   },
   {
@@ -601,6 +626,7 @@
    "set": "adv",
    "skill": "rika.g6.B.quake.u2#volcano",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-323"
   },
   {
@@ -621,6 +647,7 @@
    "set": "adv",
    "skill": "rika.g6.B.quake.u3#disaster",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-324"
   },
   {
@@ -641,6 +668,7 @@
    "set": "adv",
    "skill": "rika.g6.B.quake.u1#quake",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-325"
   },
   {
@@ -654,6 +682,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.B.quake.u3#disaster",
+   "kan": "shi",
    "no": "り6-326"
   }
  ],

@@ -77,6 +77,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-266"
   },
   {
@@ -119,6 +120,7 @@
    "id": "rika.g6.solution.q02",
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
+   "kan": "chi",
    "no": "り6-267"
   },
   {
@@ -139,6 +141,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-268"
   },
   {
@@ -159,6 +162,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-269"
   },
   {
@@ -172,6 +176,7 @@
    "id": "rika.g6.solution.q05",
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
+   "kan": "chi",
    "no": "り6-270"
   },
   {
@@ -195,6 +200,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
    "text": "アンモニア水や​塩酸、炭酸水は、じょう発させても​何も​残らないので、[[0]]がとけて​いる​水よう液で​ある。",
+   "kan": "chi",
    "no": "り6-271"
   },
   {
@@ -215,6 +221,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-272"
   },
   {
@@ -242,6 +249,7 @@
    "id": "rika.g6.solution.q08",
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
+   "kan": "chi",
    "no": "り6-273"
   },
   {
@@ -267,6 +275,7 @@
    "id": "rika.g6.solution.q09",
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
+   "kan": "chi",
    "no": "り6-274"
   },
   {
@@ -293,6 +302,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-275"
   },
   {
@@ -340,6 +350,7 @@
    "id": "rika.g6.solution.q11",
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
+   "kan": "chi",
    "no": "り6-276"
   },
   {
@@ -371,6 +382,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
    "text": "青色の​リトマス紙が​赤く​変わるのは[[0]]、赤色の​リトマス紙が​青く​変わるのは[[1]]の水よう液で​ある。",
+   "kan": "chi",
    "no": "り6-277"
   },
   {
@@ -391,6 +403,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-278"
   },
   {
@@ -411,6 +424,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-279"
   },
   {
@@ -431,6 +445,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-280"
   },
   {
@@ -444,6 +459,7 @@
    "id": "rika.g6.solution.q16",
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
+   "kan": "chi",
    "no": "り6-281"
   },
   {
@@ -464,6 +480,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-282"
   },
   {
@@ -486,6 +503,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-283"
   },
   {
@@ -517,6 +535,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
    "text": "水よう液には、金属を[[0]]性質を​もつ​ものが​ある。金属が​とけた​液から​取り出した​物は、もとの​金属とは[[1]]物に​なって​いる。",
+   "kan": "chi",
    "no": "り6-284"
   },
   {
@@ -530,6 +549,7 @@
    "id": "rika.g6.solution.q20",
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
+   "kan": "chi",
    "no": "り6-285"
   },
   {
@@ -555,6 +575,7 @@
    "skill": "rika.g6.A.solution.u4#safe",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-286"
   },
   {
@@ -575,6 +596,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u4#safe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-287"
   },
   {
@@ -588,6 +610,7 @@
    "id": "rika.g6.solution.q23",
    "level": "basic",
    "skill": "rika.g6.A.solution.u4#safe",
+   "kan": "chi",
    "no": "り6-288"
   },
   {
@@ -608,6 +631,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u4#safe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-289"
   },
   {
@@ -627,6 +651,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-290"
   },
   {
@@ -640,6 +665,7 @@
    "id": "rika.g6.solution.q26",
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",
+   "kan": "chi",
    "no": "り6-291"
   },
   {
@@ -659,6 +685,7 @@
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-292"
   },
   {
@@ -681,6 +708,7 @@
    "set": "adv",
    "skill": "rika.g6.A.solution.u4#safe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-293"
   },
   {
@@ -701,6 +729,7 @@
    "set": "adv",
    "skill": "rika.g6.A.solution.u4#safe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-294"
   },
   {
@@ -721,6 +750,7 @@
    "set": "adv",
    "skill": "rika.g6.A.solution.u3#metal",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-295"
   },
   {
@@ -741,6 +771,7 @@
    "set": "adv",
    "skill": "rika.g6.A.solution.u2#litmus",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-296"
   },
   {
@@ -754,6 +785,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.A.solution.u2#litmus",
+   "kan": "shi",
    "no": "り6-297"
   }
  ],

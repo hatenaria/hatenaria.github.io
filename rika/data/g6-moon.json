@@ -77,6 +77,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-235"
   },
   {
@@ -100,6 +101,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
    "text": "月は、自分では​光を​出さず、[[0]]の光を​受けて、光って​見える。",
+   "kan": "chi",
    "no": "り6-236"
   },
   {
@@ -139,6 +141,7 @@
    "id": "rika.g6.moon.q03",
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
+   "kan": "chi",
    "no": "り6-237"
   },
   {
@@ -159,6 +162,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-238"
   },
   {
@@ -172,6 +176,7 @@
    "id": "rika.g6.moon.q05",
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
+   "kan": "chi",
    "no": "り6-239"
   },
   {
@@ -192,6 +197,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-240"
   },
   {
@@ -217,6 +223,7 @@
    "id": "rika.g6.moon.q07",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り6-241"
   },
   {
@@ -245,6 +252,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-242"
   },
   {
@@ -271,6 +279,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-243"
   },
   {
@@ -294,6 +303,7 @@
    "id": "rika.g6.moon.q10",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り6-244"
   },
   {
@@ -325,6 +335,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
    "text": "日ぼつ​直後に​見える​月は、日が​たつに​つれて、見える​位置が[[0]]の方へ​動き、光って​見える​部分が[[1]]いく。",
+   "kan": "chi",
    "no": "り6-245"
   },
   {
@@ -345,6 +356,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-246"
   },
   {
@@ -365,6 +377,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-247"
   },
   {
@@ -385,6 +398,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u3#reason",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-248"
   },
   {
@@ -416,6 +430,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u3#reason",
    "text": "月の​形が​日に​よって​変わって​見えるのは、[[0]]と月の​位置関係が​毎日​少しずつ​変わって​いき、[[1]]が当たって​明るく​見える​部分が​変わるからで​ある。",
+   "kan": "chi",
    "no": "り6-249"
   },
   {
@@ -429,6 +444,7 @@
    "id": "rika.g6.moon.q16",
    "level": "basic",
    "skill": "rika.g6.B.moon.u3#reason",
+   "kan": "chi",
    "no": "り6-250"
   },
   {
@@ -449,6 +465,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u3#reason",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-251"
   },
   {
@@ -469,6 +486,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u3#reason",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-252"
   },
   {
@@ -489,6 +507,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-253"
   },
   {
@@ -511,6 +530,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-254"
   },
   {
@@ -531,6 +551,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-255"
   },
   {
@@ -551,6 +572,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-256"
   },
   {
@@ -564,6 +586,7 @@
    "id": "rika.g6.moon.q23",
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
+   "kan": "chi",
    "no": "り6-257"
   },
   {
@@ -584,6 +607,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-258"
   },
   {
@@ -603,6 +627,7 @@
    "level": "basic",
    "skill": "rika.g6.B.moon.u1#feature",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-259"
   },
   {
@@ -616,6 +641,7 @@
    "id": "rika.g6.moon.q26",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
+   "kan": "chi",
    "no": "り6-260"
   },
   {
@@ -638,6 +664,7 @@
    "set": "adv",
    "skill": "rika.g6.B.moon.u3#reason",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-261"
   },
   {
@@ -658,6 +685,7 @@
    "set": "adv",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-262"
   },
   {
@@ -678,6 +706,7 @@
    "set": "adv",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-263"
   },
   {
@@ -698,6 +727,7 @@
    "set": "adv",
    "skill": "rika.g6.B.moon.u3#reason",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-264"
   },
   {
@@ -724,6 +754,7 @@
    "set": "adv",
    "skill": "rika.g6.B.moon.u2#phase",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-265"
   }
  ],

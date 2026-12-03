@@ -90,6 +90,7 @@
    "id": "rika.g3.spring.q01",
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
+   "kan": "chi",
    "no": "り3-280"
   },
   {
@@ -103,6 +104,7 @@
    "id": "rika.g3.spring.q02",
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
+   "kan": "chi",
    "no": "り3-281"
   },
   {
@@ -128,6 +130,7 @@
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り3-282"
   },
   {
@@ -148,6 +151,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-283"
   },
   {
@@ -190,6 +194,7 @@
    "id": "rika.g3.spring.q05",
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
+   "kan": "chi",
    "no": "り3-284"
   },
   {
@@ -210,6 +215,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-285"
   },
   {
@@ -230,6 +236,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-286"
   },
   {
@@ -243,6 +250,7 @@
    "id": "rika.g3.spring.q08",
    "level": "basic",
    "skill": "rika.g3.B.spring.u1#shape",
+   "kan": "chi",
    "no": "り3-287"
   },
   {
@@ -263,6 +271,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-288"
   },
   {
@@ -283,6 +292,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-289"
   },
   {
@@ -296,6 +306,7 @@
    "id": "rika.g3.spring.q11",
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
+   "kan": "chi",
    "no": "り3-290"
   },
   {
@@ -319,6 +330,7 @@
    "id": "rika.g3.spring.q12",
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
+   "kan": "chi",
    "no": "り3-291"
   },
   {
@@ -339,6 +351,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-292"
   },
   {
@@ -364,6 +377,7 @@
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-293"
   },
   {
@@ -384,6 +398,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-294"
   },
   {
@@ -404,6 +419,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-295"
   },
   {
@@ -429,6 +445,7 @@
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-296"
   },
   {
@@ -442,6 +459,7 @@
    "id": "rika.g3.spring.q18",
    "level": "basic",
    "skill": "rika.g3.B.spring.u3#observe",
+   "kan": "chi",
    "no": "り3-297"
   },
   {
@@ -460,6 +478,7 @@
    "id": "rika.g3.spring.q19",
    "level": "basic",
    "skill": "rika.g3.B.spring.u3#observe",
+   "kan": "chi",
    "no": "り3-298"
   },
   {
@@ -480,6 +499,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u4#compare",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-299"
   },
   {
@@ -502,6 +522,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u4#compare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-300"
   },
   {
@@ -515,6 +536,7 @@
    "id": "rika.g3.spring.q22",
    "level": "basic",
    "skill": "rika.g3.B.spring.u4#compare",
+   "kan": "chi",
    "no": "り3-301"
   },
   {
@@ -535,6 +557,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u4#compare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-302"
   },
   {
@@ -555,6 +578,7 @@
    "set": "adv",
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-303"
   },
   {
@@ -575,6 +599,7 @@
    "set": "adv",
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-304"
   },
   {
@@ -588,6 +613,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.spring.u2#lens",
+   "kan": "shi",
    "no": "り3-305"
   },
   {
@@ -608,6 +634,7 @@
    "set": "adv",
    "skill": "rika.g3.B.spring.u4#compare",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-306"
   }
  ],

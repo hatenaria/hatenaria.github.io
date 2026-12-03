@@ -82,6 +82,7 @@
    "skill": "rika.g6.B.earth.u1#life",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-327"
   },
   {
@@ -102,6 +103,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u1#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-328"
   },
   {
@@ -115,6 +117,7 @@
    "id": "rika.g6.earth.q03",
    "level": "basic",
    "skill": "rika.g6.B.earth.u1#life",
+   "kan": "chi",
    "no": "り6-329"
   },
   {
@@ -135,6 +138,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u1#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-330"
   },
   {
@@ -155,6 +159,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u1#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-331"
   },
   {
@@ -193,6 +198,7 @@
    "id": "rika.g6.earth.q06",
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
+   "kan": "chi",
    "no": "り6-332"
   },
   {
@@ -213,6 +219,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-333"
   },
   {
@@ -233,6 +240,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-334"
   },
   {
@@ -253,6 +261,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-335"
   },
   {
@@ -276,6 +285,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
    "text": "電気自動車や​燃料電池自動車は、ガソリン自動車より、走る​ときに​出る[[0]]の量が​少ない。",
+   "kan": "chi",
    "no": "り6-336"
   },
   {
@@ -301,6 +311,7 @@
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-337"
   },
   {
@@ -321,6 +332,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-338"
   },
   {
@@ -334,6 +346,7 @@
    "id": "rika.g6.earth.q13",
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
+   "kan": "chi",
    "no": "り6-339"
   },
   {
@@ -354,6 +367,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-340"
   },
   {
@@ -379,6 +393,7 @@
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-341"
   },
   {
@@ -392,6 +407,7 @@
    "id": "rika.g6.earth.q16",
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
+   "kan": "chi",
    "no": "り6-342"
   },
   {
@@ -412,6 +428,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-343"
   },
   {
@@ -434,6 +451,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-344"
   },
   {
@@ -447,6 +465,7 @@
    "id": "rika.g6.earth.q19",
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
+   "kan": "chi",
    "no": "り6-345"
   },
   {
@@ -467,6 +486,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-346"
   },
   {
@@ -487,6 +507,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-347"
   },
   {
@@ -500,6 +521,7 @@
    "id": "rika.g6.earth.q22",
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
+   "kan": "chi",
    "no": "り6-348"
   },
   {
@@ -520,6 +542,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-349"
   },
   {
@@ -533,6 +556,7 @@
    "id": "rika.g6.earth.q24",
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
+   "kan": "chi",
    "no": "り6-350"
   },
   {
@@ -553,6 +577,7 @@
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-351"
   },
   {
@@ -566,6 +591,7 @@
    "id": "rika.g6.earth.q26",
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
+   "kan": "chi",
    "no": "り6-352"
   },
   {
@@ -586,6 +612,7 @@
    "set": "adv",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-353"
   },
   {
@@ -606,6 +633,7 @@
    "set": "adv",
    "skill": "rika.g6.B.earth.u2#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-354"
   },
   {
@@ -626,6 +654,7 @@
    "set": "adv",
    "skill": "rika.g6.B.earth.u1#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-355"
   },
   {
@@ -646,6 +675,7 @@
    "set": "adv",
    "skill": "rika.g6.B.earth.u4#data",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-356"
   },
   {
@@ -666,6 +696,7 @@
    "set": "adv",
    "skill": "rika.g6.B.earth.u3#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-357"
   }
  ],

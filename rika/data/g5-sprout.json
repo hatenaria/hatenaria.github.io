@@ -89,6 +89,7 @@
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り5-182"
   },
   {
@@ -120,6 +121,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
    "text": "種子が​発芽する​ためには、[[0]]・空気・適当な[[1]]が必要で​ある。",
+   "kan": "chi",
    "no": "り5-183"
   },
   {
@@ -148,6 +150,7 @@
    "id": "rika.g5.sprout.q03",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
+   "kan": "shi",
    "no": "り5-184"
   },
   {
@@ -174,6 +177,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-185"
   },
   {
@@ -202,6 +206,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-186"
   },
   {
@@ -228,6 +233,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-187"
   },
   {
@@ -241,6 +247,7 @@
    "id": "rika.g5.sprout.q07",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
+   "kan": "chi",
    "no": "り5-188"
   },
   {
@@ -256,6 +263,7 @@
    "id": "rika.g5.sprout.q08",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
+   "kan": "chi",
    "no": "り5-189"
   },
   {
@@ -276,6 +284,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-190"
   },
   {
@@ -302,6 +311,7 @@
    "id": "rika.g5.sprout.q10",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
+   "kan": "chi",
    "no": "り5-191"
   },
   {
@@ -328,6 +338,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-192"
   },
   {
@@ -352,6 +363,7 @@
    "id": "rika.g5.sprout.q12",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
+   "kan": "chi",
    "no": "り5-193"
   },
   {
@@ -372,6 +384,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-194"
   },
   {
@@ -392,6 +405,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-195"
   },
   {
@@ -414,6 +428,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-196"
   },
   {
@@ -445,6 +460,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
    "text": "インゲンマメの​子葉には[[0]]がふくまれて​いて、発芽する​ときの[[1]]として​使われる。",
+   "kan": "chi",
    "no": "り5-197"
   },
   {
@@ -458,6 +474,7 @@
    "id": "rika.g5.sprout.q17",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u2#seed",
+   "kan": "chi",
    "no": "り5-198"
   },
   {
@@ -478,6 +495,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-199"
   },
   {
@@ -498,6 +516,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-200"
   },
   {
@@ -518,6 +537,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-201"
   },
   {
@@ -549,6 +569,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
    "text": "植物は、[[0]]に当てたり、[[1]]をあたえたり​すると、よく​成長する。",
+   "kan": "chi",
    "no": "り5-202"
   },
   {
@@ -562,6 +583,7 @@
    "id": "rika.g5.sprout.q22",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
+   "kan": "chi",
    "no": "り5-203"
   },
   {
@@ -600,6 +622,7 @@
    "id": "rika.g5.sprout.q23",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u3#grow",
+   "kan": "chi",
    "no": "り5-204"
   },
   {
@@ -622,6 +645,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-205"
   },
   {
@@ -645,6 +669,7 @@
    "skill": "rika.g5.B.sprout.u4#method",
    "shuffle": true,
    "showCount": false,
+   "kan": "shi",
    "no": "り5-206"
   },
   {
@@ -667,6 +692,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u4#method",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-207"
   },
   {
@@ -687,6 +713,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-208"
   },
   {
@@ -707,6 +734,7 @@
    "level": "basic",
    "skill": "rika.g5.B.sprout.u4#method",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-209"
   },
   {
@@ -720,6 +748,7 @@
    "id": "rika.g5.sprout.q29",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u4#method",
+   "kan": "shi",
    "no": "り5-210"
   },
   {
@@ -733,6 +762,7 @@
    "id": "rika.g5.sprout.q30",
    "level": "basic",
    "skill": "rika.g5.B.sprout.u1#germ",
+   "kan": "chi",
    "no": "り5-211"
   },
   {
@@ -755,6 +785,7 @@
    "set": "adv",
    "skill": "rika.g5.B.sprout.u3#grow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-212"
   },
   {
@@ -775,6 +806,7 @@
    "set": "adv",
    "skill": "rika.g5.B.sprout.u3#grow",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-213"
   },
   {
@@ -795,6 +827,7 @@
    "set": "adv",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-214"
   },
   {
@@ -815,6 +848,7 @@
    "set": "adv",
    "skill": "rika.g5.B.sprout.u2#seed",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-215"
   },
   {
@@ -843,6 +877,7 @@
    "set": "adv",
    "skill": "rika.g5.B.sprout.u1#germ",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-216"
   }
  ],

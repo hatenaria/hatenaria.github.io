@@ -96,6 +96,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "text": "棒を​支える​ところを[[0]]、力を​加える​ところを[[1]]、物に​力が​はたらく​ところを[[2]]という。",
+   "kan": "chi",
    "no": "り6-001"
   },
   {
@@ -116,6 +117,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-002"
   },
   {
@@ -142,6 +144,7 @@
    "id": "rika.g6.lever.q03",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "kan": "chi",
    "no": "り6-003"
   },
   {
@@ -164,6 +167,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-004"
   },
   {
@@ -184,6 +188,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-005"
   },
   {
@@ -210,6 +215,7 @@
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り6-006"
   },
   {
@@ -223,6 +229,7 @@
    "id": "rika.g6.lever.q07",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "kan": "chi",
    "no": "り6-007"
   },
   {
@@ -245,6 +252,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-008"
   },
   {
@@ -258,6 +266,7 @@
    "id": "rika.g6.lever.q09",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "kan": "shi",
    "no": "り6-009"
   },
   {
@@ -281,6 +290,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "text": "てこが​水平に​つり合うのは、左右の​うでで「力の​大きさ×支点からの​きょり」が[[0]]とき。",
+   "kan": "chi",
    "no": "り6-010"
   },
   {
@@ -297,6 +307,7 @@
    "id": "rika.g6.lever.q11",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-011"
   },
   {
@@ -313,6 +324,7 @@
    "id": "rika.g6.lever.q12",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-012"
   },
   {
@@ -329,6 +341,7 @@
    "id": "rika.g6.lever.q13",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-013"
   },
   {
@@ -351,6 +364,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-014"
   },
   {
@@ -364,6 +378,7 @@
    "id": "rika.g6.lever.q15",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-015"
   },
   {
@@ -380,6 +395,7 @@
    "id": "rika.g6.lever.q16",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-016"
   },
   {
@@ -396,6 +412,7 @@
    "id": "rika.g6.lever.q17",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-017"
   },
   {
@@ -418,6 +435,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-018"
   },
   {
@@ -438,6 +456,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-019"
   },
   {
@@ -483,6 +502,7 @@
    "id": "rika.g6.lever.q20",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
+   "kan": "chi",
    "no": "り6-020"
   },
   {
@@ -505,6 +525,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-021"
   },
   {
@@ -527,6 +548,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-022"
   },
   {
@@ -549,6 +571,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-023"
   },
   {
@@ -569,6 +592,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-024"
   },
   {
@@ -584,6 +608,7 @@
    "id": "rika.g6.lever.q25",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
+   "kan": "chi",
    "no": "り6-025"
   },
   {
@@ -610,6 +635,7 @@
    "id": "rika.g6.lever.q26",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
+   "kan": "chi",
    "no": "り6-026"
   },
   {
@@ -632,6 +658,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-027"
   },
   {
@@ -656,6 +683,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
    "text": "支点から​左右​同じ​きょりに​物を​のせると、重さが​等しい​ときに​つり合う。この​きまりを​利用して、重さを​くらべたり​はかったり​する​道具を[[0]]という。",
+   "kan": "chi",
    "no": "り6-028"
   },
   {
@@ -672,6 +700,7 @@
    "id": "rika.g6.lever.q29",
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
+   "kan": "chi",
    "no": "り6-029"
   },
   {
@@ -694,6 +723,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-030"
   },
   {
@@ -716,6 +746,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-031"
   },
   {
@@ -736,6 +767,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-032"
   },
   {
@@ -752,6 +784,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "shi",
    "no": "り6-033"
   },
   {
@@ -768,6 +801,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "shi",
    "no": "り6-034"
   },
   {
@@ -790,6 +824,7 @@
    "set": "adv",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-035"
   },
   {
@@ -806,6 +841,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "shi",
    "no": "り6-036"
   },
   {
@@ -828,6 +864,7 @@
    "set": "adv",
    "skill": "rika.g6.A.lever.u4#measure",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-037"
   },
   {
@@ -853,6 +890,7 @@
    "id": "rika.g6.lever.q33",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "kan": "chi",
    "no": "り6-100"
   },
   {
@@ -878,6 +916,7 @@
    "id": "rika.g6.lever.q34",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "kan": "chi",
    "no": "り6-101"
   },
   {
@@ -903,6 +942,7 @@
    "id": "rika.g6.lever.q35",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
+   "kan": "chi",
    "no": "り6-102"
   },
   {
@@ -928,6 +968,7 @@
    "id": "rika.g6.lever.q36",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
+   "kan": "chi",
    "no": "り6-103"
   },
   {
@@ -950,6 +991,7 @@
    "id": "rika.g6.lever.q37",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-107"
   },
   {
@@ -970,6 +1012,7 @@
    "id": "rika.g6.lever.q38",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-108"
   },
   {
@@ -996,6 +1039,7 @@
    "id": "rika.g6.lever.q39",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
    "no": "り6-109"
   },
   {
@@ -1021,6 +1065,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-358"
   },
   {
@@ -1047,6 +1092,7 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-359"
   }
  ],

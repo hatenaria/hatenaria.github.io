@@ -73,6 +73,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-131"
   },
   {
@@ -93,6 +94,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-132"
   },
   {
@@ -115,6 +117,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-133"
   },
   {
@@ -144,6 +147,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
    "text": "空気は、あたためると​体積が[[0]]なり、冷やすと​体積が[[1]]なる。",
+   "kan": "chi",
    "no": "り4-134"
   },
   {
@@ -164,6 +168,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-135"
   },
   {
@@ -177,6 +182,7 @@
    "id": "rika.g4.volume.q06",
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
+   "kan": "chi",
    "no": "り4-136"
   },
   {
@@ -197,6 +203,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-137"
   },
   {
@@ -210,6 +217,7 @@
    "id": "rika.g4.volume.q08",
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
+   "kan": "chi",
    "no": "り4-138"
   },
   {
@@ -230,6 +238,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-139"
   },
   {
@@ -250,6 +259,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-140"
   },
   {
@@ -272,6 +282,7 @@
    "id": "rika.g4.volume.q11",
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
+   "kan": "chi",
    "no": "り4-141"
   },
   {
@@ -292,6 +303,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-142"
   },
   {
@@ -312,6 +324,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-143"
   },
   {
@@ -341,6 +354,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "text": "金ぞくも、あたためると​体積が[[0]]なり、冷やすと[[1]]なる。",
+   "kan": "chi",
    "no": "り4-144"
   },
   {
@@ -358,6 +372,7 @@
    "id": "rika.g4.volume.q15",
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
+   "kan": "chi",
    "no": "り4-145"
   },
   {
@@ -371,6 +386,7 @@
    "id": "rika.g4.volume.q16",
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
+   "kan": "chi",
    "no": "り4-146"
   },
   {
@@ -391,6 +407,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-147"
   },
   {
@@ -411,6 +428,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-148"
   },
   {
@@ -431,6 +449,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-149"
   },
   {
@@ -451,6 +470,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-150"
   },
   {
@@ -471,6 +491,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-151"
   },
   {
@@ -491,6 +512,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-152"
   },
   {
@@ -504,6 +526,7 @@
    "id": "rika.g4.volume.q23",
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
+   "kan": "chi",
    "no": "り4-153"
   },
   {
@@ -524,6 +547,7 @@
    "set": "adv",
    "skill": "rika.g4.A.volume.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-154"
   },
   {
@@ -544,6 +568,7 @@
    "set": "adv",
    "skill": "rika.g4.A.volume.u1#air",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-155"
   },
   {
@@ -557,6 +582,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.A.volume.u4#life",
+   "kan": "shi",
    "no": "り4-156"
   },
   {
@@ -577,6 +603,7 @@
    "set": "adv",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-157"
   },
   {
@@ -605,6 +632,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-317"
   },
   {
@@ -631,6 +659,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "chi",
    "no": "り4-318"
   },
   {
@@ -657,6 +686,7 @@
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
    "shuffle": true,
+   "kan": "shi",
    "no": "り4-337"
   }
  ],

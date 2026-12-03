@@ -87,6 +87,7 @@
    "id": "rika.g5.river.q01",
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
+   "kan": "chi",
    "no": "り5-103"
   },
   {
@@ -118,6 +119,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
    "text": "流れる​水には、地面を[[0]]、土や石を[[1]]、積もらせたり​する​はたらきが​ある。",
+   "kan": "chi",
    "no": "り5-104"
   },
   {
@@ -138,6 +140,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-105"
   },
   {
@@ -158,6 +161,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-106"
   },
   {
@@ -171,6 +175,7 @@
    "id": "rika.g5.river.q05",
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
+   "kan": "chi",
    "no": "り5-107"
   },
   {
@@ -191,6 +196,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-108"
   },
   {
@@ -211,6 +217,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-109"
   },
   {
@@ -231,6 +238,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-110"
   },
   {
@@ -275,6 +283,7 @@
    "id": "rika.g5.river.q09",
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
+   "kan": "chi",
    "no": "り5-111"
   },
   {
@@ -295,6 +304,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-112"
   },
   {
@@ -317,6 +327,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-113"
   },
   {
@@ -330,6 +341,7 @@
    "id": "rika.g5.river.q12",
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
+   "kan": "chi",
    "no": "り5-114"
   },
   {
@@ -374,6 +386,7 @@
    "id": "rika.g5.river.q13",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-115"
   },
   {
@@ -394,6 +407,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-116"
   },
   {
@@ -416,6 +430,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-117"
   },
   {
@@ -438,6 +453,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-118"
   },
   {
@@ -451,6 +467,7 @@
    "id": "rika.g5.river.q17",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-119"
   },
   {
@@ -468,6 +485,7 @@
    "id": "rika.g5.river.q18",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-120"
   },
   {
@@ -488,6 +506,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-121"
   },
   {
@@ -508,6 +527,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-122"
   },
   {
@@ -533,6 +553,7 @@
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り5-123"
   },
   {
@@ -555,6 +576,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-124"
   },
   {
@@ -575,6 +597,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-125"
   },
   {
@@ -588,6 +611,7 @@
    "id": "rika.g5.river.q24",
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
+   "kan": "chi",
    "no": "り5-126"
   },
   {
@@ -608,6 +632,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-127"
   },
   {
@@ -630,6 +655,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g5.B.river.u2#speed",
+   "kan": "shi",
    "no": "り5-128"
   },
   {
@@ -650,6 +676,7 @@
    "set": "adv",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-129"
   },
   {
@@ -663,6 +690,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "shi",
    "no": "り5-130"
   },
   {
@@ -683,6 +711,7 @@
    "set": "adv",
    "skill": "rika.g5.B.river.u2#speed",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-131"
   },
   {
@@ -703,6 +732,7 @@
    "set": "adv",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-132"
   },
   {
@@ -729,6 +759,7 @@
    "id": "rika.g5.river.q26",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-139"
   },
   {
@@ -755,6 +786,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-140"
   },
   {
@@ -782,6 +814,7 @@
    "id": "rika.g5.river.q28",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-141"
   },
   {
@@ -808,6 +841,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
    "shuffle": true,
+   "kan": "shi",
    "no": "り5-142"
   },
   {
@@ -833,6 +867,7 @@
    "id": "rika.g5.river.q30",
    "level": "basic",
    "skill": "rika.g5.B.river.u3#river",
+   "kan": "chi",
    "no": "り5-356"
   },
   {
@@ -859,6 +894,7 @@
    "level": "basic",
    "skill": "rika.g5.B.river.u4#disaster",
    "shuffle": true,
+   "kan": "chi",
    "no": "り5-357"
   }
  ],

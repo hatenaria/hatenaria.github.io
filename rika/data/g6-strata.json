@@ -84,6 +84,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
    "text": "れき・砂・どろ・火山灰などが、層に​なって​積み重なって​いる​ものを[[0]]という。",
+   "kan": "chi",
    "no": "り6-072"
   },
   {
@@ -104,6 +105,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-073"
   },
   {
@@ -121,6 +123,7 @@
    "id": "rika.g6.strata.q03",
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
+   "kan": "chi",
    "no": "り6-074"
   },
   {
@@ -134,6 +137,7 @@
    "id": "rika.g6.strata.q04",
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
+   "kan": "chi",
    "no": "り6-075"
   },
   {
@@ -156,6 +160,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-076"
   },
   {
@@ -182,6 +187,7 @@
    "id": "rika.g6.strata.q06",
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
+   "kan": "chi",
    "no": "り6-077"
   },
   {
@@ -202,6 +208,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-078"
   },
   {
@@ -224,6 +231,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-079"
   },
   {
@@ -246,6 +254,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-080"
   },
   {
@@ -259,6 +268,7 @@
    "id": "rika.g6.strata.q10",
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
+   "kan": "chi",
    "no": "り6-081"
   },
   {
@@ -279,6 +289,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-082"
   },
   {
@@ -299,6 +310,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-083"
   },
   {
@@ -319,6 +331,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-084"
   },
   {
@@ -363,6 +376,7 @@
    "id": "rika.g6.strata.q14",
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
+   "kan": "chi",
    "no": "り6-085"
   },
   {
@@ -376,6 +390,7 @@
    "id": "rika.g6.strata.q15",
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
+   "kan": "chi",
    "no": "り6-086"
   },
   {
@@ -396,6 +411,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-087"
   },
   {
@@ -416,6 +432,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-088"
   },
   {
@@ -439,6 +456,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "text": "大昔の​生き物の​体や、生き物が​いた​あとなどが​地層の​中に​残った​ものを[[0]]という。",
+   "kan": "chi",
    "no": "り6-089"
   },
   {
@@ -459,6 +477,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-090"
   },
   {
@@ -472,6 +491,7 @@
    "id": "rika.g6.strata.q20",
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
+   "kan": "chi",
    "no": "り6-091"
   },
   {
@@ -492,6 +512,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-092"
   },
   {
@@ -512,6 +533,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "chi",
    "no": "り6-093"
   },
   {
@@ -532,6 +554,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-094"
   },
   {
@@ -554,6 +577,7 @@
    "set": "adv",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-095"
   },
   {
@@ -574,6 +598,7 @@
    "set": "adv",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-096"
   },
   {
@@ -587,6 +612,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.B.strata.u3#volcano",
+   "kan": "shi",
    "no": "り6-097"
   },
   {
@@ -607,6 +633,7 @@
    "set": "adv",
    "skill": "rika.g6.B.strata.u1#strata",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-098"
   },
   {
@@ -627,6 +654,7 @@
    "set": "adv",
    "skill": "rika.g6.B.strata.u2#water",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-099"
   },
   {
@@ -652,6 +680,7 @@
    "id": "rika.g6.strata.q24",
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
+   "kan": "chi",
    "no": "り6-104"
   },
   {
@@ -677,6 +706,7 @@
    "id": "rika.g6.strata.q25",
    "level": "basic",
    "skill": "rika.g6.B.strata.u1#strata",
+   "kan": "shi",
    "no": "り6-105"
   },
   {
@@ -703,6 +733,7 @@
    "level": "basic",
    "skill": "rika.g6.B.strata.u4#fossil",
    "shuffle": true,
+   "kan": "shi",
    "no": "り6-106"
   }
  ],

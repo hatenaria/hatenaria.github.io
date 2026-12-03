@@ -83,6 +83,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-061"
   },
   {
@@ -127,6 +128,7 @@
    "id": "rika.g3.magnet.q02",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
+   "kan": "chi",
    "no": "り3-062"
   },
   {
@@ -142,6 +144,7 @@
    "id": "rika.g3.magnet.q03",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
+   "kan": "chi",
    "no": "り3-063"
   },
   {
@@ -168,6 +171,7 @@
    "id": "rika.g3.magnet.q04",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
+   "kan": "chi",
    "no": "り3-064"
   },
   {
@@ -190,6 +194,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-065"
   },
   {
@@ -217,6 +222,7 @@
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
    "showCount": false,
+   "kan": "chi",
    "no": "り3-066"
   },
   {
@@ -230,6 +236,7 @@
    "id": "rika.g3.magnet.q07",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
+   "kan": "chi",
    "no": "り3-067"
   },
   {
@@ -252,6 +259,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-068"
   },
   {
@@ -272,6 +280,7 @@
    "id": "rika.g3.magnet.q09",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
+   "kan": "chi",
    "no": "り3-069"
   },
   {
@@ -294,6 +303,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-070"
   },
   {
@@ -316,6 +326,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-071"
   },
   {
@@ -340,6 +351,7 @@
    "id": "rika.g3.magnet.q12",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-072"
   },
   {
@@ -360,6 +372,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-073"
   },
   {
@@ -382,6 +395,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-074"
   },
   {
@@ -404,6 +418,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-075"
   },
   {
@@ -440,6 +455,7 @@
    "id": "rika.g3.magnet.q16",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-076"
   },
   {
@@ -462,6 +478,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-077"
   },
   {
@@ -475,6 +492,7 @@
    "id": "rika.g3.magnet.q18",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-078"
   },
   {
@@ -497,6 +515,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-079"
   },
   {
@@ -525,6 +544,7 @@
    "id": "rika.g3.magnet.q20",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-080"
   },
   {
@@ -538,6 +558,7 @@
    "id": "rika.g3.magnet.q21",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
+   "kan": "chi",
    "no": "り3-081"
   },
   {
@@ -560,6 +581,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-082"
   },
   {
@@ -582,6 +604,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-083"
   },
   {
@@ -604,6 +627,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-084"
   },
   {
@@ -617,6 +641,7 @@
    "id": "rika.g3.magnet.q25",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
+   "kan": "chi",
    "no": "り3-085"
   },
   {
@@ -639,6 +664,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-086"
   },
   {
@@ -663,6 +689,7 @@
    "id": "rika.g3.magnet.q27",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
+   "kan": "chi",
    "no": "り3-087"
   },
   {
@@ -685,6 +712,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u3#distance",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-088"
   },
   {
@@ -698,6 +726,7 @@
    "id": "rika.g3.magnet.q29",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
+   "kan": "chi",
    "no": "り3-089"
   },
   {
@@ -720,6 +749,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-090"
   },
   {
@@ -742,6 +772,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-091"
   },
   {
@@ -764,6 +795,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-092"
   },
   {
@@ -777,6 +809,7 @@
    "id": "rika.g3.magnet.q33",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
+   "kan": "chi",
    "no": "り3-093"
   },
   {
@@ -799,6 +832,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-094"
   },
   {
@@ -819,6 +853,7 @@
    "id": "rika.g3.magnet.q35",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
+   "kan": "chi",
    "no": "り3-095"
   },
   {
@@ -841,6 +876,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-096"
   },
   {
@@ -863,6 +899,7 @@
    "set": "adv",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-097"
   },
   {
@@ -885,6 +922,7 @@
    "set": "adv",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-098"
   },
   {
@@ -907,6 +945,7 @@
    "set": "adv",
    "skill": "rika.g3.A.magnet.u4#magnetize",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-099"
   },
   {
@@ -929,6 +968,7 @@
    "set": "adv",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-100"
   },
   {
@@ -951,6 +991,7 @@
    "set": "adv",
    "skill": "rika.g3.A.magnet.u1#attract",
    "shuffle": true,
+   "kan": "shi",
    "no": "り3-101"
   },
   {
@@ -977,6 +1018,7 @@
    "id": "rika.g3.magnet.q37",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-374"
   },
   {
@@ -1004,6 +1046,7 @@
    "id": "rika.g3.magnet.q38",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-375"
   },
   {
@@ -1032,6 +1075,7 @@
    "id": "rika.g3.magnet.q39",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-382"
   },
   {
@@ -1056,6 +1100,7 @@
    "id": "rika.g3.magnet.q40",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-383"
   },
   {
@@ -1082,6 +1127,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
+   "kan": "chi",
    "no": "り3-384"
   },
   {
@@ -1107,6 +1153,7 @@
    "id": "rika.g3.magnet.q42",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
+   "kan": "chi",
    "no": "り3-385"
   }
  ],
