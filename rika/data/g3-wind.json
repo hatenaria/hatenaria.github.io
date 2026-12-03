@@ -724,6 +724,59 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り3-389"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.wind.rubber",
+   "prompt": "図の アと イで、車が 長い きょりを 進むのは どちらですか。",
+   "hints": [
+    "ゴムを 長く のばした ほうは、どちらかな。"
+   ],
+   "explain": "ゴムを 長く のばすほど、物を 動かす はたらきが 大きく なります。10cm のばした イの 方が 長い きょりを 進みます。",
+   "options": [
+    "イ",
+    "ア"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_rubber_car.webp",
+     "alt": "ゴムで 動く 車と 発車台"
+    }
+   ],
+   "id": "rika.g3.wind.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u2#rubber",
+   "kan": "chi",
+   "no": "り3-422"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.wind.method",
+   "prompt": "図の アと イで、同じに して いる ことは どれですか。",
+   "hints": [],
+   "explain": "くらべたいのは ゴムを のばす 長さなので、それ いがいの 車や わゴムは 同じに します。",
+   "options": [
+    "車と わゴム",
+    "ゴムを のばす 長さ",
+    "車が 進んだ きょり"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_rubber_car.webp",
+     "alt": "ゴムで 動く 車と 発車台"
+    }
+   ],
+   "id": "rika.g3.wind.q29",
+   "level": "basic",
+   "skill": "rika.g3.A.wind.u3#method",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-423"
   }
  ],
  "numbers": [
@@ -911,6 +964,18 @@
    "no": "り3-389",
    "id": "rika.g3.wind.q27",
    "world": "かざぐるまの みさき／風の はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-422",
+   "id": "rika.g3.wind.q28",
+   "world": "かざぐるまの みさき／ゴムの はたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-423",
+   "id": "rika.g3.wind.q29",
+   "world": "かざぐるまの みさき／くらべ方と 調べ方",
    "level": "basic"
   }
  ]

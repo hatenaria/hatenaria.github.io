@@ -776,6 +776,86 @@
    "skill": "rika.g5.B.weather.u3#forecast",
    "kan": "shi",
    "no": "り5-138"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudkind",
+   "prompt": "図のア〜ウの​うち、短い​時間に​はげしい​雨を​ふらせたり、かみなりを​起こしたり​する​雲は​どれですか。",
+   "hints": [],
+   "explain": "アの​ように、もくもくと​高く​のびた​雲（{積乱雲|せきらんうん}）は、短い​時間に​はげしい​雨を​ふらせたり、かみなりを​起こしたり​します。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_cloud_kinds.webp",
+     "alt": "3つの​雲の​ようす"
+    }
+   ],
+   "id": "rika.g5.weather.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "kan": "chi",
+   "no": "り5-370"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudkind",
+   "prompt": "図のウの​ように、空一面を​おおうこい​{灰|はい}色の​雲が​出て​いる​とき、天気は​どう​なって​いる​ことが​多いですか。",
+   "hints": [],
+   "explain": "ウの​ような​雲（{乱層雲|らんそううん}）は、広い​はんいに、長い​時間雨を​ふらせる​ことが​多い​雲です。",
+   "options": [
+    "長い​時間、雨が​ふり​続く",
+    "よく​晴れて​いる",
+    "雪が​急に​やむ",
+    "空気が​かわいて​いる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_cloud_kinds.webp",
+     "alt": "3つの​雲の​ようす"
+    }
+   ],
+   "id": "rika.g5.weather.q30",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り5-371"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.weather.amedas",
+   "prompt": "図は、ふった​雨の​量を​はかる​ようすです。ア（ものさし）で​何を​はかりますか。",
+   "hints": [],
+   "explain": "雨の​量（雨量）は、たまった​水の​深さ（mm）で​表します。アメダスでも、雨量は​深さで​表されて​います。",
+   "options": [
+    "たまった​水の​深さ",
+    "雨つぶの​大きさ",
+    "入れ物の​重さ",
+    "雨が​ふった​時間"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_rain_gauge.webp",
+     "alt": "雨量を​はかる​入れ物"
+    }
+   ],
+   "id": "rika.g5.weather.q31",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u4#read",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り5-372"
   }
  ],
  "numbers": [
@@ -975,6 +1055,24 @@
    "no": "り5-138",
    "id": "rika.g5.weather.q28",
    "world": "ほしぞらの おか／気象情報と予想",
+   "level": "basic"
+  },
+  {
+   "no": "り5-370",
+   "id": "rika.g5.weather.q29",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-371",
+   "id": "rika.g5.weather.q30",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
+  },
+  {
+   "no": "り5-372",
+   "id": "rika.g5.weather.q31",
+   "world": "ほしぞらの おか／雲画像・アメダスを読む",
    "level": "basic"
   }
  ]

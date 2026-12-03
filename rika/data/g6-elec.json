@@ -895,6 +895,111 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り6-112"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.solar",
+   "prompt": "図のアとイで、モーターが​速く​回るのは​どちらですか。",
+   "hints": [],
+   "explain": "光電池は、当たる​光が​強いほど（光を​受ける​面積が​大きいほど）、大きな​電流が​流れます。全体に​光が​当たって​いる​アの​方が​速く​回ります。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_solar_cell.webp",
+     "alt": "光電池と​モーター2組"
+    }
+   ],
+   "id": "rika.g6.elec.q33",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "kan": "chi",
+   "no": "り6-361"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.elec.solar",
+   "prompt": "図のイで、モーターを​速く​回すには​どう​すれば​よいですか。",
+   "hints": [],
+   "explain": "紙を​取って光電池全体に​光を​当てると、光電池に​流れる​電流が​大きく​なり、モーターが​速く​回ります。",
+   "options": [
+    "紙を​取り、光電池全体に​光を​当てる",
+    "紙を​もっと​ふやして、光を​さえぎる",
+    "光電池を、光と​反対に​向ける",
+    "モーターの​向きを、反対に​する"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_solar_cell.webp",
+     "alt": "光電池と​モーター2組"
+    }
+   ],
+   "id": "rika.g6.elec.q34",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u1#generate",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-362"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.heat",
+   "prompt": "図のアとイは、同じ​長さで​太さの​ちがう​電熱線を、同じかん電池に​つないだ​ものです。発ぽうポリスチレンを​速く​切れるのは​どちらですか。",
+   "hints": [],
+   "explain": "長さが​同じなら、太い​電熱線の​方が​大きな​電流が​流れ、多く​発熱するので、速く​切れます。",
+   "options": [
+    "太いア",
+    "細いイ",
+    "どちらも​同じ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_heatwire.webp",
+     "alt": "太さの​ちがう​電熱線​2本"
+    }
+   ],
+   "id": "rika.g6.elec.q35",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "kan": "chi",
+   "no": "り6-363"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.elec.safety",
+   "prompt": "図の​電熱線の​実験で、気を​つける​ことは​どれですか。",
+   "hints": [],
+   "explain": "電熱線は​電流を​流すと​とても​熱く​なります。やけどを​しない​よう、手で​さわらない​ように​します。",
+   "options": [
+    "電熱線は​熱く​なるので、手で​さわらない",
+    "かん電池を、何こも​つなげる",
+    "電熱線を、水で​ぬらして​おく",
+    "発ぽうポリスチレンを、火で​あぶる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_heatwire.webp",
+     "alt": "太さの​ちがう​電熱線​2本"
+    }
+   ],
+   "id": "rika.g6.elec.q36",
+   "level": "basic",
+   "skill": "rika.g6.A.elec.u4#program",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-364"
   }
  ],
  "numbers": [
@@ -1118,6 +1223,30 @@
    "no": "り6-112",
    "id": "rika.g6.elec.q32",
    "world": "かざぐるまの みさき／電気をためて使う",
+   "level": "basic"
+  },
+  {
+   "no": "り6-361",
+   "id": "rika.g6.elec.q33",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-362",
+   "id": "rika.g6.elec.q34",
+   "world": "かざぐるまの みさき／電気をつくる",
+   "level": "basic"
+  },
+  {
+   "no": "り6-363",
+   "id": "rika.g6.elec.q35",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
+   "level": "basic"
+  },
+  {
+   "no": "り6-364",
+   "id": "rika.g6.elec.q36",
+   "world": "かざぐるまの みさき／電熱線とプログラミング",
    "level": "basic"
   }
  ]

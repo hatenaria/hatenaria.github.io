@@ -787,6 +787,58 @@
    "skill": "rika.g6.A.solution.u2#litmus",
    "kan": "shi",
    "no": "り6-297"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "図のア・イは、うすい​塩酸と​水に、それぞれアルミニウムはくを​入れた​ものです。塩酸に​入れたのは​どちらですか。",
+   "hints": [],
+   "explain": "アは、あわを​出して​アルミニウムはくが​小さく​なって​います。うすい​塩酸は​アルミニウムを​とかします。水では​とけません（イ）。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_acid_metal.webp",
+     "alt": "塩酸と​水に​入れた​アルミニウムはく"
+    }
+   ],
+   "id": "rika.g6.solution.q28",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "kan": "chi",
+   "no": "り6-371"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.solution.metal",
+   "prompt": "図のアで、アルミニウムが​すべて​とけた​液を​少し​とって、じょう発させると​何が​残りますか。",
+   "hints": [],
+   "explain": "じょう発させると​白い​固体が​残ります。この​固体は、もとの​アルミニウムとは​ちがう​物です。",
+   "options": [
+    "白い固体",
+    "もとの​アルミニウム",
+    "何も​残らない",
+    "黒いあわ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_acid_metal.webp",
+     "alt": "塩酸と​水に​入れた​アルミニウムはく"
+    }
+   ],
+   "id": "rika.g6.solution.q29",
+   "level": "basic",
+   "skill": "rika.g6.A.solution.u3#metal",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-372"
   }
  ],
  "numbers": [
@@ -981,6 +1033,18 @@
    "id": "rika.g6.solution.a5",
    "world": "じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-371",
+   "id": "rika.g6.solution.q28",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
+  },
+  {
+   "no": "り6-372",
+   "id": "rika.g6.solution.q29",
+   "world": "じっけんじょ／金属をとかす水よう液",
+   "level": "basic"
   }
  ]
 }

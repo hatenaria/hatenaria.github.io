@@ -612,6 +612,49 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り4-330"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.dew",
+   "prompt": "図の​ように、氷水を​入れた​コップの​外側に、水てき（ア）が​つきました。この​水は、どこから​来た​ものですか。",
+   "hints": [
+    "コップの​中の​水は、ガラスを​通りぬけられるかな。"
+   ],
+   "explain": "空気中の​水じょう気が、冷たい​コップに​ふれて​冷やされ、水に​なって​ついた​ものです。",
+   "options": [
+    "空気中の​水じょう気",
+    "コップの​中の水",
+    "氷が​とけた水",
+    "コップの​ガラス"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_cold_cup.webp",
+     "alt": "氷水を​入れた​コップ"
+    }
+   ],
+   "id": "rika.g4.nwater.q25",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-368"
+  },
+  {
+   "kind": "tf",
+   "set": "u2",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "目に​見えないが、空気中には​水じょう気が​ふくまれて​いる。",
+   "hints": [],
+   "explain": "空気中には​目に​見えない​水じょう気が​ふくまれて​いて、冷やされると​水に​なって​出て​きます。",
+   "answer": true,
+   "id": "rika.g4.nwater.q26",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "kan": "chi",
+   "no": "り4-369"
   }
  ],
  "numbers": [
@@ -781,6 +824,18 @@
    "no": "り4-330",
    "id": "rika.g4.nwater.q24",
    "world": "ほしぞらの おか／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-368",
+   "id": "rika.g4.nwater.q25",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-369",
+   "id": "rika.g4.nwater.q26",
+   "world": "ほしぞらの おか／空気中の水じょう気",
    "level": "basic"
   }
  ]

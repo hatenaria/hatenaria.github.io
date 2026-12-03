@@ -610,6 +610,59 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り4-327"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.flow",
+   "prompt": "図は、雨の​日の​校庭の​ようすです。水は、アとイの​どちらから​どちらへ​流れて​いますか。",
+   "hints": [],
+   "explain": "水は、高い​所から​低い​所へ​流れます。高い​アから​低いイへ​流れて​います。",
+   "options": [
+    "アからイへ",
+    "イからアへ",
+    "流れて​いない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_ground_slope.webp",
+     "alt": "雨の​日の​校庭の​水の​流れ"
+    }
+   ],
+   "id": "rika.g4.rain.q24",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "kan": "chi",
+   "no": "り4-366"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.rain.puddle",
+   "prompt": "図のイの​ように、水たまりが​できやすいのは​どんな​所ですか。",
+   "hints": [],
+   "explain": "水は​高い​所から​低い​所へ​流れて​集まるので、まわりより​低い​所に​水たまりが​できやすく​なります。",
+   "options": [
+    "まわりより​低い所",
+    "まわりより​高い所",
+    "日が​よく​当たる所",
+    "風が​よく​ふく所"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_ground_slope.webp",
+     "alt": "雨の​日の​校庭の​水の​流れ"
+    }
+   ],
+   "id": "rika.g4.rain.q25",
+   "level": "basic",
+   "skill": "rika.g4.B.rain.u1#flow",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-367"
   }
  ],
  "numbers": [
@@ -773,6 +826,18 @@
    "no": "り4-327",
    "id": "rika.g4.rain.q23",
    "world": "ちそうの がけ／調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-366",
+   "id": "rika.g4.rain.q24",
+   "world": "ちそうの がけ／雨水の流れ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-367",
+   "id": "rika.g4.rain.q25",
+   "world": "ちそうの がけ／雨水の流れ方",
    "level": "basic"
   }
  ]

@@ -688,6 +688,59 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り4-337"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "図のアは、口に​せっけん水の​まくを​つけた​試験管を、湯に​つけた​ようすです。まくが​ふくらんだのは​なぜですか。",
+   "hints": [],
+   "explain": "空気は​あたためると​体積が​大きく​なるので、まくが​おし出されて​ふくらみます。",
+   "options": [
+    "中の​空気が​あたためられ、体積が​大きく​なったから",
+    "湯が、試験管の​中に​入ったから",
+    "せっけん水が、あたためられて​ふえたから",
+    "中の​空気が、外へ​にげて​いったから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_air_flask.webp",
+     "alt": "湯と​氷水に​つけた​試験管"
+    }
+   ],
+   "id": "rika.g4.volume.q27",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-360"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.volume.air",
+   "prompt": "図のイの​ように、試験管を​氷水に​つけると、まくは​どう​なりますか。",
+   "hints": [],
+   "explain": "空気は​冷やすと​体積が​小さく​なるので、まくは​内側に​引きこまれて​へこみます。",
+   "options": [
+    "内側に​へこむ",
+    "外に​ふくらむ",
+    "変わらない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_air_flask.webp",
+     "alt": "湯と​氷水に​つけた​試験管"
+    }
+   ],
+   "id": "rika.g4.volume.q28",
+   "level": "basic",
+   "skill": "rika.g4.A.volume.u1#air",
+   "kan": "chi",
+   "no": "り4-361"
   }
  ],
  "numbers": [
@@ -869,6 +922,18 @@
    "no": "り4-337",
    "id": "rika.g4.volume.q26",
    "world": "ふしぎ じっけんじょ／金ぞくの体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-360",
+   "id": "rika.g4.volume.q27",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
+   "level": "basic"
+  },
+  {
+   "no": "り4-361",
+   "id": "rika.g4.volume.q28",
+   "world": "ふしぎ じっけんじょ／空気の体積と温度",
    "level": "basic"
   }
  ]

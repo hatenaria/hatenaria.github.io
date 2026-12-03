@@ -735,6 +735,62 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り6-106"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.connect",
+   "prompt": "図は、ア・イ・ウの​3地点で​ほり出した​地下の​ようすです。白い​火山灰の​層は、どの​ように​広がって​いると​考えられますか。",
+   "hints": [
+    "火山灰の​層の​深さを、ア・イ・ウで​くらべよう。"
+   ],
+   "explain": "火山灰の​層は、ア→イ→ウの​順に​深い​所に​あります。層は、ウの​方へ​かたむいて​広がって​いると​考えられます。",
+   "options": [
+    "ウの​方へ​いくほど​深く​なって​いる",
+    "アの​方へ​いくほど​深く​なって​いる",
+    "どの​地点でも​同じ​深さに​ある",
+    "3地点は​つながって​いない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_boring.webp",
+     "alt": "ボーリング試料"
+    }
+   ],
+   "id": "rika.g6.strata.q27",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-365"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.strata.method",
+   "prompt": "図の​ように、地下​深くの​地層の​ようすを​調べる​ために、地面を​ほってつつの​形に​とり出した​ものを​何と​いいますか。",
+   "hints": [],
+   "explain": "地面を​ほって、地下の​土や​岩石を​つつの​形に​とり出した​ものを、ボーリング試料と​いいます。建物を​建てる​前などに​調べます。",
+   "options": [
+    "ボーリング試料",
+    "化石",
+    "火山灰",
+    "かい石"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_boring.webp",
+     "alt": "ボーリング試料"
+    }
+   ],
+   "id": "rika.g6.strata.q28",
+   "level": "basic",
+   "skill": "rika.g6.B.strata.u4#fossil",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-366"
   }
  ],
  "numbers": [
@@ -921,6 +977,18 @@
   {
    "no": "り6-106",
    "id": "rika.g6.strata.q26",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-365",
+   "id": "rika.g6.strata.q27",
+   "world": "ちそうの がけ／化石と調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-366",
+   "id": "rika.g6.strata.q28",
    "world": "ちそうの がけ／化石と調べ方",
    "level": "basic"
   }

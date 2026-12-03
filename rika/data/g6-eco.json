@@ -721,6 +721,114 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り6-234"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.eco.method",
+   "prompt": "図のアで、ペットボトルの​水に​息を​ふきこむのは​何の​ためですか。",
+   "hints": [],
+   "explain": "はいた​息には​二酸化炭素が​多く​ふくまれます。水に​二酸化炭素を​とかして​おき、水草が​それを​とり入れて​酸素を​出すかを​調べます。",
+   "options": [
+    "水に​二酸化炭素を​多く​とかす​ため",
+    "水に​酸素を​多く​とかす​ため",
+    "水の​温度を​上げる​ため",
+    "水草を​動かす​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_waterweed.webp",
+     "alt": "水草が​酸素を​出すか​調べる​実験"
+    }
+   ],
+   "id": "rika.g6.eco.q27",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-367"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g6.eco.method",
+   "prompt": "図の​ウで、たまった​気体に​火の​ついた​線こうを​近づけると、ほのおを​上げて​燃えました。この​ことから​分かる​ことは​どれですか。",
+   "hints": [],
+   "explain": "酸素には​物を​燃やす​はたらきが​あります。線こうが​明るく​燃えたので、たまった​気体は​酸素で、水草が​日光を​受けて​出した​ものだと​分かります。",
+   "options": [
+    "水草が​日光を​受けて、酸素を​出した",
+    "水草が​日光を​受けて、二酸化炭素を​出した",
+    "水草は、日光が​なくても​酸素を​出す",
+    "たまった​気体は、水じょう気で​ある"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_waterweed.webp",
+     "alt": "水草が​酸素を​出すか​調べる​実験"
+    }
+   ],
+   "id": "rika.g6.eco.q28",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u4#method",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-368"
+  },
+  {
+   "kind": "order",
+   "set": "u1",
+   "tag": "rika.g6.eco.chain",
+   "prompt": "図のア〜エの​池の​生き物を、「食べられる​物」から「食べる​物」の​順に​ならべよう。",
+   "hints": [
+    "はじめは、日光を​受けて​養分を​つくる​小さな​植物だよ。"
+   ],
+   "explain": "ミカヅキモなどの​小さな​植物（ア）を​ミジンコ（イ）が​食べ、ミジンコを​メダカ（ウ）が​食べ、メダカを​ザリガニ（エ）が​食べます。",
+   "items": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_food_web_water.webp",
+     "alt": "池の​中の​4つの​生き物"
+    }
+   ],
+   "id": "rika.g6.eco.q29",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
+   "no": "り6-369"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g6.eco.producer",
+   "prompt": "図のア〜エの​うち、日光を​受けて​自分で​養分を​つくるのは​どれですか。",
+   "hints": [],
+   "explain": "アは、ミカヅキモなどの​小さな​植物です。日光を​受けて、自分で​養分を​つくります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_food_web_water.webp",
+     "alt": "池の​中の​4つの​生き物"
+    }
+   ],
+   "id": "rika.g6.eco.q30",
+   "level": "basic",
+   "skill": "rika.g6.B.eco.u1#food",
+   "kan": "chi",
+   "no": "り6-370"
   }
  ],
  "numbers": [
@@ -909,6 +1017,30 @@
    "id": "rika.g6.eco.a5",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-367",
+   "id": "rika.g6.eco.q27",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-368",
+   "id": "rika.g6.eco.q28",
+   "world": "いきものの もり／調べ方と考え方",
+   "level": "basic"
+  },
+  {
+   "no": "り6-369",
+   "id": "rika.g6.eco.q29",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
+  },
+  {
+   "no": "り6-370",
+   "id": "rika.g6.eco.q30",
+   "world": "いきものの もり／食べ物を通したかかわり",
+   "level": "basic"
   }
  ]
 }

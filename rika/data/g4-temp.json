@@ -678,6 +678,62 @@
    "skill": "rika.g4.B.temp.u3#cloudy",
    "kan": "shi",
    "no": "り4-338"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.hyakuyo",
+   "prompt": "図の​百葉箱の​とびら（ア）は、どの​方位に​向けて​ありますか。",
+   "hints": [
+    "とびらを​開けた​とき、中に​日光が​入らない​ように​するには…？"
+   ],
+   "explain": "とびらは​北向きに​して​あります。開けた​ときに、中の​温度計に​日光が​当たらない​ように​する​ためです。",
+   "options": [
+    "北",
+    "南",
+    "東",
+    "西"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_hyakuyobako.webp",
+     "alt": "百葉箱"
+    }
+   ],
+   "id": "rika.g4.temp.q26",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-364"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.temp.hyakuyo",
+   "prompt": "図の​百葉箱が​白く​ぬられ、かべが​よろい戸（すき間の​ある​板）に​なって​いるのは​なぜですか。",
+   "hints": [],
+   "explain": "白く​ぬると​日光の​熱を​はね返し、よろい戸で​風通しが​よく​なるので、まわりの​空気の​温度を​正しく​はかる​ことが​できます。",
+   "options": [
+    "日光の​熱を​はね返し、風通しを​よく​する​ため",
+    "雨水を、中に​ためて​おく​ため",
+    "動物が、中に​入れる​ように​する​ため",
+    "中の​温度計を、目立たせる​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_hyakuyobako.webp",
+     "alt": "百葉箱"
+    }
+   ],
+   "id": "rika.g4.temp.q27",
+   "level": "basic",
+   "skill": "rika.g4.B.temp.u1#measure",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-365"
   }
  ],
  "numbers": [
@@ -853,6 +909,18 @@
    "no": "り4-338",
    "id": "rika.g4.temp.q25",
    "world": "ほしぞらの おか／くもりや雨の日の気温",
+   "level": "basic"
+  },
+  {
+   "no": "り4-364",
+   "id": "rika.g4.temp.q26",
+   "world": "ほしぞらの おか／気温のはかり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-365",
+   "id": "rika.g4.temp.q27",
+   "world": "ほしぞらの おか／気温のはかり方",
    "level": "basic"
   }
  ]

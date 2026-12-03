@@ -681,6 +681,61 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り3-390"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.light.lens",
+   "prompt": "図の ア〜ウは、虫めがねと 紙の きょりを かえて、日光を 集めた ところです。いちばん 明るく あつく なって いるのは どれですか。",
+   "hints": [
+    "光を 集めた ところの 大きさを くらべよう。"
+   ],
+   "explain": "日光を 集めた ところが 小さいほど、明るく、あつく なります。いちばん 小さい ウでは、紙から けむりが 出はじめて います。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_lens_sun.webp",
+     "alt": "虫めがねで 日光を 集めた 3つの ようす"
+    }
+   ],
+   "id": "rika.g3.light.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u3#lens",
+   "kan": "chi",
+   "no": "り3-424"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.light.safety",
+   "prompt": "図の ウの ように、紙から けむりが 出はじめたら どう しますか。",
+   "hints": [],
+   "explain": "けむりが 出たら、もえ出す 前に すぐ やめます。虫めがねで 太陽を 見ては いけません。",
+   "options": [
+    "日光を 集めるのを すぐ やめる",
+    "もっと 長い 時間 集めつづける",
+    "けむりに 顔を 近づけて 見る",
+    "虫めがねを 太陽に 向けて のぞく"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_lens_sun.webp",
+     "alt": "虫めがねで 日光を 集めた 3つの ようす"
+    }
+   ],
+   "id": "rika.g3.light.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.light.u4#safety",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-425"
   }
  ],
  "numbers": [
@@ -861,6 +916,18 @@
   {
    "no": "り3-390",
    "id": "rika.g3.light.q26",
+   "world": "かざぐるまの みさき／安全と 調べ方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-424",
+   "id": "rika.g3.light.q27",
+   "world": "かざぐるまの みさき／虫めがねで 集める",
+   "level": "basic"
+  },
+  {
+   "no": "り3-425",
+   "id": "rika.g3.light.q28",
    "world": "かざぐるまの みさき／安全と 調べ方",
    "level": "basic"
   }

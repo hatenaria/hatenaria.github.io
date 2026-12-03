@@ -684,6 +684,60 @@
    "skill": "rika.g6.B.quake.u3#disaster",
    "kan": "shi",
    "no": "り6-326"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "図の​火山の​断面で、地下に​ある​どろどろに​とけた​物（イ）を​何と​いいますか。",
+   "hints": [],
+   "explain": "イは​マグマです。マグマが​地表に​流れ出た​ものを、よう岩と​いいます（ウ）。",
+   "options": [
+    "マグマ",
+    "よう岩",
+    "火山灰",
+    "地下水"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_volcano_cut.webp",
+     "alt": "火山の断面"
+    }
+   ],
+   "id": "rika.g6.quake.q25",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-373"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.quake.volcano",
+   "prompt": "図のエの​ように、火口から​ふき上げられ、風に​運ばれて​遠くにも​積もるのは​どれですか。",
+   "hints": [],
+   "explain": "エは​火山灰です。火山灰は​細かくて​軽いので、風に​運ばれて​遠くまで​積もります。",
+   "options": [
+    "火山灰",
+    "よう岩",
+    "マグマ",
+    "どろ水"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_volcano_cut.webp",
+     "alt": "火山の断面"
+    }
+   ],
+   "id": "rika.g6.quake.q26",
+   "level": "basic",
+   "skill": "rika.g6.B.quake.u2#volcano",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-374"
   }
  ],
  "numbers": [
@@ -860,6 +914,18 @@
    "id": "rika.g6.quake.a5",
    "world": "ちそうの がけ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-373",
+   "id": "rika.g6.quake.q25",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
+  },
+  {
+   "no": "り6-374",
+   "id": "rika.g6.quake.q26",
+   "world": "ちそうの がけ／火山と大地の変化",
+   "level": "basic"
   }
  ]
 }

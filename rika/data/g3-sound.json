@@ -686,6 +686,62 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り3-391"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "図の ア〜ウの 糸電話で、声が いちばん よく 聞こえるのは どれですか。",
+   "hints": [
+    "糸が どう なって いると、ふるえが よく つたわるかな。"
+   ],
+   "explain": "糸を ぴんと はった アが、いちばん よく 聞こえます。糸が ふるえて、音が つたわるからです。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_string_phone.webp",
+     "alt": "3つの 糸電話の ようす"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.sound.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "kan": "chi",
+   "no": "り3-426"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.sound.phone",
+   "prompt": "図の ウの ように、ぴんと はった 糸の とちゅうを 指で つまむと、声は どう なりますか。",
+   "hints": [],
+   "explain": "指で つまむと、糸の ふるえが そこで 止まるので、音が つたわらなく なり、聞こえなく なります。",
+   "options": [
+    "聞こえなく なる",
+    "もっと 大きく 聞こえる",
+    "かわらない"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_string_phone.webp",
+     "alt": "3つの 糸電話の ようす"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.sound.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.sound.u3#travel",
+   "kan": "chi",
+   "no": "り3-427"
   }
  ],
  "numbers": [
@@ -867,6 +923,18 @@
    "no": "り3-391",
    "id": "rika.g3.sound.q26",
    "world": "かざぐるまの みさき／音が 出る とき",
+   "level": "basic"
+  },
+  {
+   "no": "り3-426",
+   "id": "rika.g3.sound.q27",
+   "world": "かざぐるまの みさき／音の つたわり方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-427",
+   "id": "rika.g3.sound.q28",
+   "world": "かざぐるまの みさき／音の つたわり方",
    "level": "basic"
   }
  ]

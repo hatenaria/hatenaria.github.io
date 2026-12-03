@@ -838,6 +838,60 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り5-355"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "図の​ように、ふりこの​1往復の​時間を​はかります。1往復とは​どこから​どこまでですか。",
+   "hints": [],
+   "explain": "ふりこの​1往復は、ふれ​はじめた​所（ア）から​ウまで​行き、またアに​もどって​くるまでです。",
+   "options": [
+    "アから​ウへ​行き、アに​もどるまで",
+    "アから​出て、ウに​着くまで",
+    "アから​出て、イを​通るまで",
+    "イから​出て、ウに​着くまで"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum_count.webp",
+     "alt": "ふりこと​時間を​はかる​リス"
+    }
+   ],
+   "id": "rika.g5.pendulum.q33",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り5-368"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.pendulum.measure",
+   "prompt": "1往復の​時間を​はかる​とき、10往復の​時間を​はかって​10で​わるのは​なぜですか。",
+   "hints": [],
+   "explain": "1往復の​時間は​とても​短く、ストップウォッチを​おす​タイミングの​ずれが​大きく​ひびきます。10往復を​はかって​10で​わると、より​正確に​なります。",
+   "options": [
+    "1往復だけだと​時間が​短く、はかり​まちがいが​大きく​なるから",
+    "10往復しないと、ふりこが​止まらないから",
+    "10で​わると、時間が​長く​なるから",
+    "ふりこは、10往復目だけ​速く​なるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_pendulum_count.webp",
+     "alt": "ふりこと​時間を​はかる​リス"
+    }
+   ],
+   "id": "rika.g5.pendulum.q34",
+   "level": "basic",
+   "skill": "rika.g5.A.pendulum.u4#measure",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り5-369"
   }
  ],
  "numbers": [
@@ -1061,6 +1115,18 @@
    "no": "り5-355",
    "id": "rika.g5.pendulum.q32",
    "world": "かざぐるまの みさき／重さ・ふれはばと時間",
+   "level": "basic"
+  },
+  {
+   "no": "り5-368",
+   "id": "rika.g5.pendulum.q33",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-369",
+   "id": "rika.g5.pendulum.q34",
+   "world": "かざぐるまの みさき／はかり方とくらしでの利用",
    "level": "basic"
   }
  ]

@@ -692,6 +692,60 @@
    "skill": "rika.g4.A.current.u2#conn",
    "kan": "chi",
    "no": "り4-322"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.current.meter",
+   "prompt": "図のアの​はりは、何を​表して​いますか。",
+   "hints": [],
+   "explain": "けん流計の​はりは、ふれる​向きで​電流の​向きを、ふれの​はばで​電流の​大きさを​表します。",
+   "options": [
+    "電流の​向きと​大きさ",
+    "かん電池の​重さ",
+    "モーターの​温度",
+    "回路の長さ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_detector.webp",
+     "alt": "かんい​けん流計と​モーターの​回路"
+    }
+   ],
+   "id": "rika.g4.current.q26",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u3#meter",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-362"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.current.dir",
+   "prompt": "図の​回路で、かん電池（イ）の​向きを​反対に​しました。どう​なりますか。",
+   "hints": [],
+   "explain": "かん電池の​向きを​反対に​すると、電流の​向きが​反対に​なります。けん流計の​はりは​反対に​ふれ、モーターも​反対に​回ります。",
+   "options": [
+    "はりが​反対に​ふれ、モーターも​反対に​回る",
+    "はりは​同じ​向きに​ふれ、モーターは​止まる",
+    "はりは​ふれず、モーターも​回らない",
+    "はりは​同じ​向きに​ふれ、モーターは​速く​回る"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_detector.webp",
+     "alt": "かんい​けん流計と​モーターの​回路"
+    }
+   ],
+   "id": "rika.g4.current.q27",
+   "level": "basic",
+   "skill": "rika.g4.A.current.u1#dir",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-363"
   }
  ],
  "numbers": [
@@ -867,6 +921,18 @@
    "no": "り4-322",
    "id": "rika.g4.current.q25",
    "world": "かざぐるまの みさき／かん電池のつなぎ方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-362",
+   "id": "rika.g4.current.q26",
+   "world": "かざぐるまの みさき／けん流計の使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-363",
+   "id": "rika.g4.current.q27",
+   "world": "かざぐるまの みさき／電流の向き",
    "level": "basic"
   }
  ]

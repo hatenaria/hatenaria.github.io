@@ -704,6 +704,85 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り4-316"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "図の​空気でっぽうで、おしぼう（エ）を​おすと、おしちぢめられるのはア〜ウの​どれですか。",
+   "hints": [],
+   "explain": "前玉と​後玉の​間に​とじこめられた​空気（ウ）が、おしちぢめられます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_air_gun.webp",
+     "alt": "空気でっぽうの​だん面"
+    }
+   ],
+   "id": "rika.g4.air.q27",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "kan": "chi",
+   "no": "り4-357"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.air.gun",
+   "prompt": "図の​空気でっぽうで、前玉（ア）が​いきおい​よく​とび出すのは​なぜですか。",
+   "hints": [],
+   "explain": "とじこめた​空気は​おしちぢめられると、もとに​もどろうと​して​おし返します。その​力で​前玉が​とび出します。",
+   "options": [
+    "おされた​空気が、もとに​もどろうと​するから",
+    "後玉が、前玉に​じかに​ぶつかるから",
+    "つつの​中の​空気が、外へ​にげるから",
+    "おしぼうが、前玉を​じかに​おすから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_air_gun.webp",
+     "alt": "空気でっぽうの​だん面"
+    }
+   ],
+   "id": "rika.g4.air.q28",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u3#gun",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-358"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.air.compare",
+   "prompt": "図の​ように、ちゅうしゃ器に​空気（ア）と​水（イ）を​入れて​ピストンを​おしました。体積が​小さく​なるのは​どれですか。",
+   "hints": [],
+   "explain": "とじこめた​空気は​おしちぢめられますが、水は​おしちぢめられません。だから、空気の​部分だけが​小さく​なります。",
+   "options": [
+    "アの​空気だけ",
+    "イの水だけ",
+    "アとイの​両方"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_air_water_syringe.webp",
+     "alt": "空気と​水を​入れた​ちゅうしゃ器"
+    }
+   ],
+   "id": "rika.g4.air.q29",
+   "level": "basic",
+   "skill": "rika.g4.A.air.u2#water",
+   "kan": "chi",
+   "no": "り4-359"
   }
  ],
  "numbers": [
@@ -884,6 +963,24 @@
   {
    "no": "り4-316",
    "id": "rika.g4.air.q26",
+   "world": "ふしぎ じっけんじょ／とじこめた水",
+   "level": "basic"
+  },
+  {
+   "no": "り4-357",
+   "id": "rika.g4.air.q27",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-358",
+   "id": "rika.g4.air.q28",
+   "world": "ふしぎ じっけんじょ／空気でっぽう",
+   "level": "basic"
+  },
+  {
+   "no": "り4-359",
+   "id": "rika.g4.air.q29",
    "world": "ふしぎ じっけんじょ／とじこめた水",
    "level": "basic"
   }
