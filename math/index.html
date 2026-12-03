@@ -271,7 +271,7 @@ ruby rt{font-size:.45em}
 #pad .num.ch svg{display:block}
 .fgc{display:flex;flex-direction:column;gap:6px;align-items:center}.fgc.row{flex-direction:row;gap:20px}.fgc b{font-size:20px;margin-right:6px}
 .fg{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:clamp(26px,4.6vh,38px)}.fg.big{font-size:clamp(56px,10vh,80px)}.fg.plate{font-size:18px;color:#9a8a7a;padding:10px 30px;border:4px dashed #d8c8a8;border-radius:50%}
-.em{line-height:1}.em.hl{background:#ffe28a;border-radius:10px}.em.xx{position:relative;display:inline-block;opacity:.5}.em.xx::after{content:'×';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#c0392b;font-weight:bold;font-size:30px}.em.ghost{visibility:hidden}.prow{display:flex;align-items:center;gap:3px}.prow b{min-width:64px;font-size:16px;text-align:right;margin-right:6px}
+.em{line-height:1}.em.hl{background:#ffe28a;border-radius:10px;box-shadow:0 0 0 2.5px #7a5a00}.em.xx{position:relative;display:inline-block;opacity:.5}.em.xx::after{content:'×';position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#c0392b;font-weight:bold;font-size:30px}.em.ghost{visibility:hidden}.prow{display:flex;align-items:center;gap:3px}.prow b{min-width:64px;font-size:16px;text-align:right;margin-right:6px}
 .ordrow{display:flex;gap:6px;align-items:center;font-size:clamp(28px,5vh,40px)}.ordrow.sm{font-size:22px;gap:2px}.ordrow .dir{font-size:15px;color:#8a5a3c;font-weight:bold}
 .blk{display:flex;gap:4px;align-items:flex-end}.blk .ten{width:14px;height:100px;background:repeating-linear-gradient(#5aa0e0 0 9px,#fff 9px 10px);border:2px solid #3a70b0;border-radius:3px}.blk .one{width:14px;height:9px;background:#f6b938;border:2px solid #c08a10;border-radius:2px}
 .op{font-size:28px;font-weight:bold;margin:0 8px}
@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.35.0</div>
+  <div id="proto">さんすう アイランド v0.36.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2152,6 +2152,8 @@ function borrowP(a,b){return {...subP(a,b),ones:a-10,left:10-b};}
    ========================================================= */
 /* えもじは つかわない。教科書のように、ブロック・おはじき・いろの ついた かたちを プログラムで かく */
 const TOKS={r:['#e2704f','circle'],b:['#4a8fd6','square'],y:['#f2b632','triangle'],g:['#5fa85a','diamond'],p:['#a070d0','star'],o:['#f08a3c','circle'],t:['#3cb4a8','square'],k:['#d8608a','triangle']};
+/* 白黒で 印刷しても 見分けられるよう、えらぶ ものは 形が ちがう ものだけに する（v0.36.0） */
+const tokShape=e=>TOKS[e][1];function pickDiff(tgt,cands,n){const out=[],used=new Set([tokShape(tgt)]);for(const e of cands){if(out.length>=n)break;if(e!==tgt&&!used.has(tokShape(e))){used.add(tokShape(e));out.push(e);}}return out;}
 function tok(id,sz){sz=sz||34;const [c,sh]=TOKS[id],h=sz/2;let g='';
   if(sh==='circle')g=`<circle cx="${h}" cy="${h}" r="${h*0.82}" fill="${c}"/>`;
   else if(sh==='square')g=`<rect x="${sz*0.12}" y="${sz*0.12}" width="${sz*0.76}" height="${sz*0.76}" rx="${sz*0.1}" fill="${c}"/>`;
@@ -2213,7 +2215,7 @@ Object.assign(SKILLS,{
   order:{id:'math.g1.A.order',name:'なんばんめ',pad:[1,8],
     all(){const o=[];for(let t=0;t<40;t++){const row=shuf(ANI).slice(0,6),k=rnd(1,6),back=t%2===1,idx=back?6-k:k-1,tgt=row[idx];
         const fig=`<div class="ordrow"><span class="dir">まえ ◀</span>${row.map(e=>em(e)).join('')}<span class="dir">▶ うしろ</span></div>`,from=back?'うしろ':'まえ';
-        o.push({kind:'which',back,k,ans:ANI.indexOf(tgt),key:`${from}から${k}ばんめ${t}`,html:`${from}から ${k}ばんめは どれ？`,read:`${from}から ${k}ばんめは どれ？`,fig,choices:shuf([tgt,...shuf(row.filter(e=>e!==tgt)).slice(0,2)]).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});
+        o.push({kind:'which',back,k,ans:ANI.indexOf(tgt),key:`${from}から${k}ばんめ${t}`,html:`${from}から ${k}ばんめは どれ？`,read:`${from}から ${k}ばんめは どれ？`,fig,choices:shuf([tgt,...pickDiff(tgt,shuf(row.filter(e=>e!==tgt)),2)]).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});
         o.push({kind:'pos',back,k,ans:k,key:`${tgt}は${from}から${t}`,html:`${tok(tgt,40)} は ${from}から なんばんめ？ ${BOX}`,read:`${from}から なんばんめ？`,fig});
         const n=rnd(2,5),hl=(m)=>`<div class="ordrow sm">${row.map((e,i)=>em(e,m(i)?'hl':'')).join('')}</div>`;
         o.push({kind:'set',k:n,ans:t%3?0:1,key:`${n}ひき${t}`,html:t%3?`まえから ${n}ひき を あらわして いるのは？`:`まえから ${n}ひきめ を あらわして いるのは？`,read:t%3?`まえから ${n}ひき`:`まえから ${n}ひきめ`,
@@ -2222,10 +2224,10 @@ Object.assign(SKILLS,{
         o.push({kind:'ud',k,ans:k,key:`たて${up?'う':'し'}${k}${t}`,html:`${tok(tgt,40)} は ${up?'うえ':'した'}から なんばんめ？ ${BOX}`,read:`${up?'うえ':'した'}から なんばんめ？`,fig:`<div class="fgc" style="gap:2px"><span class="dir" style="font-size:15px;color:#8a5a3c;font-weight:bold">うえ ▲</span>${col.map(e=>`<span style="padding:2px 14px;border-bottom:3px solid #c8a878">${tok(e,34)}</span>`).join('')}<span class="dir" style="font-size:15px;color:#8a5a3c;font-weight:bold">▼ した</span></div>`});
         const row=shuf(ANI).slice(0,6),k2=rnd(1,6),lf=t%3!==0,tg2=row[lf?k2-1:6-k2],fig2=`<div class="ordrow"><span class="dir">ひだり</span>${row.map(e=>em(e)).join('')}<span class="dir">みぎ</span></div>`;
         if(t%2)o.push({kind:'lr',k:k2,ans:k2,key:`よこ${lf?'ひ':'み'}${k2}${t}`,html:`${tok(tg2,40)} は ${lf?'ひだり':'みぎ'}から なんばんめ？ ${BOX}`,read:`${lf?'ひだり':'みぎ'}から なんばんめ？`,fig:fig2});
-        else o.push({kind:'lr',k:k2,ans:ANI.indexOf(tg2),key:`よこえらぶ${lf?'ひ':'み'}${k2}${t}`,html:`${lf?'ひだり':'みぎ'}から ${k2}ばんめは どれ？`,read:`${lf?'ひだり':'みぎ'}から ${k2}ばんめは どれ？`,fig:fig2,choices:shuf([tg2,...shuf(row.filter(e=>e!==tg2)).slice(0,2)]).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});
+        else o.push({kind:'lr',k:k2,ans:ANI.indexOf(tg2),key:`よこえらぶ${lf?'ひ':'み'}${k2}${t}`,html:`${lf?'ひだり':'みぎ'}から ${k2}ばんめは どれ？`,read:`${lf?'ひだり':'みぎ'}から ${k2}ばんめは どれ？`,fig:fig2,choices:shuf([tg2,...pickDiff(tg2,shuf(row.filter(e=>e!==tg2)),2)]).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});
         const G=shuf(ANI),r=rnd(1,2),c=rnd(1,4),tg3=G[(r-1)*4+c-1],gfig=`<div class="fgc" style="gap:0;border:4px solid #c8a878;border-radius:6px;background:#fff8ea">${[0,1].map(R=>`<div class="ordrow" style="gap:10px;padding:4px 10px;${R?'':'border-bottom:4px solid #c8a878'}">${G.slice(R*4,R*4+4).map(e=>em(e)).join('')}</div>`).join('')}</div>`;
         o.push({kind:'grid',ans:ANI.indexOf(tg3),key:`たな${r}${c}${t}`,html:`${r===1?'うえ':'した'}の だんの、ひだりから ${c}ばんめに あるのは どれ？`,read:`${r===1?'うえ':'した'}の だんの、ひだりから ${c}ばんめに あるのは どれ？`,fig:gfig,
-          choices:shuf([...new Set([tg3,G[(2-r)*4+c-1],G[(r-1)*4+(4-c)],...shuf(G)])].slice(0,3)).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});}
+          choices:shuf([tg3,...pickDiff(tg3,[G[(2-r)*4+c-1],G[(r-1)*4+(4-c)],...shuf(G)],2)]).map(e=>({v:ANI.indexOf(e),label:tok(e,44)}))});}
       return o;},
     hint(p,st){if(p.kind==='set')return st===1?'「3びき」は ぜんぶで 3びき、「3びきめ」は 3ばんめの 1ぴきだけ。':'「め」が つくと 1ぴきだけだよ。';
       if(p.kind==='grid')return st===1?'まず うえの だんか したの だんかを きめよう。':'その だんで、ひだりの はしから 1、2、3…と かぞえよう。';
@@ -4773,7 +4775,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.35.0';
+const ISLAND_VERSION='0.36.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -5429,14 +5431,19 @@ function genericPaper(p){if(!p||p.qk||!p.html)return null;const T=t=>qkT(t,GRADE
   const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:''};
   if(rich)q.media={html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`};else q.prompt=T(h.replace(/<span class="box"><\/span>/g,'□').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim());
   if(p.fig)q.media={html:(q.media?q.media.html:'')+p.fig};
-  if(p.choices){let i=p.choices.findIndex(c=>String(c.v)===ans);if(i<0&&/^\d+$/.test(ans)&&+ans<p.choices.length)i=+ans;if(i<0||p.choices.some(c=>/</.test(String(c.label))))return null;
-    Object.assign(q,{kind:'choice',options:p.choices.map(c=>T(String(c.label))),answer:[i]});}
+  const htmlLab=p.choices&&p.choices.some(c=>/</.test(String(c.label))),strip=x=>String(x).replace(/<[^>]+>/g,'').trim(),KN='アイウエオカ';let viaMedia=false;
+  if(p.choices&&!(htmlLab&&typeof p.ans==='string'&&/^\d+(_\d+\/\d+|\/\d+)?$/.test(ans))){let i=p.choices.findIndex(c=>String(c.v)===ans);if(i<0&&/^\d+$/.test(ans)&&+ans<p.choices.length)i=+ans;if(i<0)return null;
+    let opts=p.choices.map(c=>htmlLab?strip(c.label):String(c.label));
+    if(htmlLab&&(opts.some(o=>!o)||new Set(opts).size<opts.length||p.choices.some(c=>/class="fr"/.test(String(c.label))))){ // 図や 分数の えらびは、図の 中に ア・イ・ウ を つけて 見せる（v0.36.0）
+      viaMedia=true;const li=p.choices.map((c,j)=>`<span style="display:inline-flex;align-items:center;gap:2mm;margin:0 5mm 2mm 0"><b>${KN[j]}</b>${String(c.label)}</span>`).join('');
+      q.media={html:(q.media?q.media.html:'')+`<div class="rq-ex" style="display:flex;flex-wrap:wrap;align-items:center">${li}</div>`};opts=p.choices.map(()=>'');}
+    Object.assign(q,{kind:'choice',options:opts.map(o=>T(o)),answer:[i]});}
   else if(/^\d+(\.\d+)?$/.test(ans))Object.assign(q,{kind:'number',answer:[ans]});
   else if(/^\d+\/\d+$/.test(ans))Object.assign(q,{kind:'number',form:'fraction',mixed:'no',answer:[ans]});
   else if(/^\d+_\d+\/\d+$/.test(ans))Object.assign(q,{kind:'number',form:'fraction',mixed:true,answer:[ans.replace('_',' ')]});
   else if(!/[<_\/]/.test(ans))Object.assign(q,{kind:'text',answer:[T(ans)]});else return null;
   const fx=a=>{let m;if((m=a.match(/^(\d+)_(\d+)\/(\d+)$/)))return `${m[1]}と ${m[3]}分の${m[2]}`;if((m=a.match(/^(\d+)\/(\d+)$/)))return `${m[2]}分の${m[1]}`;return a;};
-  const at=q.kind==='choice'?String(p.choices[q.answer[0]].label):fx(ans);
+  const at=q.kind==='choice'?(viaMedia?KN[q.answer[0]]:strip(p.choices[q.answer[0]].label)):fx(ans);
   q.explain=T(`${rv?rv.replace(/。?$/,'。'):''}${rv.includes(ans)?'':`こたえは ${at}。`}`);return q;}
 /* similar('技能:タグ', n)：その 苦手の 類題（数を かえた 問題）を n こ。quiz-kit の 形 */
 /* 紙の 写真は 高さを 先に きめる（読みこむ 前に ページわりを 計算するため） */
