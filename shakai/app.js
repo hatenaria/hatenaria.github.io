@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.22.2'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.22.3'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -552,6 +552,8 @@ function showLocalCheck(qs, G) {
     `とどいた 問題：${n}問（うち じゅんびちゅう ${dr}問）`,
     `形が ちがって 出さなかった 問題：${G.skip.length ? G.skip.join('、') : 'なし'}`,
     `島に 出した コース：${cs.length ? cs.join('、') : 'なし'}`,
+    // 書く 問題：とどいた 正解の 形（1字ずつ ルビが あれば まぜ書きも 正解）
+    ...(Array.isArray(qs) ? qs.filter((q) => q && q.type === 'text').map((q) => `書く ${q.id}：正解 ${JSON.stringify(q.answer)}（まぜ書き ${/\{[^|{}]\|[^{}]+\}\{/.test(JSON.stringify(q.answer)) ? 'できる' : 'できない'}）`) : []),
   ];
   const d = document.createElement('div');
   d.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9500;background:#fffdf3;border:3px solid #a58fd8;border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.7;max-width:min(92vw,640px);box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:pre-wrap';
