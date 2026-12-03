@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.43.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.43.0">
-<link rel="manifest" href="manifest.json?v=0.43.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.43.1">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.43.1">
+<link rel="manifest" href="manifest.json?v=0.43.1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -86,6 +86,9 @@
   .isle.sel .isle-img{animation:bob 2.4s ease-in-out infinite}
   .isle .rv{position:absolute;right:8px;top:6px;background:#ffb347;color:#3a3226;border-radius:999px;font-size:15px;font-weight:bold;padding:3px 10px;box-shadow:0 2px 0 #c9771f}
   .islands .rvline{font-size:16px;color:#b06b00}
+  .nw{white-space:nowrap} .islands .sub .rvline{margin-left:.8em}
+  .row.trio{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:14px}.row.trio>:first-child{justify-self:start}.row.trio>:last-child{justify-self:end}
+  @media (max-width:560px){.row.trio{grid-template-columns:1fr 1fr}.row.trio>:nth-child(2){grid-column:1/-1;grid-row:2;justify-self:center}.row.trio>:nth-child(2):empty{display:none}}
   .soon{position:absolute;left:20px;right:20px;top:86px;background:rgba(255,255,255,.92);border-radius:10px;font-size:15px;padding:4px 0}
   .info{min-width:320px;text-align:center}.info .title{font-size:26px;font-weight:bold}.info .sub{font-size:18px;color:#6b5f4f;margin-top:4px}
   .btn.arrow{min-width:80px;font-size:28px}
@@ -443,6 +446,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.43.0"></script>
+<script type="module" src="home/main.js?v=0.43.1"></script>
 </body>
 </html>
