@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.37.0</div>
+  <div id="proto">さんすう アイランド v0.38.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2201,7 +2201,7 @@ const SHAPE3={box:{name:'はこ',items:[0,1,2,3],face:'しかく'},can:{name:'�
 const shapeIcon=k=>`<span class="s3 ${k}"></span>`;
 Object.assign(SKILLS,{
   num10:{id:'math.g1.A.num10',name:'10までの かず',pad:[0,10],
-    all(){const o=[];for(let n=1;n<=10;n++)for(const e of OBJ_ITEMS)o.push({kind:'count',n,e,ans:n,key:`かず${n}${e}`,html:`${tok(e,40)} は いくつ？ ${BOX}`,read:'いくつ あるかな？',fig:itemsFig(n,e)});
+    all(){const o=[];for(let n=1;n<=10;n++)for(const e of OBJ_ITEMS)o.push({kind:'count',n,e,ans:n,key:`かず${n}${e}`,html:`${pic(TOK2PIC[e],44)} は いくつ？ ${BOX}`,read:'いくつ あるかな？',fig:picFig(n,TOK2PIC[e])});
       for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)if(a!==b)o.push({kind:'big',a,b,ans:Math.max(a,b),key:`おおきい${a}と${b}`,html:'おおきい ほうの かずは どっち？',read:`${a}と ${b}、おおきいのは どっち？`,choices:[{v:a,label:a},{v:b,label:b}],fig:`<div class="fgc">${fgRow(Array.from({length:a},()=>em('b')))}${fgRow(Array.from({length:b},()=>em('o')))}</div>`});
       for(let n=0;n<=3;n++)o.push({kind:'zero',n,ans:n,key:`さら${n}`,html:`おさらの おはじきは いくつ？ ${BOX}`,read:'おさらの おはじきは いくつ？',fig:itemsFig(n,'r')});
       for(let s0=1;s0<=6;s0++)for(let bi=1;bi<5;bi++)o.push(seqP('seq',[0,1,2,3,4].map(i=>s0+i),bi,`ならび${s0}-${bi}`));
@@ -2319,11 +2319,11 @@ Object.assign(SKILLS,{
     hint(p,st){return st===1?'みじかい はりで なんじ、ながい はりで なんぷん を よもう。':st===2?'ながい はりの めもりを、12から 5、10、15…と かぞえよう。':`こたえは ${tStr(p.h,p.m)}。`;},reveal(p){return '';}},
   count:{id:'math.g1.D.count',name:'かずしらべ',pad:[0,10],
     all(){const o=[];for(let t=0;t<40;t++){const ks=shuf(FRUIT).slice(0,3),ns=ks.map(()=>rnd(1,7));if(new Set(ns).size<3)continue;const items=shuf(ks.flatMap((k,i)=>Array.from({length:ns[i]},()=>k)));
-        const fig=`<div class="scat">${items.map(e=>em(e)).join('')}</div>`,i=rnd(0,2),mx=ns.indexOf(Math.max(...ns));
-        o.push({kind:'n',ks,ns,ans:ns[i],key:`${ks[i]}${ns.join('')}`,html:`${tok(ks[i],40)} は いくつ？ ${BOX}`,read:'いくつ あるかな？',fig});
-        o.push({kind:'most',ks,ns,ans:mx,key:`おおい${ks.join('')}${ns.join('')}`,html:'いちばん おおいのは どれ？',read:'いちばん おおいのは どれ？',fig,choices:ks.map((k,j)=>({v:j,label:tok(k,44)}))});
-        const [x,y]=[0,1].map(j=>j),d=Math.abs(ns[0]-ns[1]);if(d)o.push({kind:'diff',ks,ns,ans:d,key:`ちがい${ks.join('')}${ns.join('')}`,html:`${tok(ks[0],36)} と ${tok(ks[1],36)} の ちがいは？ ${BOX}`,read:'ちがいは いくつ？',fig});}return o;},
-    hint(p,st){const g=`<div class="graph">${p.ks.map((k,i)=>`<div class="gcol"><b>${tok(k,24)}</b>${Array.from({length:p.ns[i]},()=>em(k)).join('')}</div>`).join('')}</div>`;
+        const fig=`<div class="scat">${items.map(e=>`<span class="em">${pic(FR2PIC[e],40)}</span>`).join('')}</div>`,i=rnd(0,2),mx=ns.indexOf(Math.max(...ns));
+        o.push({kind:'n',ks,ns,ans:ns[i],key:`${ks[i]}${ns.join('')}`,html:`${pic(FR2PIC[ks[i]],44)} は いくつ？ ${BOX}`,read:'いくつ あるかな？',fig});
+        o.push({kind:'most',ks,ns,ans:mx,key:`おおい${ks.join('')}${ns.join('')}`,html:'いちばん おおいのは どれ？',read:'いちばん おおいのは どれ？',fig,choices:ks.map((k,j)=>({v:j,label:pic(FR2PIC[k],48)}))});
+        const [x,y]=[0,1].map(j=>j),d=Math.abs(ns[0]-ns[1]);if(d)o.push({kind:'diff',ks,ns,ans:d,key:`ちがい${ks.join('')}${ns.join('')}`,html:`${pic(FR2PIC[ks[0]],40)} と ${pic(FR2PIC[ks[1]],40)} の ちがいは？ ${BOX}`,read:'ちがいは いくつ？',fig});}return o;},
+    hint(p,st){const g=`<div class="graph">${p.ks.map((k,i)=>`<div class="gcol"><b>${pic(FR2PIC[k],28)}</b>${Array.from({length:p.ns[i]},()=>`<span class="em">${pic(FR2PIC[k],30)}</span>`).join('')}</div>`).join('')}</div>`;
       if(st>=2){$('#hintFrame').innerHTML=g;return 'おなじ なかまを たてに ならべると、くらべやすいね。';}return 'しるしを つけながら、なかまごとに かぞえよう。';},reveal(p){return '';}},
   shape:{id:'math.g1.B.shape',name:'かたちあそび',pad:[0,0],
     all(){const o=[];const K=Object.keys(SHAPE3);for(const k of K)for(const e of SHAPE3[k].items){
@@ -2367,11 +2367,11 @@ Object.assign(SKILLS,{
         const G=[[`あかい はなが ${cn(a,'hon')}、きいろい はなが ${cn(b,'hon')} あります。\nあわせて なんぼん ありますか。`,'r','y','あか','きいろ'],
           [`いちごが さらに ${a}こ、べつの さらに ${b}こ あります。\nぜんぶで なんこ ありますか。`,'r','r','',''],
           [`おとこの こが ${cn(a,'nin')}、おんなの こが ${cn(b,'nin')} います。\nあわせて なんにん いますか。`,'b','k','','']][(a+b)%3];
-        o.push({kind:'gp',a,b,ans:a+b,key:`あわせ${a}+${b}`,html:G[0].replace('\n','<br>'),read:G[0].replace('\n',''),fig:`<div class="fgc row">${tokRow(a,G[1])}<span class="op">と</span>${tokRow(b,G[2])}</div>`});
+        o.push({kind:'gp',a,b,ans:a+b,key:`あわせ${a}+${b}`,html:G[0].replace('\n','<br>'),read:G[0].replace('\n',''),fig:(a+b)%3===0?kadanScene([...Array(a).fill('tulip'),...Array(b).fill('tulipy')]):(a+b)%3===1&&a<=9&&b<=9?osaraScene(a,b,'ichigo'):`<div class="fgc row">${tokRow(a,G[1])}<span class="op">と</span>${tokRow(b,G[2])}</div>`});
         const Z=[[`いけに かえるが ${cn(a,'hiki')} います。${cn(b,'hiki')} きました。\nみんなで なんびきに なりましたか。`,'g'],
           [`ふでばこに えんぴつが ${cn(a,'hon')} あります。${cn(b,'hon')} いれました。\nぜんぶで なんぼんに なりましたか。`,'o'],
           [`ことりが ${a}わ います。${b}わ とんで きました。\nみんなで なんわに なりましたか。`,'y']][(a*b)%3];
-        o.push({kind:'zk',a,b,ans:a+b,key:`ふえる${a}+${b}`,html:Z[0].replace('\n','<br>'),read:Z[0].replace('\n',''),fig:`<div class="fgc row">${tokRow(a,Z[1])}<span class="op">←</span>${tokRow(b,Z[1])}</div>`});}return o;},
+        o.push({kind:'zk',a,b,ans:a+b,key:`ふえる${a}+${b}`,html:Z[0].replace('\n','<br>'),read:Z[0].replace('\n',''),fig:(a*b)%3===0&&a<=8&&b<=10?ikeScene(a,b,'kaeru'):(a*b)%3===1?`<div class="fgc row">${picRow(a,'enpitsu')}<span class="op">←</span>${picRow(b,'enpitsu')}</div>`:a<=12?kiScene(a,b,'come'):''});}return o;},
     hint(p,st){if(st===1)return p.kind==='gp'?'「あわせて」「ぜんぶで」は どんな けいさんかな？':'「ふえると いくつ」は どんな けいさんかな？';
       frame(R10(i=>i<p.a?'blue':i<p.a+p.b?'yellow':'off'));return st===2?`たしざんだね。\nしきは ${p.a} ＋ ${p.b}`:`${p.a} ＋ ${p.b} ＝ ${p.ans}`;},
     reveal(p){return `${p.a} ＋ ${p.b} ＝ ${p.ans}`;}},
@@ -2379,10 +2379,10 @@ Object.assign(SKILLS,{
     all(){const o=[];for(let a=2;a<=10;a++)for(let b=1;b<a;b++){const d=a-b;
         const N=[[`ことりが ${a}わ います。${b}わ とんで いくと、\nのこりは なんわに なりますか。`,'y'],[`あめが ${a}こ あります。${b}こ たべると、\nのこりは なんこに なりますか。`,'p'],
           [`えんぴつが ${cn(a,'hon')} あります。${cn(b,'hon')} あげました。\nのこりは なんぼんに なりましたか。`,'o']][(a+b)%3];
-        o.push({kind:'nk',a,b,ans:d,key:`のこり${a}-${b}`,html:N[0].replace('\n','<br>'),read:N[0].replace('\n',''),fig:tokRow(a,N[1],b)});
+        o.push({kind:'nk',a,b,ans:d,key:`のこり${a}-${b}`,html:N[0].replace('\n','<br>'),read:N[0].replace('\n',''),fig:(a+b)%3===0?kiScene(a,b,'go'):(a+b)%3===2?picRow(a,'enpitsu',b):tokRow(a,N[1],b)});
         const H=[[`はなが ${cn(a,'hon')} あります。あかい はなは ${cn(b,'hon')}です。\nきいろい はなは なんぼん ありますか。`,'r','y'],[`こっぷが ${a}こ あります。あかい こっぷは ${b}こです。\nあおい こっぷは なんこ ありますか。`,'r','b'],
           [`おはじきが ${a}こ あります。みどりの おはじきは ${b}こです。\nむらさきの おはじきは なんこ ありますか。`,'g','p']][(a*b)%3];
-        o.push({kind:'hk',a,b,ans:d,key:`ほか${a}-${b}`,html:H[0].replace('\n','<br>'),read:H[0].replace('\n',''),fig:`<div class="fg" style="max-width:330px">${Array.from({length:a},(_,i)=>`<span class="em">${tok(i<b?H[1]:H[2],32)}</span>`).join('')}</div>`});
+        o.push({kind:'hk',a,b,ans:d,key:`ほか${a}-${b}`,html:H[0].replace('\n','<br>'),read:H[0].replace('\n',''),fig:(a*b)%3===0?kadanScene([...Array(b).fill('tulip'),...Array(a-b).fill('tulipy')]):`<div class="fg" style="max-width:330px">${Array.from({length:a},(_,i)=>`<span class="em">${tok(i<b?H[1]:H[2],32)}</span>`).join('')}</div>`});
         const S=[[`きいろの おりがみが ${a}まい、みどりの おりがみが ${b}まい あります。\nきいろは、みどりより なんまい おおいでしょうか。`,'y','g','きいろ','みどり'],
           [`いぬが ${cn(a,'hiki')}、ねこが ${cn(b,'hiki')} います。\nいぬと ねこの かずの ちがいは なんびきですか。`,'o','p','いぬ','ねこ'],
           [`あかい ふうせんが ${a}こ、あおい ふうせんが ${b}こ あります。\nちがいは なんこですか。`,'r','b','あか','あお']][(a+2*b)%3];
@@ -3825,11 +3825,13 @@ Object.assign(SKILLS,S2);
  [4,'math.g4.B.u14','lsq4','組み合わせた 形の 面積の 式'],[5,'math.g5.B.u2','make5','合同な 三角形の かき方'],[5,'math.g5.B.u9','ang5','三角形の 角の 式'],[5,'math.g5.B.u16','vol5','組み合わせた 立体の 体積の 式'],
  [5,'math.g5.C.u10','spd5','どちらが 速い'],[6,'math.g6.A.hi','ratio6','等しい 比を ぜんぶ'],[6,'math.g6.B.u12','zoom6','拡大図・縮図の 辺'],[6,'math.g6.C.u13','pv6','比例・反比例の なかま分け']].forEach(([g,wid,t,nm])=>{const k='qp_'+t;qkSkill(k,wid,nm,i=>moreGen2(g,t,i),30);qkAdd(wid,nm,k);});
 /* 写真の 立体（v0.33.0。いちばん あとに たす） */
-[[1,'math.g1.B.shape','kata1','かたちの なかま（しゃしん）',6],[2,'math.g2.B.u21','hako2','はこの 形（しゃしん）',10],[4,'math.g4.B.u18','rittai4','直方体と 立方体（しゃしん）',8],[5,'math.g5.B.u19','rittai5','角柱と 円柱（しゃしん）',19]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen(g,t,i),n);qkAdd(wid,nm,k);});
+[[1,'math.g1.B.shape','kata1','かたちの なかま（しゃしん）',6],[2,'math.g2.B.u21','hako2','はこの 形（しゃしん）',14],[4,'math.g4.B.u18','rittai4','直方体と 立方体（しゃしん）',8],[5,'math.g5.B.u19','rittai5','角柱と 円柱（しゃしん）',19]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen(g,t,i),n);qkAdd(wid,nm,k);});
 /* 写真の 広さ・体積・およその 形（v0.35.0。いちばん あとに たす） */
 [[4,'math.g4.B.u14','area4','広さの たんい（しゃしん）',9],[5,'math.g5.B.u16','vol5','体積の 見当（しゃしん）',9],[6,'math.g6.B.u10','gai6','およその 形（しゃしん）',10]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen3(g,t,i),n);qkAdd(wid,nm,k);});
 /* 思考・判断・表現（2）：のこりの 単元（v0.37.0。いちばん あとに たす） */
 [[1,'math.g1.A.num10','num10','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.order','order','なんにん いるかな',10],[1,'math.g1.A.num20','num20','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.addcarry','addc','しきと けいさんの しかた',10],[1,'math.g1.A.subborrow','subb','しきと けいさんの しかた',10],[1,'math.g1.C.clock','clock1','はやい じこく・おそい じこく',8],[1,'math.g1.C.clock2','clock2','ちかい じこくは どちら',8],[2,'math.g2.A.num1000','n1000','□に 入る 数字',8],[2,'math.g2.A.add3d','add3d','お話と しき・答えの 大きさ',10],[2,'math.g2.A.kuku2','kuku2','お話と かけ算の しき',10],[2,'math.g2.A.num10000','n10000','□に 入る 数字',8],[3,'math.g3.A.big','big3','□に 入る 数字',8],[3,'math.g3.A.dec','dec3','□に 入る 数字',8],[3,'math.g3.A.mul2','mul2','答えの 見当',10],[3,'math.g3.A.frac','frac3','□に 入る 数',8],[4,'math.g4.A.dec','dec4','□に 入る 数字',8],[4,'math.g4.A.decmd','decmd4','お話と 式（×か ÷か）',10],[4,'math.g4.A.frac','frac4','□に 入る 数',6],[5,'math.g5.A.seisu','seisu5','□に 入る 数字',8],[5,'math.g5.A.frac','frac5','お話と 式',10],[5,'math.g5.A.fdec','fdec5','□に 入る 数',6],[6,'math.g6.A.fint','fint6','お話と 式',10],[6,'math.g6.A.mixcalc','mix6','分数と 小数の そろえ方',10]].forEach(([g,wid,t,nm,n])=>{const k='qx_'+t;qkSkill(k,wid,nm,i=>thinkX(g,t,i),n);qkAdd(wid,nm,k);});
+/* 画像依頼セット04の 道具（v0.38.0。いちばん あとに たす） */
+[[2,'math.g2.C.u18','len1m','1mの ものさしで はかる（しゃしん）',9],[3,'math.g3.C.u6','maki3','まきじゃくの めもり（しゃしん）',10],[4,'math.g4.B.u4','jougi4','三角じょうぎの 角（しゃしん）',9]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen4(g,t,i),n);qkAdd(wid,nm,k);});
 
 
 WORLDS[2]={keisan:[
@@ -4803,9 +4805,9 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
    かぎが 8字を こえる ときは、かぎから 作る 4字の しるし（FNV-1a）。 */
 const NO_TABLE={
   1:'compose,add,sub,addcarry,subborrow,num10,order,num20,add3,num100,calc100,length,volume,area,clock,clock2,count,shape,make,wadd,wsub,story,count2,qo_n100,qs_ten1,qs_sub1,qs_story1,qf_pen1,qp_tbl1,qp_need1,qi_kata1,qx_num10,qx_order,qx_num20,qx_addc,qx_subb,qx_clock1,qx_clock2',
-  2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21,qi_hako2,qx_n1000,qx_add3d,qx_kuku2,qx_n10000',
-  3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18,qx_big3,qx_dec3,qx_mul2,qx_frac3',
-  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4,qi_area4,qx_dec4,qx_decmd4,qx_frac4',
+  2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21,qi_hako2,qx_n1000,qx_add3d,qx_kuku2,qx_n10000,qi_len1m',
+  3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18,qx_big3,qx_dec3,qx_mul2,qx_frac3,qi_maki3',
+  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4,qi_area4,qx_dec4,qx_decmd4,qx_frac4,qi_jougi4',
   5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20,qi_rittai5,qi_vol5,qx_seisu5,qx_frac5,qx_fdec5',
   6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14,qi_gai6,qx_fint6,qx_mix6',
   K:'k1m_add1,k1m_add2,k1m_add3,k1m_add4,k1m_sub1,k1m_sub2,k1m_sub3,k1m_sub4,k1m_mul1,k1m_mul2,k1m_mul3,k1m_div1,k1m_div2,k1m_div3,k1m_div4,k1m_div5,k1m_div6'};
@@ -4816,7 +4818,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.37.0';
+const ISLAND_VERSION='0.38.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -5008,6 +5010,8 @@ const solidImg=s=>({img:PIMG(s.f),alt:'かたちの しゃしん'});
 function imgGen(g,type,i){const r=QR(i*7919+type.length*131+g);
   if(type==='kata1'){const L=SOLID.filter(s=>s.k1),s=L[i%L.length],o=['はこの かたち','つつの かたち','ボールの かたち'],a=`${s.k1}の かたち`;
     return qChoiceM(g,`im.kata1.${s.f}`,'この ものは、どの かたちの なかまですか。',solidImg(s),o,o.indexOf(a),['たいらな ところや、ころがるか どうかを 見よう。','はこの かたちは たいらな めんだけ。つつの かたちは まるい めんと まがった めん。ボールの かたちは どこから 見ても まるい。'],`${a}の なかま。`);}
+  if(type==='hako2'&&i%7===6){const H=[['ひごは ぜんぶで なん本 つかいましたか。',12,'へんの 数と 同じ。直方体の へんは 12本。'],['ねんど玉は なんこ つかいましたか。',8,'ちょう点の 数と 同じ。直方体の ちょう点は 8こ。'],['同じ 長さの ひごは、なん本ずつ ありますか。',4,'長さが ちがう ひごが 3しゅるい、4本ずつ。']][Math.floor(i/7)%3],o=qshuf(r,[H[1],...[3,4,6,8,12].filter(x=>x!==H[1]).slice(0,3)]).map(String);
+    return qChoiceM(g,`im.hako2.higo.${H[1]}`,`ひごと ねんど玉で はこの 形を 作りました。${H[0]}`,{img:PIMG4('d04_higo_box'),alt:'ひごと ねんど玉の はこ'},o,o.indexOf(String(H[1])),['ひごは へん、ねんど玉は ちょう点。','見えない うらがわも 数えよう。'],H[2]);}
   if(type==='hako2'){const L=SOLID.slice(0,2),s=L[i%2],q=['face','fn','en','vn','v3'][Math.floor(i/2)%5];
     if(q==='face'){const o=['長方形','正方形','三角形'],a=s.k4==='立方体'?'正方形':'長方形';return qChoiceM(g,`im.hako2.${s.f}.f`,'この はこの 面は、どんな 形ですか。',solidImg(s),o,o.indexOf(a),['面を 1つずつ 見よう。','4つの かどが みんな 直角。へんの 長さが みんな 同じなら 正方形。'],`この はこの 面は ${a}。`);}
     const Q={fn:['面は いくつ ありますか。',6,'はこの 面は 6つ。'],en:['へんは なん本 ありますか。',12,'へんは 12本。'],vn:['ちょう点は いくつ ありますか。',8,'ちょう点は 8つ。'],v3:['1つの ちょう点に あつまる へんは なん本ですか。',3,'1つの ちょう点には へんが 3本 あつまる。']}[q];
@@ -5077,6 +5081,58 @@ function thinkX(g,type,i){const r=QR(i*7907+type.length*977+g*31),R=(a,b)=>qri(r
     return natC(`qx.fint6.${mul?'m':'d'}.${a}.${d}.${n}`,mul?`1mの 重さが ${A}kgの ぼうが あります。この ぼう ${n}mの 重さは なんkgですか。式は どれ？`:`${A}Lの ジュースを ${n}人で 同じように 分けます。1人分は なんLですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[mul?'1mの 重さの いくつ分かな？':'同じように 分ける ときの 計算は？',mul?'1つ分 × いくつ分。':'全部の りょう ÷ 人数。'],mul?`1mの ${n}つ分なので かけ算。`:'同じように 分けるので わり算。');}
   if(type==='mix6'){const d=SH([3,6,7,9,2,4,5,8])[0],a=R(1,d-1),dec=SH([0.5,0.2,0.4,0.25,0.75])[0];if(gcdQ(a,d)>1)return null;const fin=[2,4,5,8].includes(d),o=['分数に そろえる','小数に そろえる','どちらでも できる'];
     return natC(`qx.mix6.${a}.${d}.${dec}`,`${frH(a,d)} ＋ ${dec} を 計算します。正しく 計算できる そろえ方は どれですか。`,o,fin?2:0,['分数を 小数に なおすと、わり切れるかな？',`${a} ÷ ${d} を 計算して みよう。`],fin?`${a}/${d}は ${a/d}と 小数で あらわせるので、どちらでも できる。`:`${a}/${d}は 小数で ぴったり あらわせない（わり切れない）ので、分数に そろえる。`);}
+  return null;}
+/* ===== 画像依頼セット04（v0.38.0）：1年の 絵・場面、ものさし・まきじゃく・三角じょうぎ・ひご ===== */
+const PIMG4=n=>`img/s04/s04_${n}.webp`;
+const PICS={ringo:'k01_ringo',mikan:'k02_mikan',ichigo:'k03_ichigo',banana:'k04_banana',enpitsu:'k05_enpitsu',tulip:'k06_tulip',tulipy:'k06_tulip_y',chou:'k07_chou',kotori:'k08_kotori',sakana:'k09_sakana',kaeru:'k10_kaeru',ball:'k11_ball',kuruma:'k12_kuruma'};
+const pic=(k,sz=40)=>`<svg class="pic" xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" viewBox="0 0 256 256" style="vertical-align:middle"><image href="${PIMG4(PICS[k])}" width="256" height="256"/></svg>`;
+const picIn=(k,x,y,sz,extra)=>`<image href="${PIMG4(PICS[k])}" x="${x}" y="${y}" width="${sz}" height="${sz}"${extra||''}/>`;
+const TOK2PIC={b:'kotori',r:'ringo',y:'banana',g:'kaeru'},FR2PIC={r:'ringo',b:'kotori',y:'banana',g:'kaeru',p:'ichigo'};
+function picFig(n,k,sz=44){const r=[];for(let i=0;i<n;i+=5)r.push(fgRow(Array.from({length:Math.min(5,n-i)},()=>`<span class="em">${pic(k,sz)}</span>`)));return `<div class="fgc">${r.join('')||'<div class="fg plate">（からっぽ）</div>'}</div>`;}
+function picRow(n,k,xn,sz=58){return `<div class="fg" style="max-width:340px">${Array.from({length:n},(_,i)=>`<span class="em${xn&&i>=n-xn?' xx':''}">${pic(k,sz)}</span>`).join('')}</div>`;}
+const SC=(vw,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} 600" width="${Math.round(340*vw/900)}" style="max-width:100%">${body}</svg>`;
+const ARW=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#d2402a" stroke-width="10" stroke-linecap="round"/><polygon points="${x2},${y-22} ${x2+(x2>x1?30:-30)},${y} ${x2},${y+22}" fill="#d2402a"/>`;
+/* 花だん：ks は チューリップの ならび（tulip=あか、tulipy=きいろ） */
+function kadanScene(ks){const n=ks.length,rows=n>5?[ks.slice(0,Math.ceil(n/2)),ks.slice(Math.ceil(n/2))]:[ks],sz=105;let b=`<image href="${PIMG4('b03_kadan')}" width="900" height="600"/>`;
+  rows.forEach((r,ri)=>{const y=rows.length>1?(ri?248:128):185,x0=130,x1=770;r.forEach((k,i)=>{const x=r.length>1?x0+(x1-x0)*i/(r.length-1):450;b+=picIn(k,x-sz/2,y,sz);});});return SC(900,b);}
+/* おさら：左に a、右に b */
+function osaraScene(a,b,k){const P=[[0,0],[-80,-70],[80,70],[80,-70],[-80,70],[0,-90],[0,90],[-95,0],[95,0]],sz=118;let s=`<image href="${PIMG4('b04_osara')}" width="900" height="600"/>`;
+  [[225,a],[675,b]].forEach(([cx,n])=>{for(let i=0;i<n;i++)s+=picIn(k,cx+P[i][0]-sz/2,300+P[i][1]-sz/2,sz);});return SC(900,s);}
+/* いけ：いけに a ひき、みぎから b ひき くる */
+function ikeScene(a,b,k){const sz=112;let s=`<rect x="900" y="0" width="300" height="600" fill="#bfe59a"/><image href="${PIMG4('b01_ike')}" width="900" height="600"/>`;
+  for(let i=0;i<a;i++){const c=i%4,r=Math.floor(i/4);s+=picIn(k,170+c*150-sz/2,170+r*135-sz/2,sz);}
+  for(let i=0;i<b;i++){const c=i%2,r=Math.floor(i/2),z=b>4?96:sz;s+=picIn(k,990+c*112-z/2,90+r*120-z/2,z);}
+  return SC(1200,s+ARW(910,790,560));}
+/* 木：a わ とまって いる。come＝b わ くる、go＝そのうち b わ とんで いく */
+const KI_SLOT=[[130,214],[560,188],[130,352],[500,330],[210,222],[650,186],[220,370],[600,312],[290,234],[735,175],[310,372],[700,306]];
+function kiScene(a,b,mode){const sz=108,stay=mode==='go'?a-b:a;let s=`<rect x="900" y="0" width="300" height="600" fill="#eef7ff"/><image href="${PIMG4('b02_ki')}" width="900" height="600"/>`;
+  for(let i=0;i<stay;i++){const [x,y]=KI_SLOT[i];s+=picIn('kotori',x-sz/2,y-sz+8,sz);}
+  for(let i=0;i<b;i++){const c=i%2,r=Math.floor(i/2);s+=picIn('kotori',985+c*120-sz/2,90+r*100-sz/2,sz);}
+  return SC(1200,s+(mode==='go'?ARW(870,1120,575):ARW(1120,900,575)));}
+/* 1mの ものさし：x=21+9.81*cm */
+function photoM1(L,w=600){const X=c=>21+9.81*c;let t='';for(let c=0;c<=100;c++){const h=c%10===0?20:c%5===0?13:7;t+=`<line x1="${X(c).toFixed(1)}" y1="494" x2="${X(c).toFixed(1)}" y2="${494+h}" stroke="#3a2a1a" stroke-width="${c%10===0?2.2:1.2}"/>`;if(c%10===0&&c>0&&c<100)t+=`<text x="${X(c).toFixed(1)}" y="529" font-size="25" text-anchor="middle" fill="#3a2a1a" font-weight="bold">${c}</text>`;}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 450 1024 160" width="${w}" style="max-width:100%" font-family="sans-serif" class="g19fig"><image href="${PIMG4('d02_1m_monosashi')}" width="1024" height="1024"/>${t}<rect x="${X(0)}" y="552" width="${(9.81*L).toFixed(1)}" height="18" fill="#e8402a" opacity=".9"/><text x="${X(0)}" y="600" font-size="22" fill="#c00010" font-weight="bold">テープ</text></svg>`;}
+/* まきじゃく：テープの 270〜930 に s〜s+30cm を うつす。↓が さす ところを よむ */
+function photoMaki(s0,t,w=560){const k=21,X=c=>292+(c-s0)*k;let tk='';for(let c=s0;c<=s0+30;c++){const h=c%10===0?22:c%5===0?14:8;tk+=`<line x1="${X(c)}" y1="496" x2="${X(c)}" y2="${496+h}" stroke="#222" stroke-width="${c%10===0?2.4:1.3}"/>`;
+    if(c%10===0){const m=Math.floor(c/100),cm=c%100,lab=cm===0?`${m}m`:String(c);tk+=`<text x="${X(c)}" y="531" font-size="${cm===0?22:18}" text-anchor="middle" fill="${cm===0?'#c00010':'#222'}" font-weight="bold">${lab}</text>`;}}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 400 780 170" width="${w}" style="max-width:100%" font-family="sans-serif" class="g19fig"><image href="${PIMG4('d01_makijaku')}" width="1024" height="1024"/>${tk}<polygon points="${X(t)-14},440 ${X(t)+14},440 ${X(t)},488" fill="#e8001c"/></svg>`;}
+const mcm=c=>Math.floor(c/100)?`${Math.floor(c/100)}m${c%100?c%100+'cm':''}`:`${c}cm`;
+/* 三角じょうぎ（よこに 1.21ばい して 正しい 形に もどす） */
+const JG=[['あ',52,309,45,'l'],['い',48,933,90,'l'],['う',663,933,45,'l'],['え',779,193,30,'r'],['お',778,939,90,'r'],['か',1214,935,60,'r']];
+function photoJougi(lab,w=420){const cen={l:[254,725],r:[924,689]};let t='';for(const [n,x,y,_,s] of JG){if(lab&&!lab.includes(n))continue;const [cx,cy]=cen[s],dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy),px=x+dx/d*95,py=y+dy/d*95;
+    t+=`<circle cx="${px}" cy="${py}" r="34" fill="#fff" stroke="#e8001c" stroke-width="4"/><text x="${px}" y="${py+15}" font-size="42" text-anchor="middle" fill="#c00010" font-weight="bold">${n}</text>`;}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 150 1260 830" width="${w}" style="max-width:100%" font-family="sans-serif" class="g19fig"><g transform="scale(1.21 1)"><image href="${PIMG4('d03_sankakujougi')}" width="1024" height="1024"/></g>${t}</svg>`;}
+function imgGen4(g,type,i){const r=QR(i*6151+type.length*313+g*7),R=(a,b)=>qri(r,a,b),SH=a=>qshuf(r,a);
+  if(type==='len1m'){const L=R(12,95),v=i%3;
+    if(v===0){const o=SH([L,100-L,L+10].filter((x,j,a)=>x>0&&a.indexOf(x)===j)).map(x=>x+'cm');return qChoiceM(g,`im4.len1m.a.${L}`,'赤い テープの 長さは なんcmですか。（1mの ものさしで はかりました）',{html:photoM1(L)},o,o.indexOf(L+'cm'),['左の はしが 0。大きい めもりは 10cmごと。','10cmの まとまりが いくつと、あと 何cmかな？'],`${Math.floor(L/10)*10}cmと ${L%10}cmで ${L}cm。`);}
+    const tot=100+L,o=SH(v===1?[`${tot}cm`,`${L}cm`,`${10+L}cm`]:[mcm(tot),`${L}cm`,`1m${L+10}cm`]);const ans=v===1?`${tot}cm`:mcm(tot);
+    return qChoiceM(g,`im4.len1m.${v}.${L}`,`ろうかの 長さを はかったら、1mの ものさし 1本分と、あと 赤い テープの 長さでした。ぜんぶで ${v===1?'なんcm':'なんm なんcm'}ですか。`,{html:photoM1(L)},o,o.indexOf(ans),['1mは 100cm。','1m（100cm）と、のこりの 長さを あわせよう。'],`1m＝100cm。100cmと ${L}cmで ${tot}cm（${mcm(tot)}）。`);}
+  if(type==='maki3'){const s0=10*R(3,26),t=s0+R(3,27),near=Math.floor(t/100)*100;if(t%10===0)return null;
+    const o=SH([mcm(t),mcm(t+10>s0+30?t-10:t+10),`${t%100}cm`].filter((x,j,a)=>a.indexOf(x)===j));if(o.length<3)return null;
+    return qChoiceM(g,`im4.maki3.${s0}.${t}`,'まきじゃくの ▼の めもりは どれだけの 長さですか。',{html:photoMaki(s0,t)},o,o.indexOf(mcm(t)),['数が 書いて ある めもりは 10cmごと。小さい めもりは 1cm。','めもりの 数は cmで 書いて あるよ。たとえば 250は 2m50cm。'],`▼は ${t}cm。100cm＝1mなので ${mcm(t)}。`);}
+  if(type==='jougi4'){if(i%3!==2){const J=JG[i%6],o=['30°','45°','60°','90°'];return qChoiceM(g,`im4.jougi.${J[0]}`,`三角じょうぎの ${J[0]}の 角の 大きさは 何度ですか。`,{html:photoJougi(J[0])},o,o.indexOf(J[3]+'°'),['三角じょうぎは 2しゅるい。直角の 角は 90°。',J[4]==='l'?'この 三角じょうぎは、直角でない 2つの 角が 同じ 大きさ。':'この 三角じょうぎの 直角でない 角は、30°と 60°。'],`${J[0]}の 角は ${J[3]}°。`);}
+    const A=SH(JG.filter(x=>x[4]==='l'))[0],B=SH(JG.filter(x=>x[4]==='r'))[0],sum=A[3]+B[3],o=SH([sum,sum+15,sum-15,sum+30].filter((x,j,a)=>x>0&&a.indexOf(x)===j)).slice(0,4).map(x=>x+'°');if(!o.includes(sum+'°'))return null;
+    return qChoiceM(g,`im4.jougi.s.${A[0]}${B[0]}`,`${A[0]}の 角と ${B[0]}の 角を あわせると、何度に なりますか。`,{html:photoJougi(A[0]+B[0])},o,o.indexOf(sum+'°'),['それぞれの 角が 何度かを 先に 考えよう。',`${A[0]}は ${A[3]}°、${B[0]}は ${B[3]}°。`],`${A[3]}° ＋ ${B[3]}° ＝ ${sum}°。`);}
   return null;}
 /* ===== 写真の 画像（画像依頼セット03。v0.35.0）：4年 広さ・5年 体積・6年 およその 形 ===== */
 const PIMG3=n=>`img/s03/s03_${n}.webp`;
@@ -5524,7 +5580,7 @@ function wordToQK(o,skill){const T=t=>qkT(t,GRADE);const q={id:`${skill}/${o.key
 /* ひな形の ない 問題：その コースの ほかの 問題を そのまま 紙に（かいせつは コースの きまり＋こたえ） */
 function genericPaper(p){if(!p||p.qk||!p.html)return null;const T=t=>qkT(t,GRADE);
   let h=String(p.html).replace(/\s*<span class="box"><\/span>\s*$/,'').replace(/<br\s*\/?>/g,' ');const rich=/class="fr|<svg/.test(h);
-  if(/<(?!\/?(ruby|rt|span|svg|rect|circle|polygon|path|line|text|g|b)\b)/.test(h))return null;
+  if(/<(?!\/?(ruby|rt|span|svg|rect|circle|polygon|path|line|text|g|b|image)\b)/.test(h))return null;
   let rv='';try{rv=String(SKILLS[p.skill].reveal(p)||'');}catch(e){}const ans=String(p.ans);
   const q={id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:''};
   if(rich)q.media={html:`<div class="rq-ex">${kidHTML(h,GRADE)}</div>`};else q.prompt=T(h.replace(/<span class="box"><\/span>/g,'□').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim());
