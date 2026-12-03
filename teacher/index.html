@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ハテナリア 先生用コード</title>
+<style>
+  :root{--ink:#3a3226;--sub:#6f6453;--bg:#fdf7ea;--card:#fffdf7;--line:#eadfc8;--go:#7cc68a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;line-height:1.8;
+    word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+  h1,h2,p,li{text-wrap:pretty} h1,h2{text-wrap:balance}
+  header{background:linear-gradient(#4f8db3,#3f7aa0);color:#fff;text-align:center;padding:36px 20px 30px}
+  header h1{margin:0;font-size:clamp(24px,5vw,34px);letter-spacing:.05em}
+  header p{margin:8px auto 0;max-width:640px}
+  main{max-width:760px;margin:0 auto;padding:20px 18px 60px}
+  section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0}
+  h2{margin:0 0 10px;font-size:21px}
+  .ver{font-size:28px;font-weight:bold}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+  .btn{display:inline-block;border:none;cursor:pointer;font:inherit;padding:12px 24px;border-radius:14px;background:var(--go);color:#173a1e;font-weight:bold;
+    text-decoration:none;font-size:18px;box-shadow:0 4px 0 #4f9c5c;white-space:nowrap}
+  .btn.sub{background:#e7dfcf;color:var(--ink);box-shadow:0 4px 0 #c9bda6}
+  .msg{min-height:1.6em;font-weight:bold;color:#2f7a3b}
+  ol,ul{padding-left:1.4em;margin:6px 0} li{margin:4px 0}
+  .small{font-size:14px;color:var(--sub)}
+  .warn{background:#fdecea;border-color:#f2c4bd}
+  footer{text-align:center;font-size:13px;color:var(--sub);padding:0 18px 40px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧑‍🏫 ハテナリア 先生用コード</h1>
+  <p>クラスで ハテナリアを 使う ための、先生の スプレッドシートに 入れる プログラム（Google Apps Script）です。</p>
+</header>
+<main>
+
+<section>
+  <h2>いまの 版</h2>
+  <p class="ver" id="ver">（読みこみ中…）</p>
+  <div class="row">
+    <button class="btn" id="copy" type="button">📋 コードを ぜんぶ コピー</button>
+    <a class="btn sub" href="hatenaria-teacher-code.txt" download="hatenaria-teacher-code.txt">⬇ ファイルで ダウンロード</a>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p class="small">コピーが うまく いかない ときは、ダウンロードした ファイルを メモ帳などで 開いて、全部 えらんで コピーして ください。</p>
+</section>
+
+<section>
+  <h2>はじめて 使う とき</h2>
+  <ol>
+    <li>Google ドライブで 新しい スプレッドシートを 作ります（名前は「ハテナリア 〇年〇組」など）。</li>
+    <li>メニュー［拡張機能］ → ［Apps Script］を 開き、最初から 書いてある 文を 全部 消して、<b>コピーした コードを はりつけて 保存</b>します。</li>
+    <li>スプレッドシートを 開き直すと、メニューに［ハテナリア］が 出ます。［ハテナリア］ → ［はじめの せってい］ の 手順どおりに 進めます。</li>
+  </ol>
+  <p>くわしい 手順は、配られた「はじめての 手順書」を 見て ください。</p>
+</section>
+
+<section class="warn">
+  <h2>新しい 版に する とき</h2>
+  <ol>
+    <li>Apps Script の コードを 全部 消して、新しい コードを はりつけて 保存します。</li>
+    <li>［デプロイ］ → ［デプロイを 管理］ → えんぴつ → バージョン「新バージョン」→［デプロイ］。</li>
+  </ol>
+  <p><b>［新しい デプロイ］は 作りません。</b>作ると URL が かわり、子どもの 端末から 記録が 届かなく なります。</p>
+  <p class="small">クラスの 記録・名簿・設定は スプレッドシートに 残るので、コードを 入れかえても 消えません。</p>
+</section>
+
+</main>
+<footer>ハテナリア ／ <a href="../">子どもの ページ（hatenaria.github.io）</a></footer>
+<script>
+  const msg = document.getElementById('msg');
+  let code = null;
+  fetch('hatenaria-teacher-code.txt', { cache: 'no-cache' }).then((r) => r.text()).then((t) => {
+    code = t;
+    const m = t.match(/版\s*([0-9]+\.[0-9]+\.[0-9]+)（([0-9-]+)/);
+    document.getElementById('ver').innerHTML = m ? `版 ${m[1]} <span style="white-space:nowrap">（${m[2]}）</span>` : '版 ？';
+  }).catch(() => { document.getElementById('ver').textContent = '読みこめませんでした。ページを 開き直して ください。'; });
+  document.getElementById('copy').addEventListener('click', async () => {
+    if (!code) { msg.textContent = 'まだ 読みこみ中です。少し 待って ください。'; return; }
+    try { await navigator.clipboard.writeText(code); msg.textContent = '✅ コピーしました。Apps Script に はりつけて ください。'; }
+    catch { msg.textContent = 'コピーが できませんでした。ダウンロードを 使って ください。'; }
+  });
+</script>
+</body>
+</html>
