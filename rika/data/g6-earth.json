@@ -698,6 +698,294 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り6-357"
+  },
+  {
+   "kind": "group",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "図のア⁠〜⁠エの​発電を、燃料を​燃やす​ものと​燃やさない​ものに​分けよう。",
+   "hints": [
+    "えんとつから、けむりが​出て​いるのは​どれかな。"
+   ],
+   "explain": "アの​火力発電は、石油や​石炭などの​燃料を​燃やします。イの​太陽光、ウの​風力、エの​水力は、自然の​はたらきを​利用して、燃料を​燃やさずに​発電します。",
+   "groups": [
+    "燃料を​燃やす",
+    "燃料を​燃やさない"
+   ],
+   "items": [
+    {
+     "label": "ア",
+     "group": 0
+    },
+    {
+     "label": "イ",
+     "group": 1
+    },
+    {
+     "label": "ウ",
+     "group": 1
+    },
+    {
+     "label": "エ",
+     "group": 1
+    }
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_power_kinds.webp",
+     "alt": "いろいろな​発電"
+    }
+   ],
+   "id": "rika.g6.earth.q27",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "kan": "chi",
+   "no": "り6-375"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "図のア⁠〜⁠エの​うち、発電する​ときに​二酸化炭素を​多く​出すのは​どれですか。",
+   "hints": [],
+   "explain": "アの​火力発電は、燃料を​燃やすので、二酸化炭素を​多く​出します。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_power_kinds.webp",
+     "alt": "いろいろな​発電"
+    }
+   ],
+   "id": "rika.g6.earth.q28",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "kan": "chi",
+   "no": "り6-376"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "図のウの​発電に​ついて、こまる​ことと​して​正しいのは​どれですか。",
+   "hints": [],
+   "explain": "ウの​風力発電は、風の​力で​風車を​回すので、風が​弱い​日には​あまり​発電​できません。",
+   "options": [
+    "風が​弱いと、あまり​発電​できない",
+    "燃料を、たくさん​燃やす​必要が​ある",
+    "発電すると、二酸化炭素を​多く​出す",
+    "ダムに​水を​ためないと、発電​できない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_power_kinds.webp",
+     "alt": "いろいろな​発電"
+    }
+   ],
+   "id": "rika.g6.earth.q29",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-377"
+  },
+  {
+   "kind": "order",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "図を​もとに、家庭で​使った​水の​ゆくえを、順に​ならべよう。",
+   "hints": [
+    "使った​水は、きれいに​してから​自然に​もどされるよ。"
+   ],
+   "explain": "家庭で​使った​水は、下水管を​通って​下水しょり​場に​集められ、きれいに​されてから​川や​海に​もどされます。",
+   "items": [
+    "家庭の​台所や​ふろ",
+    "下水管",
+    "下水しょり場",
+    "川"
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_sewage.webp",
+     "alt": "家庭から​下水しょり​場を​通って​川へ​流れる水"
+    }
+   ],
+   "id": "rika.g6.earth.q30",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "kan": "chi",
+   "no": "り6-378"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "図のイの​下水しょり​場が​なかったら、どう​なると​考えられますか。",
+   "hints": [],
+   "explain": "下水しょり​場は、よごれた​水を​きれいに​してから​川に​もどして​います。なかったら、よごれた​水が​その​まま川に​流れ、生き物が​すみにくく​なると​考えられます。",
+   "options": [
+    "よごれた​水が​川に​流れ、生き物が​すみにくく​なる",
+    "川の​水が、今よりも​ずっと​きれいに​なる",
+    "家庭で、水道の​水が​使えなく​なる",
+    "川の​近くでは、雨が​ふらなく​なる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_sewage.webp",
+     "alt": "家庭から​下水しょり​場を​通って​川へ​流れる水"
+    }
+   ],
+   "id": "rika.g6.earth.q31",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-379"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "図のエの​ように​木を​植える​ことは、空気に​とって​どんな​役に​立ちますか。",
+   "hints": [],
+   "explain": "植物は、日光が​当たると​二酸化炭素を​とり入れて​酸素を​出します。木を​植える​ことは、空気中の​二酸化炭素を​へらす​ことに​つながります。",
+   "options": [
+    "植物が​二酸化炭素を​とり入れ、酸素を​出す",
+    "植物が​酸素を​とり入れ、二酸化炭素を​出すだけ",
+    "空気中の​水じょう気が、なくなる",
+    "空気中の​ちっ素が、ふえる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_eco_bag.webp",
+     "alt": "くらしの​中の​くふう"
+    }
+   ],
+   "id": "rika.g6.earth.q32",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-380"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.nature",
+   "prompt": "図のウの​ように、ペットボトル・かん・びんを​分けて​出すのは​なぜですか。",
+   "hints": [],
+   "explain": "種類ごとに​分けて​出すと、リサイクルして​資源を​また​使う​ことが​できます。",
+   "options": [
+    "リサイクルして、資源を​また​使う​ため",
+    "ごみを​集める​日を、へらす​ため",
+    "すべてを、同じ​場所に​うめる​ため",
+    "まとめて​燃やして、なくして​しまう​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_eco_bag.webp",
+     "alt": "くらしの​中の​くふう"
+    }
+   ],
+   "id": "rika.g6.earth.q33",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-381"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.earth.air",
+   "prompt": "図のイの​ように、使って​いない​部屋の​電灯を​消す​ことが、かん境を​守る​ことに​つながるのは​なぜですか。",
+   "hints": [
+    "電気は、どの​ように​つくられる​ことが​多かったかな。"
+   ],
+   "explain": "電気の​多くは、燃料を​燃やす​火力発電で​つくられて​います。電気を​むだに​使わないと、燃やす​燃料が​へり、二酸化炭素を​へらす​ことに​つながります。",
+   "options": [
+    "発電に​使う​燃料が​へり、二酸化炭素を​へらせるから",
+    "部屋が​暗いと、酸素が​ふえるから",
+    "電灯から、二酸化炭素が​出て​いるから",
+    "電気を​使うと、水が​よごれるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_eco_bag.webp",
+     "alt": "くらしの​中の​くふう"
+    }
+   ],
+   "id": "rika.g6.earth.q34",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u2#air",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-382"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "図のアの​ような​プラスチックの​ふくろは、イの​ような​生き物に​どんな​えいきょうを​あたえますか。",
+   "hints": [],
+   "explain": "プラスチックは​自然の​中で​なかなか​なくなりません。ウミガメなどの​体に​からまったり、えさと​まちがえて​食べられたり​します。",
+   "options": [
+    "体に​からまったり、えさと​まちがえて​食べたり​する",
+    "すぐに​水に​とけて、生き物の​えさに​なる",
+    "生き物の​すみかに​なって、なかまが​ふえる",
+    "生き物には、何も​えいきょうは​ない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_plastic_sea.webp",
+     "alt": "海辺の​プラスチックごみと​ウミガメ"
+    }
+   ],
+   "id": "rika.g6.earth.q35",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-383"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g6.earth.water",
+   "prompt": "図の​ような​海の​プラスチックごみを​へらす​ために、わたしたちに​できる​ことは​どれですか。",
+   "hints": [],
+   "explain": "ごみを​持ち帰って​分別したり、エコバッグを​使って​ふくろを​へらしたり​する​ことが、海の​ごみを​へらす​ことに​つながります。",
+   "options": [
+    "ごみは​持ち帰り、分別して​出す",
+    "使い​終わった​ペットボトルを、川に​すてる",
+    "買い物の​たびに、新しい​ふくろを​もらう",
+    "海辺の​ごみは、その​ままに​して​おく"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_plastic_sea.webp",
+     "alt": "海辺の​プラスチックごみと​ウミガメ"
+    }
+   ],
+   "id": "rika.g6.earth.q36",
+   "level": "basic",
+   "skill": "rika.g6.B.earth.u3#water",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り6-384"
   }
  ],
  "numbers": [
@@ -886,6 +1174,66 @@
    "id": "rika.g6.earth.a5",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り6-375",
+   "id": "rika.g6.earth.q27",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-376",
+   "id": "rika.g6.earth.q28",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-377",
+   "id": "rika.g6.earth.q29",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-378",
+   "id": "rika.g6.earth.q30",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-379",
+   "id": "rika.g6.earth.q31",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-380",
+   "id": "rika.g6.earth.q32",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-381",
+   "id": "rika.g6.earth.q33",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-382",
+   "id": "rika.g6.earth.q34",
+   "world": "いきものの もり／空気を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-383",
+   "id": "rika.g6.earth.q35",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
+  },
+  {
+   "no": "り6-384",
+   "id": "rika.g6.earth.q36",
+   "world": "いきものの もり／水と生き物を守るくふう",
+   "level": "basic"
   }
  ]
 }

@@ -411,7 +411,7 @@
    "kind": "choice",
    "set": "u3",
    "tag": "rika.g4.body.joint",
-   "prompt": "図は​人の​ほねです。曲がる​ところ（関{節|せつ}）は、ア〜エの​どれですか。2つ​えらぼう。",
+   "prompt": "図は​人の​ほねです。曲がる​ところ（関{節|せつ}）は、ア⁠〜⁠エの​どれですか。2つ​えらぼう。",
    "hints": [],
    "explain": "ア（手首）とウ（ひざ）が​関{節|せつ}です。イ（上うでの​ほねの​真ん中）やエ（すねの​ほねの​真ん中）は、ほねの​1本の​中なので​曲がりません。",
    "options": [
@@ -670,6 +670,114 @@
    "skill": "rika.g4.B.body.u2#muscle",
    "kan": "chi",
    "no": "り4-340"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "図のア⁠〜⁠エは、しゃがんで​ボールを​拾う​ときに​曲がって​いる​ところです。この​ような、ほねと​ほねの​つなぎ目を​何と​いいますか。",
+   "hints": [],
+   "explain": "ひじ・ひざ・首・手首などの​ように、ほねと​ほねの​つなぎ目を​関節と​いいます。体は​関節の​ところで​曲がります。",
+   "options": [
+    "関節",
+    "きん肉",
+    "ひふ",
+    "せぼね"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_body_bend.webp",
+     "alt": "しゃがんで​ボールを​拾う​子ども"
+    }
+   ],
+   "id": "rika.g4.body.q25",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-370"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.body.joint",
+   "prompt": "図で、ひざを​表して​いるのはア⁠〜⁠エの​どれですか。",
+   "hints": [],
+   "explain": "イが​ひざです。アは​ひじ、ウは​首、エは​手首です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_body_bend.webp",
+     "alt": "しゃがんで​ボールを​拾う​子ども"
+    }
+   ],
+   "id": "rika.g4.body.q26",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u3#joint",
+   "kan": "chi",
+   "no": "り4-371"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "図のアは、ウサギの​後ろあしの、ほねと​ほねの​つなぎ目です。正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "アは​関節です。ウサギも​人と​同じ​ように、ほねと​ほねの​つなぎ目の​関節で、あしを​曲げる​ことが​できます。",
+   "options": [
+    "人と​同じ​ように、ここで​後ろあしを​曲げる​ことが​できる",
+    "ほねが​ないので、どの​向きにも​自由に​曲がる",
+    "ほねが​1本に​つながって​いて、曲がらない",
+    "ウサギにだけ​あり、人には​ない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_rabbit_bone.webp",
+     "alt": "ウサギの​体の​ほね"
+    }
+   ],
+   "id": "rika.g4.body.q27",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-372"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.body.animal",
+   "prompt": "図のイの​ほねは​何ですか。",
+   "hints": [],
+   "explain": "イは、頭から​体の​後ろまで​つながる、せ​ぼねです。ウサギにも​人と​同じ​ように、せ​ぼねが​あります。",
+   "options": [
+    "せぼね",
+    "あばらぼね",
+    "頭のほね",
+    "前あしの​ほね"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_rabbit_bone.webp",
+     "alt": "ウサギの​体の​ほね"
+    }
+   ],
+   "id": "rika.g4.body.q28",
+   "level": "basic",
+   "skill": "rika.g4.B.body.u4#animal",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-373"
   }
  ],
  "numbers": [
@@ -839,6 +947,30 @@
    "no": "り4-340",
    "id": "rika.g4.body.q24",
    "world": "いきものの もり／きん肉のはたらき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-370",
+   "id": "rika.g4.body.q25",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-371",
+   "id": "rika.g4.body.q26",
+   "world": "いきものの もり／曲がるところ（関{節|せつ}）",
+   "level": "basic"
+  },
+  {
+   "no": "り4-372",
+   "id": "rika.g4.body.q27",
+   "world": "いきものの もり／ほかの動物のからだ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-373",
+   "id": "rika.g4.body.q28",
+   "world": "いきものの もり／ほかの動物のからだ",
    "level": "basic"
   }
  ]

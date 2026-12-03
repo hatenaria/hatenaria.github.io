@@ -206,7 +206,7 @@
   {
    "skill": "rika.g3.B.insect.u1#head",
    "figure": "NEW-head",
-   "prompt": "図は、こん虫の 頭を 大きく した ものです。しょっ角は、ア〜ウの どれですか。",
+   "prompt": "図は、こん虫の 頭を 大きく した ものです。しょっ角は、ア⁠〜⁠ウの どれですか。",
    "options": [
     "ア",
     "イ",
@@ -250,7 +250,7 @@
   {
    "skill": "rika.g3.B.insect.u2#identify",
    "figure": "G3-07",
-   "prompt": "こん虫は、ア〜ウの どれですか。",
+   "prompt": "こん虫は、ア⁠〜⁠ウの どれですか。",
    "options": [
     "ア",
     "イ",
@@ -350,7 +350,7 @@
    "kind": "choice",
    "shuffle": true,
    "no": "り3-012",
-   "kan": "chi"
+   "kan": "shi"
   },
   {
    "skill": "rika.g3.B.insect.u2#identify",
@@ -940,7 +940,7 @@
    "set": "adv",
    "kind": "tf",
    "no": "り3-059",
-   "kan": "shi"
+   "kan": "chi"
   },
   {
    "skill": "rika.g3.B.insect.u3#nopupa",
@@ -963,7 +963,7 @@
    "kind": "choice",
    "shuffle": true,
    "no": "り3-060",
-   "kan": "shi"
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q31",
@@ -1458,7 +1458,7 @@
    ],
    "explain": "1しゅるい、1ぴきだけでは、ほかの チョウも 同じか わかりません。アゲハなど ほかの チョウも 調べてから まとめます。",
    "no": "り3-048",
-   "kan": "chi"
+   "kan": "shi"
   },
   {
    "id": "rika.g3.insect.q49",
@@ -1546,7 +1546,7 @@
    "explain": "よう虫は やわらかく、さわると きずつく ことが あります。のって いる 葉ごと、新しい 葉を 入れた 入れ物に うつします。",
    "shuffle": true,
    "no": "り3-052",
-   "kan": "shi"
+   "kan": "chi"
   },
   {
    "id": "rika.g3.insect.q53",
@@ -1614,7 +1614,7 @@
    "set": "u1",
    "level": "basic",
    "kind": "choice",
-   "prompt": "図は、トンボを 上から 見た ものです。むねは ア〜ウの どれですか。",
+   "prompt": "図は、トンボを 上から 見た ものです。むねは ア⁠〜⁠ウの どれですか。",
    "options": [
     "ア",
     "イ",
@@ -1641,7 +1641,7 @@
    "set": "u1",
    "level": "basic",
    "kind": "multi",
-   "prompt": "図の ア〜ウは、バッタ・チョウ・カブトムシです。3つに にて いる ことを、すべて えらぼう。",
+   "prompt": "図の ア⁠〜⁠ウは、バッタ・チョウ・カブトムシです。3つに にて いる ことを、すべて えらぼう。",
    "options": [
     "体が 頭・むね・はらの 3つに 分かれて いる",
     "あしが 6本 ある",
@@ -1675,7 +1675,7 @@
    "set": "u1",
    "level": "basic",
    "kind": "choice",
-   "prompt": "図の こん虫の 頭で、まわりの ようすを 見る ところは ア〜ウの どれですか。",
+   "prompt": "図の こん虫の 頭で、まわりの ようすを 見る ところは ア⁠〜⁠ウの どれですか。",
    "options": [
     "ア",
     "イ",

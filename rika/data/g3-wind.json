@@ -251,7 +251,7 @@
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g3.wind.rubber",
-   "prompt": "わゴムを 1本から 2本に ふやして、同じ 長さだけ のばしました。車の 進む きょりは どう なりますか。",
+   "prompt": "同じ しゅるいの わゴムを、1本から 2本 重ねた ものに かえて、同じ 長さだけ のばしました。同じ 車を 同じ 場所から 走らせると、進む きょりは どう なりますか。",
    "hints": [
     "ゴムが ふえると、もとに もどろうと する はたらきは どう なるかな。"
    ],
@@ -389,7 +389,7 @@
    "level": "basic",
    "skill": "rika.g3.A.wind.u3#method",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-188"
   },
   {
@@ -695,7 +695,7 @@
    "level": "basic",
    "skill": "rika.g3.A.wind.u3#method",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-377"
   },
   {

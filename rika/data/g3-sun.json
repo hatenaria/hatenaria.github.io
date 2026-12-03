@@ -382,7 +382,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-152"
   },
   {
@@ -721,7 +721,7 @@
    "set": "adv",
    "skill": "rika.g3.B.sun.u2#move",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-167"
   },
   {
@@ -744,7 +744,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.sun.u2#move",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-168"
   },
   {
@@ -811,7 +811,7 @@
    "kind": "choice",
    "set": "u1",
    "tag": "rika.g3.sun.shadow",
-   "prompt": "図の ように、太陽が 出て います。ぼうの かげが できるのは、ア〜エの どこですか。",
+   "prompt": "図の ように、太陽が 出て います。ぼうの かげが できるのは、ア⁠〜⁠エの どこですか。",
    "hints": [
     "かげは、太陽の どちらがわに できたかな。"
    ],
@@ -861,7 +861,7 @@
    "id": "rika.g3.sun.q32",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
-   "kan": "chi",
+   "kan": "shi",
    "no": "り3-388"
   },
   {
@@ -889,7 +889,7 @@
    "id": "rika.g3.sun.q33",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
-   "kan": "chi",
+   "kan": "shi",
    "no": "り3-408"
   },
   {
@@ -915,14 +915,14 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り3-409"
   },
   {
    "kind": "choice",
    "set": "u4",
    "tag": "rika.g3.sun.thermo",
-   "prompt": "温度計の 目もりを 読む ときの 目の いちで、正しいのは ア〜ウの どれですか。",
+   "prompt": "温度計の 目もりを 読む ときの 目の いちで、正しいのは ア⁠〜⁠ウの どれですか。",
    "hints": [],
    "explain": "目もりは、えきの 先と 同じ 高さから、真横に 見て 読みます。",
    "options": [

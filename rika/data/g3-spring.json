@@ -130,7 +130,7 @@
    "skill": "rika.g3.B.spring.u1#shape",
    "shuffle": true,
    "showCount": false,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-282"
   },
   {
@@ -280,12 +280,12 @@
    "tag": "rika.g3.spring.lens",
    "prompt": "地面に さいて いる 花など、動かせない 物を 虫めがねで 見る とき、どう しますか。",
    "hints": [],
-   "explain": "動かせない 物は、虫めがねを 目に 近づけた まま、自分の 顔（体）を 前後に 動かして、はっきり 見える ところで 止めます。教科書に よっては、見る 物の 方へ 虫めがねを 動かす やり方も あります。",
+   "explain": "動かせない 物は、虫めがねを 前後に 動かして、はっきり 見える ところで 止めます。教科書に よっては、虫めがねを 目に 近づけた まま、自分が 前後に 動く やり方も あります。",
    "options": [
-    "虫めがねを 目に 近づけた まま、顔を 動かす",
+    "虫めがねを 前後に 動かして、はっきり 見える 所で 止める",
     "花を ぬいて、手で 持って 動かす",
-    "虫めがねを 地面に おいて 見る",
-    "虫めがねを できるだけ 目から はなす"
+    "虫めがねを 地面に おいて、上から 見る",
+    "虫めがねを 花に くっつけて 見る"
    ],
    "answer": 0,
    "id": "rika.g3.spring.q10",
@@ -398,7 +398,7 @@
    "level": "basic",
    "skill": "rika.g3.B.spring.u3#observe",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-294"
   },
   {
@@ -613,7 +613,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g3.B.spring.u2#lens",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-305"
   },
   {
@@ -641,9 +641,9 @@
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g3.spring.lens",
-   "prompt": "図の ア・イで、虫めがねは どこに 持って いますか。",
+   "prompt": "図の アの ように、手で 持てる 物を 見る とき、虫めがねは どこに 持って いますか。",
    "hints": [],
-   "explain": "虫めがねは、いつも 目の 近くに 持ちます。そのうえで、見る 物か 自分の 顔を 動かして、はっきり 見える ところを さがします。",
+   "explain": "手で 持てる 物を 見る ときは、虫めがねを 目の 近くに 持ち、見る 物の 方を 前後に 動かして、はっきり 見える ところで 止めます。",
    "options": [
     "目の 近く",
     "花の すぐ 近く",
@@ -670,20 +670,21 @@
    "tag": "rika.g3.spring.lens",
    "prompt": "図の イの ように、動かせない 物を 見る ときは、どう しますか。",
    "hints": [],
-   "explain": "動かせない 物を 見る ときは、虫めがねを 目に 近づけた まま、自分が 前後に 動いて、はっきり 見える ところで 止まります。教科書に よっては、見る 物の 方へ 虫めがねを 動かす やり方も あります。",
+   "explain": "動かせない 物を 見る ときは、虫めがねを 前後に 動かして、はっきり 見える ところで 止めます。教科書に よっては、虫めがねを 目に 近づけた まま、自分が 前後に 動く やり方も あります。",
    "options": [
-    "虫めがねを 目に 近づけた まま、自分が 動く",
+    "虫めがねを 前後に 動かして、はっきり 見える 所で 止める",
     "花を ぬいて、目の 前で 動かす",
-    "虫めがねを、花の 上で ゆらす",
+    "虫めがねを、花の 上で ゆらしつづける",
     "虫めがねを 使わずに、目を 細く する"
    ],
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g3_lens_use.webp",
+     "img": "assets/fig/fig_g3_lens_use2.webp",
      "alt": "虫めがねで 花を 見る 2人"
     }
    ],
+   "hold": "figure",
    "id": "rika.g3.spring.q25",
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
@@ -744,6 +745,122 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り3-421"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "図の ア⁠〜⁠エで、こん虫は どれですか。",
+   "hints": [
+    "こん虫の あしは 何本だったかな。"
+   ],
+   "explain": "テントウムシ（ウ）は、体が 頭・むね・はらの 3つに 分かれ、あしが 6本 ある こん虫です。ダンゴムシ（エ）は あしが たくさん あるので、こん虫では ありません。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_spring_life.webp",
+     "alt": "春の 野原の 生き物"
+    }
+   ],
+   "id": "rika.g3.spring.q28",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "kan": "chi",
+   "no": "り3-428"
+  },
+  {
+   "kind": "multi",
+   "set": "u1",
+   "tag": "rika.g3.spring.shape",
+   "prompt": "図の ア⁠〜⁠エの うち、植物を すべて えらぼう。",
+   "hints": [],
+   "explain": "アの タンポポと イの ナズナは 植物です。ウの テントウムシと エの ダンゴムシは 動物です。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_spring_life.webp",
+     "alt": "春の 野原の 生き物"
+    }
+   ],
+   "id": "rika.g3.spring.q29",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u1#shape",
+   "showCount": false,
+   "kan": "chi",
+   "no": "り3-429"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.spring.compare",
+   "prompt": "図の アと イの 花を くらべます。花の 色の ちがいとして 正しいのは どれですか。",
+   "hints": [],
+   "explain": "アの タンポポの 花は 黄色、イの ナズナの 花は 白です。色や 形、大きさを くらべると、ちがいが 分かります。",
+   "options": [
+    "アは 黄色、イは 白",
+    "アは 白、イは 黄色",
+    "どちらも 黄色",
+    "どちらも 白"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_spring_life.webp",
+     "alt": "春の 野原の 生き物"
+    }
+   ],
+   "id": "rika.g3.spring.q30",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u4#compare",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-430"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "図の ウの 虫の 大きさを、そばの 1cmの 目もりと くらべます。どれくらいですか。",
+   "hints": [
+    "目もりの 長さと、虫の 長さを くらべて みよう。"
+   ],
+   "explain": "ウの テントウムシは、1cmの 目もりより 少し 小さい 大きさです。目もりと くらべると、大きさを くわしく 記ろくできます。",
+   "options": [
+    "1cmより 少し 小さい",
+    "5cmくらい",
+    "10cmくらい",
+    "30cmくらい"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_spring_life.webp",
+     "alt": "春の 野原の 生き物"
+    }
+   ],
+   "id": "rika.g3.spring.q31",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-431"
   }
  ],
  "numbers": [
@@ -930,6 +1047,30 @@
   {
    "no": "り3-421",
    "id": "rika.g3.spring.q27",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-428",
+   "id": "rika.g3.spring.q28",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-429",
+   "id": "rika.g3.spring.q29",
+   "world": "いきものの もり／生き物の すがた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-430",
+   "id": "rika.g3.spring.q30",
+   "world": "いきものの もり／くらべて 気づく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-431",
+   "id": "rika.g3.spring.q31",
    "world": "いきものの もり／かんさつの しかた",
    "level": "basic"
   }

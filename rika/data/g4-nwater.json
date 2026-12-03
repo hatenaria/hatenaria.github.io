@@ -79,7 +79,7 @@
    "kind": "tf",
    "set": "u1",
    "tag": "rika.g4.nwater.evap",
-   "prompt": "水は、100℃に​ならなくても​じょう発する。",
+   "prompt": "水は、100℃⁠に​ならなくても​じょう発する。",
    "hints": [],
    "explain": "水は、ふっとうしなくても、水面から​少しずつ​じょう発して​います。",
    "answer": true,
@@ -655,6 +655,89 @@
    "skill": "rika.g4.B.nwater.u2#vapor",
    "kan": "chi",
    "no": "り4-369"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.nwater.evap",
+   "prompt": "図のアとイは、同じ​時こくに、同じ​ように​ぬれた​同じ​タオルを​ほした​ものです。しばらく​すると、アの​方が​早く​かわきました。それは​なぜですか。",
+   "hints": [],
+   "explain": "アは​日なた、イは​日かげに​ほして​います。日光が​あたって​あたたかい​日なたの​方が、水が​じょう発しやすいので、早く​かわきます。",
+   "options": [
+    "日なたの​方が、水が​じょう発しやすいから",
+    "日かげの​方が、水が​しみこみやすいから",
+    "アの​タオルの​方が、水が​少なかったから",
+    "日なたでは、水が​地面に​流れ落ちるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_laundry.webp",
+     "alt": "日なたと​日かげに​ほした​タオル"
+    }
+   ],
+   "id": "rika.g4.nwater.q27",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u1#evap",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-374"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "図のアの​ように、冬の​朝、まどガラスの​部屋側に​水てきが​ついて​いました。この​水は、どこから​来た​ものですか。",
+   "hints": [
+    "空気中には、目に​見えない​水が​ふくまれて​いたね。"
+   ],
+   "explain": "部屋の​空気中の​水じょう気が、外の​寒さで​冷えた​まどガラスに​ふれて​冷やされ、水に​なって​ついた​ものです（結ろ）。",
+   "options": [
+    "部屋の​空気中の​水じょう気",
+    "外の​雪が​とけて、しみこんだ水",
+    "ガラスの​中から​出て​きた水",
+    "外の​雨が、ガラスを​通りぬけた水"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_window_dew.webp",
+     "alt": "冬の​まどガラス"
+    }
+   ],
+   "id": "rika.g4.nwater.q28",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-375"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.nwater.vapor",
+   "prompt": "図のアの​水てきが​ついて​いるのは、まどガラスの​どちら​側ですか。",
+   "hints": [],
+   "explain": "冷えた​ガラスに、あたたかい​部屋の​空気が​ふれて、空気中の​水じょう気が​水に​なります。だから、部屋の​内側に​水てきが​つきます。",
+   "options": [
+    "部屋の内側",
+    "外側",
+    "内側と​外側の​両方",
+    "どちらにも​つかない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_window_dew.webp",
+     "alt": "冬の​まどガラス"
+    }
+   ],
+   "id": "rika.g4.nwater.q29",
+   "level": "basic",
+   "skill": "rika.g4.B.nwater.u2#vapor",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-376"
   }
  ],
  "numbers": [
@@ -835,6 +918,24 @@
   {
    "no": "り4-369",
    "id": "rika.g4.nwater.q26",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-374",
+   "id": "rika.g4.nwater.q27",
+   "world": "ほしぞらの おか／じょう発",
+   "level": "basic"
+  },
+  {
+   "no": "り4-375",
+   "id": "rika.g4.nwater.q28",
+   "world": "ほしぞらの おか／空気中の水じょう気",
+   "level": "basic"
+  },
+  {
+   "no": "り4-376",
+   "id": "rika.g4.nwater.q29",
    "world": "ほしぞらの おか／空気中の水じょう気",
    "level": "basic"
   }

@@ -675,7 +675,7 @@
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g4.moon.phase",
-   "prompt": "図の ア〜エの うち、満月は​どれですか。",
+   "prompt": "図の ア⁠〜⁠エの うち、満月は​どれですか。",
    "hints": [],
    "explain": "アが​まん丸の​満月です。イとエは​半月、ウは​三日月です。",
    "options": [
@@ -702,7 +702,7 @@
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g4.moon.phase",
-   "prompt": "図の ア〜エの うち、三日月は​どれですか。",
+   "prompt": "図の ア⁠〜⁠エの うち、三日月は​どれですか。",
    "hints": [],
    "explain": "ウが、細い​弓の​ような​形の​三日​月です。",
    "options": [

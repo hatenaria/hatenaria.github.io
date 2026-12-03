@@ -162,8 +162,8 @@
      "group": 1
     },
     {
-     "label": "ソケットに 豆電球が しっかり 入って いる",
-     "group": 0
+     "label": "ソケットの 豆電球が ゆるんで いる",
+     "group": 1
     }
    ],
    "id": "rika.g3.circuit.q04",
@@ -718,7 +718,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り3-130"
   },
   {
@@ -836,7 +836,7 @@
    "kind": "choice",
    "set": "u1",
    "tag": "rika.g3.circuit.circuit",
-   "prompt": "図の ア〜エの うち、明かりが つく つなぎ方を 2つ えらんだ 組み合わせは どれですか。",
+   "prompt": "図の ア⁠〜⁠エの うち、明かりが つく つなぎ方を 2つ えらんだ 組み合わせは どれですか。",
    "hints": [
     "＋{極|きょく}から 豆電球を 通って −{極|きょく}まで、わの ように つながって いるかな。"
    ],
@@ -921,7 +921,7 @@
    "kind": "choice",
    "set": "u3",
    "tag": "rika.g3.circuit.bulb",
-   "prompt": "図の 豆電球で、電気が 通ると 光るのは ア〜エの どこですか。",
+   "prompt": "図の 豆電球で、電気が 通ると 光るのは ア⁠〜⁠エの どこですか。",
    "hints": [],
    "explain": "アの フィラメントに 電気が 通ると、光ります。",
    "options": [

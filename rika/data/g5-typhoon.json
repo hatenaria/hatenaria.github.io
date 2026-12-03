@@ -788,6 +788,115 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り5-351"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "図は、日本の​南の​海の​上に​ある​台風の​雲の​ようすです。アの​ような、まん中の​雲の​ない​部分を​何と​いいますか。",
+   "hints": [],
+   "explain": "台風の​中心には、雲が​ほとんど​ない「台風の​目」が​できる​ことが​あります。その​まわりを、うずを​まいた​大きな​雲が​とりかこんで​います。",
+   "options": [
+    "台風の目",
+    "台風の​しっぽ",
+    "雲のすじ",
+    "前線"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_typhoon_cloud.webp",
+     "alt": "日本の​南の​海の​上の​台風の雲"
+    }
+   ],
+   "id": "rika.g5.typhoon.q29",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り5-373"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.typhoon.weather",
+   "prompt": "図の​台風の​雲に​ついて、正しい​説明は​どれですか。",
+   "hints": [],
+   "explain": "台風は、うずを​まいた​大きな​雲の​かたまりです。日本の​南の​海の​上で​生まれ、近づくと​強い​風や​大雨を​もたらします。",
+   "options": [
+    "うずを​まく​大きな​雲で、強い​風と​大雨を​もたらす",
+    "小さな​雲が​集まっただけで、雨は​ほとんど​ふらない",
+    "日本の​上で​生まれて、南の​方へ​進んで​いく",
+    "雲の​ない​目の​部分で、いちばん​強い​雨が​ふる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_typhoon_cloud.webp",
+     "alt": "日本の​南の​海の​上の​台風の雲"
+    }
+   ],
+   "id": "rika.g5.typhoon.q30",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u2#weather",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り5-374"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "図は、ある​町の​ハザードマップの​例です。台風で​大雨が​ふる​とき、ひなんする​場所と​して​いちばん​よいのはア⁠〜⁠ウの​どれですか。",
+   "hints": [
+    "色を​ぬった​所は、どんな​所だったかな。"
+   ],
+   "explain": "アは​川が​あふれて​水に​つかる​おそれ、イは​土しゃくずれの​おそれが​ある​所です。ウの​高台の​学校は、どちらからも​はなれて​いて、ひなん場所の​記号も​あります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_hazard_map.webp",
+     "alt": "ある​町の​ハザードマップの例"
+    }
+   ],
+   "id": "rika.g5.typhoon.q31",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "kan": "chi",
+   "no": "り5-375"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.typhoon.prepare",
+   "prompt": "図のアの、川ぞいの​水色の​所は、どんな​所を​表して​いると​考えられますか。",
+   "hints": [],
+   "explain": "川ぞいの​水色の​所は、大雨で​川の​水が​あふれた​とき、水に​つかる​おそれの​ある​所です。ハザードマップで、ふだんから​確かめて​おく​ことが​大切です。",
+   "options": [
+    "大雨で​川が​あふれ、水に​つかる​おそれの​ある所",
+    "大雨で、土しゃくずれの​おそれの​ある所",
+    "大雨の​ときに、ひなんする​場所",
+    "大きな​木が、たくさん​生えて​いる所"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_hazard_map.webp",
+     "alt": "ある​町の​ハザードマップの例"
+    }
+   ],
+   "id": "rika.g5.typhoon.q32",
+   "level": "basic",
+   "skill": "rika.g5.B.typhoon.u4#prepare",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り5-376"
   }
  ],
  "numbers": [
@@ -988,6 +1097,30 @@
    "id": "rika.g5.typhoon.a5",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-373",
+   "id": "rika.g5.typhoon.q29",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-374",
+   "id": "rika.g5.typhoon.q30",
+   "world": "ほしぞらの おか／台風が近づくと",
+   "level": "basic"
+  },
+  {
+   "no": "り5-375",
+   "id": "rika.g5.typhoon.q31",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
+  },
+  {
+   "no": "り5-376",
+   "id": "rika.g5.typhoon.q32",
+   "world": "ほしぞらの おか／情報を読む・そなえる",
+   "level": "basic"
   }
  ]
 }
