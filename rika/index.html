@@ -298,13 +298,14 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
-<style>.skipT #sTitle{display:none!important}</style>
+<style>.skipT #sTitle{display:none!important}
+[hidden]{display:none!important}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.17.1" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.17.2" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -315,7 +316,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.17.1</div>
+  <div id="ver">りか アイランド v0.17.2</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -336,7 +337,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.17.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.17.2" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -462,7 +463,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.17.1',APP_ID='rika-island';
+const APP_VERSION='0.17.2',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -1019,7 +1020,7 @@ function start(){if(started)return;started=true;$('#sTitle').classList.remove('o
 $('#tGo').addEventListener('click',start);
 const ARRIVE=QP.get('arrive')==='balloon';   // 気球で 来た：タイトルを とばして 気球のりばの 前から（14-10）
 if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScroll:true});
-(async()=>{
+(async()=>{try{
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'rika'});
   if(Island.connected){const nm=Island.book&&Island.book.name,gr=Island.grade;
@@ -1029,10 +1030,11 @@ if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScrol
   try{await loadRV();await loadData();await loadST();sendProgress();const D=dueTags(),d=D.length;if(d){const as=[...new Set(D.map(tagArea))].filter(Boolean);$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ`+(as.length===1?`（${AREAS[as[0]].name}）`:'');visitedAnnai=true;}}catch(e){}
   if(await startFromHomework())return;
   if(ARRIVE){start();return;}
-  /* ?start= が 使えなかった ときは、タイトルを 出す */
-  document.documentElement.classList.remove('skipT');
   $('#tGo').focus({preventScroll:true});
-})();
+}finally{
+  /* タイトルを とばさなかった とき（?start= が 使えない、とちゅうで エラー など）は、かくした タイトルを もどす（共通仕様書 14-10） */
+  if(document.querySelector('#sTitle').classList.contains('on'))document.documentElement.classList.remove('skipT');
+}})();
 })();
 </script>
 </body>
