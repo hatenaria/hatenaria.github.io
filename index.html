@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.34.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.34.0">
-<link rel="manifest" href="manifest.json?v=0.34.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.35.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.35.0">
+<link rel="manifest" href="manifest.json?v=0.35.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -213,6 +213,20 @@
   .ppic{min-height:90px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;overflow:hidden}.ppic img{max-width:100%;max-height:340px;display:block}.pload{font-size:16px;color:#8a7a5a;padding:10px}.poster.file .ppic .pload:only-child{font-size:40px}
   .pfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.pfilebtn{position:relative;display:inline-flex;margin:2px 0 8px;cursor:pointer}.pfilebtn:focus-within{outline:3px solid #3d8bfd;outline-offset:2px}
   .modal:not(.pview) .ppic img{max-height:190px}.poster .ppic img{max-height:340px}
+  .modal.sky{width:min(1240px,97vw);max-width:none;height:min(860px,95vh);display:flex;flex-direction:column;gap:6px;background:#101a3a;color:#fff4d6}
+  .modal.sky h2{margin:0}.modal.sky .body{color:#dfe6ff}.skyfindbar[hidden]{display:none!important}.modal.sky.book{height:auto;max-height:95vh}
+  .skybar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+  .skyseg{display:flex;gap:6px;flex-wrap:wrap}.skyseg .btn.on{background:#ffd75e;color:#3b2a00;border-color:#e5b524}
+  .skyclock{display:flex;align-items:center;gap:8px;flex:1;min-width:300px;justify-content:flex-end}.skytime{font-size:19px;font-weight:bold;min-width:7.5em;text-align:right}.skyrange{flex:1;max-width:360px;accent-color:#ffd75e}
+  .skywrap{position:relative;flex:1;min-height:220px;border-radius:14px;overflow:hidden;background:#060b22}.skycv{display:block;touch-action:none;cursor:grab}
+  .skyturn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:64px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;cursor:pointer}.skyturn.l{left:8px}.skyturn.r{right:8px}.skyturn:focus-visible,.skyturn.kfocus{outline:3px solid #ffd75e}
+  .skyfindbar{position:absolute;left:62px;top:8px;display:flex;gap:10px;align-items:center;background:rgba(10,18,48,.86);border:2px solid #ffd75e;border-radius:14px;padding:6px 10px;max-width:min(560px,72%);font-size:15px}.skyfindbar p{margin:2px 0}.skyfindbar b{font-size:18px;color:#ffe9a8}.skyfindbar .btn{padding:4px 12px;min-height:0;font-size:15px}.skyfindbar .skyshape{width:72px;height:72px}.skyhint{color:#bcd3ff}
+  .skyshape{width:96px;height:96px;border-radius:10px;flex:none}
+  .skysrc{margin:0;font-size:12px;color:#9fb0d8;text-align:right}
+  .skybook{max-height:62vh;overflow:auto}.skybook .sec{color:#ffe9a8}.skycards{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:8px}
+  .skycard{display:flex;flex-direction:column;align-items:center;gap:4px;background:#1b2a5a;border-radius:12px;padding:8px;font-size:16px}.skycard small{color:#bcd3ff}.skycard .skyshape{width:90px;height:90px}
+  .skyq{width:90px;height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#56679a;background:#0b1538;border-radius:10px}
+  .gstages{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}.gst{padding:4px 10px;border-radius:999px;background:#eee6d2;color:#8a7a5a;font-weight:bold}.gst.done{background:#d8efc9;color:#3f6b2a}.gst.now{background:#ffd75e;color:#3b2a00}
   .giftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4c9;border:2px solid #f0c84a;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:18px;font-weight:bold}
   .giftlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 10px}
   .giftrow{display:flex;gap:14px;align-items:center;background:#fffbea;border-radius:12px;padding:10px 14px;border:2px solid #f3dc8a}.giftrow.sal{background:#eef8ff;border-color:#b9dcf5}
@@ -353,6 +367,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.34.0"></script>
+<script type="module" src="home/main.js?v=0.35.0"></script>
 </body>
 </html>

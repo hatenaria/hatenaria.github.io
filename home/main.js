@@ -1,14 +1,14 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.34.0';
-import * as books from '../common/books.js?v=0.34.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.34.0';
-import * as classroom from '../common/classroom.js?v=0.34.0';
-import { showPicker } from '../common/book-picker.js?v=0.34.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA } from './data.js?v=0.34.0';
+import * as store from '../common/store.js?v=0.35.0';
+import * as books from '../common/books.js?v=0.35.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.35.0';
+import * as classroom from '../common/classroom.js?v=0.35.0';
+import { showPicker } from '../common/book-picker.js?v=0.35.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.35.0';
 
-export const HOME_VERSION = '0.34.0';
+export const HOME_VERSION = '0.35.0';
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
 // 主人公の画像（仕様書2-4の規格：1コマ 384×512、足元 x=192, y=488。縮小した画像でも同じ比率で扱う）
@@ -346,6 +346,7 @@ function drawUnreadBadge(cx, top, now) {
 }
 
 function drawBuilding(o, t, px, py, now) {
+  if ((o.plant || o.plantEmpty) && PLANTS.ready) { const im = plantSprite(o); if (im) return drawSprite(o, t, px, py, im); }
   if (t.sprite && sprites[o.type]) return drawSprite(o, t, px, py, sprites[o.type]);
   const W = t.w * T, H = t.h * T;
   // 影
@@ -702,10 +703,53 @@ function interact(o) {
   if (o.type === 'lot') return openBuild(o);
   if (o.type === 'exchange') return openExchange();
   if (o.type === 'gacha') return openGacha();
+  if (o.type === 'b_hanabatake' && PLANTS.ready) return openGarden(o);
+  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.35.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note }));
   if (t.built) return message(t.name, BUILDABLES.find((b) => b.type === o.type)?.desc || '');
   if (t.soon) return message(t.name, 'いま じゅんびちゅう だよ。もうすこし まってね。');
 }
 
+
+// ------------------------------------------------------------------ そだつ はなばたけ（0.35.0）
+const dayNo = (d) => { const x = new Date(d); return Math.floor(new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime() / 86400000); };
+function plantStage(p, now = new Date()) {
+  const n = dayNo(now) - dayNo(p.at);
+  let st = 0; PLANTS.days.forEach((d, i) => { if (n >= d) st = i; });
+  return { st, days: n, next: st < PLANTS.days.length - 1 ? PLANTS.days[st + 1] - n : 0 };
+}
+const plantImgs = {};
+function plantSprite(o) {
+  const key = o.plant ? `hana_${o.plant.kind}_${plantStage(o.plant).st + 1}` : 'hana_asagao_1'; // たねを まく まえ・とった あとは 土だけの はたけ
+  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.35.0`; }
+  return plantImgs[key];
+}
+function openGarden(o) {
+  const p = o.plant;
+  if (!p) {
+    return openModal((m) => {
+      m.className = 'modal build';
+      m.append(h('h2', {}, '🌱 なにを そだてる？'), h('p', { class: 'body small' }, 'たねを まくと、ひが たつごとに そだって いくよ。まいにち みに きてね。'),
+        h('div', { class: 'hopts' }, ...Object.entries(PLANTS.kinds).map(([k, v]) => h('button', { class: 'btn go', 'data-plant': k, onclick: async () => { o.plant = { kind: k, at: new Date().toISOString() }; await saveHome(); closeModal(); note(`${v.name}の たねを まいたよ`); } }, `🌱 ${v.name}`))),
+        h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', 'data-default': '', onclick: closeModal }, 'やめる')));
+    });
+  }
+  const kind = PLANTS.kinds[p.kind], { st, days, next } = plantStage(p), last = st === PLANTS.stages.length - 1;
+  openModal((m) => {
+    m.className = 'modal build';
+    m.append(h('h2', {}, `🌷 ${kind.name}（${PLANTS.stages[st]}）`),
+      h('div', { class: 'gstages' }, ...PLANTS.stages.map((n, i) => h('span', { class: 'gst' + (i < st ? ' done' : i === st ? ' now' : '') }, n))),
+      h('p', { class: 'body' }, kind.tip[st]),
+      h('p', { class: 'body small' }, `たねを まいてから ${days}にち。` + (last ? 'たねを とって、また まけるよ。' : `つぎの だんかいまで あと ${next}にち。`)),
+      h('div', { class: 'row end' },
+        last ? h('button', { class: 'btn go', 'data-act': 'harvest', onclick: async () => {
+          home.garden = home.garden || {}; home.garden[p.kind] = (home.garden[p.kind] || 0) + 1;
+          o.plant = null; o.plantEmpty = true; await saveHome();
+          wallet = await store.update(`${book.id}/wallet`, (w) => { w = w || { coin: 0, materials: {} }; w.coin = (w.coin || 0) + PLANTS.seedCoin; return w; }, { fallback: { coin: 0, materials: {} } });
+          renderHud(); closeModal(); note(`たねが とれたよ（🪙${PLANTS.seedCoin}）。${kind.name}を そだてた かず：${home.garden[p.kind]}`);
+        } }, '🌰 たねを とる') : null,
+        h('button', { class: 'btn', 'data-act': 'close', 'data-default': '', onclick: closeModal }, 'とじる')));
+  });
+}
 
 // ------------------------------------------------------------------ 建物を建てる（空き地）・こうかんじょ
 const costParts = (cost) => Object.entries(cost).map(([k, n]) => ({ k, n, have: k === 'coin' ? (wallet?.coin || 0) : (wallet?.materials?.[k] || 0) }));
@@ -771,6 +815,7 @@ async function doBuild(lot, b) {
     return message('たりないよ', 'コインか そざいが たりないみたい。しまで あつめてこよう。');
   }
   lot.type = b.type;
+  if (b.type === 'b_hanabatake') lot.plantEmpty = true; // 0.35.0：たてた ときは 土だけ（たねを まいて そだてる）
   lot.builtAt = new Date().toISOString();
   // 主人公が建物の中に入ってしまわないよう、空き地の手前に出す
   if (player.x >= lot.x && player.x < lot.x + 2 && player.y >= lot.y && player.y < lot.y + 2) {
@@ -782,7 +827,7 @@ async function doBuild(lot, b) {
   renderHud();
   buildFx = { x: lot.x + 1, y: lot.y + 1, t0: performance.now() };
   closeModal();
-  setTimeout(() => message(`${OBJECT_TYPES[b.type].name}が できた！`, b.desc), 900);
+  setTimeout(() => (b.type === 'b_hanabatake' ? openGarden(lot) : message(`${OBJECT_TYPES[b.type].name}が できた！`, b.desc)), 900);
 }
 
 // たてた ときの きらきら
@@ -1836,7 +1881,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.34.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.34.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.34.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.34.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.34.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.35.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.35.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.35.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.35.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.35.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -3422,7 +3467,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.34.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.35.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3534,6 +3579,6 @@ async function start() {
   classroom.flush(book.id);
   classroom.flushBugs(book.id); // 🐞 の 知らせ（0.31.0）
   // テスト用
-  window.__home = { openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
+  window.__home = { PLANTS, openGarden, plantStage, openSky: () => interact({ type: 'b_planetarium' }), openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
 }
 start();
