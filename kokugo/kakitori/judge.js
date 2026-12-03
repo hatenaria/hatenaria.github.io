@@ -6,6 +6,7 @@ const KJ = (() => {
   const MATCH = 15;      // 1画が「あっている」とみなす平均のずれ（109のうち）
   const END = 7;         // 画の はしが ほかの画に「つく」とみなすはば
   const GAP = 10;        // 「はなれすぎ」とみなすすきま
+  let SWR = 0.75, SWM = 4; // 2画の 入れかわり：入れかえた ほうが これだけ よく 合えば 書きじゅんの まちがい
   const svgNS = 'http://www.w3.org/2000/svg';
   let host = null;
 
@@ -113,12 +114,39 @@ const KJ = (() => {
   function compare(k, user, i, done) {
     const T = tmpl(k).S, u = resample(user, N), ur = u.slice().reverse();
     const f = meanDist(u, T[i].pts), r = meanDist(ur, T[i].pts);
-    if (f < MATCH) return { ok: true, d: f };
+    if (f < MATCH) {
+      // 合って いる はんいでも、まだ 書いて いない あとの 画に ずっと よく 合えば 書きじゅんの まちがい
+      // （正しく 書いた 画では この 比が 0.7 より 小さく なった ことは ない。入れかえた 画は 99%が 0.55 以下）
+      for (let j = i + 1; j < T.length; j++) {
+        if (done && done[j]) continue;
+        const dj = meanDist(u, T[j].pts);
+        if (dj < 0.6 * f && f - dj > 3) return { ok: false, why: 'jun', other: j, d: dj };
+      }
+      return { ok: true, d: f };
+    }
     if (r < MATCH) return { ok: false, why: 'muki', d: r };
     let bj = -1, bd = 1e9;
     T.forEach((t, j) => { if (j !== i && !(done && done[j])) { const d = meanDist(u, t.pts); if (d < bd) { bd = d; bj = j; } } });
     if (bd < MATCH) return { ok: false, why: 'jun', other: bj, d: bd };
     return { ok: false, why: 'katachi', d: f };
+  }
+
+  // 近くに ある 2画の 書きじゅん：1画ずつ 見ると どちらも「合って いる」はんいに 入って しまう ことが ある
+  // （言の 点と 横画、月の 中の 横画 など）。そこで 2画を 組で くらべ、入れかえた ほうが はっきり よく 合えば 書きじゅんの まちがいと する。
+  // 決めた 数（SWR・SWM）は、1026字の ためし書き（正しい 8,208回・となりの 2画を 入れかえた 17,272回）で しらべた：
+  // 正しい 字では「入れかえ／そのまま」の 比が いちばん 小さくて 1.75、入れかえた 字で 今まで 見のがして いたものは 大きくて 0.56。
+  function swapCheck(k, strokes, dbg) {
+    const S = tmpl(k).S, n = Math.min(S.length, strokes.length);
+    const U = strokes.map(st => resample(st, N));
+    const cost = (i, j) => meanDist(U[i], S[j].pts);
+    let best = null;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      if (meanDist(S[i].pts, S[j].pts) > 3 * MATCH) continue;           // 遠い 画どうしは 1画ずつで わかる
+      const id = cost(i, i) + cost(j, j), sw = cost(i, j) + cost(j, i);
+      if (dbg) dbg.push([i, j, +id.toFixed(1), +sw.toFixed(1)]);
+      if (sw < SWR * id && id - sw > SWM && (!best || id - sw > best[2])) best = [i, j, id - sw];
+    }
+    return best && [best[0], best[1]];
   }
 
   // 字全体を箱に合わせる（テストのとき。小さく書いても、ずれて書いてもよいように）
@@ -199,10 +227,11 @@ const KJ = (() => {
       else issues.push({ lv: 'x', s: [i], m: `${i + 1}画目の かたちか ばしょが ちがうよ。` });
       if (issues.length >= 3) break;
     }
+    if (orderOK) { const w = swapCheck(k, strokes); if (w) { orderOK = false; issues.push({ lv: 'x', s: w, m: `${w[0] + 1}画目と ${w[1] + 1}画目の 書きじゅんが 反対だよ。` }); } }
     if (orderOK) issues.push(...shapeCheck(k, strokes));
     const mark = issues.some(x => x.lv === 'x') ? 'x' : issues.length ? 'a' : 'o';
     return { mark, issues };
   }
 
-  return { tmpl, compare, judgeTest, shapeCheck, hookOf, relation, resample, samplePath, N };
+  return { setSW: (r, m) => { SWR = r; SWM = m; }, normalize, tmpl, compare, judgeTest, shapeCheck, swapCheck, hookOf, relation, resample, samplePath, N };
 })();

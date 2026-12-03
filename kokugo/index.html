@@ -270,7 +270,9 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .gtab{flex:1;min-height:48px;border:none;border-radius:999px;background:#fff;box-shadow:0 3px 0 var(--shadow);font:inherit;font-size:18px;font-weight:900;color:var(--ink2);cursor:pointer}
 .gtab[aria-pressed=true]{background:var(--acl,#e5f4e4);color:var(--ink);box-shadow:0 3px 0 var(--acd,#4d8f4b);outline:3px solid var(--ac,#6fb06d)}
 .gtab.gpre{flex:1.2;background:#ffd66b;box-shadow:0 3px 0 #d9a93a;color:var(--ink)}
+.gtabs.many{gap:8px}.gtabs.many .gtab{white-space:nowrap;padding:0 6px}.gtabs.many .gtab.gpre{flex:2.6}
 #arList.many .ubtn{min-height:62px;font-size:19px}#arList.many .ubtn .ico{width:44px;height:44px;font-size:19px}#arList.many{gap:9px 14px}
+#arList.lots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}#arList.lots .ubtn{min-height:56px;font-size:17px;padding-top:4px;padding-bottom:4px;gap:8px;padding-left:10px;padding-right:10px;border-radius:20px}#arList.lots .ubtn .ico{width:36px;height:36px;font-size:16px}#arList.lots .stamp{width:34px;height:34px;font-size:19px;border-width:2px}#arList.lots .ubtn .ds{font-size:13px}
 .gtab:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
 .pchip{min-height:56px;min-width:64px;padding:0 18px;border:none;border-radius:999px;background:#fff;box-shadow:0 4px 0 var(--shadow);font:inherit;font-size:19px;font-weight:900;color:var(--ink);cursor:pointer}
 .pchip.on{background:var(--acl);box-shadow:0 4px 0 var(--acd);outline:3px solid var(--ac)}
@@ -278,6 +280,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .pchip:active{transform:translateY(3px)}
 .punit{flex:0 1 380px;min-width:240px;background:#fff;border-radius:18px;padding:6px 14px;box-shadow:0 3px 0 var(--shadow);display:flex;flex-direction:column}
 .punit b{font-size:20px}.punit small{font-size:15px;color:var(--ink2);letter-spacing:.05em;line-height:1.4}
+@media (max-width:480px){.punit{min-width:0}.punit b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}   /* スマホの たてでは 単元名を 1行に（はみ出し なし） */
 .pnote{margin:0}.pacts{gap:14px;margin-top:2px}
 .plast{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffdf3;border:2px dashed var(--line);border-radius:18px;padding:8px 12px;font-size:16px;font-weight:700}
 .plast span{flex:1 1 260px}
@@ -400,7 +403,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.8.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.10.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -411,7 +414,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.8.0</div>
+  <div id="ver">こくごの しま v0.10.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -432,7 +435,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.8.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.10.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -559,7 +562,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.8.0',APP_ID='kokugo-island';
+const APP_VERSION='0.10.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -868,12 +871,15 @@ const AREA_COLOR={kanji:'#6fb06d',kotoba:'#4fb8cf',yomu:'#ef8fae',kaku:'#ee8a52'
 function learnMapData(){const areas=AREA_IDS.map(a=>({id:a,name:AREA_OF[a].name,color:AREA_COLOR[a]}));
   return {subject:'kokugo',title:'こくごの ちず',areas,
     path:PATH1.filter(id=>WORLD[id]).map((id,i)=>({id,name:WORLD[id].name,area:WORLD[id].area,grade:1,order:i+1}))
-      .concat((AREA_OF.kanji.worlds2||[]).map((w,i)=>({id:w.id,name:w.name,area:'kanji',grade:2,order:i+1}))),
+      .concat(...KGS().filter(g=>g>1).map(g=>AREA_OF.kanji.wg[g].map((w,i)=>({id:w.id,name:w.name,area:'kanji',grade:g,order:i+1})))),
     strands:STRANDS.map(s=>({id:s.id,name:s.name,note:s.sub||undefined})),
     cells:STRANDS.flatMap(s=>[{strand:s.id,grade:1,units:s.w.filter(id=>WORLD[id])},...[2,3,4,5,6,7].map(g=>
-      g===2&&s.id==='moji'&&AREA_OF.kanji.worlds2?{strand:s.id,grade:2,units:AREA_OF.kanji.worlds2.map(w=>w.id)}:{strand:s.id,grade:g,label:s.g[g]||'',ready:false})])};}
+      s.id==='moji'&&AREA_OF.kanji.wg&&AREA_OF.kanji.wg[g]?{strand:s.id,grade:g,units:AREA_OF.kanji.wg[g].map(w=>w.id)}:{strand:s.id,grade:g,label:s.g[g]||'',ready:false})])};}
 /* その 学年の データが まだ ない ときは、ある いちばん 上の 学年を 見せる */
-const mapGrade=()=>Math.min(Island.grade||1,AREA_OF.kanji&&AREA_OF.kanji.worlds2?2:1);
+const mapGrade=()=>Math.min(Island.grade||1,Math.max(...KGS()));
+/* かんじの 森の データが ある 学年（1年は いつも） */
+const KGS=()=>[1,...Object.keys((AREA_OF.kanji&&AREA_OF.kanji.wg)||{}).map(Number).filter(g=>g>1)].sort((a,b)=>a-b);
+const MAXG=6;   // データが ある いちばん 上の 学年
 
 /* =========================================================
    データ・ほぞん
@@ -892,14 +898,17 @@ async function loadData(){if(DATA)return DATA;const r=await fetch('data/g1.json?
     if(w.stories){STORIES=w.stories;STORY_NOTE=w.storyNote||'';}
     if(w.type==='passage'){for(const p of w.passages)for(const q of p.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id,_p:p}));}
     else for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
-  /* 2年生より 上：2年の データ（いまは かんじの 森だけ）を 足す。1年の ワールドも のこす（ふくしゅう） */
-  if((Island.grade||1)>=2){try{const r2=await fetch('data/g2.json?v='+APP_VERSION);const G2=await r2.json();
-    for(const t of G2.tags){TAGL[t.tag]=t;DATA.tags.push(t);}
-    for(const a of G2.areas){const A=AREA_OF[a.id];if(!A)continue;A.worlds2=a.worlds;
-      for(const w of a.worlds){w.area=a.id;w.grade=2;WORLD[w.id]=w;for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
-    DATA.pretest2=G2.pretest;KG=2;}catch(e){console.warn('g2',e);}}
+  /* 2年生より 上：その 学年までの データ（いまは かんじの 森だけ）を 足す。下の 学年の ワールドも のこす（ふくしゅう） */
+  DATA.pre={1:DATA.pretest};if(AREA_OF.kanji)AREA_OF.kanji.wg={1:AREA_OF.kanji.worlds};
+  const upto=Math.min(Island.grade||1,MAXG);
+  const got=await Promise.all([...Array(Math.max(0,upto-1)).keys()].map(i=>i+2).map(g=>fetch(`data/g${g}.json?v=${APP_VERSION}`).then(r=>r.json()).then(d=>[g,d]).catch(e=>{console.warn('g'+g,e);return null;})));
+  for(const x of got){if(!x)continue;const [g,GD]=x;
+    for(const t of GD.tags){TAGL[t.tag]=t;DATA.tags.push(t);}
+    for(const a of GD.areas){const A=AREA_OF[a.id];if(!A)continue;A.wg=A.wg||{};A.wg[g]=a.worlds;
+      for(const w of a.worlds){w.area=a.id;w.grade=g;WORLD[w.id]=w;for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
+    DATA.pre[g]=GD.pretest;KG=Math.max(KG,g);}
   return DATA;}
-let KG=1;   // かんじの 森で 見せる 学年（2年生より 上は 2年 と 1年を きりかえ）
+let KG=1;   // かんじの 森で 見せる 学年（2年生より 上は 学年タブで きりかえ）
 async function loadMods(){
   if(!KIT)KIT=await import(new URL('../common/quiz-kit.js',location.href).href);
   if(!RV)RV=await import(new URL('../common/review.js',location.href).href);}
@@ -1025,9 +1034,11 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
   $('#arTitle').textContent=`${AREA_EMOJI[id]||''} ${A.name}`;$('#arSay').textContent=NUSHI_SAY[id]||'';
   $('#arSub').textContent=id==='yomu'?'1つの 文章の もんだいを ぜんぶ ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★':'5もんの うち 4もん ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★';
   const L=$('#arList');L.innerHTML='';
-  const WS=A.worlds2&&KG===2?A.worlds2:A.worlds;
-  if(A.worlds2){const r=document.createElement('div');r.className='gtabs';r.setAttribute('role','group');r.setAttribute('aria-label','学年');
-    for(const g of [2,1]){const b=document.createElement('button');b.type='button';b.className='gtab';b.textContent=`${g}年の かん字`;b.setAttribute('aria-pressed',String(KG===g));
+  const MG=A.wg&&Object.keys(A.wg).length>1;
+  const WS=MG&&A.wg[KG]?A.wg[KG]:A.worlds;
+  const NGT=Object.keys(A.wg||{}).length;   // 学年タブの 数（4つ 以上は みじかい 名前に して 1行に おさめる）
+  if(MG){const r=document.createElement('div');r.className='gtabs'+(NGT>=4?' many':'');r.setAttribute('role','group');r.setAttribute('aria-label','学年');
+    for(const g of Object.keys(A.wg).map(Number).sort((a,b)=>b-a)){const b=document.createElement('button');b.type='button';b.className='gtab';b.textContent=NGT>=4?`${g}年`:`${g}年の かん字`;b.setAttribute('aria-label',`${g}年の かん字`);b.setAttribute('aria-pressed',String(KG===g));
       b.addEventListener('click',()=>{KG=g;renderArea();const f=$('#arList .gtab[aria-pressed="true"]');if(f)f.focus({preventScroll:true});});r.appendChild(b);}
     L.appendChild(r);}
   WS.forEach((w,i)=>{const s=starOf(w),cl=closedW.has(w.id),adv=/hatten$/.test(w.id);
@@ -1039,12 +1050,12 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
   const X=$('#arExtra');X.innerHTML='';
   if(id==='kanji'&&DATA.pretest){
     /* 2年生より 上は ワールドが 多いので、プレテストは 学年タブの ならびに おく（スクロールなし） */
-    if(A.worlds2){const t=document.createElement('button');t.type='button';t.className='gtab gpre';t.textContent=`🖨 ${KG}年の プレテスト`;
+    if(MG){const t=document.createElement('button');t.type='button';t.className='gtab gpre';t.textContent=NGT>=4?`🖨 ${KG}年 プレテスト`:`🖨 ${KG}年の プレテスト`;t.setAttribute('aria-label',`${KG}年の プレテスト`);
       t.addEventListener('click',()=>{closeOvQuiet('#area');openPre(KG);});L.querySelector('.gtabs').appendChild(t);}
     else{const b=document.createElement('button');b.type='button';b.className='ubtn';
     b.innerHTML='<span class="ico">🖨</span><span class="nm">かんじ プレテスト<span class="ds">がっこうの テストの れんしゅう</span></span>';
     b.addEventListener('click',()=>{closeOvQuiet('#area');openPre(1);});L.appendChild(b);}}
-  L.classList.toggle('many',WS.length>8);
+  L.classList.toggle('many',WS.length>8);L.classList.toggle('lots',WS.length>10);   // 3年 いじょうは ワールドが 多いので 3れつ
   if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';b.className='ubtn';
     b.innerHTML='<span class="ico">📚</span><span class="nm">むかしばなしの ほんだな<span class="ds">よみもの（6つの おはなし）</span></span>';
     b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});L.appendChild(b);}
@@ -1236,9 +1247,10 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
    ========================================================= */
 let PK=null,PS=null,PC=null,preLast=null;
 let PG=1;const PSS={};
-const PRE=()=>(PG===2&&DATA.pretest2)||DATA.pretest;
-const preKey=()=>PG===2?'preSet2':'preSet';
-const lastPre=()=>{const L=ST[PG===2?'pre2':'pre'];return L;};
+const PRE=()=>(DATA.pre&&DATA.pre[PG])||DATA.pretest;
+const preKey=()=>PG>1?'preSet'+PG:'preSet';
+const preStKey=()=>PG>1?'pre'+PG:'pre';
+const lastPre=()=>ST[preStKey()];
 const PKIND={read:'よみ',write:'かき',both:'よみ と かき'};
 function unitIdx(){const m={};PRE().units.forEach((u,i)=>{for(const c of u.kanji)m[c]=i;});return m;}
 function unitName(i){const u=PRE().units[i];return `${u.book}「${u.name}」`;}
@@ -1247,7 +1259,9 @@ function unitName(i){const u=PRE().units[i];return `${u.book}「${u.name}」`;}
 function preKanji(){const U=PRE().units;return PS.sel.by==='unit'?PS.sel.units.map(i=>U[i].kanji).join(''):PS.sel.kanji;}
 function preEnd(){const m=unitIdx();return Math.max(0,...[...preKanji()].map(c=>m[c]??0));}   // ふりがなを はずす 字は、ここまでの 単元
 function preTargets(x){return [...(x.tg||(x.tg=[...x.t.matchAll(/\[\[([^|\]]+)\|/g)].map(m=>m[1]).join('')))];}
-function preIn(x,K){return preTargets(x).every(c=>K.has(c));}
+/* 下の 学年で 習った 字（熟語の 中に あっても よい。3年生より 上は 熟語が 多いので） */
+const PLOW={};function preLow(){if(PLOW[PG])return PLOW[PG];const s=new Set();for(let g=1;g<PG;g++){const P=DATA.pre&&DATA.pre[g];if(P)for(const u of P.units)for(const c of u.kanji)s.add(c);}return PLOW[PG]=s;}
+function preIn(x,K){const T=preTargets(x),L=preLow();return T.some(c=>K.has(c))&&T.every(c=>K.has(c)||L.has(c));}
 function preSub(kind){const U=PRE().units,sel=PS.sel,a=sel.units.slice().sort((x,y)=>x-y),nm=i=>`「${U[i].name}」`,GY=PG+'年';let r;
   if(sel.by==='kanji'){const k=[...sel.kanji];r=k.length<=8?k.join('・'):`えらんだ 字（${k.length}字）`;}
   else if(a.length===1)r=GY+nm(a[0]);
@@ -1274,7 +1288,7 @@ async function openPre(g){g=g||PG;if(g!==PG){PSS[PG]=PS;PS=PSS[g]||null;PG=g;}bu
   setTimeout(()=>{const b=$('#pBody .pmake');if(b)b.focus({preventScroll:true});},60);}
 function closePre(){$('#pre').classList.remove('on');PC=null;if(PS)PS.pick=null;openArea('kanji');}
 function pbtn(txt,cls,fn,on){const b=document.createElement('button');b.type='button';b.className='pchip '+(cls||'')+(on?' on':'');if(on!==undefined)b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=txt;b.addEventListener('click',fn);return b;}
-function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerHTML='';$('#pTitle').textContent=DATA.pretest2?`🖨 ${PG}年の かんじ プレテスト`:'🖨 かんじ プレテスト';
+function renderPre(){if(PS.pick)return renderPick();const B=$('#pBody');B.innerHTML='';$('#pTitle').textContent=Object.keys(DATA.pre||{}).length>1?`🖨 ${PG}年の かんじ プレテスト`:'🖨 かんじ プレテスト';
   const K=new Set(preKanji());
   const row=(lab)=>{const r=document.createElement('div');r.className='prow';r.innerHTML=`<span class="plab">${lab}</span>`;B.appendChild(r);return r;};
   const keep=sel=>{renderPre();const b=$('#pBody '+sel);if(b)b.focus({preventScroll:true});};
@@ -1334,7 +1348,7 @@ const PBYID=()=>{const m={};for(const k of ['read','write'])for(const x of PRE()
 async function preMake(){const kinds=PS.kind==='both'?['read','write']:[PS.kind],secs=[];
   for(const k of kinds){const qs=prePick(k,PS.n);if(qs.length)secs.push({kind:k,sub:preSub(k),end:preEnd(),ids:qs.map(x=>x.id)});}
   if(!secs.length){toast('この はんいには もんだいが ないよ');return;}
-  ST[preKey()]={sel:PS.sel,kind:PS.kind,n:PS.n};ST[PG===2?'pre2':'pre']={day:ymd(),secs,checked:false};saveST();
+  ST[preKey()]={sel:PS.sel,kind:PS.kind,n:PS.n};ST[preStKey()]={day:ymd(),secs,checked:false};saveST();
   if(await prePrint(lastPre()))renderPre();}
 async function prePrint(L){try{PK=PK||await import(new URL('../common/print-kit.js?v=0.4.1',location.href).href);}catch(e){toast('プリントを ひらけなかったよ');return false;}
   const M=PBYID(),sections=L.secs.map(s=>({sub:s.sub,questions:s.ids.map(id=>M[id+'|'+s.kind]).filter(Boolean)
@@ -1419,7 +1433,7 @@ async function ktFinish(res,hw){const byId={};for(const q of ALLQ)byId[q.id]=q;
     if(r.ok){if(active&&RV.wouldClear(ST.mem[tag],'self')){n.cleared=true;n.clearedAt=ymd();}RV.update(ST.mem,tag,'self');if(b){b.self++;b.correct++;b.total++;if(active)b.review++;}}
     else{RV.update(ST.mem,tag,'miss');if(!active)ST.notes[tag]={since:ymd(),cleared:false};if(b){b.miss++;b.total++;}}}
   const sum={day:ymd(),grade:PG,n:res.length,ok:res.filter(r=>r.ok).length,ng:res.filter(r=>!r.ok).map(r=>r.ans).join('')};sum.score=Math.round(100*sum.ok/Math.max(1,sum.n));
-  ST[PG===2?'kt2':'kt']=sum;
+  ST[PG>1?'kt'+PG:'kt']=sum;
   await saveST();
   /* 先生へ：点数と ✕の 字だけ（書いた 字の 形は おくらない） */
   if(Island.connected){try{await Island.record({minutes:Math.max(1,Math.round(res.length/3)),mode:'review',hw:hw||undefined,kt:{grade:sum.grade,n:sum.n,ok:sum.ok,score:sum.score,ng:sum.ng},skills:Object.values(by),notes:notesPayload(),due:RV.dueList(ST.mem)});}catch(e){}}
@@ -1430,7 +1444,7 @@ async function printNote(area,kind){try{PK=PK||await import(new URL('../common/p
   preLast=document.activeElement;const back=()=>{if(preLast&&document.body.contains(preLast))preLast.focus({preventScroll:true});};
   if(kind==='kanji'){const secs=[];
     for(const k of ['read','write']){const used=new Set(),qs=[];
-      for(const t of tags){const P=t.startsWith('k2')&&DATA.pretest2?DATA.pretest2:DATA.pretest;const c=P[k].filter(x=>x.tag===t&&!used.has(x.id)).sort((a,b)=>(ST.seen[a.id]||0)-(ST.seen[b.id]||0))[0];if(c){qs.push(c);used.add(c.id);}if(qs.length>=20)break;}
+      for(const t of tags){const P=(DATA.pre&&DATA.pre[+(t.match(/^k(\d)/)||[])[1]])||DATA.pretest;const c=P[k].filter(x=>x.tag===t&&!used.has(x.id)).sort((a,b)=>(ST.seen[a.id]||0)-(ST.seen[b.id]||0))[0];if(c){qs.push(c);used.add(c.id);}if(qs.length>=20)break;}
       if(qs.length)secs.push({sub:`${PKIND[k]}　チャレンジ ノート`,questions:qs.map(x=>({id:x.id,no:x.no,kind:'kanji',mode:k,text:String(x.t).replace(RB,'$1')}))});}
     if(!secs.length){toast('ノートに かんじが ないよ');return;}
     PK.openPrint({font:'kyokasho',title:'かんじ ノート プリント',layout:'tate',perPage:10,masu:15,sections:secs,onClose:back});return;}
@@ -1445,7 +1459,7 @@ async function startFromHomework(){const st=QP.get('start');if(!st)return false;
   const hw=(QP.get('hw')||'').slice(0,60);
   if(st==='note'){const n=Math.max(1,Math.min(20,parseInt(QP.get('n'),10)||5));$('#sTitle').classList.remove('on');await startSet({mode:'note',n,hw});return true;}
   /* かきとり テスト：?start=kt&g=＜学年＞&u=＜単元の 番号,…＞ か &k=＜字＞ &n=10|20 &hw= */
-  if(st==='kt'){await loadData();const gq=QP.get('g')||'1';if(!(gq==='1'||(gq==='2'&&DATA.pretest2)))return false;const g=+gq;if(g!==PG){PSS[PG]=PS;PS=null;PG=g;}
+  if(st==='kt'){await loadData();const g=parseInt(QP.get('g')||'1',10);if(!(DATA.pre&&DATA.pre[g]))return false;if(g!==PG){PSS[PG]=PS;PS=null;PG=g;}
     const U=PRE().units,u=(QP.get('u')||'').split(',').map(x=>parseInt(x,10)).filter(i=>i>=0&&i<U.length),all=U.map(x=>x.kanji).join(''),k=[...(QP.get('k')||'')].filter(c=>all.includes(c)).join('');
     if(!u.length&&!k)return false;
     PS={sel:u.length?{by:'unit',units:u,kanji:''}:{by:'kanji',units:[],kanji:k},kind:'write',n:QP.get('n')==='20'?20:10};
