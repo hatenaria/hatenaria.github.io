@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.15.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.16.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -17,10 +17,11 @@ import * as G5 from './data/q-5ge.js';
 import * as G5J from './data/q-5jou.js';
 import * as K4 from './data/q-4kurashi.js';
 import * as T3 from './data/q-3machi.js';
+import * as R5 from './data/q-5rei.js';
 import { buildLocal, SAMPLE_LOCAL } from './data/local.js';
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3, R5]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';

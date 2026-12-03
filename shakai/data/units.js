@@ -5,6 +5,7 @@ import { UNIT_NAMES, tagsOfUnit } from './q-hist6.js';
 import { UNIT_NAMES6, UNIT_TAGS6, TAGS as TAGS6 } from './q-seiji6.js';
 import { UNIT_NAMES5, UNIT_TAGS5, TAGS as TAGS5 } from './q-5ge.js';
 import { UNIT_NAMES5J, UNIT_TAGS5J, TAGS as TAGS5J } from './q-5jou.js';
+import { UNIT_REI5, TAGS as TAGS5R } from './q-5rei.js';
 import { UNIT_NAMES4K, UNIT_TAGS4K, UNIT_REI4K, TAGS as TAGS4K } from './q-4kurashi.js';
 import { UNIT_NAMES3, UNIT_TAGS3, TAGS as TAGS3 } from './q-3machi.js';
 
@@ -71,6 +72,7 @@ export const UNITS = [
     const id = 'shakai.g5.u' + String(u).padStart(2, '0'), tg = UNIT_TAGS5J[u];
     const courses = tg.map((t, i) => ({ id: `${id}#${i + 1}`, name: TAGS5J[t].label, ruby: TAGS5J[t].ruby, tags: [t] }));
     if (tg.length > 1) courses.push({ id: `${id}#${tg.length + 1}`, name: 'まとめ', ruby: 'まとめ', tags: tg.slice(), boss: true });
+    const rei = UNIT_REI5[u]; if (rei) courses.push({ id: `${id}#rei`, name: TAGS5R[rei].label, ruby: TAGS5R[rei].ruby, tags: [rei], extra: 'rei' });
     return { id, grade: 5, place: UNIT_NAMES5J[u][2], name: UNIT_NAMES5J[u][0], ruby: UNIT_NAMES5J[u][1], book: '東京書籍 5年上', courses };
   }),
   // 5年下：工業・情報（くらしの 港）、環境（国と町の 野原）。タグ 1つ＝1コース、2つ 以上なら さいごに まとめ
@@ -78,6 +80,7 @@ export const UNITS = [
     const id = 'shakai.g5.u' + String(u).padStart(2, '0'), tg = UNIT_TAGS5[u];
     const courses = tg.map((t, i) => ({ id: `${id}#${i + 1}`, name: TAGS5[t].label, ruby: TAGS5[t].ruby, tags: [t] }));
     if (tg.length > 1) courses.push({ id: `${id}#${tg.length + 1}`, name: 'まとめ', ruby: 'まとめ', tags: tg.slice(), boss: true });
+    const rei = UNIT_REI5[u]; if (rei) courses.push({ id: `${id}#rei`, name: TAGS5R[rei].label, ruby: TAGS5R[rei].ruby, tags: [rei], extra: 'rei' });
     return { id, grade: 5, place: UNIT_NAMES5[u][2], name: UNIT_NAMES5[u][0], ruby: UNIT_NAMES5[u][1], book: '東京書籍 5年下', courses };
   }),
   // 6年 くらしの 港：政治（u01〜04）と 国際（u17・18）。タグ 1つ＝1コース、2つ 以上なら さいごに まとめ
