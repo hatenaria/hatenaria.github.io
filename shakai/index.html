@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.21.5（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.22.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -326,7 +326,7 @@ body.lm-open [data-island=home]{display:none!important}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.21.5</div>
+  <div id="ver">しゃかいの しま v0.22.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -407,6 +407,11 @@ body.lm-open [data-island=home]{display:none!important}
 ③ べつの {日|ひ}にも できたら ★。
 ④ まちがえた ところは「チャレンジ ノート」で れんしゅう。</p>
     <p class="small">キーボード：やじるしで 歩く・Enterで しらべる・Escで とじる</p>
+    <details class="small credits"><summary>絵・写真の 出典</summary>
+      <p>6年 歴史の 写真は、ColBase（https://colbase.nich.go.jp/）の 画像を 加工して 作成しました（背景を ひろげ、大きさを そろえた）。</p>
+      <ul><li>深鉢形土器（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/J-12074?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/J-12074</a></li><li>土偶（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J627?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J627</a></li><li>弥生土器（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/J-35002?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/J-35002</a></li><li>銅鐸（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J3?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J3</a></li><li>埴輪 農夫（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J649?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J649</a></li><li>紫糸逆沢瀉威鎧（大鎧の模造・明治時代）（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/F-16592?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/F-16592</a></li></ul>
+      <p>そのほかの 歴史の 絵は「イメージ図」です（AI で 作った 絵。じっさいの ものと ちがう ところが あります）。</p>
+    </details>
   </div>
 </div>
 
@@ -491,7 +496,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.21.5',APP_ID='shakai-island';
+const APP_VERSION='0.22.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
