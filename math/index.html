@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.38.0</div>
+  <div id="proto">さんすう アイランド v0.39.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3829,7 +3829,7 @@ Object.assign(SKILLS,S2);
 /* 写真の 広さ・体積・およその 形（v0.35.0。いちばん あとに たす） */
 [[4,'math.g4.B.u14','area4','広さの たんい（しゃしん）',9],[5,'math.g5.B.u16','vol5','体積の 見当（しゃしん）',9],[6,'math.g6.B.u10','gai6','およその 形（しゃしん）',10]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen3(g,t,i),n);qkAdd(wid,nm,k);});
 /* 思考・判断・表現（2）：のこりの 単元（v0.37.0。いちばん あとに たす） */
-[[1,'math.g1.A.num10','num10','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.order','order','なんにん いるかな',10],[1,'math.g1.A.num20','num20','あてはまる かずを ぜんぶ',8],[1,'math.g1.A.addcarry','addc','しきと けいさんの しかた',10],[1,'math.g1.A.subborrow','subb','しきと けいさんの しかた',10],[1,'math.g1.C.clock','clock1','はやい じこく・おそい じこく',8],[1,'math.g1.C.clock2','clock2','ちかい じこくは どちら',8],[2,'math.g2.A.num1000','n1000','□に 入る 数字',8],[2,'math.g2.A.add3d','add3d','お話と しき・答えの 大きさ',10],[2,'math.g2.A.kuku2','kuku2','お話と かけ算の しき',10],[2,'math.g2.A.num10000','n10000','□に 入る 数字',8],[3,'math.g3.A.big','big3','□に 入る 数字',8],[3,'math.g3.A.dec','dec3','□に 入る 数字',8],[3,'math.g3.A.mul2','mul2','答えの 見当',10],[3,'math.g3.A.frac','frac3','□に 入る 数',8],[4,'math.g4.A.dec','dec4','□に 入る 数字',8],[4,'math.g4.A.decmd','decmd4','お話と 式（×か ÷か）',10],[4,'math.g4.A.frac','frac4','□に 入る 数',6],[5,'math.g5.A.seisu','seisu5','□に 入る 数字',8],[5,'math.g5.A.frac','frac5','お話と 式',10],[5,'math.g5.A.fdec','fdec5','□に 入る 数',6],[6,'math.g6.A.fint','fint6','お話と 式',10],[6,'math.g6.A.mixcalc','mix6','分数と 小数の そろえ方',10]].forEach(([g,wid,t,nm,n])=>{const k='qx_'+t;qkSkill(k,wid,nm,i=>thinkX(g,t,i),n);qkAdd(wid,nm,k);});
+[[1,'math.g1.A.num10','num10','あてはまる かずを ぜんぶ',16],[1,'math.g1.A.order','order','なんにん いるかな',16],[1,'math.g1.A.num20','num20','あてはまる かずを ぜんぶ',16],[1,'math.g1.A.addcarry','addc','しきと けいさんの しかた',16],[1,'math.g1.A.subborrow','subb','しきと けいさんの しかた',16],[1,'math.g1.C.clock','clock1','はやい じこく・おそい じこく',16],[1,'math.g1.C.clock2','clock2','ちかい じこくは どちら',16],[2,'math.g2.A.num1000','n1000','□に 入る 数字',16],[2,'math.g2.A.add3d','add3d','お話と しき・答えの 大きさ',16],[2,'math.g2.A.kuku2','kuku2','お話と かけ算の しき',16],[2,'math.g2.A.num10000','n10000','□に 入る 数字',16],[3,'math.g3.A.big','big3','□に 入る 数字',16],[3,'math.g3.A.dec','dec3','□に 入る 数字',16],[3,'math.g3.A.mul2','mul2','答えの 見当',16],[3,'math.g3.A.frac','frac3','□に 入る 数',16],[4,'math.g4.A.dec','dec4','□に 入る 数字',16],[4,'math.g4.A.decmd','decmd4','お話と 式（×か ÷か）',16],[4,'math.g4.A.frac','frac4','□に 入る 数',16],[5,'math.g5.A.seisu','seisu5','□に 入る 数字',16],[5,'math.g5.A.frac','frac5','お話と 式',16],[5,'math.g5.A.fdec','fdec5','□に 入る 数',16],[6,'math.g6.A.fint','fint6','お話と 式',16],[6,'math.g6.A.mixcalc','mix6','分数と 小数の そろえ方',16]].forEach(([g,wid,t,nm,n])=>{const k='qx_'+t;qkSkill(k,wid,nm,i=>thinkX(g,t,i),n);qkAdd(wid,nm,k);});
 /* 画像依頼セット04の 道具（v0.38.0。いちばん あとに たす） */
 [[2,'math.g2.C.u18','len1m','1mの ものさしで はかる（しゃしん）',9],[3,'math.g3.C.u6','maki3','まきじゃくの めもり（しゃしん）',10],[4,'math.g4.B.u4','jougi4','三角じょうぎの 角（しゃしん）',9]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen4(g,t,i),n);qkAdd(wid,nm,k);});
 
@@ -4767,6 +4767,31 @@ const G19H={
 '6-14':['何を 知りたいのか、目的を たしかめよう。','ちらばりを 見たい ときは ヒストグラムや ドットプロット。','目的に 合わせて 代表値や グラフを えらぶ。']
 };
 const g19H=(G,u,k)=>{const E=G19H[G+'-'+u];if(!E)return null;const o=(E[3]&&E[3][k])||E;return [o[0],o[1],o[2]];};
+/* 評価問題の 単元（g19_）：プリントの ひな形（WORDQ・FIGQ）で 数を かえた 問題を 足す（v0.39.0）。
+   同じ 問題ばかり 出ないように。たねを きめて 作るので、何回 よんでも 同じ ならび（ノート・問題番号が かわらない） */
+const G19MORE={},G19MORE_N=24;
+function seededRun(seed,fn){const orig=Math.random;let x=(seed>>>0)||1;Math.random=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};try{return fn();}finally{Math.random=orig;}}
+function g19More(sk,G,qs){if(G19MORE[sk])return G19MORE[sk];const out=[],kinds=[...new Set(qs.map(p=>p.kind))],have=new Set(qs.map(p=>p.key));
+  const hs=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+  for(const kind of kinds){const wk=`${sk}:${kind}`,fm=typeof FIG_MAP!=='undefined'&&FIG_MAP[sk],ft=fm&&(!fm.only||fm.only==='kd.'+kind)?((fm.t&&fm.t['kd.'+kind])||fm.d):null;
+    if(!(typeof WORDQ!=='undefined'&&WORDQ.W[wk])&&!ft)continue;const seen=new Set();
+    seededRun(hs(wk),()=>{for(let t=0;seen.size<G19MORE_N&&t<G19MORE_N*6;t++){let p=null;
+      try{if(WORDQ.W[wk]){const o=WORDQ.make(wk);if(o)p=g19FromW(o,kind);}else{const q=FIGQ.make(fm.gen,fm.g,ft);if(q)p=g19FromF(q,kind);}}catch(e){p=null;}
+      if(!p||seen.has(p.key)||have.has(p.key))continue;seen.add(p.key);out.push(p);}});}
+  return (G19MORE[sk]=out);}
+/* 2つの らんに 書く 時こく（○時 ○分）は、アプリでは 4つから えらぶ（まちがいやすい 答えを まぜる） */
+function g19FromFill(q,kind){const B=q.blanks||[];if(B.length!==2||!B.every(b=>/^\d+$/.test(b.answer)))return null;const fill=(x,y)=>String(q.text).replace('[[0]]',x).replace('[[1]]',y);
+  const h=+B[0].answer,m=+B[1].answer,ok=(x,y)=>x>=1&&x<=12&&y>=0&&y<60,cand=[[h+1,m],[h-1,m],[h,m+10],[h,m-10],[h+1,m-10],[h,m+5]].filter(([x,y])=>ok(x,y)&&!(x===h&&y===m));
+  const seen=new Set([fill(h,m)]),opts=[fill(h,m)];for(const [x,y] of cand){const l=fill(x,y);if(!seen.has(l)&&opts.length<4){seen.add(l);opts.push(l);}}if(opts.length<3)return null;
+  const sh=opts.map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  return {kind,key:'f.'+q.key,lv:0,g19:true,gen:true,read:q.prompt,html:String(q.prompt),fig:g19Fig(q.media),choices:sh.map(t=>({v:t,label:t})),ans:fill(h,m),wexp:q.explain};}
+const g19Ans=a=>{a=String(a).trim();if(/^\d+$/.test(a))return {ans:+a};if(/^\d+\.\d+$/.test(a))return {ans:+a,dec:true};if(/^\d+\/\d+$/.test(a))return {ans:a,fin:true};return null;};
+const g19Fig=m=>!m?undefined:m.html?m.html:m.img?`<img src="${m.img}" alt="${m.alt||''}" style="max-width:100%;max-height:220px;border-radius:8px">`:undefined;
+function g19FromW(o,kind){const h=String(o.prompt).replace(/□/g,'<span class="sq">□</span>'),p={kind,key:'w.'+o.key,lv:0,g19:true,gen:true,read:o.prompt,fig:g19Fig(o.media)};
+  if(o.kind==='choice'){const opts=o.options.map(String);if(opts.some(t=>/</.test(t)))return null;p.html=h;p.choices=opts.map(t=>({v:t,label:t}));p.ans=opts[+o.answer];p.wexp=o.explain.includes(o.ansText||'\u0000')?o.explain:`${o.explain}こたえは「${o.ansText||p.ans}」。`;return p;}
+  const A=g19Ans(o.answer);if(!A)return null;Object.assign(p,A);p.html=h+` <span class="box"></span>${o.unit?' '+o.unit:''}`;p.wexp=o.explain;return p;}
+function g19FromF(q,kind){if(q.kind==='fill')return g19FromFill(q,kind);if(q.kind==='choice')return null;const A=g19Ans(q.answer);if(!A)return null;
+  return Object.assign({kind,key:'f.'+q.key,lv:0,g19:true,gen:true,read:q.prompt,html:String(q.prompt)+` <span class="box"></span>${q.unit?' '+q.unit:''}`,fig:g19Fig(q.media),wexp:q.explain},A);}
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
     for(const U of units){const wid=`math.g${G}.${U.area==='katachi'?'B':U.area==='kurabe'?'C':'D'}.u${U.u}`,sk='g19_'+G+'_'+U.u;
@@ -4776,7 +4801,7 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
         else if(mode==='C'){const m={'＞':'>','＜':'<','＝':'='};p.ans=m[ans]||ans;p.choices=[{v:'>',label:'＞'},{v:'=',label:'＝'},{v:'<',label:'＜'}];}
         else{p.ans=ans;p.choices=(ch||[]).map(c=>({v:String(c),label:String(c)}));if(!p.choices.some(c=>c.v===ans))return;}
         qs.push(p);}));
-      SKILLS[sk]={id:wid,name:U.name,digits:true,all:()=>qs.map(p=>Object.assign({},p)),hint:(p,st)=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?(st<2?H[0]:H[1]):kidText(st<2?'図や 問題文を もう一度 よく 見よう。':'わかっている ことと、きかれている ことを 分けて 考えよう。',G);},reveal:p=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
+      SKILLS[sk]={id:wid,name:U.name,digits:true,all:()=>[...qs,...g19More(sk,G,qs)].map(p=>Object.assign({},p)),hint:(p,st)=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?(st<2?H[0]:H[1]):kidText(st<2?'図や 問題文を もう一度 よく 見よう。':'わかっている ことと、きかれている ことを 分けて 考えよう。',G);},reveal:p=>{if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
       const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=5).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
       if(st.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,g19u:U.u});}}
   const KN={2:{add:4,sub:5,num1000:8,kufu:8.5,add3d:9,kuku1:12,kuku2:13,kuku3:14,num10000:17},3:{kake:1,div:3,add4:4,rem:8,mul1:10,big:11,dec:12,mul2:14,frac:15},4:{big:1,div0:3,div:6,rem:8,round:10,rule:11,dec:12,decmd:16,frac:17},5:{seisu:1,multiple:5,decmul:7,decdiv:8,frac:11,fdec:12},6:{moji:2,fint:3,fracmul:4,fracdiv:5,mixcalc:8,hi:11}};
@@ -4818,7 +4843,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.38.0';
+const ISLAND_VERSION='0.39.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
