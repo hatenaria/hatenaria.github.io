@@ -5,6 +5,7 @@
 // 評価問題の 文や 図は 使わず、言い方は 自作。絵カードは 画像依頼セット07（assets/card）。
 // 国土（u02〜u07）は 国と町の 野原、食料生産（u08〜u11）は くらしの 港
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
+import { graphQ } from './shiryo.js';
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CARD_V = '0.5.0';
 // label を 省くと 絵だけ（「どの 家？」のように 名前が 答えに なって しまう ときに 使う）
@@ -176,6 +177,8 @@ const KOME_ORDER = { id: 'sh5c-kome-junban', prompt: '{米|こめ}づくりの {
 
 export function makeQuestion(tag, o) {
   const { rnd } = o;
+  if (tag === 'sh.5c.korekara' && rnd() < 0.35) return graphQ(tag, 'jikyu', 'sh5c-jikyu-graph', o); // グラフを 読む（農林水産省）
+  if (tag === 'sh.5c.kome' && rnd() < 0.25) return graphQ(tag, 'kome', 'sh5c-kome-graph', o);
   if (tag === 'sh.5c.uonzu') {
     const av = UONZU.filter((c) => !o.avoid?.has('u' + c.id)); const c = pick(av.length ? av : UONZU, rnd); o.avoid?.add('u' + c.id);
     const asZone = o.adv || rnd() < 0.5;

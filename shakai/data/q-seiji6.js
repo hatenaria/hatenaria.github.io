@@ -4,6 +4,7 @@
 // 6年 くらしの 港：u01 日本国憲法、u02 国の 政治の しくみと 選挙、u03 子育て支援の 政治、u04 震災復興の 政治、u17 日本と つながりの 深い 国々、u18 世界の 未来と 日本の 役割
 import { ORGANS, ARROWS, sankenSvg } from './sanken.js';
 import { KUNI, kuniQ } from './q-world5.js';
+import { graphQ } from './shiryo.js';
 
 const CARD_V = '0.13.0';
 const cimg = (id) => `assets/card/${id}.webp?v=${CARD_V}`;
@@ -184,6 +185,7 @@ const KUNI6_POOL = Object.values(KUNI6).map((x) => KUNI.find((k) => k.id === x.i
 /** o：{ rnd, avoid, adv } */
 export function makeQuestion(tag, o) {
   const { rnd } = o;
+  if (tag === 'sh.k.kokkai' && rnd() < 0.25) return graphQ(tag, 'tohyo', 'sh6k-tohyo-graph', o); // グラフを 読む（総務省）
   const take = (list, key) => { const av = list.filter((x, i) => !o.avoid?.has(key + i)); const it = pick(av.length ? av : list, rnd); o.avoid?.add(key + list.indexOf(it)); return [it, list.indexOf(it)]; };
   if (tag === 'sh.k.gensoku') {
     const [[q, a], i] = take(GEN_Q, 'g');

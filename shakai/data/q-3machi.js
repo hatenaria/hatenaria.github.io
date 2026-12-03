@@ -3,6 +3,7 @@
 // 119番・110番の しくみ、消火せん・防火水そう、こども110番の 家、道具と 年号の うつりかわり など）で 確かめた。
 // 評価問題の 文や 図は 使わず、言い方は 自作。「市の 様子」は 市ごとに ちがうので、どの 市にも 通じる ことだけ 問う。
 // 絵カードは 画像依頼セット07 依頼01〜05（assets/card。noka_nae は 実の ない 絵に 描き直した もの）
+import { graphQ } from './shiryo.js';
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CARD_V = '0.7.0';
@@ -120,6 +121,7 @@ const ORDERS = [
 
 export function makeQuestion(tag, o) {
   const { rnd } = o;
+  if (tag === 'sh.3s.utsuri' && rnd() < 0.3) return graphQ(tag, 'jinko', 'sh3s-jinko-graph', o); // グラフを 読む（かくうの ハテナ市）
   const ords = ORDERS.filter((x) => x.tag === tag && !o.avoid?.has(x.id));
   if (ords.length && rnd() < (tag === 'sh.3s.dogu' ? 0.5 : 0.3)) {
     const x = pick(ords, rnd); o.avoid?.add(x.id);
