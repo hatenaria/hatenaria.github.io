@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.19.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.20.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -19,6 +19,8 @@ import * as K4 from './data/q-4kurashi.js';
 import * as T3 from './data/q-3machi.js';
 import * as R5 from './data/q-5rei.js';
 import { buildLocal, SAMPLE_LOCAL } from './data/local.js';
+import { kantenOf } from './data/kanten.js'; // まとめテストの 観点
+import { KAN_BY_TAG, kanQ, kanAll } from './data/q-kangae.js'; // かんがえる 問題（思考・判断・表現）
 
 const $ = (s) => document.querySelector(s);
 const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3, R5]; // 問題を つくる もの（学年が ふえたら ここに 足す）
@@ -36,9 +38,10 @@ const CLEAR = 4;        // ☆：5問中 4問 以上を 自分で（ヒントな
 const DAY = 864e5;
 
 // ---------- 保存（冒険の書ごと。単独モードは この画面の 中だけ） ----------
-let S = { soloGrade: 4, course: {}, miss: {}, notes: {}, mem: {}, seen: {} };
+let S = { soloGrade: 4, course: {}, miss: {}, notes: {}, mem: {}, seen: {}, tests: {} };
 async function load() {
   try { const v = await Island.loadState(); if (v && typeof v === 'object') S = Object.assign(S, v); } catch (e) { /* 単独モード */ }
+  S.tests = S.tests || {};
 }
 let saveT = 0;
 function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { Island.saveState(S); } catch (e) { /* なにも しない */ } }, 300); }
@@ -95,7 +98,7 @@ export async function startById(id, hw = null) {
 }
 export function placeReady(place) { return place === 'annai' || (grade() >= 3 && UNITS.some((u) => u.place === place)); }
 async function courseOpen(c) {
-  if (c.extra === 'local') return true; // 地域の問題は ホームが 出す 単元だけ 届く
+  // 地域の問題も 単元の 開け閉めに したがう（'local' の 問題は shakai.g{学年}.local。GAS 2.30.1 から 先生が 開け閉めできる）
   if (Island.mode !== 'school') return true;
   try { return await Island.isUnitOpen(c.id); } catch (e) { return true; }
 }
@@ -164,7 +167,23 @@ export async function openPlace(place) {
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
-    sec.appendChild(row); box.appendChild(sec);
+    sec.appendChild(row);
+    // 📝 まとめテスト（単元が 開いて いて、さいごの コースも 開いて いる とき）
+    const trow = document.createElement('div'); trow.className = 'ulist trow';
+    let tn = 0;
+    for (const u of g.units) {
+      tn++;
+      if (!testable(u)) continue;
+      const main = u.courses.filter((c) => !c.extra);
+      if (!(await courseOpen(main[0])) || !(await courseOpen(main[main.length - 1]))) continue;
+      const last = (S.tests[u.id] || []).slice(-1)[0];
+      const tb = document.createElement('button'); tb.type = 'button'; tb.className = 'ubtn test';
+      tb.innerHTML = `<span class="ico">📝</span><span class="nm">${wordsHtml(F(g.floor ? `${tn}　まとめテスト` : 'まとめテスト'))}${last ? `<span class="lk"><span class="nw">${rubyHtml(F('{前|まえ}の テスト'))}</span><span class="nw">📘${stars3(last.chi)}</span>${last.shi[1] ? `<span class="nw">💡${stars3(last.shi)}</span>` : ''}</span>` : ''}</span>`;
+      tb.addEventListener('click', () => startTest(u));
+      trow.appendChild(tb);
+    }
+    if (trow.children.length) sec.appendChild(trow);
+    box.appendChild(sec);
   }
   $('#area').classList.add('on');
   setTimeout(() => box.querySelector('.ubtn:not(.shut)')?.focus({ preventScroll: true }), 30);
@@ -186,6 +205,7 @@ function makeSet(tags, n, opts = {}) {
 function newQ(tag, avoid, opts = {}) {
   const g = genOf(tag), seen = new Set(S.seen[tag] || []);
   let q = null;
+  if (KAN_BY_TAG[tag] && !opts.adv && rnd() < 0.25) { const kq = kanQ(tag, avoid, rnd); if (kq && !seen.has(kq.id)) return kq; } // かんがえる 問題を ときどき
   for (let k = 0; k < 8; k++) { q = g.makeQuestion(tag, { R: R(), rnd, avoid, ...opts }); if (!seen.has(q.id)) break; }
   return q;
 }
@@ -267,7 +287,7 @@ function finishQ(q, status) {
   L.res.push({ q, status });
   noteAfter(q.tag, status);
   // 13-6 その場で やり直し：まちがえた タグは、セットの おわりに 同じ タグの ちがう 問題を もう1問（最大2問。☆には 数えない）
-  if (L.i === L.qs.length - 1 && !L.redoAdded) {
+  if (L.i === L.qs.length - 1 && !L.redoAdded && L.mode !== 'test') {
     L.redoAdded = true;
     const miss = [...new Set(L.res.filter((r) => r.status !== 'self' && !r.q.redo).map((r) => r.q.tag))].slice(0, 2);
     const used = new Set(L.qs.map((x) => x.id));
@@ -281,7 +301,7 @@ function finishQ(q, status) {
 $('#lHint').addEventListener('click', () => { if (!ctl) return; const h = ctl.hint(); $('#lHint').hidden = !ctl.hintsLeft; if (h) say('hint', '💡 ヒント', rubyHtml(F(h)), false); });
 let nxT = 0;
 $('#lNext').addEventListener('click', () => { const t = performance.now(); if (t - nxT < 250) return; nxT = t; L.i++; if (L.i < L.qs.length) show(); else result(); });
-$('#lQuit').addEventListener('click', () => { ctl?.destroy(); ctl = null; hideTalk(); $('#lesson').classList.remove('on'); if (L && L.mode === 'course') openPlace(curPlace); else window.SHMAP?.resume(); L = null; });
+$('#lQuit').addEventListener('click', () => { ctl?.destroy(); ctl = null; hideTalk(); $('#lesson').classList.remove('on'); if (L && (L.mode === 'course' || L.mode === 'test')) openPlace(curPlace); else window.SHMAP?.resume(); L = null; });
 
 // ---------- チャレンジ ノート・ふくしゅう（共通仕様書 13-2・13-6） ----------
 // ノートに 入る：同じ タグを 2週間に 2回 まちがえる。
@@ -332,9 +352,86 @@ export function startNote(n = PER, hw = null) {
 }
 export function noteList() { return activeNotes().map((t) => ({ tag: t, label: rubyHtml(F(TAGS[t].ruby || TAGS[t].label)), since: S.notes[t].since, when: Rv.whenText(S.mem[t]) })); }
 
+// ---------- 📝 まとめテスト（観点別。手順書：まとめテスト（観点別）を ほかの島に作る） ----------
+// 10問：前半6問＝知識・技能（chi）、後半4問＝思考・判断・表現（shi）。ヒントは つかって よい。☆★・クリアには 影響しない。
+const TEST_N = 10, TEST_CHI = 6;
+const testable = (u) => !u.local && /\.u\d+$/.test(u.id) && u.courses.some((c) => !c.extra && !c.mix);
+/** 単元の 問題の もと：ふつうの コースの タグ（教科書の 例・地域の 問題は 入れない。足りない ときだけ 教科書の 例も つかう） */
+function testTags(u, withRei) { return [...new Set(u.courses.filter((c) => !c.mix && (!c.extra || c.extra === 'kan' || (withRei && c.extra === 'rei'))).flatMap((c) => c.tags))]; }
+function testPool(tags, u, pool = { chi: [], shi: [] }) {
+  const ids = new Set([...pool.chi, ...pool.shi].map((q) => q.id));
+  if (!pool.chi.length && !pool.shi.length) for (const q of kanAll(u.id, rnd)) { ids.add(q.id); pool.shi.push(q); } // かんがえる 問題
+  for (const t of tags) {
+    const g = genOf(t); if (!g) continue;
+    const avoid = new Set();
+    for (let k = 0; k < 60; k++) {
+      let q; try { q = g.makeQuestion(t, { R: R(), rnd, avoid, units: null }); } catch (e) { break; }
+      if (ids.has(q.id)) continue; ids.add(q.id);
+      q.kan = kantenOf(q); pool[q.kan].push(q);
+    }
+  }
+  return pool;
+}
+/** タグが かたよらない ように えらぶ（タグごとに じゅんばんに） */
+function spread(list, n) {
+  const by = new Map(); for (const q of list.sort(() => rnd() - 0.5)) { if (!by.has(q.tag)) by.set(q.tag, []); by.get(q.tag).push(q); }
+  const out = [], qs = [...by.values()];
+  while (out.length < n && qs.some((a) => a.length)) for (const a of qs) { if (a.length && out.length < n) out.push(a.shift()); }
+  return out;
+}
+function testSet(u) {
+  const base = testTags(u, false);
+  const pool = testPool(base, u);
+  // 知識の 問題が 6問に 足りない 単元は、教科書の 例（📘）の 問題も つかう
+  if (pool.chi.length < TEST_CHI || pool.chi.length + pool.shi.length < TEST_N) testPool(testTags(u, true).filter((t) => !base.includes(t)), u, pool);
+  let shi = spread(pool.shi, Math.min(TEST_N - TEST_CHI, pool.shi.length));
+  let chi = spread(pool.chi, Math.min(TEST_N - shi.length, pool.chi.length));
+  if (chi.length + shi.length < TEST_N) shi = shi.concat(spread(pool.shi.filter((q) => !shi.includes(q)), TEST_N - chi.length - shi.length));
+  return [...chi, ...shi];
+}
+function startTest(u) {
+  const qs = testSet(u); if (!qs.length) { toast('まだ テストが できないよ。'); return; }
+  run({ mode: 'test', unit: u, qs, title: `📝 まとめテスト　${u.ruby}` });
+}
+const stars3 = ([self, total]) => (!total ? '—' : self / total >= 0.8 ? '★★★' : self / total >= 0.5 ? '★★☆' : '★☆☆');
+async function testResult() {
+  const u = L.unit, cnt = { chi: { self: 0, hint: 0, total: 0 }, shi: { self: 0, hint: 0, total: 0 } };
+  for (const r of L.res) { const c = cnt[r.q.kan === 'shi' ? 'shi' : 'chi']; c.total++; if (r.status === 'self') c.self++; else if (r.status === 'hint') c.hint++; }
+  const rec = { d: today(), chi: [cnt.chi.self, cnt.chi.total, cnt.chi.hint], shi: [cnt.shi.self, cnt.shi.total, cnt.shi.hint] };
+  const T = (S.tests[u.id] = S.tests[u.id] || []); T.push(rec); if (T.length > 5) T.splice(0, T.length - 5);
+  const lines = [`📘 しる・できる　${stars3(rec.chi)}　${cnt.chi.total}もん{中|ちゅう} ${cnt.chi.self}もん じぶんで できた${cnt.chi.hint ? `（ヒントで ${cnt.chi.hint}もん）` : ''}`];
+  if (cnt.shi.total) lines.push(`💡 かんがえる　${stars3(rec.shi)}　${cnt.shi.total}もん{中|ちゅう} ${cnt.shi.self}もん じぶんで できた${cnt.shi.hint ? `（ヒントで ${cnt.shi.hint}もん）` : ''}`);
+  const all = cnt.chi.self + cnt.shi.self, n = cnt.chi.total + cnt.shi.total;
+  if (all < n) lines.push('まちがえた もんだいは チャレンジ ノートで れんしゅう できるよ。れんしゅう してから もう いちど テストしてみよう');
+  else lines.push('🎉 ぜんぶ じぶんで できたね！');
+  for (const t of L.noteNew || []) lines.push(`📒 チャレンジ ノートに「${TAGS[t].ruby}」を かいたよ`);
+  save();
+  try {
+    const by = {};
+    for (const r of L.res) { const id = `${u.id}#test`; const o = (by[id] = by[id] || { id, correct: 0, total: 0, self: 0, hint: 0, reveal: 0, review: 0 }); o.total++; if (r.status === 'self') { o.self++; o.correct++; } else if (r.status === 'hint') o.hint++; else o.reveal++; }
+    const clip = (x) => Math.max(0, Math.min(100, x));
+    const kv = (c) => ({ self: clip(c.self), hint: clip(c.hint), total: clip(c.total) });
+    await Island.record({ minutes: +((performance.now() - L.t0) / 60000).toFixed(1), skills: Object.values(by), notes: notesForRecord(), due: Rv.dueList(S.mem), mode: 'test',
+      test: { unit: u.id, name: u.name.replace(/ /g, '').slice(0, 40), chi: kv(cnt.chi), shi: kv(cnt.shi) } });
+  } catch (e) { /* なにも しない */ }
+  let gain = null; try { gain = await Island.reward(n); } catch (e) { /* なにも しない */ }
+  if (gain) lines.push(`🪙 コイン ＋${gain.coin}　🗺️ ちずの かけら ＋${gain.material}`);
+  const nk = cnt.shi.total ? 2 : 1; // 観点の 行は 同じ 大きさで
+  $('#rBody').innerHTML = lines.map((s, i) => `<p${i < nk ? ' class="kan"' : ''}>${rubyHtml(F(s))}</p>`).join('');
+  $('#rOwl').src = img(all >= n * 0.8 ? 'guide_happy' : 'guide_think');
+  $('#result').dataset.area = u.place;
+  $('#rHead').innerHTML = $('#lTitle').innerHTML;
+  $('#rStamp').innerHTML = '';
+  $('#rTitle').textContent = 'テスト おわり！';
+  hideTalk(); $('#lesson').classList.remove('on'); $('#result').classList.add('on'); tone([523, 659, 784], 0.2);
+  window.SHMAP?.refreshWallet?.();
+  setTimeout(() => $('#rBack').focus(), 50);
+}
+
 // ---------- けっか ----------
 async function result() {
   ctl?.destroy(); ctl = null;
+  if (L.mode === 'test') return testResult();
   const main = L.res.filter((r) => !r.q.redo), n = main.length, self = main.filter((r) => r.status === 'self').length, lines = [];
   const redo = L.res.filter((r) => r.q.redo);
   lines.push(`${n}もん{中|ちゅう} ${self}もん じぶんで できたね！`);
@@ -378,7 +475,7 @@ async function result() {
   setTimeout(() => $('#rBack').focus(), 50);
 }
 $('#rX').addEventListener('click', () => $('#rBack').click());
-$('#rBack').addEventListener('click', () => { $('#result').classList.remove('on'); const m = L && L.mode; L = null; if (m === 'course') openPlace(curPlace); else window.SHMAP?.resume(); });
+$('#rBack').addEventListener('click', () => { $('#result').classList.remove('on'); const m = L && L.mode; L = null; if (m === 'course' || m === 'test') openPlace(curPlace); else window.SHMAP?.resume(); });
 
 
 // ---------- しゃかいの ちず（14-8：みちのりと 6年間の ちず。島は データを わたすだけ） ----------

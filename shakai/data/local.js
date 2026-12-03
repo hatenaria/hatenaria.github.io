@@ -1,6 +1,7 @@
 // しゃかいの しま：地域の問題（先生が ホームの 先生用ページで 足す 問題。Island.localQuestions('shakai') で 受け取る）
 // 1問の 形は ホームの 返事（2026-12-02）どおり：{ id:'ち4-012', subject, grade, unit, course, type, q, answer, wrong, hint, explain, draft }
-// 島では 番号を つけない（GAS が つける）。単元に 結びつかない 問題（unit:'local'）は、学年ごとの「地域の 問題」に まとめる。
+// 島では 番号を つけない（GAS が つける）。単元に 結びつかない 問題（unit:'local'）は、学年ごとの「わたしたちの まち」に まとめる（ホーム 0.39.0 の お願い）。
+// コースの ID は「単元ID#ち:コース名（ルビを とった 名前）」。
 // ホームが まだ 対応して いない あいだは、?beta の ときだけ 下の ためしの データで 画面を 作る。
 
 export const SAMPLE_LOCAL = [
@@ -39,7 +40,7 @@ export function buildLocal(qs, UNITS) {
     if (!u) {
       const gid = `shakai.g${q.grade}.local`;
       u = UNITS.find((x) => x.id === gid);
-      if (!u) { u = { id: gid, grade: q.grade, place: 'nohara', strand: 'gendai', name: '地域の 問題', ruby: '{地域|ちいき}の {問題|もんだい}', book: '先生が つくった 問題', local: true, courses: [] }; UNITS.push(u); }
+      if (!u) { u = { id: gid, grade: q.grade, place: 'nohara', strand: 'gendai', name: 'わたしたちの まち', ruby: 'わたしたちの まち', book: '先生が つくった 問題', local: true, courses: [] }; UNITS.push(u); }
     }
     const tag = `local.${u.id}.${plainName(q.course)}`;
     if (!G.TAGS[tag]) {
