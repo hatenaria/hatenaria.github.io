@@ -356,6 +356,8 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 @media (max-width:700px),(max-height:520px){#dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}#act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
+<style>.skipT #sTitle{display:none!important}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -375,7 +377,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.6.0</div>
+  <div id="ver">えいごの しま v0.6.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -490,7 +492,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.6.0',APP_ID='eigo-island';
+const APP_VERSION='0.6.1',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
