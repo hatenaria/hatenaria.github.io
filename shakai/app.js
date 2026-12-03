@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.14.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.15.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -17,6 +17,7 @@ import * as G5 from './data/q-5ge.js';
 import * as G5J from './data/q-5jou.js';
 import * as K4 from './data/q-4kurashi.js';
 import * as T3 from './data/q-3machi.js';
+import { buildLocal, SAMPLE_LOCAL } from './data/local.js';
 
 const $ = (s) => document.querySelector(s);
 const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3]; // 問題を つくる もの（学年が ふえたら ここに 足す）
@@ -65,6 +66,7 @@ const GEN_NO = [
   [/^sh6-junban-(.+)$/, (m) => `し6-じ:${m[1]}`],
 ];
 function qNo(q) {
+  if (q.local) return q.no; // 地域の問題は GAS が つけた 番号（ち4-012）
   if (NO.has(q.id)) return NO.get(q.id);
   for (const [re, f] of GEN_NO) { const m = re.exec(q.id); if (m) return f(m).slice(0, 16); }
   const g = (TAGS[q.tag] || {}).grade || '';
@@ -91,11 +93,13 @@ export async function startById(id, hw = null) {
 }
 export function placeReady(place) { return place === 'annai' || (grade() >= 3 && UNITS.some((u) => u.place === place)); }
 async function courseOpen(c) {
+  if (c.extra === 'local') return true; // 地域の問題は ホームが 出す 単元だけ 届く
   if (Island.mode !== 'school') return true;
   try { return await Island.isUnitOpen(c.id); } catch (e) { return true; }
 }
 const starOf = (cid) => (S.course[cid] && S.course[cid].star) || 0;
-function unitStar(u) { return Math.min(...u.courses.map((c) => starOf(c.id))); }
+// 教科書の 例・地域の問題（extra）は 単元の ☆に 入れない
+function unitStar(u) { const cs = u.courses.filter((c) => !c.extra); return Math.min(...(cs.length ? cs : u.courses).map((c) => starOf(c.id))); }
 
 // ---------- エリアの 画面 ----------
 let curPlace = null;
@@ -154,7 +158,7 @@ export async function openPlace(place) {
       const open = await courseOpen(c), st = starOf(c.id);
       const nm = g.floor && u.courses.length === 1 ? u.ruby : c.ruby;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
@@ -311,8 +315,8 @@ export function startNote(n = PER, hw = null) {
   n = Math.max(1, Math.min(20, n));
   const notes = activeNotes(), due = dueNow();
   const seq = [...due.filter((t) => notes.includes(t)), ...due.filter((t) => !notes.includes(t)), ...notes.filter((t) => !due.includes(t))];
-  const mine = Object.keys(TAGS).filter((t) => TAGS[t].grade === grade());
-  const advPool = mine.length ? mine : Object.keys(TAGS).filter((t) => TAGS[t].grade <= grade());
+  const mine = Object.keys(TAGS).filter((t) => TAGS[t].grade === grade() && !TAGS[t].local);
+  const advPool = mine.length ? mine : Object.keys(TAGS).filter((t) => TAGS[t].grade <= grade() && !TAGS[t].local);
   if (!seq.length && !advPool.length) return false;
   const avoid = new Set(), qs = [];
   for (let i = 0; i < n; i++) {
@@ -339,7 +343,7 @@ async function result() {
       else if (C.star === 1 && C.day !== today()) { C.star = 2; lines.push(`★ 「${L.course.ruby}」ていちゃく！`); }
     } else if (!C.star) lines.push(`あと すこし！ ${n}もん{中|ちゅう} ${CLEAR}もん じぶんで できたら ☆だよ`);
     const u = L.unit;
-    try { await Island.progress({ id: u.id, name: u.name.replace(/ /g, ''), area: PLACES_INFO[u.place].name, star: unitStar(u) }); } catch (e) { /* なにも しない */ }
+    if (!u.local) try { await Island.progress({ id: u.id, name: u.name.replace(/ /g, ''), area: PLACES_INFO[u.place].name, star: unitStar(u) }); } catch (e) { /* なにも しない */ }
   } else lines.push(L.mode === 'review' ? '🔁 きょうの ふくしゅう おわり！' : L.adv ? '🚀 むずかしい もんだいに ちょうせん できたね' : '📒 ノートの れんしゅう おわり！');
   if (redo.length) lines.push(`🔄 やり{直|なお}し ${redo.length}もん{中|ちゅう} ${redo.filter((r) => r.status === 'self').length}もん できたよ`);
   const nx = [...new Set(L.res.map((r) => r.q.tag))].map((t) => S.mem[t]).filter(Boolean).map((m) => Rv.daysBetween(Rv.ymd(), Rv.nextDue(m))).sort((a, b) => a - b)[0];
@@ -398,7 +402,7 @@ const strandOf = (u) => {
 const TODO = {
 };
 export function openMap() {
-  const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok');
+  const units = UNITS.filter((u) => u.id !== 'shakai.g6.ok' && !u.local);
   const unitNo = (u) => +(u.id.match(/\.u(\d+)/) || [0, 0])[1];
   const path = units.slice().sort((a, b) => a.grade - b.grade || unitNo(a) - unitNo(b)).map((u, i) => ({ id: u.id, name: u.name, area: u.place, grade: u.grade, order: unitNo(u) }));
   const cells = [];
@@ -433,9 +437,20 @@ function tone(fs, dur) { try { ac = ac || new (window.AudioContext || window.web
 /** HTML に 書いた {漢字|よみ} を ふりがなの 設定に あわせる（class="fr"。data-src に もとの 文） */
 function frEl(el) { if (!el.dataset.src) el.dataset.src = el.textContent; el.innerHTML = rubyHtml(F(el.dataset.src)).replace(/\n/g, '<br>'); }
 export function refreshFr() { document.querySelectorAll('.fr').forEach(frEl); }
+// ---------- 地域の問題（ホームの 先生用ページで 先生が 足す。ホームの 返事 2026-12-02） ----------
+const BETA = /[?&]beta(=|&|$)/.test(location.search);
+async function loadLocal() {
+  let qs = null;
+  try { qs = await Island.localQuestions?.('shakai'); } catch (e) { qs = null; }
+  if (qs == null) qs = BETA ? SAMPLE_LOCAL : []; // ホームが まだ 対応して いない ときは ?beta だけ ためしの データ
+  const G = buildLocal(qs, UNITS);
+  if (!Object.keys(G.TAGS).length) return;
+  GENS.push(G); Object.assign(TAGS, G.TAGS);
+}
 export async function boot() {
   await load();
   refreshFr();
   await JP.loadJapan('');
+  await loadLocal();
   window.__sh = { S, TAGS, UNITS, makeSet, grade, QUIZ_KIT_VERSION }; // 確かめ用
 }
