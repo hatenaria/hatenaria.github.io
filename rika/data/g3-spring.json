@@ -653,7 +653,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g3_lens_use.webp",
+     "img": "assets/fig/fig_g3_lens_use2.webp",
      "alt": "虫めがねで 花を 見る 2人"
     }
    ],
@@ -684,7 +684,6 @@
      "alt": "虫めがねで 花を 見る 2人"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.spring.q25",
    "level": "basic",
    "skill": "rika.g3.B.spring.u2#lens",
