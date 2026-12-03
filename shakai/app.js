@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.22.4'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.22.5'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -541,7 +541,7 @@ export function refreshFr() { document.querySelectorAll('.fr').forEach(frEl); }
 const BETA = /[?&]beta(=|&|$)/.test(location.search);
 // ?chk：先生が 地域の問題の とどきかたを たしかめる（アドレスの さいごに &chk を つける。子どもには 出ない）
 const CHK = /[?&]chk(=|&|$)/.test(location.search);
-function showLocalCheck(qs, G) {
+function showLocalCheck(qs, G, info) {
   const n = Array.isArray(qs) ? qs.length : 0, dr = Array.isArray(qs) ? qs.filter((q) => q && q.draft).length : 0;
   const cs = UNITS.flatMap((u) => u.courses.filter((c) => c.extra === 'local').map((c) => `${u.name}／${c.name}`));
   const lines = [
@@ -549,7 +549,7 @@ function showLocalCheck(qs, G) {
     `つながり：${Island.connected ? 'ホームと つながって いる' : 'つながって いない（単独モード）'}`,
     `モード：${Island.mode === 'school' ? 'クラス' : Island.mode === 'home' ? '自習（地域の問題は とどかない）' : 'なし'}`,
     `受け取り：${typeof Island.localQuestions === 'function' ? 'できる' : 'できない（ホームが 古い）'}`,
-    ...(() => { try { if (typeof Island.localInfo !== 'function') return []; const i = Island.localInfo(); if (!i) return []; /* 共通 0.4.3〜 */ const tm = (x) => (x ? new Date(x).toLocaleString('ja-JP') : 'なし'); return [`受け取りの ようす：版 ${i.ver ?? 'なし'}・${i.count ?? 0}問・最後に 受けとった 時こく ${tm(i.at)}`, `受けとれなかった わけ：${i.err ? i.err + '（' + tm(i.errAt) + '）' : 'なし'}`]; } catch (e) { return ['受け取りの ようす：読めない（' + e.message + '）']; } })(),
+    ...(() => { try { const i = info; if (!i) return ['受け取りの ようす：なし（クラスに 入って いない）']; /* 共通 0.4.3〜（Island.localInfo は async） */ const tm = (x) => (x ? new Date(x).toLocaleString('ja-JP') : 'なし'); return [`受け取りの ようす：版 ${i.ver ?? 'なし'}・${i.count ?? 0}問・最後に 受けとった 時こく ${tm(i.at)}`, `受けとれなかった わけ：${i.err ? i.err + '（' + tm(i.errAt) + '）' : 'なし'}`]; } catch (e) { return ['受け取りの ようす：読めない（' + e.message + '）']; } })(),
     `とどいた 問題：${n}問（うち じゅんびちゅう ${dr}問）`,
     `形が ちがって 出さなかった 問題：${G.skip.length ? G.skip.join('、') : 'なし'}`,
     `島に 出した コース：${cs.length ? cs.join('、') : 'なし'}`,
@@ -567,7 +567,11 @@ async function loadLocal() {
   try { qs = await Island.localQuestions?.('shakai'); } catch (e) { qs = null; }
   if (qs == null) qs = BETA ? SAMPLE_LOCAL : []; // ホームが まだ 対応して いない ときは ?beta だけ ためしの データ
   const G = buildLocal(qs, UNITS);
-  if (CHK) showLocalCheck(qs, G);
+  if (CHK) {
+    let info = null;
+    try { if (typeof Island.localInfo === 'function') info = await Island.localInfo(); } catch (e) { info = { err: '読めない（' + e.message + '）' }; }
+    showLocalCheck(qs, G, info);
+  }
   if (!Object.keys(G.TAGS).length) return;
   GENS.push(G); Object.assign(TAGS, G.TAGS);
 }
