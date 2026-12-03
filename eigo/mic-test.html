@@ -58,8 +58,9 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid
 <option>Do you have a ruler?</option>
 </select></label>
 <div class="say" id="say"></div>
-<button id="bTalk" type="button" disabled>🎤 話す</button>
+<button id="bTalk" type="button" disabled>🎤 話す</button> <button id="bStop" type="button" disabled>おわり</button>
 <div class="res" id="rTalk"></div>
+<div id="ev"><small></small></div>
 <p><small>判定は甘めです。お手本の単語のうち、聞き取れた単語が6わりいじょうなら「つたわったよ」にします（the・a などの短い語は数えません）。</small></p>
 </section>
 
@@ -105,20 +106,32 @@ function judge(target,heard){
   return {tw,use,hit,rate:hit.length/use.length};
 }
 function showSay(){const t=$('#sel').value;$('#say').textContent=t;}
+let cur=null;
 function talk(){
-  const target=$('#sel').value,r=$('#rTalk');
-  const rec=new SR();rec.lang='en-US';rec.processLocally=true;rec.interimResults=false;rec.maxAlternatives=3;
-  let got=false;r.textContent='🎤 どうぞ、話してください…';$('#bTalk').disabled=true;const t0=Date.now();
-  rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);
-    let best=null;for(const a of alts){const j=judge(target,a);if(!best||j.rate>best.j.rate)best={a,j};}
+  const target=$('#sel').value,r=$('#rTalk'),ev=$('#ev');
+  const rec=new SR();cur=rec;rec.lang='en-US';rec.processLocally=true;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
+  let done=false,last='',alts=[];const t0=Date.now();const steps=[];
+  const step=n=>{steps.push(n+' '+((Date.now()-t0)/1000).toFixed(1)+'s');ev.textContent='うごき：'+steps.join(' → ');};
+  r.textContent='🎤 どうぞ、話してください…（話しおわったら「おわり」）';$('#bTalk').disabled=true;$('#bStop').disabled=false;
+  const finish=why=>{if(done)return;done=true;clearTimeout(timer);$('#bTalk').disabled=!ready;$('#bStop').disabled=true;
+    if(!last){r.innerHTML='<span class="ng">聞き取れた文が ありません</span>（'+why+'）';log('話す','聞き取りなし（'+why+'）／'+steps.join(' → '));return;}
+    let best=null;for(const a of (alts.length?alts:[last])){const j=judge(target,a);if(!best||j.rate>best.j.rate)best={a,j};}
     const {a,j}=best;const ok=j.rate>=0.6;const sec=((Date.now()-t0)/1000).toFixed(1);
-    r.innerHTML=(ok?'<span class="ok">⭕ つたわったよ！</span>':'<span class="ng">🔁 もういちど きいてみよう</span>')+'\n聞き取った文：'+a+'\n'+j.use.map(w=>'<span class="w '+(j.hit.includes(w)?'hit':'miss')+'">'+w+'</span>').join('')+'\n<small>'+Math.round(j.rate*100)+'%・'+sec+'秒・ほかの候補：'+(alts.slice(1).join(' / ')||'なし')+'</small>';
-    log('話す',target+' → '+a+'（'+Math.round(j.rate*100)+'%）');};
-  rec.onerror=e=>{r.innerHTML='<span class="ng">聞き取れませんでした：'+e.error+'</span>'+(e.error==='not-allowed'?'\nマイクの使用を「許可」してください。':e.error==='language-not-supported'?'\n言語パックが入っていません。2を押してください。':'');log('話す','エラー '+e.error);};
-  rec.onend=()=>{$('#bTalk').disabled=!ready;if(!got&&!/聞き取れません/.test(r.textContent))r.textContent='声が 聞こえませんでした。マイクに近づいて、もう一度。';};
-  try{rec.start();}catch(e){r.textContent='始められませんでした：'+e.message;$('#bTalk').disabled=!ready;}
+    r.innerHTML=(ok?'<span class="ok">⭕ つたわったよ！</span>':'<span class="ng">🔁 もういちど きいてみよう</span>')+'\n聞き取った文：'+a+'\n'+j.use.map(w=>'<span class="w '+(j.hit.includes(w)?'hit':'miss')+'">'+w+'</span>').join('')+'\n<small>'+Math.round(j.rate*100)+'%・'+sec+'秒・'+why+'・ほかの候補：'+(alts.slice(1).join(' / ')||'なし')+'</small>';
+    log('話す',target+' → '+a+'（'+Math.round(j.rate*100)+'%・'+why+'）');};
+  const timer=setTimeout(()=>{step('8秒で止める');try{rec.stop();}catch(e){}setTimeout(()=>finish('8秒で止めた'),1500);},8000);
+  rec.onstart=()=>step('開始');rec.onaudiostart=()=>step('マイクON');rec.onsoundstart=()=>step('音あり');rec.onspeechstart=()=>step('声あり');
+  rec.onspeechend=()=>step('声おわり');rec.onaudioend=()=>step('マイクOFF');
+  rec.onresult=e=>{const res=e.results[e.results.length-1];last=res[0].transcript;
+    if(res.isFinal){alts=[...res].map(x=>x.transcript);step('確定');finish('確定');}
+    else r.textContent='🎤 聞き取り中：'+last;};
+  rec.onerror=e=>{step('エラー '+e.error);if(done)return;done=true;clearTimeout(timer);$('#bTalk').disabled=!ready;$('#bStop').disabled=true;
+    r.innerHTML='<span class="ng">聞き取れませんでした：'+e.error+'</span>'+(e.error==='not-allowed'?'\nマイクの使用を「許可」してください。':e.error==='language-not-supported'?'\n言語パックが入っていません。2を押してください。':e.error==='no-speech'?'\n声が聞こえませんでした。マイクに近づいて、もう一度。':'');log('話す','エラー '+e.error+'／'+steps.join(' → '));};
+  rec.onend=()=>{step('おわり');setTimeout(()=>finish('とまった'),300);};
+  try{rec.start();}catch(e){r.textContent='始められませんでした：'+e.message;$('#bTalk').disabled=!ready;$('#bStop').disabled=true;}
 }
-$('#bCheck').onclick=check;$('#bInstall').onclick=install;$('#bTalk').onclick=talk;$('#sel').onchange=showSay;showSay();
+function stopTalk(){if(cur){try{cur.stop();}catch(e){}}}
+$('#bCheck').onclick=check;$('#bInstall').onclick=install;$('#bTalk').onclick=talk;$('#bStop').onclick=stopTalk;$('#sel').onchange=showSay;showSay();
 log('ひらいた',dev+(ver?' Chrome '+ver:''));
 })();
 </script>
