@@ -16,6 +16,7 @@
 // cells の soon：まだ ない マスに 出す ことば（ふつう「じゅんびちゅう」。'' で 出さない。例：'せいかつかで まなぶよ'）。strands の note：行の 名前の 下の 小さい せつめい
 
 import { rich } from './quiz-kit.js';
+import { installFitText } from './fit-text.js?v=0.42.0';
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
 export const LEARN_MAP_VERSION = '0.3.0';
@@ -274,3 +275,5 @@ export function openLearnMap(data, progress = {}, opts = {}) {
   setTimeout(() => (body.querySelector('.lm-u.now') || x).focus({ preventScroll: true }), 0);
   return close;
 }
+
+installFitText(); // へんな 改行を なくす（共通 0.4.2）

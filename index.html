@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.41.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.41.0">
-<link rel="manifest" href="manifest.json?v=0.41.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.42.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.42.0">
+<link rel="manifest" href="manifest.json?v=0.42.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -55,7 +55,8 @@
   /* 文章は分かち書きのすき間で折り返し、行は左そろえ（かたまりごと中央に置く） */
   .modal .body{font-size:22px;line-height:1.8;white-space:pre-line;text-align:left;width:fit-content;max-width:100%;margin:8px auto 22px;
     word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
-  .modal h2,.notice h3,.notice p,.info .title,.info .sub,.iname{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+  .notice p,.info .sub{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+  .modal h2,.notice h3,.info .title,.iname{word-break:keep-all;overflow-wrap:normal;line-break:strict}
   .modal .small{font-size:17px;color:#5c5140;text-align:center;line-height:1.5} /* v0.18.0：小さく うすくて よみにくかった（14px #8a7e6c） */
   .row{display:flex;gap:14px;align-items:center}.row.end{justify-content:flex-end}.row.center{justify-content:center}.row.between{justify-content:space-between;margin-top:14px}
   .col{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
@@ -200,7 +201,7 @@
   .poll.ask{background:#fff6dc}.poll.wait{background:#f4efe4}.poll.done{background:#f7fbf3}
   .poll h3{margin:2px 0 4px;font-size:20px}.pmeta{margin:0 0 6px;font-size:15px;color:#7a6a50}
   .popts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:6px 0}
-  .popt{min-height:60px;font-size:19px;padding:6px 10px;word-break:keep-all;overflow-wrap:anywhere}
+  .popt{min-height:60px;font-size:19px;padding:6px 10px;word-break:keep-all;overflow-wrap:normal}
   .pmine{margin:6px 0;font-weight:bold;color:#3f8a4f}.pnote{margin:4px 0;font-size:15px;color:#8a5a10}
   .pres{display:flex;flex-direction:column;gap:6px;margin:6px 0}
   .prow{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 2.2em;gap:8px;align-items:center;font-size:18px}.prow.win .plab{font-weight:bold}.prow.win .plab::before{content:'👑 '}
@@ -317,7 +318,7 @@
   .thxw{font-size:22px;font-weight:bold;color:#c2456f}.thxf{font-size:15px;color:#7a6a50;margin-top:4px}
   .thxmates{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;max-height:30vh;overflow:auto;padding:2px}
   .thxwords{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
-  .thxmates .btn,.thxwords .btn{min-height:52px;font-size:18px;word-break:keep-all;overflow-wrap:anywhere}
+  .thxmates .btn,.thxwords .btn{min-height:52px;font-size:18px;word-break:keep-all;overflow-wrap:normal}
   .perr{color:#c0392b;font-weight:bold;min-height:1.2em;margin:4px 0}
   /* きせかえや */
   .kisekae .tabs{margin:6px 0}
@@ -442,6 +443,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.41.0"></script>
+<script type="module" src="home/main.js?v=0.42.0"></script>
 </body>
 </html>

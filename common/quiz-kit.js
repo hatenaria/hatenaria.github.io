@@ -12,6 +12,7 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
+import { installFitText } from './fit-text.js?v=0.42.0';
 
 export const QUIZ_KIT_VERSION = '0.7.1';
 
@@ -840,3 +841,5 @@ export function mountQuestion(root, question, opts = {}) {
     destroy() { document.removeEventListener('keydown', onKey); root.innerHTML = ''; },
   };
 }
+
+installFitText(); // へんな 改行を なくす（共通 0.4.2）

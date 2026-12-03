@@ -3,7 +3,8 @@
 // showPicker({ mode: 'manage' })  … ホーム用。作る・消す・選ぶ
 // 戻り値：選ばれた冒険の書 {id, name, createdAt}（ホームへ移るときは null）
 
-import * as books from './books.js?v=0.41.0';
+import * as books from './books.js?v=0.42.0';
+import { installFitText } from './fit-text.js?v=0.42.0';
 
 const CSS = `
 .gi-picker{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
@@ -21,13 +22,14 @@ const CSS = `
 .gi-del{background:#f3d3cf;box-shadow:0 4px 0 #c99a94;font-size:20px}
 .gi-new{background:#9be3a8;box-shadow:0 4px 0 #5fb06d}
 .gi-msg{font-size:22px;line-height:1.7;text-align:left;width:fit-content;max-width:100%;margin:8px auto 18px;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
-.gi-card h2,.gi-note,.gi-btn{word-break:keep-all;overflow-wrap:anywhere}
+.gi-note{word-break:keep-all;overflow-wrap:anywhere}
+.gi-card h2,.gi-btn{word-break:keep-all;overflow-wrap:normal;line-break:strict}
 @media (max-width:700px){.gi-card{padding:20px 18px}.gi-card h2{font-size:23px}.gi-btn{font-size:19px;min-height:56px}.gi-msg{font-size:18px}}
 .gi-err{color:#b3261e;font-size:20px;min-height:1.5em;text-align:center}
 .gi-input{width:100%;box-sizing:border-box;font-size:26px;padding:12px 16px;border-radius:14px;border:3px solid #e9dfcc;font-family:inherit}
 .gi-note{font-size:16px;color:#7a6e5d;text-align:center;margin-top:16px}
 .gi-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px}
-.gi-grade{min-height:76px;font-size:28px;background:#fff;box-shadow:0 4px 0 #c9bfae;border:3px solid #e9dfcc}
+.gi-grade{min-height:76px;font-size:28px;padding:4px 8px;background:#fff;box-shadow:0 4px 0 #c9bfae;border:3px solid #e9dfcc}
 `;
 
 function el(tag, attrs = {}, ...children) {
@@ -163,3 +165,5 @@ export function showPicker({ mode = 'select', homeUrl = null } = {}) {
     renderList();
   });
 }
+
+installFitText(); // へんな 改行を なくす（共通 0.4.2）
