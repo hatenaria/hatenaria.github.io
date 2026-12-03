@@ -444,6 +444,8 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 /* けっか */
 .resitem{border:none;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--shadow)}
 </style>
+<script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
+<style>.skipT #sTitle{display:none!important}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -453,7 +455,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.39.0</div>
+  <div id="proto">さんすう アイランド v0.39.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4843,7 +4845,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.39.0';
+const ISLAND_VERSION='0.39.1';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -5675,6 +5677,8 @@ window.__sq={bugInfo,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,simil
   try{const q=new URLSearchParams(location.search);const sv=q.get('start');if(!sv&&ARRIVE){$('#sTitle').classList.remove('on');enter();}
   else if(sv&&sv!=='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>startById(sv,+q.get('n')||0,q.get('hw')),400);}
   else if(sv==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
+  /* タイトルを とばさなかった とき（はじめての 子など）は、かくした タイトルを もどす（v0.39.1） */
+  if($('#sTitle').classList.contains('on'))document.documentElement.classList.remove('skipT');
 })();
 })();
 </script>
