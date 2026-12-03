@@ -2,6 +2,7 @@
 // 1かい＝縄文〜平安（sh6-05〜07）、2かい＝鎌倉〜江戸（sh6-08〜12）、3かい＝明治〜戦後（sh6-13〜16）、屋上＝開いた 時代を まぜた 総まとめ
 import { HIST } from './hist6.js';
 import { SHOIN_PARTS, shoinSvg } from './shoin.js';
+import { NENPYO, nenpyoQ, graphQ } from './shiryo.js';
 
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -35,6 +36,9 @@ for (const u of [7, 8, 9, 10, 11, 12, 13, 15, 16]) TAGS[`sh.r.mono.${pad(u)}`] =
 TAGS['sh.r.shoin'] = { label: '書院造の 部屋', ruby: '{書院造|しょいんづくり}の {部屋|へや}', grade: 6, unit: 9 };
 TAGS['sh.r.junban'] = { label: '時代の 順番', ruby: '{時代|じだい}の {順番|じゅんばん}', grade: 6 };
 /** その 単元の タグ */
+// 資料を 読む：年表（5つの 時代の まとまり）と 選挙権の グラフ
+for (const [k, S] of Object.entries(NENPYO)) TAGS[`sh.r.nen.${k}`] = { label: `年表を 読む（${S.name}）`, ruby: `{年表|ねんぴょう}を {読|よ}む（${S.nameR}）`, grade: 6, unit: S.unit };
+TAGS['sh.r.senkyo'] = { label: 'グラフを 読む（選挙権の 広がり）', ruby: 'グラフを {読|よ}む（{選挙権|せんきょけん}の {広|ひろ}がり）', grade: 6, unit: 14 };
 export const tagsOfUnit = (u) => Object.keys(TAGS).filter((t) => TAGS[t].unit === u);
 
 // 時代の 名前（教科書の 年表の 順）
@@ -157,6 +161,8 @@ export function makeQuestion(tag, o) {
     return { tag, id: `sh6-shoin-${p.id}`, kind: 'choice', retry: true, prompt: '{書院造|しょいんづくり}の {部屋|へや}の、{赤|あか}い わくの ところを {何|なん}と いうかな？',
       media: { html: `<div class="sh-map">${shoinSvg({ red: p.id })}</div>` }, options: opts, answer: opts.indexOf(p.ruby), hints: [p.expl], expl };
   }
+  if (tag.startsWith('sh.r.nen.')) return nenpyoQ(tag, tag.slice(-1), o);
+  if (tag === 'sh.r.senkyo') return graphQ(tag, 'senkyo', 'sh6-senkyo', o);
   if (MONO[tag]) return monoQ(tag, o);
   const m = /^sh\.r\.([jd])\.(\d\d)$/.exec(tag); if (!m) throw new Error('しらない タグ ' + tag);
   const k = m[1], u = +m[2];

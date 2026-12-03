@@ -3,6 +3,7 @@
 // メディアと ニュース番組の できるまで、POSシステム、自然災害への そなえ、森林と 林業、四大公害病 など）。評価問題の 文や 図は 使わず、言い方は 自作。
 // 工業・情報（u12〜u18）は くらしの 港、環境（u19〜u21）は 国と町の 野原
 import { mapSvg } from './q-japan.js';
+import { graphQ } from './shiryo.js';
 import { PREFS } from './japan.js';
 const CARD_V = '0.13.0';
 const card = (id, label) => ({ img: `assets/card/${id}.webp?v=${CARD_V}`, label });
@@ -217,6 +218,7 @@ export function makeQuestion(tag, o) {
     const av = SHURUI_Q.filter((x, i) => !o.avoid?.has('s' + i)); const it = pick(av.length ? av : SHURUI_Q, rnd); const i = SHURUI_Q.indexOf(it); o.avoid?.add('s' + i);
     return { tag, id: `sh5k-shurui-${i}`, kind: 'choice', retry: true, prompt: `「${it[0]}」を つくるのは、どの {工業|こうぎょう}かな？`, options: SHURUI, answer: it[1], hints: ['{何|なに}で できて いるか、{何|なん}に {使|つか}うかを {考|かんが}えよう。'], expl: `${SHURUI[it[1]]}だね。${SHURUI_H[it[1]]}` };
   }
+  if (tag === 'sh.5j.media' && rnd() < 0.3) return graphQ(tag, 'media', 'sh5j-media-graph', o); // グラフを 読む（総務省の 統計）
   if (tag === 'sh.5k.chiiki' && rnd() < 0.5) { const q = zoneMapQ(o); if (q) return q; }
   const od = ORDERS[tag];
   // 順番の 問題は タグの 中で ときどき（工程は 2回に 1回）

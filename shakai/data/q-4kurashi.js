@@ -4,6 +4,7 @@
 // 「県の 広がり」「先人の はたらき」などは、ふだんは かくうの 地域（ハテナ県・ハテナ村）で 練習し、「教科書の 例」コースで 教科書が とり上げる 実在の 地域（宮城県・金沢市・愛媛県・通潤橋）を あつかう。
 // 水・ごみ（u03・u04）は くらしの 港、自然災害（u05）・伝統・文化（u06）・特色ある 地域（u08）は 国と町の 野原
 import { mapSvg } from './q-japan.js';
+import { graphQ } from './shiryo.js';
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CARD_V = '0.6.0';
@@ -351,6 +352,7 @@ export function makeQuestion(tag, o) {
     o.avoid?.add(SENJIN_ORDER.id);
     return { tag, id: SENJIN_ORDER.id, kind: 'order', retry: true, prompt: SENJIN_ORDER.prompt, items: SENJIN_ORDER.items, hints: [SENJIN_ORDER.hint], expl: SENJIN_ORDER.expl };
   }
+  if (tag === 'sh.4k.gomi' && rnd() < 0.3) return graphQ(tag, 'gomi', 'sh4k-gomi-graph', o); // グラフを 読む（かくうの ハテナ市）
   if (tag === 'sh.4k.rei.tsujun' && !o.avoid?.has(TSUJUN_ORDER.id) && rnd() < 0.2) {
     o.avoid?.add(TSUJUN_ORDER.id);
     return { tag, id: TSUJUN_ORDER.id, kind: 'order', retry: true, prompt: TSUJUN_ORDER.prompt, items: TSUJUN_ORDER.items, hints: [TSUJUN_ORDER.hint], expl: TSUJUN_ORDER.expl };
