@@ -15,7 +15,8 @@ const TYPES = new Set(['choice', 'multi', 'order', 'text']);
 const plainName = (s) => String(s).replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
-const list = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : [x]).map(String);
+// 文字で とどいた ときも 「／」で 分ける（order・multi・text の 別解）
+const list = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : String(x).split(/[／]/)).map((s) => String(s).trim()).filter(Boolean);
 const DRAFT = '（じゅんびちゅう）';
 
 /** 問題の 形を たしかめる（こわれた 行は 出さない） */
@@ -32,10 +33,11 @@ function ok(q) {
 
 /** 地域の問題を UNITS（コース）と 問題を つくる もの（GENS の 形）に する */
 export function buildLocal(qs, UNITS) {
-  const G = { TAGS: {}, Q: {}, makeQuestion };
+  const G = { TAGS: {}, Q: {}, makeQuestion, skip: [] }; // skip：形が ちがって 出さなかった 問題の id（?chk で 先生に 見せる）
   if (!Array.isArray(qs)) return G;
-  for (const q of qs) {
-    if (!ok(q)) continue;
+  for (let q of qs) {
+    if (q && typeof q === 'object') q = { ...q, grade: Number(q.grade) }; // 学年が 文字で とどいても よい
+    if (!ok(q)) { G.skip.push(String(q?.id ?? '?')); continue; }
     let u = UNITS.find((x) => x.id === q.unit && x.grade === q.grade);
     if (!u) {
       const gid = `shakai.g${q.grade}.local`;

@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.21.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.21.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -538,11 +538,32 @@ function frEl(el) { if (!el.dataset.src) el.dataset.src = el.textContent; el.inn
 export function refreshFr() { document.querySelectorAll('.fr').forEach(frEl); }
 // ---------- 地域の問題（ホームの 先生用ページで 先生が 足す。ホームの 返事 2026-12-02） ----------
 const BETA = /[?&]beta(=|&|$)/.test(location.search);
+// ?chk：先生が 地域の問題の とどきかたを たしかめる（アドレスの さいごに &chk を つける。子どもには 出ない）
+const CHK = /[?&]chk(=|&|$)/.test(location.search);
+function showLocalCheck(qs, G) {
+  const n = Array.isArray(qs) ? qs.length : 0, dr = Array.isArray(qs) ? qs.filter((q) => q && q.draft).length : 0;
+  const cs = UNITS.flatMap((u) => u.courses.filter((c) => c.extra === 'local').map((c) => `${u.name}／${c.name}`));
+  const lines = [
+    '📍 地域の問題の たしかめ（?chk）',
+    `つながり：${Island.connected ? 'ホームと つながって いる' : 'つながって いない（単独モード）'}`,
+    `モード：${Island.mode === 'school' ? 'クラス' : Island.mode === 'home' ? '自習（地域の問題は とどかない）' : 'なし'}`,
+    `受け取り：${typeof Island.localQuestions === 'function' ? 'できる' : 'できない（ホームが 古い）'}`,
+    `とどいた 問題：${n}問（うち じゅんびちゅう ${dr}問）`,
+    `形が ちがって 出さなかった 問題：${G.skip.length ? G.skip.join('、') : 'なし'}`,
+    `島に 出した コース：${cs.length ? cs.join('、') : 'なし'}`,
+  ];
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9500;background:#fffdf3;border:3px solid #a58fd8;border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.7;max-width:min(92vw,640px);box-shadow:0 6px 18px rgba(0,0,0,.2);white-space:pre-wrap';
+  d.textContent = lines.join('\n') + '\n（タップで とじる）';
+  d.addEventListener('click', () => d.remove());
+  document.body.appendChild(d);
+}
 async function loadLocal() {
   let qs = null;
   try { qs = await Island.localQuestions?.('shakai'); } catch (e) { qs = null; }
   if (qs == null) qs = BETA ? SAMPLE_LOCAL : []; // ホームが まだ 対応して いない ときは ?beta だけ ためしの データ
   const G = buildLocal(qs, UNITS);
+  if (CHK) showLocalCheck(qs, G);
   if (!Object.keys(G.TAGS).length) return;
   GENS.push(G); Object.assign(TAGS, G.TAGS);
 }
