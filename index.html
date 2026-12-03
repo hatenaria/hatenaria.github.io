@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.35.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.35.0">
-<link rel="manifest" href="manifest.json?v=0.35.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.36.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.36.0">
+<link rel="manifest" href="manifest.json?v=0.36.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -227,6 +227,12 @@
   .skycard{display:flex;flex-direction:column;align-items:center;gap:4px;background:#1b2a5a;border-radius:12px;padding:8px;font-size:16px}.skycard small{color:#bcd3ff}.skycard .skyshape{width:90px;height:90px}
   .skyq{width:90px;height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#56679a;background:#0b1538;border-radius:10px}
   .gstages{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}.gst{padding:4px 10px;border-radius:999px;background:#eee6d2;color:#8a7a5a;font-weight:bold}.gst.done{background:#d8efc9;color:#3f6b2a}.gst.now{background:#ffd75e;color:#3b2a00}
+.libshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:56vh;overflow:auto;padding:4px}
+  .libbook{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border-radius:12px;border:3px solid #e3c99a;background:#fff8e8;cursor:pointer;font:inherit;color:#3a3226}.libbook b{font-size:17px}.libbook small{color:#8a7a5a;font-size:13px}.libbook.done{border-color:#9fd08a;background:#f1faea}.libbook.locked{opacity:.55;cursor:default}.libicon{font-size:34px}
+  .modal.lib{width:min(920px,96vw);max-width:none}
+  .libpage{box-sizing:border-box;width:100%;writing-mode:vertical-rl;font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","Klee One",serif;font-size:26px;line-height:1.9;letter-spacing:.06em;height:min(46vh,380px);overflow-x:auto;background:#fffdf6;border:2px solid #eadcbc;border-radius:12px;padding:18px 22px;margin:6px 0}
+  .libpage p{margin:0}.libno{text-align:center;color:#8a7a5a;margin:0}
+  .libchoices{display:flex;flex-direction:column;gap:8px;margin:8px 0}.libchoices .btn{font-size:20px}.libchoices .btn.ng{background:#f6c9c4}
   .giftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4c9;border:2px solid #f0c84a;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:18px;font-weight:bold}
   .giftlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 10px}
   .giftrow{display:flex;gap:14px;align-items:center;background:#fffbea;border-radius:12px;padding:10px 14px;border:2px solid #f3dc8a}.giftrow.sal{background:#eef8ff;border-color:#b9dcf5}
@@ -367,6 +373,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.35.0"></script>
+<script type="module" src="home/main.js?v=0.36.0"></script>
 </body>
 </html>
