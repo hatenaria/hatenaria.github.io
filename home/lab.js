@@ -1,7 +1,7 @@
-// ハテナリア ホーム：🧪 かんさつラボの りか あそび（0.39.0）
+// ハテナリア ホーム：🧪 かんさつラボの りか あそび（0.40.0）
 // 理科クエスト「りか遊び」の あそび方を もとに、ハテナリアの 形で つくりなおした もの（3年 理科：じしゃく・光・電気）
 // 1かい あそぶのに あそびけん 1まい。はじめて クリアすると 🪙10、2かいめ からは 🪙2
-export const LAB_VERSION = '0.39.0';
+export const LAB_VERSION = '0.40.0';
 export const PLAY_TICKET = 'play-ticket';
 const REWARD = { first: 10, again: 2 };
 
@@ -140,7 +140,7 @@ export async function openLab(ctx) {
 
   // ---------------------------------------------------------------- ひかりの ミラー めいろ
   async function mirror() {
-    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.39.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
+    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.40.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
     const stages = MIRRORS.map((lv) => lv[rnd(lv.length)]);
     let st = 0, moves = 0;
     const play = () => openModal((m) => {

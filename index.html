@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.39.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.39.0">
-<link rel="manifest" href="manifest.json?v=0.39.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.40.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.40.0">
+<link rel="manifest" href="manifest.json?v=0.40.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -246,7 +246,7 @@
   .mirror:focus-visible,.mirror.kfocus{outline:3px solid #ffd75e;border-radius:6px}
   .cirboard{display:grid;gap:4px;background:#e9e2d0;padding:6px;border-radius:12px;max-width:min(430px,100%);margin:0 auto}
   .circell{aspect-ratio:1;border:0;border-radius:8px;background:#fffdf6;padding:0;cursor:pointer}.circell.fixed{background:#f1ede2;cursor:default}.circell svg{width:100%;height:100%;display:block}
-  /* 0.39.0：つりぼり */
+  /* 0.40.0：つりぼり */
   .modal.tsuri{width:min(900px,96vw);max-width:none}
   .tspots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 12px}
   .tspot{position:relative;height:120px;border:3px solid #fff;border-radius:14px;background-size:cover;background-position:center 70%;box-shadow:0 3px 0 #b9cfe0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden;font:inherit}
@@ -272,7 +272,7 @@
   .tres{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}.tresc{display:flex;flex-direction:column;align-items:center;background:#f3f8ff;border-radius:12px;padding:8px;width:180px}.tresc img{width:100%}
   @keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   @media (max-width:640px){.tfoot{flex-direction:column;align-items:stretch}.tact{min-width:0}}
-  /* 0.39.0：いきものかん */
+  /* 0.40.0：いきものかん */
   .modal.mushi{width:min(900px,96vw);max-width:none}.modal.mushi.play{padding:10px 12px}
   .mtabs{display:flex;gap:8px;margin:4px 0 6px;flex-wrap:wrap}.mtabs .btn{background:#f1ede2;box-shadow:0 3px 0 #cfc6b0}.mtabs .btn.on{background:#ffd75e;box-shadow:0 3px 0 #d8a93a}
   .mgrid img{aspect-ratio:1/1}.mdetail img{width:min(300px,100%);background:#f4f8ee}
@@ -282,6 +282,20 @@
   .mcard img{width:min(220px,46vh);aspect-ratio:1;object-fit:contain;background:#f4f8ee;border-radius:12px}.mcard .mname{font-size:20px}
   .mcard .mq{font-size:17px;margin:0;text-align:center;line-height:1.5}.mcard .mq.ok{color:#2d7a4f}.mcard .mq.ng{color:#b8473a}
   .mcard .row{justify-content:center;gap:10px;flex-wrap:wrap}.mcard .btn.go{min-width:0;font-size:19px}.mcard .btn.go.no{background:#6aa9d8;box-shadow:0 5px 0 #3f7aa8}
+  /* 0.40.0：つきの かたち */
+  .modal.sky.moon{width:min(920px,96vw);height:auto;max-height:95vh;overflow:auto}
+  .mhud{margin:2px 0;color:#5b6b78;font-weight:bold}
+  .mlab{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}.moonwrap{flex:1 1 300px;max-width:380px}.moonwrap[hidden]{display:none}.morbit{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:14px}
+  .mside{flex:1 1 320px;min-width:0}.mside .mq{font-size:18px;margin:0 0 8px;line-height:1.5}
+  .mchoices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mchoice{display:flex;flex-direction:column;align-items:center;gap:2px;background:#1a2340;color:#fff;border:3px solid transparent;border-radius:12px;padding:6px 2px;font:inherit;cursor:pointer}
+  .mchoice small{font-size:11.5px;line-height:1.25;text-align:center}.mchoice:hover:not([disabled]){border-color:#ffd666}
+  .mchoice.ok{border-color:#5fd38d;background:#1f4a35}.mchoice.ng{border-color:#e8483b;background:#4a2222}.mchoice[disabled]{cursor:default}
+  .mans{margin-top:10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .mres{display:flex;gap:10px;align-items:center;background:#f3f6ff;color:#2b2f3a;border-radius:12px;padding:8px 12px}.mres.ok b{color:#2d7a4f}.mres.ng b{color:#b8473a}.mres p{margin:4px 0 0;line-height:1.5}
+  .mres canvas{background:#0d1430;border-radius:50%}
+  .mdone .body{font-size:18px}.mrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mmini{display:flex;flex-direction:column;align-items:center;width:78px;background:#1a2340;color:#fff;border-radius:10px;padding:4px}.mmini small{font-size:11px;text-align:center}
+  @media (max-width:640px){.mchoices{grid-template-columns:repeat(4,1fr)}.mchoice small{font-size:10px}}
   .giftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4c9;border:2px solid #f0c84a;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:18px;font-weight:bold}
   .giftlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 10px}
   .giftrow{display:flex;gap:14px;align-items:center;background:#fffbea;border-radius:12px;padding:10px 14px;border:2px solid #f3dc8a}.giftrow.sal{background:#eef8ff;border-color:#b9dcf5}
@@ -422,6 +436,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.39.0"></script>
+<script type="module" src="home/main.js?v=0.40.0"></script>
 </body>
 </html>

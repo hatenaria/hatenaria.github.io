@@ -68,6 +68,7 @@ export async function openPlanetarium(ctx) {
     const nameBtn = h('button', { class: 'btn small on', 'data-act': 'skynames', type: 'button', 'aria-pressed': 'true' }, '🔤 なまえ');
     const findBtn = h('button', { class: 'btn small go', 'data-act': 'skyfind', type: 'button' }, '🔍 みつけよう');
     const bookBtn = h('button', { class: 'btn small', 'data-act': 'skybook', type: 'button' }, '📖 せいざ ずかん');
+    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.40.0').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.40.0
     const findBar = h('div', { class: 'skyfindbar', hidden: '' });
     const wrap = h('div', { class: 'skywrap' }, cv,
       h('button', { class: 'skyturn l', 'data-act': 'left', type: 'button', 'aria-label': 'ひだりを むく' }, '◀'),
@@ -75,7 +76,7 @@ export async function openPlanetarium(ctx) {
     m.append(h('h2', {}, '🔭 プラネタリウム'),
       h('div', { class: 'skybar' }, seasonBox, h('div', { class: 'skyclock' }, tlabel, slider, playBtn)),
       wrap,
-      h('div', { class: 'skybar' }, h('div', { class: 'skyseg' }, lineBtn, nameBtn), h('div', { class: 'skyseg' }, findBtn, bookBtn)),
+      h('div', { class: 'skybar' }, h('div', { class: 'skyseg' }, lineBtn, nameBtn), h('div', { class: 'skyseg' }, findBtn, bookBtn, moonBtn)),
       h('p', { class: 'skysrc' }, 'にほん（とうきょうの あたり）から みた そら。ほしの データ：d3-celestial（Olaf Frohn）'));
 
     const g = cv.getContext('2d');
