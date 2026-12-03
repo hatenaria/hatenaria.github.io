@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>マイクの しけん（先生用）｜えいごの しま</title>
+<style>
+:root{--ink:#3d3426;--sub:#7a6c55;--line:#e3d6bb;--ac:#4fb8cf;--acd:#2f8ea5;--ok:#3f9e5a;--ng:#d4644f;--paper:#fbf6e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 20px}
+section{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 4px 0 var(--line)}
+h2{font-size:17px;margin:0 0 8px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 20px;background:var(--ac);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--acd)}
+button:disabled{background:#cfc6b3;box-shadow:none;cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.res{margin-top:10px;padding:10px 12px;border-radius:12px;background:#f6f1e3;white-space:pre-wrap;min-height:1.7em}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--ng);font-weight:700}
+select{font:inherit;padding:6px 8px;border-radius:10px;border:2px solid var(--line);max-width:100%}
+.say{font-size:22px;margin:10px 0;font-family:Andika,"Segoe UI",sans-serif}
+.w{display:inline-block;margin:2px 4px;padding:0 8px;border-radius:8px}
+.w.hit{background:#dff1e3}.w.miss{background:#fbe1dc}
+small{color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<h1>🎤 マイクの しけん（先生用）</h1>
+<p class="lead">この端末で、英語の聞き取りが「端末の中だけ」でできるかを調べます。声は端末の外へ送りません。端末の中でできないときは、聞き取りをしません。</p>
+
+<section>
+<h2>1. この端末で使えるか しらべる</h2>
+<button id="bCheck" type="button">しらべる</button>
+<div class="res" id="rCheck"></div>
+</section>
+
+<section>
+<h2>2. 英語の言語パックを 入れる（はじめの1回だけ）</h2>
+<p><small>約60MB。Chrome が1つだけ持ち、ほかのサイトとも共通で使います。Wi-Fi のときに押してください。</small></p>
+<button id="bInstall" type="button" disabled>言語パックを 入れる</button>
+<div class="res" id="rInstall"></div>
+</section>
+
+<section>
+<h2>3. 英語を 言ってみる</h2>
+<label>お手本の文：
+<select id="sel">
+<option>I like soccer.</option>
+<option>What time is it?</option>
+<option>It's sunny.</option>
+<option>My favorite place is the music room.</option>
+<option>A red heart, please.</option>
+<option>I wake up.</option>
+<option>Do you have a ruler?</option>
+</select></label>
+<div class="say" id="say"></div>
+<button id="bTalk" type="button" disabled>🎤 話す</button>
+<div class="res" id="rTalk"></div>
+<p><small>判定は甘めです。お手本の単語のうち、聞き取れた単語が6わりいじょうなら「つたわったよ」にします（the・a などの短い語は数えません）。</small></p>
+</section>
+
+<section>
+<h2>4. 結果の きろく（この画面の中だけ）</h2>
+<table id="log"><tbody></tbody></table>
+<p><small>写真をとって、英語の島の Claude に送ってください。端末名（例：学校の Chromebook）も書きそえてください。</small></p>
+</section>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const OPT={langs:['en-US'],processLocally:true};
+const log=(a,b)=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td>';tr.children[0].textContent=new Date().toLocaleTimeString();tr.children[1].textContent=a+(b?'：'+b:'');$('#log tbody').prepend(tr);};
+/* 端末の中だけで聞き取れる ブラウザか（できない ときは、声を 外に 送らないよう 使わない） */
+const localOK=()=>SR&&typeof SR.available==='function'&&typeof SR.install==='function'&&('processLocally' in SR.prototype);
+let ready=false;
+const ua=navigator.userAgent;const dev=/CrOS/.test(ua)?'Chromebook':/iPad|iPhone/.test(ua)?'iPad・iPhone':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'その他';
+const ver=(ua.match(/Chrome\/(\d+)/)||[])[1];
+async function check(){
+  const r=$('#rCheck');
+  if(!localOK()){r.innerHTML='<span class="ng">この端末（'+dev+(ver?'・Chrome '+ver:'')+'）では、端末の中だけで聞き取る機能が ありません。</span>\n英語の島では、聞き取りを使わず「録音して聞き比べる」形になります。';log('しらべる','使えない（'+dev+(ver?' Chrome '+ver:'')+'）');return;}
+  let s;try{s=await SR.available(OPT);}catch(e){r.innerHTML='<span class="ng">調べられませんでした：'+e.message+'</span>';log('しらべる','エラー '+e.message);return;}
+  const msg={available:'<span class="ok">使えます。言語パックも入っています。</span>3へ進んでください。',downloadable:'使えます。まだ言語パックが入っていません。2を押してください。',downloading:'いま言語パックを ダウンロードしています。少し待って、もう一度「しらべる」を押してください。',unavailable:'<span class="ng">この端末では、英語の言語パックが使えません。</span>（学校の管理設定で止められている可能性もあります）'}[s]||s;
+  r.innerHTML=msg+'\n<small>'+dev+(ver?'・Chrome '+ver:'')+'・結果：'+s+'</small>';log('しらべる',s+'（'+dev+(ver?' Chrome '+ver:'')+'）');
+  $('#bInstall').disabled=s!=='downloadable'&&s!=='downloading';ready=s==='available';$('#bTalk').disabled=!ready;
+}
+async function install(){
+  const r=$('#rInstall');r.textContent='入れています…（数分かかることがあります）';$('#bInstall').disabled=true;const t0=Date.now();
+  try{const ok=await SR.install(OPT);const sec=Math.round((Date.now()-t0)/1000);
+    if(ok){r.innerHTML='<span class="ok">入りました（'+sec+'秒）。</span>';log('言語パック','入った '+sec+'秒');}
+    else{r.innerHTML='<span class="ng">入れられませんでした。</span>学校の管理設定で止められているかもしれません。';log('言語パック','失敗');}
+  }catch(e){r.innerHTML='<span class="ng">入れられませんでした：'+e.message+'</span>';log('言語パック','エラー '+e.message);}
+  check();
+}
+const STOP=new Set(['a','an','the','is','it','it\'s','s','i','do','you']);
+const words=s=>s.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function judge(target,heard){
+  const tw=words(target),hw=new Set(words(heard).flatMap(w=>[w,w.replace(/'s$/,''),w.replace(/s$/,'')]));
+  const key=tw.filter(w=>!STOP.has(w));const use=key.length?key:tw;
+  const hit=use.filter(w=>hw.has(w)||hw.has(w.replace(/s$/,'')));
+  return {tw,use,hit,rate:hit.length/use.length};
+}
+function showSay(){const t=$('#sel').value;$('#say').textContent=t;}
+function talk(){
+  const target=$('#sel').value,r=$('#rTalk');
+  const rec=new SR();rec.lang='en-US';rec.processLocally=true;rec.interimResults=false;rec.maxAlternatives=3;
+  let got=false;r.textContent='🎤 どうぞ、話してください…';$('#bTalk').disabled=true;const t0=Date.now();
+  rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);
+    let best=null;for(const a of alts){const j=judge(target,a);if(!best||j.rate>best.j.rate)best={a,j};}
+    const {a,j}=best;const ok=j.rate>=0.6;const sec=((Date.now()-t0)/1000).toFixed(1);
+    r.innerHTML=(ok?'<span class="ok">⭕ つたわったよ！</span>':'<span class="ng">🔁 もういちど きいてみよう</span>')+'\n聞き取った文：'+a+'\n'+j.use.map(w=>'<span class="w '+(j.hit.includes(w)?'hit':'miss')+'">'+w+'</span>').join('')+'\n<small>'+Math.round(j.rate*100)+'%・'+sec+'秒・ほかの候補：'+(alts.slice(1).join(' / ')||'なし')+'</small>';
+    log('話す',target+' → '+a+'（'+Math.round(j.rate*100)+'%）');};
+  rec.onerror=e=>{r.innerHTML='<span class="ng">聞き取れませんでした：'+e.error+'</span>'+(e.error==='not-allowed'?'\nマイクの使用を「許可」してください。':e.error==='language-not-supported'?'\n言語パックが入っていません。2を押してください。':'');log('話す','エラー '+e.error);};
+  rec.onend=()=>{$('#bTalk').disabled=!ready;if(!got&&!/聞き取れません/.test(r.textContent))r.textContent='声が 聞こえませんでした。マイクに近づいて、もう一度。';};
+  try{rec.start();}catch(e){r.textContent='始められませんでした：'+e.message;$('#bTalk').disabled=!ready;}
+}
+$('#bCheck').onclick=check;$('#bInstall').onclick=install;$('#bTalk').onclick=talk;$('#sel').onchange=showSay;showSay();
+log('ひらいた',dev+(ver?' Chrome '+ver:''));
+})();
+</script>
+</body>
+</html>
