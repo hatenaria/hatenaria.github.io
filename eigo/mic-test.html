@@ -72,6 +72,16 @@ table{border-collapse:collapse;width:100%;font-size:14px}td{border-top:1px solid
 </section>
 
 <section>
+<h2>3-2. 小さな 聞き取りAIで ためす（PCでも動く方式）</h2>
+<p><small>Chrome の機能ではなく、小さな英語の聞き取りAI（Whisper tiny.en・約40MB）をこのページの中で動かします。はじめの1回だけダウンロードし、2回目からは端末に保存したものを使います。声は端末の外へ送りません。</small></p>
+<button id="dLoad" type="button">AIを 読みこむ</button>
+<div class="res" id="dLoadR"></div>
+<button id="dTalk" type="button" disabled>🎤 話す</button> <button id="dStop" type="button" disabled>おわり</button>
+<div class="res" id="dR"></div>
+<p><small>3でえらんだ「お手本の文」を言ってください。言いおわったら「おわり」（6秒で自動的に止まります）。</small></p>
+</section>
+
+<section>
 <h2>4. 結果の きろく（この画面の中だけ）</h2>
 <table id="log"><tbody></tbody></table>
 <p><small>写真をとって、英語の島の Claude に送ってください。端末名（例：学校の Chromebook）も書きそえてください。</small></p>
@@ -146,9 +156,60 @@ async function talk(){
   }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());log('話す '+ML,'始められない '+e.message);r.textContent='始められませんでした：'+e.message;$('#bTalk').disabled=!ready;$('#bStop').disabled=true;}
 }
 function stopTalk(){if(cur){try{cur.stop();}catch(e){}}}
+window.__mt={judge,log,target:()=>$('#sel').value};
 $('#bCheck').onclick=check;$('#bInstall').onclick=install;$('#bTalk').onclick=talk;$('#bStop').onclick=stopTalk;$('#sel').onchange=showSay;showSay();
 log('ひらいた',dev+(ver?' Chrome '+ver:''));
 })();
+</script>
+<script type="module">
+const $=s=>document.querySelector(s);
+const MT=window.__mt;
+const MODEL='onnx-community/whisper-tiny.en';
+let asr=null,ctx=null,stream=null,rec=null,chunks=[],timer=null,t0=0;
+async function load(){
+  const r=$('#dLoadR');$('#dLoad').disabled=true;r.textContent='読みこんでいます…';const s0=Date.now();
+  try{
+    const T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+    T.env.allowLocalModels=false;
+    const files={};
+    asr=await T.pipeline('automatic-speech-recognition',MODEL,{dtype:'q8',device:'wasm',progress_callback:p=>{
+      if(p.status==='progress'&&p.total){files[p.file]=[p.loaded,p.total];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1];}r.textContent='ダウンロード中… '+(a/1048576).toFixed(1)+' / '+(b/1048576).toFixed(1)+' MB';}
+    }});
+    let mb=0;for(const k in files)mb+=files[k][1];
+    const sec=((Date.now()-s0)/1000).toFixed(1);
+    r.innerHTML='<span class="ok">読みこみました（'+sec+'秒'+(mb?'・'+(mb/1048576).toFixed(0)+'MB ダウンロード':'・保存ずみを使用')+'）。</span>';
+    MT.log('AI 読みこみ',sec+'秒'+(mb?'・'+(mb/1048576).toFixed(0)+'MB':'・保存ずみ'));
+    $('#dTalk').disabled=false;
+  }catch(e){r.innerHTML='<span class="ng">読みこめませんでした：'+e.message+'</span>\n学校のネットワークで、ダウンロード先が止められている可能性があります。';MT.log('AI 読みこみ','エラー '+e.message);$('#dLoad').disabled=false;}
+}
+async function talk(){
+  const r=$('#dR');$('#dTalk').disabled=true;$('#dStop').disabled=false;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});}
+  catch(e){r.innerHTML='<span class="ng">マイクを使えません：'+e.message+'</span>';$('#dTalk').disabled=false;$('#dStop').disabled=true;return;}
+  chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  rec.onstop=done;rec.start();t0=Date.now();r.textContent='🎤 どうぞ、話してください…（話しおわったら「おわり」）';
+  timer=setTimeout(stop,6000);
+}
+function stop(){clearTimeout(timer);if(rec&&rec.state!=='inactive')rec.stop();$('#dStop').disabled=true;}
+async function done(){
+  stream.getTracks().forEach(t=>t.stop());
+  const r=$('#dR');const target=MT.target();const recSec=((Date.now()-t0)/1000).toFixed(1);
+  r.textContent='聞き取っています…';
+  try{
+    const buf=await new Blob(chunks).arrayBuffer();
+    ctx=ctx||new AudioContext({sampleRate:16000});
+    const audio=(await ctx.decodeAudioData(buf)).getChannelData(0);
+    const s1=Date.now();
+    const out=await asr(audio);
+    const heard=(out.text||'').trim();const sec=((Date.now()-s1)/1000).toFixed(1);
+    if(!heard){r.innerHTML='<span class="ng">聞き取れた文が ありません</span>';MT.log('話す D','聞き取りなし（録音'+recSec+'秒・処理'+sec+'秒）');}
+    else{const j=MT.judge(target,heard);const ok=j.rate>=0.6;
+      r.innerHTML=(ok?'<span class="ok">⭕ つたわったよ！</span>':'<span class="ng">🔁 もういちど きいてみよう</span>')+'\n聞き取った文：'+heard+'\n'+j.use.map(w=>'<span class="w '+(j.hit.includes(w)?'hit':'miss')+'">'+w+'</span>').join('')+'\n<small>'+Math.round(j.rate*100)+'%・録音'+recSec+'秒・聞き取り'+sec+'秒</small>';
+      MT.log('話す D',target+' → '+heard+'（'+Math.round(j.rate*100)+'%・聞き取り'+sec+'秒）');}
+  }catch(e){r.innerHTML='<span class="ng">聞き取れませんでした：'+e.message+'</span>';MT.log('話す D','エラー '+e.message);}
+  $('#dTalk').disabled=false;
+}
+$('#dLoad').onclick=load;$('#dTalk').onclick=talk;$('#dStop').onclick=stop;
 </script>
 </body>
 </html>
