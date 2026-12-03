@@ -50,7 +50,10 @@ const yomiHead = (s) => { const m = /^\{[^|]+\|([^}]+)\}/.exec(s); return (m ? m
 const CARD_V = '0.9.0';
 const cimg = (id) => `assets/card/reki_${id}.webp?v=${CARD_V}`;
 const card0 = (id) => ({ img: cimg(id), alt: '' }); // 名前を 書くと 答えが わかるので、絵だけ
-const pic = (id) => ({ html: `<div class="sh-map"><img src="${cimg(id)}" alt="" style="width:min(100%,280px);height:auto"></div>` });
+// 絵柄の 決まり（共通仕様書 2-9）：遺物・遺跡・建物・昔の 場面の 絵は AI で 作った ものなので「イメージ図」と 書く。道具の 絵だけは そのまま
+const DOGU = new Set(['bitchu', 'senbakoki', 'sanshu']);
+const IMAGE_NOTE = '<div class="src" style="font-size:13px;color:#667;margin-top:2px">イメージ図</div>';
+const pic = (id) => ({ html: `<div class="sh-map"><img src="${cimg(id)}" alt="" style="width:min(100%,280px);height:auto">${DOGU.has(id) ? '' : IMAGE_NOTE}</div>` });
 const MONO = {
   'sh.r.mono.15': [
     { img: 'bokuzukin', q: '{戦争|せんそう}の {間|あいだ}、{空襲|くうしゅう}に そなえて {子|こ}どもたちが かぶった ものは？', a: '{防空|ぼうくう}ずきん', w: ['ヘルメット', '{麦|むぎ}わらぼうし', 'かんむり'], h: '{頭|あたま}を {守|まも}る ための ずきんだよ。', e: '{空襲|くうしゅう}から {頭|あたま}を {守|まも}る ため、{防空|ぼうくう}ずきんを {持|も}って {通学|つうがく}したよ。' },
@@ -132,7 +135,8 @@ function monoQ(tag, o) {
   const id = `sh6-mono${tag.slice(-2)}-${i}`;
   if (it.pick) {
     const opts = shuffle([it.pick, ...it.w], rnd);
-    return { tag, id, kind: 'choice', retry: true, prompt: it.q, options: opts.map(card0), answer: opts.indexOf(it.pick), hints: [it.h], expl: it.e };
+    const note = opts.some((x) => !DOGU.has(x)) ? { media: { html: '<div class="src" style="font-size:13px;color:#667;text-align:center">絵は イメージ図です</div>' } } : {};
+    return { tag, id, kind: 'choice', retry: true, prompt: it.q, ...note, options: opts.map(card0), answer: opts.indexOf(it.pick), hints: [it.h], expl: it.e };
   }
   const opts = shuffle([it.a, ...it.w], rnd);
   return { tag, id, kind: 'choice', retry: true, prompt: it.q, media: pic(it.img), options: opts, answer: opts.indexOf(it.a), hints: [it.h], expl: it.e };
