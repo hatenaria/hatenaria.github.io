@@ -62,6 +62,7 @@ body.kb button:focus-visible,body.kb button:focus,body.kb a:focus{outline:5px so
 #wallet .dr{color:#c0606a}
 #hint{left:50%;transform:translateX(-50%);background:#fff3d6;white-space:nowrap}
 #hint[hidden]{display:none}
+[hidden]{display:none!important}   /* hidden で かくす 欄は、display の 指定が あっても かくす（しゃかいの しま v0.21.2 の 共有） */
 #ver{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   font-size:12px;color:#fff;background:rgba(0,0,0,.3);padding:3px 10px;border-radius:10px;pointer-events:none}
 #goto{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));min-height:52px;padding:0 20px;
@@ -192,7 +193,7 @@ body:has(.sheet.on) #hud,body:has(.ov.on) #hud{display:none!important}   /* ま�
 #qTools .qk-bug{min-height:52px;padding:0 14px;border-radius:999px;border:none;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:16px}
 #qTools .qk-rubybtn{position:static;min-height:52px;min-width:0;padding:0 16px;border-radius:999px;font-size:18px;font-weight:900;background:#fff;box-shadow:0 5px 0 var(--shadow);color:var(--ink2);border:none}
 #qTools .qk-rubybtn[aria-pressed="true"]{background:var(--acl);color:var(--acd)}
-#quiz .qk.hasruby{padding-top:0}
+#quiz .qk.hasruby{padding-top:0;position:static}   /* ふりがなボタンは 上に うつすので、問題番号が 右下に 出る ように */
 .qgrid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;max-width:1100px;margin:0 auto}
 .qgrid.two{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
 #qLeft:empty{display:none}
@@ -397,13 +398,16 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .ktbody.port.ktres{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr) auto;grid-template-areas:"score" "grid" "det" "btns"}
 @media (max-width:620px),(max-height:560px){.ktbtn{min-height:46px;font-size:16px;padding:0 14px}.kttitle{font-size:16px;padding:6px 12px}.ktbar{padding:8px 10px 4px}.ktbody{padding:2px 10px 10px;gap:8px}.ktscore b{font-size:40px}.ktdq{font-size:18px}.ktdi{font-size:15px}}
 </style>
+<!-- 更新したとき、島の 前に タイトルが 一しゅん 見えない ように（気球で ついた ときと 宿題から ひらいた とき。しゃかいの 島 v0.21.1 と 同じ） -->
+<script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
+<style>.skipT #sTitle{display:none!important}</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.10.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.11.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -414,7 +418,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.10.0</div>
+  <div id="ver">こくごの しま v0.11.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -435,7 +439,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.10.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.11.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -562,7 +566,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.10.0',APP_ID='kokugo-island';
+const APP_VERSION='0.11.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -871,10 +875,12 @@ const AREA_COLOR={kanji:'#6fb06d',kotoba:'#4fb8cf',yomu:'#ef8fae',kaku:'#ee8a52'
 function learnMapData(){const areas=AREA_IDS.map(a=>({id:a,name:AREA_OF[a].name,color:AREA_COLOR[a]}));
   return {subject:'kokugo',title:'こくごの ちず',areas,
     path:PATH1.filter(id=>WORLD[id]).map((id,i)=>({id,name:WORLD[id].name,area:WORLD[id].area,grade:1,order:i+1}))
-      .concat(...KGS().filter(g=>g>1).map(g=>AREA_OF.kanji.wg[g].map((w,i)=>({id:w.id,name:w.name,area:'kanji',grade:g,order:i+1})))),
+      .concat(...KGS().filter(g=>g>1).map(g=>gradeWorlds(g).map((w,i)=>({id:w.id,name:w.name,area:w.area,grade:g,order:i+1})))),
     strands:STRANDS.map(s=>({id:s.id,name:s.name,note:s.sub||undefined})),
     cells:STRANDS.flatMap(s=>[{strand:s.id,grade:1,units:s.w.filter(id=>WORLD[id])},...[2,3,4,5,6,7].map(g=>
-      s.id==='moji'&&AREA_OF.kanji.wg&&AREA_OF.kanji.wg[g]?{strand:s.id,grade:g,units:AREA_OF.kanji.wg[g].map(w=>w.id)}:{strand:s.id,grade:g,label:s.g[g]||'',ready:false})])};}
+      (u=>u.length?{strand:s.id,grade:g,units:u}:{strand:s.id,grade:g,label:s.g[g]||'',ready:false})(gradeWorlds(g).filter(w=>(w.area==='kanji'?'moji':w.strand)===s.id).map(w=>w.id)))])};}
+/* 2年生より 上の ある 学年の ワールド（かんじの 森 → ことば川 → … の じゅん） */
+const gradeWorlds=g=>g<2?[]:AREA_IDS.flatMap(a=>(AREA_OF[a]&&AREA_OF[a].wg&&AREA_OF[a].wg[g])||[]);
 /* その 学年の データが まだ ない ときは、ある いちばん 上の 学年を 見せる */
 const mapGrade=()=>Math.min(Island.grade||1,Math.max(...KGS()));
 /* かんじの 森の データが ある 学年（1年は いつも） */
@@ -899,16 +905,21 @@ async function loadData(){if(DATA)return DATA;const r=await fetch('data/g1.json?
     if(w.type==='passage'){for(const p of w.passages)for(const q of p.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id,_p:p}));}
     else for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
   /* 2年生より 上：その 学年までの データ（いまは かんじの 森だけ）を 足す。下の 学年の ワールドも のこす（ふくしゅう） */
-  DATA.pre={1:DATA.pretest};if(AREA_OF.kanji)AREA_OF.kanji.wg={1:AREA_OF.kanji.worlds};
+  DATA.pre={1:DATA.pretest};for(const id in AREA_OF)AREA_OF[id].wg={1:AREA_OF[id].worlds};   // どの エリアも 学年ごとに
   const upto=Math.min(Island.grade||1,MAXG);
   const got=await Promise.all([...Array(Math.max(0,upto-1)).keys()].map(i=>i+2).map(g=>fetch(`data/g${g}.json?v=${APP_VERSION}`).then(r=>r.json()).then(d=>[g,d]).catch(e=>{console.warn('g'+g,e);return null;})));
   for(const x of got){if(!x)continue;const [g,GD]=x;
     for(const t of GD.tags){TAGL[t.tag]=t;DATA.tags.push(t);}
     for(const a of GD.areas){const A=AREA_OF[a.id];if(!A)continue;A.wg=A.wg||{};A.wg[g]=a.worlds;
-      for(const w of a.worlds){w.area=a.id;w.grade=g;WORLD[w.id]=w;for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
+      for(const w of a.worlds){w.area=a.id;w.grade=g;WORLD[w.id]=w;
+        if(w.type==='passage'){for(const p of w.passages)for(const q of p.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id,_p:p}));}
+        else for(const q of w.questions)ALLQ.push(Object.assign(q,{_w:w.id,_a:a.id}));}}
     DATA.pre[g]=GD.pretest;KG=Math.max(KG,g);}
   return DATA;}
 let KG=1;   // かんじの 森で 見せる 学年（2年生より 上は 学年タブで きりかえ）
+const AG={};   // ほかの エリアで 見せる 学年（はじめは データの ある いちばん 上の 学年）
+const areaG=id=>id==='kanji'?KG:(AG[id]||Math.max(...Object.keys((AREA_OF[id]&&AREA_OF[id].wg)||{1:0}).map(Number)));
+const setAreaG=(id,g)=>{if(id==='kanji')KG=g;else AG[id]=g;};
 async function loadMods(){
   if(!KIT)KIT=await import(new URL('../common/quiz-kit.js',location.href).href);
   if(!RV)RV=await import(new URL('../common/review.js',location.href).href);}
@@ -936,6 +947,7 @@ function notesPayload(){const lim=ymd(new Date(Date.now()-60*DAY));
 let LEARNED=new Set();
 function calcLearned(){const s=new Set();
   if(Island.grade&&Island.grade>=2)for(const ch of KANJI_ALL)s.add(ch);
+  for(let g=2;g<(Island.grade||1);g++){const P=DATA&&DATA.pre&&DATA.pre[g];if(P)for(const u of P.units)for(const ch of u.kanji)s.add(ch);}   // 下の 学年の 字は ならった 字
   for(const id in WORLD){const w=WORLD[id];if(w.kanji&&starOf(w)>=1)for(const ch of w.kanji)s.add(ch);}
   LEARNED=s;}
 const isKanji=ch=>/[一-鿿々]/.test(ch);
@@ -1034,12 +1046,12 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
   $('#arTitle').textContent=`${AREA_EMOJI[id]||''} ${A.name}`;$('#arSay').textContent=NUSHI_SAY[id]||'';
   $('#arSub').textContent=id==='yomu'?'1つの 文章の もんだいを ぜんぶ ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★':'5もんの うち 4もん ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★';
   const L=$('#arList');L.innerHTML='';
-  const MG=A.wg&&Object.keys(A.wg).length>1;
-  const WS=MG&&A.wg[KG]?A.wg[KG]:A.worlds;
+  const MG=A.wg&&Object.keys(A.wg).length>1,CG=areaG(id);
+  const WS=MG&&A.wg[CG]?A.wg[CG]:A.worlds;
   const NGT=Object.keys(A.wg||{}).length;   // 学年タブの 数（4つ 以上は みじかい 名前に して 1行に おさめる）
   if(MG){const r=document.createElement('div');r.className='gtabs'+(NGT>=4?' many':'');r.setAttribute('role','group');r.setAttribute('aria-label','学年');
-    for(const g of Object.keys(A.wg).map(Number).sort((a,b)=>b-a)){const b=document.createElement('button');b.type='button';b.className='gtab';b.textContent=NGT>=4?`${g}年`:`${g}年の かん字`;b.setAttribute('aria-label',`${g}年の かん字`);b.setAttribute('aria-pressed',String(KG===g));
-      b.addEventListener('click',()=>{KG=g;renderArea();const f=$('#arList .gtab[aria-pressed="true"]');if(f)f.focus({preventScroll:true});});r.appendChild(b);}
+    for(const g of Object.keys(A.wg).map(Number).sort((a,b)=>b-a)){const b=document.createElement('button');b.type='button';b.className='gtab';const GL=id==='kanji'?`${g}年の かん字`:`${g}年の ${A.name}`;b.textContent=NGT>=4||id!=='kanji'?`${g}年`:GL;b.setAttribute('aria-label',GL);b.setAttribute('aria-pressed',String(CG===g));
+      b.addEventListener('click',()=>{setAreaG(id,g);renderArea();const f=$('#arList .gtab[aria-pressed="true"]');if(f)f.focus({preventScroll:true});});r.appendChild(b);}
     L.appendChild(r);}
   WS.forEach((w,i)=>{const s=starOf(w),cl=closedW.has(w.id),adv=/hatten$/.test(w.id);
     const b=document.createElement('button');b.type='button';b.className='ubtn';
@@ -1055,10 +1067,12 @@ function renderArea(){const id=curArea,A=AREA_OF[id],done=A.worlds.every(w=>star
     else{const b=document.createElement('button');b.type='button';b.className='ubtn';
     b.innerHTML='<span class="ico">🖨</span><span class="nm">かんじ プレテスト<span class="ds">がっこうの テストの れんしゅう</span></span>';
     b.addEventListener('click',()=>{closeOvQuiet('#area');openPre(1);});L.appendChild(b);}}
-  L.classList.toggle('many',WS.length>8);L.classList.toggle('lots',WS.length>10);   // 3年 いじょうは ワールドが 多いので 3れつ
-  if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';b.className='ubtn';
-    b.innerHTML='<span class="ico">📚</span><span class="nm">むかしばなしの ほんだな<span class="ds">よみもの（6つの おはなし）</span></span>';
-    b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});L.appendChild(b);}
+  L.classList.toggle('many',WS.length>8||(MG&&WS.length>=8));L.classList.toggle('lots',WS.length>10);   // 3年 いじょうは ワールドが 多いので 3れつ
+  if(id==='kotoba'&&Object.keys(STORIES).length){const b=document.createElement('button');b.type='button';
+    /* 学年タブが ある ときは、タブの ならびに おく（スクロールなし） */
+    if(MG){b.className='gtab gpre';b.textContent='📚 ほんだな';b.setAttribute('aria-label','むかしばなしの ほんだな');L.querySelector('.gtabs').appendChild(b);}
+    else{b.className='ubtn';b.innerHTML='<span class="ico">📚</span><span class="nm">むかしばなしの ほんだな<span class="ds">よみもの（6つの おはなし）</span></span>';L.appendChild(b);}
+    b.addEventListener('click',()=>{closeOvQuiet('#area');openBooks();});}
   X.appendChild(noteBox(id));}
 function closeArea(){$('#area').classList.remove('on');busy=false;stepOffDoor();backFocus(arLast);}
 function closeOvQuiet(sel){$(sel).classList.remove('on');}
@@ -1483,8 +1497,10 @@ $('#tGo').addEventListener('click',start);
   try{await loadData();await loadMods();await loadST();calcLearned();sendProgress();const d=dueTags().length;
     if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（ことのはの とう）`;}}catch(e){console.warn(e);}
   window.__kokugo={P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea,openChizu,learnMapData,openPre};   // しらべる ための 入口（テスト用）
-  if(QP.get('arrive')==='balloon'){$('#sTitle').classList.remove('on');if(await startFromHomework())return;start();return;}   // 気球で ついた：ききゅうはまの 前から（14-10）
-  if(await startFromHomework())return;
+  const unskip=()=>{if($('#sTitle').classList.contains('on'))document.documentElement.classList.remove('skipT');};   // タイトルを とばさなかった ときは、かくした タイトルを もどす（14-10）
+  if(QP.get('arrive')==='balloon'){$('#sTitle').classList.remove('on');if(!(await startFromHomework()))start();unskip();return;}   // 気球で ついた：ききゅうはまの 前から（14-10）
+  if(await startFromHomework()){unskip();return;}
+  document.documentElement.classList.remove('skipT');   // ?start= が つかえなかった ときは、ふつうに タイトルを 出す
   $('#tGo').focus({preventScroll:true});
 })();
 })();
