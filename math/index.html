@@ -218,7 +218,7 @@ ruby rt{font-size:.45em}
 #lHint{position:absolute;right:14px;top:12px;font-size:22px;font-weight:bold;padding:8px 18px;min-height:48px;border-radius:22px;border:4px solid #6fae6a;background:#eef8e6;color:#2f5a2c}
 #lHint:disabled{opacity:.4}
 #kbTip{position:absolute;bottom:38px;font-size:15px;color:#9a7a5c}
-.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.rq-ex{font-size:16pt;letter-spacing:.03em}#qkBox .qk-media img[src*="img/s01/"]{max-height:220px;border-radius:8px}.pk-page .pk-media img[src*="img/s01/"]{max-height:42mm}.pk-page svg.g19fig{max-height:48mm;max-width:110mm;width:auto;height:auto}.pk-page .box{border:1.5px solid #333!important;border-radius:1mm!important;background:#fff!important;min-width:1.4em;height:1.4em}.pk-page .rq-ex .fr{font-size:1em}
+.qno{position:absolute;right:16px;bottom:5px;font-size:12px;color:#a89c86;letter-spacing:.05em;white-space:nowrap;display:flex;align-items:center;gap:8px}.rq-ex{font-size:16pt;letter-spacing:.03em}#qkBox .qk-media img[src*="img/s01/"],#qkBox .qk-media img[src*="img/s03/"]{max-height:220px;border-radius:8px}.pk-page .pk-media img[src*="img/s01/"],.pk-page .pk-media img[src*="img/s03/"]{max-height:42mm}.pk-page svg.g19fig{max-height:48mm;max-width:110mm;width:auto;height:auto}.pk-page .box{border:1.5px solid #333!important;border-radius:1mm!important;background:#fff!important;min-width:1.4em;height:1.4em}.pk-page .rq-ex .fr{font-size:1em}
 .qbug{font:inherit;font-size:12px;color:#8a7a66;background:#fff;border:1px solid #e2d6c2;border-radius:10px;padding:3px 10px;cursor:pointer;min-height:26px}.qbug:hover{background:#fff6e4}#flu{position:relative}#flu .qno{right:18px;bottom:8px}
 .hintbox{flex:1;background:#eef8e6;border:5px solid #6fae6a;border-radius:26px;padding:14px;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:12px;visibility:hidden;min-width:0}
@@ -453,7 +453,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.34.0</div>
+  <div id="proto">さんすう アイランド v0.35.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3785,6 +3785,8 @@ Object.assign(SKILLS,S2);
  [5,'math.g5.C.u10','spd5','どちらが 速い'],[6,'math.g6.A.hi','ratio6','等しい 比を ぜんぶ'],[6,'math.g6.B.u12','zoom6','拡大図・縮図の 辺'],[6,'math.g6.C.u13','pv6','比例・反比例の なかま分け']].forEach(([g,wid,t,nm])=>{const k='qp_'+t;qkSkill(k,wid,nm,i=>moreGen2(g,t,i),30);qkAdd(wid,nm,k);});
 /* 写真の 立体（v0.33.0。いちばん あとに たす） */
 [[1,'math.g1.B.shape','kata1','かたちの なかま（しゃしん）',6],[2,'math.g2.B.u21','hako2','はこの 形（しゃしん）',10],[4,'math.g4.B.u18','rittai4','直方体と 立方体（しゃしん）',8],[5,'math.g5.B.u19','rittai5','角柱と 円柱（しゃしん）',19]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen(g,t,i),n);qkAdd(wid,nm,k);});
+/* 写真の 広さ・体積・およその 形（v0.35.0。いちばん あとに たす） */
+[[4,'math.g4.B.u14','area4','広さの たんい（しゃしん）',9],[5,'math.g5.B.u16','vol5','体積の 見当（しゃしん）',9],[6,'math.g6.B.u10','gai6','およその 形（しゃしん）',10]].forEach(([g,wid,t,nm,n])=>{const k='qi_'+t;qkSkill(k,wid,nm,i=>imgGen3(g,t,i),n);qkAdd(wid,nm,k);});
 
 
 WORLDS[2]={keisan:[
@@ -4760,9 +4762,9 @@ const NO_TABLE={
   1:'compose,add,sub,addcarry,subborrow,num10,order,num20,add3,num100,calc100,length,volume,area,clock,clock2,count,shape,make,wadd,wsub,story,count2,qo_n100,qs_ten1,qs_sub1,qs_story1,qf_pen1,qp_tbl1,qp_need1,qi_kata1',
   2:'g2add,g2sub,g2n1000,g2add3,g2kuku1,g2kuku2,g2a,g2s,g2n,g2b,g2k1,g2k2,g2k3,g2m,g2u,qo_n1000,qo_n10000,qg_shape2,qt_right2,qm_kuku2,qs_same2,qs_kake2,qs_kasa2,qs_len2,qf_rul2,qf_hsa2,qf_hss2,qn_half2,qn_sqwhy2,qp_fill2,g19_2_1,g19_2_2,g19_2_6,g19_2_7,g19_2_10,g19_2_11,g19_2_15,g19_2_16,g19_2_18,g19_2_19,g19_2_20,g19_2_21,qi_hako2',
   3:'g3div,g3rem,g3add4,g3mul,g3dec,g3frac,qo_big3,qo_dec1,qo_frac3,qt_center3,qt_radius3,qm_div3,qs_div3,qs_est3,qs_wt3,qs_km3,qf_bar3,qf_cir3,qn_box3,qn_angs3,qp_ment3,g3m,g3d,g3a,g3r,g3x1,g3b,g3dc,g3x2,g3f,g19_3_2,g19_3_倍,g19_3_5,g19_3_6,g19_3_7,g19_3_13,g19_3_16,g19_3_17,g19_3_18',
-  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4',
-  5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20,qi_rittai5',
-  6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14',
+  4:'g4div,g4rem,g4round,g4dec,g4frac,g4rule,g4d1,g4d2,qo_big4,qo_dec2,qo_frac4,qg_para4,qs_qpos4a,qs_qpos4b,qs_round4,qs_expr4,qf_net4,qn_tri4,qn_card4,qp_lsq4,g4bg,g4dv,g4gs,g4sk,g4sd,g4xd,g4bn,g19_4_2,g19_4_4,g19_4_7,g19_4_倍1,g19_4_9,g19_4_倍2,g19_4_14,g19_4_倍3,g19_4_18,g19_4_19,g19_4_20,qi_rittai4,qi_area4',
+  5:'g5decm,g5decd,g5mult,g5frac,qo_frac5,qo_fdec5,qg_evenodd,qs_prop5,qs_mul5,qs_div5,qf_cong5,qn_band5,qp_make5,qp_ang5,qp_vol5,qp_spd5,g5si,g5bs,g5km,g5kd,g5bn,g5fd,g19_5_2,g19_5_3,g19_5_4,g19_5_6,g19_5_倍,g19_5_9,g19_5_10,g19_5_13,g19_5_14,g19_5_15,g19_5_16,g19_5_17,g19_5_18,g19_5_19,g19_5_20,qi_rittai5,qi_vol5',
+  6:'g6fmul,g6fdiv,g6mix,qt_lsym6,qt_psym6,qs_moji6,qs_fmul6,qs_fdiv6,qn_circ6,qp_ratio6,qp_zoom6,qp_pv6,g6mj,g6fi,g6fm,g6fd,g6mx,g6hi,g19_6_1,g19_6_6,g19_6_7,g19_6_倍,g19_6_9,g19_6_10,g19_6_12,g19_6_13,g19_6_14,qi_gai6',
   K:'k1m_add1,k1m_add2,k1m_add3,k1m_add4,k1m_sub1,k1m_sub2,k1m_sub3,k1m_sub4,k1m_mul1,k1m_mul2,k1m_mul3,k1m_div1,k1m_div2,k1m_div3,k1m_div4,k1m_div5,k1m_div6'};
 const NO_IDX={};for(const g in NO_TABLE)NO_TABLE[g].split(',').forEach((k,i)=>{NO_IDX[k]=[g,i+1];});
 function noHash(t){let h=2166136261;for(const c of String(t)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return (h%1679616).toString(36).padStart(4,'0');}
@@ -4771,7 +4773,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.34.0';
+const ISLAND_VERSION='0.35.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -4975,6 +4977,47 @@ function imgGen(g,type,i){const r=QR(i*7919+type.length*131+g);
     if(q==='name'||!s.n){const o=['三角柱','四角柱','六角柱','円柱','球'];return qChoiceM(g,`im.rittai5.${s.f}`,'この 立体の 名前は どれですか。',solidImg(s),o,o.indexOf(s.k5),['底面の 形を 見よう。','底面が 三角形なら 三角柱、円なら 円柱。どこから 見ても 円なのが 球。'],`${s.k5}。`);}
     const n=s.n,Q={fn:['面の 数',n+2,`底面 2つと 側面 ${n}つで ${n+2}`],vn:['頂点の 数',2*n,`${n}×2＝${2*n}`],en:['辺の 数',3*n,`${n}×3＝${3*n}`]}[q];const o=qshuf(r,[...new Set([Q[1],n+2,2*n,3*n,n+1])].slice(0,4)).map(String);
     return qChoiceM(g,`im.rittai5.${s.f}.${q}`,`この ${s.k5}の ${Q[0]}は いくつですか。`,solidImg(s),o,o.indexOf(String(Q[1])),[`底面は ${['','','','三角形','四角形','','六角形'][n]}。`,'面は 底面 2つと 側面。頂点・辺は 上と 下の 底面に ある。'],`${Q[2]}。`);}
+  return null;}
+/* ===== 写真の 画像（画像依頼セット03。v0.35.0）：4年 広さ・5年 体積・6年 およその 形 ===== */
+const PIMG3=n=>`img/s03/s03_${n}.webp`;
+const fmtN=v=>String(Math.round(v*1000)/1000);const qpick=(r,a)=>a[qri(r,0,a.length-1)];
+function gaiSvg(f,kind,d,w=380){const S='fill="none" stroke="#e8001c" stroke-width="7" stroke-dasharray="20 11"',L='stroke="#e8001c" stroke-width="5"',H='paint-order="stroke" stroke="#fff" stroke-width="12" stroke-linejoin="round" font-size="62" font-weight="bold" fill="#c00010"';let b='';
+  if(kind==='en')b=`<circle cx="433" cy="305" r="246" ${S}/><line x1="187" y1="305" x2="679" y2="305" ${L}/><text x="433" y="285" text-anchor="middle" ${H}>直径 ${d.d}km</text>`;
+  if(kind==='dai')b=`<polygon points="205,88 685,88 845,498 52,498" ${S}/><line x1="330" y1="88" x2="330" y2="498" ${L}/><text x="560" y="160" text-anchor="middle" ${H}>上底 ${d.a}m</text><text x="580" y="475" text-anchor="middle" ${H}>下底 ${d.b}m</text><text x="345" y="315" ${H}>高さ ${d.h}m</text>`;
+  if(kind==='san')b=`<polygon points="460,45 135,515 745,520" ${S}/><line x1="460" y1="45" x2="460" y2="518" ${L}/><text x="440" y="588" text-anchor="middle" ${H}>底辺 ${d.b}km</text><text x="478" y="340" ${H}>高さ ${d.h}km</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="${w}" font-family="sans-serif" class="g19fig"><image href="${PIMG3(f)}" x="0" y="0" width="900" height="600"/>${b}</svg>`;}
+const AREA4=[['a04_hagaki',1,'はがき 1まいの 広さ','150','cm²'],['a03_kyokasho',1,'教科書の 表紙の 広さ','500','cm²'],['f02_tatami',3,'たたみ 1まいの 広さ','1.6','m²'],['f01_kyoshitsu',3,'教室の 広さ','60','m²'],
+  ['f03_tennis',3,'テニスコート 1面の 広さ','260','m²'],['f04_kotei',3,'校庭の 広さ','50','a'],['f06_tanbo',3,'田んぼ 1まいの 広さ','10','a'],['f05_soccer',3,'サッカー場 1面の 広さ','0.7','ha'],['f07_machi',3,'この 町の 広さ','20','km²']];
+const VOL5=[['g01_1cm3','1辺 1cmの ブロックの 体積は どれですか。',['1cm³','10cm³','100cm³','1m³'],0,'1辺 1cmの 立方体の 体積が 1cm³。'],
+  ['g02_saikoro','さいころの 体積は、およそ どれくらいですか。',['4cm³','40cm³','400cm³','4m³'],0,'1辺 1.6cmくらいの 立方体なので、1cm³の ブロック 4こ分くらい。'],
+  ['g03_keshigomu','消しゴムの 体積は、およそ どれくらいですか。',['1cm³','10cm³','100cm³','1000cm³'],1,'たて 2cm、よこ 5cm、高さ 1cmくらいなので、2×5×1＝10で およそ 10cm³。'],
+  ['g04_gyunyupack','1Lの 牛にゅうパックの 体積は、およそ どれくらいですか。',['10cm³','100cm³','1000cm³','1m³'],2,'1L＝1000cm³。'],
+  ['g05_suiso','この 水そうに 入る 水の 体積は、およそ どれくらいですか。',['3L','30L','300L','3m³'],1,'たて 25cm、よこ 45cm、深さ 25cmくらい。25×45×25＝28125cm³で、およそ 30L。'],
+  ['g06_reizoko','れいぞう庫の 体積は、およそ どれくらいですか。',['0.05m³','0.5m³','5m³','500cm³'],1,'たて 0.6m、よこ 0.6m、高さ 1.5mくらい。0.6×0.6×1.5＝0.54で、およそ 0.5m³。'],
+  ['g07_1m3','1辺 1mの 立方体の 体積を cm³で あらわすと どれですか。',['1000cm³','10000cm³','100000cm³','1000000cm³'],3,'1m＝100cm。100×100×100＝1000000で、1m³＝1000000cm³。'],
+  ['f01_kyoshitsu','教室の 体積は、およそ どれくらいですか。',['20m³','200m³','2000m³','200cm³'],1,'たて 8m、よこ 8m、高さ 3mくらい。8×8×3＝192で、およそ 200m³。'],
+  ['a07_pool','25mプールに 入る 水の 体積は、およそ どれくらいですか。',['30m³','300m³','3000m³','300L'],1,'たて 25m、よこ 12m、深さ 1mくらい。25×12×1＝300で、およそ 300m³。']];
+const p5img=f=>({img:f.startsWith('a0')?PIMG(f):PIMG3(f),alt:'しゃしん'});
+function imgGen3(g,type,i){const r=QR(i*7919+type.length*131+g);
+  if(type==='area4'){const [f,set,nm,v,u]=AREA4[i%AREA4.length],o=['cm²','m²','a','ha','km²'];
+    const to={a:`1a＝100m²なので、${v}a＝${fmtN(v*100)}m²。`,ha:`1ha＝10000m²なので、${v}ha＝${fmtN(v*10000)}m²。`,'km²':'1km²は 1辺 1kmの 正方形の 広さ。'}[u]||'';
+    return qChoiceM(g,`im3.area4.${f}`,`${nm}は、およそ ${v}（　）。あう たんいは どれ？`,{img:set===1?PIMG(f):PIMG3(f),alt:nm},o,o.indexOf(u),
+      ['1m²は 1辺 1mの 正方形。1aは 1辺 10m、1haは 1辺 100m、1km²は 1辺 1kmの 正方形の 広さ だよ。','1a＝100m²、1ha＝10000m²。教室は 1辺 8mくらいの 正方形と 考えて みよう。'],`${nm}は およそ ${v}${u}。${to}`);}
+  if(type==='vol5'){const [f,pr,o,a,e]=VOL5[i%VOL5.length],ord=qshuf(r,[0,1,2,3]);
+    return qChoiceM(g,`im3.vol5.${f}`,pr,p5img(f),ord.map(k=>o[k]),ord.indexOf(a),['たて・よこ・高さが それぞれ 何cm（何m）くらいかを 考えて、かけて みよう。','1L＝1000cm³、1m³＝1000000cm³。'],e);}
+  if(type==='gai6'){const it=['en','dai','san','biru','tank'][i%5],calc=Math.floor(i/5)%2===1;const T3=['円','三角形','台形','平行四辺形'],T6=['直方体','円柱','三角柱','球'];
+    const nm={en:'この 湖',dai:'この 畑',san:'この 島',biru:'この ビル',tank:'この タンク'}[it],f={en:'h01_mizuumi',dai:'h02_hatake',san:'h03_shima',biru:'h04_biru',tank:'h05_tank'}[it],sol=it==='biru'||it==='tank';
+    const ans={en:'円',dai:'台形',san:'三角形',biru:'直方体',tank:'円柱'}[it];
+    if(!calc){const o=qshuf(r,sol?T6:T3);return qChoiceM(g,`im3.gai6.${it}.k`,`${nm}の ${sol?'体積':'面積'}を、およその 形と みて もとめます。どんな 形と みると よいですか。`,sol?{img:PIMG3(f),alt:'しゃしん'}:{html:gaiSvg(f,'',{})},o,o.indexOf(ans),
+      ['まわりの 形を、知って いる 図形に 近づけて 見て みよう。','でこぼこは ならして 考えるよ。'],`${nm}は ${ans}に 近い 形。${ans}と みると、${sol?'体積':'面積'}の 公式が 使える。`);}
+    let pr,m,c,bad,u,e;
+    if(it==='en'){const d=qpick(r,[2,4,6]),rr=d/2;c=rr*rr*3.14;bad=[d*d*3.14,d*3.14,rr*rr];u='km²';m={html:gaiSvg(f,'en',{d})};pr=`${nm}を 円と みます。直径が ${d}kmの とき、およその 面積は どれですか。（円周率は 3.14）`;e=`半径は ${d}÷2＝${rr}km。${rr}×${rr}×3.14＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
+    if(it==='dai'){const [a,b,h]=qpick(r,[[30,50,25],[60,100,50],[24,40,20],[36,60,30]]);c=(a+b)*h/2;bad=[(a+b)*h,b*h,a*b];u='m²';m={html:gaiSvg(f,'dai',{a,b,h})};pr=`${nm}を 台形と みます。およその 面積は どれですか。`;e=`台形の 面積＝（上底＋下底）×高さ÷2。（${a}＋${b}）×${h}÷2＝${c}で、およそ ${c}m²。`;}
+    if(it==='san'){const [b,h]=qpick(r,[[4,3],[2,1.5],[6,4.5],[8,6]]);c=b*h/2;bad=[b*h,(b+h)*2,b*h*2];u='km²';m={html:gaiSvg(f,'san',{b,h})};pr=`${nm}を 三角形と みます。およその 面積は どれですか。`;e=`三角形の 面積＝底辺×高さ÷2。${b}×${h}÷2＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
+    if(it==='biru'){const [a,b,h]=qpick(r,[[10,15,20],[12,20,24],[15,20,18],[10,25,21]]);c=a*b*h;bad=[a*b,a*b*h/2,(a+b)*h];u='m³';m={img:PIMG3(f),alt:'しゃしん'};pr=`${nm}を、たて ${a}m、よこ ${b}m、高さ ${h}mの 直方体と みます。およその 体積は どれですか。`;e=`直方体の 体積＝たて×よこ×高さ。${a}×${b}×${h}＝${c}で、およそ ${c}m³。`;}
+    if(it==='tank'){const [rr,h]=qpick(r,[[2,5],[3,8],[4,6],[3,5]]);c=rr*rr*3.14*h;bad=[rr*2*rr*2*3.14*h,rr*rr*3.14,rr*2*3.14*h];u='m³';m={img:PIMG3(f),alt:'しゃしん'};pr=`${nm}を、底面の 半径 ${rr}m、高さ ${h}mの 円柱と みます。およその 体積は どれですか。（円周率は 3.14）`;e=`円柱の 体積＝底面積×高さ。${rr}×${rr}×3.14×${h}＝${fmtN(c)}で、およそ ${fmtN(c)}m³。`;}
+    const vals=[...new Set([c,...bad].map(fmtN))].slice(0,4),o=qshuf(r,vals).map(v=>v+u);
+    return qChoiceM(g,`im3.gai6.${it}.${fmtN(c)}`,pr,m,o,o.indexOf(fmtN(c)+u),['みた 形の 面積や 体積の 公式を 思い出そう。',{en:'円の 面積＝半径×半径×3.14。直径では ないよ。',dai:'台形の 面積＝（上底＋下底）×高さ÷2。',san:'三角形の 面積＝底辺×高さ÷2。',biru:'直方体の 体積＝たて×よこ×高さ。',tank:'円柱の 体積＝底面積×高さ。底面は 半径の 円。'}[it]],e);}
   return null;}
 /* ===== 図の ある 類題（14-12 の 2段階め。v0.30.0） =====
    数を きめてから 図を かく（図の 大きさは 数に 合わせる。目もりは きりの よい 数）。答えと かいせつも その 数から。
@@ -5374,7 +5417,7 @@ const WORDQ=(()=>{
   W['g19_2_21:c1']=()=>{const s=P(SOLID.slice(0,2)),a=s.k4==='立方体'?'正方形':'長方形';return qc('この はこの 面は、どんな 形ですか。',['長方形','正方形','三角形'],a,`この はこの 面は ${a}。`,{img:PIMG(s.f),alt:'はこの しゃしん'});};
 })();
 /* 文章題の ひな形 → quiz-kit の 形 */
-function wordToQK(o,skill){const T=t=>qkT(t,GRADE);const q={id:`${skill}/${o.key}`,no:`${skillNo(skill)}（${noTag(o.key)}）`,prompt:T(o.prompt)};if(o.media)q.media=o.media;
+function wordToQK(o,skill){const T=t=>qkT(t,GRADE);const q={id:`${skill}/${o.key}`,no:`${skillNo(skill)}（${noTag(o.key)}）`,prompt:T(o.prompt)};if(o.media)q.media=paperMedia(o.media);
   if(o.kind==='choice'){Object.assign(q,{kind:'choice',options:o.options.map(T),answer:[+o.answer]});q.explain=T(o.explain.includes(o.ansText)?o.explain:`${o.explain}こたえは「${o.ansText}」。`);return q;}
   Object.assign(q,{kind:'number',answer:[o.answer],explain:T(o.explain),paperSpace:15});if(o.frac){q.form='fraction';q.mixed='no';}
   if(o.unit)q.unit=o.unit==='人'?'人':T(o.unit);return q;}
@@ -5396,13 +5439,18 @@ function genericPaper(p){if(!p||p.qk||!p.html)return null;const T=t=>qkT(t,GRADE
   const at=q.kind==='choice'?String(p.choices[q.answer[0]].label):fx(ans);
   q.explain=T(`${rv?rv.replace(/。?$/,'。'):''}${rv.includes(ans)?'':`こたえは ${at}。`}`);return q;}
 /* similar('技能:タグ', n)：その 苦手の 類題（数を かえた 問題）を n こ。quiz-kit の 形 */
+/* 紙の 写真は 高さを 先に きめる（読みこむ 前に ページわりを 計算するため） */
+const paperMedia=m=>m&&m.img?{html:`<img src="${m.img}" alt="${m.alt||''}" style="display:block;height:38mm;width:auto;max-width:100%;border-radius:2mm">`}:m;
+/* quiz-kit の 1つ選ぶ 問題（写真・図つき）を そのまま 紙に（v0.35.0） */
+function qkPaper(p){const k=p&&p.qk;if(!k||k.kind!=='choice'||!Array.isArray(k.options))return null;
+  return {id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:k.prompt,media:paperMedia(k.media)||undefined,kind:'choice',options:k.options.slice(),answer:[Number(k.answer)],explain:p.exp?qkT(String(p.exp),GRADE):''};}
 function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
   if(!SKILLS[skill])return [];const used=new Set(),out=[];
   const fm=FIG_MAP[skill];if(fm&&(!fm.only||fm.only===tg)){const type=(fm.t&&fm.t[tg])||fm.d;
     for(let t=0;out.length<n&&t<n*6;t++){const q=FIGQ.make(fm.gen,fm.g,type);if(!q||used.has(q.key))continue;used.add(q.key);out.push(figToQK(q,skill));}return out;}
   if(WORDQ.W[`${skill}:${tg.replace(/^kd\./,'')}`]){const k=`${skill}:${tg.replace(/^kd\./,'')}`;for(let t=0;out.length<n&&t<n*6;t++){const o=WORDQ.make(k);if(!o||used.has(o.key))continue;used.add(o.key);out.push(wordToQK(o,skill));}return out;}
   const gen=[];for(let t=0;out.length<n&&t<n*8;t++){const p=pickForTag(skill,tg,used);if(!p)break;used.add(p.key);const q=toPaper({...p,skill});if(q)out.push(q);else gen.push({...p,skill});}
-  for(const p of gen){if(out.length>=n)break;const q=genericPaper(p);if(q)out.push(q);} // ひな形の ない 問題は そのまま
+  for(const p of gen){if(out.length>=n)break;const q=genericPaper(p)||qkPaper(p);if(q)out.push(q);} // ひな形の ない 問題は そのまま
   return out;}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
 async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
