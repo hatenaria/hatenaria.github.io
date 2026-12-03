@@ -266,7 +266,7 @@ ruby rt{font-size:.45em}
 #pad .num.ch.glow{box-shadow:0 0 0 6px #ffe28a}
 #pad .num.ch.sel{outline:5px solid #4a8fd6;outline-offset:3px}
 #qText .tk{vertical-align:middle}
-#qText.wk{word-break:keep-all;overflow-wrap:anywhere}
+#qText.wk{word-break:keep-all;overflow-wrap:break-word}
 #pad.dig .num{width:clamp(52px,6.4vw,72px)}#pad .num.wide{width:auto;padding:0 18px;font-size:clamp(20px,3.6vh,28px)}
 #pad .num.ch svg{display:block}
 .fgc{display:flex;flex-direction:column;gap:6px;align-items:center}.fgc.row{flex-direction:row;gap:20px}.fgc b{font-size:20px;margin-right:6px}
@@ -455,7 +455,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.39.1</div>
+  <div id="proto">さんすう アイランド v0.39.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4845,7 +4845,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.39.1';
+const ISLAND_VERSION='0.39.2';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
