@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.36.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.36.0">
-<link rel="manifest" href="manifest.json?v=0.36.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.37.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.37.0">
+<link rel="manifest" href="manifest.json?v=0.37.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -233,6 +233,19 @@
   .libpage{box-sizing:border-box;width:100%;writing-mode:vertical-rl;font-family:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","Klee One",serif;font-size:26px;line-height:1.9;letter-spacing:.06em;height:min(46vh,380px);overflow-x:auto;background:#fffdf6;border:2px solid #eadcbc;border-radius:12px;padding:18px 22px;margin:6px 0}
   .libpage p{margin:0}.libno{text-align:center;color:#8a7a5a;margin:0}
   .libchoices{display:flex;flex-direction:column;gap:8px;margin:8px 0}.libchoices .btn{font-size:20px}.libchoices .btn.ng{background:#f6c9c4}
+.modal.lab{width:min(880px,96vw);max-width:none}
+  .labgames{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}.labgame{display:flex;align-items:center;gap:14px;background:#f3f8ff;border:2px solid #cfe0f5;border-radius:14px;padding:10px 14px}.labicon{font-size:42px}.labinfo{flex:1}.labinfo b{font-size:20px}.labinfo p{margin:2px 0;font-size:16px}.labinfo small{color:#6a7a90}
+  .magbar{height:12px;background:#e8e0cc;border-radius:6px;overflow:hidden;margin:6px 0}.magbar i{display:block;height:100%;width:100%;background:#7cc6a4}
+  .magcard{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:3px solid #e3c99a;border-radius:16px;padding:16px;margin:8px auto;max-width:420px}.magcard.ok{border-color:#7cc6a4;background:#effaf3}.magcard.ng{border-color:#e48a80;background:#fdeeee}.magicon{font-size:64px;line-height:1}.magcard b{font-size:24px}
+  .magfb{min-height:2.6em;font-size:18px;text-align:center;margin:6px 0}.magrow{justify-content:space-between}.magbtn{font-size:22px;min-width:180px}.magbtn.yes{background:#ffd75e}.magbtn.no{background:#cfe4fb}
+  .mirboard{display:grid;gap:3px;background:#30405c;padding:6px;border-radius:12px;max-width:min(560px,100%);margin:0 auto;aspect-ratio:auto}
+  .mircell{position:relative;aspect-ratio:1;background:#46577a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:22px}.mircell.lit{background:#f3d96b;box-shadow:inset 0 0 10px #fff3b0}.mircell.block{background:#6a5a48}
+  .mirsrc,.mirgoal{position:absolute;font-size:24px}.mirgoal.on{filter:drop-shadow(0 0 6px #fff)}
+  .mirror{position:absolute;inset:6%;border:0;background:transparent;cursor:pointer;padding:0}.mirror i{position:absolute;left:50%;top:-10%;width:22%;height:120%;margin-left:-11%;box-shadow:0 0 0 2px rgba(0,0,0,.25);border-radius:4px;background:linear-gradient(90deg,#e9f2ff 0 50%,#2a2f3a 50% 100%)}
+  .mirror.s i{transform:rotate(45deg)}.mirror.b i{transform:rotate(-45deg)}.mirror.s.fp i,.mirror.b.fn i{background:linear-gradient(90deg,#2a2f3a 0 50%,#e9f2ff 50% 100%)}
+  .mirror:focus-visible,.mirror.kfocus{outline:3px solid #ffd75e;border-radius:6px}
+  .cirboard{display:grid;gap:4px;background:#e9e2d0;padding:6px;border-radius:12px;max-width:min(430px,100%);margin:0 auto}
+  .circell{aspect-ratio:1;border:0;border-radius:8px;background:#fffdf6;padding:0;cursor:pointer}.circell.fixed{background:#f1ede2;cursor:default}.circell svg{width:100%;height:100%;display:block}
   .giftbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff4c9;border:2px solid #f0c84a;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:18px;font-weight:bold}
   .giftlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;margin:6px 0 10px}
   .giftrow{display:flex;gap:14px;align-items:center;background:#fffbea;border-radius:12px;padding:10px 14px;border:2px solid #f3dc8a}.giftrow.sal{background:#eef8ff;border-color:#b9dcf5}
@@ -373,6 +386,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.36.0"></script>
+<script type="module" src="home/main.js?v=0.37.0"></script>
 </body>
 </html>
