@@ -1,7 +1,7 @@
-// ハテナリア ホーム：🧪 かんさつラボの りか あそび（0.37.0）
+// ハテナリア ホーム：🧪 かんさつラボの りか あそび（0.38.0）
 // 理科クエスト「りか遊び」の あそび方を もとに、ハテナリアの 形で つくりなおした もの（3年 理科：じしゃく・光・電気）
 // 1かい あそぶのに あそびけん 1まい。はじめて クリアすると 🪙10、2かいめ からは 🪙2
-export const LAB_VERSION = '0.37.0';
+export const LAB_VERSION = '0.38.0';
 export const PLAY_TICKET = 'play-ticket';
 const REWARD = { first: 10, again: 2 };
 
@@ -77,7 +77,7 @@ export async function openLab(ctx) {
     const t = tickets(), ok = playAllowed(ctx.cls);
     m.append(h('h2', {}, '🧪 かんさつラボ'),
       h('p', { class: 'body small' }, `🎫 あそびけん：${t}まい（1かい あそぶと 1まい つかうよ。まいにち 1まい と、しまで ☆を とると もらえるよ）`),
-      ok ? null : h('p', { class: 'perr' }, 'いまは がっこうの じかん。あそびは がっこうの あとで ね。'),
+      ok ? '' : h('p', { class: 'perr' }, 'いまは がっこうの じかん。あそびは がっこうの あとで ね。'),
       h('div', { class: 'labgames' }, ...GAMES.map((g) => h('div', { class: 'labgame' },
         h('div', { class: 'labicon' }, g.icon),
         h('div', { class: 'labinfo' }, h('b', {}, g.name), h('p', {}, g.desc), h('small', {}, rec.clears[g.id] ? `クリア ${rec.clears[g.id]}かい・ベスト ${g.best(rec.best[g.id])}` : 'まだ クリアして いないよ')),
@@ -140,7 +140,7 @@ export async function openLab(ctx) {
 
   // ---------------------------------------------------------------- ひかりの ミラー めいろ
   async function mirror() {
-    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.37.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
+    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.38.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
     const stages = MIRRORS.map((lv) => lv[rnd(lv.length)]);
     let st = 0, moves = 0;
     const play = () => openModal((m) => {
