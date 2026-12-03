@@ -18,6 +18,13 @@ const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 // 文字で とどいた ときも 「／」で 分ける（order・multi・text の 別解）
 const list = (x) => (Array.isArray(x) ? x : x == null || x === '' ? [] : String(x).split(/[／]/)).map((s) => String(s).trim()).filter(Boolean);
 const DRAFT = '（じゅんびちゅう）';
+/** '{用|よう}{水|すい}{路|ろ}' → [['用','よう'],['水','すい'],['路','ろ']]（ルビの ない 字は その 字だけ）。組が 2つ 未満なら null */
+function toParts(s) {
+  if (!s) return null;
+  const parts = []; const re = /\{([^|{}]+)\|([^{}]+)\}|(.)/gs; let m;
+  while ((m = re.exec(s))) { if (m[1]) parts.push([m[1], m[2]]); else if (m[3].trim()) parts.push([m[3], m[3]]); }
+  return parts.filter((p) => p[0] !== p[1]).length >= 2 ? parts : null;
+}
 
 /** 問題の 形を たしかめる（こわれた 行は 出さない） */
 function ok(q) {
@@ -64,6 +71,8 @@ export function buildLocal(qs, UNITS) {
     if (q.type === 'choice') { const op = shuffle([a[0], ...w], rnd); return { ...base, kind: 'choice', options: op, answer: op.indexOf(a[0]) }; }
     if (q.type === 'multi') { const op = shuffle([...a, ...w], rnd); return { ...base, kind: 'multi', options: op, answer: a.map((x) => op.indexOf(x)) }; }
     if (q.type === 'order') return { ...base, kind: 'order', items: a };
-    return { ...base, kind: 'text', answer: a };
+    // 正解の ルビから「組」を つくる：{用|よう}{水|すい}{路|ろ} と 1字ずつ ルビが あれば「用水ろ」の ような まぜ書きも 正解（島の 都道府県と 同じ しくみ）
+    const parts = toParts(a.find((x) => /\{[^|{}]+\|[^{}]+\}/.test(x)));
+    return { ...base, kind: 'text', answer: a, ...(parts ? { parts } : {}) };
   }
 }
