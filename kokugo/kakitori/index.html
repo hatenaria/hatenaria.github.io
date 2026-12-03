@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>かきとり れんしゅう（ためしばん）</title>
+<link id="pk-klee" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap">
+<style>
+:root{
+  --kyokasho:"UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","YuKyokasho Yoko","游教科書体 横用","Klee One","BIZ UDPGothic",serif;
+  --bg:#f6f1e3;--card:#fffdf6;--ink:#3b3128;--sub:#8a7b69;--line:#e4d9c3;--green:#5aa469;--leaf:#dff0d8;--orange:#f0a04b;--red:#e05a4f;--blue:#4a8fd6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Rounded Mplus 1c",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#app{height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto;gap:min(1.2vh,10px);padding:min(1.4vh,12px) min(2vw,18px)}
+header{display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:clamp(16px,2.4vh,22px);font-weight:700}
+header .tag{font-size:12px;background:var(--leaf);color:#3d7a48;border-radius:99px;padding:2px 10px}
+.close{margin-left:auto;border:0;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--kyokasho);font-size:clamp(18px,3vh,26px);width:clamp(36px,5.4vh,48px);height:clamp(36px,5.4vh,48px);border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.chip.on{border-color:var(--green);background:var(--leaf);box-shadow:0 3px 0 #b9d9b0}
+.chip.done{position:relative}
+.chip.done::after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2px solid #fff}
+.modes{margin-left:auto;display:flex;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px}
+.mode{border:0;background:none;border-radius:99px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+.mode.on{background:var(--green);color:#fff}
+main{min-height:0;display:grid;gap:min(2vw,18px);grid-template-columns:1fr auto;align-items:center}
+main.port{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center}
+#side{min-width:0;height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px}
+main.port #side{height:auto;width:100%}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:clamp(10px,1.8vh,18px)}
+#prompt .q{font-family:var(--kyokasho);font-size:clamp(20px,3.6vh,34px);line-height:1.6}
+#prompt .q .box{display:inline-block;width:1.25em;height:1.25em;border:2px solid var(--ink);vertical-align:-.25em;margin:0 .1em;position:relative}
+#prompt .q .box rt,#prompt .q .yomi{font-size:.45em}
+#prompt .q ruby{ruby-position:over}
+#prompt .big{font-family:var(--kyokasho);font-size:clamp(54px,11vh,110px);line-height:1;text-align:center}
+#prompt .meta{color:var(--sub);font-size:clamp(13px,1.9vh,16px);margin-top:6px}
+#msg{font-size:clamp(15px,2.3vh,20px);min-height:2.6em;line-height:1.4}
+#msg.ok{color:#3d7a48}#msg.ng{color:var(--red)}
+#result{display:none}
+#result.show{display:block}
+#result .mark{font-size:clamp(40px,8vh,72px);font-weight:900;line-height:1}
+#result .mark.o{color:var(--red)}#result .mark.a{color:var(--orange)}#result .mark.x{color:var(--blue)}
+#result ul{margin:8px 0 0;padding-left:1.2em;font-size:clamp(14px,2.1vh,18px);line-height:1.5}
+main.port #result .mark{font-size:36px;display:inline-block;margin-right:8px}
+main.port #result ul{display:inline-block;vertical-align:middle;margin:0}
+#padwrap{position:relative}
+#pad{display:block;background:#fff;border:3px solid var(--ink);border-radius:6px;touch-action:none;cursor:crosshair}
+#pad .guide{stroke:#d9cdb6;stroke-width:.5;stroke-dasharray:2 2}
+#pad .model path{fill:none;stroke:#e6dfd2;stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round}
+#pad .hint path{fill:none;stroke:var(--orange);stroke-width:4.2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+#pad .hint circle{fill:var(--orange)}
+#pad .ink polyline{fill:none;stroke:var(--ink);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+#pad .ink polyline.bad{stroke:var(--red)}
+#pad .ink polyline.fade{stroke:var(--red);opacity:.6;transition:opacity .6s}
+#pad .nums text{font-size:5px;fill:var(--blue);font-weight:700;font-family:system-ui}
+.hint-anim path{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:clamp(6px,1.2vh,10px) clamp(10px,1.6vw,16px);font-size:clamp(14px,2vh,17px);font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;box-shadow:0 3px 0 var(--line)}
+.btn.main{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 0 #3f7d4b}
+.btn kbd{font-family:system-ui;font-size:.7em;opacity:.65;margin-left:4px;border:1px solid currentColor;border-radius:4px;padding:0 3px}
+footer{display:flex;justify-content:space-between;gap:10px;color:var(--sub);font-size:11px}
+footer a{color:inherit}
+.tip{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#3b3128e6;color:#fff;font-size:13px;padding:6px 10px;border-radius:10px;white-space:nowrap;pointer-events:none}
+/* たて長・小さい画面 */
+main.port #prompt{padding:8px 12px}
+main.port #prompt .meta{display:none}
+main.port #prompt .big{font-size:clamp(36px,6vh,64px)}
+main.port #prompt .q{font-size:clamp(18px,3vh,28px);line-height:1.5}
+main.port #side{gap:6px}
+main.port #msg{min-height:1.4em;font-size:15px}
+main.port #result{padding:6px 12px}
+main.port #result ul{padding-left:1em;font-size:14px}
+main.port #result li:not(:first-child){display:none}
+@media (max-width:560px),(max-height:560px){
+  footer{display:none}
+  header .tag{display:none}
+  .btn kbd{display:none}
+  .btn{padding:7px 10px;font-size:14px}
+  .chip{width:34px;height:34px;font-size:20px;border-radius:10px}
+  .mode{padding:5px 12px;font-size:14px}
+  .close{padding:5px 12px;font-size:14px}
+}
+@media (pointer:coarse){ .btn kbd{display:none} footer span:first-child{display:none} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>✍️ かきとり れんしゅう</h1><span class="tag">ためしばん</span>
+    <button class="close" id="close">✕ とじる</button>
+  </header>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <div class="modes"><button class="mode on" data-m="ren">れんしゅう</button><button class="mode" data-m="test">テスト</button></div>
+  </div>
+  <main id="main">
+    <div id="side">
+      <div class="card" id="prompt"></div>
+      <div id="msg"></div>
+      <div class="card" id="result"><span class="mark" id="mark"></span><ul id="issues"></ul></div>
+    </div>
+    <div id="padwrap">
+      <svg id="pad" viewBox="0 0 109 109" xmlns="http://www.w3.org/2000/svg">
+        <line class="guide" x1="54.5" y1="0" x2="54.5" y2="109"/><line class="guide" x1="0" y1="54.5" x2="109" y2="54.5"/>
+        <g class="model" id="gModel"></g><g class="hint" id="gHint"></g><g class="ink" id="gInk"></g><g class="nums" id="gNums"></g>
+      </svg>
+    </div>
+  </main>
+  <div>
+    <div class="btns" id="btns">
+      <button class="btn" id="bUndo">1画 もどす<kbd>⌫</kbd></button>
+      <button class="btn" id="bClear">ぜんぶ けす<kbd>Del</kbd></button>
+      <button class="btn" id="bModel">お手本<kbd>H</kbd></button>
+      <button class="btn main" id="bCheck">こたえあわせ<kbd>Enter</kbd></button>
+      <button class="btn" id="bNext">つぎの字<kbd>→</kbd></button>
+    </div>
+  </div>
+  <footer><span>←→ 字を えらぶ ／ M れんしゅう・テスト ／ Esc とじる</span><span>書きじゅんの データ：<a href="https://kanjivg.tagaini.net" target="_blank" rel="noopener">KanjiVG</a>（CC BY-SA 3.0）</span></footer>
+</div>
+<script src="data.js"></script>
+<script src="judge.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const KS = Object.keys(KDATA);
+  const st = { k: KS[0], mode: 'ren', strokes: [], idx: 0, miss: 0, model: true, checked: false, cleared: {} };
+  try { Object.assign(st.cleared, JSON.parse(localStorage.getItem('kakitori.cleared') || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('kakitori.cleared', JSON.stringify(st.cleared)); } catch (e) {} };
+
+  // 字の ボタン
+  KS.forEach((k, i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = k; b.onclick = () => pick(k); $('chips').appendChild(b); });
+  document.querySelectorAll('.mode').forEach(b => b.onclick = () => setMode(b.dataset.m));
+
+  function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
+  function clearG(id) { $(id).innerHTML = ''; }
+
+  function drawModel() {
+    clearG('gModel');
+    const show = st.mode === 'ren' ? st.model : st.checked;
+    if (!show) return;
+    KDATA[st.k].s.forEach(s => el('path', { d: s.d }, $('gModel')));
+  }
+  function drawNums() {
+    clearG('gNums');
+    if (!(st.mode === 'test' && st.checked)) return;
+    KJ.tmpl(st.k).S.forEach((s, i) => {
+      const p = s.dense[0], q = s.dense[4], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
+      el('text', { x: p[0] - dx / L * 5 - 1.5, y: p[1] - dy / L * 5 + 1.8 }, $('gNums')).textContent = i + 1;
+    });
+  }
+  function showHint(i, anim) {
+    clearG('gHint'); if (i == null) return;
+    const s = KDATA[st.k].s[i]; if (!s) return;
+    const g = $('gHint'); g.classList.toggle('hint-anim', !!anim);
+    el('path', { d: s.d }, g);
+    const p = KJ.tmpl(st.k).S[i].dense[0]; el('circle', { cx: p[0], cy: p[1], r: 2.6 }, g);
+  }
+  function redrawInk(bad) {
+    clearG('gInk');
+    st.strokes.forEach((s, i) => { const pl = el('polyline', { points: s.map(p => p.join(',')).join(' ') }, $('gInk')); if (bad && bad.has(i)) pl.classList.add('bad'); });
+  }
+
+  function renderPrompt() {
+    const S = KDATA[st.k].s.length, q = KDATA[st.k].q;
+    if (st.mode === 'ren') {
+      $('prompt').innerHTML = `<div class="big">${st.k}</div><div class="meta">${S}画 ／ お手本を なぞって、書きじゅんどおりに 書こう。</div>`;
+    } else {
+      const html = q[0].replace('＿', `<ruby><span class="box"></span><rt>${q[1]}</rt></ruby>`);
+      $('prompt').innerHTML = `<div class="q">${html}</div><div class="meta">四角に 入る 字を 書いて、「こたえあわせ」を おそう。</div>`;
+    }
+  }
+  function setMsg(t, cls) { $('msg').textContent = t || ''; $('msg').className = cls || ''; }
+  function hideResult() { $('result').classList.remove('show'); fit(); }
+  function showResult(mark, issues) {
+    $('mark').textContent = { o: '◯', a: '△', x: '✕' }[mark];
+    $('mark').className = 'mark ' + mark;
+    $('issues').innerHTML = (issues.length ? issues : [{ m: mark === 'o' ? 'よく 書けたね！' : '' }]).slice(0, 3).map(i => `<li>${i.m}</li>`).join('');
+    $('result').classList.add('show'); fit();
+  }
+
+  function reset() {
+    st.strokes = []; st.idx = 0; st.miss = 0; st.checked = false;
+    redrawInk(); clearG('gHint'); drawModel(); drawNums(); hideResult();
+    setMsg(st.mode === 'ren' ? '1画目から 書いて みよう。' : '');
+    $('bModel').style.display = st.mode === 'ren' ? '' : 'none';
+    $('bCheck').style.display = st.mode === 'test' ? '' : 'none';
+  }
+  function pick(k) {
+    st.k = k;
+    document.querySelectorAll('.chip').forEach(b => { b.classList.toggle('on', b.textContent === k); b.classList.toggle('done', !!st.cleared[b.textContent]); });
+    renderPrompt(); reset(); fit();
+  }
+  function setMode(m) {
+    st.mode = m; document.querySelectorAll('.mode').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    renderPrompt(); reset();
+  }
+
+  // れんしゅう：1画ずつ その場で はんてい
+  function practiceStroke(pts) {
+    const S = KJ.tmpl(st.k).S, i = st.idx;
+    if (i >= S.length) return;
+    const done = {}; for (let j = 0; j < i; j++) done[j] = true;
+    const c = KJ.compare(st.k, pts, i, done);
+    if (c.ok) {
+      st.strokes.push(pts); st.idx++; st.miss = 0; redrawInk(); clearG('gHint');
+      if (st.idx === S.length) {
+        const iss = KJ.shapeCheck(st.k, st.strokes);
+        const mark = iss.some(x => x.lv === 'x') ? 'x' : iss.length ? 'a' : 'o';
+        showResult(mark, iss);
+        if (mark === 'x') setMsg('書きじゅんは ばっちり！ 形を もう少し。', 'ng');
+        else { setMsg('書きじゅん ばっちり！', 'ok'); st.cleared[st.k] = true; save(); document.querySelectorAll('.chip').forEach(b => b.classList.toggle('done', !!st.cleared[b.textContent])); }
+      } else setMsg(`${st.idx + 1}画目を 書こう。`, 'ok');
+      return;
+    }
+    st.miss++;
+    const msg = c.why === 'muki' ? `${i + 1}画目は 書く むきが ぎゃくだよ。` :
+                c.why === 'jun' ? `それは ${c.other + 1}画目。さきに ${i + 1}画目を 書こう。` :
+                `${i + 1}画目は ここだよ。`;
+    setMsg(msg, 'ng');
+    const pl = el('polyline', { points: pts.map(p => p.join(',')).join(' '), class: 'fade' }, $('gInk'));
+    requestAnimationFrame(() => pl.style.opacity = 0); setTimeout(() => pl.remove(), 650);
+    showHint(i, true);
+  }
+
+  // テスト：書きおわってから
+  function check() {
+    if (st.mode !== 'test') return;
+    const r = KJ.judgeTest(st.k, st.strokes);
+    st.checked = true; drawModel(); drawNums();
+    const bad = new Set(); r.issues.forEach(x => x.s.forEach(i => bad.add(i)));
+    redrawInk(bad); showResult(r.mark, r.issues);
+    setMsg(r.mark === 'o' ? '' : 'うすい 字が お手本だよ。', '');
+    if (r.mark !== 'x') { st.cleared[st.k] = true; save(); document.querySelectorAll('.chip').forEach(b => b.classList.toggle('done', !!st.cleared[b.textContent])); }
+  }
+
+  // 書く
+  const pad = $('pad'); let cur = null, curEl = null, tipShown = false;
+  function pt(e) { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 109, (e.clientY - r.top) / r.height * 109]; }
+  pad.addEventListener('pointerdown', e => {
+    if (st.mode === 'test' && st.checked) return;
+    if (st.mode === 'ren' && st.idx >= KDATA[st.k].s.length) return;
+    e.preventDefault(); pad.setPointerCapture(e.pointerId);
+    cur = [pt(e)]; curEl = el('polyline', { points: cur[0].join(',') }, $('gInk'));
+    if (e.pointerType === 'mouse' && !tipShown) { tipShown = true; const t = document.createElement('div'); t.className = 'tip'; t.textContent = 'マウスの ボタンを おしたまま うごかすと 書けるよ'; $('padwrap').appendChild(t); setTimeout(() => t.remove(), 3000); }
+  });
+  pad.addEventListener('pointermove', e => {
+    if (!cur) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    evs.forEach(ev => cur.push(pt(ev)));
+    curEl.setAttribute('points', cur.map(p => p.join(',')).join(' '));
+  });
+  const end = () => {
+    if (!cur) return;
+    const pts = cur; cur = null; curEl.remove(); curEl = null;
+    if (pts.length < 2 || KJ.resample(pts, 2).length < 2) return;
+    let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (L < 2) return;   // 点を うっただけ
+    if (st.mode === 'ren') practiceStroke(pts);
+    else { st.strokes.push(pts); redrawInk(); hideResult(); }
+  };
+  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+
+  function undo() {
+    if (st.mode === 'test') { if (st.checked) { st.checked = false; drawModel(); drawNums(); hideResult(); setMsg(''); } st.strokes.pop(); redrawInk(); }
+    else if (st.idx > 0) { st.strokes.pop(); st.idx--; redrawInk(); hideResult(); setMsg(`${st.idx + 1}画目を 書こう。`); }
+  }
+  $('bUndo').onclick = undo;
+  $('bClear').onclick = reset;
+  $('bModel').onclick = () => { st.model = !st.model; drawModel(); };
+  $('bCheck').onclick = check;
+  $('bNext').onclick = () => pick(KS[(KS.indexOf(st.k) + 1) % KS.length]);
+  $('close').onclick = () => { if (history.length > 1) history.back(); else location.href = '../'; };
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') $('close').click();
+    else if (e.key === 'ArrowRight') { e.preventDefault(); $('bNext').click(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); pick(KS[(KS.indexOf(st.k) + KS.length - 1) % KS.length]); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); check(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); undo(); }
+    else if (e.key === 'Delete') reset();
+    else if (e.key === 'h' || e.key === 'H') { if (st.mode === 'ren') $('bModel').click(); }
+    else if (e.key === 'm' || e.key === 'M') setMode(st.mode === 'ren' ? 'test' : 'ren');
+  });
+
+  // 画面に おさめる（スクロールなし）
+  function fit() {
+    if (!$('main')) return;
+    const main = $('main'), W = main.clientWidth, H = main.clientHeight;
+    const port = W < H * 1.15;
+    main.classList.toggle('port', port);
+    let s;
+    if (port) { pad.style.width = pad.style.height = '10px'; const sideH = $('side').getBoundingClientRect().height; s = Math.min(W, H - sideH - 12); }
+    else s = Math.min(H, W * 0.58);
+    s = Math.max(160, Math.floor(s));
+    pad.style.width = pad.style.height = s + 'px';
+  }
+  addEventListener('resize', fit);
+  window.KT = { st, pick, setMode, check };
+  pick(st.k); fit(); setTimeout(fit, 50);
+  document.fonts && document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
