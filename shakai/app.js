@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.22.3'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.22.4'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -549,6 +549,7 @@ function showLocalCheck(qs, G) {
     `つながり：${Island.connected ? 'ホームと つながって いる' : 'つながって いない（単独モード）'}`,
     `モード：${Island.mode === 'school' ? 'クラス' : Island.mode === 'home' ? '自習（地域の問題は とどかない）' : 'なし'}`,
     `受け取り：${typeof Island.localQuestions === 'function' ? 'できる' : 'できない（ホームが 古い）'}`,
+    ...(() => { try { if (typeof Island.localInfo !== 'function') return []; const i = Island.localInfo(); if (!i) return []; /* 共通 0.4.3〜 */ const tm = (x) => (x ? new Date(x).toLocaleString('ja-JP') : 'なし'); return [`受け取りの ようす：版 ${i.ver ?? 'なし'}・${i.count ?? 0}問・最後に 受けとった 時こく ${tm(i.at)}`, `受けとれなかった わけ：${i.err ? i.err + '（' + tm(i.errAt) + '）' : 'なし'}`]; } catch (e) { return ['受け取りの ようす：読めない（' + e.message + '）']; } })(),
     `とどいた 問題：${n}問（うち じゅんびちゅう ${dr}問）`,
     `形が ちがって 出さなかった 問題：${G.skip.length ? G.skip.join('、') : 'なし'}`,
     `島に 出した コース：${cs.length ? cs.join('、') : 'なし'}`,
@@ -574,6 +575,12 @@ export async function boot() {
   await load();
   refreshFr();
   await JP.loadJapan('');
-  await loadLocal();
+  // 地域の 問題：ホーム（共通 0.4.3〜）が 島を ひらく たびに 読みなおすので、返事が おそい ことが ある（最大 8秒）。
+  // 島の 起動は 待たせず、あとから とどいたら 開いて いる エリアを かきなおす。宿題で 地域の コースを ひらく ときだけ 待つ
+  let localDone = false;
+  const lp = loadLocal().finally(() => { localDone = true; });
+  const st = new URLSearchParams(location.search).get('start') || '';
+  if (st.includes('#ち')) await lp; else await Promise.race([lp, new Promise((r) => setTimeout(r, 1500))]);
+  if (!localDone) lp.then(() => { if ($('#area')?.classList.contains('on') && curPlace) openPlace(curPlace); });
   window.__sh = { S, TAGS, UNITS, makeSet, grade, QUIZ_KIT_VERSION }; // 確かめ用
 }
