@@ -260,7 +260,7 @@ ruby rt{font-size:.45em}
 #hintMethod{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 #hintMethod button{font-size:16px;padding:5px 12px;border-radius:14px;border:3px solid #6fae6a;background:#fff;color:#2f5a2c;font-weight:bold}
 #hintMethod button.on{background:#6fae6a;color:#fff}
-#qText.long{font-size:clamp(22px,4.4vh,34px)!important;white-space:normal!important;line-height:1.35;text-align:center;max-width:100%}
+#qText.long{font-size:clamp(17px,min(4.4vh,5.6vw),34px)!important;white-space:normal!important;line-height:1.35;text-align:center;max-width:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:96vw}
 #pad.chs .num.ch{width:auto;min-width:clamp(90px,14vw,150px);height:auto;min-height:clamp(60px,11vh,84px);padding:6px 16px;font-size:clamp(22px,4vh,32px)}
 #pad .num.ch.glow{box-shadow:0 0 0 6px #ffe28a}
@@ -455,7 +455,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.39.2</div>
+  <div id="proto">さんすう アイランド v0.39.3</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4845,7 +4845,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.39.2';
+const ISLAND_VERSION='0.39.3';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
