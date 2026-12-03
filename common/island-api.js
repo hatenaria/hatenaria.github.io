@@ -2,12 +2,12 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.38.0';
-import * as classroom from './classroom.js?v=0.38.0';
-import * as books from './books.js?v=0.38.0';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.38.0';
+import * as store from './store.js?v=0.39.0';
+import * as classroom from './classroom.js?v=0.39.0';
+import * as books from './books.js?v=0.39.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.39.0';
 
-export const COMMON_VERSION = '0.4.0';
+export const COMMON_VERSION = '0.4.1';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -163,7 +163,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.38.0');
+      const { openBugReport } = await import('./bug-report.js?v=0.39.0');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });
@@ -273,6 +273,20 @@ export async function connect({ appId, subject, version = '' }) {
       const gain = await this.reward(r.level * 4);
       await this.record({ minutes: r.level * 2, source: 'hatenaria-code', level: r.level });
       return { ok: true, level: r.level, gain };
+    },
+
+    /**
+     * 地域の問題（共通 0.4.1・GAS 2.30.0）：先生が 先生用ページで つくって クラスに 出した 問題。
+     *   const qs = await Island.localQuestions('shakai'); // なければ []（自習モード・クラスなし・その教科なし）
+     * 1問：{ id:'ち4-012', subject, grade, unit:'shakai.g4.u07'|'local', course:'{深良|ふから}用水', type:'choice'|'multi'|'order'|'text',
+     *        q, answer:文字 か 配列（order は 正しい じゅん、multi は 正解 ぜんぶ）, wrong:[…], hint, explain, draft }
+     * draft:true は まだ クラスに 出して いない 問題（先生の 冒険の書にだけ くる）。島は「（じゅんびちゅう）」の 印を つけて 出す
+     */
+    async localQuestions(subj = subject) {
+      if (mode !== 'school' || cls.invalid) return [];
+      const L = await store.get(`${p}/local`);
+      if (!L || L.code !== cls.code || !Array.isArray(L.questions)) return [];
+      return L.questions.filter((q) => q && q.subject === subj && (cls.teacher === true || !q.draft)).map((q) => ({ ...q }));
     },
 
     /** このアプリ独自の状態（シール帳など）を冒険の書ごとに読み書きする */

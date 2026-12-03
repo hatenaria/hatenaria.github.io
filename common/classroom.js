@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.38.0';
+import * as store from './store.js?v=0.39.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -82,11 +82,28 @@ export async function join(bookId, { url, code }, { number, pin, handle, grade }
   const cls = { code, url, number: Number(number), handle, token: res.token, className: res.className || '',
     settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], room: res.room || null, skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now(), joinedAt: new Date().toISOString() };
   await store.set(`${bookId}/class`, cls);
+  await syncLocal(bookId, cls, res.local);
   return cls;
+}
+
+/**
+ * 地域の問題（GAS 2.30.0・しゃかいの しまと きめた しくみ）。config には 版と 数だけ が くる。
+ * 版が かわった ときだけ action:'local' で 問題を うけとり、`${bookId}/local` に しまう。島は Island.localQuestions(subject) で よむ
+ */
+async function syncLocal(bookId, cls, meta) {
+  try {
+    if (!meta || typeof meta.ver !== 'number') return; // 2.30.0 より 前の GAS
+    const old = await store.get(`${bookId}/local`);
+    if (old && old.ver === meta.ver && old.code === cls.code) return;
+    if (!meta.count) { await store.set(`${bookId}/local`, { ver: meta.ver, code: cls.code, questions: [] }); return; }
+    const r = await post(cls.url, { action: 'local', c: cls.code, n: cls.number, t: cls.token }, 30000);
+    if (r && r.ok && Array.isArray(r.questions)) await store.set(`${bookId}/local`, { ver: r.ver, code: cls.code, questions: r.questions.slice(0, 300) });
+  } catch { /* とれなければ 前の まま（つぎに ひらいた ときに また ためす） */ }
 }
 
 /** クラスを ぬける（この端末の記録だけ。先生のシートの記録は残る） */
 export async function leave(bookId) {
+  await store.remove(`${bookId}/local`);
   await store.remove(`${bookId}/class`);
   await store.remove(`${bookId}/outbox`);
 }
@@ -95,11 +112,13 @@ export async function leave(bookId) {
 export async function refresh(bookId, { force = false } = {}) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url) return cls;
-  if (!force && cls.fetchedAt && Date.now() - cls.fetchedAt < REFRESH_MS) return cls;
+  const teacher = cls.teacher === true || cls.settings?.teacher === true; // 先生の 冒険の書は 地域の問題を すぐ たしかめる ため、毎回 読む（0.39.0）
+  if (!force && !teacher && cls.fetchedAt && Date.now() - cls.fetchedAt < REFRESH_MS) return cls;
   try {
     // GET は 学校の端末で とどかない ことがあったので、すべて POST（text/plain）で 送る（2026-11-17）
     const res = await post(cls.url, { action: 'config', c: cls.code, n: cls.number, t: cls.token }, 15000);
     if (res && res.ok) {
+      await syncLocal(bookId, cls, res.local);
       return await store.update(`${bookId}/class`, (c) => c && ({ ...c, className: res.className ?? c.className,
         settings: res.settings || {}, notices: res.notices || [], timetable: res.timetable || null, events: res.events || [], homework: res.homework || [], grandprix: res.grandprix || [], room: res.room || null, skew: res.now ? res.now - Date.now() : 0, fetchedAt: Date.now() }));
     }
