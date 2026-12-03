@@ -863,6 +863,86 @@
    "skill": "rika.g3.B.sun.u2#move",
    "kan": "chi",
    "no": "り3-388"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "図は、1本の ぼうの かげを、朝・正午ごろ・夕方に 記ろくした ものです。方{位|い}じしんの 赤い はりの 向きが 北です。朝の かげは どれですか。",
+   "hints": [
+    "朝、太陽は 東の 方に あるよ。かげは 太陽の 反対がわに できるね。"
+   ],
+   "explain": "朝は 太陽が 東の 方に あるので、かげは 反対の 西の 方（ア）に 長く できます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_shadow_time.webp",
+     "alt": "1日の かげの 動き"
+    }
+   ],
+   "id": "rika.g3.sun.q33",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "kan": "chi",
+   "no": "り3-408"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.sun.shadowmove",
+   "prompt": "図の イの ように、かげが いちばん みじかく なるのは いつごろですか。",
+   "hints": [],
+   "explain": "正午ごろは 太陽が 南の 空の 高い ところに あるので、かげは 北の 方に いちばん みじかく できます。",
+   "options": [
+    "正午ごろ",
+    "朝",
+    "夕方"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_shadow_time.webp",
+     "alt": "1日の かげの 動き"
+    }
+   ],
+   "id": "rika.g3.sun.q34",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u2#move",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-409"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.sun.thermo",
+   "prompt": "温度計の 目もりを 読む ときの 目の いちで、正しいのは ア〜ウの どれですか。",
+   "hints": [],
+   "explain": "目もりは、えきの 先と 同じ 高さから、真横に 見て 読みます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_thermo_eye.webp",
+     "alt": "温度計と 3つの 目の いち"
+    }
+   ],
+   "id": "rika.g3.sun.q35",
+   "level": "basic",
+   "skill": "rika.g3.B.sun.u4#tools",
+   "kan": "chi",
+   "no": "り3-410"
   }
  ],
  "numbers": [
@@ -1086,6 +1166,24 @@
    "no": "り3-388",
    "id": "rika.g3.sun.q32",
    "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-408",
+   "id": "rika.g3.sun.q33",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-409",
+   "id": "rika.g3.sun.q34",
+   "world": "ほしぞらの おか／太陽の 動き",
+   "level": "basic"
+  },
+  {
+   "no": "り3-410",
+   "id": "rika.g3.sun.q35",
+   "world": "ほしぞらの おか／方{位|い}じしんと 温度計",
    "level": "basic"
   }
  ]

@@ -1005,6 +1005,197 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り5-353"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.emag.turns",
+   "prompt": "図のアとイを​くらべると、電{磁|じ}石の​強さと​何の​関係が​分かりますか。",
+   "hints": [
+    "アとイで​ちがうのは、どこかな。"
+   ],
+   "explain": "アとイは、かん電池の​数が​同じで、コイルの​まき数だけが​ちがいます。まき数が​多いイの​方が、クリップを​多く​引きつけて​います。",
+   "options": [
+    "コイルの​まき数",
+    "電流の​大きさ",
+    "鉄しんの​太さ",
+    "どう線の​長さ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_coil_compare.webp",
+     "alt": "3つの電じしゃくと​クリップ"
+    }
+   ],
+   "id": "rika.g5.emag.q38",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u3#strength",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り5-361"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.emag.current",
+   "prompt": "図のアとウを​くらべると、電{磁|じ}石の​強さと​何の​関係が​分かりますか。",
+   "hints": [],
+   "explain": "アとウは、まき数が​同じで、かん電池の​数（電流の​大きさ）だけが​ちがいます。電流が​大きい​ウの​方が、クリップを​多く​引きつけて​います。",
+   "options": [
+    "電流の​大きさ",
+    "コイルの​まき数",
+    "鉄しんの​太さ",
+    "どう線の​長さ"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_coil_compare.webp",
+     "alt": "3つの電じしゃくと​クリップ"
+    }
+   ],
+   "id": "rika.g5.emag.q39",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u3#strength",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り5-362"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g5.emag.control",
+   "prompt": "図のア〜ウで、どう​線全体の​長さを​同じに​し、あまった​分は​たばねて​いるのは​なぜですか。",
+   "hints": [],
+   "explain": "どう線の​長さが​ちがうと、流れる​電流も​変わります。調べたい​条件の​ほかは​そろえる​ため、どう​線の​長さを​同じに​します。",
+   "options": [
+    "調べる​条件の​ほかを、そろえる​ため",
+    "まき数を、多く​見せる​ため",
+    "電流を、流れにくく​する​ため",
+    "たばねると、強く​なる​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_coil_compare.webp",
+     "alt": "3つの電じしゃくと​クリップ"
+    }
+   ],
+   "id": "rika.g5.emag.q40",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u3#strength",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り5-363"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.emag.meter",
+   "prompt": "図の​電流計で、電流の​大きさが​分からない​とき、はじめに−たんしを​どれに​つなぎますか。",
+   "hints": [
+    "いちばん​大きい​電流まで​はかれる​たんしだよ。"
+   ],
+   "explain": "はじめは、いちばん​大きな​電流まで​はかれる​5Aの​たんし（ア）に​つなぎます。はりの​ふれが​小さい​ときは、500mA、50mAと​つなぎかえます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_ammeter.webp",
+     "alt": "電流計"
+    }
+   ],
+   "id": "rika.g5.emag.q41",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u4#use",
+   "kan": "chi",
+   "no": "り5-364"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g5.emag.meter",
+   "prompt": "図の​電流計で、かん電池の＋極側からの​どう線を​つなぐ​たんしは、ア〜エの​どれですか。",
+   "hints": [],
+   "explain": "エの＋たんしには、かん電池の＋極側からの​どう線を​つなぎます。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 3,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_ammeter.webp",
+     "alt": "電流計"
+    }
+   ],
+   "id": "rika.g5.emag.q42",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u4#use",
+   "kan": "chi",
+   "no": "り5-365"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.emag.pole",
+   "prompt": "図で、電{磁|じ}石の​左はし（ア）の​近くの​方位{磁針|じしん}は、赤い​はり（N極）が​電{磁|じ}石と​反対の​方を​向いて​います。アの​はしは​何極ですか。",
+   "hints": [
+    "同じ​極どうしは​しりぞけ合うね。"
+   ],
+   "explain": "方位{磁針|じしん}の​N極が​しりぞけられて​いるので、アの​はしは​N極です。右はしのイは、N極が​引きつけられて​いるので​S極です。",
+   "options": [
+    "N極",
+    "S極"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_emag_compass.webp",
+     "alt": "電じしゃくと​2つの​方位じしん"
+    }
+   ],
+   "id": "rika.g5.emag.q43",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u2#pole",
+   "kan": "chi",
+   "no": "り5-366"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g5.emag.polechange",
+   "prompt": "図の​回路で、かん電池の​向きを​反対に​しました。イの​はしは​何極に​なりますか。",
+   "hints": [],
+   "explain": "電流の​向きを​反対に​すると、電{磁|じ}石の​極も​入れかわります。S極だったイの​はしは、N極に​なります。",
+   "options": [
+    "N極",
+    "S極",
+    "極が​なくなる"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_emag_compass.webp",
+     "alt": "電じしゃくと​2つの​方位じしん"
+    }
+   ],
+   "id": "rika.g5.emag.q44",
+   "level": "basic",
+   "skill": "rika.g5.A.emag.u2#pole",
+   "kan": "chi",
+   "no": "り5-367"
   }
  ],
  "numbers": [
@@ -1258,6 +1449,48 @@
    "no": "り5-353",
    "id": "rika.g5.emag.q37",
    "world": "かざぐるまの みさき／電{磁|じ}石のしくみ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-361",
+   "id": "rika.g5.emag.q38",
+   "world": "かざぐるまの みさき／電{磁|じ}石の強さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-362",
+   "id": "rika.g5.emag.q39",
+   "world": "かざぐるまの みさき／電{磁|じ}石の強さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-363",
+   "id": "rika.g5.emag.q40",
+   "world": "かざぐるまの みさき／電{磁|じ}石の強さ",
+   "level": "basic"
+  },
+  {
+   "no": "り5-364",
+   "id": "rika.g5.emag.q41",
+   "world": "かざぐるまの みさき／電流計と電{磁|じ}石の利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-365",
+   "id": "rika.g5.emag.q42",
+   "world": "かざぐるまの みさき／電流計と電{磁|じ}石の利用",
+   "level": "basic"
+  },
+  {
+   "no": "り5-366",
+   "id": "rika.g5.emag.q43",
+   "world": "かざぐるまの みさき／電{磁|じ}石の極",
+   "level": "basic"
+  },
+  {
+   "no": "り5-367",
+   "id": "rika.g5.emag.q44",
+   "world": "かざぐるまの みさき／電{磁|じ}石の極",
    "level": "basic"
   }
  ]

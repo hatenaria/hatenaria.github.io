@@ -916,6 +916,66 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り3-387"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "図の 豆電球で、電気が 通ると 光るのは ア〜エの どこですか。",
+   "hints": [],
+   "explain": "アの フィラメントに 電気が 通ると、光ります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_bulb_parts.webp",
+     "alt": "中が 見える 豆電球"
+    }
+   ],
+   "id": "rika.g3.circuit.q34",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "kan": "chi",
+   "no": "り3-406"
+  },
+  {
+   "kind": "multi",
+   "set": "u3",
+   "tag": "rika.g3.circuit.bulb",
+   "prompt": "図の 豆電球で、ソケットの どう線を 通して かん電池と つながる ところを 2つ えらぼう。",
+   "hints": [
+    "豆電球の 外がわに 出て いる ところは どこかな。"
+   ],
+   "explain": "ウの ねじの ところと、エの そこの でっぱりが、ソケットを 通して かん電池に つながります。電気は ウ→イ→ア→イ→エと 1本の わの 通り道を 通ります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ",
+    "エ"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_bulb_parts.webp",
+     "alt": "中が 見える 豆電球"
+    }
+   ],
+   "id": "rika.g3.circuit.q35",
+   "level": "basic",
+   "skill": "rika.g3.A.circuit.u3#bulb",
+   "shuffle": true,
+   "showCount": false,
+   "kan": "chi",
+   "no": "り3-407"
   }
  ],
  "numbers": [
@@ -1144,6 +1204,18 @@
   {
    "no": "り3-387",
    "id": "rika.g3.circuit.q33",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-406",
+   "id": "rika.g3.circuit.q34",
+   "world": "かざぐるまの みさき／豆電球と スイッチ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-407",
+   "id": "rika.g3.circuit.q35",
    "world": "かざぐるまの みさき／豆電球と スイッチ",
    "level": "basic"
   }

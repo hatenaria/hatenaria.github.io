@@ -581,6 +581,188 @@
    "skill": "rika.g3.A.weight.u2#kind",
    "kan": "shi",
    "no": "り3-279"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.shape",
+   "prompt": "図の ア〜ウは、同じ ねん土の 形を かえて、はかりに のせた ものです。重さを くらべると どう なりますか。",
+   "hints": [],
+   "explain": "はかりの はりは、3つとも 同じ 目もりを さして います。物は、形を かえても 重さは かわりません。",
+   "options": [
+    "どれも 同じ",
+    "アが いちばん 重い",
+    "イが いちばん 重い",
+    "ウが いちばん 重い"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_weight_shape.webp",
+     "alt": "形を かえた ねん土と はかり"
+    }
+   ],
+   "id": "rika.g3.weight.q23",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り3-411"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.weight.split",
+   "prompt": "図の ウの ように、ねん土を 細かく 分けて、全部 いっしょに のせました。重さは どう なりますか。",
+   "hints": [],
+   "explain": "いくつかに 分けても、全部 あわせた 重さは、もとの 重さと かわりません。",
+   "options": [
+    "丸めた ときと 同じ",
+    "丸めた ときより 重い",
+    "丸めた ときより 軽い"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_weight_shape.webp",
+     "alt": "形を かえた ねん土と はかり"
+    }
+   ],
+   "id": "rika.g3.weight.q24",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u1#shape",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-412"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.weight.kind",
+   "prompt": "図の てんびんで、アと イは 同じ 大きさです。重いのは どちらですか。",
+   "hints": [],
+   "explain": "てんびんは、重い 方に かたむきます。アの 方に かたむいて いるので、アの 方が 重いです。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_weight_kind.webp",
+     "alt": "同じ 大きさの 2つの 物を のせた てんびん"
+    }
+   ],
+   "id": "rika.g3.weight.q25",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "kan": "chi",
+   "no": "り3-413"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.weight.volume",
+   "prompt": "図の 実けんで、アと イを 同じ 大きさに して いるのは なぜですか。",
+   "hints": [],
+   "explain": "大きさが ちがうと、しゅるいの ちがいで 重さが ちがうのか 分かりません。大きさ（体{積|せき}）を そろえて、しゅるいだけを ちがう ように します。",
+   "options": [
+    "物の しゅるいだけが ちがう ように する ため",
+    "てんびんが、こわれない ように する ため",
+    "見た 目を、きれいに する ため",
+    "てんびんに、のせやすく する ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_weight_kind.webp",
+     "alt": "同じ 大きさの 2つの 物を のせた てんびん"
+    }
+   ],
+   "id": "rika.g3.weight.q26",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u2#kind",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り3-414"
+  },
+  {
+   "kind": "number",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "図の はかりの はりが さして いる 重さは 何gですか。",
+   "hints": [
+    "数字の 書いて ある 目もりを 読もう。"
+   ],
+   "explain": "はりは 300の 目もりを さして いるので、300gです。",
+   "answer": 300,
+   "unit": "g",
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_scale.webp",
+     "alt": "台ばかり"
+    }
+   ],
+   "id": "rika.g3.weight.q27",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "kan": "chi",
+   "no": "り3-415"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "図の はかりで、物を のせる 前に、アの つまみで 何を しますか。",
+   "hints": [],
+   "explain": "物を のせる 前に、はりが 0を さす ように 合わせて おきます。",
+   "options": [
+    "はりを 0に 合わせる",
+    "はりを 100に 合わせる",
+    "さらを 外して おく",
+    "はかりを かたむける"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_scale.webp",
+     "alt": "台ばかり"
+    }
+   ],
+   "id": "rika.g3.weight.q28",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-416"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.weight.scale",
+   "prompt": "電子てんびんに 紙を しいてから、アを おすと、表じが 0に なりました。何の ために おしますか。",
+   "hints": [],
+   "explain": "紙を のせてから 0に すると、紙の 重さを のぞいた、のせた 物だけの 重さを はかる ことが できます。",
+   "options": [
+    "紙の 重さを 入れずに はかる ため",
+    "電子てんびんを 消す ため",
+    "紙を、さらに くっつける ため",
+    "表じを、大きく する ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_weight_scale_paper.webp",
+     "alt": "紙を しいた 電子てんびん"
+    }
+   ],
+   "id": "rika.g3.weight.q29",
+   "level": "basic",
+   "skill": "rika.g3.A.weight.u3#scale",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り3-417"
   }
  ],
  "numbers": [
@@ -739,6 +921,48 @@
    "id": "rika.g3.weight.a4",
    "world": "ふしぎ じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-411",
+   "id": "rika.g3.weight.q23",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-412",
+   "id": "rika.g3.weight.q24",
+   "world": "ふしぎ じっけんじょ／形と 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-413",
+   "id": "rika.g3.weight.q25",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-414",
+   "id": "rika.g3.weight.q26",
+   "world": "ふしぎ じっけんじょ／物の しゅるいと 重さ",
+   "level": "basic"
+  },
+  {
+   "no": "り3-415",
+   "id": "rika.g3.weight.q27",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-416",
+   "id": "rika.g3.weight.q28",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-417",
+   "id": "rika.g3.weight.q29",
+   "world": "ふしぎ じっけんじょ／はかりの 使い方",
+   "level": "basic"
   }
  ]
 }

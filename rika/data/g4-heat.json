@@ -735,6 +735,220 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り4-072"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.heat.metal",
+   "prompt": "図は、{示|じ}温インクを​ぬった​金ぞくの​板の​角を​熱した​ようすです。アとイでは、どちらが​先に​あたたまりますか。",
+   "hints": [
+    "熱して​いる​ところからの​きょりを​くらべよう。"
+   ],
+   "explain": "アとイは、熱して​いる​ところから​同じ​きょりに​あるので、ほぼ​同じ​ころに​あたたまります。",
+   "options": [
+    "ほぼ​同じ​ころ",
+    "アの方が先",
+    "イの方が先"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_plate.webp",
+     "alt": "金ぞくの​板の​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q29",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u1#metal",
+   "kan": "chi",
+   "no": "り4-349"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.heat.metal",
+   "prompt": "図の​金ぞくの​板で、ア・イとウでは、どちらが​先に​あたたまりますか。",
+   "hints": [],
+   "explain": "金ぞくは、熱した​ところから​近い​順に​あたたまって​いきます。ウは​遠いので、あとから​あたたまります。",
+   "options": [
+    "ア・イ",
+    "ウ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_plate.webp",
+     "alt": "金ぞくの​板の​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q30",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u1#metal",
+   "kan": "chi",
+   "no": "り4-350"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.heat.metal",
+   "prompt": "図は、金ぞくのぼうの​まん中を​熱した​ようすです。ア〜ウの​うち、いちばん​おそく​あたたまるのは​どれですか。",
+   "hints": [],
+   "explain": "金ぞくは、熱した​ところから​順に​あたたまります。熱した​ところから​いちばん​遠い​ウが、いちばん​おそく​あたたまります。",
+   "options": [
+    "ア",
+    "イ",
+    "ウ"
+   ],
+   "answer": 2,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_rod.webp",
+     "alt": "金ぞくのぼうの​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q31",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u1#metal",
+   "kan": "chi",
+   "no": "り4-351"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.heat.metal",
+   "prompt": "図の​金ぞくのぼうの​あたたまり方と​して、正しいのは​どれですか。",
+   "hints": [],
+   "explain": "金ぞくは、熱した​ところから​順に、まわりへ​広がる​ように​あたたまって​いきます。",
+   "options": [
+    "熱した​ところから、順に​遠くへ​広がる",
+    "ぼう​全体が、同時に​あたたまる",
+    "はしの​方から、先に​あたたまる",
+    "右の​方だけが、あたたまる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_rod.webp",
+     "alt": "金ぞくのぼうの​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q32",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u1#metal",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-352"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.heat.water",
+   "prompt": "図のアは、{示|じ}温インクを​入れた​水を、ビーカーの​左下から​熱し​始めた​ようすです（ピンク色が​あたたまった​水）。あたためられた​水は、どの​ように​動いて​いますか。",
+   "hints": [
+    "ピンク色の​ところは、どこから​どこへ​広がって​いるかな。"
+   ],
+   "explain": "あたためられた​水は​上へ​動き、上の​方から​広がって​いきます。その​ため、上の​方から​先に​あたたまります。",
+   "options": [
+    "上に​動き、上の​方から​広がって​いく",
+    "下に​動き、底に​たまって​いく",
+    "横にだけ、まっすぐ​動いて​いく",
+    "まったく​動かない"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_tube.webp",
+     "alt": "ビーカーの​水の​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q33",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u2#water",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-353"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.heat.water",
+   "prompt": "図のイの​ように、やがて​水全体が​あたたまるのは​なぜですか。",
+   "hints": [],
+   "explain": "あたためられた​水は​上へ​動き、上に​あった​冷たい​水が​下へ​動きます。これが​くり返されて、水全体が​あたたまります。",
+   "options": [
+    "あたためられた​水が​上へ​動き、冷たい​水が​下へ​動くから",
+    "熱が、ビーカーの​ガラスだけを​伝わるから",
+    "ビーカーの​水が、少しずつ​へって​いくから",
+    "水が、金ぞくと​同じ​ように​あたたまるから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_tube.webp",
+     "alt": "ビーカーの​水の​あたたまり方"
+    }
+   ],
+   "id": "rika.g4.heat.q34",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u2#water",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-354"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.heat.air",
+   "prompt": "図は、冬の​教室で​ストーブを​つけた​ようすです。アとイの​温度計で、温度が​高いのは​どちらですか。",
+   "hints": [],
+   "explain": "あたためられた​空気は​上へ​動くので、天井近くのアの​方が、ゆか近くのイより​温度が​高く​なります。",
+   "options": [
+    "ア",
+    "イ"
+   ],
+   "answer": 0,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_room.webp",
+     "alt": "ストーブを​つけた​教室の​2つの​温度計"
+    }
+   ],
+   "id": "rika.g4.heat.q35",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u3#air",
+   "kan": "chi",
+   "no": "り4-355"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g4.heat.air",
+   "prompt": "図で、ストーブを​つけると​部屋の​上の​方が​あたたかく​なるのは​なぜですか。",
+   "hints": [],
+   "explain": "ストーブで​あたためられた​空気は​上へ​動き、部屋の​上の​方に​たまるので、上の​方が​あたたかく​なります。",
+   "options": [
+    "あたためられた​空気は、上へ​動くから",
+    "冷たい​空気は、上へ​動くから",
+    "天井の​電灯が、熱を​出すから",
+    "まどから、日光が​入るから"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_heat_room.webp",
+     "alt": "ストーブを​つけた​教室の​2つの​温度計"
+    }
+   ],
+   "id": "rika.g4.heat.q36",
+   "level": "basic",
+   "skill": "rika.g4.A.heat.u3#air",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-356"
   }
  ],
  "numbers": [
@@ -929,6 +1143,54 @@
    "id": "rika.g4.heat.a4",
    "world": "ふしぎ じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-349",
+   "id": "rika.g4.heat.q29",
+   "world": "ふしぎ じっけんじょ／金ぞくのあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-350",
+   "id": "rika.g4.heat.q30",
+   "world": "ふしぎ じっけんじょ／金ぞくのあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-351",
+   "id": "rika.g4.heat.q31",
+   "world": "ふしぎ じっけんじょ／金ぞくのあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-352",
+   "id": "rika.g4.heat.q32",
+   "world": "ふしぎ じっけんじょ／金ぞくのあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-353",
+   "id": "rika.g4.heat.q33",
+   "world": "ふしぎ じっけんじょ／水のあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-354",
+   "id": "rika.g4.heat.q34",
+   "world": "ふしぎ じっけんじょ／水のあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-355",
+   "id": "rika.g4.heat.q35",
+   "world": "ふしぎ じっけんじょ／空気のあたたまり方",
+   "level": "basic"
+  },
+  {
+   "no": "り4-356",
+   "id": "rika.g4.heat.q36",
+   "world": "ふしぎ じっけんじょ／空気のあたたまり方",
+   "level": "basic"
   }
  ]
 }

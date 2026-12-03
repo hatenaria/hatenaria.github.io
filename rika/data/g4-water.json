@@ -932,6 +932,214 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り4-040"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.safety",
+   "prompt": "図のアの​ふっとう石を​入れるのは、何の​ためですか。",
+   "hints": [],
+   "explain": "ふっとう石を​入れると、水が​急に​はげしく​ふっとうして、湯が​とび出すのを​ふせぐ​ことが​できます。",
+   "options": [
+    "急な​ふっとうを、ふせぐ​ため",
+    "水を、早く​冷やす​ため",
+    "水の​量を、はかる​ため",
+    "水の​色を、変える​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_setup.webp",
+     "alt": "水を​熱する​実験そうち"
+    }
+   ],
+   "id": "rika.g4.water.q36",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-341"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g4.water.safety",
+   "prompt": "図のウの​アルミニウムはくに、あなを​あけて​おくのは​なぜですか。",
+   "hints": [],
+   "explain": "あなから​温度計を​通し、また​中の​湯気を​にがす​ために、あなを​あけて​おきます。",
+   "options": [
+    "温度計を​通し、湯気を​にがす​ため",
+    "水を、外から​入れる​ため",
+    "ふっとう石を、取り出す​ため",
+    "ビーカーを、軽く​する​ため"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_setup.webp",
+     "alt": "水を​熱する​実験そうち"
+    }
+   ],
+   "id": "rika.g4.water.q37",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り4-342"
+  },
+  {
+   "kind": "number",
+   "set": "u4",
+   "tag": "rika.g4.water.graph",
+   "prompt": "図の​グラフで、水が​ふっとうし​始めたのは、熱し​始めてから​何分後ですか。",
+   "hints": [
+    "温度が​上がらなく​なったのは、何分の​ところかな。"
+   ],
+   "explain": "グラフが​平らに​なり​始めた​10分の​ところで、水が​ふっとうし​始めました。",
+   "answer": 10,
+   "unit": "分",
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_graph.webp",
+     "alt": "水を​熱した​ときの​温度の​グラフ"
+    }
+   ],
+   "id": "rika.g4.water.q38",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u4#method",
+   "kan": "chi",
+   "no": "り4-343"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.boiltemp",
+   "prompt": "図の​グラフのイの​とき、温度は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "水が​ふっとうして​いる​間は、熱し​続けても​温度は​およそ​100℃の​まま​変わりません。",
+   "options": [
+    "およそ​100℃の​まま、変わらない",
+    "100℃を​こえて、上がり​続ける",
+    "少しずつ、下がって​いく",
+    "0℃まで、下がって​いく"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_graph.webp",
+     "alt": "水を​熱した​ときの​温度の​グラフ"
+    }
+   ],
+   "id": "rika.g4.water.q39",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-344"
+  },
+  {
+   "kind": "number",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "図の​グラフのアの​とき、温度は​何℃ですか。",
+   "hints": [],
+   "explain": "アの​ところは​0℃で​平らに​なって​います。水が​こおり​始めてから​全部​こおるまで、温度は​0℃の​まま​変わりません。",
+   "answer": 0,
+   "unit": "℃",
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_freeze_graph.webp",
+     "alt": "水を​冷やした​ときの​温度の​グラフ"
+    }
+   ],
+   "id": "rika.g4.water.q40",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "kan": "chi",
+   "no": "り4-345"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g4.water.freeze",
+   "prompt": "図の​グラフのアの​間、水は​どう​なって​いますか。",
+   "hints": [],
+   "explain": "0℃で​温度が​変わらない​間は、水が​こおって​いる​とちゅうです。全部​こおると、また​温度が​下がり​始めます。",
+   "options": [
+    "こおり​始めてから、全部​こおるまで",
+    "まだ​全部、水の​まま",
+    "全部​こおった、その​あと",
+    "ふっとうして​いる"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_freeze_graph.webp",
+     "alt": "水を​冷やした​ときの​温度の​グラフ"
+    }
+   ],
+   "id": "rika.g4.water.q41",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u2#cool",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-346"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "図のアは、ふっとうして​いる​水の​中から​出て​くる​あわです。この​あわは​何ですか。",
+   "hints": [],
+   "explain": "ふっとうして​いる​水の​中から​出て​くる​あわは、水が​気体に​なった​水じょう気です。",
+   "options": [
+    "水じょう気",
+    "空気",
+    "湯気",
+    "けむり"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_bubble.webp",
+     "alt": "ふっとうして​いる​ビーカーの水"
+    }
+   ],
+   "id": "rika.g4.water.q42",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-347"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g4.water.steam",
+   "prompt": "図のウの​白く​見える​湯気は、何ですか。",
+   "hints": [
+    "湯気が、イの​ところでは​見えないのは​なぜかな。"
+   ],
+   "explain": "イの​見えない​部分は​水じょう気です。それが​空気中で​冷やされて​小さな​水の​つぶに​なると、ウの​ように​白い​湯気と​して​見えます。",
+   "options": [
+    "水じょう気が​冷えて​できた、小さな​水の​つぶ",
+    "目に​見えない、水じょう気​その​もの",
+    "ガスこんろから​出た、けむり",
+    "ビーカーの​中の、あたたかい​空気"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g4_boil_bubble.webp",
+     "alt": "ふっとうして​いる​ビーカーの水"
+    }
+   ],
+   "id": "rika.g4.water.q43",
+   "level": "basic",
+   "skill": "rika.g4.A.water.u1#heat",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り4-348"
   }
  ],
  "numbers": [
@@ -1174,6 +1382,54 @@
    "id": "rika.g4.water.a5",
    "world": "ふしぎ じっけんじょ／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り4-341",
+   "id": "rika.g4.water.q36",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-342",
+   "id": "rika.g4.water.q37",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-343",
+   "id": "rika.g4.water.q38",
+   "world": "ふしぎ じっけんじょ／実験のしかたとグラフ",
+   "level": "basic"
+  },
+  {
+   "no": "り4-344",
+   "id": "rika.g4.water.q39",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-345",
+   "id": "rika.g4.water.q40",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-346",
+   "id": "rika.g4.water.q41",
+   "world": "ふしぎ じっけんじょ／水を冷やしたとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-347",
+   "id": "rika.g4.water.q42",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
+  },
+  {
+   "no": "り4-348",
+   "id": "rika.g4.water.q43",
+   "world": "ふしぎ じっけんじょ／水を熱したとき",
+   "level": "basic"
   }
  ]
 }

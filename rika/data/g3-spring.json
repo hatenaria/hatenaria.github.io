@@ -636,6 +636,114 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り3-306"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "図の ア・イで、虫めがねは どこに 持って いますか。",
+   "hints": [],
+   "explain": "虫めがねは、いつも 目の 近くに 持ちます。そのうえで、見る 物か 自分の 顔を 動かして、はっきり 見える ところを さがします。",
+   "options": [
+    "目の 近く",
+    "花の すぐ 近く",
+    "目と 花の まん中",
+    "うでを のばした 先"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_lens_use.webp",
+     "alt": "虫めがねで 花を 見る 2人"
+    }
+   ],
+   "id": "rika.g3.spring.q24",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-418"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.spring.lens",
+   "prompt": "図の イの ように、動かせない 物を 見る ときは、どう しますか。",
+   "hints": [],
+   "explain": "動かせない 物を 見る ときは、虫めがねを 目に 近づけた まま、自分が 前後に 動いて、はっきり 見える ところで 止まります。",
+   "options": [
+    "虫めがねを 目に 近づけた まま、自分が 動く",
+    "虫めがねを 花に 近づけ、目を はなす",
+    "虫めがねを、花の 上で ゆらす",
+    "虫めがねを 使わずに、目を 細く する"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_lens_use.webp",
+     "alt": "虫めがねで 花を 見る 2人"
+    }
+   ],
+   "id": "rika.g3.spring.q25",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u2#lens",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-419"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "図の かんさつカードで、アの らんに 書く ことは どれですか。",
+   "hints": [],
+   "explain": "カードの 上の らんには、かんさつした 日づけや 天気を 書きます。",
+   "options": [
+    "日づけと 天気",
+    "気づいた こと",
+    "生き物の 絵",
+    "ぎもんに 思った こと"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_obs_card.webp",
+     "alt": "かんさつカード"
+    }
+   ],
+   "id": "rika.g3.spring.q26",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-420"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.spring.observe",
+   "prompt": "図の かんさつカードで、ウの らんに 書く ことは どれですか。",
+   "hints": [],
+   "explain": "ウの らんには、色・形・大きさなど、見て 気づいた ことや 思った ことを 書きます。",
+   "options": [
+    "見て 気づいた ことや 思った こと",
+    "かんさつした 日づけと 天気",
+    "虫めがねの 使い方",
+    "いっしょに 見た 人の 名前"
+   ],
+   "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_obs_card.webp",
+     "alt": "かんさつカード"
+    }
+   ],
+   "id": "rika.g3.spring.q27",
+   "level": "basic",
+   "skill": "rika.g3.B.spring.u3#observe",
+   "shuffle": true,
+   "kan": "chi",
+   "no": "り3-421"
   }
  ],
  "numbers": [
@@ -800,6 +908,30 @@
    "id": "rika.g3.spring.a4",
    "world": "いきものの もり／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り3-418",
+   "id": "rika.g3.spring.q24",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-419",
+   "id": "rika.g3.spring.q25",
+   "world": "いきものの もり／虫めがねの 使い方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-420",
+   "id": "rika.g3.spring.q26",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
+  },
+  {
+   "no": "り3-421",
+   "id": "rika.g3.spring.q27",
+   "world": "いきものの もり／かんさつの しかた",
+   "level": "basic"
   }
  ]
 }
