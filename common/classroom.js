@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.40.0';
+import * as store from './store.js?v=0.41.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -112,7 +112,7 @@ export async function leave(bookId) {
 export async function refresh(bookId, { force = false } = {}) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url) return cls;
-  const teacher = cls.teacher === true || cls.settings?.teacher === true; // 先生の 冒険の書は 地域の問題を すぐ たしかめる ため、毎回 読む（0.40.0）
+  const teacher = cls.teacher === true || cls.settings?.teacher === true; // 先生の 冒険の書は 地域の問題を すぐ たしかめる ため、毎回 読む（0.41.0）
   if (!force && !teacher && cls.fetchedAt && Date.now() - cls.fetchedAt < REFRESH_MS) return cls;
   try {
     // GET は 学校の端末で とどかない ことがあったので、すべて POST（text/plain）で 送る（2026-11-17）

@@ -104,6 +104,8 @@ export const STORIES = [
     q: [{ q: 'さいしょに てに した ものは？', c: ['みかん', 'わら', 'ぬの'], a: 1 }, { q: 'さいごに わかものは どう なった？', c: ['ちょうじゃに なった', 'うまに のって たびに でた'], a: 0 }] },
 ];
 
+const IMG = 'assets/lib/';
+
 /** たてた 日から いま よめる おはなしの かず */
 export function unlocked(builtAt, now = new Date()) {
   const weeks = builtAt ? Math.max(0, Math.floor((now.getTime() - new Date(builtAt).getTime()) / (7 * 86400000))) : 0;
@@ -127,15 +129,19 @@ export async function openLibrary(ctx) {
       h('div', { class: 'libshelf', 'data-scroll': '1' }, ...STORIES.map((s, i) => {
         const open = i < n, done = rec.read[s.id];
         return h('button', { class: 'libbook' + (open ? '' : ' locked') + (done ? ' done' : ''), 'data-story': s.id, type: 'button', ...(open ? {} : { disabled: '' }), onclick: () => read(s, 0) },
-          h('span', { class: 'libicon' }, open ? s.icon : '🔒'), h('b', {}, open ? s.title : '？？？'), h('small', {}, open ? (done ? `✅ ${done.replace(/-/g, '/')}` : s.from) : `あと ${i - n + 1}しゅうかん`));
+          open ? h('img', { class: 'libcover', src: `${IMG}lib_${s.id}_cover.webp?v=0.41.0`, alt: '', onerror: (e) => e.currentTarget.replaceWith(h('span', { class: 'libicon' }, s.icon)) }) : h('span', { class: 'libicon' }, '🔒'), h('b', {}, open ? s.title : '？？？'), h('small', {}, open ? (done ? `✅ ${done.replace(/-/g, '/')}` : s.from) : `あと ${i - n + 1}しゅうかん`));
       })),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', 'data-default': '', onclick: closeModal }, 'とじる')));
   });
+  // 0.41.0：えほん（画像依頼セット13。1ページ 1まいの え、ひだり 1/3 に たてがきの ぶん）。えが よめない ときは ぶんだけ
   const read = (s, pg) => openModal((m) => {
     m.className = 'modal build lib';
     const last = pg === s.p.length - 1;
-    m.append(h('h2', {}, `${s.icon} ${s.title}`),
-      h('div', { class: 'libpage', 'data-scroll': '1' }, h('p', {}, s.p[pg])),
+    const page = h('div', { class: 'libspread' },
+      h('img', { class: 'libpic', src: `${IMG}lib_${s.id}_${pg + 1}.webp?v=0.41.0`, alt: '', onerror: (e) => { e.currentTarget.remove(); page.classList.add('noimg'); } }),
+      h('div', { class: 'libpage', 'data-scroll': '1' }, h('p', {}, s.p[pg])));
+    if (pg + 1 < s.p.length) { const pre = new Image(); pre.src = `${IMG}lib_${s.id}_${pg + 2}.webp?v=0.41.0`; } // つぎの ページを さきに よむ
+    m.append(h('h2', {}, `${s.icon} ${s.title}`), page,
       h('p', { class: 'libno' }, `${pg + 1} / ${s.p.length}`),
       h('div', { class: 'row end' },
         h('button', { class: 'btn', 'data-act': 'shelf', onclick: shelf }, '📚 たなへ'),
