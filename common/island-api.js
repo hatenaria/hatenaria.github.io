@@ -2,13 +2,13 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.45.0';
-import * as classroom from './classroom.js?v=0.45.0';
-import * as books from './books.js?v=0.45.0';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.45.0';
-import { installFitText } from './fit-text.js?v=0.45.0';
+import * as store from './store.js?v=0.46.0';
+import * as classroom from './classroom.js?v=0.46.0';
+import * as books from './books.js?v=0.46.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.46.0';
+import { installFitText } from './fit-text.js?v=0.46.0';
 
-export const COMMON_VERSION = '0.4.5';
+export const COMMON_VERSION = '0.4.6';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -164,7 +164,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.45.0');
+      const { openBugReport } = await import('./bug-report.js?v=0.46.0');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });
