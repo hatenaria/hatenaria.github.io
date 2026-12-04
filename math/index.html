@@ -462,7 +462,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.40.1</div>
+  <div id="proto">さんすう アイランド v0.40.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1345,7 +1345,7 @@ function makeIsland(){
   const w=18,h=13,g=[];
   for(let y=0;y<h;y++){g.push([]);for(let x=0;x<w;x++)g[y].push(y===h-1?'s':'g');}
   const road=(x0,y0,x1,y1)=>{for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++)for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)g[y][x]='r';};
-  road(8,4,8,11);road(2,7,15,7);road(4,3,4,6);road(13,3,13,6);
+  road(8,4,8,11);road(2,7,15,7);road(4,3,4,6);road(13,3,13,6);g[8][15]='r';   // とっくんの やかたへの みち（やかたの 足もとに 入る）
   // 海（画像セット05の 海岸線に あわせた 歩けない マス）
   for(const [x,y] of [[2,0],[3,0],[4,0],[14,0],[15,0],[16,0],[17,2],[17,8],[17,9],[0,12],[1,12],[2,12],[3,12],[4,12],[5,12],[11,12],[12,12],[13,12],[14,12],[15,12],[16,12],[17,12]])g[y][x]='w';
   const objs=[
@@ -1702,7 +1702,9 @@ function goTo(door){
 }
 function setPlace(){$('#guide').classList.toggle('on',!!(map&&map.cam));$('#wide').classList.toggle('on',!!(map&&map.cam));$('#place').innerHTML=map.id==='island'?'さんすう アイランド':rubyHTML(map.name)+(map.floor?`<span class="depth">${fwOf(map.area,map.floor)}<i>${'●'.repeat(map.floor)}${'○'.repeat(map.floors-map.floor)}</i></span>`:'');}
 let toastTimer=0;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3500);}
+function toast(msg){const t=$('#toast');t.textContent=msg;
+  // 島では「まとめタワー」の なまえ（上の まん中）に かさならない 高さに 出す
+  if(map&&map.id==='island'){const fs=Math.max(13,Math.round(T*0.3));t.style.top=`calc(${Math.max(74,Math.round(OY+T*0.1+fs*0.35+8))}px + env(safe-area-inset-top))`;}else t.style.top='';t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3500);}
 
 /* =========================================================
    会話・読み上げ
@@ -4885,7 +4887,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.40.1';
+const ISLAND_VERSION='0.40.2';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
