@@ -1,15 +1,16 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.50.0';
-import * as books from '../common/books.js?v=0.50.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.50.0';
-import * as classroom from '../common/classroom.js?v=0.50.0';
-import { showPicker } from '../common/book-picker.js?v=0.50.0';
-import { installFitText } from '../common/fit-text.js?v=0.50.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.50.0';
+import * as store from '../common/store.js?v=0.51.0';
+import * as books from '../common/books.js?v=0.51.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.51.0';
+import * as classroom from '../common/classroom.js?v=0.51.0';
+import { showPicker } from '../common/book-picker.js?v=0.51.0';
+import { installFitText } from '../common/fit-text.js?v=0.51.0';
+import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.51.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.51.0';
 
-export const HOME_VERSION = '0.50.0';
+export const HOME_VERSION = '0.51.0';
 installFitText(); // へんな 改行を なくす
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
@@ -583,11 +584,14 @@ function focusButton(b) {
 
 // 小窓のキー操作：←→↑↓ でボタンを選ぶ／Enter・スペースで決定／Esc で閉じる
 // 島めぐりなど、小窓ごとの操作（m._key）が先に受け取る
-function modalKey(e) {
+function modalKey(e0) {
   const m = layer.querySelector('.modal');
   if (!m) return;
   // 文字を入れているときは、矢印・スペース・Enter を 入力欄に まかせる（Esc だけ 小窓を とじる）
-  if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.key !== 'Escape') return;
+  if (e0.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e0.target.tagName) && e0.key !== 'Escape') return;
+  // 0.51.0：Backspace でも とじる・もどる（Esc と おなじ。Enter で はいる の はんたい。2026-12-04 依頼者）
+  let e = e0;
+  if (e0.key === 'Backspace') { e0.preventDefault(); if (e0.repeat) return; e = new KeyboardEvent('keydown', { key: 'Escape' }); }
   const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 'Escape', 'Tab'];
   if (!keys.includes(e.key)) return;
   e.preventDefault(); // ボタンの二重決定やページのスクロールを防ぐ
@@ -706,20 +710,20 @@ function interact(o) {
   if (o.type === 'exchange') return openExchange();
   if (o.type === 'gacha') return openGacha();
   if (o.type === 'b_hanabatake' && PLANTS.ready) return openGarden(o);
-  if (o.type === 'b_lab') return import('./lab.js?v=0.50.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_library') return import('./library.js?v=0.50.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
-  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.50.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.50.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.50.0'), import('./cafe.js?v=0.50.0'), import('./lab.js?v=0.50.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
+  if (o.type === 'b_lab') return import('./lab.js?v=0.51.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_library') return import('./library.js?v=0.51.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
+  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.51.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.51.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.51.0'), import('./cafe.js?v=0.51.0'), import('./lab.js?v=0.51.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
     h, openModal, closeModal, store, bookId: book.id, note, grade: Number(cls?.settings?.grade || profile?.grade || book.grade) || 1,
     grantTicket: async (n) => { await addWallet((w) => { w.materials[PLAY_TICKET] = Math.min(PLAY_MAX, (w.materials[PLAY_TICKET] || 0) + n); }); renderHud(); },
     kigoUrl: 'https://hatenaria.github.io/shakai/data/kigo.js', cafeMenu: c.MENU, magnetItems: l.MAGNET_ITEMS, eigoBase: 'https://hatenaria.github.io/eigo/' }));
-  if (o.type === 'b_cafe') return import('./cafe.js?v=0.50.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
-  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.50.0').then((x) => { // 0.49.0
+  if (o.type === 'b_cafe') return import('./cafe.js?v=0.51.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
+  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.51.0').then((x) => { // 0.49.0
     let mx = 0, my = 0; for (const k of home.map?.land || []) { const [lx, ly] = String(k).split(',').map(Number); mx = Math.max(mx, lx + 1); my = Math.max(my, ly + 1); }
     return x.openTenbou({ h, openModal, closeModal, store, bookId: book.id, note, addCoin, objects: home.objects, TYPES: OBJECT_TYPES, mapW: mx || undefined, mapH: my || undefined });
   });
-  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.50.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
+  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.51.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
   if (t.built) return message(t.name, BUILDABLES.find((b) => b.type === o.type)?.desc || '');
   if (t.soon) return message(t.name, 'いま じゅんびちゅう だよ。もうすこし まってね。');
 }
@@ -740,7 +744,7 @@ function plantStage(p, now = new Date()) {
 const plantImgs = {};
 function plantSprite(o) {
   const key = o.plant ? `hana_${o.plant.kind}_${plantStage(o.plant).st + 1}` : 'hana_asagao_1'; // たねを まく まえ・とった あとは 土だけの はたけ
-  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.50.0`; }
+  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.51.0`; }
   return plantImgs[key];
 }
 function openGarden(o) {
@@ -1913,7 +1917,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.50.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.50.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.50.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.50.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.50.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.51.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.51.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.51.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.51.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.51.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2805,11 +2809,8 @@ function openHeroEditor(first) {
 // ------------------------------------------------------------------ 島めぐり（気球）
 function islandOpen(is) { return !islandWhy(is); }
 /** 島に いけない わけ：'soon'（じゅんびちゅう）・'grade'（〇年生から。0.27.0）・'closed'（先生が とじた）・''（いける） */
-function islandWhy(is) {
-  if (!is.ready) return 'soon';
-  if (is.minGrade && !cls?.teacher && (Number(cls?.settings?.grade || profile?.grade || book?.grade) || 0) < is.minGrade) return 'grade';
-  const closed = cls?.settings?.closedIslands || [];
-  return closed.includes(is.id) ? 'closed' : '';
+function islandWhy(is) { // 0.51.0：きまりは 共通の islands.js
+  return commonIslandWhy(is, { cls, grade: cls?.settings?.grade || profile?.grade || book?.grade });
 }
 
 /** 教科ごとの「きょうの ふくしゅう」の 数（0.28.0）。いちばん 新しい 学習の due（[{tag, on}]）で、on が きょう までの もの */
@@ -3540,7 +3541,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.50.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.51.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };

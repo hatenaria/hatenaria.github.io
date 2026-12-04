@@ -16,7 +16,8 @@
 // cells の soon：まだ ない マスに 出す ことば（ふつう「じゅんびちゅう」。'' で 出さない。例：'せいかつかで まなぶよ'）。strands の note：行の 名前の 下の 小さい せつめい
 
 import { rich } from './quiz-kit.js';
-import { installFitText } from './fit-text.js?v=0.50.0';
+import { installFitText } from './fit-text.js?v=0.51.0';
+const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
 export const LEARN_MAP_VERSION = '0.3.0';
@@ -244,12 +245,13 @@ export function openLearnMap(data, progress = {}, opts = {}) {
   tMap.addEventListener('click', () => { tab = 'map'; draw(); });
 
   // キーは まどの 中だけで つかう（島の 主人公が 歩かないように）
-  const KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 'Escape', 'Tab']);
+  const KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', ' ', 'Escape', 'Tab', 'Backspace']);
   const onKey = (e) => {
     if (!KEYS.has(e.key)) return;
     e.stopPropagation();
     if (e.type !== 'keydown') return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (isBack(e)) { e.preventDefault(); close(); return; }
+    if (e.key === 'Backspace') return;
     if (e.key.startsWith('Arrow')) { e.preventDefault(); spatial(e.key, sheet); return; }
     if (e.key === 'Tab') {
       const f = [...sheet.querySelectorAll('button')].filter((b) => !b.disabled && b.getClientRects().length);

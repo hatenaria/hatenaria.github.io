@@ -1,7 +1,7 @@
 // ハテナリア ホーム：🦋 いきものかん（0.41.0）
 // 「むしとりの はら」で いきものを つかまえて、こん虫か どうかを 見わける（3年 理科「こん虫の 体の つくり」）
 // あそびけん 1まいで 30びょう。え：画像依頼セット12（いきもの は 写実的）
-import { playAllowed } from './lab.js?v=0.50.0';
+import { playAllowed } from './lab.js?v=0.51.0';
 export const IKIMONO_VERSION = '0.41.0';
 const A = 'assets/mushi/';
 const ROUND = 30;
@@ -38,7 +38,7 @@ export const OTHERS = [
 ];
 const INSECT_TIP = 'あたま・むね・はらの 3つに わかれて、あし 6ぽんが むねから でて いるね。';
 const GROW = { pupa: 'たまご → ようちゅう → さなぎ → せいちゅう', none: 'たまご → ようちゅう → せいちゅう（さなぎに ならない）' };
-const imgOf = (c) => `${A}${c.img || 'mushi_' + c.id}.webp?v=0.50.0`;
+const imgOf = (c) => `${A}${c.img || 'mushi_' + c.id}.webp?v=0.51.0`;
 function pick() {
   const all = [...MUSHI.map((c) => [c, c.rare ? 1 : 8, true]), ...OTHERS.map((c) => [c, 12, false])];
   const tot = all.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot;
@@ -105,7 +105,7 @@ export async function openIkimono(ctx) {
       const info = h('div', { class: 'tinfo' }), msg = h('p', { class: 'tmsg' }, 'うごいて いる いきものを タップして あみで つかまえよう！');
       const quit = h('button', { class: 'btn', 'data-act': 'quit', type: 'button' }, 'おわる');
       m.append(h('div', { class: 'thead' }, h('b', {}, '🌼 むしとりの はら'), info, quit), wrap, msg);
-      const bg = new Image(); bg.src = `${A}mushi_hara.webp?v=0.50.0`;
+      const bg = new Image(); bg.src = `${A}mushi_hara.webp?v=0.51.0`;
       const imgs = {}; const im = (c) => imgs[c.id] || (imgs[c.id] = Object.assign(new Image(), { src: imgOf(c) }));
       const g = cv.getContext('2d');
       let W = 0, H = 0, raf = 0, last = performance.now(), left = ROUND, spawnIn = 0.4, paused = false, over = false, net = null;

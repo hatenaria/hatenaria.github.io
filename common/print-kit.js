@@ -8,7 +8,8 @@
 // 紙に できない 問題（読み上げを 聞く など）は 入れない（入って いたら はぶいて、skipped に 数を 返す）。
 // 子どもが 見る 画面の ことばは、ひらがな・カタカナだけ。
 
-import { rich, answerText } from './quiz-kit.js?v=0.50.0';
+import { rich, answerText } from './quiz-kit.js?v=0.51.0';
+const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 export const PRINT_KIT_VERSION = '0.4.1'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
@@ -315,7 +316,7 @@ export function openPrint(o = {}) {
   });
   bg.querySelector('.pk-x').addEventListener('click', close);
   function key(e) {
-    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (isBack(e)) { e.preventDefault(); e.stopPropagation(); close(); return; }
     if (!bg.contains(e.target)) { e.stopPropagation(); e.preventDefault(); go.focus(); return; }
     e.stopPropagation();
     if (e.key === 'Tab') { // バーの 中だけで まわる

@@ -2,7 +2,8 @@
 // 島は ふつう Island.askReport(info) から つかう（この ファイルを 直接 読みこまなくて よい）。
 //   const r = await openBugReport({ no: 'こ1-024', answer: 'いぬ' });  // → { where, note } か null（やめた）
 // 子どもも つかうので、ことばは ひらがな・カタカナだけ。キーボードだけでも つかえる（Tab・矢印・Enter・Esc）。
-import { installFitText } from './fit-text.js?v=0.50.0';
+import { installFitText } from './fit-text.js?v=0.51.0';
+const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 export const BUG_REPORT_VERSION = '0.1.2';
 export const BUG_WHERE = [
@@ -91,7 +92,7 @@ export function openBugReport(info = {}, opt = {}) {
     // この 画面の キーは 島に とどけない（数字キーで 島の 答えを えらんで しまわない ように）
     box.addEventListener('keydown', (e) => {
       e.stopPropagation();
-      if (e.key === 'Escape') { e.preventDefault(); close(null); return; }
+      if (isBack(e)) { e.preventDefault(); close(null); return; }
       const i = ws.indexOf(e.target);
       if (i >= 0 && /^Arrow/.test(e.key)) { e.preventDefault(); const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1; ws[(i + d + ws.length) % ws.length].focus(); return; }
       if (e.key === 'Enter' && e.target === note && where) { e.preventDefault(); send.click(); return; }

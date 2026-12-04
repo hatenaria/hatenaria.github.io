@@ -3,8 +3,9 @@
 // showPicker({ mode: 'manage' })  … ホーム用。作る・消す・選ぶ
 // 戻り値：選ばれた冒険の書 {id, name, createdAt}（ホームへ移るときは null）
 
-import * as books from './books.js?v=0.50.0';
-import { installFitText } from './fit-text.js?v=0.50.0';
+import * as books from './books.js?v=0.51.0';
+import { installFitText } from './fit-text.js?v=0.51.0';
+const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 const CSS = `
 .gi-picker{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
@@ -62,7 +63,7 @@ export function showPicker({ mode = 'select', homeUrl = null } = {}) {
     const focusables = () => [...card.querySelectorAll('button:not([disabled]), input')];
     // キー操作：↑↓←→ で選ぶ／Enter で決定（ボタンの標準の動き）／Esc で一つ前へ
     const onKey = (e) => {
-      if (e.key === 'Escape' && onBack) { e.preventDefault(); onBack(); return; }
+      if (isBack(e) && onBack) { e.preventDefault(); onBack(); return; }
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       if (document.activeElement?.tagName === 'INPUT' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return; // 文字入力中のカーソル移動
       e.preventDefault();
