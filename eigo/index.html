@@ -23,7 +23,7 @@
   --ac:#b99a62;--acd:#8f7340;--acl:#f4ecd9;
   --ui:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;
   --en:"Andika","Century Gothic","Avenir Next","Segoe UI",Arial,sans-serif;
-  --cw:min(21vmin,210px)}
+  --cw:min(calc(21vmin / var(--pz,1)),210px)}
 [data-area=annai]{--ac:#b99a62;--acd:#8f7340;--acl:#f4ecd9}
 [data-area=mori]{--ac:#6fb06d;--acd:#4a8a48;--acl:#e4f3df}
 [data-area=mura]{--ac:#ee8a52;--acd:#c4642f;--acl:#fde9dc}
@@ -115,6 +115,9 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .sheet{position:fixed;inset:0;z-index:40;display:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));background:rgba(70,50,40,.35)}
 .sheet.on{display:flex}
 .sin{position:relative;flex:1;display:flex;flex-direction:column;border-radius:36px;box-shadow:0 10px 0 rgba(120,90,60,.22);overflow:hidden;max-width:1180px;margin:0 auto;width:100%;animation:rise .25s ease-out}
+/* 大きい 画面では パネルを まるごと 大きく（仕様書 14-18 B）。--pz は JS で きめる：1440×900 までは 1、1920×1080 で 1.2、さいだい 1.35。
+   パネルの 中の vh・vw・vmin は --pz で わって ある（パネルの 中は「画面を 1/--pz に した ときと 同じ ならび」に なる） */
+.sin,.pcard{zoom:var(--pz,1)}
 .sbar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:14px 18px 8px;position:relative}
 .sbar .sp{flex:1}
 .sbody{flex:1;min-height:0;overflow:auto;padding:4px 20px 16px;position:relative}
@@ -131,7 +134,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .ucard.lock{background:#f1ece2;color:#a39a88;box-shadow:0 5px 0 #ddd3c0}
 .ucard .ico{flex:0 0 auto;width:60px;height:60px;border-radius:50%;background:var(--acl);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:var(--en);font-size:24px;color:var(--acd)}
 .ucard .ico img{width:88%;height:88%;object-fit:contain}
-.ucard .nm{flex:1;min-width:0;font-size:clamp(15px,2.4vw,22px);line-height:1.3;word-break:keep-all}
+.ucard .nm{flex:1;min-width:0;font-size:clamp(15px,calc(2.4vw / var(--pz,1)),22px);line-height:1.3;word-break:keep-all}
 @media (max-width:900px){.ucard{flex-wrap:wrap}.ucard .nm{flex-basis:calc(100% - 80px)}.ucard .acts{width:100%}}
 .ucard .nm .ds{display:block;font-size:15px;color:var(--ink2);font-family:var(--en)}
 .ucard .acts{display:flex;flex-direction:column;gap:8px}
@@ -154,9 +157,9 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #pDots i.hint{background:var(--ac);opacity:.55}
 #pDots i.miss{background:#f3b6a8}
 #pBody{display:flex;align-items:center;justify-content:center}
-.qwrap{display:flex;flex-direction:column;align-items:center;gap:2.4vh;width:100%;max-width:1100px;margin:auto 0}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:calc(2.4vh / var(--pz,1));width:100%;max-width:1100px;margin:auto 0}
 .qhead{display:flex;align-items:center;gap:22px;justify-content:center}
-.say{width:15vh;height:15vh;min-width:92px;min-height:92px;max-width:128px;max-height:128px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;padding:0;
+.say{width:calc(15vh / var(--pz,1));height:calc(15vh / var(--pz,1));min-width:92px;min-height:92px;max-width:128px;max-height:128px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;padding:0;
   background:var(--ac);color:#fff;border:6px solid #fff;box-shadow:0 7px 0 var(--acd)}
 .say svg{width:50%;height:50%}
 .say:active{transform:translateY(5px);box-shadow:0 2px 0 var(--acd)}
@@ -166,23 +169,23 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 @keyframes wave{50%{opacity:.35}}
 .say.sm{width:58px;height:58px;min-width:58px;min-height:58px;border-width:4px;box-shadow:0 5px 0 var(--acd)}
 .qpic{display:flex}
-.qpic img{height:15vh;max-height:140px;display:block}
-.qpic .card{width:15vh;height:15vh;max-width:140px;max-height:140px;background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
+.qpic img{height:calc(15vh / var(--pz,1));max-height:140px;display:block}
+.qpic .card{width:calc(15vh / var(--pz,1));height:calc(15vh / var(--pz,1));max-width:140px;max-height:140px;background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
 .qtext{font-size:24px;line-height:1.5;max-width:540px;text-align:left;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .qtext .xbtn{min-height:48px;font-size:18px;padding:0 14px}
 .card{width:100%;aspect-ratio:1;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.card .dg{font-size:min(10vh,92px);color:var(--acd);line-height:1;font-family:var(--en)}
+.card .dg{font-size:min(calc(10vh / var(--pz,1)),92px);color:var(--acd);line-height:1;font-family:var(--en)}
 .card .dots{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px;width:72%}
 .card .dots i{aspect-ratio:1;border-radius:50%;background:var(--ac);display:block}
-.card.letter .dg{font-size:min(13vh,120px)}
+.card.letter .dg{font-size:min(calc(13vh / var(--pz,1)),120px)}
 .card.obj img{width:66%;aspect-ratio:1}
-.card.obj .x{font-size:min(5vh,40px);color:var(--acd)}
+.card.obj .x{font-size:min(calc(5vh / var(--pz,1)),40px);color:var(--acd)}
 /* こたえる 部品：quiz-kit 0.5.0 の theme:'island'（共通仕様 14-7）。色と文字は CSS 変数で わたす。
    島で 決めるのは 絵カードの 大きさと ならべ方だけ */
 #play{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-ink:var(--ink);--qk-line:var(--line);--qk-shadow:var(--shadow);--qk-font:var(--ui);--qk-book:var(--en)}
 #play .qk{width:100%}
-#play .qk-opts{display:flex;flex-wrap:wrap;gap:2.4vmin;justify-content:center}
-#play .qk-b{width:var(--cw);min-width:0;min-height:0;padding:10px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:min(3.4vh,26px);line-height:1.2}
+#play .qk-opts{display:flex;flex-wrap:wrap;gap:calc(2.4vmin / var(--pz,1));justify-content:center}
+#play .qk-b{width:var(--cw);min-width:0;min-height:0;padding:10px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:min(calc(3.4vh / var(--pz,1)),26px);line-height:1.2}
 #play .qk-b img{width:100%;max-width:none;max-height:none;aspect-ratio:1;object-fit:contain;margin:0;display:block}
 /* quiz-kit が 読めない とき（ファイルを 直接 開いた とき など）の 島の 小さな 部品：theme:'island' と 同じ 色 */
 #play .qk-local .qk-b{background:#fff;color:var(--ink);border:3px solid transparent;box-shadow:0 5px 0 var(--shadow);font-family:var(--en)}
@@ -196,29 +199,29 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #play .qk-b.used{visibility:hidden}
 #play .qk-hint{display:none}
 #play .qk-no,.bside .qk-no{margin-top:10px;text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em;font-family:var(--ui)}
-#play [data-look^=num] .qk-b,#play [data-look^=letter] .qk-b{aspect-ratio:1;font-size:min(12vh,100px);color:var(--acd)}
-#play .swrap .qk-b{--cw:min(17vmin,150px)}
-#play .memo .qk-b{width:min(15vmin,140px)}
-#play .memo [data-look^=num] .qk-b{font-size:min(8vh,64px)}
-#play [data-look=yn] .qk-b{width:min(21vmin,180px);font-size:min(3vh,21px);font-family:var(--ui)}
+#play [data-look^=num] .qk-b,#play [data-look^=letter] .qk-b{aspect-ratio:1;font-size:min(calc(12vh / var(--pz,1)),100px);color:var(--acd)}
+#play .swrap .qk-b{--cw:min(calc(17vmin / var(--pz,1)),150px)}
+#play .memo .qk-b{width:min(calc(15vmin / var(--pz,1)),140px)}
+#play .memo [data-look^=num] .qk-b{font-size:min(calc(8vh / var(--pz,1)),64px)}
+#play [data-look=yn] .qk-b{width:min(calc(21vmin / var(--pz,1)),180px);font-size:min(calc(3vh / var(--pz,1)),21px);font-family:var(--ui)}
 #play [data-look=yn] .qk-b img{width:70%}
-#play [data-look~=word] .qk-b{aspect-ratio:auto;min-height:min(15vh,120px);font-size:min(3.6vh,27px);overflow-wrap:normal;word-break:keep-all}
-#play [data-look~=word].memo .qk-b,#play .memo [data-look~=word] .qk-b{min-height:min(10vh,80px);font-size:min(3.4vh,24px)}
-.card.word .dg{font-size:min(5vh,40px);text-align:center;line-height:1.15;padding:0 4px;overflow-wrap:normal}
-.card.word.big .dg{font-size:min(8vh,64px);white-space:nowrap}
-.qpic .card.word{width:auto;min-width:15vh;max-width:none;padding:0 28px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
-.bc .card.word .dg{font-size:min(2.9vh,22px);word-break:keep-all;overflow-wrap:normal}
+#play [data-look~=word] .qk-b{aspect-ratio:auto;min-height:min(calc(15vh / var(--pz,1)),120px);font-size:min(calc(3.6vh / var(--pz,1)),27px);overflow-wrap:normal;word-break:keep-all}
+#play [data-look~=word].memo .qk-b,#play .memo [data-look~=word] .qk-b{min-height:min(calc(10vh / var(--pz,1)),80px);font-size:min(calc(3.4vh / var(--pz,1)),24px)}
+.card.word .dg{font-size:min(calc(5vh / var(--pz,1)),40px);text-align:center;line-height:1.15;padding:0 4px;overflow-wrap:normal}
+.card.word.big .dg{font-size:min(calc(8vh / var(--pz,1)),64px);white-space:nowrap}
+.qpic .card.word{width:auto;min-width:calc(15vh / var(--pz,1));max-width:none;padding:0 28px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
+.bc .card.word .dg{font-size:min(calc(2.9vh / var(--pz,1)),22px);word-break:keep-all;overflow-wrap:normal}
 .card.word.lower .dg,.card.letter.lower .dg{font-family:var(--en)}
 .card.zoom{overflow:hidden;background:#fff}
 .card.zoom img{width:100%;height:100%;object-fit:contain}
 .card.lab img{width:68%;aspect-ratio:1}
-.card.lab .t{font-size:min(2.6vh,18px);font-family:var(--ui)}
+.card.lab .t{font-size:min(calc(2.6vh / var(--pz,1)),18px);font-family:var(--ui)}
 .qcard .zoomi{width:56px;height:56px;border-radius:12px;overflow:hidden;background:#fff;display:inline-block;vertical-align:middle}
 .qcard .zoomi img{width:100%;height:100%;object-fit:contain}
-.zoomi.big{width:min(22vh,180px);height:min(22vh,180px);border-radius:24px;overflow:hidden;background:#fff;display:inline-block;box-shadow:0 5px 0 var(--shadow)}
+.zoomi.big{width:min(calc(22vh / var(--pz,1)),180px);height:min(calc(22vh / var(--pz,1)),180px);border-radius:24px;overflow:hidden;background:#fff;display:inline-block;box-shadow:0 5px 0 var(--shadow)}
 .zoomi.big img{width:100%;height:100%;object-fit:contain}
 .kpic{display:flex;justify-content:center;margin-top:6px}
-.kpic .card,.kpic>img{width:min(22vh,180px);height:min(22vh,180px);background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
+.kpic .card,.kpic>img{width:min(calc(22vh / var(--pz,1)),180px);height:min(calc(22vh / var(--pz,1)),180px);background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--shadow)}
 .ugtabs{justify-content:center;margin:0 0 12px;gap:10px}
 .bubble .bsay{margin-left:6px;padding:2px 8px;font-size:14px;vertical-align:middle}
 .usec{font-weight:800;margin:6px 4px 8px;color:var(--ink);font-size:16px}
@@ -246,16 +249,16 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .talk .btn{flex:0 0 auto;align-self:center}
 
 /* ビンゴ */
-.bwrap{display:flex;gap:3vw;align-items:center;justify-content:center;width:100%;height:100%}
+.bwrap{display:flex;gap:calc(3vw / var(--pz,1));align-items:center;justify-content:center;width:100%;height:100%}
 .bside{display:flex;flex-direction:column;align-items:center;gap:16px;width:240px;text-align:center}
 .bside .t{font-size:22px;line-height:1.5}
 .fb{font-size:24px;min-width:160px;color:var(--ink2)}
 .fb.ok{color:#3f8f30}.fb.ng{color:#b0503a}
-.bgrid{display:grid;gap:1.2vmin;height:min(72vh,calc(100vw - 340px));aspect-ratio:1;padding:1.2vmin;background:var(--acl);border-radius:30px}
+.bgrid{display:grid;gap:calc(1.2vmin / var(--pz,1));height:min(calc(72vh / var(--pz,1)),calc(calc(100vw / var(--pz,1)) - 340px));aspect-ratio:1;padding:calc(1.2vmin / var(--pz,1));background:var(--acl);border-radius:30px}
 .bc{border-radius:20px;background:#fff;padding:4px;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;box-shadow:0 4px 0 var(--shadow)}
 .bc img{width:92%;height:92%;object-fit:contain}
 .bc .card{width:92%;height:92%;background:none}
-.bc .card .dg{font-size:min(7vh,64px)}
+.bc .card .dg{font-size:min(calc(7vh / var(--pz,1)),64px)}
 .bc .card .dots{display:none}
 .bc.on{background:#fff8e2}
 .bc.on::after{content:"";position:absolute;inset:14%;border-radius:50%;border:6px solid rgba(232,138,138,.85);transform:rotate(-12deg)}
@@ -264,25 +267,25 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .bc.line{background:#ffe9a6}
 
 /* インタビュー */
-.iwrap{display:flex;gap:2.4vw;width:100%;max-width:1200px;height:100%;align-items:stretch}
+.iwrap{display:flex;gap:calc(2.4vw / var(--pz,1));width:100%;max-width:1200px;height:100%;align-items:stretch}
 .ileft{width:30%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
 .ileft::before{content:"";position:absolute;left:6%;right:6%;bottom:22px;height:58%;border-radius:50% 50% 30px 30px;background:var(--acl)}
 .ileft .house{position:absolute;top:0;left:0;width:44%}
-.ileft .face{position:relative;width:100%;max-height:60vh;object-fit:contain;object-position:bottom}
+.ileft .face{position:relative;width:100%;max-height:calc(60vh / var(--pz,1));object-fit:contain;object-position:bottom}
 .ileft .face.talk{animation:bob .5s ease-in-out infinite}
 .ileft .nm{position:relative;margin-top:-12px;font-family:var(--en)}
-.iright{flex:1;display:flex;flex-direction:column;gap:1.6vh;justify-content:center;min-width:0}
+.iright{flex:1;display:flex;flex-direction:column;gap:calc(1.6vh / var(--pz,1));justify-content:center;min-width:0}
 .iscene{font-size:19px;color:var(--acd);background:#fff;border-radius:999px;padding:6px 18px;align-self:flex-start;box-shadow:0 4px 0 var(--line)}
 .iscene:empty{display:none}
 .bub{position:relative;background:#fff;border-radius:28px;padding:12px 18px;display:flex;align-items:center;gap:14px;min-height:76px;box-shadow:0 6px 0 var(--line)}
 .bub::before{content:"";position:absolute;left:-14px;top:26px;border:10px solid transparent;border-right:14px solid #fff}
-.bub .txt{font-size:min(4.4vh,34px)}
+.bub .txt{font-size:min(calc(4.4vh / var(--pz,1)),34px)}
 .bub .txt.hide{color:#d6c9ad;letter-spacing:6px}
 .ask{display:flex;gap:12px;flex-wrap:wrap;min-height:64px;align-items:center}
-.qcard{min-height:62px;border-radius:999px;background:var(--ac);color:#fff;font-size:min(3.8vh,28px);padding:6px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 0 var(--acd)}
+.qcard{min-height:62px;border-radius:999px;background:var(--ac);color:#fff;font-size:min(calc(3.8vh / var(--pz,1)),28px);padding:6px 24px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 0 var(--acd)}
 .qcard:active{transform:translateY(4px);box-shadow:0 2px 0 var(--acd)}
 .qcard img{height:46px}
-.qcard.asked{background:#fff;color:var(--ink2);box-shadow:0 4px 0 var(--line);font-size:min(3.2vh,24px);min-height:50px}
+.qcard.asked{background:#fff;color:var(--ink2);box-shadow:0 4px 0 var(--line);font-size:min(calc(3.2vh / var(--pz,1)),24px);min-height:50px}
 .memo{background:#fff;border-radius:28px;padding:12px 16px;box-shadow:0 6px 0 var(--line);background-image:repeating-linear-gradient(transparent 0 33px,#f4ecd9 33px 35px)}
 .memo .mt{font-size:17px;color:var(--acd);text-align:left;margin-bottom:6px}
 .memo .mfoot{display:flex;gap:14px;align-items:center;justify-content:center;margin-top:10px;min-height:60px}
@@ -296,7 +299,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .iright .ask[hidden]{display:none}
 .mapq{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%}
 .mapq .mt{font-size:16px;color:var(--acd)}
-.tmap{position:relative;width:min(100%,500px,calc(40vh*1.47));margin:0 auto;aspect-ratio:440/300;background:#dcebc6;border-radius:18px;margin-top:6px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.tmap{position:relative;width:min(100%,500px,calc(calc(40vh / var(--pz,1))*1.47));margin:0 auto;aspect-ratio:440/300;background:#dcebc6;border-radius:18px;margin-top:6px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
 .tmap .rd{position:absolute;background:#bfb3a0}
 .tmap .rd.h{height:8%;transform:translateY(-50%)}
 .tmap .rd.v{width:5.5%;transform:translateX(-50%)}
@@ -310,15 +313,18 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .tmap .arw{position:absolute;transform:translate(-50%,-50%);font-size:22px;color:#e86a5c}
 
 /* よみかきの おか */
-.qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:62vw}
+.qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:calc(62vw / var(--pz,1))}
 .card.elw{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;aspect-ratio:auto;width:auto;max-width:100%}
-.card.elw .side{width:min(18vh,140px)}.card.elw .side img{width:100%}
+/* メニューと 料理の 絵を 横に ならべる（v0.9.3 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
+.qpic .card.elw{flex-direction:row;height:auto;max-height:none;width:auto;max-width:100%}
+.card.elw .side{width:min(calc(18vh / var(--pz,1)),140px)}.card.elw .side img{width:100%}
 .menu{min-width:260px;font-size:20px;background:#fffaf0;border:3px solid #e3d6bb;border-radius:14px;padding:8px 14px}
 .menu .mh{text-align:center;font-weight:700;letter-spacing:.2em;color:#b06a3b;margin-bottom:4px}
 .menu .mr{display:flex;align-items:baseline;gap:6px;padding:2px 0}.menu .mr .dots{flex:1;border-bottom:2px dotted #d8c8a8}.menu .mr b{color:#4a3f30}
+.menu .mr span,.menu .mr b{white-space:nowrap}.menu .mr .dots{min-width:16px}
 .ttab{border-collapse:collapse;font-size:15px;background:#fffaf0}
 .ttab th,.ttab td{border:2px solid #e3d6bb;padding:4px 8px;text-align:center}.ttab th{background:#f4ecd9;color:#8f7340}
-.owrap,.wwrap{display:flex;flex-direction:column;gap:2vh;width:100%;max-width:1000px;margin:auto 0}
+.owrap,.wwrap{display:flex;flex-direction:column;gap:calc(2vh / var(--pz,1));width:100%;max-width:1000px;margin:auto 0}
 .four{min-height:84px;display:flex;flex-wrap:wrap;column-gap:10px;row-gap:10px;align-items:flex-start;padding:6px 14px;border-radius:14px;box-shadow:0 4px 0 var(--line);
   background:#fff repeating-linear-gradient(#fff 0 20.2px,#9fb6cf 20.2px 21.8px,#fff 21.8px 38.4px,#9fb6cf 38.4px 40px,#fff 40px 56px,#e58b7d 56px 58.2px,#fff 58.2px 74.4px,#9fb6cf 74.4px 76px,#fff 76px 100px)}
 .four .ptile{height:84px;background:transparent;border:none;padding:0;cursor:pointer;display:block}
@@ -327,29 +333,29 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .tbank{display:flex;flex-wrap:wrap;gap:12px}
 .tile{font-size:28px;font-family:inherit;padding:10px 20px;border-radius:16px;border:none;background:#fff;box-shadow:0 5px 0 var(--line);color:var(--ink);cursor:pointer}
 .tile.used{visibility:hidden}.tile.glow{outline:4px solid #f2b844}
-.flbox{position:relative;width:min(100%,640px,calc(56vh*1.5));aspect-ratio:3/2;align-self:center;background:#fff;border-radius:20px;box-shadow:0 6px 0 var(--line)}
-.flbox.wide{aspect-ratio:600/240;width:min(100%,860px,calc(52vh*2.5))}
+.flbox{position:relative;width:min(100%,640px,calc(calc(56vh / var(--pz,1))*1.5));aspect-ratio:3/2;align-self:center;background:#fff;border-radius:20px;box-shadow:0 6px 0 var(--line)}
+.flbox.wide{aspect-ratio:600/240;width:min(100%,860px,calc(calc(52vh / var(--pz,1))*2.5))}
 .spopts .qcard .mw{font-size:22px;margin-top:4px}
 .mstage{display:flex;flex-direction:column;align-items:center}
 .flbox canvas{position:absolute;inset:0;width:100%;height:100%}.flbox canvas.ink{touch-action:none;cursor:crosshair}
 
 /* はっぴょう */
-.spwrap{display:flex;flex-direction:column;gap:1.8vh;width:100%;max-width:1100px;margin:auto 0}
+.spwrap{display:flex;flex-direction:column;gap:calc(1.8vh / var(--pz,1));width:100%;max-width:1100px;margin:auto 0}
 .sphost{display:flex;align-items:center;gap:22px}
-.sphost .face{width:min(16vh,130px);height:min(16vh,130px);object-fit:cover;object-position:50% 12%;border-radius:50%;background:var(--acl);flex:none}
+.sphost .face{width:min(calc(16vh / var(--pz,1)),130px);height:min(calc(16vh / var(--pz,1)),130px);object-fit:cover;object-position:50% 12%;border-radius:50%;background:var(--acl);flex:none}
 .sphost .face.talk{animation:bob .5s ease-in-out infinite}
 .sphost .bub{flex:1}
-.spstage{display:flex;flex-direction:column;gap:1.4vh}
+.spstage{display:flex;flex-direction:column;gap:calc(1.4vh / var(--pz,1))}
 .sphelp{font-size:19px;color:var(--acd);background:#fff;border-radius:999px;padding:6px 18px;align-self:flex-start;box-shadow:0 4px 0 var(--line)}
 .spopts{display:flex;gap:14px;flex-wrap:wrap}
-.spopts .qcard{flex-direction:column;border-radius:22px;padding:10px 14px;min-width:min(19vh,150px)}
-.spopts .qcard img{height:min(15vh,120px)}
-.spcard{display:flex;gap:2.4vw;background:#fff;border-radius:28px;padding:16px 20px;box-shadow:0 6px 0 var(--line);align-items:center}
-.sppic{width:min(30vh,240px);flex:none;display:flex;justify-content:center}
+.spopts .qcard{flex-direction:column;border-radius:22px;padding:10px 14px;min-width:min(calc(19vh / var(--pz,1)),150px)}
+.spopts .qcard img{height:min(calc(15vh / var(--pz,1)),120px)}
+.spcard{display:flex;gap:calc(2.4vw / var(--pz,1));background:#fff;border-radius:28px;padding:16px 20px;box-shadow:0 6px 0 var(--line);align-items:center}
+.sppic{width:min(calc(30vh / var(--pz,1)),240px);flex:none;display:flex;justify-content:center}
 .sppic img{width:100%;border-radius:18px}
 .sppic .card{width:100%}
-.spright{flex:1;display:flex;flex-direction:column;gap:1.4vh;min-width:0}
-.spsent{font-size:min(5vh,40px);color:var(--ink)}
+.spright{flex:1;display:flex;flex-direction:column;gap:calc(1.4vh / var(--pz,1));min-width:0}
+.spsent{font-size:min(calc(5vh / var(--pz,1)),40px);color:var(--ink)}
 .spright .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn.spmic{background:#e86a5c;color:#fff;box-shadow:0 6px 0 #b4473b;font-size:24px;padding:12px 30px}
 .btn.spmic.rec{background:#7a6a58;box-shadow:0 6px 0 #4e4236;animation:sprec 1s ease-in-out infinite}
@@ -367,7 +373,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .btn.playing{outline:4px solid var(--acl)}
 
 /* スタジアム */
-.swrap{display:flex;flex-direction:column;align-items:center;gap:2.4vh;width:100%;margin:auto 0}
+.swrap{display:flex;flex-direction:column;align-items:center;gap:calc(2.4vh / var(--pz,1));width:100%;margin:auto 0}
 .stop{display:flex;gap:18px;font-size:30px;align-items:center;font-family:var(--en)}
 .stop .tm,.stop .sc{background:#fff;border-radius:999px;padding:6px 26px;min-width:4.5em;box-shadow:0 5px 0 var(--shadow)}
 .stop .tm{color:#c0606a}.stop .sc{color:#3f8f30}
@@ -425,7 +431,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.2</div>
+  <div id="ver">えいごの しま v0.9.3</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -540,7 +546,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.2',APP_ID='eigo-island';
+const APP_VERSION='0.9.3',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -644,6 +650,9 @@ const phonicsUnits=()=>{const g=GRADE;return [
   {id:`eigo.g${g}.P.sound3`,k:'sound3',name:'はじめの おと 3',sub:'j z w v y x q',icon:'zebra',from:3,adv:true},
   {id:`eigo.g${g}.P.blend`,k:'blend',name:'つなげて よむ',sub:'しって いる ことばを よもう',icon:null,iconText:'cat',from:3,adv:true}].filter(u=>g>=u.from);};
 const nChoices=()=>GRADE<=1?3:4;
+/* パネルの 大きさ（14-18 B）：画面が 大きい ときは 幅も 字も いっしょに 大きく */
+function fitZoom(){const k=Math.max(1,Math.min(innerWidth/1440,innerHeight/900,1.35));document.documentElement.style.setProperty('--pz',k.toFixed(3));}
+addEventListener('resize',fitZoom);fitZoom();
 
 /* チャレンジ ノートの タグ（設計書 7-2b） */
 const TAGS={
@@ -1076,6 +1085,13 @@ function wordChoices(id,pool,k){const w=W[id];
   const gr=groupOf(id);const others=[];for(const p of shuffle(pool.filter(p=>p!==id&&groupOf(p)===gr))){if(others.length>=k-1)break;if([id,...others].some(q=>confusable(p,q)))continue;others.push(p);}return shuffle([id,...others]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en.replace(/\.$/,'')}));}
 const PLAY_W=['play_tag','jump_rope','play_cards','make_a_snowman'];
 function groupOf(id){const m=/^(clk|tm|mon|ord|yen|dir)_/.exec(id);return m?m[1]:PLAY_W.includes(id)?'play':'x';}
+/* ことばの なかま（仕様書 14-18）：単元の 中に 種類の ちがう ことば（食べものと スポーツ、人と せいかく など）が ある とき、
+   まちがいの 選択肢は 同じ なかまから だけ 出す。インタビューの 質問ごとの ことばの まとまりを「なかま」と する */
+function kindPool(u,id){const d=u&&u.def;if(!d)return u?u.words:[];let best=null;
+  for(const t of d.talk||[]){if(!t.items)continue;
+    const s=[...new Set(t.items.map(x=>t.type==='req'&&W[x.w]&&W[x.w].base?W[x.w].base:x.w))].filter(x=>u.words.includes(x)&&W[x]);
+    if(s.includes(id)&&s.length>=nChoices()&&(!best||s.length<best.length))best=s;}
+  return best||u.words;}
 function wordProblem(id,pool,k){return {tag:wordTag(id),key:'w:'+id,say:wordSay(id),text:'きこえた ことばの えを えらんでね',choices:wordChoices(id,pool,k||nChoices()),ans:id};}
 
 /* はじめの おと（s a t p i n） */
@@ -1143,7 +1159,7 @@ function problemForTag(tag){
   if(tag==='eigo.abc.lower')return lowerProblem();
   if(tag==='eigo.abc.lsimilar'){const pr=pick(LSIM);return lowerProblem(pick(pr),nChoices(),true);}
   if(tag==='eigo.snd.blend')return blendProblem();
-  if(tag.startsWith('eigo.w2.')){const k2=tag.slice(8),u=unitFor(k2),pool=u.words.filter(id=>W[id]);return wordProblem(pick(pool),pool);}
+  if(tag.startsWith('eigo.w2.')){const k2=tag.slice(8),u=unitFor(k2),pool=u.words.filter(id=>W[id]);const id=pick(pool);return wordProblem(id,kindPool(u,id));}
   if(tag.startsWith('eigo.t2.'))return talk2Problem(tag.slice(8));
   if(tag==='eigo.r.read')return readProblem();
   if(tag==='eigo.r.info')return infoProblem();
@@ -1228,7 +1244,7 @@ $('#rBack').addEventListener('click',backToMap);
 function wordsSession(u,hw){let ps;
   if(u.k==='abc')ps=shuffle(LETTERS).slice(0,5).map(L=>upperProblem(L));
   else if(u.k==='abc2')ps=shuffle(LOWERS).slice(0,5).map(l=>lowerProblem(l));
-  else{const ids=shuffle(u.words).slice(0,5);ps=ids.map(id=>wordProblem(id,u.words));}
+  else{const ids=shuffle(u.words).slice(0,5);ps=ids.map(id=>wordProblem(id,kindPool(u,id)));}
   runQuiz({title:`👂 ${u.name}の ことば`,problems:ps,skillId:u.id+'#words',prog:{id:u.id+'#words',name:`${u.name}（ことば）`,area:'ことばの もり'},area:'mori',mode:'lesson',hw,again:()=>wordsSession(u)});}
 function phonicsSession(u,hw){let ps=[];const T={sound2:'🐚 はじめの おと 2',sound3:'🐚 はじめの おと 3',lower:'🐚 こもじの なまえ',blend:'🐚 つなげて よむ'};
   if(u.k==='sound1')return sound1Session(u,hw);if(u.k==='upper')return upperSession(u,hw);
@@ -1556,9 +1572,16 @@ const okaId=k=>`eigo.g5.R.${k}`;
 Object.assign(TAGS,{'eigo.r.read':'えいごの ことばを よむ','eigo.r.info':'よんで みつける'});TAG_FROM['eigo.r.read']=5;TAG_FROM['eigo.r.info']=5;
 /* 読む 語：いまの 学年と その前の 単元で、絵の ある 語（音声で 十分に 聞いた 語だけ） */
 function readPool(){const ug=ugOf(GRADE),L=[];for(const g of [...new Set([ug,5,4,3])].filter(g=>g<=ug))for(const u of units(g))if(u.def)for(const id of u.words){const w=W[id];if(w&&w.img&&!w.ja&&!w.clock&&!w.tint&&!w.label&&!/^(ltr_|ga_|cty_)/.test(id)&&w.en.split(' ').length<=3&&!L.includes(id))L.push(id);}return L;}
-function readProblem(w,pool){pool=pool||readPool();w=w||pick(pool);const g=W[w].g,same=pool.filter(x=>W[x].g===g);
+function readUnit(w){const ug=ugOf(GRADE);for(const g of [...new Set([ug,5,4,3])].filter(g=>g<=ug)){const u=units(g).find(x=>x.def&&x.words.includes(w));if(u)return u;}return null;}
+/* まちがいの 選択肢：同じ 単元の 同じ なかまで、つづりの にた ことば（はじめの 文字・長さ）を 先に（14-18） */
+function readProblem(w,pool){pool=pool||readPool();w=w||pick(pool);const k=nChoices(),u=readUnit(w),en=x=>W[x].en.replace(/\.$/,'').toLowerCase();
+  let cand=u?kindPool(u,w).filter(x=>x!==w&&pool.includes(x)&&groupOf(x)===groupOf(w)):[];
+  if(cand.length<k-1&&u)cand=u.words.filter(x=>x!==w&&pool.includes(x)&&groupOf(x)===groupOf(w));
+  if(cand.length<k-1)cand=pool.filter(x=>x!==w);
+  const a=en(w),sc=x=>{const b=en(x);return (b[0]===a[0]?2:0)+(Math.abs(b.length-a.length)<=1?1:0)+(b.slice(-2)===a.slice(-2)?1:0)+Math.random()*1.5;};
+  const others=[];for(const x of cand.sort((p,q)=>sc(q)-sc(p))){if(others.length>=k-1)break;if([w,...others].some(q=>confusable(x,q)))continue;others.push(x);}
   return {tag:'eigo.r.read',key:'r:'+w,say:wordSay(w),noAuto:true,pic:{kind:'text',t:W[w].en.replace(/\.$/,'')},text:'えいごを よんで、あう えを えらぼう。こえに だして よんで みてね',reveal:W[w].en,
-    choices:wordChoices(w,same.length>=4?same:pool,nChoices()),ans:w};}
+    choices:shuffle([w,...others]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en.replace(/\.$/,'')})),ans:w};}
 /* メニューと 時間割（読みとり） */
 const MENU_YEN=[200,300,400,500,600,700,800];
 function infoProblem(kind){kind=kind||pick(['menu','time']);
@@ -1569,7 +1592,11 @@ function infoProblem(kind){kind=kind||pick(['menu','time']);
   const u=unitFor('subject');const subs=u.words.filter(x=>W[x]);const D=['Monday','Tuesday','Wednesday','Thursday','Friday'],DJ=['げつ','か','すい','もく','きん'];
   const tt=D.map(()=>shuffle(subs).slice(0,4));const d=Math.floor(Math.random()*5),p=Math.floor(Math.random()*4),ans=tt[d][p];
   const el=h('table',{class:'ttab en'},h('tr',null,h('th'),...D.map(x=>h('th',null,x.slice(0,3)))),...[0,1,2,3].map(r=>h('tr',null,h('th',null,String(r+1)),...D.map((_,c)=>h('td',null,W[tt[c][r]].en)))));
-  return {tag:'eigo.r.info',key:'it:'+ans,noAuto:true,say:wordSay(ans),pic:{kind:'el',el},text:`じかんわりを よもう。${DJ[d]}ようび（${D[d]}）の ${p+1}じかんめは？`,choices:wordChoices(ans,subs,nChoices()),ans,reveal:W[ans].en};}
+  return {tag:'eigo.r.info',key:'it:'+ans,noAuto:true,say:wordSay(ans),pic:{kind:'el',el},text:`じかんわりを よもう。${DJ[d]}ようび（${D[d]}）の ${p+1}じかんめは？`,choices:ttChoices(tt,d,p,subs),ans,reveal:W[ans].en};}
+/* 時間割の まちがい：よく ある 読みまちがい（同じ 曜日の ちがう 時間・同じ 時間の ちがう 曜日）を 先に */
+function ttChoices(tt,d,p,subs){const ans=tt[d][p],k=nChoices(),near=shuffle([...[0,1,2,3].filter(r=>r!==p).map(r=>tt[d][r]),...[0,1,2,3,4].filter(c=>c!==d).map(c=>tt[c][p])]);
+  const o=[];for(const x of [...near,...shuffle(subs)])if(x!==ans&&!o.includes(x)&&o.length<k-1)o.push(x);
+  return shuffle([ans,...o]).map(x=>({id:x,kind:'img',w:x,lab:W[x].en.replace(/\.$/,'')}));}
 function okaRun(k,hw){const id=okaId(k),o=OKA.find(x=>x.k===k);
   if(k==='order')return orderSession(hw);if(k==='write')return writeSession(hw);if(k==='mine')return mineSession(hw);
   const pool=readPool();const ps=k==='read'?shuffle(pool).slice(0,6).map(w=>readProblem(w,pool)):[infoProblem('menu'),infoProblem('time'),infoProblem('menu'),infoProblem('time'),infoProblem(pick(['menu','time']))];
