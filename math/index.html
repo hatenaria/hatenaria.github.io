@@ -270,6 +270,9 @@ ruby rt{font-size:.45em}
 #hintMethod button.on{background:#6fae6a;color:#fff}
 #qText.long{font-size:clamp(17px,min(4.4vh,5.6vw),34px)!important;white-space:normal!important;line-height:1.35;text-align:center;max-width:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:96vw}
+/* 大きい 画面（アプリの ウィンドウ・大きい モニター）では 図と あたらしい 答え方を 大きく（1024×768・1366×768 は 今の まま） */
+@media (min-width:1400px) and (min-height:860px){#qPic,#qkBox{zoom:1.2}}
+@media (min-width:1700px) and (min-height:1000px){#qPic,#qkBox{zoom:1.35}}
 #pad.chs .num.ch{width:auto;min-width:clamp(90px,14vw,150px);height:auto;min-height:clamp(60px,11vh,84px);padding:6px 16px;font-size:clamp(22px,4vh,32px)}
 #pad .num.ch.glow{box-shadow:0 0 0 6px #ffe28a}
 #pad .num.ch.sel{outline:5px solid #4a8fd6;outline-offset:3px}
@@ -463,7 +466,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.40.4</div>
+  <div id="proto">さんすう アイランド v0.41.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4889,7 +4892,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.40.4';
+const ISLAND_VERSION='0.41.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -5108,12 +5111,12 @@ function thinkX(g,type,i){const r=QR(i*7907+type.length*977+g*31),R=(a,b)=>qri(r
     if(i%2===0){const ans=a+b-1,o=SH([ans,ans+1,ans-1]);return qChoiceM(g,`qx.order.ab.${a}.${b}`,`まえから ${a}ばんめと、うしろから ${b}ばんめが おなじ ひとです。ぜんぶで なんにん いますか。`,null,o.map(x=>x+'にん'),o.indexOf(ans),['○を かいて ならべて みよう。','おなじ ひとを 2かい かぞえて いないかな？'],`○で かくと ${ans}にん。${a}＋${b}だと おなじ ひとを 2かい かぞえて しまうよ。`);}
     const ans=n-k+1,o=SH([ans,ans-1,ans+1]);return qChoiceM(g,`qx.order.nk.${n}.${k}`,`${n}にん ならんで います。まえから ${k}ばんめの ひとは、うしろから なんばんめですか。`,null,o.map(x=>x+'ばんめ'),o.indexOf(ans),['○を '+n+'こ かいて みよう。','うしろから じゅんに かぞえよう。'],`うしろから ${ans}ばんめ。`);}
   if(type==='addc'){const a=R(6,9),b=R(11-a,9),s=a+b;
-    if(i%2===0){const o=SH([`${a} ＋ ${b}`,`${a} － ${b}`,`${b} － ${s-10}`]);return qChoiceM(g,`qx.addc.st.${a}.${b}`,`あかい はなが ${a}ほん、しろい はなが ${b}ほん あります。あわせて なんぼんですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな けいさんかな？','あわせる ときは たしざん。'],`あわせるので たしざん。${a} ＋ ${b} ＝ ${s}。`);}
-    const ok=`${a}に ${10-a}を たして 10。のこりの ${b-(10-a)}で ${s}`,o=SH([ok,`${a}に ${b}を たして 10。のこりの ${s-10}で ${s}`,`${a}から ${10-a}を ひいて 10。のこりの ${b-(10-a)}で ${s}`]);
+    if(i%2===0){const o=SH([`${a} ＋ ${b}`,`${Math.max(a,b)} － ${Math.min(a,b)}`]);return qChoiceM(g,`qx.addc.st.${a}.${b}`,`あかい はなが ${a}ほん、しろい はなが ${b}ほん あります。あわせて なんぼんですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな けいさんかな？','あわせる ときは たしざん。'],`あわせるので たしざん。${a} ＋ ${b} ＝ ${s}。`);}
+    const ok=`${a}に ${10-a}を たして 10。のこりの ${b-(10-a)}で ${s}`,o=SH([ok,`${a}に ${10-a}を たして 10。のこりの ${b}で ${10+b}`,`${a}に ${10-a}を たして 10。10から ${b-(10-a)}を ひいて ${10-(b-(10-a))}`]);   // まちがい：${b}を わけずに たす／さいごに ひいて しまう
     return qChoiceM(g,`qx.addc.mt.${a}.${b}`,`${a} ＋ ${b}の けいさんの しかたで、ただしいのは どれ？`,null,o,o.indexOf(ok),[`${a}は あと いくつで 10に なるかな？`,`${b}を ${10-a}と ${b-(10-a)}に わけよう。`],`${a}に ${10-a}を たして 10、10と ${b-(10-a)}で ${s}。`);}
   if(type==='subb'){const a=R(11,18),b=R(a-9,9),d=a-b;
-    if(i%2===0){const o=SH([`${a} － ${b}`,`${a} ＋ ${b}`,`${b} － ${a-10}`]);return qChoiceM(g,`qx.subb.st.${a}.${b}`,`あめが ${a}こ あります。${b}こ たべると、のこりは なんこですか。しきは どれ？`,null,o,o.indexOf(`${a} － ${b}`),['「のこりは」は どんな けいさんかな？','へる ときは ひきざん。'],`のこりを もとめるので ひきざん。${a} － ${b} ＝ ${d}。`);}
-    const ok=`10から ${b}を ひいて ${10-b}。${10-b}と ${a-10}で ${d}`,o=SH([ok,`${a-10}から ${b}を ひいて ${d}`,`10から ${b}を ひいて ${10-b}。${10-b}から ${a-10}を ひいて ${10-b-(a-10)}`]);
+    if(i%2===0){const o=SH([`${a} － ${b}`,`${a} ＋ ${b}`]);return qChoiceM(g,`qx.subb.st.${a}.${b}`,`あめが ${a}こ あります。${b}こ たべると、のこりは なんこですか。しきは どれ？`,null,o,o.indexOf(`${a} － ${b}`),['「のこりは」は どんな けいさんかな？','へる ときは ひきざん。'],`のこりを もとめるので ひきざん。${a} － ${b} ＝ ${d}。`);}
+    const ok=`10から ${b}を ひいて ${10-b}。${10-b}と ${a-10}で ${d}`,o=SH([ok,`${b}から ${a-10}を ひいて ${b-(a-10)}。10と ${b-(a-10)}で ${10+b-(a-10)}`,`10から ${b}を ひいて ${10-b}。こたえは ${10-b}`]);   // まちがい：一のくらいを 大きい ほうから ひく／${a-10}を わすれる
     return qChoiceM(g,`qx.subb.mt.${a}.${b}`,`${a} － ${b}の けいさんの しかたで、ただしいのは どれ？`,null,o,o.indexOf(ok),[`${a}を 10と ${a-10}に わけよう。`,`10から ${b}を ひいて、のこりと ${a-10}を あわせよう。`],`10から ${b}を ひいて ${10-b}、${10-b}と ${a-10}で ${d}。`);}
   if(type==='clock1'){const h=R(6,9),T=[[h,0],[h,30],[h+1,0],[h-1,30]],pick=SH(T).slice(0,3),key=x=>x[0]*60+x[1],lab=x=>`${x[0]}じ${x[1]?'はん':''}`,early=i%2===0,best=pick.slice().sort((a,b)=>early?key(a)-key(b):key(b)-key(a))[0],o=pick.map(lab);
     return qChoiceM(g,`qx.clock1.${early?'e':'l'}.${pick.map(lab).join('')}`,`いちばん ${early?'はやい':'おそい'} じこくは どれ？`,null,o,o.indexOf(lab(best)),['とけいの はりを おもいうかべよう。','「はん」は 30ぷん。7じはんは 7じの あと、8じの まえ。'],`${lab(best)}が いちばん ${early?'はやい':'おそい'}。`);}
@@ -5133,8 +5136,8 @@ function thinkX(g,type,i){const r=QR(i*7907+type.length*977+g*31),R=(a,b)=>qri(r
   if(type==='fdec5'){const D=[[4,0.5,1],[5,0.5,1],[10,0.3,0.7],[8,0.5,1],[4,0.25,0.9],[5,0.3,1]][i%6],[d,lo,hi]=D,ks=[];for(let k=1;k<=2*d;k++)if(k/d>lo&&k/d<hi)ks.push(k);const cnt=ks.length,o=SH([cnt,cnt+1,cnt-1,cnt+2].filter(x=>x>0)).slice(0,4);
     return natC(`qx.fdec5.${d}.${lo}.${hi}`,`${frH('□',d)} が ${lo}より 大きく ${hi}より 小さい とき、□に 入る 整数は いくつ ありますか。`,o,o.indexOf(cnt),['分数を 小数に なおして くらべよう。',`□÷${d} を 計算して みよう。`],`□は ${ks.join('、')}の ${cnt}こ。`);}
   if(type==='add3d'){if(i%2===0){const a=R(150,499),b=R(110,399),mode=R(0,1);
-      if(mode){const o=SH([`${a} ＋ ${b}`,`${a} － ${b}`,`${a+b} － ${b}`]);return qChoiceM(g,`qx.add3d.st.a.${a}.${b}`,`${a}円の 本と ${b}円の ノートを 買います。あわせて なん円ですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな 計算かな？','あわせる ときは たし算。'],`あわせるので たし算。${a} ＋ ${b} ＝ ${a+b}。`);}
-      const c=a+b,o=SH([`${c} － ${b}`,`${c} ＋ ${b}`,`${b} － ${a%100}`]);return qChoiceM(g,`qx.add3d.st.s.${c}.${b}`,`${c}円 もって います。${b}円の ノートを 買うと、のこりは なん円ですか。しきは どれ？`,null,o,o.indexOf(`${c} － ${b}`),['「のこりは」は どんな 計算かな？','へる ときは ひき算。'],`のこりなので ひき算。${c} － ${b} ＝ ${a}。`);}
+      if(mode){const o=SH([`${a} ＋ ${b}`,`${Math.max(a,b)} － ${Math.min(a,b)}`]);return qChoiceM(g,`qx.add3d.st.a.${a}.${b}`,`${a}円の 本と ${b}円の ノートを 買います。あわせて なん円ですか。しきは どれ？`,null,o,o.indexOf(`${a} ＋ ${b}`),['「あわせて」は どんな 計算かな？','あわせる ときは たし算。'],`あわせるので たし算。${a} ＋ ${b} ＝ ${a+b}。`);}
+      const c=a+b,o=SH([`${c} － ${b}`,`${c} ＋ ${b}`]);return qChoiceM(g,`qx.add3d.st.s.${c}.${b}`,`${c}円 もって います。${b}円の ノートを 買うと、のこりは なん円ですか。しきは どれ？`,null,o,o.indexOf(`${c} － ${b}`),['「のこりは」は どんな 計算かな？','へる ときは ひき算。'],`のこりなので ひき算。${c} － ${b} ＝ ${a}。`);}
     const L=SH([[R(5,6)*100+R(10,90),R(4,5)*100+R(10,90)],[R(2,3)*100+R(10,90),R(3,4)*100+R(10,90)],[R(1,2)*100+R(10,90),R(5,6)*100+R(10,90)]]),o=L.map(([x,y])=>`${x} ＋ ${y}`),ans=L.findIndex(([x,y])=>x+y>1000),cnt=L.filter(([x,y])=>x+y>1000).length;
     if(cnt!==1)return null;return qChoiceM(g,`qx.add3d.big.${o.join('|')}`,'答えが 1000より 大きく なるのは どれ？',null,o,ans,['百の くらいだけで 考えて みよう。','百の くらいを たして 10より 大きく なるかな？'],`${o[ans]} ＝ ${L[ans][0]+L[ans][1]}。`);}
   if(type==='kuku2'){const a=R(6,9),b=R(2,9);if(a===b)return null;const N=SH([['ふくろ','こ'],['はこ','本'],['さら','こ'],['人','まい']])[0],o=SH([`${a} × ${b}`,`${b} × ${a}`,`${a} ＋ ${b}`]);
@@ -5694,7 +5697,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.41.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
