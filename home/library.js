@@ -129,7 +129,7 @@ export async function openLibrary(ctx) {
       h('div', { class: 'libshelf', 'data-scroll': '1' }, ...STORIES.map((s, i) => {
         const open = i < n, done = rec.read[s.id];
         return h('button', { class: 'libbook' + (open ? '' : ' locked') + (done ? ' done' : ''), 'data-story': s.id, type: 'button', ...(open ? {} : { disabled: '' }), onclick: () => read(s, 0) },
-          open ? h('img', { class: 'libcover', src: `${IMG}lib_${s.id}_cover.webp?v=0.49.0`, alt: '', onerror: (e) => e.currentTarget.replaceWith(h('span', { class: 'libicon' }, s.icon)) }) : h('span', { class: 'libicon' }, '🔒'), h('b', {}, open ? s.title : '？？？'), h('small', {}, open ? (done ? `✅ ${done.replace(/-/g, '/')}` : s.from) : `あと ${i - n + 1}しゅうかん`));
+          open ? h('img', { class: 'libcover', src: `${IMG}lib_${s.id}_cover.webp?v=0.50.0`, alt: '', onerror: (e) => e.currentTarget.replaceWith(h('span', { class: 'libicon' }, s.icon)) }) : h('span', { class: 'libicon' }, '🔒'), h('b', {}, open ? s.title : '？？？'), h('small', {}, open ? (done ? `✅ ${done.replace(/-/g, '/')}` : s.from) : `あと ${i - n + 1}しゅうかん`));
       })),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', 'data-default': '', onclick: closeModal }, 'とじる')));
   });
@@ -138,9 +138,9 @@ export async function openLibrary(ctx) {
     m.className = 'modal build lib';
     const last = pg === s.p.length - 1;
     const page = h('div', { class: 'libspread' },
-      h('img', { class: 'libpic', src: `${IMG}lib_${s.id}_${pg + 1}.webp?v=0.49.0`, alt: '', onerror: (e) => { e.currentTarget.remove(); page.classList.add('noimg'); } }),
+      h('img', { class: 'libpic', src: `${IMG}lib_${s.id}_${pg + 1}.webp?v=0.50.0`, alt: '', onerror: (e) => { e.currentTarget.remove(); page.classList.add('noimg'); } }),
       h('div', { class: 'libpage', 'data-scroll': '1' }, h('p', {}, s.p[pg])));
-    if (pg + 1 < s.p.length) { const pre = new Image(); pre.src = `${IMG}lib_${s.id}_${pg + 2}.webp?v=0.49.0`; } // つぎの ページを さきに よむ
+    if (pg + 1 < s.p.length) { const pre = new Image(); pre.src = `${IMG}lib_${s.id}_${pg + 2}.webp?v=0.50.0`; } // つぎの ページを さきに よむ
     m.append(h('h2', {}, `${s.icon} ${s.title}`), page,
       h('p', { class: 'libno' }, `${pg + 1} / ${s.p.length}`),
       h('div', { class: 'row end' },

@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.49.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.49.0">
-<link rel="manifest" href="manifest.json?v=0.49.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.50.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.50.0">
+<link rel="manifest" href="manifest.json?v=0.50.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -287,6 +287,15 @@
   .mcard .mq{font-size:17px;margin:0;text-align:center;line-height:1.5}.mcard .mq.ok{color:#2d7a4f}.mcard .mq.ng{color:#b8473a}
   .mcard .row{justify-content:center;gap:10px;flex-wrap:wrap}.mcard .btn.go{min-width:0;font-size:19px}.mcard .btn.go.no{background:#6aa9d8;box-shadow:0 5px 0 #3f7aa8}
   /* 0.41.0：つきの かたち */
+  /* 0.50.0：ハテナの とう */
+  .modal.tower{width:min(760px,96vw);max-height:95vh;overflow:auto}
+  .twhud{margin:0;font-weight:800;color:#6b5b3e}.twq{font-size:24px;font-weight:800;text-align:center;margin:8px 0}
+  .twstreak{font-weight:800;color:#d9622b}
+  .twstage{display:flex;justify-content:center}.twkigo{width:min(150px,36vw);background:#fff;border:3px solid #e8d7a8;border-radius:16px;padding:8px}
+  .twopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.twopts .btn{font-size:22px}
+  .twopts.pics{grid-template-columns:repeat(4,minmax(0,1fr))}.twopts.pics img{width:100%;max-width:120px;height:auto}
+  .twopts .btn.ok{background:#8fd694}.twopts .btn.ng{background:#f2a6a0}
+  @media (max-width:560px){.twopts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
   /* 0.49.0：ABC カフェ */
   .modal.cafe{width:min(860px,96vw);max-height:95vh;overflow:auto}
   .cfhud{margin:0;font-weight:700;color:#6b5b3e}
@@ -474,6 +483,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.49.0"></script>
+<script type="module" src="home/main.js?v=0.50.0"></script>
 </body>
 </html>
