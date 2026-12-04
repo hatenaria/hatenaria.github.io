@@ -402,6 +402,14 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .ktbody.port .ktsen{writing-mode:horizontal-tb;font-size:clamp(22px,3.4vh,32px);line-height:1.8}
 .ktbody.port.ktres{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) minmax(0,.9fr) auto;grid-template-areas:"score" "grid" "det" "btns"}
 @media (max-width:620px),(max-height:560px){.ktbtn{min-height:46px;font-size:16px;padding:0 14px}.kttitle{font-size:16px;padding:6px 12px}.ktbar{padding:8px 10px 4px}.ktbody{padding:2px 10px 10px;gap:8px}.ktscore b{font-size:40px}.ktdq{font-size:18px}.ktdi{font-size:15px}}
+#rotate{position:fixed;inset:0;z-index:9999;background:#fff2cf;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#8a5a3c;font-size:32px;font-weight:bold}
+#rotate div{font-size:80px}
+@media (orientation:portrait) and (max-width:600px){#rotate{display:flex}}
+/* まなびの ちず（共通 learn-map）：国語は 5れつで せまく なるので、れつが せまくても 空白で 折り返す。1語が 入らない ときだけ 字の あいだで */
+body .lm-u .nm{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+@container (max-width:180px){body .lm-u{gap:4px;padding:2px 5px}body .lm-u .no,body .lm-u .st{width:20px;height:20px;font-size:10px;border-width:2px}body .lm-u .nm{font-size:11.5px;line-height:1.2}}   /* せまい れつでは まるを 小さく して 名前の はばを ふやす */
+@container (max-width:150px){body .lm-u{gap:3px;padding:2px 4px}body .lm-u .nm{font-size:10.5px}}
+@container (max-width:135px){body .lm-u .nm{font-size:9.5px;letter-spacing:-.02em}}
 </style>
 <!-- 更新したとき、島の 前に タイトルが 一しゅん 見えない ように（気球で ついた ときと 宿題から ひらいた とき。しゃかいの 島 v0.21.1 と 同じ） -->
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
@@ -412,7 +420,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.14.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.15.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -423,7 +431,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.14.0</div>
+  <div id="ver">こくごの しま v0.15.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -432,6 +440,9 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
   </div>
 </div>
 <div id="toast" role="status"></div>
+<!-- スマートフォンの たて向き：よこむきに して もらう（算数の しまと 同じ。うらの 画面は inert に して 点検・キーボードから 外す） -->
+<div id="rotate"><div>📱↻</div>よこむきに してね</div>
+<script>(()=>{try{const mq=matchMedia('(orientation:portrait) and (max-width:600px)');const f=()=>{for(const el of document.body.children){if(el.id==='rotate'||el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;if(mq.matches){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.rotInert='1';}}else if(el.dataset.rotInert){el.removeAttribute('inert');delete el.dataset.rotInert;}}};f();mq.addEventListener('change',f);new MutationObserver(f).observe(document.body,{childList:true});}catch(e){}})();</script>
 
 <div id="go" class="ov" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="card paper">
@@ -444,7 +455,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.14.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.15.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -571,7 +582,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.14.0',APP_ID='kokugo-island';
+const APP_VERSION='0.15.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -966,7 +977,7 @@ const hasRb=s=>/\{[^|{}]+\|[^{}]+\}/.test(s);
 
 /* 文章（よみとき・むかしばなし）を 行ごとに */
 function passageHtml(p,opt={}){const lines=String(p.text).split('\n');
-  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+'<div class="vt">'+
+  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+'<div class="vt" data-nowrapcheck>'+
     lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span${/^[「『]/.test(l)?' class="kg"':''}>${richH(l)}</span></p>`).join('')+'</div></div>';}
 
 /* 問題を quiz-kit に わたす 形に する（もとの データは かえない） */
