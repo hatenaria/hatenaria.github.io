@@ -308,7 +308,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.19.2" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.20.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -319,7 +319,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.19.2</div>
+  <div id="ver">りか アイランド v0.20.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -340,7 +340,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.19.2" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.20.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -466,7 +466,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.19.2',APP_ID='rika-island';
+const APP_VERSION='0.20.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -532,7 +532,7 @@ function drawPlayer(c,fx,fy,t,dir,fr){
    ========================================================= */
 let started=false,time=0,busy=false,held=null,path=[],pendingAct=null,marker=null,visitedAnnai=false;
 const P={x:5,y:11,tx:5,ty:11,t:0,moving:false,dir:'up'};
-function walkable(x,y){if(x<0||y<0||x>=MAP.w||y>=MAP.h)return false;const t=MAP.g[y][x];if(t==='w')return false;if(MAP.block.has(key(x,y)))return false;return true;}
+function walkable(x,y){if(x<0||y<0||x>=MAP.w||y>=MAP.h)return false;const t=MAP.g[y][x];if(t==='w')return false;try{if(t!=='b'&&!onLand(x,y))return false;}catch(e){}if(MAP.block.has(key(x,y)))return false;return true;}
 function tryStep(d){P.dir=d;const [dx,dy]=DIRS[d],nx=P.x+dx,ny=P.y+dy;
   if(walkable(nx,ny)){P.tx=nx;P.ty=ny;P.moving=true;return true;}
   const f=placeAt(nx,ny);if(f)bump(f);return false;}
@@ -631,16 +631,26 @@ let toastT=0;function toast(s){const t=$('#toast');t.textContent=s;t.classList.a
 /* =========================================================
    かく
    ========================================================= */
-function drawGround(c){
+/* 島の 輪郭の 絵（island_bg：1920×1080。マス目は 左上(267,72)・1マス77px の 位置に 合わせて 描いて ある） */
+const BG={x:267,y:72,t:77};let LAND=null;
+function landMask(){const im=IMG.island_bg;if(!im)return null;if(LAND)return LAND;
+  try{const cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const g=cv.getContext('2d');g.drawImage(im,0,0);
+    const isL=(px,py)=>{const d=g.getImageData(Math.max(0,Math.min(im.width-1,px|0)),Math.max(0,Math.min(im.height-1,py|0)),1,1).data;return !(d[2]>d[1]+15&&d[2]>d[0]+40);};
+    LAND=[];for(let y=0;y<MAP.h;y++){LAND[y]=[];for(let x=0;x<MAP.w;x++){const cx=BG.x+(x+0.5)*BG.t,cy=BG.y+(y+0.5)*BG.t;LAND[y][x]=isL(cx,cy);}}}catch(e){LAND=null;}
+  return LAND;}
+const onLand=(x,y)=>{const L=landMask();return !L||!L[y]||L[y][x]!==false;};
+function drawIslandBg(c){const im=IMG.island_bg;if(!im)return false;const k=T/BG.t;
+  c.drawImage(im,OX-BG.x*k,OY-BG.y*k,im.width*k,im.height*k);return true;}
+function drawGround(c){const bg=drawIslandBg(c);
   for(let y=0;y<MAP.h;y++)for(let x=0;x<MAP.w;x++){const t=MAP.g[y][x],X=sx(x),Y=sy(y),h=hash(x,y);
-    if(t==='g'){c.fillStyle=(x+y)%2?'#bcdca4':'#b6d79d';c.fillRect(X,Y,T+1,T+1);
-      if(h%5===0){c.strokeStyle='#9cc686';c.lineWidth=2;const gx=X+(h%40)/40*T*0.7+T*0.15,gy=Y+((h>>8)%40)/40*T*0.6+T*0.3;
+    if(t==='g'){if(!bg){c.fillStyle=(x+y)%2?'#bcdca4':'#b6d79d';c.fillRect(X,Y,T+1,T+1);}
+      if(h%5===0&&onLand(x,y)){c.strokeStyle='#9cc686';c.lineWidth=2;const gx=X+(h%40)/40*T*0.7+T*0.15,gy=Y+((h>>8)%40)/40*T*0.6+T*0.3;
         c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-3,gy-7);c.moveTo(gx+3,gy);c.lineTo(gx+5,gy-8);c.stroke();}}
     else if(t==='r'){c.fillStyle='#eddcb6';c.fillRect(X,Y,T+1,T+1);if(h%3===0){c.fillStyle='rgba(160,120,70,.18)';c.beginPath();c.arc(X+T*0.3,Y+T*0.6,T*0.05,0,7);c.fill();}}
-    else if(t==='s'){c.fillStyle=(x+y)%2?'#f4e7c6':'#f0e2bf';c.fillRect(X,Y,T+1,T+1);}
-    else if(t==='w'||t==='b'){c.fillStyle=MAP.g[y][x-1]==='r'||MAP.g[y][x+1]==='r'?'#bcdca4':'#bcdca4';c.fillRect(X,Y,T+1,T+1);drawWater(c,x,y,X,Y);if(t==='b')drawBridge(c,x,y,X,Y);}
+    else if(t==='s'){if(!bg){c.fillStyle=(x+y)%2?'#f4e7c6':'#f0e2bf';c.fillRect(X,Y,T+1,T+1);}}
+    else if(t==='w'||t==='b'){if(!bg){c.fillStyle='#bcdca4';c.fillRect(X,Y,T+1,T+1);}drawWater(c,x,y,X,Y);if(t==='b')drawBridge(c,x,y,X,Y);}
   }
-  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=4;c.strokeRect(OX-2,OY-2,MAP.w*T+4,MAP.h*T+4);}
+  if(!bg){c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=4;c.strokeRect(OX-2,OY-2,MAP.w*T+4,MAP.h*T+4);}}
 const isW=(x,y)=>x>=0&&y>=0&&x<MAP.w&&y<MAP.h&&(MAP.g[y][x]==='w'||MAP.g[y][x]==='b'||(y===MAP.h&&false));
 function drawWater(c,x,y,X,Y){const m=T*0.16,l=isW(x-1,y)?0:m,r=isW(x+1,y)?0:m,u=(isW(x,y-1)||y===0)?0:m,d=(isW(x,y+1)||y===MAP.h-1)?0:m;
   c.fillStyle='#e9d9b0';c.fillRect(X+l*0.4,Y+u*0.4,T+1-l*0.4-r*0.4,T+1-u*0.4-d*0.4);
@@ -653,6 +663,7 @@ function drawBridge(c,x,y,X,Y){const vert=isW(x,y-1)||isW(x,y+1);c.fillStyle='#d
   else{c.fillRect(X+T*0.12,Y-1,T*0.76,T+2);c.strokeStyle='#b07a44';c.lineWidth=2;for(let i=1;i<5;i++){c.beginPath();c.moveTo(X+T*0.12,Y+i*T/5);c.lineTo(X+T*0.88,Y+i*T/5);c.stroke();}}}
 function drawImgFoot(c,img,cx,by,wpx){const s=wpx/img.width;c.drawImage(img,cx-wpx/2,by-img.height*s,wpx,img.height*s);}
 function drawObj(c,o){const lx=sx(o.x),by=sy(o.y+o.h),ww=o.w*T,cx=lx+ww/2,img=IMG[o.img];
+  if((o.k==='tree'||o.k==='bush')&&!onLand(o.x,o.y+o.h-1))return;
   if(o.k==='tree'){if(img)drawImgFoot(c,img,cx,by,T*1.3);return;}
   if(o.k==='bush'){if(img)drawImgFoot(c,img,cx,by,T*1.05);return;}
   if(o.k==='pad'){if(img)drawImgFoot(c,img,cx,by-T*0.1,ww*1.05);return;}
@@ -662,7 +673,7 @@ function drawFog(c,o){const lx=sx(o.x)-T*0.3,ty=sy(o.y)-T*0.9,ww=o.w*T+T*0.6,hh=
   c.fillStyle='rgba(250,250,255,.9)';for(let i=0;i<7;i++){const fx=lx+ww*(0.1+0.8*((i*37)%7)/6),fy=ty+hh*(0.2+0.6*((i*53)%5)/4);c.beginPath();c.arc(fx,fy,T*0.75,0,7);c.fill();}}
 function playerPos(){const k=P.moving?P.t:0;return [P.x+(P.tx-P.x)*k,P.y+(P.ty-P.y)*k];}
 function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
-  c.fillStyle='#9fd0e8';c.fillRect(0,0,W,H);
+  c.fillStyle=IMG.island_bg?'#89cdf0':'#9fd0e8';c.fillRect(0,0,W,H);
   c.fillStyle='#b8dff0';for(let i=0;i<14;i++){const wx=(i*173+time*12)%W,wy=(i*97)%H;c.fillRect(wx,wy,22,3);}
   drawGround(c);
   if(marker){marker.t+=1/60;const a=1-marker.t/0.8;if(a<=0)marker=null;else{c.strokeStyle=`rgba(79,179,217,${a})`;c.lineWidth=4;c.beginPath();
