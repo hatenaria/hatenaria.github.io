@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コンパスのつかいかた・もようの手順ずかん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf8f1;--ink:#2b2b33;--sub:#6b6b78;--line:#e6e1d2;--accent:#e4572e;--blue:#2f6fde;--card:#fff;--soft:#fff6e0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{max-width:1180px;margin:0 auto;padding:18px 20px 0}
+h1{margin:0;font-size:clamp(20px,3.2vw,28px);font-weight:900;letter-spacing:.03em}
+h1 .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;border:3px solid var(--accent);margin-right:.35em;vertical-align:.05em}
+.lead{margin:4px 0 0;color:var(--sub);font-size:14px}
+.tabs{display:flex;gap:6px;margin-top:14px;border-bottom:2px solid var(--line)}
+.tab{border:2px solid transparent;border-bottom:none;background:none;font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:14px 14px 0 0;color:var(--sub);cursor:pointer;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);background:var(--paper);border-color:var(--line);box-shadow:0 2px 0 var(--paper)}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 48px}
+.view[hidden]{display:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px}
+h2{font-size:18px;margin:0 0 10px;font-weight:900}
+h3{font-size:15px;margin:0 0 6px;font-weight:900}
+
+/* basics */
+.basics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px}
+@media(max-width:860px){.basics{grid-template-columns:1fr}}
+.parts{padding:16px}
+.parts svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.tips{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tips li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.tips b{font-weight:900}
+.num{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.practice{padding:16px;display:flex;flex-direction:column;gap:10px}
+.prmsg{min-height:52px;background:#eef4ff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.55;font-weight:700}
+.prmsg.ok{background:#e9f8ec}
+.prboard{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.prboard svg{display:block;width:100%;height:auto;cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:14px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;transition:transform .08s,background .15s}
+.btn:hover{background:#f6f3ea}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.main:hover{background:#cf4a23}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.link{color:var(--blue);font-weight:700;cursor:pointer;background:none;border:0;font:inherit;padding:0;text-decoration:underline}
+
+/* picker */
+.picker{display:flex;flex-wrap:wrap;gap:12px 18px;padding:2px 2px 10px}
+.group{flex:none}
+.glabel{font-size:12px;font-weight:900;color:var(--sub);margin:0 0 6px 4px;letter-spacing:.1em}
+.gcards{display:flex;flex-wrap:wrap;gap:8px}
+.pcard{flex:none;width:96px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 6px 8px;cursor:pointer;font:inherit;color:var(--ink);text-align:center;transition:border-color .15s,transform .1s}
+.pcard:hover{transform:translateY(-2px)}
+.pcard[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px #e4572e22}
+.pcard svg{width:80px;height:80px;display:block;margin:0 auto 4px}
+.pcard span{font-size:12px;font-weight:700;line-height:1.3;display:block}
+
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.88fr);gap:18px;margin-top:8px;align-items:start}
+@media(max-width:860px){.player{grid-template-columns:1fr}}
+.board{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.board svg{display:block;width:100%;height:auto;max-height:76vh}
+.badge{position:absolute;left:12px;top:12px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:900}
+.panel{padding:16px;display:flex;flex-direction:column;gap:12px}
+.ptitle{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ptitle h2{margin:0;font-size:22px}
+.secret{background:#fff1ec;border:2px dashed #f2a58c;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6}
+.secret b{color:var(--accent)}
+.stepbox{background:var(--soft);border-radius:14px;padding:12px 14px;min-height:150px}
+.stepno{font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.08em}
+.steptitle{font-size:19px;font-weight:900;margin:2px 0 6px}
+.steptext{font-size:15.5px;line-height:1.75;margin:0}
+.tip{margin-top:8px;font-size:14px;line-height:1.6;background:#fff;border-radius:10px;padding:8px 10px;border-left:4px solid #f5b83d}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.controls .btn{padding:10px 16px;font-size:15px}
+.speed{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.speed button{font:inherit;font-size:12px;font-weight:700;border:0;background:#fff;padding:7px 10px;cursor:pointer;color:var(--sub)}
+.speed button[aria-pressed=true]{background:var(--ink);color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps li button{width:100%;text-align:left;font:inherit;font-size:14px;border:0;background:none;padding:7px 8px;border-radius:10px;cursor:pointer;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;color:var(--sub)}
+.steps li button:hover{background:#f6f3ea}
+.steps .n{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;background:#fff}
+.steps li.done button{color:var(--ink)}
+.steps li.done .n{background:#7cc58a;border-color:#7cc58a;color:#fff}
+.steps li.now button{background:#fff1ec;color:var(--ink);font-weight:700}
+.steps li.now .n{background:var(--accent);border-color:var(--accent);color:#fff}
+
+svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+.lbl{font-size:17px;font-weight:900;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.rlab{font-size:14px;font-weight:900;fill:var(--blue);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.plab{font-size:13px;font-weight:900;fill:#b23a15;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.rnum{font-size:11px;fill:#7a5b12;text-anchor:middle;font-weight:700}
+.hint{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.intro ul{margin:6px 0 0;padding-left:1.2em;font-size:14.5px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot"></span>コンパスのつかいかた・もようの手順ずかん</h1>
+  <p class="lead">コンパスの持ち方から、きれいなもようのかき方まで。1ステップずつ、うごきで見てみよう。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-basics" aria-selected="true" data-view="basics">① コンパスのつかいかた</button>
+    <button class="tab" role="tab" id="tab-patterns" aria-selected="false" data-view="patterns">② もようの手順ずかん</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ BASICS ============ -->
+<section class="view" id="view-basics">
+  <div class="basics">
+    <div class="card parts">
+      <h2>コンパスの部分の名前</h2>
+      <svg viewBox="0 0 380 320" aria-label="コンパスの部分の図">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fde"/></marker></defs>
+        <line x1="40" y1="266" x2="340" y2="266" stroke="#d8d2c0" stroke-width="2" stroke-dasharray="6 5"/>
+        <!-- legs -->
+        <line x1="190" y1="62" x2="126" y2="240" stroke="#7b8494" stroke-width="13" stroke-linecap="round"/>
+        <line x1="126" y1="240" x2="121" y2="265" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+        <line x1="190" y1="62" x2="244" y2="200" stroke="#7b8494" stroke-width="13" stroke-linecap="round"/>
+        <line x1="240" y1="190" x2="254" y2="236" stroke="#f2b632" stroke-width="14" stroke-linecap="round"/>
+        <polygon points="247,234 262,230 259,262" fill="#e8c48a"/>
+        <line x1="257" y1="252" x2="259" y2="265" stroke="#333" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="181" y="14" width="18" height="44" rx="7" fill="#e4572e"/>
+        <circle cx="190" cy="62" r="13" fill="#4b5563"/><circle cx="190" cy="62" r="4.5" fill="#cbd5e1"/>
+        <!-- labels -->
+        <line x1="200" y1="30" x2="262" y2="30" stroke="#999" stroke-width="1.5"/><text x="268" y="30" class="plab">つまみ</text><text x="268" y="48" class="plab">（ここを持つ）</text>
+        <line x1="150" y1="160" x2="80" y2="150" stroke="#999" stroke-width="1.5"/><text x="20" y="150" class="plab">あし</text>
+        <line x1="219" y1="140" x2="290" y2="130" stroke="#999" stroke-width="1.5"/><text x="296" y="135" class="plab">あし</text>
+        <line x1="120" y1="258" x2="70" y2="230" stroke="#999" stroke-width="1.5"/><text x="28" y="226" class="plab">はり</text>
+        <line x1="262" y1="252" x2="300" y2="225" stroke="#999" stroke-width="1.5"/><text x="292" y="215" class="plab">しん</text>
+        <line x1="123" y1="290" x2="257" y2="290" stroke="#2f6fde" stroke-width="2.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <text x="190" y="312" text-anchor="middle" class="rlab">開き ＝ 円の半径</text>
+      </svg>
+      <h2 style="margin-top:14px">うまくかくコツ</h2>
+      <ul class="tips">
+        <li><span class="num">1</span><div><b>「つまみ」を持つ。</b>あしを持つと開きがかわって、円がずれてしまいます。</div></li>
+        <li><span class="num">2</span><div><b>はりとしんの長さをそろえる。</b>かく前に、2本のあしの先がそろっているかたしかめよう。</div></li>
+        <li><span class="num">3</span><div><b>開きは、ものさしで合わせる。</b>はりを0のめもり、しんを半径の長さのめもりに。直径でいわれたら半分にしよう。</div></li>
+        <li><span class="num">4</span><div><b>すすむ方向に少しかたむける。</b>手首をひねるように、くるっと1回で回すときれいにかけます。</div></li>
+        <li><span class="num">5</span><div><b>力を入れすぎない。</b>はりにだけ少し力をかけて、しんはかるく紙にふれるくらいでOK。</div></li>
+      </ul>
+      <p style="margin:12px 0 0;font-size:14px">うごきで見たいときは → <button class="link" data-goto="circle">「円をかく」の手順アニメ</button></p>
+    </div>
+
+    <div class="card practice">
+      <h2>やってみよう！ 画面の上でコンパス</h2>
+      <div class="prmsg" id="prmsg"></div>
+      <div class="prboard"><svg id="prsvg" viewBox="0 0 600 600"></svg></div>
+      <div class="row">
+        <button class="btn" id="pr-same">同じ中心でもう1つ</button>
+        <button class="btn" id="pr-new">ちがう所にもう1つ</button>
+        <button class="btn" id="pr-clear">ぜんぶけす</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATTERNS ============ -->
+<section class="view" id="view-patterns" hidden>
+  <div class="picker" id="picker"></div>
+  <div class="player">
+    <div class="board">
+      <svg id="board" viewBox="0 0 600 600" aria-label="作図アニメーション"></svg>
+      <div class="badge" id="badge"></div>
+    </div>
+    <div class="card panel">
+      <div class="ptitle"><h2 id="pname"></h2></div>
+      <div class="secret" id="psecret"></div>
+      <div class="stepbox" id="stepbox"></div>
+      <div class="controls">
+        <button class="btn" id="b-prev">◀ もどる</button>
+        <button class="btn main" id="b-next">次へ ▶</button>
+        <button class="btn blue" id="b-auto">ぜんぶ見る</button>
+        <button class="btn" id="b-reset">↺</button>
+        <div class="speed" id="speed">
+          <button data-s="0.55">ゆっくり</button><button data-s="1" aria-pressed="true">ふつう</button><button data-s="1.9">はやい</button>
+        </div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ---------- geometry helpers (cm, y up) ---------- */
+const S=40, C0=300, D=Math.PI/180, INK='#2b2b33';
+const X=x=>C0+x*S, Y=y=>C0-y*S;
+const P=(c,r,a)=>[c[0]+r*Math.cos(a*D),c[1]+r*Math.sin(a*D)];
+const ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0])/D;
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const fmt=r=>String(Math.round(r*10)/10);
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+function arcS(c,p1,p2,ex={}){let a0=ang(c,p1),a1=ang(c,p2),d=a1-a0;while(d>180)d-=360;while(d<=-180)d+=360;return Object.assign({t:'arc',c,r:dist(c,p1),a0,a1:a0+d},ex)}
+function mark(c,p,span=16,ex={}){const a=ang(c,p);return Object.assign({t:'arc',c,r:dist(c,p),a0:a-span,a1:a+span,faint:true},ex)}
+const arc=(c,r,a0,a1,ex={})=>Object.assign({t:'arc',c,r,a0,a1},ex);
+const line=(p1,p2,ex={})=>Object.assign({t:'line',p1,p2},ex);
+const pnt=(p,label,ex={})=>Object.assign({t:'point',p,label},ex);
+const open=(c,r,dir=0,ex={})=>Object.assign({t:'open',c,r,dir},ex);
+const place=(c,r,a,ex={})=>Object.assign({t:'place',c,r,a},ex);
+const fill=shapes=>({t:'fill',shapes});
+const O=[0,0];
+const COL={pink:'#f6a5b9',yellow:'#ffd76a',sky:'#93d2f2',green:'#a3e0a8',purple:'#c9b6f4',orange:'#ffb27c'};
+const BLUE='#2f6fde', RED='#e4572e';
+
+/* ---------- patterns ---------- */
+const V=k=>P(O,3,90+60*(((k%6)+6)%6));
+const AL='ABCDEF';
+const bigCircle={title:'大きな円をかく',text:'コンパスを3cmに開いて、半径3cmの円をかきます。中心をOとします。',ops:[pnt(O,'O'),open(O,3,0),arc(O,3,0,-360)]};
+function petal(k){return {segs:[arcS(V(k+1),V(k),O),arcS(V(k-1),O,V(k))]}}
+const sq={A:[-2,-2],B:[2,-2],C:[2,2],D:[-2,2]};
+const sqOf=h=>({A:[-h,-h],B:[h,-h],C:[h,h],D:[-h,h]});
+const squareOps=(labels,h=2)=>{const sq=sqOf(h);return [line(sq.A,sq.B),line(sq.B,sq.C),line(sq.C,sq.D),line(sq.D,sq.A)].concat(labels?[pnt(sq.A,'A',{lo:[-14,14]}),pnt(sq.B,'B',{lo:[14,14]}),pnt(sq.C,'C',{lo:[14,-14]}),pnt(sq.D,'D',{lo:[-14,-14]})]:[]);};
+const cloverPetal=(sx,sy)=>{const K=[2*sx,2*sy],M1=[0,2*sy],M2=[2*sx,0];return {segs:[arcS(M1,K,O),arcS(M2,O,K)]}};
+
+const PATTERNS=[
+{id:'circle',group:'きほん',name:'円をかく',secret:'<b>コンパスの開き ＝ 半径</b>。「直径6cmの円」なら、半分の3cmに開こう。',steps:[
+ {title:'中心をきめる',text:'まず、円の中心になる点を1つかきます。ここに、あとでコンパスのはりをさします。',ops:[pnt(O,'中心',{lo:[-22,20]})]},
+ {title:'コンパスを開く',text:'ものさしの上にコンパスをおき、はりを0のめもりに、しんを3のめもりに合わせます。',tip:'この開きの長さが「半径」。半径3cmの円になります。',ops:[open(O,3,0)]},
+ {title:'はりを中心にさす',text:'開きがかわらないように気をつけて、はりを中心にしっかりさします。',tip:'持つのは「あし」ではなく、上の「つまみ」。あしを持つと開きがかわってしまいます。',ops:[place(O,3,0,{labels:true})]},
+ {title:'くるっと1回転',text:'つまみを指でつまみ、すすむ方向に少しかたむけながら、くるっと1回転させます。',tip:'手首をひねるように回すと、とちゅうで止まらずにかけます。',ops:[arc(O,3,0,-360)]},
+ {title:'円のできあがり',text:'中心から円のまわりまでの長さは、どこをはかっても3cm。これが半径です。半径2つ分の6cmが直径です。',ops:[line(O,P(O,3,90),{dash:true,color:BLUE,label:'3cm'}),line(O,P(O,3,215),{dash:true,color:BLUE,label:'3cm'}),line(O,P(O,3,325),{dash:true,color:BLUE,label:'3cm'}),line(P(O,3,180),P(O,3,0),{dash:true,color:RED,w:3,label:'直径 6cm',lc:RED})]}
+]},
+{id:'copy',group:'きほん',name:'長さをうつす',secret:'コンパスは、<b>長さをそのまま運べる</b>道具。ものさしがなくても長さをくらべられます。',steps:[
+ {title:'うつしたい長さ',text:'上の直線ABの長さを、下の直線にうつしてみよう。',ops:[line([-4,2.5],[-0.5,2.5],{}),pnt([-4,2.5],'A',{lo:[-16,-12]}),pnt([-0.5,2.5],'B',{lo:[16,-12]}),line([-4.5,-1.5],[4.5,-1.5],{}),pnt([-4,-1.5],'C',{lo:[-4,20]})]},
+ {title:'ABの長さに開く',text:'はりをAに、しんをBにぴったり合わせて、コンパスを開きます。',tip:'ものさしを使わなくても、ABと同じ長さに開けます。',ops:[open([-4,2.5],3.5,0,{noRuler:true})]},
+ {title:'はりをCにうつす',text:'開きをかえないように、そっと持ち上げて、はりをCにさします。',ops:[place([-4,-1.5],3.5,25)]},
+ {title:'小さく弧をかく',text:'直線と交わるように、小さく弧（円の一部）をかきます。',ops:[arc([-4,-1.5],3.5,25,-25,{faint:true})]},
+ {title:'長さがうつせた',text:'弧と直線が交わった点をDとすると、CDの長さはABとぴったり同じです。',tip:'いくつかの線の長さをくらべるときにも使えます。',ops:[pnt([-0.5,-1.5],'D',{lo:[10,20]}),line([-4,-1.5],[-0.5,-1.5],{color:RED,w:4})]}
+]},
+{id:'eqtri',group:'三角形',name:'正三角形',secret:'3つの辺がみんな同じ長さ。<b>開きは1辺の長さのまま</b>、両はしから弧をかく。',steps:(()=>{const A=[-2.5,-2],B=[2.5,-2],C=[0,-2+5*Math.sqrt(3)/2];return [
+ {title:'1辺をひく',text:'ものさしで5cmの直線をひきます。両はしをA、Bとします。',ops:[line(A,B),pnt(A,'A',{lo:[-20,-12]}),pnt(B,'B',{lo:[20,-12]})]},
+ {title:'コンパスを5cmに開く',text:'正三角形は3つの辺がみんな5cm。だから、コンパスも5cmに開きます。',ops:[open(A,5,0)]},
+ {title:'Aから弧をかく',text:'はりをAにさして、上のほうに弧をかきます。',ops:[mark(A,C,20)]},
+ {title:'Bから弧をかく',text:'開きはそのまま。はりをBにさしかえて、もう1つ弧をかきます。',ops:[mark(B,C,20)]},
+ {title:'交わった点がC',text:'2つの弧が交わった点をCとします。Cは、AからもBからも5cmのところです。',ops:[pnt(C,'C',{lo:[0,-20]})]},
+ {title:'線でむすぶ',text:'ものさしで、AとC、BとCをむすびます。',ops:[line(A,C),line(B,C)]},
+ {title:'できあがり！',text:'3つの辺がどれも5cmの正三角形ができました。',ops:[fill([{poly:[A,B,C],color:COL.yellow}])]}
+]})()},
+{id:'isotri',group:'三角形',name:'二等辺三角形',secret:'同じ長さの2つの辺。<b>その長さに開いて</b>、両はしから弧をかく。',steps:(()=>{const A=[-3,-2],B=[3,-2],C=[0,2];return [
+ {title:'1辺をひく',text:'ものさしで6cmの直線をひきます。両はしをA、Bとします。',ops:[line(A,B),pnt(A,'A',{lo:[-20,-12]}),pnt(B,'B',{lo:[20,-12]})]},
+ {title:'コンパスを5cmに開く',text:'のこりの2つの辺を5cmにしたいので、コンパスを5cmに開きます。',ops:[open(A,5,0)]},
+ {title:'Aから弧をかく',text:'はりをAにさして、上のほうに弧をかきます。',ops:[mark(A,C,20)]},
+ {title:'Bから弧をかく',text:'開きはそのまま。はりをBにさしかえて、弧をかきます。',ops:[mark(B,C,20)]},
+ {title:'交わった点がC',text:'2つの弧が交わった点をCとします。',ops:[pnt(C,'C',{lo:[0,-20]})]},
+ {title:'線でむすぶ',text:'ものさしで、AとC、BとCをむすびます。',ops:[line(A,C),line(B,C)]},
+ {title:'できあがり！',text:'辺が6cm・5cm・5cmの二等辺三角形ができました。',tip:'開きを6cmにすると正三角形、4cmにするとどうなるかな？',ops:[fill([{poly:[A,B,C],color:COL.sky}])]}
+]})()},
+{id:'target',group:'もよう',name:'まと（同心円）',secret:'<b>中心はずっと同じ</b>。開きだけを1cmずつ大きくする。',steps:[
+ {title:'中心をきめる',text:'まん中に点を1つかきます。この点に何回もはりをさします。',ops:[pnt(O,'中心',{lo:[-22,22]})]},
+ ...[1,2,3,4].map(r=>({title:`半径${r}cmの円`,text:r===1?'コンパスを1cmに開いて、はりを中心にさし、円をかきます。':`開きを${r}cmに広げて、同じ中心にはりをさし、円をかきます。`,tip:r===2?'はりをさす場所は、いつも同じ中心。':undefined,ops:[open(O,r,0),arc(O,r,0,-360)]})),
+ {title:'色をぬろう',text:'1つおきに色をぬると、まとのもようになります。',ops:[fill([{circle:[O,4],color:COL.pink},{circle:[O,3],color:'#fff'},{circle:[O,2],color:COL.pink},{circle:[O,1],color:COL.yellow}])]}
+]},
+{id:'flower',group:'もよう',name:'6まいの花びら',secret:'<b>開きはずっと同じ（3cm）</b>。弧が円と交わった点に、つぎつぎはりをさしていく。',steps:[
+ bigCircle,
+ {title:'円のまわりに点A',text:'円のまわりのどこかに、点Aをとります。',ops:[pnt(V(0),'A')]},
+ {title:'Aを中心に弧をかく',text:'開きはそのまま3cm！ はりをAにさして、円の内がわに弧をかきます。弧は中心Oを通ります。',tip:'弧が円と交わったところ（BとF）が、次にはりをさす点です。',ops:[arcS(V(0),V(5),V(1)),pnt(V(1),'B'),pnt(V(5),'F')]},
+ {title:'Bを中心に弧をかく',text:'はりをBにさして、同じように弧をかきます。新しく交わった点がCです。',ops:[arcS(V(1),V(0),V(2)),pnt(V(2),'C')]},
+ {title:'C・D・E・F でもくりかえす',text:'C、D、E、Fと、じゅんばんにはりをさして弧をかきます。',tip:'6回目のFで、ちょうどAのところにもどってきます。',ops:[arcS(V(2),V(1),V(3)),pnt(V(3),'D'),arcS(V(3),V(2),V(4)),pnt(V(4),'E'),arcS(V(4),V(3),V(5)),arcS(V(5),V(4),V(0))]},
+ {title:'色をぬろう',text:'弧にかこまれた6まいの花びらに色をぬると、花のもようになります。',ops:[fill([0,1,2,3,4,5].map(k=>Object.assign(petal(k),{color:[COL.pink,COL.yellow,COL.sky,COL.green,COL.purple,COL.orange][k]})))]}
+]},
+{id:'hexagon',group:'もよう',name:'正六角形',secret:'<b>半径と同じ長さ</b>で円のまわりを区切ると、ちょうど<b>6つ</b>に分かれる。',steps:[
+ bigCircle,
+ {title:'円のまわりに点A',text:'円のまわりのどこかに、点Aをとります。',ops:[pnt(V(0),'A')]},
+ {title:'Aから印をつける',text:'開きはそのまま3cm。はりをAにさして、円のまわりに小さく弧をかき、印をつけます。そこがBです。',ops:[mark(V(0),V(1),14),pnt(V(1),'B')]},
+ {title:'くりかえして6つに区切る',text:'はりをB、C、D、E…とうつしながら、同じように印をつけていきます。',tip:'6回目で、ぴったりAにもどってきます。',ops:[mark(V(1),V(2),14),pnt(V(2),'C'),mark(V(2),V(3),14),pnt(V(3),'D'),mark(V(3),V(4),14),pnt(V(4),'E'),mark(V(4),V(5),14),pnt(V(5),'F'),mark(V(5),V(0),14)]},
+ {title:'ものさしでむすぶ',text:'となりどうしの点を、ものさしでじゅんにむすびます。',ops:[0,1,2,3,4,5].map(k=>line(V(k),V(k+1)))},
+ {title:'色をぬろう',text:'正六角形のできあがり！ 中心とむすぶと、6つの正三角形に分かれています。',ops:[fill([0,1,2,3,4,5].map(k=>({poly:[O,V(k),V(k+1)],color:k%2?COL.yellow:COL.orange})))]}
+]},
+{id:'spiral',group:'もよう',name:'うずまき',secret:'中心は<b>AとBの2つ</b>。かわりばんこにはりをさして、開きを1cmずつ大きくする。',steps:[
+ {title:'中心を2つきめる',text:'1cmはなれた2つの点A、Bをかきます。この2つに、かわりばんこにはりをさします。',ops:[pnt(O,'A',{color:BLUE,lo:[-12,20]}),pnt([1,0],'B',{color:RED,lo:[8,20]})]},
+ {title:'Aを中心に半円（1cm）',text:'コンパスを1cmに開いて、はりをAにさし、Bから上に半円をかきます。',ops:[arc(O,1,0,180,{color:BLUE})]},
+ {title:'Bを中心に半円（2cm）',text:'開きを2cmにして、はりをBにさし、さっきの線のはしから下に半円をかきます。',tip:'線のはしと、しんがぴったり重なるように開きを合わせよう。',ops:[arc([1,0],2,180,360,{color:RED})]},
+ {title:'A→B→A…とくりかえす',text:'はりをA、B、A…とさしかえて、開きを3cm、4cm、5cmと大きくしながら半円をつなげます。',ops:[arc(O,3,0,180,{color:BLUE}),arc([1,0],4,180,360,{color:RED}),arc(O,5,0,180,{color:BLUE})]}
+]},
+{id:'clover',group:'もよう',name:'四つ葉',grid:true,secret:'<b>辺の真ん中</b>が中心。開きは<b>1辺の半分</b>（2cm）。',steps:[
+ {title:'方眼に正方形をかく',text:'方眼のマス（1マス＝1cm）を使って、たて4マス・よこ4マスの正方形をかきます。直線は、定規をあてて方眼の線にそってひきます。',tip:'方眼があると、角が直角で4つの辺が同じ長さの正方形がかんたんにかけます。',ops:squareOps(false)},
+ {title:'辺の真ん中に印',text:'それぞれの辺の真ん中（はしから2マス目）に印をつけます。ここにはりをさします。',ops:[pnt([0,2],''),pnt([2,0],''),pnt([0,-2],''),pnt([-2,0],'')]},
+ {title:'上の辺から半円',text:'コンパスを2cmに開き、はりを上の辺の真ん中にさして、正方形の内がわに半円をかきます。',ops:[open([0,2],2,0),arc([0,2],2,0,-180)]},
+ {title:'4つの辺でくりかえす',text:'右、下、左の辺の真ん中にもはりをさして、同じように半円をかきます。',tip:'どの半円も、正方形のまん中を通ります。',ops:[arc([2,0],2,90,270),arc([0,-2],2,0,180),arc([-2,0],2,90,-90)]},
+ {title:'色をぬろう',text:'半円が重なったところが、4まいの葉っぱになります。',ops:[fill([Object.assign(cloverPetal(1,1),{color:COL.green}),Object.assign(cloverPetal(-1,1),{color:COL.green}),Object.assign(cloverPetal(-1,-1),{color:COL.green}),Object.assign(cloverPetal(1,-1),{color:COL.green})])]}
+]},
+{id:'leaf',group:'もよう',name:'葉っぱ',grid:true,secret:'<b>向かい合う角</b>が中心。開きは<b>1辺の長さ</b>（4cm）。',steps:[
+ {title:'方眼に正方形をかく',text:'方眼のマス（1マス＝1cm）を使って、1辺4マス（4cm）の正方形ABCDをかきます。直線は、定規をあてて方眼の線にそってひきます。',tip:'方眼があると、角が直角で4つの辺が同じ長さの正方形がかんたんにかけます。',ops:squareOps(true)},
+ {title:'コンパスを4cmに開く',text:'コンパスを正方形の1辺と同じ4cmに開きます。',ops:[open(sq.A,4,0)]},
+ {title:'Aを中心に弧',text:'はりをAにさして、BからDまで弧をかきます（円の4分の1）。',ops:[arc(sq.A,4,0,90)]},
+ {title:'Cを中心に弧',text:'はりを向かい側のCにさして、DからBまで弧をかきます。',ops:[arc(sq.C,4,180,270)]},
+ {title:'色をぬろう',text:'2つの弧にはさまれたところが、葉っぱの形になります。',tip:'4年生の「面積」の問題にもよく出てくる形です。',ops:[fill([{segs:[arcS(sq.A,sq.B,sq.D),arcS(sq.C,sq.D,sq.B)],color:COL.green}])]}
+]},
+{id:'mitsuwa',group:'方眼のもよう',name:'3つの円',grid:true,secret:'<b>かく前に、中心の場所と半径をマスで数えよう。</b>3つとも半径3マス（3cm）。中心は方眼の頂点にあります。',steps:(()=>{const T=[0,2],L=[-2,-1],R=[1,-2];return [
+ {title:'中心と半径をしらべよう',text:'できあがりの形（点線）を見て、それぞれの円の中心がどこか、中心からまわりまで何マスあるかを数えます。',tip:'中心はア・イ・ウの3つ。どれも中心から3マス → 半径3cm。',ops:[{t:'ghost'},pnt(T,'ア',{lo:[-16,-14]}),pnt(L,'イ',{lo:[-16,-14]}),pnt(R,'ウ',{lo:[16,14]}),{t:'count',c:T,dir:[1,0],n:3,label:'3マス＝3cm'}]},
+ {title:'コンパスを3cmに開く',text:'ものさしで、コンパスを3cmに開きます。',ops:[open(T,3,0)]},
+ {title:'アを中心に円',text:'はりをアにさして、円をかきます。',ops:[arc(T,3,0,-360)]},
+ {title:'イ・ウでもかく',text:'開きはそのまま。はりをイ、ウにさしかえて、円をかきます。',tip:'方眼の頂点に、はりをぴったりさすのがコツ。',ops:[arc(L,3,0,-360),arc(R,3,0,-360)]},
+ {title:'色をぬってみよう',text:'うすく色をぬると、円が重なったところがよくわかります。',ops:[fill([{circle:[T,3],color:COL.pink,a:.45},{circle:[L,3],color:COL.sky,a:.45},{circle:[R,3],color:COL.yellow,a:.55}])]}
+]})()},
+{id:'star4',group:'方眼のもよう',name:'円と4つの弧',grid:true,secret:'大きな円の中心と、<b>まわりの正方形の4つの角</b>が中心。半径はどれも<b>4マス（4cm）</b>。',steps:(()=>{const K=[[4,4],[-4,4],[-4,-4],[4,-4]];return [
+ {title:'中心と半径をしらべよう',text:'大きな円の中心Oから、まわりまで4マス。内がわの4つの弧は、大きな円をかこむ正方形の角（ア〜エ）が中心で、半径はやっぱり4マスです。',tip:'弧の中心は、円の外がわにあります。',ops:[{t:'ghost'},pnt(O,'O'),pnt(K[0],'ア'),pnt(K[1],'イ'),pnt(K[2],'ウ'),pnt(K[3],'エ'),{t:'count',c:O,dir:[1,0],n:4,label:'4マス'},{t:'count',c:K[0],dir:[-1,0],n:4}]},
+ {title:'大きな円をかく',text:'コンパスを4cmに開き、はりをOにさして円をかきます。',ops:[open(O,4,0),arc(O,4,0,-360)]},
+ {title:'アを中心に弧',text:'開きはそのまま。はりをアにさして、円の上のはしから右のはしまで弧をかきます。',ops:[arc(K[0],4,180,270)]},
+ {title:'イ・ウ・エでもくりかえす',text:'はりをイ、ウ、エにさしかえて、同じように弧をかきます。',ops:[arc(K[1],4,0,-90),arc(K[2],4,90,0),arc(K[3],4,180,90)]},
+ {title:'色をぬろう',text:'まん中に、4つのとんがりがある星の形ができました。',ops:[fill([{segs:[arc(K[0],4,270,180),arc(K[1],4,0,-90),arc(K[2],4,90,0),arc(K[3],4,180,90)],color:COL.yellow}].concat(K.map((k,i)=>({segs:[arc(O,4,i*90,i*90+90),arc(k,4,180+i*90,270+i*90)],color:COL.sky}))))]}
+]})()},
+{id:'arch',group:'方眼のもよう',name:'とんがりアーチ',grid:true,secret:'弧の中心は<b>正方形の下の2つの角</b>。半径は<b>1辺と同じ6マス（6cm）</b>。',steps:(()=>{const q=sqOf(3),Xp=[0,-3+6*Math.sqrt(3)/2];return [
+ {title:'中心と半径をしらべよう',text:'2つの弧は、正方形の下の角AとBが中心です。中心から何マスあるか数えると6マス → 半径6cm。',ops:[{t:'ghost'},{t:'count',c:q.A,dir:[1,0],n:6,label:'6マス＝6cm'}]},
+ {title:'方眼に正方形をかく',text:'方眼のマスを使って、1辺6マス（6cm）の正方形ABCDをかきます。直線は定規をあてて、方眼の線にそってひきます。',ops:squareOps(true,3)},
+ {title:'コンパスを6cmに開く',text:'コンパスを、正方形の1辺と同じ6cmに開きます。',ops:[open(q.A,6,0)]},
+ {title:'Aを中心に弧',text:'はりをAにさして、BからDまで弧をかきます。',ops:[arc(q.A,6,0,90)]},
+ {title:'Bを中心に弧',text:'はりをBにさしかえて、AからCまで弧をかきます。',ops:[arc(q.B,6,180,90)]},
+ {title:'色をぬろう',text:'2つの弧が重なったところが、とんがり屋根のアーチの形になります。',ops:[fill([{segs:[arcS(q.A,q.B,Xp),arcS(q.B,Xp,q.A)],color:COL.orange}])]}
+]})()}
+];
+
+/* ---------- drawing ---------- */
+function arcPts(c,r,a0,a1){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/2));let s='';for(let i=0;i<=n;i++){const p=P(c,r,a0+(a1-a0)*i/n);s+=X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)+' '}return s}
+function opDur(op){switch(op.t){
+ case 'arc':return 380+120*Math.abs(op.a1-op.a0)*D*op.r;
+ case 'line':return 350+130*dist(op.p1,op.p2);
+ case 'open':return 1400;case 'ghost':return 1000;case 'count':return 400+260*op.n;case 'place':return 750;case 'point':return 380;case 'fill':return 1000;}return 300}
+const stepDur=s=>s.ops.reduce((a,o)=>a+opDur(o),0);
+
+function drawOp(op,k,out,opt){
+ const ws=opt.ws||1;
+ switch(op.t){
+ case 'arc':{if(k<=0)return null;const a=op.a0+(op.a1-op.a0)*k;
+  out.strokes+=`<polyline points="${arcPts(op.c,op.r,op.a0,a)}" fill="none" stroke="${op.color||(op.faint?'#8d91a6':INK)}" stroke-width="${(op.w||(op.faint?1.8:2.6))*ws}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return {type:'compass',c:op.c,p:P(op.c,op.r,a),r:op.r,radius:k<1}}
+ case 'line':{if(k<=0)return null;const e=[op.p1[0]+(op.p2[0]-op.p1[0])*k,op.p1[1]+(op.p2[1]-op.p1[1])*k];
+  out.strokes+=`<line x1="${X(op.p1[0])}" y1="${Y(op.p1[1])}" x2="${X(e[0])}" y2="${Y(e[1])}" stroke="${op.color||INK}" stroke-width="${(op.w||2.5)*ws}" stroke-linecap="round"${op.dash?' stroke-dasharray="7 6"':''}/>`;
+  if(k>=1&&op.label&&opt.labels){const d=dist(op.p1,op.p2),u=[(op.p2[0]-op.p1[0])/d,(op.p2[1]-op.p1[1])/d],m=[(op.p1[0]+op.p2[0])/2-u[1]*.38,(op.p1[1]+op.p2[1])/2+u[0]*.38];
+   out.marks+=`<text x="${X(m[0])}" y="${Y(m[1])}" class="rlab" text-anchor="middle" dominant-baseline="central"${op.lc?` style="fill:${op.lc}"`:''}>${op.label}</text>`}
+  if(k<1)return {type:'ruler',p1:op.p1,p2:op.p2,p:e};return null}
+ case 'open':return {type:'open',c:op.c,r:Math.max(.02,op.r*ease(Math.min(1,k))),dir:op.dir,ruler:!op.noRuler,final:op.r};
+ case 'place':return {type:'compass',c:op.c,p:P(op.c,op.r,op.a),r:op.r,alpha:Math.min(1,k*1.4),labels:op.labels};
+ case 'point':{if(opt.points===false||k<=0)return null;const s=Math.min(1,k*1.6),col=op.color||INK,x=X(op.p[0]),y=Y(op.p[1]);
+  out.marks+=`<circle cx="${x}" cy="${y}" r="${(4.4*s).toFixed(2)}" fill="${col}"/>`;
+  if(op.label&&opt.labels){let lo=op.lo;if(!lo){const d=Math.hypot(op.p[0],op.p[1]);lo=d<.01?[-16,18]:[op.p[0]/d*19,-op.p[1]/d*19]}
+   out.marks+=`<text x="${x+lo[0]}" y="${y+lo[1]}" class="lbl" fill="${col}" opacity="${s}" text-anchor="middle" dominant-baseline="central">${op.label}</text>`}
+  return null}
+ case 'fill':{if(k<=0)return null;const o=Math.min(1,k).toFixed(2);
+  for(const sh of op.shapes){
+   if(sh.circle)out.fills+=`<circle cx="${X(sh.circle[0][0])}" cy="${Y(sh.circle[0][1])}" r="${sh.circle[1]*S}" fill="${sh.color}" opacity="${(o*(sh.a||1)).toFixed(2)}"/>`;
+   else{const pts=sh.poly?sh.poly.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '):sh.segs.map(s=>arcPts(s.c,s.r,s.a0,s.a1)).join(' ');
+    out.fills+=`<polygon points="${pts}" fill="${sh.color}" opacity="${(o*(sh.a||1)).toFixed(2)}"/>`}}
+  return null}
+ case 'ghost':{if(k<=0||!opt.pat)return null;let g='';
+  for(const st_ of opt.pat.steps)for(const o2 of st_.ops){
+   if(o2.t==='arc')g+=`<polyline points="${arcPts(o2.c,o2.r,o2.a0,o2.a1)}" fill="none"/>`;
+   if(o2.t==='line')g+=`<line x1="${X(o2.p1[0])}" y1="${Y(o2.p1[1])}" x2="${X(o2.p2[0])}" y2="${Y(o2.p2[1])}"/>`}
+  out.fills+=`<g stroke="#8d93a5" stroke-width="2" stroke-dasharray="6 5" opacity="${(Math.min(1,k)*.75).toFixed(2)}">${g}</g>`;return null}
+ case 'count':{if(k<=0)return null;const m=op.n*Math.min(1,k),e=[op.c[0]+op.dir[0]*m,op.c[1]+op.dir[1]*m];
+  out.marks+=`<line x1="${X(op.c[0])}" y1="${Y(op.c[1])}" x2="${X(e[0])}" y2="${Y(e[1])}" stroke="${BLUE}" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>`;
+  const nx=-op.dir[1],ny=op.dir[0];
+  for(let i=1;i<=Math.floor(m+1e-6);i++){const q=[op.c[0]+op.dir[0]*i,op.c[1]+op.dir[1]*i];
+   out.marks+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4" fill="${BLUE}"/><text x="${X(q[0]+nx*.38)}" y="${Y(q[1]+ny*.38)}" class="rlab" text-anchor="middle" dominant-baseline="central">${i}</text>`}
+  if(k>=1&&op.label){const q=[op.c[0]+op.dir[0]*op.n/2-nx*.45,op.c[1]+op.dir[1]*op.n/2-ny*.45];out.marks+=`<text x="${X(q[0])}" y="${Y(q[1])}" class="rlab" text-anchor="middle" dominant-baseline="central">${op.label}</text>`}
+  return null}}
+ return null}
+
+function compassSVG(N,Pp,alpha=1,labels=false){
+ const dx=Pp[0]-N[0],dy=Pp[1]-N[1],d=Math.hypot(dx,dy);const ux=d>.5?dx/d:1,uy=d>.5?dy/d:0;
+ const nx=uy,ny=-ux;const L=Math.max(150,d/2+40);const h=Math.sqrt(L*L-d*d/4);
+ const H=[(N[0]+Pp[0])/2+nx*h,(N[1]+Pp[1])/2+ny*h];
+ const pl=Math.hypot(Pp[0]-H[0],Pp[1]-H[1]),vx=(Pp[0]-H[0])/pl,vy=(Pp[1]-H[1])/pl;
+ const Q=[Pp[0]-vx*40,Pp[1]-vy*40],Q2=[Pp[0]-vx*13,Pp[1]-vy*13];
+ const nl=Math.hypot(H[0]-N[0],H[1]-N[1]),wx=(H[0]-N[0])/nl,wy=(H[1]-N[1])/nl,N2=[N[0]+wx*16,N[1]+wy*16];
+ const Hd=[H[0]+nx*32,H[1]+ny*32];
+ const ln=(a,b,st)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" ${st} stroke-linecap="round"/>`;
+ let s=`<g opacity="${alpha}" style="pointer-events:none">`;
+ s+=`<g transform="translate(7,9)" opacity=".12">${ln(N,H,'stroke="#000" stroke-width="10"')}${ln(H,Pp,'stroke="#000" stroke-width="10"')}${ln(H,Hd,'stroke="#000" stroke-width="12"')}</g>`;
+ s+=ln(N,N2,'stroke="#222" stroke-width="2.6"')+ln(N2,H,'stroke="#7b8494" stroke-width="9"')+ln(N2,H,'stroke="#c2c9d3" stroke-width="2.5"');
+ s+=ln(H,Q,'stroke="#7b8494" stroke-width="9"')+ln(H,Q,'stroke="#c2c9d3" stroke-width="2.5"');
+ s+=ln(Q,Q2,'stroke="#f2b632" stroke-width="10"')+ln(Q2,Pp,'stroke="#e0b878" stroke-width="6"')+`<circle cx="${Pp[0]}" cy="${Pp[1]}" r="2.6" fill="#333"/>`;
+ s+=ln(H,Hd,'stroke="#e4572e" stroke-width="12"');
+ s+=`<circle cx="${H[0]}" cy="${H[1]}" r="10" fill="#4b5563"/><circle cx="${H[0]}" cy="${H[1]}" r="3.6" fill="#cbd5e1"/><circle cx="${N[0]}" cy="${N[1]}" r="3.2" fill="#111"/>`;
+ if(labels){const t=(p,txt)=>`<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" class="plab" text-anchor="middle" dominant-baseline="central">${txt}</text>`;
+  s+=t([N[0]-nx*24,N[1]-ny*24],'はり')+t([Pp[0]-nx*24,Pp[1]-ny*24],'しん')+t([Hd[0]+nx*18,Hd[1]+ny*18],'つまみ')}
+ return s+'</g>'}
+function radiusSVG(N,Pp,r,big){
+ const dx=Pp[0]-N[0],dy=Pp[1]-N[1],d=Math.hypot(dx,dy)||1;const nx=dy/d,ny=-dx/d;
+ const m=[(N[0]+Pp[0])/2-nx*(big?50:18),(N[1]+Pp[1])/2-ny*(big?50:18)];
+ return `<line x1="${N[0]}" y1="${N[1]}" x2="${Pp[0].toFixed(1)}" y2="${Pp[1].toFixed(1)}" stroke="${BLUE}" stroke-width="1.6" stroke-dasharray="5 5"/>`+
+ `<text x="${m[0].toFixed(1)}" y="${m[1].toFixed(1)}" class="rlab" text-anchor="middle" dominant-baseline="central">${big?'開き ':'半径 '}${fmt(r)}cm</text>`}
+function rulerSVG(p,th,L){
+ let t='';for(let i=0;i<=L*2;i++){const xx=i*S/2,h=i%2?8:14;t+=`<line x1="${xx}" y1="1" x2="${xx}" y2="${h}" stroke="#8a6a1c" stroke-width="1.2"/>`;if(i%2===0)t+=`<text x="${xx}" y="27" class="rnum">${i/2}</text>`}
+ return `<g transform="translate(${X(p[0])},${Y(p[1])}) rotate(${-th})" style="pointer-events:none"><rect x="${-.6*S}" y="1" width="${(L+1.2)*S}" height="${.9*S}" rx="4" fill="#ffe7a3" fill-opacity=".92" stroke="#d1a93a"/>${t}</g>`}
+function penSVG(p){const x=X(p[0]),y=Y(p[1]);return `<g transform="translate(${x},${y})" style="pointer-events:none"><line x1="9" y1="-13" x2="30" y2="-46" stroke="#f2b632" stroke-width="10" stroke-linecap="round"/><polygon points="0,0 4,-17 15,-10" fill="#e0b878"/><circle r="2.4" fill="#333"/></g>`}
+function toolSVG(tl){
+ if(!tl)return '';
+ if(tl.type==='compass'){const N=[X(tl.c[0]),Y(tl.c[1])],Pp=[X(tl.p[0]),Y(tl.p[1])];return (tl.radius?radiusSVG(N,Pp,tl.r):'')+compassSVG(N,Pp,tl.alpha??1,tl.labels)}
+ if(tl.type==='open'){const p2=P(tl.c,tl.r,tl.dir);const N=[X(tl.c[0]),Y(tl.c[1])],Pp=[X(p2[0]),Y(p2[1])];
+  return (tl.ruler?rulerSVG(tl.c,tl.dir,Math.ceil(tl.final)+1):'')+radiusSVG(N,Pp,tl.r,true)+compassSVG(N,Pp,1,false)}
+ if(tl.type==='ruler'){let st=tl.p1,th=ang(tl.p1,tl.p2);const c=Math.cos(th*D),s=Math.sin(th*D);if(c<-.01||(Math.abs(c)<=.01&&s<0)){st=tl.p2;th+=180}
+  return rulerSVG(st,th,Math.ceil(dist(tl.p1,tl.p2))+1)+penSVG(tl.p)}
+ if(tl.type==='pen')return penSVG(tl.p);
+ return ''}
+const GRID=`<defs><pattern id="g5" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#eef0f6" stroke-width="1"/></pattern><pattern id="g10" width="40" height="40" patternUnits="userSpaceOnUse" x="-20" y="-20"><rect width="40" height="40" fill="url(#g5)"/><path d="M40 0H0V40" fill="none" stroke="#dde2ee" stroke-width="1"/></pattern></defs><rect x="0" y="0" width="600" height="600" fill="url(#g10)"/>`;
+
+function gridLines(col,w){let g='';for(let i=-7;i<=7;i++){const v=C0+i*S;g+=`<line x1="${v}" y1="0" x2="${v}" y2="600" stroke="${col}" stroke-width="${w}"/><line x1="0" y1="${v}" x2="600" y2="${v}" stroke="${col}" stroke-width="${w}"/>`}return `<g style="pointer-events:none">${g}</g>`}
+function scene(pat,done,playing,opt){
+ const out={fills:'',strokes:'',marks:''};let tool=null;
+ const n=playing?playing.idx:done;opt=Object.assign({pat},opt);const curIdx=playing?-2:done-1;const TR=['ghost','count'];
+ for(let i=0;i<n;i++)for(const op of pat.steps[i].ops){if(TR.includes(op.t)&&i!==curIdx)continue;const tl=drawOp(op,1,out,opt);if(!playing&&i===n-1)tool=tl??tool}
+ if(playing){let t=playing.t;for(const op of pat.steps[playing.idx].ops){const d=opDur(op);const k=t>=d?1:Math.max(0,t/d);const tl=drawOp(op,k,out,opt);tool=tl??tool;if(t<d)break;t-=d}}
+ let hint='';
+ if(opt.hint&&!playing&&done<pat.steps.length){const op=pat.steps[done].ops.find(o=>['arc','place','open'].includes(o.t));
+  if(op){const x=X(op.c[0]),y=Y(op.c[1]);hint=`<g class="hint"><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${RED}" stroke-width="3" stroke-dasharray="5 4"/><text x="${x}" y="${y-28}" class="plab" text-anchor="middle">つぎは ここに はり</text></g>`}}
+ return `<g>${out.fills}</g><g>${out.strokes}</g><g>${out.marks}</g>${hint}<g>${opt.tool===false?'':toolSVG(tool)}</g>`}
+
+/* ---------- player ---------- */
+const $=id=>document.getElementById(id);
+const board=$('board');
+const st={pat:PATTERNS[0],done:0,playing:null,auto:false,wait:0,speed:1};
+
+function buildPicker(){
+ const groups=[...new Set(PATTERNS.map(p=>p.group))];
+ $('picker').innerHTML=groups.map(g=>`<div class="group"><div class="glabel">${g}</div><div class="gcards">${PATTERNS.filter(p=>p.group===g).map(p=>`<button class="pcard" data-id="${p.id}" aria-pressed="false"><svg viewBox="70 70 460 460">${p.grid?gridLines('#cfe0f5',2):''}${scene(p,p.steps.length,null,{labels:false,tool:false,ws:2.6,points:false})}</svg><span>${p.name}</span></button>`).join('')}</div></div>`).join('');
+ $('picker').addEventListener('click',e=>{const b=e.target.closest('.pcard');if(b)selectPattern(b.dataset.id)})}
+function selectPattern(id,keepHash){
+ const p=PATTERNS.find(x=>x.id===id);if(!p)return;
+ st.pat=p;st.done=0;st.playing=null;st.auto=false;st.wait=0;
+ document.querySelectorAll('.pcard').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('pname').textContent=p.name;$('psecret').innerHTML='🔑 この もようの ひみつ：'+p.secret;
+ if(!keepHash)try{history.replaceState(null,'','#'+id)}catch(e){}
+ updatePanel();renderBoard()}
+function renderBoard(){board.innerHTML=`<rect width="600" height="600" fill="#fff"/>`+(st.pat.grid?gridLines('#d6e4f5',1.2):'')+scene(st.pat,st.done,st.playing,{labels:true,hint:true})}
+function updatePanel(){
+ const p=st.pat,n=p.steps.length,idx=st.playing?st.playing.idx:st.done-1;
+ if(idx<0){$('stepbox').innerHTML=`<div class="stepno">じゅんび</div><div class="steptitle">「次へ ▶」でスタート！</div><div class="intro">用意するもの<ul><li>コンパス</li><li>ものさし（じょうぎ）</li><li>よくけずったえんぴつ</li></ul></div>`;$('badge').textContent=`全${n}ステップ`+(p.grid?'　方眼 1マス＝1cm':'')}
+ else{const s=p.steps[idx];$('stepbox').innerHTML=`<div class="stepno">ステップ ${idx+1} / ${n}</div><div class="steptitle">${s.title}</div><p class="steptext">${s.text}</p>${s.tip?`<div class="tip">💡 ${s.tip}</div>`:''}`;$('badge').textContent=`ステップ ${idx+1} / ${n}`+(p.grid?'　方眼 1マス＝1cm':'')}
+ $('steps').innerHTML=p.steps.map((s,i)=>`<li class="${i<st.done&&i!==idx?'done':''} ${i===idx?'now':''}"><button data-i="${i}"><span class="n">${i<st.done&&i!==idx?'✓':i+1}</span>${s.title}</button></li>`).join('');
+ $('b-prev').disabled=st.done===0&&!st.playing;
+ $('b-next').disabled=st.done>=n&&!st.playing;
+ $('b-next').textContent=st.done>=n&&!st.playing?'できあがり！':'次へ ▶';
+ $('b-auto').textContent=st.auto?'⏸ とめる':(st.done>=n?'もう一度ぜんぶ見る':'ぜんぶ見る')}
+function play(i){st.playing={idx:i,t:0};updatePanel()}
+$('b-next').onclick=()=>{st.auto=false;st.wait=0;if(st.playing){st.done=st.playing.idx+1;st.playing=null}else if(st.done<st.pat.steps.length){play(st.done);return}updatePanel();renderBoard()};
+$('b-prev').onclick=()=>{st.auto=false;st.wait=0;if(st.playing){st.done=st.playing.idx;st.playing=null}else st.done=Math.max(0,st.done-1);updatePanel();renderBoard()};
+$('b-reset').onclick=()=>{st.auto=false;st.wait=0;st.playing=null;st.done=0;updatePanel();renderBoard()};
+$('b-auto').onclick=()=>{if(st.auto){st.auto=false;st.wait=0;updatePanel();return}st.auto=true;if(!st.playing){if(st.done>=st.pat.steps.length)st.done=0;play(st.done)}updatePanel()};
+$('steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.auto=false;st.wait=0;st.done=+b.dataset.i;play(st.done)};
+$('speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.speed=+b.dataset.s;$('speed').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+let last=0;
+function frame(ts){
+ const dt=last?Math.min(60,ts-last):0;last=ts;
+ if(st.playing){st.playing.t+=dt*st.speed;
+  if(st.playing.t>=stepDur(st.pat.steps[st.playing.idx])){st.done=st.playing.idx+1;st.playing=null;
+   if(st.auto){if(st.done<st.pat.steps.length)st.wait=ts+700/st.speed;else st.auto=false}updatePanel()}
+  renderBoard()}
+ else if(st.auto&&st.wait&&ts>=st.wait){st.wait=0;play(st.done)}
+ requestAnimationFrame(frame)}
+
+/* ---------- tabs & routing ---------- */
+function showView(v){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===v));
+ $('view-basics').hidden=v!=='basics';$('view-patterns').hidden=v!=='patterns'}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{showView(t.dataset.view);try{history.replaceState(null,'','#'+(t.dataset.view==='basics'?'basics':st.pat.id))}catch(e){}});
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{showView('patterns');selectPattern(b.dataset.goto);window.scrollTo({top:0,behavior:'smooth'})});
+function route(){const h=(location.hash||'').slice(1);if(PATTERNS.some(p=>p.id===h)){showView('patterns');selectPattern(h,true)}else showView('basics')}
+
+/* ---------- practice ---------- */
+const pr={stage:'center',c:null,r:0,a:0,total:0,cur:[],done:[],drag:false,lastA:0};
+const prsvg=$('prsvg');
+function cmOf(e){const pt=prsvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(prsvg.getScreenCTM().inverse());return [(q.x-C0)/S,(C0-q.y)/S]}
+const snap=(v,s)=>Math.round(v/s)*s;
+function prRender(){
+ let s=`<rect width="600" height="600" fill="#fff"/>`+gridLines('#d6e4f5',1.2);
+ if(pr.stage==='center'&&pr.hover)s+=`<circle cx="${X(pr.hover[0])}" cy="${Y(pr.hover[1])}" r="7" fill="#e4572e33" stroke="#e4572e" stroke-width="1.5"/>`;
+ for(const d of pr.done)s+=`<polyline points="${d}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(pr.cur.length>1)s+=`<polyline points="${pr.cur.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(pr.c){s+=`<circle cx="${X(pr.c[0])}" cy="${Y(pr.c[1])}" r="4.4" fill="${RED}"/>`;
+  if(pr.r>0){const p=P(pr.c,pr.r,pr.a),N=[X(pr.c[0]),Y(pr.c[1])],Pp=[X(p[0]),Y(p[1])];
+   s+=(pr.stage==='draw'?'':radiusSVG(N,Pp,pr.r,false))+compassSVG(N,Pp,1,false)}}
+ prsvg.innerHTML=s;
+ const m=$('prmsg');m.classList.toggle('ok',pr.stage==='done');
+ m.innerHTML=pr.stage==='center'?'① 方眼の<b>線と線が交わる点（頂点）</b>をタップ（クリック）して、<b>中心</b>（はりをさす所）をきめよう。'
+  :pr.stage==='radius'?`② 指（マウス）をおしたまま動かして、<b>開き</b>をきめよう。　いま <span style="color:${BLUE}">半径 ${fmt(pr.r)}cm</span>`
+  :pr.stage==='draw'?`③ 画面をドラッグして、コンパスを<b>ぐるっと1回転</b>させよう！　${Math.min(100,Math.round(Math.abs(pr.total)/3.6))}%`
+  :`🎉 できた！ <b>半径 ${fmt(pr.r)}cm</b>（直径 ${fmt(pr.r*2)}cm）の円です。中心からまわりまで、どこでも${fmt(pr.r)}cm。`}
+prsvg.addEventListener('pointerdown',e=>{
+ e.preventDefault();const q=cmOf(e);prsvg.setPointerCapture(e.pointerId);
+ if(pr.stage==='center'){pr.c=[Math.max(-7,Math.min(7,snap(q[0],1))),Math.max(-7,Math.min(7,snap(q[1],1)))];pr.hover=null;pr.r=0;pr.stage='radius';pr.drag=true}
+ else if(pr.stage==='radius'){pr.drag=true;setR(q)}
+ else if(pr.stage==='draw'){pr.drag=true;pr.lastA=ang(pr.c,q)}
+ prRender()});
+function setR(q){pr.r=Math.min(6.5,Math.max(0,snap(dist(pr.c,q),.5)));pr.a=ang(pr.c,q)}
+prsvg.addEventListener('pointermove',e=>{
+ if(pr.stage==='center'&&!pr.drag){const q=cmOf(e);pr.hover=[Math.max(-7,Math.min(7,snap(q[0],1))),Math.max(-7,Math.min(7,snap(q[1],1)))];prRender();return}
+ if(!pr.drag)return;const q=cmOf(e);
+ if(pr.stage==='radius')setR(q);
+ else if(pr.stage==='draw'){const a=ang(pr.c,q);let d=a-pr.lastA;while(d>180)d-=360;while(d<=-180)d+=360;if(Math.abs(d)>70)d=0;pr.lastA=a;
+  if(Math.abs(d)>0.01){const n=Math.ceil(Math.abs(d)/2);for(let i=1;i<=n;i++)pr.cur.push(P(pr.c,pr.r,pr.a+d*i/n));pr.a+=d;pr.total+=d;
+   if(Math.abs(pr.total)>=360){pr.done.push(arcPts(pr.c,pr.r,0,360));pr.cur=[];pr.stage='done';pr.drag=false}}}
+ prRender()});
+const up=()=>{if(!pr.drag)return;pr.drag=false;if(pr.stage==='radius'&&pr.r>=.5){pr.stage='draw';pr.total=0;pr.cur=[P(pr.c,pr.r,pr.a)]}prRender()};
+prsvg.addEventListener('pointerup',up);prsvg.addEventListener('pointerleave',()=>{if(pr.hover){pr.hover=null;prRender()}});prsvg.addEventListener('pointercancel',up);
+$('pr-same').onclick=()=>{if(!pr.c)return;if(pr.stage==='draw'&&pr.cur.length>1)pr.cur=[];pr.stage='radius';pr.r=0;pr.total=0;pr.cur=[];prRender()};
+$('pr-new').onclick=()=>{pr.cur=[];pr.stage='center';pr.c=null;pr.r=0;prRender()};
+$('pr-clear').onclick=()=>{pr.done=[];pr.cur=[];pr.stage='center';pr.c=null;pr.r=0;prRender()};
+
+/* ---------- init ---------- */
+buildPicker();selectPattern(PATTERNS[0].id,true);route();prRender();
+window.addEventListener('hashchange',route);
+requestAnimationFrame(frame);
+</script>
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる・学年の 漢字 -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.50.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.50.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.50.0" data-svgwords='{"半径":"はんけい","直径":"ちょっけい"}' data-words='{"手順": "て|じゅん", "二等辺三角形": "に|とう|へん|さん|かく|けい", "半径": "はん|けい", "直径": "ちょっ|けい", "弧": "こ", "辺": "へん", "印": "しるし", "方眼": "ほう|がん", "定規": "じょう|ぎ", "側": "がわ", "面積": "めん|せき", "頂点": "ちょう|てん"}' defer></script>
+</body>
+</html>

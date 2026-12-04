@@ -1,0 +1,374 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>通分テープ図</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 算数ノートの方眼。上に問題、中央に式とテープ図、下に「つぎへ」。前に映して1ステップずつ進める */
+:root{
+  --bg:#f5f8fb; --grid:#dfe7ef; --surface:#ffffff; --ink:#1d2935; --muted:#5d6b78; --line:#cfd9e3;
+  --a:#ec7a3c; --a-soft:#fbe2d3; --b:#2d7fc4; --b-soft:#d6e7f6; --r:#2f9a6a; --r-soft:#d5efe2;
+  --subline:#7d8b98; --hl:#f2c230;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111820; --grid:#1b2530; --surface:#18212b; --ink:#e7eef5; --muted:#9aa9b7; --line:#2c3a48;
+  --a:#f2925c; --a-soft:#4a2d1d; --b:#5aa8ea; --b-soft:#1b3550; --r:#4cc28c; --r-soft:#173b2b;
+  --subline:#8a99a8; --hl:#f2c94c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111820; --grid:#1b2530; --surface:#18212b; --ink:#e7eef5; --muted:#9aa9b7; --line:#2c3a48;
+  --a:#f2925c; --a-soft:#4a2d1d; --b:#5aa8ea; --b-soft:#1b3550; --r:#4cc28c; --r-soft:#173b2b;
+  --subline:#8a99a8; --hl:#f2c94c; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+.wrap{max-width:1040px;margin:0 auto;padding-block:16px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--display);font-weight:900;font-size:1.5rem;margin:0}
+h1 small{font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted);margin-left:10px}
+.btn{font:700 .95rem var(--body);border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+
+/* 問題エディタ */
+.setup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.editor{display:flex;align-items:center;gap:14px}
+.fin{display:flex;flex-direction:column;align-items:center}
+.fin .fline{width:100%;height:4px;border-radius:2px;background:currentColor;margin:4px 0}
+.fin.A{color:var(--a)} .fin.B{color:var(--b)}
+.sp{display:flex;align-items:center;gap:6px}
+.sp output{font:900 2rem/1 var(--display);min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.sp button{width:34px;height:34px;border-radius:50%;border:1px solid currentColor;background:transparent;font-weight:700;font-size:1.1rem;cursor:pointer;line-height:1}
+.sp button:disabled{opacity:.3;cursor:default}
+.seg{display:flex;flex-direction:column;gap:4px}
+.seg button{font:900 1.6rem/1 var(--display);width:52px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.presets .lbl{font-size:.82rem;color:var(--muted);letter-spacing:.06em}
+.chip{font:700 .95rem var(--display);border:1px solid var(--line);background:var(--bg);padding:6px 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:2px}
+.chip .fr{font-size:.85rem}
+
+/* ステップ */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.steps button{width:100%;font:700 .88rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:10px;padding:8px 6px;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center;text-align:left;line-height:1.3}
+.steps button b{font-family:var(--display);font-size:1.05rem;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;flex:none}
+.steps button.done{color:var(--ink)}
+.steps button[aria-current="step"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.steps button:disabled{opacity:.4;cursor:default}
+
+/* ステージ */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px clamp(14px,3vw,32px) 20px;display:flex;flex-direction:column;gap:18px;min-height:420px}
+.eq{font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,4.2vw,2.6rem);display:flex;flex-wrap:wrap;align-items:center;gap:.15em .3em;justify-content:center;min-height:2.6em}
+.eq .op{color:var(--muted);font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;font-variant-numeric:tabular-nums}
+.fr>span{padding:0 .18em;white-space:nowrap}
+.fr>span:first-child{border-bottom:.075em solid currentColor}
+.fr i{font-style:normal;font-size:.62em;color:var(--hl);font-weight:900}
+.mixed{display:inline-flex;align-items:center;gap:.08em}
+.ca{color:var(--a)} .cb{color:var(--b)} .cr{color:var(--r)}
+.q{color:var(--muted)}
+.ans{border:3px solid var(--r);border-radius:14px;padding:.08em .3em;display:inline-flex;align-items:center;gap:.15em}
+.mute{opacity:.45}
+
+.mult{display:flex;flex-direction:column;gap:8px;align-items:center}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.mrow .who{font-weight:700;margin-right:6px;min-width:6.5em;text-align:right}
+.mrow .n{font:700 1.15rem var(--display);min-width:2.4em;text-align:center;padding:2px 6px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mrow .n.common{border-color:var(--muted)}
+.mrow .n.lcm{background:var(--hl);color:#2a2208;border-color:var(--hl);transform:scale(1.12)}
+.mrow .dots{color:var(--muted)}
+
+.bars{display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:12px;align-items:center;transition:opacity .3s}
+.row.dim{opacity:.5}
+.row .lab{font-family:var(--display);font-weight:900;font-size:1.7rem;text-align:right;line-height:1.2}
+.row .lab small{display:block;font-size:.75rem;color:var(--muted);font-family:var(--body);font-weight:700}
+.track{display:flex;height:clamp(40px,7vw,62px);border:3px solid var(--ink);border-radius:4px;background:var(--surface);overflow:hidden}
+.row.dim .track{height:clamp(28px,4.5vw,40px)}
+.cell{flex:1 1 0;min-width:0;border-right:2px solid transparent;transition:background-color .3s ease var(--dl,0ms),border-color .6s ease}
+.cell.maj{border-right-color:var(--ink)}
+.sub .cell:not(.maj){border-right-color:var(--subline)}
+.cell:last-child{border-right-color:transparent!important}
+.go .fa{background:var(--a)} .go .fb{background:var(--b)} .go .fr2{background:var(--r)}
+.go .take{background:repeating-linear-gradient(135deg,var(--a) 0 5px,var(--a-soft) 5px 10px)}
+.scale{display:flex;justify-content:space-between;font:700 .85rem var(--display);color:var(--muted);padding-top:2px;font-variant-numeric:tabular-nums}
+.take-note{display:flex;justify-content:flex-end;font-size:.85rem;font-weight:700;color:var(--a)}
+
+.say{font-family:var(--display);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.8;margin:0;text-align:center;text-wrap:balance}
+.say .fr{font-size:.85em;margin:0 .1em}
+.say mark{background:transparent;border-bottom:4px solid var(--hl);color:inherit;padding:0 .1em}
+
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nav .btn{font-size:1.1rem;padding:12px 22px}
+.nav .next{background:var(--ink);color:var(--surface);border-color:var(--ink);font-family:var(--display);font-weight:900;font-size:1.25rem;padding:12px 34px}
+.nav .btn:disabled{opacity:.35;cursor:default}
+.nav .hint{font-size:.82rem;color:var(--muted)}
+.warn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-weight:700;color:var(--a)}
+
+@media (max-width:640px){
+  .steps button span{display:none}
+  .row{grid-template-columns:4.2rem minmax(0,1fr);gap:8px}
+  .row .lab{font-size:1.3rem}
+  .nav .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cell,.row{transition:none!important}.mrow .n.lcm{transform:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>通分テープ図<small>分数のたし算・ひき算（5年）</small></h1>
+    <button class="btn" id="fsBtn">全画面</button>
+  </header>
+
+  <section class="setup" aria-label="問題をつくる">
+    <div class="editor">
+      <div class="fin A">
+        <div class="sp"><button data-k="a" data-v="-1" aria-label="分子を1へらす">−</button><output id="oa"></output><button data-k="a" data-v="1" aria-label="分子を1ふやす">＋</button></div>
+        <div class="fline"></div>
+        <div class="sp"><button data-k="b" data-v="-1" aria-label="分母を1へらす">−</button><output id="ob"></output><button data-k="b" data-v="1" aria-label="分母を1ふやす">＋</button></div>
+      </div>
+      <div class="seg" role="group" aria-label="たし算かひき算">
+        <button id="opAdd" aria-pressed="true">＋</button>
+        <button id="opSub" aria-pressed="false">−</button>
+      </div>
+      <div class="fin B">
+        <div class="sp"><button data-k="c" data-v="-1" aria-label="分子を1へらす">−</button><output id="oc"></output><button data-k="c" data-v="1" aria-label="分子を1ふやす">＋</button></div>
+        <div class="fline"></div>
+        <div class="sp"><button data-k="d" data-v="-1" aria-label="分母を1へらす">−</button><output id="od"></output><button data-k="d" data-v="1" aria-label="分母を1ふやす">＋</button></div>
+      </div>
+    </div>
+    <div class="presets" id="presets"><span class="lbl">れい</span></div>
+    <button class="btn" id="randBtn">べつの問題</button>
+  </section>
+
+  <ol class="steps" id="steps"></ol>
+
+  <main class="stage">
+    <div class="eq" id="eq" aria-live="polite"></div>
+    <div class="mult" id="mult" hidden></div>
+    <div class="bars" id="bars"></div>
+    <p class="say" id="say"></p>
+  </main>
+
+  <nav class="nav">
+    <button class="btn" id="prevBtn">もどる</button>
+    <span class="hint">← → キーでも進めます</span>
+    <button class="btn next" id="nextBtn">つぎへ</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const gcd = (x,y) => y ? gcd(y, x%y) : x;
+  const lcm = (x,y) => x/gcd(x,y)*y;
+  const MAXD = 10;
+  let st = {a:1,b:2,c:1,d:3,op:"+",step:0};
+  try{ const s = JSON.parse(localStorage.getItem("tsubun-v1")); if(s && s.b) st = Object.assign(st, s, {step:0}); }catch(e){}
+  const persist = () => { try{ localStorage.setItem("tsubun-v1", JSON.stringify({a:st.a,b:st.b,c:st.c,d:st.d,op:st.op})); }catch(e){} };
+  let prevStep = -1;
+
+  function D(){
+    const {a,b,c,d,op} = st, L = lcm(b,d), k = L/b, m = L/d, A = a*k, C = c*m;
+    const n = op==="+" ? A+C : A-C;
+    return {a,b,c,d,op,L,k,m,A,C,n,valid: op==="+" || A>=C, opc: op==="+" ? "＋" : "−"};
+  }
+  const F = (n,d,cls="") => `<span class="fr ${cls}"><span>${n}</span><span>${d}</span></span>`;
+  const FX = (n,k,d,cls) => `<span class="fr ${cls}"><span>${n}<i>×${k}</i></span><span>${d}<i>×${k}</i></span></span>`;
+  const O = s => `<span class="op">${s}</span>`;
+  function answerHTML(n, L, cls){
+    if(n===0) return `<span class="${cls}">0</span>`;
+    const g = gcd(n,L), nn = n/g, dd = L/g;
+    const parts = [];
+    if(g>1) parts.push(F(nn,dd,cls));
+    if(nn>=dd){
+      const w = Math.floor(nn/dd), r = nn%dd;
+      parts.push(r ? `<span class="mixed ${cls}">${w}${F(r,dd)}</span>` : `<span class="${cls}">${w}</span>`);
+    }
+    return parts;
+  }
+
+  function track(L, opts){
+    const {group=0, fill=()=>"", sub=false, offset=0} = opts;
+    let h = `<div class="track${sub?" sub":""}">`;
+    const dl = Math.max(4, 700/Math.max(L,1));
+    for(let i=0;i<L;i++){
+      const maj = group && (i+1)%group===0 ? " maj" : "";
+      const f = fill(offset+i);
+      h += `<div class="cell${maj}${f?" "+f:""}" style="--dl:${Math.round((offset+i)*dl)}ms"></div>`;
+    }
+    return h + "</div>";
+  }
+  function row(label, trk, lo, hi, extra="", cls=""){
+    return `<div class="row ${cls}"><div class="lab">${label}</div><div>${trk}<div class="scale"><span>${lo}</span><span>${hi}</span></div>${extra}</div></div>`;
+  }
+
+  function render(){
+    const x = D(), s = st.step;
+    $("oa").textContent = x.a; $("ob").textContent = x.b; $("oc").textContent = x.c; $("od").textContent = x.d;
+    document.querySelectorAll(".sp button").forEach(btn=>{
+      const k = btn.dataset.k, v = +btn.dataset.v, cur = st[k];
+      const lo = (k==="a"||k==="c") ? 1 : 2, hi = k==="a" ? st.b-1 : k==="c" ? st.d-1 : MAXD;
+      btn.disabled = cur+v < lo || cur+v > hi;
+    });
+    $("opAdd").setAttribute("aria-pressed", x.op==="+"); $("opSub").setAttribute("aria-pressed", x.op==="-");
+
+    // ステップ
+    const labels = ["式とテープ図","通分", x.op==="+"?"たす":"ひく","答え"];
+    $("steps").innerHTML = labels.map((t,i)=>`<li><button data-s="${i}" ${i===s?'aria-current="step"':''} class="${i<s?"done":""}" ${(!x.valid && i>0)?"disabled":""}><b>${i+1}</b><span>${t}</span></button></li>`).join("");
+    $("steps").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.s)));
+    $("prevBtn").disabled = s===0;
+    $("nextBtn").disabled = s===3 || !x.valid;
+    $("nextBtn").textContent = s===0 ? (x.b===x.d ? "分母をくらべる" : "通分する") : s===1 ? (x.op==="+" ? "たす" : "ひく") : "答えを見る";
+    $("prevBtn").textContent = s===1 ? "通分する前にもどす" : "もどる";
+
+    const same = x.b===x.d;
+    const fa = (n,d) => F(n,d,"ca"), fb = (n,d) => F(n,d,"cb");
+    let eq = "", say = "", bars = "";
+    const base = `${fa(x.a,x.b)}${O(x.opc)}${fb(x.c,x.d)}`;
+    const rowA = (lab, sub, cls="", fill) => row(lab, track(x.L,{group:x.k, sub, fill: fill || (i=> i<x.A ? "fa":"")}), 0, 1, "", cls);
+    const rowB = (lab, sub, cls="") => row(lab, track(x.L,{group:x.m, sub, fill: i=> i<x.C ? "fb":""}), 0, 1, "", cls);
+
+    $("mult").hidden = s!==1 || !x.valid || x.b===x.d;
+
+    if(!x.valid){
+      eq = `${base}${O("=")}<span class="q">？</span>`;
+      bars = rowA(fa(x.a,x.b), false) + rowB(fb(x.c,x.d), false);
+      say = `<span class="warn">${fa(x.a,x.b)} のほうが ${fb(x.c,x.d)} より小さいので、このままでは ひけません。<button class="btn" id="swapBtn">2つを入れかえる</button></span>`;
+    } else if(s===0){
+      eq = `${base}${O("=")}<span class="q">？</span>`;
+      bars = rowA(fa(x.a,x.b), false) + rowB(fb(x.c,x.d), false);
+      say = same
+        ? `分母が同じなので、1こ分の大きさ（${F(1,x.b)}）がそろっています。`
+        : `1こ分の大きさが、${fa(1,x.b)} と ${fb(1,x.d)} でちがいます。<br>大きさのちがうものは、このままでは <mark>数えられません</mark>。`;
+    } else if(s===1){
+      const lim = x.L;
+      const mk = (d, who, cls) => {
+        let h = `<div class="mrow"><span class="who ${cls}">${d} の倍数</span>`;
+        for(let v=d; v<=lim; v+=d){ const c = v===lim ? " lcm" : (v%x.b===0 && v%x.d===0 ? " common":""); h += `<span class="n${c}">${v}</span>`; }
+        return h + `<span class="dots">…</span></div>`;
+      };
+      $("mult").innerHTML = same ? "" : mk(x.b,"A","ca") + mk(x.d,"B","cb");
+      eq = same ? `${base}` : `${base}${O("=")}${FX(x.a,x.k,x.b,"ca")}${O(x.opc)}${FX(x.c,x.m,x.d,"cb")}${O("=")}${fa(x.A,x.L)}${O(x.opc)}${fb(x.C,x.L)}`;
+      bars = rowA(fa(x.A,x.L), true) + rowB(fb(x.C,x.L), true);
+      const parts = [];
+      if(x.k>1) parts.push(`${fa(1,x.b)} を ${x.k} こに`);
+      if(x.m>1) parts.push(`${fb(1,x.d)} を ${x.m} こに`);
+      say = same
+        ? `分母がはじめから同じなので、1こ分の大きさは ${F(1,x.L)} でそろっています。通分しなくてもよいです。`
+        : `分母 ${x.b} と ${x.d} のどちらでもわりきれる、いちばん小さい数（最小公倍数）は <mark>${x.L}</mark>。<br>${parts.join("、")}分けると、どれも <mark>${F(1,x.L)}</mark> の大きさになります。<br>分母と分子に同じ数をかけても、<mark>大きさは変わりません</mark>。これが <mark>通分</mark> です。`;
+    } else if(s===2){
+      eq = `${fa(x.A,x.L)}${O(x.opc)}${fb(x.C,x.L)}${O("=")}${F(`${x.A}${x.op==="+"?"+":"−"}${x.C}`, x.L)}${O("=")}${F(x.n,x.L,"cr")}`;
+      if(x.op==="+"){
+        const U = Math.max(1, Math.ceil(x.n/x.L));
+        bars = rowA(fa(x.A,x.L), true, "dim") + rowB(fb(x.C,x.L), true, "dim");
+        for(let u=0; u<U; u++){
+          bars += row(u===0 ? `<small>あわせて</small>${F(x.n,x.L,"cr")}` : "", track(x.L,{sub:true, offset:u*x.L, fill:i=> i<x.A ? "fa" : i<x.A+x.C ? "fb" : ""}), u, u+1);
+        }
+        say = `${F(1,x.L)} が ${x.A} こと ${x.C} こ。<br>あわせて <mark>${x.A}＋${x.C}＝${x.n} こ</mark> なので ${F(x.n,x.L,"cr")} です。`;
+      } else {
+        bars = row(fa(x.A,x.L), track(x.L,{sub:true, fill:i=> i<x.A-x.C ? "fa" : i<x.A ? "take" : ""}), 0, 1, `<div class="take-note">しましま ＝ とる ${F(x.C,x.L,"cb")}</div>`)
+             + rowB(fb(x.C,x.L), true, "dim");
+        say = `${F(1,x.L)} が ${x.A} こから ${x.C} こをとります。<br>のこりは <mark>${x.A}−${x.C}＝${x.n} こ</mark> なので ${F(x.n,x.L,"cr")} です。`;
+      }
+    } else {
+      const g = gcd(x.n, x.L) || x.L, extra = answerHTML(x.n, x.L, "cr");
+      const tail = Array.isArray(extra) ? extra : [];
+      const fin = x.n===0 ? `<span class="ans cr">0</span>` : (tail.length ? `${F(x.n,x.L,"cr mute")}${tail.map((h,i)=> O("=") + (i===tail.length-1 ? `<span class="ans">${h}</span>` : h)).join("")}` : `<span class="ans">${F(x.n,x.L,"cr")}</span>`);
+      eq = `${base}${O("=")}${fin}`;
+      const U = Math.max(1, Math.ceil(x.n/x.L));
+      const grp = (g>1 && x.n>0) ? g : 0;
+      for(let u=0; u<U; u++){
+        bars += row(u===0 ? `<small>答え</small>${F(x.n,x.L,"cr")}` : "", track(x.L,{sub:true, group:grp, offset:u*x.L, fill:i=> i<x.n ? "fr2":""}), u, u+1);
+      }
+      const notes = [];
+      if(x.n===0) notes.push("同じ大きさをひいたので、答えは 0 です。");
+      else {
+        if(g>1) notes.push(`${F(1,x.L)} を ${g} こずつまとめると ${F(1,x.L/g)} になります。<mark>約分</mark> して ${F(x.n/g,x.L/g,"cr")}。`);
+        const nn = x.n/g, dd = x.L/g;
+        if(nn>=dd) notes.push(nn%dd ? `1より大きいので、帯分数にすると <mark>${Math.floor(nn/dd)} と ${F(nn%dd,dd)}</mark>。` : `ちょうど <mark>${nn/dd}</mark> になります。`);
+        if(!notes.length) notes.push(`これ以上 約分できないので、答えは ${F(x.n,x.L,"cr")} です。`);
+      }
+      say = notes.join("<br>");
+    }
+
+    $("eq").innerHTML = eq;
+    $("bars").innerHTML = bars;
+    $("say").innerHTML = say;
+    const sw = $("swapBtn"); if(sw) sw.addEventListener("click", ()=>{ [st.a,st.b,st.c,st.d] = [st.c,st.d,st.a,st.b]; st.step=0; persist(); render(); });
+
+    // アニメーション：塗り → 細かい線
+    const animateSub = s===1 && prevStep<1;
+    const tracks = [...$("bars").querySelectorAll(".track")];
+    if(animateSub) tracks.forEach(t=>t.classList.remove("sub"));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      tracks.forEach(t=>t.classList.add("go"));
+      if(animateSub) setTimeout(()=>tracks.forEach(t=>t.classList.add("sub")), 350);
+    }));
+    prevStep = s;
+  }
+
+  function go(s){
+    const x = D();
+    if(s<0 || s>3 || (!x.valid && s>0)) return;
+    st.step = s; render();
+  }
+  function setProblem(p){ Object.assign(st, p, {step:0}); prevStep=-1; persist(); render(); }
+
+  document.querySelectorAll(".sp button").forEach(btn=>btn.addEventListener("click",()=>{
+    const k = btn.dataset.k; st[k] += +btn.dataset.v;
+    if(k==="b") st.a = Math.min(st.a, st.b-1);
+    if(k==="d") st.c = Math.min(st.c, st.d-1);
+    st.step = 0; prevStep=-1; persist(); render();
+  }));
+  $("opAdd").addEventListener("click", ()=>setProblem({op:"+"}));
+  $("opSub").addEventListener("click", ()=>setProblem({op:"-"}));
+  $("prevBtn").addEventListener("click", ()=>go(st.step-1));
+  $("nextBtn").addEventListener("click", ()=>go(st.step+1));
+  document.addEventListener("keydown", e=>{
+    if(e.key==="ArrowRight"){ e.preventDefault(); go(st.step+1); }
+    if(e.key==="ArrowLeft"){ e.preventDefault(); go(st.step-1); }
+  });
+
+  const PRESETS = [
+    {a:1,b:2,c:1,d:3,op:"+"}, {a:3,b:4,c:1,d:6,op:"+"}, {a:3,b:4,c:2,d:3,op:"+"},
+    {a:2,b:3,c:1,d:4,op:"-"}, {a:5,b:6,c:3,d:8,op:"-"}, {a:1,b:6,c:1,d:3,op:"+"}
+  ];
+  PRESETS.forEach(p=>{
+    const b = document.createElement("button"); b.className = "chip";
+    b.innerHTML = `${F(p.a,p.b,"ca")}<span>${p.op==="+"?"＋":"−"}</span>${F(p.c,p.d,"cb")}`;
+    b.setAttribute("aria-label", `${p.b}分の${p.a} ${p.op==="+"?"たす":"ひく"} ${p.d}分の${p.c}`);
+    b.addEventListener("click", ()=>setProblem(p));
+    $("presets").appendChild(b);
+  });
+  $("randBtn").addEventListener("click", ()=>{
+    const r = (lo,hi) => lo + Math.floor(Math.random()*(hi-lo+1));
+    let p, tries = 0;
+    do{
+      const b = r(2,9), d = r(2,9);
+      p = {b, d, a:r(1,b-1), c:r(1,d-1), op: st.op};
+      tries++;
+    } while(tries<200 && (p.b===p.d || gcd(p.a,p.b)>1 || gcd(p.c,p.d)>1 || lcm(p.b,p.d)>36 || (p.op==="-" && p.a*p.d <= p.c*p.b)));
+    setProblem(p);
+  });
+  $("fsBtn").addEventListener("click", ()=>{
+    try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){}
+  });
+
+  render();
+})();
+</script>
+
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる・学年の 漢字 -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.50.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.50.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.50.0" data-words='{"映": "うつ", "塗": "ぬ"}' defer></script>
+</body></html>

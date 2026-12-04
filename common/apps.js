@@ -15,7 +15,7 @@
 //   appsFor({ subject: 'math', grade: 5, unit: 'math.g5.C.u13' }) // ② 単元用：その 単元に むすびつく もの だけ
 //   location.href = appUrl(app);  // アプリに「🏝 しまに もどる」が 出て、今の 画面に もどれる
 
-export const APPS_VERSION = '0.4.7';
+export const APPS_VERSION = '0.4.8';
 
 /** @type {{id:string, subject:string, grades:number[], units?:string[], kind:'practice'|'explain', icon:string, title:string, about:string, path:string}[]} */
 export const APPS = [
@@ -43,6 +43,21 @@ export const APPS = [
     id: 'mojimaru', subject: 'kokugo', grades: [1, 2], units: ['kokugo.g1.Z.w03', 'kokugo.g1.Z.w06'], kind: 'practice', icon: '🦉',
     title: 'もじまる ことばクエスト', about: 'かなづかいと カタカナで、アメリカの 50しゅうの シールを あつめよう',
     path: 'apps/mojimaru/',
+  },
+  {
+    id: 'tsubun', subject: 'math', grades: [5], units: ['math.g5.A.frac'], kind: 'explain', icon: '🍰',
+    title: '通分テープ図', about: '式を つくると テープ図が 出て、通分で 分け方が そろう ようすが 見える',
+    path: 'apps/tsubun/',
+  },
+  {
+    id: 'compass', subject: 'math', grades: [3, 4], units: ['math.g3.B.u7'], kind: 'explain', icon: '🧭',
+    title: 'コンパスの つかいかた', about: 'コンパスの つかいかたと、もようの かきかたを 1手ずつ',
+    path: 'apps/compass/',
+  },
+  {
+    id: 'rekishi', subject: 'shakai', grades: [6], kind: 'practice', icon: '🏯',
+    title: '歴史チャレンジタワー', about: '日本の 歴史の 4たくクイズで、タワーの てっぺんを めざそう',
+    path: 'apps/rekishi/',
   },
   // ほかの アプリは、apps/ に おいてから ここに 足す（units に 単元IDを 書く）
 ];

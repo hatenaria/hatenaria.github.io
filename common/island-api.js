@@ -8,7 +8,7 @@ import * as books from './books.js?v=0.50.0';
 import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.50.0';
 import { installFitText } from './fit-text.js?v=0.50.0';
 
-export const COMMON_VERSION = '0.4.7';
+export const COMMON_VERSION = '0.4.8';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
