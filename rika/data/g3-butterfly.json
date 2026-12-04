@@ -860,6 +860,71 @@
    "skill": "rika.g3.B.butterfly.u3#body",
    "kan": "chi",
    "no": "り3-395"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g3.butterfly.order",
+   "prompt": "ゆうさんは、キャベツの 葉に 小さな たまごを 見つけ、毎日 かんさつしました。たまご→よう虫→さなぎ→{成|せい}虫の じゅんに 育ちました。この 記ろくから 言える ことは どれですか。",
+   "hints": [],
+   "explain": "記ろくから、モンシロチョウは たまご→よう虫→さなぎ→{成|せい}虫と、すがたを かえながら 育つ ことが 分かります。",
+   "options": [
+    "モンシロチョウは、すがたを かえながら 育つ",
+    "モンシロチョウは、たまごから すぐに {成|せい}虫に なる",
+    "よう虫は、そのまま 大きく なって {成|せい}虫に なる",
+    "さなぎの ときに、たまごを うむ"
+   ],
+   "answer": 0,
+   "kan": "shi",
+   "id": "rika.g3.butterfly.q32",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u1#growth",
+   "shuffle": true,
+   "no": "り3-432"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g3.butterfly.larva",
+   "prompt": "よう虫を かって いる 入れ物の キャベツが、しおれて 小さく なって いました。よう虫の ふんも たくさん ありました。どう すると よいですか。",
+   "hints": [
+    "よう虫は、何を 食べて 育つかな。"
+   ],
+   "explain": "よう虫は キャベツの 葉を 食べて 育ちます。しおれた 葉は 新しい 葉に とりかえ、ふんは そうじして、入れ物を きれいに します。",
+   "options": [
+    "新しい キャベツの 葉に とりかえ、ふんを そうじする",
+    "そのまま 何も しないで、ようすを 見る",
+    "よう虫を、日の 当たる まどの 外に 出す",
+    "キャベツを とり出して、水だけを 入れる"
+   ],
+   "answer": 0,
+   "kan": "shi",
+   "id": "rika.g3.butterfly.q33",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u2#life",
+   "shuffle": true,
+   "no": "り3-433"
+  },
+  {
+   "kind": "choice",
+   "set": "u3",
+   "tag": "rika.g3.butterfly.body",
+   "prompt": "ある こん虫を かんさつすると、体が 頭・むね・はらの 3つに 分かれ、むねから あしが 6本 出て いました。この ことから 言える ことは どれですか。",
+   "hints": [],
+   "explain": "体が 頭・むね・はらの 3つに 分かれ、むねに あしが 6本 あるので、こん虫の なかまだと 言えます。",
+   "options": [
+    "この 虫は、こん虫の なかまで ある",
+    "この 虫は、クモの なかまで ある",
+    "この 虫は、あしの 数が 多すぎる",
+    "この 虫は、こん虫では ない"
+   ],
+   "answer": 0,
+   "kan": "shi",
+   "id": "rika.g3.butterfly.q34",
+   "level": "basic",
+   "skill": "rika.g3.B.butterfly.u3#body",
+   "shuffle": true,
+   "no": "り3-434"
   }
  ],
  "numbers": [
@@ -1070,6 +1135,24 @@
   {
    "no": "り3-395",
    "id": "rika.g3.butterfly.q31",
+   "world": "いきものの もり／{成|せい}虫の 体",
+   "level": "basic"
+  },
+  {
+   "no": "り3-432",
+   "id": "rika.g3.butterfly.q32",
+   "world": "いきものの もり／チョウの 育ち方",
+   "level": "basic"
+  },
+  {
+   "no": "り3-433",
+   "id": "rika.g3.butterfly.q33",
+   "world": "いきものの もり／時期ごとの くらし",
+   "level": "basic"
+  },
+  {
+   "no": "り3-434",
+   "id": "rika.g3.butterfly.q34",
    "world": "いきものの もり／{成|せい}虫の 体",
    "level": "basic"
   }

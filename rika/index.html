@@ -309,7 +309,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.20.1" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.21.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -320,7 +320,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.20.1</div>
+  <div id="ver">りか アイランド v0.21.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -341,7 +341,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.20.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.21.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -467,7 +467,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.20.1',APP_ID='rika-island';
+const APP_VERSION='0.21.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -480,6 +480,12 @@ const sx=x=>OX+x*T,sy=y=>OY+y*T;
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const key=(x,y)=>x+','+y,hash=(x,y)=>(((x*73856093)^(y*19349663))>>>0);
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* 上の すみの ボタン（いきさき・島の 名前・コイン）に 名前が かからない ように、横に ずらす */
+function avoidHud(c,s,x,y,size){c.font=`900 ${size}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;const w=c.measureText(s).width+size*0.5;
+  for(const id of ['goto','place','wallet']){const e=document.getElementById(id);if(!e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')continue;const r=e.getBoundingClientRect();
+    if(y-size>r.bottom+2||y<r.top)continue;
+    if(r.left>W/2){if(x+w/2>r.left-6)x=r.left-6-w/2;}else{if(x-w/2<r.right+6)x=r.right+6+w/2;}}
+  return x;}
 function label(c,s,x,y,size,col){c.font=`900 ${size}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';
   c.lineWidth=Math.max(3,size*0.22);c.strokeStyle='rgba(255,255,255,.95)';c.lineJoin='round';c.strokeText(s,x,y);c.fillStyle=col||'#5a3a22';c.fillText(s,x,y);}
 
@@ -689,7 +695,7 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
   const fs=Math.max(13,Math.round(T*0.3));
   for(const p of PLACES){if(!p.open)drawFog(c,p);}
   for(const p of PLACES){const cx=sx(p.x)+p.w*T/2;
-    label(c,p.name,cx,sy(p.y)+(p.open?T*0.05:T*0.35),p.open?Math.max(13,Math.round(T*0.28)):fs);
+    {const ly=sy(p.y)+(p.open?T*0.05:T*0.35),lz=p.open?Math.max(13,Math.round(T*0.28)):fs;label(c,p.name,avoidHud(c,p.name,cx,ly,lz),ly,lz);}
     if(!p.open)label(c,'じゅんびちゅう',cx,sy(p.y+p.h)-T*0.6,Math.max(11,Math.round(T*0.22)),'#7a7a8a');}
   label(c,'ききゅうはま',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
   const f=started&&!busy&&!P.moving&&facing();$('#act').classList.toggle('off',!f);
