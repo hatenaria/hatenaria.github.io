@@ -312,7 +312,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.22.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.23.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -323,7 +323,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.22.0</div>
+  <div id="ver">りか アイランド v0.23.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -344,7 +344,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.22.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.23.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -470,7 +470,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.22.0',APP_ID='rika-island';
+const APP_VERSION='0.23.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -572,7 +572,12 @@ function bfs(tx,ty){const st=key(P.x,P.y),prev={[st]:null},q=[[P.x,P.y]];
   while(q.length){const [x,y]=q.shift();if(x===tx&&y===ty)break;
     for(const [dx,dy] of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev||!walkable(nx,ny))continue;prev[k]=[x,y];q.push([nx,ny]);}}
   if(!(key(tx,ty) in prev))return null;const out=[];let c=[tx,ty];while(c&&key(...c)!==st){out.unshift(c);c=prev[key(...c)];}return out;}
-function act(p){p=p||facing();if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
+/* ききゅうはま（のりば）の 上か 前で Enter → 行き先を えらぶ（共通 Island.openBalloon、0.4.9） */
+function nearPad(){const [dx,dy]=DIRS[P.dir];const inP=(x,y)=>x>=4&&x<6&&y>=11&&y<13;return inP(P.x,P.y)||inP(P.x+dx,P.y+dy);}
+async function openBalloon(){if(busy)return;busy=true;held=null;path=[];tone([523,659],0.12);
+  try{if(Island.openBalloon)await Island.openBalloon();else toast('ホームに かえってから、ききゅうに のってね。');}catch(e){toast('いまは ききゅうに のれないよ。\nホームに かえる ボタンを つかってね。');}
+  finally{busy=false;}}
+function act(p){p=p||facing();if(!p&&nearPad()){openBalloon();return;}if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
 function enter(p){if(p.id==='annai')openAnnai();else if(AREAS[p.id])openArea(p.id);}
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
@@ -583,7 +588,8 @@ addEventListener('keydown',e=>{
   document.body.classList.add('kb');
   if($('#sTitle').classList.contains('on')){if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();start();}return;}   // タイトルは Enter・スペースで すすむ（2-8）
   const open=OVS.find(x=>$(x).classList.contains('on'));
-  if(open){if(e.key==='Escape'){e.preventDefault();
+  const typingT=e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'')||e.target&&e.target.isContentEditable;
+  if(open){if((e.key==='Escape'||(e.key==='Backspace'&&!typingT))&&!e.repeat){e.preventDefault();
       if(open==='#quiz'){if(!$('#qMain').hidden)$('#qQuit').click();else{const b=$('#rBtns .btn:last-child');if(b)b.click();}}
       else closeOv2(open);}
     else if(e.key==='Tab')trapTab(e,$(open));
@@ -619,13 +625,18 @@ const asset=n=>`assets/island/${n}.webp?v=${APP_VERSION}`;
 function openGo(){busy=true;held=null;goLast=document.activeElement;const L=$('#gList');L.innerHTML='';
   for(const p of PLACES){const b=document.createElement('button');b.type='button';b.className='gbtn';
     b.innerHTML=`<img src="${asset(p.img)}" alt=""><span>${esc(p.name)}${p.open?'':'<br><small>じゅんびちゅう</small>'}</span>`;
-    b.addEventListener('click',()=>{$('#go').classList.remove('on');busy=false;walkTo(p);$('#act').focus({preventScroll:true});});L.appendChild(b);}
-  $('#go').classList.add('on');setTimeout(()=>L.querySelector('button').focus(),40);}
-function closeGo(){$('#go').classList.remove('on');busy=false;backFocus(goLast);}
+    b.addEventListener('click',()=>{$('#go').classList.remove('on');knOff('#go');busy=false;walkTo(p);$('#act').focus({preventScroll:true});});L.appendChild(b);}
+  $('#go').classList.add('on');kn('#go',closeGo);setTimeout(()=>L.querySelector('button').focus(),40);}
+function closeGo(){$('#go').classList.remove('on');knOff('#go');busy=false;backFocus(goLast);}
 function backFocus(el){if(el&&el.focus&&document.body.contains(el)&&el.offsetParent!==null)el.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 $('#gClose').addEventListener('click',closeGo);
 $('#go').addEventListener('pointerdown',e=>{if(e.target.id==='go')closeGo();});
 $('#goto').addEventListener('click',()=>{if(!locked())openGo();});
+/* ↑↓←→ で 小窓の ボタンを えらぶ・Esc／Backspace で とじる（共通 keyNav、0.4.9） */
+const KN={};
+function kn(sel,onBack){knOff(sel);try{Island.keyNav($(sel),{onBack}).then(off=>{if($(sel).classList.contains('on'))KN[sel]=off;else off();}).catch(()=>{});}catch(e){}}
+function knOff(sel){if(KN[sel]){try{KN[sel]();}catch(e){}delete KN[sel];}}
+function hideArea(){$('#area').classList.remove('on');knOff('#area');}
 function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#area')closeArea();}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* {漢字|かな} → ふりがな（学年より 上の 漢字）。rb＝画面用、plainTx＝記録用（親字だけ） */
@@ -715,8 +726,8 @@ function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);r
 let lastFocus=null;
 function openAnnai(){busy=true;held=null;path=[];lastFocus=document.activeElement;visitedAnnai=true;$('#hint').textContent='もりや みさきの たてものに 入って みよう';
   $('#aRes').className='res';$('#aRes').textContent='';const codes=!!(Island.features&&Island.features.codes);$('#aCode').hidden=!codes;$('#annai').classList.toggle('codes',codes);
-  $('#annai').classList.add('on');tone([392,523],0.15);setTimeout(()=>(codes?$('#code'):$('#aClose')).focus(),50);}
-function closeAnnai(){$('#annai').classList.remove('on');busy=false;stepOffDoor();backFocus(lastFocus);}
+  $('#annai').classList.add('on');kn('#annai',closeAnnai);tone([392,523],0.15);setTimeout(()=>(codes?$('#code'):$('#aClose')).focus(),50);}
+function closeAnnai(){$('#annai').classList.remove('on');knOff('#annai');busy=false;stepOffDoor();backFocus(lastFocus);}
 const WHY={bad:'コードが ちがうみたい。\nもういちど よく みて はってね。',old:'この コードは 3日 すぎて\nつかえなく なったよ。',used:'この コードは もう つかわれているよ。',
   off:'いまは コードが つかえないよ。\n（せんせいの せってい）',offline:'ホームの しまから きてね。\n（ホームを とおると コードが つかえるよ）'};
 let redeeming=false;
@@ -846,9 +857,9 @@ const gradesIn=a=>[...new Set(DATA.U.filter(u=>u.area===a).map(u=>u.grade))].sor
 function pickGrade(a){if(curGrade[a])return curGrade[a];const gs=gradesIn(a),my=Island.grade||0;if(!gs.length)return my||3;
   if(gs.includes(my))return my;const low=gs.filter(g=>g<my);return low.length?low[low.length-1]:gs[0];}
 async function openArea(a){busy=true;held=null;path=[];arLast=document.activeElement;$('#hint').hidden=true;
-  await loadData();if(!ST)await loadST();await refreshClosed();curArea=a;renderArea();$('#area').classList.add('on');tone([392,523],0.15);
+  await loadData();if(!ST)await loadST();await refreshClosed();curArea=a;renderArea();$('#area').classList.add('on');kn('#area',closeArea);tone([392,523],0.15);
   setTimeout(()=>{const b=$('#arList .ubtn:not([disabled])')||$('#arClose');b.focus({preventScroll:true});},60);}
-function closeArea(){$('#area').classList.remove('on');busy=false;stepOffDoor();backFocus(arLast);}
+function closeArea(){hideArea();busy=false;stepOffDoor();backFocus(arLast);}
 function stepOffDoor(){P.dir='down';held=null;path=[];pendingAct=null;}
 function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.filter(u=>u.area===curArea&&u.grade===g).sort((x,y)=>(x.order||0)-(y.order||0));$('#area').dataset.area=curArea;
   const bg=$('#arBg');if(hasImg('amap_'+curArea)){bg.src=asset('amap_'+curArea);bg.classList.remove('none');}else bg.classList.add('none');
@@ -868,13 +879,13 @@ function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.f
       const b=document.createElement('button');b.type='button';b.className='ubtn';
       b.innerHTML=`<span class="ico">${i+1}</span><span class="nm">${rb(c.name)}${!open?'<span class="lk">🔒 まえの ☆を とると ひらくよ</span>':cl?'<span class="lk">🔒 せんせいが まだ ひらいて いないよ</span>':''}</span>`+
         `<span class="stamp ${s===2?'s2':s===1?'s1':''}" aria-label="${s===2?'★':s===1?'☆':'まだ'}">${s===2?'★':'☆'}</span>`;
-      b.disabled=!open||cl;b.addEventListener('click',()=>{$('#area').classList.remove('on');startSet({mode:'unit',unit:c});});L.appendChild(b);});
+      b.disabled=!open||cl;b.addEventListener('click',()=>{hideArea();startSet({mode:'unit',unit:c});});L.appendChild(b);});
     /* 📝 まとめテスト：単元が 開いていて、さいごの コースが 開いている とき */
     const lc=u.courses[u.courses.length-1];
     if(lc&&courseOpen(lc)&&!u.courses.some(c=>closedU.has(c.key))){const t=document.createElement('button');t.type='button';t.className='ubtn tbtn';
       const last=(ST.tests[u.id]||[]).slice(-1)[0];
       t.innerHTML=`<span class="ico">📝</span><span class="nm">まとめテスト<span class="ts">${last?`まえの テスト　📘${starsOf(last.chi[0],last.chi[1])}　💡${starsOf(last.shi[0],last.shi[1])}`:'10もん。しる・できる と かんがえる を たしかめよう'}</span></span>`;
-      t.addEventListener('click',()=>{$('#area').classList.remove('on');startSet({mode:'test',unit:u});});L.appendChild(t);}}
+      t.addEventListener('click',()=>{hideArea();startSet({mode:'test',unit:u});});L.appendChild(t);}}
   const X=$('#arExtra');X.innerHTML='';X.appendChild(noteBox(curArea,g));}
 function noteBox(a,g){const N=activeNotes().filter(n=>tagArea(n.tag)===a),D=dueTags().filter(t=>tagArea(t)===a),box=document.createElement('div');box.className='nbox';
   box.innerHTML=`<h3>🔁 きょうの ふくしゅう</h3><p class="small">${D.length?`${D.length}こ あるよ。`:'きょうの ふくしゅうは おわり！'}</p>`
@@ -882,7 +893,7 @@ function noteBox(a,g){const N=activeNotes().filter(n=>tagArea(n.tag)===a),D=dueT
       :`<p class="small">ノートは からっぽ！</p>`);
   const nb=document.createElement('button');nb.type='button';nb.className='nbtn';
   nb.textContent=D.length?`🔁 ふくしゅうする（${Math.min(D.length,6)}こ）`:'🌟 はってん もんだい（5もん）';
-  nb.addEventListener('click',()=>{$('#area').classList.remove('on');startSet(D.length?{mode:'review',area:a}:{mode:'note',n:5,area:a,grade:g,advOnly:true});});box.appendChild(nb);
+  nb.addEventListener('click',()=>{hideArea();startSet(D.length?{mode:'review',area:a}:{mode:'note',n:5,area:a,grade:g,advOnly:true});});box.appendChild(nb);
   return box;}
 $('#arClose').addEventListener('click',closeArea);
 
