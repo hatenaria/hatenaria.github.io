@@ -135,7 +135,7 @@ export function makeQuestion(tag, o) {
     const opts = [...new Set(REGIONS.map((r) => r7(r[0])))];
     const name7 = (r) => (r === '中国・四国' ? R('中国・四国地方', 'ちゅうごく・しこくちほう') : regName(R, r));
     const c = [(330 + 760) / 2, 330]; // 本州の まん中あたり
-    return { tag, ref: q.id, retry: false, id: `sh4-chiho-${q.id}`, kind: 'choice', prompt: '{赤|あか}い ところは、どの {地方|ちほう}かな？', media: md,
+    return { tag, ref: q.id, retry: false, id: `sh4-chiho-${q.id}`, kind: 'choice', prompt: '{赤|あか}く ぬった {都道府県|とどうふけん}は、どの {地方|ちほう}に あるかな？', media: md,
       options: opts.map(name7), answer: opts.indexOf(r7(q.region)), noNumbers: false,
       hints: [`{日本|にっぽん}の ${dirR(dirWord(q.cx - c[0], q.cy - c[1]))}の ほうに あるね。`, `${prefName(R, q)}だよ。`] };
   }

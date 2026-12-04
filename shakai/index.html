@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.25.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.26.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -348,7 +348,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.25.0</div>
+  <div id="ver">しゃかいの しま v0.26.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -526,7 +526,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.25.0',APP_ID='shakai-island';
+const APP_VERSION='0.26.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -608,7 +608,9 @@ function placeAt(x,y){return PLACES.find(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h
 let lastBump=0;
 function bump(p){if(performance.now()-lastBump<1200)return;lastBump=performance.now();if(!p.open)toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
 /* 目の前（または 足もと）に ある 入口 */
-function facing(){const d=MAP.doors[key(P.x,P.y)];if(d)return d;const [dx,dy]=DIRS[P.dir];return placeAt(P.x+dx,P.y+dy);}
+const BALLOON={id:'balloon',name:'ききゅうはま',open:true,door:[4.5,11]};
+async function goBalloon(){const I=typeof Island!=='undefined'?Island:null;if(!I||typeof I.openBalloon!=='function'){toast('ききゅうは、ホームと つながって いる ときに つかえるよ。');return;}busy=true;try{await I.openBalloon();}catch(e){console.error(e);}finally{busy=false;}}
+function facing(){const d=MAP.doors[key(P.x,P.y)];if(d)return d;if(P.x>=4&&P.x<=5&&P.y>=11&&P.y<=12)return BALLOON;const [dx,dy]=DIRS[P.dir];return placeAt(P.x+dx,P.y+dy);}
 function update(dt){time+=dt;
   if(P.moving){P.t+=dt*4.6;
     if(P.t>=1){const carry=P.t-1;P.x=P.tx;P.y=P.ty;P.moving=false;P.t=0;
@@ -628,17 +630,33 @@ function bfs(tx,ty){const st=key(P.x,P.y),prev={[st]:null},q=[[P.x,P.y]];
     for(const [dx,dy] of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev||!walkable(nx,ny))continue;prev[k]=[x,y];q.push([nx,ny]);}}
   if(!(key(tx,ty) in prev))return null;const out=[];let c=[tx,ty];while(c&&key(...c)!==st){out.unshift(c);c=prev[key(...c)];}return out;}
 function act(p){p=p||facing();if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
-function enter(p){if(p.id==='annai'){openAnnai();return;}if(!window.SH)return;if(p.id==='tokkun'){openModal('#apps');SH.openApps();return;}openModal('#area');SH.openPlace(p.id);}
+function enter(p){if(p.id==='annai'){openAnnai();return;}if(p.id==='balloon'){goBalloon();return;}if(!window.SH)return;if(p.id==='tokkun'){openModal('#apps');SH.openApps();return;}openModal('#area');SH.openPlace(p.id);}
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 addEventListener('keydown',e=>{document.body.classList.add('kb');
   if(document.body.classList.contains('bgr-open'))return; // 14-11：🐞 ほうこくの 画面が 開いている あいだは 何もしない
-  if(document.querySelector('.modal.on')){if(e.key==='Escape'){e.preventDefault();closeTop();}return;}
+  if(document.querySelector('.modal.on')){const tp=document.activeElement,typing=tp&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tp.tagName)||tp.isContentEditable);
+    if(e.key==='Escape'||(e.key==='Backspace'&&!typing&&!e.defaultPrevented)){e.preventDefault();closeTop();return;} /* Backspace でも とじる・もどる（共通 0.4.9。字を 入れて いる ときは 字を けす） */
+    const om=[...document.querySelectorAll('.modal.on')].pop(),ae=document.activeElement;
+    if(!e.defaultPrevented&&e.key.startsWith('Arrow')&&om.id!=='lesson'&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){e.preventDefault();spatial(e.key,om);}
+    return;}
   if(!started){return;}
   const d=KEYD[e.key];if(d){e.preventDefault();held=d;if(!P.moving&&!locked())nextMove();return;}
   if((e.key==='Enter'||e.key===' ')&&!e.repeat){if(document.activeElement&&document.activeElement.tagName==='BUTTON'&&document.activeElement.id!=='act')return;e.preventDefault();if(!P.moving)act();}});
 addEventListener('keyup',e=>{const d=KEYD[e.key];if(d&&held===d)held=null;});
+/* やじるしキーで、その 向きの いちばん ちかい ボタンへ */
+function spatial(k,box){const f=[...box.querySelectorAll('button,a[href]')].filter(x=>!x.disabled&&x.offsetParent!==null&&x.getClientRects().length);if(!f.length)return;
+  const a=document.activeElement;if(!f.includes(a)){(box.querySelector('.ubtn:not(:disabled)')||f[0]).focus();return;}
+  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e9;
+  for(const b of f){if(b===a)continue;const q=b.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;let main,side;
+    const vo=q.top<r.bottom-4&&q.bottom>r.top+4;
+    if(k==='ArrowRight'){if(!vo||(q.left<r.right-4&&dx<=4))continue;main=dx;side=Math.abs(dy);}
+    else if(k==='ArrowLeft'){if(!vo||(q.right>r.left+4&&dx>=-4))continue;main=-dx;side=Math.abs(dy);}
+    else if(k==='ArrowDown'){if(q.top<r.bottom-4&&dy<=4)continue;main=dy;side=Math.abs(dx);}
+    else{if(q.bottom>r.top+4&&dy>=-4)continue;main=-dy;side=Math.abs(dx);}
+    if(main<=0)continue;const sc=main+side*2;if(sc<bs){bs=sc;best=b;}}
+  if(best){best.focus();try{best.scrollIntoView({block:'nearest'});}catch(_){}}}
 addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
 for(const b of document.querySelectorAll('.dbtn')){const d=b.dataset.d;
   const on=e=>{e.preventDefault();held=d;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}};
@@ -731,7 +749,7 @@ function renderRev(){if(!window.SH)return;const n=SH.reviewCount();$('#aRevText'
 function renderNote(){if(!window.SH)return;const L=SH.noteList(),box=$('#aNoteList');
   box.innerHTML=L.length?'<p>ノートに のって いる ところ：</p>'+L.map(n=>`<div class="notei">📒 ${n.label}<span class="small">（${n.since}から・${n.when}）</span></div>`).join(''):'<p>ノートは からっぽ。すごい！<br>れんしゅうすると、すこし むずかしい「チャレンジ もんだい」が 出るよ。</p>';
   $('#aNoteGo').textContent=L.length?'📒 5もん れんしゅうする':'🚀 チャレンジ もんだいに ちょうせん';}
-function backOut(){busy=false;P.dir='down';
+function backOut(){busy=false;P.dir='down';pendingAct=null;path=[];
   if(MAP.doors[key(P.x,P.y)]){P.ty=P.y+1;P.tx=P.x;if(walkable(P.tx,P.ty))P.moving=true;}
   if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 function closeAnnai(){$('#annai').classList.remove('on');backOut();}
