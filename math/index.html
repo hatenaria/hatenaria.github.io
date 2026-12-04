@@ -168,6 +168,7 @@ ruby rt{font-size:.45em}
 .apcard b{display:block;font-size:19px;color:#3a2a60;margin-bottom:4px}
 .apcard span{font-size:15px;color:#5a4a7a;line-height:1.4}
 .apnone{font-size:20px;color:#5a4a7a;padding:24px;text-align:center}
+.apic{height:1.6em;width:auto;vertical-align:middle;margin-right:2px}.tbw .naru .apic{height:1.5em}
 .tbw .naru{align-self:flex-start;background:#fff7d6;border:2px solid #e0b84a;border-radius:12px;padding:4px 12px;font:inherit;font-size:16px;cursor:pointer}
 .tbw .tn{font-size:clamp(17px,3vh,22px);font-weight:bold;color:#3a2a60;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .tbw .tn small{font-size:15px;color:#7a6a9a}
@@ -462,7 +463,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.40.2</div>
+  <div id="proto">さんすう アイランド v0.40.3</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3138,16 +3139,17 @@ function openTablet(a){setAreaColor(a);const ws=worldsOf(a)||[],list=$('#tbList'
       if(x.boss)b.classList.add('boss');if(st==='locked')b.classList.add('lock');if(st==='open'&&!nowSet){b.classList.add('now');nowSet=true;}
       b.addEventListener('click',()=>{if(st==='locked'){toast(x.boss?'①から じゅんに ☆を とると ひらくよ':'まえの いしで ☆を とると ひらくよ');return;}closeTablet();
         if(x.boss)nushiTalk({stage:x});else startLesson(x.play,x);});row.appendChild(b);});
-    {const ap=appsHere({unit:w.id});if(ap.length){const nb=document.createElement('button');nb.type='button';nb.className='naru';nb.textContent='💡 なるほど こや';nb.addEventListener('click',()=>{closeTablet();openApps(w);});d.appendChild(nb);}}
+    {const ap=appsHere({unit:w.id});if(ap.length){const nb=document.createElement('button');nb.type='button';nb.className='naru';nb.innerHTML=`${APIC('naruhodo','💡')} なるほど こや`;nb.addEventListener('click',()=>{closeTablet();openApps(w);});d.appendChild(nb);}}
     if(testOpen(w)){const lt=lastTest(w),b=document.createElement('button');b.type='button';b.classList.add('boss');b.innerHTML=`📝 まとめテスト${lt?` ${testStars(lt.chi[0]+lt.shi[0],lt.chi[1]+lt.shi[1])}`:''}`;b.addEventListener('click',()=>{closeTablet();startTest(w);});row.appendChild(b);}
     d.appendChild(row);list.appendChild(d);});
   busy=true;held=null;$('#hud').classList.remove('on');$('#tablet').classList.add('on');}
 /* ===== とっくんの やかた・なるほど こや（v0.40.0。共通 apps.js） ===== */
 let APPS_MOD=null;import('../common/apps.js?v=0.4.5').then(m=>{APPS_MOD=m;}).catch(()=>{});
 {const im=new Image();im.onload=()=>{IMG.bld_tokkun=im;};im.src='../assets/apps/tokkun_math.webp';}
+const APIC=(f,e)=>`<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;   // やかた・こやの 絵（なければ 絵文字）
 const appsHere=(o={})=>{try{return APPS_MOD?APPS_MOD.appsFor(Object.assign({subject:'math',grade:GRADE},o)):[];}catch(e){return [];}};
 function openApps(w){busy=true;held=null;$('#hud').classList.remove('on');const L=w?appsHere({unit:w.id}):appsHere(),list=$('#apList');list.innerHTML='';
-  $('#apTitle').innerHTML=w?`💡 なるほど こや　<small>${kidHTML(w.raw||w.name)}</small>`:`🏯 とっくんの やかた　<small>${GRADE}ねんせい</small>`;
+  $('#apTitle').innerHTML=w?`${APIC('naruhodo','💡')} なるほど こや　<small>${kidHTML(w.raw||w.name)}</small>`:`${APIC('tokkun_math','🏯')} とっくんの やかた　<small>${GRADE}ねんせい</small>`;
   if(!APPS_MOD)list.innerHTML='<div class="apnone">よみこみちゅう… もう いちど ひらいてね</div>';
   else if(!L.length)list.innerHTML='<div class="apnone">まだ ないよ。これから ふえるよ。</div>';
   for(const a of L){const b=document.createElement('button');b.type='button';b.className='apcard';b.innerHTML=`<div class="ic">${a.icon||'📘'}</div><div><b>${a.title}</b><span>${a.about||''}</span></div>`;
@@ -4887,7 +4889,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.40.2';
+const ISLAND_VERSION='0.40.3';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
