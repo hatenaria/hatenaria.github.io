@@ -462,7 +462,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.40.0</div>
+  <div id="proto">さんすう アイランド v0.40.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1346,12 +1346,14 @@ function makeIsland(){
   for(let y=0;y<h;y++){g.push([]);for(let x=0;x<w;x++)g[y].push(y===h-1?'s':'g');}
   const road=(x0,y0,x1,y1)=>{for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++)for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)g[y][x]='r';};
   road(8,4,8,11);road(2,7,15,7);road(4,3,4,6);road(13,3,13,6);
+  // 海（画像セット05の 海岸線に あわせた 歩けない マス）
+  for(const [x,y] of [[2,0],[3,0],[4,0],[14,0],[15,0],[16,0],[17,2],[17,8],[17,9],[0,12],[1,12],[2,12],[3,12],[4,12],[5,12],[11,12],[12,12],[13,12],[14,12],[15,12],[16,12],[17,12]])g[y][x]='w';
   const objs=[
     {k:'lm',img:'lm_cave',area:'keisan',x:1,y:4,w:3,h:3},{k:'lm',img:'lm_shape_mountain',area:'katachi',x:3,y:0,w:3,h:3},
     {k:'lm',img:'lm_bridge',area:'kurabe',x:14,y:4,w:3,h:3},{k:'lm',img:'lm_forest_gate',area:'shirabe',x:12,y:0,w:3,h:3},
     {k:'lm',img:'lm_tower',area:'tower',x:8,y:0,w:2,h:4},{k:'lab',img:'bld_annai',x:10,y:8,w:3,h:3},
     {k:'pad',img:'balloon_pad',x:8,y:11,w:2,h:2,deco:true},{k:'stadium',img:'bld_stadium',x:3,y:8,w:3,h:3},{k:'tokkun',img:'bld_tokkun',x:14,y:8,w:3,h:3}];
-  for(const [x,y] of [[0,0],[17,0],[6,1],[11,1],[0,9],[17,9],[6,10],[13,11],[17,11],[1,11],[6,4],[11,5],[0,2],[17,2]])objs.push({k:'tree',img:'deco_tree',x,y,w:1,h:1});
+  for(const [x,y] of [[0,1],[6,1],[11,1],[0,9],[6,10],[13,11],[17,11],[1,11],[6,4],[11,5],[16,2]])objs.push({k:'tree',img:'deco_tree',x,y,w:1,h:1});
   const doors={'2,7':{to:'keisan'},'4,3':{to:'katachi'},'15,7':{to:'kurabe'},'13,3':{to:'shirabe'},'8,4':{to:'tower'}};
   return finalize({id:'island',name:'ききゅうはま',w,h,g,objs,npcs:[{id:'hakase',name:'はかせ',x:9,y:10,dir:'left'}],doors,stones:[]});
 }
@@ -1568,7 +1570,7 @@ const REC={attempts:[],review:{},daily:{},flu:{},errs:[]};
 
 function walkable(x,y,allowDoor){
   if(x<0||y<0||x>=map.w||y>=map.h)return false;
-  if(map.g[y][x]==='W')return false;
+  if(map.g[y][x]==='W'||map.g[y][x]==='w')return false;
   if(map.block.has(key(x,y)))return false;
   if(map.npcs.some(n=>n.x===x&&n.y===y))return false;
   const d=map.doors[key(x,y)];
@@ -1829,9 +1831,14 @@ function camera(dt,snap){if(!map||!map.cam)return;const [px,py]=playerPos(),vh=H
   tx=mw+T*3<W?(W-mw)/2:Math.min(T*0.4,Math.max(W-mw-T*3.2,tx));
   ty=mh+T*2.5<vh?TOP+(vh-mh)/2:Math.min(TOP+T*0.3,Math.max(H-mh-T*2.6,ty));
   if(snap){OX=tx;OY=ty;}else{const k=Math.min(1,dt*7);OX+=(tx-OX)*k;OY+=(ty-OY)*k;}}
+const ISL_BG=new Image();ISL_BG.src='img/s05/s05_island_bg.webp';   // 島の 地面と 海（1920×1080、マス(0,0)が (264,70)、1マス 77.33px）
 function drawGround(c){
+  const bg=map.id==='island'&&ISL_BG.complete&&ISL_BG.naturalWidth>0;
+  if(bg){const k=T/77.333;c.drawImage(ISL_BG,OX-264*k,OY-70*k,1920*k,1080*k);}
   for(let y=0;y<map.h;y++)for(let x=0;x<map.w;x++){
     const t=map.g[y][x],X=sx(x),Y=sy(y),h=hash(x,y);
+    if(bg&&t!=='r')continue;
+    if(t==='w'){c.fillStyle='#7bcdf3';c.fillRect(X,Y,T+1,T+1);continue;}
     if(t==='g'){c.fillStyle=(x+y)%2?'#bcdca4':'#b6d79d';c.fillRect(X,Y,T+1,T+1);
       if(h%5===0){c.strokeStyle='#9cc686';c.lineWidth=2;const gx=X+(h%40)/40*T*0.7+T*0.15,gy=Y+((h>>8)%40)/40*T*0.6+T*0.3;
         c.beginPath();c.moveTo(gx,gy);c.lineTo(gx-3,gy-7);c.moveTo(gx+3,gy);c.lineTo(gx+5,gy-8);c.stroke();}}
@@ -1840,7 +1847,7 @@ function drawGround(c){
     else if(t==='F'||t==='S'){floorTile(c,x,y,X,Y);if(t==='S')drawStairs(c,x,y,X,Y);}
     else if(t==='W'||t==='D'){wallTile(c,x,y,X,Y);if(t==='D')drawDoorArch(c,x,y,X,Y);}
   }
-  if(map.id==='island'){c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=4;c.strokeRect(OX-2,OY-2,map.w*T+4,map.h*T+4);}
+  if(map.id==='island'&&!bg){c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=4;c.strokeRect(OX-2,OY-2,map.w*T+4,map.h*T+4);}
 }
 /* どうくつの 地面：階ごとの 床と かべ。床に面した かべは「がけの 正面」を かく */
 function floorTile(c,x,y,X,Y){const A=AREAS[map.area],n=(map.vis!=null?map.vis+1:(map.floor||1)),tex=(map.dg&&IMG['dg_'+map.area+'_floor'])||(map.floor?IMG[TH(map.area).tex[n-1]]:(map.area==='keisan'?IMG.tex_cave:null));
@@ -1980,9 +1987,9 @@ function drawHakase(c,n){const X=sx(n.x)+T/2,by=sy(n.y+1)-T*0.05;
 }
 function render(){
   const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);camera(1/60);
-  c.fillStyle=map&&map.id==='island'?'#9fd0e8':map&&map.cam?'#0e0a1c':'#2e2a3a';c.fillRect(0,0,W,H);
+  c.fillStyle=map&&map.id==='island'?'#7acdf3':map&&map.cam?'#0e0a1c':'#2e2a3a';c.fillRect(0,0,W,H);
   if(!map)return;
-  if(map.id==='island'){c.fillStyle='#b8dff0';for(let i=0;i<14;i++){const wx=(i*173+time*12)%W,wy=(i*97)%H;c.fillRect(wx,wy,22,3);}}
+  if(map.id==='island'){c.fillStyle='#a6dcf5';for(let i=0;i<14;i++){const wx=(i*173+time*12)%W,wy=(i*97)%H;c.fillRect(wx,wy,22,3);}}
   LQ=map.floor?[]:null;drawGround(c);drawRails(c);
   if(marker){marker.t+=1/60;const a=1-marker.t/0.8;if(a<=0)marker=null;else{c.strokeStyle=`rgba(255,154,90,${a})`;c.lineWidth=4;c.beginPath();
     c.ellipse(sx(marker.x)+T/2,sy(marker.y)+T*0.7,T*0.35*(1+marker.t),T*0.15*(1+marker.t),0,0,7);c.stroke();}}
@@ -4878,7 +4885,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.40.0';
+const ISLAND_VERSION='0.40.1';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
