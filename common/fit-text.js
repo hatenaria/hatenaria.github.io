@@ -2,12 +2,14 @@
 // きまり：
 //  1. ことばの とちゅうでは 折り返さない（空白＝ことばの 切れ目で だけ 改行）。
 //  2. ボタン・見出しは、1つの ことばが 入りきらないときは 字を 小さくして 1行に おさめる（最小 60%）。
+//  2b. ルビの ついた ことば（食料 など）の 中でも 折り返さない（0.4.4。しゃかいの しま v0.22.6 から）
 //  3. ふつうの 文は、どうしても 入りきらない 長い ことばだけ 字の あいだで 折り返す（さいごの 手段）。
 // 使い方：import { installFitText } from '.../common/fit-text.js'; installFitText();
 //   個別に 小さくしたい 要素には data-fit を つける。小さくしたくない 要素には data-nofit。
 
 const CSS = `
 :where(html){word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+:where(ruby){white-space:nowrap}
 :where(button,.btn,h1,h2,h3,h4,label,[data-fit]){overflow-wrap:normal}
 @supports (text-wrap:balance){:where(button,.btn,h1,h2,h3,h4,[data-fit]){text-wrap:balance}}
 @supports (text-wrap:pretty){:where(p,li,dd,td,.body,.msg){text-wrap:pretty}}

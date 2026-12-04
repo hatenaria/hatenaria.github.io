@@ -16,7 +16,7 @@
 // cells の soon：まだ ない マスに 出す ことば（ふつう「じゅんびちゅう」。'' で 出さない。例：'せいかつかで まなぶよ'）。strands の note：行の 名前の 下の 小さい せつめい
 
 import { rich } from './quiz-kit.js';
-import { installFitText } from './fit-text.js?v=0.43.1';
+import { installFitText } from './fit-text.js?v=0.44.0';
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
 export const LEARN_MAP_VERSION = '0.3.0';
