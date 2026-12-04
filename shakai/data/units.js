@@ -8,6 +8,7 @@ import { UNIT_NAMES5J, UNIT_TAGS5J, TAGS as TAGS5J } from './q-5jou.js';
 import { UNIT_REI5, TAGS as TAGS5R } from './q-5rei.js';
 import { UNIT_NAMES4K, UNIT_TAGS4K, UNIT_REI4K, TAGS as TAGS4K } from './q-4kurashi.js';
 import { UNIT_NAMES3, UNIT_TAGS3, TAGS as TAGS3 } from './q-3machi.js';
+import { KT_UNIT, TAGS as TAGSKT } from './q-katachi.js';
 
 export const PLACES_INFO = {
   oka: { name: '地図の おか', ruby: '{地図|ちず}の おか' },
@@ -104,3 +105,5 @@ export const UNITS = [
     ],
   },
 ];
+// 🧩 むすぶ・分ける（いろいろな 答え方）：単元の さいごに 足す（前からの コースの 番号は かえない）
+for (const u of UNITS) { const t = KT_UNIT[u.id]; if (t) u.courses.push({ id: u.id + '#kt', name: TAGSKT[t].label, ruby: TAGSKT[t].ruby, tags: [t], extra: 'kt' }); }

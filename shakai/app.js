@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.26.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.27.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -18,12 +18,13 @@ import * as G5J from './data/q-5jou.js';
 import * as K4 from './data/q-4kurashi.js';
 import * as T3 from './data/q-3machi.js';
 import * as R5 from './data/q-5rei.js';
+import * as KT from './data/q-katachi.js'; // むすぶ・分ける・ぜんぶ えらぶ・あなうめ
 import { buildLocal, SAMPLE_LOCAL } from './data/local.js';
 import { kantenOf } from './data/kanten.js'; // まとめテストの 観点
 import { KAN_BY_TAG, kanQ, kanAll } from './data/q-kangae.js'; // かんがえる 問題（思考・判断・表現）
 
 const $ = (s) => document.querySelector(s);
-const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3, R5]; // 問題を つくる もの（学年が ふえたら ここに 足す）
+const GENS = [M3, JP, W5, H6, S6, G5, G5J, K4, T3, R5, KT]; // 問題を つくる もの（学年が ふえたら ここに 足す）
 const TAGS = Object.assign({}, ...GENS.map((g) => g.TAGS));
 const genOf = (tag) => GENS.find((g) => g.TAGS[tag]);
 const IMGV = '?v=0.1.1';
@@ -104,7 +105,7 @@ async function courseOpen(c) {
 }
 const starOf = (cid) => (S.course[cid] && S.course[cid].star) || 0;
 // 教科書の 例・地域の問題（extra）は 単元の ☆に 入れない
-function unitStar(u) { const cs = u.courses.filter((c) => !c.extra); return Math.min(...(cs.length ? cs : u.courses).map((c) => starOf(c.id))); }
+function unitStar(u) { const cs = u.courses.filter((c) => !c.extra || c.extra === 'kt'); return Math.min(...(cs.length ? cs : u.courses).map((c) => starOf(c.id))); }
 
 // ---------- エリアの 画面 ----------
 let curPlace = null;
@@ -163,7 +164,7 @@ export async function openPlace(place) {
       const open = await courseOpen(c), st = starOf(c.id);
       const nm = g.floor && u.courses.length === 1 ? u.ruby : c.ruby;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
@@ -257,7 +258,7 @@ async function startCourse(u, c, o = {}) {
     if (!units.length) { toast('まだ ひらいて いる かいが ないよ。'); return; }
     if (!tags.length) tags = units.flatMap((n) => H6.tagsOfUnit(n));
   }
-  const qs = makeSet(tags, PER, { form: c.form, units });
+  const qs = makeSet(tags, c.extra === 'kt' ? Math.min(PER, KT.KT_ITEMS[tags[0]].length) : PER, { form: c.form, units }); // 🧩 は 問題の 数だけ（同じ 問題を くりかえさない）
   run({ mode: 'course', unit: u, course: c, qs, units, hw: o.hw || null, title: `${u.grade}{年|ねん}　${u.ruby}　${c.ruby}` });
 }
 function run(o) {
@@ -491,10 +492,11 @@ async function result() {
   lines.push(`${n}もん{中|ちゅう} ${self}もん じぶんで できたね！`);
   if (L.mode === 'course') {
     const cid = L.course.id, C = (S.course[cid] = S.course[cid] || { star: 0 });
-    if (self >= CLEAR) {
+    const need = n >= PER ? CLEAR : n; // 🧩 の みじかい コースは ぜんぶ じぶんで できたら ☆
+    if (self >= need) {
       if (!C.star) { C.star = 1; C.day = today(); lines.push(`☆ 「${L.course.ruby}」クリア！ べつの {日|ひ}にも できたら ★に なるよ`); }
       else if (C.star === 1 && C.day !== today()) { C.star = 2; lines.push(`★ 「${L.course.ruby}」ていちゃく！`); }
-    } else if (!C.star) lines.push(`あと すこし！ ${n}もん{中|ちゅう} ${CLEAR}もん じぶんで できたら ☆だよ`);
+    } else if (!C.star) lines.push(`あと すこし！ ${n}もん{中|ちゅう} ${need}もん じぶんで できたら ☆だよ`);
     const u = L.unit;
     if (!u.local) try { await Island.progress({ id: u.id, name: u.name.replace(/ /g, ''), area: PLACES_INFO[u.place].name, star: unitStar(u) }); } catch (e) { /* なにも しない */ }
   } else lines.push(L.mode === 'review' ? '🔁 きょうの ふくしゅう おわり！' : L.adv ? '🚀 むずかしい もんだいに ちょうせん できたね' : '📒 ノートの れんしゅう おわり！');
