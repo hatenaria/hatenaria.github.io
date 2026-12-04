@@ -6,17 +6,17 @@ export const PLAY_TICKET = 'play-ticket';
 const REWARD = { first: 10, again: 2 };
 
 // ------------------------------------------------------------------ じしゃく ダッシュ（3年「じしゃくの ふしぎ」）
+// 0.48.0：名前に「てつの」「（アルミニウム）」を 書かない（名前を 読むだけで 答えが わかって しまうため。仕様書 14-18）
 export const MAGNET_ITEMS = [
-  { i: '🔩', n: 'てつの くぎ', s: true, note: 'てつで できた くぎは、じしゃくに つくよ。' },
-  { i: '📎', n: 'てつの クリップ', s: true, note: 'てつの クリップは、じしゃくに つくよ。' },
+  { i: '🔩', n: 'くぎ', s: true, note: 'くぎは てつで できて いるので、じしゃくに つくよ。' },
+  { i: '📎', n: 'クリップ', s: true, note: 'クリップは てつで できて いるので、じしゃくに つくよ。' },
   { i: '🥫', n: 'スチールかん', s: true, note: 'スチールは てつの なかま。じしゃくに つくよ。' },
-  { i: '📌', n: 'てつの がびょう（はり）', s: true, note: 'てつで できた はりの ところは、じしゃくに つくよ。' },
-  { i: '✂️', n: 'はさみの は（てつ）', s: true, note: 'てつで できた はさみの はは、じしゃくに つくよ。' },
-  { i: '➰', n: 'てつの はりがね', s: true, note: 'てつの はりがねは、じしゃくに つくよ。' },
-  { i: '🔧', n: 'てつの スパナ', s: true, note: 'てつで できた どうぐは、じしゃくに つくよ。' },
+  { i: '📌', n: 'がびょうの はり', s: true, note: 'てつで できた はりの ところは、じしゃくに つくよ。' },
+  { i: '✂️', n: 'はさみの はの ところ', s: true, note: 'はさみの はの ところは てつで できて いるので、じしゃくに つくよ。' },
+  { i: '🔧', n: 'スパナ', s: true, note: 'スパナは てつで できて いるので、じしゃくに つくよ。' },
   { i: '🥤', n: 'アルミかん', s: false, note: 'アルミニウムは きんぞくだけど、じしゃくには つかないよ。' },
-  { i: '🪙', n: '1えんだま（アルミニウム）', s: false, note: '1えんだまは アルミニウム。じしゃくには つかないよ。' },
-  { i: '🟤', n: '10えんだま（おもに どう）', s: false, note: 'どうは きんぞくだけど、じしゃくには つかないよ。' },
+  { i: '🪙', n: '1えんだま', s: false, note: '1えんだまは アルミニウム。じしゃくには つかないよ。' },
+  { i: '🟤', n: '10えんだま', s: false, note: '10えんだまは おもに どう。どうは きんぞくだけど、じしゃくには つかないよ。' },
   { i: '🧻', n: 'アルミニウムはく', s: false, note: 'きんぞくでも、アルミニウムは じしゃくに つかないよ。' },
   { i: '🟠', n: 'どうの はりがね', s: false, note: 'どうの はりがねは、じしゃくに つかないよ。' },
   { i: '🥢', n: 'きの わりばし', s: false, note: 'きは、じしゃくに つかないよ。' },
@@ -140,7 +140,7 @@ export async function openLab(ctx) {
 
   // ---------------------------------------------------------------- ひかりの ミラー めいろ
   async function mirror() {
-    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.47.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
+    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.49.0', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
     const stages = MIRRORS.map((lv) => lv[rnd(lv.length)]);
     let st = 0, moves = 0;
     const play = () => openModal((m) => {
