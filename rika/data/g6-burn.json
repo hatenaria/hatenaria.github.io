@@ -511,7 +511,7 @@
    "id": "rika.g6.burn.q20",
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
-   "kan": "chi",
+   "kan": "shi",
    "no": "り6-132"
   },
   {
@@ -607,7 +607,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り6-137"
   },
   {
@@ -628,7 +628,7 @@
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り6-138"
   },
   {
@@ -672,7 +672,7 @@
    "set": "adv",
    "skill": "rika.g6.A.burn.u3#change",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-140"
   },
   {

@@ -579,7 +579,7 @@
    "set": "adv",
    "skill": "rika.g4.B.season.u3#autumn",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り4-308"
   },
   {
@@ -600,15 +600,15 @@
    "set": "adv",
    "skill": "rika.g4.B.season.u4#winter",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り4-309"
   },
   {
    "kind": "tf",
    "tag": "rika.g4.season.plant",
-   "prompt": "ヘチマの​くきは、1日の​うちでも、気温の​高い​昼の​方が​よく​のびる。",
+   "prompt": "1週間ごとに​ヘチマの​くきの​長さを​はかると、気温が​高く​なった​夏の​ころの​方が、春の​ころより​よく​のびて​いた。この​ことから、ヘチマは​気温が​高い​時期の​方が​よく​成長すると​言える。",
    "hints": [],
-   "explain": "ふつう、気温の​高い​ときの​方が​植物は​よく​成長します。",
+   "explain": "1週間ごとの​のびと​気温を​くらべると、気温が​高い​時期ほど、くきが​よく​のびて​います。だから、気温が​高い​時期の​方が​よく​成長すると​言えます。",
    "answer": true,
    "id": "rika.g4.season.a3",
    "level": "adv",

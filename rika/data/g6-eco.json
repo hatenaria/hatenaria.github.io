@@ -157,7 +157,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-207"
   },
   {
@@ -438,12 +438,12 @@
    "tag": "rika.g6.eco.water",
    "prompt": "植物が、根から​とり入れた​水を​出して​いるのは​どこからですか。",
    "hints": [],
-   "explain": "植物は、根から​とり入れた​水を、主に​葉の​気こうから​水じょう気と​して​出して​います（蒸散）。",
+   "explain": "植物は、根から​とり入れた​水を、主に​葉の​表面の​小さな​あな（気​こう）から​水じょう気と​して​出して​います（蒸散）。",
    "options": [
-    "葉の気こう",
-    "花びら",
-    "たね",
-    "根の先"
+    "葉の​表面の、小さな​あな",
+    "花びらの、ふちの​部分",
+    "たねの、皮の​表面",
+    "根の、先の​方の​部分"
    ],
    "answer": 0,
    "id": "rika.g6.eco.q18",
@@ -473,7 +473,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-222"
   },
   {
@@ -698,7 +698,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u3#water",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-233"
   },
   {
@@ -719,7 +719,7 @@
    "set": "adv",
    "skill": "rika.g6.B.eco.u1#food",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-234"
   },
   {
@@ -746,7 +746,7 @@
    "level": "basic",
    "skill": "rika.g6.B.eco.u4#method",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-367"
   },
   {

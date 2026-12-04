@@ -431,7 +431,7 @@
    "skill": "rika.g6.B.quake.u4#prepare",
    "shuffle": true,
    "showCount": false,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-313"
   },
   {
@@ -487,7 +487,7 @@
    "id": "rika.g6.quake.q19",
    "level": "basic",
    "skill": "rika.g6.B.quake.u4#prepare",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-316"
   },
   {
@@ -682,7 +682,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g6.B.quake.u3#disaster",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-326"
   },
   {

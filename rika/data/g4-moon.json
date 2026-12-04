@@ -130,7 +130,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り4-076"
   },
   {
@@ -153,7 +153,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り4-077"
   },
   {
@@ -372,7 +372,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
    "shuffle": true,
-   "kan": "chi",
+   "kan": "shi",
    "no": "り4-089"
   },
   {
@@ -566,7 +566,7 @@
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",
    "shuffle": true,
-   "kan": "shi",
+   "kan": "chi",
    "no": "り4-098"
   },
   {
@@ -647,7 +647,7 @@
    "level": "adv",
    "set": "adv",
    "skill": "rika.g4.B.moon.u3#stars",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り4-102"
   },
   {
