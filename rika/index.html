@@ -195,6 +195,7 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home],body.
 #quiz .qk-opts.long .qk-b{text-align:left}
 [data-area=kanji] p.stem{font-size:32px}
 #quiz .sin{background-color:var(--paper)}
+#quiz,#area{zoom:var(--qz,1)}
 /* quiz-kit 0.5.0 の theme:'island'（14-7）に エリアの 色と 文字を わたす */
 #quiz{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-font:var(--ui);--qk-book:var(--ui);--qk-ink:var(--ink);--qk-line:var(--line);--qk-shadow:var(--shadow)}
 .dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
@@ -301,6 +302,8 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 .nbox li small{white-space:nowrap}
 
 </style>
+<script>/* 大きい 画面では、問題パネル・エリアの 画面を まとめて 大きく する（1920×1080 で 約1.05倍、1024×768 は 1倍） */
+(()=>{const f=()=>document.documentElement.style.setProperty('--qz',Math.max(1,Math.min(1.6,innerWidth/1820,innerHeight/1024)).toFixed(3));f();addEventListener('resize',f);})();</script>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}
 [hidden]{display:none!important}</style>
@@ -309,7 +312,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.21.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.22.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -320,7 +323,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.21.0</div>
+  <div id="ver">りか アイランド v0.22.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -341,7 +344,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.21.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.22.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -467,7 +470,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.21.0',APP_ID='rika-island';
+const APP_VERSION='0.22.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
