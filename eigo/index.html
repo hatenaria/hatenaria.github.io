@@ -315,7 +315,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* よみかきの おか */
 .qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:calc(62vw / var(--pz,1))}
 .card.elw{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;aspect-ratio:auto;width:auto;max-width:100%}
-/* メニューと 料理の 絵を 横に ならべる（v0.9.3 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
+/* メニューと 料理の 絵を 横に ならべる（v0.9.4 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
 .qpic .card.elw{flex-direction:row;height:auto;max-height:none;width:auto;max-width:100%}
 .card.elw .side{width:min(calc(18vh / var(--pz,1)),140px)}.card.elw .side img{width:100%}
 .menu{min-width:260px;font-size:20px;background:#fffaf0;border:3px solid #e3d6bb;border-radius:14px;padding:8px 14px}
@@ -431,7 +431,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.3</div>
+  <div id="ver">えいごの しま v0.9.4</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -546,7 +546,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.3',APP_ID='eigo-island';
+const APP_VERSION='0.9.4',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -899,7 +899,9 @@ function openPlace(p){if(!p)return;sTap();
   if(p.id==='hamabe')return panelHamabe();
   if(p.id==='stadium')return panelStadium();
   if(p.id==='oka')return okaOpen()?panelOka():toast('よみかきの おかは 5・6ねんせいの ばしょだよ。');
-  if(p.id==='balloon'){if(Island.connected&&Island.homeUrl){location.href=Island.homeUrl;return;}return toast('ききゅうは ホームアイランドから\nきた ときに つかえるよ');}}
+  /* ききゅうはま（共通 0.4.9）：ホームや ほかの 島へ じかに とぶ。「やめる」なら そのまま もどる */
+  if(p.id==='balloon'){if(Island.connected&&Island.openBalloon){busy=true;held=null;Island.openBalloon().catch(()=>{if(Island.homeUrl)location.href=Island.homeUrl;}).finally(()=>{busy=false;if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});});return;}
+    if(Island.connected&&Island.homeUrl){location.href=Island.homeUrl;return;}return toast('ききゅうは ホームアイランドから\nきた ときに つかえるよ');}}
 
 function panelAnnai(){const pl=reviewPlan(),nn=pl.notes.length,nd=pl.due.length;
   sheetPanel('annai','あんないじょ',nn||nd?'わすれそうな ことを いっしょに ふくしゅう しよう！':'こまった ときは ここに きてね。あそびかたも みられるよ。','smile',(main,aside)=>{
@@ -1790,16 +1792,22 @@ $('#hClose').addEventListener('click',closeHowto);
 /* =========================================================
    キーボード（やじるしで ボタンを うごく・Enterで おす・Escで もどる）
    ========================================================= */
-function moveFocus(root,key){const bs=[...root.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.offsetParent!==null&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('.gone'));
-  if(!bs.length)return;const a=document.activeElement;if(!bs.includes(a)){bs[0].focus({preventScroll:true});return;}
-  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;const v={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[key];
-  let best=null,bd=1e9;for(const b of bs){if(b===a)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy,along=dx*v[0]+dy*v[1];if(along<=4)continue;
-    const d=along+Math.abs(dx*v[1]+dy*v[0])*2;if(d<bd){bd=d;best=b;}}
-  if(best)best.focus({preventScroll:true});}
+/* ↑↓←→：見た目の その 向きに いちばん ちかい ボタンへ（共通 0.4.9 の keynav と 同じ きまり。向きの ずれは 2ばいに 数える） */
+function moveFocus(root,key){const bs=[...root.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.offsetParent!==null&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('.gone,[data-nonav]'));
+  if(!bs.length)return;const a=document.activeElement;const go=b=>{b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest'});};if(!bs.includes(a)){go(bs[0]);return;}
+  const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  let best=null,bd=1e9;for(const b of bs){if(b===a)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;let main,side;
+    if(key==='ArrowRight'){if(q.left<r.right-4&&dx<=4)continue;main=dx;side=Math.abs(dy);}
+    else if(key==='ArrowLeft'){if(q.right>r.left+4&&dx>=-4)continue;main=-dx;side=Math.abs(dy);}
+    else if(key==='ArrowDown'){if(q.top<r.bottom-4&&dy<=4)continue;main=dy;side=Math.abs(dx);}
+    else{if(q.bottom>r.top+4&&dy>=-4)continue;main=-dy;side=Math.abs(dx);}
+    if(main<=0)continue;const d=main+side*2;if(d<bd){bd=d;best=b;}}
+  if(best)go(best);}
 addEventListener('keydown',e=>{const bc=document.body.classList;if(bc.contains('bgr-open')||bc.contains('lm-open'))return; /* 🐞・学習マップが ひらいて いる あいだは 島は うごかない */
   document.body.classList.add('kb');
   const top=['#howto','#res','#play','#panel'].map(s=>$(s)).find(x=>x.classList.contains('on'));
-  if(top){if(e.key==='Escape'){e.preventDefault();
+  /* Esc と Backspace で もどる・とじる（共通 0.4.9）。島の 中に 字を 入れる らんは ない */
+  if(top){if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();if(e.repeat)return;
       if(top.id==='howto')closeHowto();else if(top.id==='res')backToMap();else if(top.id==='panel')closePanel();else $('#pQuit').click();return;}
     if(KEYD[e.key]){e.preventDefault();moveFocus(top,e.key);return;}
     if(top.id==='play'&&(e.key==='r'||e.key==='R')){const s=top.querySelector('.say');if(s)s.click();}
@@ -1827,7 +1835,7 @@ function start(){if(started)return;started=true;updGradePill();$('#sTitle').clas
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
-if(QS.has('debug'))window.__eigo={okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
+if(QS.has('debug'))window.__eigo={openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
