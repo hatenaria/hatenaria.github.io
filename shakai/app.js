@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.23.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.25.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -96,7 +96,7 @@ export async function startById(id, hw = null) {
   await startCourse(u, c, { hw });
   return !!L;
 }
-export function placeReady(place) { return place === 'annai' || (grade() >= 3 && UNITS.some((u) => u.place === place)); }
+export function placeReady(place) { return place === 'annai' || place === 'tokkun' || (grade() >= 3 && UNITS.some((u) => u.place === place)); }
 async function courseOpen(c) {
   // 地域の問題も 単元の 開け閉めに したがう（'local' の 問題は shakai.g{学年}.local。GAS 2.30.1 から 先生が 開け閉めできる）
   if (Island.mode !== 'school') return true;
@@ -183,11 +183,50 @@ export async function openPlace(place) {
       trow.appendChild(tb);
     }
     if (trow.children.length) sec.appendChild(trow);
+    // 💡 なるほど こや：この 単元に むすびつく 小さな アプリ（コースでは ない。番号・記録は かわらない）
+    for (const u of g.units) {
+      if (!appsHere({ unit: u.id }).length) continue;
+      const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'naru';
+      nb.innerHTML = `${apic('naruhodo', '💡')} なるほど こや${g.units.length > 1 ? `<small>（${wordsHtml(F(u.ruby))}）</small>` : ''}`;
+      nb.addEventListener('click', () => openApps(u));
+      sec.appendChild(nb);
+    }
     box.appendChild(sec);
   }
   $('#area').classList.add('on');
   setTimeout(() => box.querySelector('.ubtn:not(.shut)')?.focus({ preventScroll: true }), 30);
 }
+// ---------- とっくんの やかた・なるほど こや（共通 apps.js 0.4.5〜） ----------
+let APPS_MOD = null;
+const appsLoad = import('../common/apps.js?v=0.4.7').then((m) => { APPS_MOD = m; }).catch(() => {});
+function appsHere(o = {}) { try { return APPS_MOD ? APPS_MOD.appsFor({ subject: 'shakai', ...o }) : []; } catch { return []; } }
+const apic = (f, e) => `<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;
+let apFrom = null; // こやから 来た ときは もとの エリアに もどる
+/** u なし：やかた（その 学年の アプリ ぜんぶ）／u あり：こや（その 単元の アプリ だけ） */
+export async function openApps(u) {
+  await appsLoad;
+  apFrom = u ? curPlace : null;
+  const list = $('#apList'), L = u ? appsHere({ unit: u.id }) : appsHere({ grade: grade() });
+  $('#apTitle').innerHTML = u ? `${apic('naruhodo', '💡')} なるほど こや` : `${apic('tokkun_shakai', '🏯')} とっくんの やかた`;
+  $('#apNote').innerHTML = u ? `${wordsHtml(F(u.ruby))}の べんきょうに つかえる アプリだよ。` : rubyHtml(F(`${grade()}{年生|ねんせい}の れんしゅう アプリだよ。`));
+  list.innerHTML = '';
+  if (!APPS_MOD) list.innerHTML = '<div class="apnone">よみこめなかったよ。もう いちど ひらいてね。</div>';
+  else if (!L.length) list.innerHTML = '<div class="apnone">まだ ないよ。これから ふえるよ。</div>';
+  for (const a of L) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'apcard';
+    b.innerHTML = `<div class="ic">${a.icon || '📘'}</div><div><b>${a.title}</b><span>${a.about || ''}</span></div>`;
+    b.addEventListener('click', () => {
+      const back = location.origin + location.pathname + '?back=' + (apFrom || 'tokkun');
+      location.href = APPS_MOD.appUrl(a, back); // 同じ タブで ひらく（アプリの「🏝 しまに もどる」で ここへ）
+    });
+    list.appendChild(b);
+  }
+  $('#area').classList.remove('on');
+  $('#apps').classList.add('on');
+  setTimeout(() => (list.querySelector('.apcard') || $('#apClose')).focus({ preventScroll: true }), 30);
+}
+$('#apClose').addEventListener('click', () => { $('#apps').classList.remove('on'); if (apFrom) openPlace(apFrom); else window.SHMAP?.resume(); apFrom = null; });
+
 export function closePlace() { $('#area').classList.remove('on'); window.SHMAP?.resume(); }
 
 // ---------- 出題 ----------
@@ -245,6 +284,20 @@ function say(kind, lead, html, next) {
   $('#lNext').hidden = !next;
   if (kind === 'hint') { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); }
 }
+/** 地図を タップする 問題：あいて いる 高さに あわせて 地図を 大きく する（大きな 画面でも Chromebook でも 見やすく） */
+function fitTap(n) {
+  const w = $('#lQ .qk-tap'), sc = $('#lScroll'); if (!w || !sc) return;
+  const svg = w.querySelector('svg'), im = w.querySelector('img');
+  let ar = 0;
+  if (svg) { const vb = svg.viewBox && svg.viewBox.baseVal; ar = vb && vb.width ? vb.width / vb.height : 0; }
+  else if (im && im.naturalWidth) ar = im.naturalWidth / im.naturalHeight;
+  if (!ar) { if (n < 40) setTimeout(() => fitTap(n + 1), 50); return; }
+  const qk = $('#lQ .qk'), other = (qk ? qk.offsetHeight : 0) - w.offsetHeight + 24; // 地図 いがいの 高さ（問題文 など）
+  const avail = sc.clientHeight - other - 30;           // 答えた あとは フクロウの 帯で すこし かくれても よい（下へ スクロールできる）
+  const px = Math.round(Math.max(360, Math.min(1000, avail * ar)));
+  w.style.setProperty('--qk-w', px + 'px');
+}
+addEventListener('resize', () => { if ($('#lesson')?.classList.contains('on')) fitTap(0); });
 function hideTalk() { $('#lTalk').hidden = true; $('#lNext').hidden = true; }
 function show() {
   const q = L.qs[L.i];
@@ -264,6 +317,7 @@ function show() {
   else if (op && pq.options && pq.options.some((o) => plainLen(o) > 12)) op.classList.add('long');
   setTimeout(() => { if (q.media && q.media.img) { const im = $('#lQ .qk-media img'); if (im) im.classList.add('kigo'); } }, 0);
   $('#lScroll').scrollTop = 0;
+  if (q.kind === 'tap') fitTap(0);
 }
 const exH = (q) => (q.expl ? rubyHtml(F(q.expl)) : '');
 function onAnswer(r) {

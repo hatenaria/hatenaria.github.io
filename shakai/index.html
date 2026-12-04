@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.23.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.25.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -77,7 +77,7 @@ body.kb button:focus-visible,body.kb button:focus{outline:5px solid #2f6fd6;outl
   #act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}#hint{font-size:17px;top:calc(116px + env(safe-area-inset-top))}
 }
 </style>
-<script id="skipTitle">try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
+<script id="skipTitle">try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start')||q.get('back'))document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}
 /* =========================================================
    しゃかいの しま v0.2.0：ハテナリアの 見た目（あつ森風）。こくごの しま 0.2.0 の「デザイン指針」に そろえる
@@ -200,7 +200,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 .dots i.c{width:20px;height:20px;background:#fff;box-shadow:0 0 0 4px var(--ac)}
 .dots i.m{background:#f3b6a8}
 .dots i.redo{border-radius:5px}
-#lesson .qk{max-width:1100px;margin:0 auto;font-family:var(--ui);color:var(--ink)}
+#lesson .qk{max-width:max(1100px,82%);margin:0 auto;font-family:var(--ui);color:var(--ink)}
 #lesson .qk.hasruby{padding-top:0}
 #lesson .qk-prompt{font-size:24px;font-weight:900;line-height:1.7;margin:2px 0 14px}
 #lesson .qk-media{margin:0 0 12px}
@@ -310,6 +310,24 @@ body.lm-open [data-island=home]{display:none!important}
 ruby{white-space:nowrap}
 /* 小さい 画面の「しらべる」ボタン：わくに 入る 大きさに（点検で はみ出し 90>80） */
 @media (max-width:700px),(max-height:520px){#act{font-size:18px;padding:0}}
+
+/* とっくんの やかた・なるほど こや（共通 apps.js） */
+#apps .sin{display:flex;flex-direction:column}
+.apnote{margin:6px 16px 0;font-size:17px;color:var(--ink)}
+.apbody{display:block;overflow:auto;padding:12px 16px 18px}
+#apList{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.apcard{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:none;border-radius:22px;box-shadow:0 5px 0 var(--shadow);padding:14px;font:inherit;cursor:pointer;min-width:0;color:var(--ink)}
+.apcard:hover{box-shadow:0 5px 0 var(--ac)}
+.apcard .ic{font-size:40px;line-height:1}
+.apcard b{display:block;font-size:20px;margin-bottom:4px}
+.apcard span{display:block;font-size:16px;line-height:1.45;font-weight:700;opacity:.85}
+.apnone{font-size:19px;font-weight:700;padding:18px;color:var(--ink)}
+.apic{height:1.5em;width:auto;vertical-align:middle;margin-right:4px}
+.naru{margin-top:10px;background:#fff7d6;border:2px solid #e0b84a;border-radius:16px;padding:6px 14px;font:inherit;font-size:17px;font-weight:900;color:var(--ink);cursor:pointer}
+.naru:hover{background:#fff0b8}
+
+/* 大きな 画面では パネルの 幅も 字も 大きく（仕様書 14-18 B。--uiz は 画面の 大きさから。1024×768 などは 1 の まま） */
+.modal.sheet .sin{zoom:var(--uiz,1);max-width:max(1180px,calc(90vw / var(--uiz,1)))}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -330,7 +348,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.23.1</div>
+  <div id="ver">しゃかいの しま v0.25.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -384,6 +402,14 @@ ruby{white-space:nowrap}
       <div class="aside"><div class="bubble" id="areaSay"></div><img class="nushi" src="assets/island/guide_normal.webp?v=0.1.1" alt=""><div id="areaExtra"></div></div>
       <div class="amain paper" id="areaBody"></div>
     </div>
+  </div>
+</div>
+
+<div id="apps" class="modal sheet" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+  <div class="sin paper">
+    <div class="sbar"><span class="ntag big" id="apTitle">とっくんの やかた</span><span class="sp"></span><button class="xbtn" id="apClose" type="button">✕ とじる</button></div>
+    <p class="apnote" id="apNote"></p>
+    <div class="sbody apbody"><div id="apList"></div></div>
   </div>
 </div>
 
@@ -500,12 +526,12 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.23.1',APP_ID='shakai-island';
+const APP_VERSION='0.25.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
 const TOP=66;
-function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fit();}
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fit();document.documentElement.style.setProperty('--uiz',Math.max(1,Math.min(1.7,W/1800,H/1000)).toFixed(3));}
 function fit(){T=Math.max(28,Math.floor(Math.min(W/(MAP.w+1.6),(H-TOP-6)/(MAP.h+1.3))));OX=Math.floor((W-MAP.w*T)/2);OY=TOP+Math.floor((H-TOP-(MAP.h+1.3)*T)/2+0.9*T);}
 const sx=x=>OX+x*T,sy=y=>OY+y*T;
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -529,16 +555,17 @@ const PLACES=[
   {id:'nohara', name:'国と町の 野原',        img:'lm_nohara',  x:14,y:1,w:3,h:3,door:[15,4],icon:'🌾',col:'#d8c56a'},
   {id:'stadium',name:'とどうふけん スタジアム',img:'lm_stadium',x:1, y:7,w:3,h:3,door:[2,10],icon:'🏟️',col:'#8fb8e0'},
   {id:'minato', name:'くらしの 港',          img:'lm_minato',  x:14,y:7,w:3,h:3,door:[15,10],icon:'⚓',col:'#7fb7c9'},
+  {id:'tokkun', name:'とっくんの やかた',     img:'bld_tokkun', x:11,y:1,w:3,h:3,door:[12,4],open:true,icon:'🏯',col:'#e8c070'}, // 小さな アプリ（共通 apps.js）。絵は ../assets/apps/tokkun_shakai.webp
 ];
 const MAP=(()=>{const w=18,h=13,g=[];
   for(let y=0;y<h;y++){g.push([]);for(let x=0;x<w;x++)g[y].push(y===h-1?'s':'g');}
   const road=(x0,y0,x1,y1)=>{for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++)for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)g[y][x]='r';};
-  road(2,5,15,5);road(2,4,2,5);road(8,3,8,5);road(15,4,15,5);road(11,5,11,11);road(2,11,15,11);road(2,10,2,11);road(15,10,15,11);road(5,5,5,11);
+  road(2,5,15,5);road(2,4,2,5);road(8,3,8,5);road(15,4,15,5);road(11,5,11,11);road(2,11,15,11);road(2,10,2,11);road(15,10,15,11);road(5,5,5,11);road(12,4,12,5);
   /* 海（島の 輪郭。island_bg の 絵と そろえる：入り江・みさき・かどを 海に） */
   for(const [x,y] of [[0,0],[1,0],[2,0],[13,0],[14,0],[15,0],[16,0],[17,0],[0,4],[0,5],[1,5],[0,6],[1,6],[17,7],[17,8],[17,9],[16,10],[17,10],[0,11],[16,11],[17,11],[0,12],[1,12],[2,12],[7,12],[8,12],[9,12],[10,12],[11,12],[12,12],[13,12],[14,12],[15,12],[16,12],[17,12]])g[y][x]='w';
   const objs=PLACES.map(p=>({k:'place',...p}));
   objs.push({k:'pad',img:'balloon_pad',x:4,y:11,w:2,h:2,deco:true,flat:true});
-  for(const [x,y] of [[5,0],[11,0],[12,1],[0,9],[6,2],[12,3],[17,5],[13,8],[6,7],[10,7],[17,2],[1,11]])objs.push({k:'tree',img:'deco_tree',x,y,w:1,h:1});
+  for(const [x,y] of [[5,0],[0,9],[6,2],[17,5],[13,8],[6,7],[10,7],[17,2],[1,11]])objs.push({k:'tree',img:'deco_tree',x,y,w:1,h:1});
   for(const [x,y] of [[4,3],[13,4],[6,9],[16,6],[4,1],[12,10]])objs.push({k:'bush',img:'deco_bush',x,y,w:1,h:1});
   const block=new Set();
   for(const o of objs){if(o.deco)continue;for(let yy=o.y;yy<o.y+o.h;yy++)for(let xx=o.x;xx<o.x+o.w;xx++)block.add(key(xx,yy));}
@@ -553,6 +580,7 @@ function drawStandIn(c,o,lx,by,ww){const hh=T*o.h*0.82,y0=by-hh;
 
 /* ---------- 絵（ない絵は 色だけで かく・きりで かくす） ---------- */
 const IMG={};
+{const i=new Image();i.onload=()=>IMG.bld_tokkun=i;i.src='../assets/apps/tokkun_shakai.webp?v='+APP_VERSION;}
 fetch('assets/island/list.json?v='+APP_VERSION).then(r=>r.ok?r.json():[]).then(names=>(names||[]).forEach(n=>{const i=new Image();i.onload=()=>IMG[n]=i;i.src=`assets/island/${n}.webp?v=${APP_VERSION}`;})).catch(()=>{});
 
 /* ---------- 主人公：共通部品（/common/hero/） ---------- */
@@ -600,7 +628,7 @@ function bfs(tx,ty){const st=key(P.x,P.y),prev={[st]:null},q=[[P.x,P.y]];
     for(const [dx,dy] of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(k in prev||!walkable(nx,ny))continue;prev[k]=[x,y];q.push([nx,ny]);}}
   if(!(key(tx,ty) in prev))return null;const out=[];let c=[tx,ty];while(c&&key(...c)!==st){out.unshift(c);c=prev[key(...c)];}return out;}
 function act(p){p=p||facing();if(!p)return;tone([523],0.08);if(p.open)enter(p);else toast(`${p.name}は じゅんびちゅう だよ。\nもうすこし まってね。`);}
-function enter(p){if(p.id==='annai'){openAnnai();return;}if(!window.SH)return;openModal('#area');SH.openPlace(p.id);}
+function enter(p){if(p.id==='annai'){openAnnai();return;}if(!window.SH)return;if(p.id==='tokkun'){openModal('#apps');SH.openApps();return;}openModal('#area');SH.openPlace(p.id);}
 
 /* ---------- 入力：キーボード・タッチ・マウス（仕様書 2-8） ---------- */
 const KEYD={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
@@ -662,7 +690,7 @@ function drawObj(c,o){const lx=sx(o.x),by=sy(o.y+o.h),ww=o.w*T,cx=lx+ww/2,img=IM
   if(o.k==='tree'){if(img)drawImgFoot(c,img,cx,by,T*1.3);return;}
   if(o.k==='bush'){if(img)drawImgFoot(c,img,cx,by,T*1.05);return;}
   if(o.k==='pad'){if(img)drawImgFoot(c,img,cx,by-T*0.1,ww*1.05);return;}
-  if(img){drawImgFoot(c,img,cx,by,ww*(o.id==='annai'?1.12:1.08));return;}
+  if(img){drawImgFoot(c,img,cx-(o.id==='tokkun'?T*0.12:0),by,ww*(o.id==='annai'?1.12:o.id==='tokkun'?0.9:1.08));return;}
   if(o.k==='place')drawStandIn(c,o,lx,by,ww);}
 function drawFog(c,o){const lx=sx(o.x)-T*0.3,ty=sy(o.y)-T*0.9,ww=o.w*T+T*0.6,hh=(o.h+0.9)*T+T*0.3;
   if(IMG.block_fog){c.drawImage(IMG.block_fog,lx,ty,ww,hh);return;}
@@ -709,14 +737,14 @@ function backOut(){busy=false;P.dir='down';
 function closeAnnai(){$('#annai').classList.remove('on');backOut();}
 function closeTop(){if(document.querySelector('.lm'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
   if(m.id==='annai')closeAnnai();else if(m.id==='area'){m.classList.remove('on');backOut();}
-  else if(m.id==='lesson')$('#lQuit').click();else if(m.id==='result')$('#rBack').click();else if(m.id==='howto')$('#hClose').click();}
+  else if(m.id==='apps')$('#apClose').click();else if(m.id==='lesson')$('#lQuit').click();else if(m.id==='result')$('#rBack').click();else if(m.id==='howto')$('#hClose').click();}
 document.querySelectorAll('#annai .tab[data-t]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);if(b.dataset.t==='note')renderNote();if(b.dataset.t==='rev')renderRev();}));
 $('#aRevGo').addEventListener('click',()=>{$('#annai').classList.remove('on');if(!SH.startReview(5,null)){openModal('#annai');showTab('rev');renderRev();}});
 $('#aClose').addEventListener('click',closeAnnai);
 $('#aMap').addEventListener('click',()=>{if(window.SH)SH.openMap();});
 $('#aNoteGo').addEventListener('click',()=>{$('#annai').classList.remove('on');if(!SH.startNote(5,null)){openModal('#annai');showTab('note');toast('いまは まだ れんしゅう できる もんだいが ないよ。');}});
 $('#areaClose').addEventListener('click',()=>{$('#area').classList.remove('on');backOut();});
-for(const id of ['annai','area','howto'])$('#'+id).addEventListener('pointerdown',e=>{if(e.target.id===id)closeTop();});
+for(const id of ['annai','area','howto','apps'])$('#'+id).addEventListener('pointerdown',e=>{if(e.target.id===id)closeTop();});
 $('#aGrade').addEventListener('change',e=>{SH.setSoloGrade(+e.target.value);$('#tGrade').value=e.target.value;refreshPlaces();});
 /* モーダルの 中で Tab が 外に 出ないように */
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||document.querySelector('.lm')||document.body.classList.contains('bgr-open'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
@@ -753,6 +781,10 @@ let SH=null;
   $('#tGo').focus({preventScroll:true});
   /* 14-10：気球で 着いた ときは タイトルを とばして、気球のりばの 前から（学年は Island.grade） */
   try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'&&!q.get('start'))start();}catch(e){}
+  /* アプリから もどった とき（?back=tokkun か ?back=＜エリア＞）：タイトルを とばして その 入り口の 前から。エリアなら コース一覧を ひらく */
+  try{const q=new URLSearchParams(location.search),bk=q.get('back'),bp=bk&&PLACES.find(p=>p.id===bk);
+    if(bp&&!q.get('start')){P.x=P.tx=bp.door[0];P.y=P.ty=bp.door[1];P.dir='up';start();history.replaceState(null,'',location.pathname);
+      if(bp.id!=='tokkun'&&bp.open)enter(bp);}}catch(e){console.error(e);}
   /* 宿題から：?start=note&n=＜のこり＞&hw=＜宿題ID＞ … ノートの もんだい（からなら 発展もんだい）を すぐ 出す */
   try{const q=new URLSearchParams(location.search);if(q.get('start')==='note'&&SH){start();busy=true;$('#hint').hidden=true;
     if(!SH.startNote(+q.get('n')||5,q.get('hw'))){busy=false;toast('いまは チャレンジ ノートの もんだいが ないよ。\nしまを ぼうけんして みよう。');}}}catch(e){}
