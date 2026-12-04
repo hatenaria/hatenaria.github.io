@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>ききゅうはま テスト</title></head><body>
+<p>しゃかいの しま（テスト）</p><button id="go">ききゅうはまを しらべる</button>
+<div id="panel" style="display:grid;grid-template-columns:repeat(3,160px);gap:10px;margin-top:20px">
+  <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button>
+  <button data-c="4" style="grid-column:2">4</button><button data-c="5">5</button>
+</div>
+<script type="module">
+  import { connect } from '../../common/island-api.js?v=0.52.0';
+  const I = await connect({ appId: 'shakai-test', subject: 'shakai' });
+  window.__I = I;
+  document.getElementById('go').onclick = () => I.openBalloon();
+  window.__back = 0; I.keyNav(document.getElementById('panel'), { onBack: () => { window.__back++; } });
+  document.body.dataset.ready = '1';
+</script></body></html>
