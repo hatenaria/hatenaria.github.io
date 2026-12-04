@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>面積の考え方ボード</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 方眼ノート。上に図形と考え方のえらび、左に図形、右に説明と式。つぎへで1ステップずつ */
+:root{
+  --bg:#f5f8fb; --grid:#e1e8ef; --surface:#ffffff; --ink:#1d2935; --muted:#5d6b78; --line:#cfd9e3;
+  --shape:#fdf6e3; --edge:#1d2935; --cut:#d63c3c; --hl:#f2c230;
+  --p1:#f28a3c; --p1s:#fde3cf; --p2:#2f86d0; --p2s:#d7e8f7; --p3:#2ea873; --p3s:#d5f0e3; --p4:#9a63e0; --p4s:#ebe0fb;
+  --minus:#d63c3c; --minus-s:#fbdcdc;
+  --m1:#f2594b; --m1s:#ffe4e0; --m2:#2b8fd6; --m2s:#dcecfa; --m3:#1fa776; --m3s:#d8f3e7; --m4:#8a5cf0; --m4s:#ece4ff;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111820; --grid:#1b2530; --surface:#18212b; --ink:#e7eef5; --muted:#9aa9b7; --line:#2c3a48;
+  --shape:#2a3038; --edge:#e7eef5; --cut:#ff6b6b; --hl:#f2c94c;
+  --p1:#f59c58; --p1s:#4a2d1a; --p2:#5aa8ea; --p2s:#183550; --p3:#45c08a; --p3s:#163b2b; --p4:#b18af0; --p4s:#2d2147;
+  --minus:#ff6b6b; --minus-s:#4a1f1f;
+  --m1:#ff7a6d; --m1s:#3d1f1c; --m2:#55aaf0; --m2s:#16304a; --m3:#3cc690; --m3s:#14352a; --m4:#a888ff; --m4s:#2a2145; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111820; --grid:#1b2530; --surface:#18212b; --ink:#e7eef5; --muted:#9aa9b7; --line:#2c3a48;
+  --shape:#2a3038; --edge:#e7eef5; --cut:#ff6b6b; --hl:#f2c94c;
+  --p1:#f59c58; --p1s:#4a2d1a; --p2:#5aa8ea; --p2s:#183550; --p3:#45c08a; --p3s:#163b2b; --p4:#b18af0; --p4s:#2d2147;
+  --minus:#ff6b6b; --minus-s:#4a1f1f;
+  --m1:#ff7a6d; --m1s:#3d1f1c; --m2:#55aaf0; --m2s:#16304a; --m3:#3cc690; --m3s:#14352a; --m4:#a888ff; --m4s:#2a2145; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:16px 24px;min-height:100vh;min-height:100dvh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--display);font-weight:900;font-size:1.5rem;margin:0}
+h1 small{display:inline-block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted);margin-left:10px}
+.btn{font:700 .95rem var(--body);border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.35;cursor:default}
+
+/* 図形えらび */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.bar .lbl{font:900 .95rem var(--display);margin-right:2px}
+.shapes{display:flex;flex-wrap:wrap;gap:6px}
+.sh{display:flex;align-items:center;gap:6px;font:700 .95rem var(--display);border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:4px 10px 4px 6px;cursor:pointer}
+.sh svg{width:30px;height:30px}
+.sh svg rect{fill:var(--muted)}
+.sh[aria-pressed="true"]{border-color:var(--ink);background:var(--surface)}
+.sh[aria-pressed="true"] svg rect{fill:var(--ink)}
+.bar .spacer{flex:1}
+.tg{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;cursor:pointer}
+.tg input{width:18px;height:18px;accent-color:var(--ink)}
+
+/* 考え方タブ */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.way{--c:var(--m1);--cs:var(--m1s);display:flex;align-items:center;gap:10px;text-align:left;border:3px solid transparent;background:var(--cs);border-radius:14px;padding:8px 12px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.way:hover{transform:translateY(-2px)}
+.way .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface);display:grid;place-items:center}
+.way .ic svg{width:34px;height:34px}
+.way b{display:block;font:900 1.1rem var(--display);line-height:1.3}
+.way span.d{display:block;font-size:.8rem;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
+.way[aria-pressed="true"]{border-color:var(--c);box-shadow:0 5px 0 var(--c)}
+.w1{--c:var(--m1);--cs:var(--m1s)} .w2{--c:var(--m2);--cs:var(--m2s)} .w3{--c:var(--m3);--cs:var(--m3s)} .w4{--c:var(--m4);--cs:var(--m4s)}
+
+/* ステージ */
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-block:auto}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;place-items:center;min-height:380px}
+.board svg{width:100%;height:auto;max-height:calc(100dvh - 330px);min-height:280px;display:block}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.stepdots{display:flex;gap:6px}
+.stepdots button{flex:1;height:8px;border:0;border-radius:4px;background:var(--line);cursor:pointer;padding:0}
+.stepdots button.on{background:var(--ink)}
+.title{font:900 clamp(1.25rem,2.4vw,1.6rem)/1.4 var(--display);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.say{font:700 clamp(1rem,1.8vw,1.15rem)/1.8 var(--display);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.say mark{background:transparent;border-bottom:4px solid var(--hl);color:inherit;padding:0 .1em}
+.calc{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.calc li{display:flex;align-items:center;gap:10px;font:700 clamp(1rem,1.8vw,1.2rem) var(--display);padding:8px 10px;border-radius:10px;background:var(--cs,var(--bg));font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.calc li .no{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--c,var(--ink));color:#fff;font-size:.9em}
+.calc li small{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:700;width:100%}
+.calc li.minus{--c:var(--minus);--cs:var(--minus-s)}
+.total{font:900 clamp(1.3rem,2.8vw,1.9rem)/1.4 var(--display);text-align:center;padding:10px;border:3px solid var(--ink);border-radius:14px;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.total .ans{color:var(--p3)}
+.one{font:700 1rem var(--display);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:auto}
+.nav .btn{font-size:1.05rem;padding:11px 20px}
+.nav .next{background:var(--ink);color:var(--surface);border-color:var(--ink);font:900 1.2rem var(--display);padding:11px 30px}
+
+/* くらべる */
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:auto}
+.ccard{background:var(--surface);border:3px solid var(--c);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ccard h3{margin:0;font:900 1.15rem var(--display);color:var(--c)}
+.ccard svg{width:100%;height:auto;display:block}
+.ccard .f{font:700 1.05rem var(--display);text-align:center;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+.ccard .f b{color:var(--p3)}
+.same{grid-column:1/-1;text-align:center;font:900 clamp(1.2rem,2.6vw,1.7rem) var(--display);background:var(--surface);border-radius:14px;padding:12px;border:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
+.same span{color:var(--p3)}
+
+/* SVG */
+.cell{fill:none;stroke:var(--grid);stroke-width:1}
+.shapefill{fill:var(--shape)}
+.outline{fill:none;stroke:var(--edge);stroke-width:3;stroke-linejoin:round}
+.elbl{font:700 17px var(--display);fill:var(--ink);font-variant-numeric:tabular-nums}
+.piece{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.piece rect.pr{stroke-width:2.5}
+.plbl{font:900 20px var(--display);fill:#fff}
+.pdim{font:700 14px var(--display);font-variant-numeric:tabular-nums}
+.cutline{stroke:var(--cut);stroke-width:3.5;stroke-dasharray:9 7;stroke-linecap:round;transform-box:fill-box;animation:draw .7s ease-out both}
+.cutline.v{transform-origin:top} .cutline.h{transform-origin:left}
+.cutline.v{animation-name:drawv} .cutline.h{animation-name:drawh}
+@keyframes drawv{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drawh{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bbox{fill:none;stroke:var(--cut);stroke-width:3;stroke-dasharray:9 7}
+.hatch-line{stroke:var(--minus);stroke-width:2}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .board svg{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>面積の考え方ボード<small>4年　長方形を組み合わせた図形</small></h1>
+    <button class="btn" id="fsBtn">全画面</button>
+  </header>
+
+  <div class="bar">
+    <span class="lbl">図形</span>
+    <div class="shapes" id="shapes"></div>
+    <button class="btn" id="randBtn">べつの長さにする</button>
+    <span class="spacer"></span>
+    <label class="tg"><input type="checkbox" id="gridTg" checked> 1cmの方眼</label>
+  </div>
+
+  <div class="ways" id="ways">
+    <button class="way w1" data-w="v"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h12v28H6z" fill="var(--m1)"/><path d="M22 18h12v16H22z" fill="var(--m1)" opacity=".5"/><path d="M20 3v34" stroke="var(--cut)" stroke-width="2.5" stroke-dasharray="4 3"/></svg></span><span><b>① 縦に分ける</b><span class="d">たての線で<wbr>2つ以上の<wbr>長方形に</span></span></button>
+    <button class="way w2" data-w="h"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h12v12H6z" fill="var(--m2)" opacity=".5"/><path d="M6 22h28v12H6z" fill="var(--m2)"/><path d="M3 20h34" stroke="var(--cut)" stroke-width="2.5" stroke-dasharray="4 3"/></svg></span><span><b>② 横に分ける</b><span class="d">よこの線で<wbr>2つ以上の<wbr>長方形に</span></span></button>
+    <button class="way w3" data-w="m"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h14v12h14v16H6z" fill="var(--m3)"/><path d="M21 6h13v11H21z" fill="none" stroke="var(--cut)" stroke-width="2.5" stroke-dasharray="4 3"/></svg></span><span><b>③ 全体からひく</b><span class="d">大きな長方形から<wbr>よけいな分を<wbr>ひく</span></span></button>
+    <button class="way w4" data-w="c"><span class="ic"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="9" height="24" rx="2" fill="var(--m1)"/><rect x="15.5" y="8" width="9" height="24" rx="2" fill="var(--m2)"/><rect x="27" y="8" width="9" height="24" rx="2" fill="var(--m3)"/></svg></span><span><b>くらべる</b><span class="d">3つの考え方を<wbr>ならべる</span></span></button>
+  </div>
+
+  <section class="stage" id="stage">
+    <div class="board" id="board"></div>
+    <div class="side">
+      <div class="stepdots" id="dots"></div>
+      <p class="title" id="title"></p>
+      <p class="say" id="say"></p>
+      <ul class="calc" id="calc"></ul>
+      <div id="totalBox"></div>
+      <div class="nav">
+        <button class="btn" id="prevBtn">もどる</button>
+        <button class="btn next" id="nextBtn">つぎへ</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare" hidden></section>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const S = 44, M = 64; // 1cmの大きさ, まわりの余白
+  const r = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+
+  // 図形：W×H の中で、filled(x,y) が true のマス
+  const SHAPES = {
+    L:  {name:"L字",  def:{W:9,H:7,a:5,b:3}, rand(){ const W=r(6,10),H=r(5,8); return {W,H,a:r(2,W-2),b:r(2,H-2)}; },
+         f:(p,x,y)=>!(x>=p.W-p.a && y<p.b)},
+    U:  {name:"凹形", def:{W:10,H:7,x0:3,w:4,h:4}, rand(){ const W=r(7,11),H=r(5,8),w=r(2,W-4); return {W,H,w,x0:r(2,W-w-2),h:r(2,H-2)}; },
+         f:(p,x,y)=>!(x>=p.x0 && x<p.x0+p.w && y<p.h)},
+    T:  {name:"凸形", def:{W:10,H:7,x0:3,w:4,h:3}, rand(){ const W=r(7,11),H=r(5,8),w=r(2,W-4); return {W,H,w,x0:r(2,W-w-2),h:r(2,H-2)}; },
+         f:(p,x,y)=>!((x<p.x0 || x>=p.x0+p.w) && y<p.h)},
+    C:  {name:"コの字", def:{W:8,H:8,w:5,y0:3,h:3}, rand(){ const W=r(6,10),H=r(6,9),h=r(2,H-4); return {W,H,w:r(2,W-2),h,y0:r(2,H-h-2)}; },
+         f:(p,x,y)=>!(x>=p.W-p.w && y>=p.y0 && y<p.y0+p.h)},
+    S:  {name:"かいだん", def:{W:9,H:7,c1:3,c2:6,r1:2,r2:4}, rand(){ const W=r(7,10),H=r(6,8),c1=r(2,W-4),c2=r(c1+2,W-1),r1=r(1,H-4),r2=r(r1+1,H-2); return {W,H,c1,c2,r1,r2}; },
+         f:(p,x,y)=>!((x>=p.c1 && y<p.r1) || (x>=p.c2 && y<p.r2))}
+  };
+  let st = {shape:"L", p:{...SHAPES.L.def}, way:"v", step:0, grid:true};
+  try{ const s = JSON.parse(localStorage.getItem("menseki-v1")); if(s && SHAPES[s.shape]) st = Object.assign(st, s, {step:0}); }catch(e){}
+  const persist = () => { try{ localStorage.setItem("menseki-v1", JSON.stringify({shape:st.shape,p:st.p,way:st.way,grid:st.grid})); }catch(e){} };
+
+  function cellsOf(shape, p){
+    const g = []; for(let y=0;y<p.H;y++){ g.push([]); for(let x=0;x<p.W;x++) g[y].push(SHAPES[shape].f(p,x,y)); } return g;
+  }
+  // 縦（列ごと）または横（行ごと）に、同じならびのところをまとめて長方形にする
+  function decomp(g, dir){
+    const H = g.length, W = g[0].length, out = [];
+    if(dir==="v"){
+      let x = 0;
+      while(x<W){
+        const key = g.map(row=>row[x]?1:0).join(""); let x2 = x+1;
+        while(x2<W && g.map(row=>row[x2]?1:0).join("")===key) x2++;
+        let y = 0; while(y<H){ if(g[y][x]){ let y2=y; while(y2<H && g[y2][x]) y2++; out.push({x, y, w:x2-x, h:y2-y}); y=y2; } else y++; }
+        x = x2;
+      }
+    } else {
+      let y = 0;
+      while(y<H){
+        const key = g[y].map(v=>v?1:0).join(""); let y2 = y+1;
+        while(y2<H && g[y2].map(v=>v?1:0).join("")===key) y2++;
+        let x = 0; while(x<W){ if(g[y][x]){ let x2=x; while(x2<W && g[y][x2]) x2++; out.push({x, y, w:x2-x, h:y2-y}); x=x2; } else x++; }
+        y = y2;
+      }
+    }
+    return out;
+  }
+  function outline(g){
+    const H = g.length, W = g[0].length, fill = (x,y)=> x>=0 && y>=0 && x<W && y<H && g[y][x];
+    const next = new Map();
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){ if(!g[y][x]) continue;
+      if(!fill(x,y-1)) next.set(`${x},${y}`, [x+1,y]);
+      if(!fill(x+1,y)) next.set(`${x+1},${y}`, [x+1,y+1]);
+      if(!fill(x,y+1)) next.set(`${x+1},${y+1}`, [x,y+1]);
+      if(!fill(x-1,y)) next.set(`${x},${y+1}`, [x,y]);
+    }
+    const start = next.keys().next().value; const pts = []; let k = start;
+    do{ const [a,b] = k.split(",").map(Number); pts.push([a,b]); const n = next.get(k); k = n.join(","); } while(k!==start && pts.length<500);
+    // 同じ向きの点をまとめる
+    const v = pts.filter((p,i)=>{ const a = pts[(i-1+pts.length)%pts.length], c = pts[(i+1)%pts.length];
+      return !((a[0]===p[0] && p[0]===c[0]) || (a[1]===p[1] && p[1]===c[1])); });
+    return v;
+  }
+  function plan(){
+    const g = cellsOf(st.shape, st.p), W = st.p.W, H = st.p.H;
+    const area = g.flat().filter(Boolean).length;
+    const miss = g.map(row=>row.map(v=>!v));
+    const mv = decomp(miss,"v"), mh = decomp(miss,"h");
+    return {g, W, H, area, poly: outline(g), v: decomp(g,"v"), h: decomp(g,"h"), m: mv.length<=mh.length ? mv : mh};
+  }
+
+  const PC = ["p1","p2","p3","p4"];
+  const NUM = ["①","②","③","④","⑤"];
+  // SVG
+  function svgFor(D, way, step, opts={}){
+    const {W,H,poly} = D, VW = W*S+2*M, VH = H*S+2*M, X = v=>M+v*S, Y = v=>M+v*S;
+    let h = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="図形">`;
+    h += `<defs><pattern id="hatch${opts.id||""}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--minus-s)"/><line x1="0" y1="0" x2="0" y2="10" class="hatch-line"/></pattern></defs>`;
+    const pstr = poly.map(p=>`${X(p[0])},${Y(p[1])}`).join(" ");
+    const showBox = way==="m" && step>=1;
+    // 全体の長方形（③）
+    if(showBox){
+      h += `<rect x="${X(0)}" y="${Y(0)}" width="${W*S}" height="${H*S}" fill="var(--p3s)"></rect>`;
+    }
+    h += `<polygon points="${pstr}" class="shapefill" ${showBox?'style="fill:var(--p3s)"':''}></polygon>`;
+    // ピース
+    const pieces = way==="v" ? D.v : way==="h" ? D.h : [];
+    if((way==="v"||way==="h") && step>=2){
+      const cx = W/2, cy = H/2, push = 0;
+      pieces.forEach((q,i)=>{
+        const c = PC[i%4], mx = q.x+q.w/2, my = q.y+q.h/2;
+        const dx = way==="v" ? Math.sign(mx-cx)*push : 0, dy = way==="h" ? Math.sign(my-cy)*push : 0;
+        h += `<g class="piece" style="transform:translate(${dx}px,${dy}px)"><rect class="pr" x="${X(q.x)}" y="${Y(q.y)}" width="${q.w*S}" height="${q.h*S}" fill="var(--${c}s)" stroke="var(--${c})"></rect>`;
+        if(!opts.mini) h += pieceLabels(q, c, i, X, Y);
+        else h += `<circle cx="${X(mx)}" cy="${Y(my)}" r="17" fill="var(--${c})"></circle><text class="plbl" x="${X(mx)}" y="${Y(my)}" text-anchor="middle" dominant-baseline="central">${NUM[i]}</text>`;
+        h += `</g>`;
+      });
+    }
+    if(way==="m" && step>=2){
+      const lift = 0;
+      // 全体
+      h += `<rect x="${X(0)}" y="${Y(0)}" width="${W*S}" height="${H*S}" fill="none" stroke="var(--p3)" stroke-width="3"></rect>`;
+      D.m.forEach((q,i)=>{
+        h += `<g class="piece" style="transform:translate(${lift}px,${-lift}px)"><rect class="pr" x="${X(q.x)}" y="${Y(q.y)}" width="${q.w*S}" height="${q.h*S}" fill="url(#hatch${opts.id||""})" stroke="var(--minus)"></rect>`;
+        if(!opts.mini) h += pieceLabels(q, "minus", i, X, Y, true);
+        h += `</g>`;
+      });
+    }
+    // 方眼
+    if(st.grid){
+      h += `<g class="gridl" clip-path="none">`;
+      for(let x=1;x<W;x++) h += `<line class="cell" x1="${X(x)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(H)}" ${showBox?'':''}></line>`;
+      for(let y=1;y<H;y++) h += `<line class="cell" x1="${X(0)}" y1="${Y(y)}" x2="${X(W)}" y2="${Y(y)}"></line>`;
+      h += `</g>`;
+    }
+    h = h.replace('<g class="gridl" clip-path="none">', `<clipPath id="clip${opts.id||""}"><polygon points="${showBox?`${X(0)},${Y(0)} ${X(W)},${Y(0)} ${X(W)},${Y(H)} ${X(0)},${Y(H)}`:pstr}"></polygon></clipPath><g class="gridl" clip-path="url(#clip${opts.id||""})" style="opacity:.9">`);
+    h += `<polygon points="${pstr}" class="outline"></polygon>`;
+    // 線
+    if(step>=1){
+      if(way==="v"||way==="h") h += cutLines(pieces, way, X, Y);
+      if(way==="m"){
+        h += `<rect class="bbox" x="${X(0)}" y="${Y(0)}" width="${W*S}" height="${H*S}"></rect>`;
+      }
+    }
+    // まわりの長さ
+    if(!opts.mini || opts.labels){
+      const n = poly.length;
+      for(let i=0;i<n;i++){
+        const a = poly[i], b = poly[(i+1)%n], len = Math.abs(b[0]-a[0]) + Math.abs(b[1]-a[1]);
+        const dx = Math.sign(b[0]-a[0]), dy = Math.sign(b[1]-a[1]);
+        if(way==="m" && step>=1){ const onBox = dx===0 ? (a[0]===0||a[0]===W) : (a[1]===0||a[1]===H); if(!onBox) continue; }
+        const nx = dy, ny = -dx; // 外向き
+        const mx = X((a[0]+b[0])/2) + nx*26, my = Y((a[1]+b[1])/2) + ny*22;
+        h += `<text class="elbl" x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central">${len}cm</text>`;
+      }
+    }
+    return h + `</svg>`;
+  }
+  function pieceLabels(q, c, i, X, Y, minus){
+    const col = `var(--${c})`;
+    let h = "";
+    const mx = X(q.x+q.w/2), my = Y(q.y+q.h/2);
+    h += `<circle cx="${mx}" cy="${my}" r="17" fill="${col}"></circle><text class="plbl" x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central">${minus ? "−" : NUM[i]}</text>`;
+    // たて（左はし）、よこ（下はし）
+    const vx = X(q.x)+6, vy = my, hx = mx, hy = Y(q.y+q.h)-10;
+    if(q.h>=2 || q.w>=2){
+      h += `<text class="pdim" x="${vx}" y="${q.h>=2 ? vy : my-22}" fill="${col}" dominant-baseline="central">${q.h}cm</text>`;
+      h += `<text class="pdim" x="${hx}" y="${q.h>=2 ? hy : my+24}" fill="${col}" text-anchor="middle">${q.w}cm</text>`;
+    }
+    return h;
+  }
+  function cutLines(pieces, way, X, Y){
+    let h = "", seen = new Set(), k = 0;
+    pieces.forEach(a=>pieces.forEach(b=>{
+      if(way==="v" && a.x+a.w===b.x){
+        const y0 = Math.max(a.y,b.y), y1 = Math.min(a.y+a.h,b.y+b.h);
+        if(y1>y0){ const key=`v${b.x},${y0},${y1}`; if(!seen.has(key)){ seen.add(key); h += `<line class="cutline v" style="animation-delay:${k++*0.25}s" x1="${X(b.x)}" y1="${Y(y0)}" x2="${X(b.x)}" y2="${Y(y1)}"></line>`; } }
+      }
+      if(way==="h" && a.y+a.h===b.y){
+        const x0 = Math.max(a.x,b.x), x1 = Math.min(a.x+a.w,b.x+b.w);
+        if(x1>x0){ const key=`h${b.y},${x0},${x1}`; if(!seen.has(key)){ seen.add(key); h += `<line class="cutline h" style="animation-delay:${k++*0.25}s" x1="${X(x0)}" y1="${Y(b.y)}" x2="${X(x1)}" y2="${Y(b.y)}"></line>`; } }
+      }
+      if(way==="h" && a.x+a.w===b.x && a.y===b.y && a.h===b.h){ /* 横にならぶ別のピース（凹形など） */ }
+    }));
+    return h;
+  }
+
+  // 式
+  const area = q => q.w*q.h;
+  const fx = q => `${q.h}×${q.w}`;
+  function methodInfo(D, way){
+    if(way==="m"){
+      const big = D.W*D.H, sub = D.m.reduce((s,q)=>s+area(q),0);
+      return {
+        rows: [{c:"p3", no:"全", f:`${D.H}×${D.W}＝${big}`, note:`全体の大きな長方形（たて${D.H}cm よこ${D.W}cm）`},
+               ...D.m.map((q,i)=>({c:"minus", no:"−", f:`${fx(q)}＝${area(q)}`, note:`よけいな長方形${D.m.length>1?NUM[i]:""}（たて${q.h}cm よこ${q.w}cm）`, minus:true}))],
+        total: `${big}−${D.m.map(area).join("−")}＝${big-sub}`,
+        one: `${D.H}×${D.W}−${D.m.map(fx).join("−")}＝${big-sub}`,
+        ans: big-sub
+      };
+    }
+    const ps = way==="v" ? D.v : D.h;
+    return {
+      rows: ps.map((q,i)=>({c:PC[i%4], no:NUM[i], f:`${fx(q)}＝${area(q)}`, note:`たて${q.h}cm よこ${q.w}cm`})),
+      total: `${ps.map(area).join("＋")}＝${D.area}`,
+      one: `${ps.map(fx).join("＋")}＝${D.area}`,
+      ans: D.area
+    };
+  }
+
+  const WAYNAME = {v:"縦に分ける", h:"横に分ける", m:"全体からひく"};
+  const STEPS = 4;
+  function render(){
+    const D = plan();
+    document.querySelectorAll(".sh").forEach(b=>b.setAttribute("aria-pressed", b.dataset.s===st.shape));
+    document.querySelectorAll(".way").forEach(b=>b.setAttribute("aria-pressed", b.dataset.w===st.way));
+    $("gridTg").checked = st.grid;
+    const cmp = st.way==="c";
+    $("stage").hidden = cmp; $("compare").hidden = !cmp;
+    if(cmp){ renderCompare(D); return; }
+    const s = st.step, w = st.way, info = methodInfo(D, w);
+    $("board").innerHTML = svgFor(D, w, s);
+    $("dots").innerHTML = Array.from({length:STEPS},(_,i)=>`<button class="${i<=s?"on":""}" aria-label="ステップ${i+1}" data-s="${i}"></button>`).join("");
+    $("dots").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ st.step=+b.dataset.s; render(); }));
+    const n = w==="m" ? D.m.length : (w==="v"?D.v:D.h).length;
+    let title = "", say = "";
+    if(s===0){
+      title = "この図形の面積は？";
+      say = `長方形の面積は <mark>たて×よこ</mark> で求められます。<br>でも、この図形は長方形ではありません。<br>どうすれば長方形の形にできるかな？`;
+    } else if(s===1){
+      title = `${WAYNAME[w]}`;
+      say = w==="v" ? `<mark>たての線</mark>を引いて、${n}つの長方形に分けます。`
+          : w==="h" ? `<mark>よこの線</mark>を引いて、${n}つの長方形に分けます。`
+          : `<mark>補助線</mark>を引いて、図形を <mark>大きな長方形</mark>（たて${D.H}cm よこ${D.W}cm）とみます。`;
+    } else if(s===2){
+      title = w==="m" ? "全体と、よけいな分" : "それぞれの面積";
+      say = w==="m" ? `大きな長方形のうち、しましまのところは <mark>よけいな分</mark> です。<br>まわりの長さから、よけいな長方形の たてとよこを見つけよう。`
+                    : `分けた長方形の たてとよこを、まわりの長さから見つけて、<mark>たて×よこ</mark> で求めます。`;
+    } else {
+      title = w==="m" ? "全体からひく" : "あわせる";
+      say = w==="m" ? `全体の面積から、よけいな分をひきます。` : `分けた長方形の面積を たします。`;
+    }
+    $("title").textContent = title; $("say").innerHTML = say;
+    $("calc").innerHTML = s>=2 ? info.rows.map(rw=>`<li class="${rw.minus?"minus":""}" style="--c:var(--${rw.c});--cs:var(--${rw.c==="minus"?"minus-s":rw.c+"s"})"><span class="no">${rw.no}</span>${rw.f}<small>${rw.note}</small></li>`).join("") : "";
+    $("totalBox").innerHTML = s>=3 ? `<div class="total">${info.total.replace(/＝(\d+)$/, "＝<span class=ans>$1</span>")}　<span class="ans">答え ${info.ans}cm²</span></div><div class="one">1つの式にすると　${info.one}</div>` : "";
+    $("prevBtn").disabled = s===0;
+    $("nextBtn").disabled = s===STEPS-1;
+    $("nextBtn").textContent = s===0 ? "線を引く" : s===1 ? (w==="m"?"よけいな分を見る":"分けてみる") : s===2 ? (w==="m"?"ひき算する":"たし算する") : "つぎへ";
+    persist();
+  }
+  function renderCompare(D){
+    const cards = [["v","① 縦に分ける","m1"],["h","② 横に分ける","m2"],["m","③ 全体からひく","m3"]].map(([w,t,c],i)=>{
+      const info = methodInfo(D,w);
+      return `<div class="ccard" style="--c:var(--${c})"><h3>${t}</h3>${svgFor(D,w,3,{mini:true,labels:true,id:"c"+i})}<div class="f">${info.one.replace(/＝(\d+)$/, "＝<b>$1</b>")}</div></div>`;
+    }).join("");
+    $("compare").innerHTML = cards + `<div class="same">どの考え方でも、答えは同じ <span>${D.area}cm²</span></div>`;
+  }
+
+  // 図形ボタン（小さなアイコンつき）
+  Object.entries(SHAPES).forEach(([k,sh])=>{
+    const p = sh.def, g = cellsOf(k,p), cs = 30/Math.max(p.W,p.H);
+    let ic = `<svg viewBox="0 0 30 30" aria-hidden="true">`;
+    g.forEach((row,y)=>row.forEach((v,x)=>{ if(v) ic += `<rect x="${x*cs+(30-p.W*cs)/2}" y="${y*cs+(30-p.H*cs)/2}" width="${cs+.2}" height="${cs+.2}"></rect>`; }));
+    const b = document.createElement("button"); b.className="sh"; b.dataset.s=k; b.innerHTML = ic+`</svg>${sh.name}`;
+    b.addEventListener("click", ()=>{ st.shape=k; st.p={...sh.def}; st.step=0; render(); });
+    $("shapes").appendChild(b);
+  });
+  document.querySelectorAll(".way").forEach(b=>b.addEventListener("click",()=>{ st.way=b.dataset.w; st.step=0; render(); }));
+  $("randBtn").addEventListener("click", ()=>{ st.p = SHAPES[st.shape].rand(); st.step=0; render(); });
+  $("gridTg").addEventListener("change", e=>{ st.grid = e.target.checked; render(); });
+  $("prevBtn").addEventListener("click", ()=>{ if(st.step>0){ st.step--; render(); } });
+  $("nextBtn").addEventListener("click", ()=>{ if(st.step<STEPS-1){ st.step++; render(); } });
+  document.addEventListener("keydown", e=>{
+    if(st.way==="c") return;
+    if(e.key==="ArrowRight" && st.step<STEPS-1){ st.step++; render(); }
+    if(e.key==="ArrowLeft" && st.step>0){ st.step--; render(); }
+  });
+  $("fsBtn").addEventListener("click", ()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} });
+
+  render();
+})();
+</script>
+
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる・学年の 漢字 -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.47.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.47.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.47.0" data-words='{"縦": "=たて", "方眼": "ほう|がん", "凹形": "=へこんだ 形", "凸形": "=でっぱった 形"}' defer></script>
+</body></html>

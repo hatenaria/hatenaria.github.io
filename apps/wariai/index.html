@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>わりあいナビ｜二重数直線で考える割合</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#2563eb;--base-l:#dbeafe;
+  --cmp:#ea580c;--cmp-l:#ffedd5;
+  --rat:#15803d;--rat-l:#dcfce7;
+  --ink:#1f2937;--sub:#6b7280;--bg:#f6f7fb;--line:#e5e7eb;
+  --ok:#15803d;--ng:#b91c1c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+h1{font-size:22px;margin:0;font-weight:900;letter-spacing:.02em}
+h1 small{font-size:13px;color:var(--sub);font-weight:500;margin-left:8px}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;color:var(--sub)}
+nav button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+main{max-width:980px;margin:0 auto;padding:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+h2{font-size:20px;margin:0 0 6px;font-weight:900}
+.lead{margin:0 0 12px;color:#374151}
+.b{color:var(--base);font-weight:900}.c{color:var(--cmp);font-weight:900}.r{color:var(--rat);font-weight:900}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:8px 0 14px}
+.sl{background:#fafafa;border-radius:12px;padding:10px 14px;border:1px solid var(--line)}
+.sl .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.sl output{font-size:24px;font-weight:900}
+input[type=range]{width:100%;height:28px}
+#exBase{accent-color:var(--base)}#exCmp{accent-color:var(--cmp)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.presets button,.chip{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;cursor:pointer}
+.presets button:hover,.chip:hover{border-color:#9ca3af}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tapes{margin:6px 0 4px}
+.tape{display:flex;align-items:center;gap:10px;margin:6px 0}
+.tape .lab{width:150px;font-size:14px;font-weight:700;text-align:right;flex:none}
+.tape .track{flex:1;height:26px;position:relative}
+.tape .bar{height:100%;border-radius:6px;transition:width .2s}
+.tape .mark{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--base)}
+svg.nl{width:100%;height:auto;display:block}
+svg .ax{stroke:#374151;stroke-width:2.5}
+svg .tk{stroke:#374151;stroke-width:2.5}
+svg .dash{stroke:#9ca3af;stroke-width:1.5;stroke-dasharray:5 5}
+svg text{font-family:inherit}
+svg .axl{font-size:16px;fill:var(--sub);font-weight:700}
+svg .zero{font-size:20px;fill:#374151;font-weight:700}
+svg .vb{font-size:24px;fill:var(--base);font-weight:900}
+svg .vc{font-size:24px;fill:var(--cmp);font-weight:900}
+svg .vr{font-size:24px;fill:var(--rat);font-weight:900}
+svg .nb{font-size:14px;fill:var(--base);font-weight:700}
+svg .nc{font-size:14px;fill:var(--cmp);font-weight:700}
+svg .pct{font-size:15px;fill:var(--rat);font-weight:700}
+svg .arw{stroke:var(--rat);stroke-width:2.5;fill:none}
+svg .arl{font-size:20px;fill:var(--rat);font-weight:900}
+svg .unk{fill:#b91c1c}
+.result{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:6px}
+.formula{background:var(--rat-l);border-radius:14px;padding:12px 16px}
+.formula .f1{font-size:15px;font-weight:700;color:#166534}
+.formula .f2{font-size:26px;font-weight:900}
+.formula .f3{font-size:15px;color:#166534}
+.reps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rep{border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:6px 4px}
+.rep .k{font-size:13px;color:var(--sub);font-weight:700}
+.rep .v{font-size:22px;font-weight:900}
+.msg{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#fef9c3;font-weight:700;min-height:1em}
+/* challenge */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-weight:700}
+.tag{font-size:13px;background:#f3f4f6;border-radius:999px;padding:2px 10px;color:#374151}
+.score{margin-left:auto;font-size:14px;color:var(--sub)}
+.qtext{font-size:21px;font-weight:700;line-height:1.9;background:#fffdf5;border:1.5px solid #fde68a;border-radius:14px;padding:14px 18px}
+.tok{padding:0 2px;border-radius:4px}
+.tok.b{background:var(--base-l);color:var(--base)}
+.tok.c{background:var(--cmp-l);color:var(--cmp)}
+.tok.r{background:var(--rat-l);color:var(--rat)}
+.steps{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f3f4f6;color:#9ca3af}
+.st.now{background:var(--ink);color:#fff}
+.st.done{background:#e5e7eb;color:#374151}
+.prompt{font-size:19px;font-weight:900;margin:4px 0 10px}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choices button{font:inherit;font-size:18px;font-weight:700;border:2px solid #d1d5db;background:#fff;border-radius:14px;padding:10px 18px;cursor:pointer;min-width:120px}
+.choices button:hover{border-color:var(--ink)}
+.conv{font-size:15px;color:#166534;background:var(--rat-l);display:inline-block;border-radius:8px;padding:2px 10px;margin-bottom:8px;font-weight:700}
+.ansrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ansrow input{font:inherit;font-size:24px;font-weight:900;width:160px;padding:6px 12px;border:2px solid #d1d5db;border-radius:12px;text-align:right}
+.ansrow .u{font-size:20px;font-weight:900}
+.btn{font:inherit;font-size:17px;font-weight:900;border:none;background:var(--ink);color:#fff;border-radius:12px;padding:10px 22px;cursor:pointer}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;font-weight:700}
+.fb.ok{background:#dcfce7;color:#14532d}
+.fb.ng{background:#fee2e2;color:#7f1d1d}
+.explain{margin-top:12px;background:#f8fafc;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}
+.explain .eq{font-size:22px;font-weight:900;margin:2px 0}
+.caption{font-size:13px;color:var(--sub);text-align:center;margin-top:-4px}
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border-radius:14px;padding:14px 16px;border:1.5px solid var(--line)}
+.box h3{margin:0 0 6px;font-size:17px}
+.box ul{margin:0;padding-left:1.2em}
+.big{font-size:24px;font-weight:900;text-align:center;padding:12px;border-radius:14px;background:var(--rat-l);margin:6px 0 12px}
+table.conv-t{border-collapse:collapse;width:100%;text-align:center;font-weight:700}
+table.conv-t th,table.conv-t td{border:1.5px solid var(--line);padding:6px}
+table.conv-t th{background:#f3f4f6;font-size:14px}
+.sub3{font-size:17px;margin:16px 0 6px;font-weight:900}
+svg.scene{width:100%;height:auto;display:block}
+svg.scene text{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.legend{display:flex;gap:16px;justify-content:center;font-size:14px;font-weight:700;color:var(--sub);margin-top:4px}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.lg.seat{background:#eff6ff;border:1.5px solid #2563eb}.lg.sit{background:#ea580c;border-radius:50%}.lg.stand{background:#ea580c;border-radius:3px;width:8px}
+.four{display:grid;grid-template-columns:56px 1fr 84px 1fr;gap:6px;align-items:center;align-self:center}
+.four .h{text-align:center;font-size:14px;font-weight:900;line-height:1.3}
+.four .h small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.four .rl{font-size:14px;font-weight:700;color:var(--sub);text-align:right}
+.four .cell{border:2.5px solid #374151;border-radius:6px;text-align:center;font-size:28px;font-weight:900;padding:8px 4px;background:#fff}
+.four .ar{text-align:center;font-size:15px;font-weight:900;color:var(--rat);line-height:1.1}
+.four .ar span{display:block;font-size:24px}
+.hidden{display:none}
+.unk{color:#b91c1c}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.pcard:hover{border-color:#9ca3af}
+.pcard.on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pcard .no{font-size:13px;font-weight:700;color:var(--sub)}
+.pcard h3{margin:0;font-size:18px}
+.pcard .key{font-size:15px;font-weight:700;background:#fef3c7;border-radius:8px;padding:1px 8px;display:inline-block;margin:4px 0 2px}
+.pcard .fx{font-weight:900;font-size:16px;text-align:center;margin-top:2px}
+.pcard svg{width:100%;height:auto;display:block}
+.tok.q{background:#fef08a;color:#713f12}
+.tok.k{text-decoration:underline wavy var(--base);text-underline-offset:6px;background:none;color:var(--base)}
+.guide{font-size:18px;font-weight:700;background:#eff6ff;border-left:6px solid var(--base);border-radius:10px;padding:12px 16px;margin:6px 0 10px;min-height:3.6em}
+.eqbox{background:var(--rat-l);border-radius:14px;padding:10px 16px;margin-bottom:12px}
+.eqbox .lab{font-size:14px;font-weight:700;color:#166534}
+.eqbox .e{font-size:24px;font-weight:900}
+.pnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn:disabled{opacity:.35;cursor:default}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+svg.pulse .unk{animation:pulse 1s infinite}
+@media (max-width:720px){.pcards{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .sliders,.result,.sumgrid{grid-template-columns:1fr}
+  .tape .lab{width:96px;font-size:12px}
+  .qtext{font-size:18px}
+  h1 small{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>わりあいナビ<small>二重数直線で考える割合（5年）</small></h1>
+  <nav>
+    <button data-v="patterns" class="on">① パターンずかん</button>
+    <button data-v="explore">② さわって分かる</button>
+    <button data-v="challenge">③ 問題にチャレンジ</button>
+    <button data-v="summary">④ まとめ</button>
+  </nav>
+</header>
+
+<main>
+<!-- ① パターンずかん -->
+<section id="v-patterns">
+  <div class="card">
+    <h2>割合の問題は 3つのパターン</h2>
+    <p class="lead">3つとも <b>同じ数（200・60・30％）</b>。ちがうのは <b class="unk">□</b> の場所だけ！ 見たいパターンをえらぼう。</p>
+    <div class="pcards" id="pCards"></div>
+  </div>
+  <div class="card" id="pDetail"></div>
+</section>
+
+
+<!-- ① 探究モード -->
+<section id="v-explore" class="hidden">
+  <div class="card">
+    <h2>バスの「席の数」と「乗っている人数」</h2>
+    <p class="lead"><span class="b">席の数（もとにする量）</span>を <b>1</b> とみると、<span class="c">乗っている人数（比べる量）</span>は いくつにあたるかな？ スライダーを動かして調べよう。<br><small style="color:var(--sub)">※ 教科書では、乗ってよい人数のことを「定員（ていいん）」というよ。</small></p>
+    <div class="sliders">
+      <div class="sl"><div class="top"><span class="b">席の数（もとにする量）</span><output id="exBaseOut" class="b"></output></div>
+        <input type="range" id="exBase" min="10" max="50" step="10" value="40"></div>
+      <div class="sl"><div class="top"><span class="c">乗っている人数（比べる量）</span><output id="exCmpOut" class="c"></output></div>
+        <input type="range" id="exCmp" min="0" max="80" step="1" value="30"></div>
+    </div>
+    <div class="presets">
+      <span style="font-size:14px;font-weight:700;color:var(--sub);align-self:center">ためしてみよう：</span>
+      <button data-k="0.5">ちょうど半分</button>
+      <button data-k="0.25">4分の1</button>
+      <button data-k="1">席と同じ</button>
+      <button data-k="1.5">席の1.5倍</button>
+      <button data-k="0">だれも乗っていない</button>
+    </div>
+    <h3 class="sub3">① バスの中と数直線を見くらべよう</h3>
+    <svg id="exScene" class="scene" role="img" aria-label="バス車内の図と二重数直線"></svg>
+    <div class="legend"><span><i class="lg seat"></i>席</span><span><i class="lg sit"></i>すわっている人</span><span><i class="lg stand"></i>立っている人</span><span>席のたて1列 ＝ 0.1（10％）</span></div>
+    <h3 class="sub3">② 4ます関係表に整理しよう</h3>
+    <div class="result">
+      <div class="four" id="exFour"></div>
+      <div>
+        <div class="formula">
+          <div class="f1">割合 ＝ 比べる量 ÷ もとにする量</div>
+          <div class="f2" id="exEq"></div>
+          <div class="f3" id="exEq2"></div>
+        </div>
+        <div class="reps" style="margin-top:10px">
+          <div class="rep"><div class="k">小数</div><div class="v r" id="exDec"></div></div>
+          <div class="rep"><div class="k">百分率</div><div class="v r" id="exPct"></div></div>
+          <div class="rep"><div class="k">歩合</div><div class="v r" id="exBuai"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="msg" id="exMsg"></p>
+    </div>
+</section>
+
+<!-- ② 問題モード -->
+<section id="v-challenge" class="hidden">
+  <div class="card" style="padding:14px 18px">
+    <div class="filters">
+      <span style="font-weight:700;font-size:14px;color:var(--sub)">問題の種類：</span>
+      <button class="chip on" data-f="all">ぜんぶ（12問）</button>
+      <button class="chip" data-f="ratio">割合を求める</button>
+      <button class="chip" data-f="cmp">比べる量を求める</button>
+      <button class="chip" data-f="base">もとにする量を求める</button>
+    </div>
+  </div>
+  <div class="card" id="chCard"></div>
+</section>
+
+<!-- ③ まとめ -->
+<section id="v-summary" class="hidden">
+  <div class="card">
+    <h2>割合の考え方 まとめ</h2>
+    <div class="big"><span class="r">割合</span> ＝ <span class="c">比べる量</span> ÷ <span class="b">もとにする量</span></div>
+    <div class="sumgrid">
+      <div class="box">
+        <h3>① まず「もとにする量」を見つける</h3>
+        <ul>
+          <li>「<span class="b">○○</span>の 何％」「<span class="b">○○</span>の 0.6倍」→ <span class="b">○○</span> がもとにする量</li>
+          <li>もとにする量を <b>1（100％）</b> とみる</li>
+          <li>同じ2つの数でも、もとにする量が変わると割合も変わる（例：80％と125％）</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>② 二重数直線にかいて、×か÷かを決める</h3>
+        <ul>
+          <li>下の段で <b>1 → 割合</b> は「×割合」</li>
+          <li>上の段も同じだけかける：<span class="b">もとにする量</span> × <span class="r">割合</span> ＝ <span class="c">比べる量</span></li>
+          <li>□がどこにあるかで、かけ算か わり算かが決まる</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>③ 3つの求め方</h3>
+        <ul>
+          <li>割合 ＝ <span class="c">比べる量</span> ÷ <span class="b">もとにする量</span></li>
+          <li>比べる量 ＝ <span class="b">もとにする量</span> × <span class="r">割合</span></li>
+          <li>もとにする量 ＝ <span class="c">比べる量</span> ÷ <span class="r">割合</span></li>
+        </ul>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--sub)">式を覚えるより、数直線から考えられることが大切。</p>
+      </div>
+      <div class="box">
+        <h3>④ 割合の表し方</h3>
+        <table class="conv-t">
+          <tr><th>小数</th><td>1</td><td>0.1</td><td>0.01</td><td>0.001</td></tr>
+          <tr><th>百分率</th><td>100％</td><td>10％</td><td>1％</td><td>0.1％</td></tr>
+          <tr><th>歩合</th><td>10割</td><td>1割</td><td>1分</td><td>1厘</td></tr>
+        </table>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--sub)">比べる量がもとにする量より大きいと、割合は1（100％）より大きくなる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+/* ---------- 共通 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmt=n=>String(parseFloat((+n).toFixed(6)));
+const isExact=(x,d)=>Math.abs(x*Math.pow(10,d)-Math.round(x*Math.pow(10,d)))<1e-9;
+function approx(x,d){return isExact(x,d)?fmt(x):'約'+fmt(+x.toFixed(d));}
+function buai(r){
+  const exact=isExact(r,3);
+  const v=Math.round(r*1000);
+  const w=Math.floor(v/100),b=Math.floor((v%100)/10),ri=v%10;
+  let s='';
+  if(w)s+=w+'割'; if(b)s+=b+'分'; if(ri)s+=ri+'厘';
+  if(!s)s='0割';
+  return (exact?'':'約')+s;
+}
+
+/* ---------- 二重数直線 ---------- */
+function drawLine(svg,o){
+  const L=120,R=860,yT=100,yB=180;
+  const maxR=Math.max(1,o.r||0)*1.15;
+  const X=r=>L+(r/maxR)*(R-L);
+  const t=(x,y,s,cls,a)=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a||'middle'}">${esc(s)}</text>`;
+  const id=svg.id;
+  let s=`<defs>
+    <marker id="m1${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#374151"/></marker>
+    <marker id="m2${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15803d"/></marker></defs>`;
+  s+=t(L-28,yT+6,o.qLabel||'量','axl','end');
+  s+=t(L-28,yB+6,'割合','axl','end');
+  s+=`<line class="ax" x1="${L}" y1="${yT}" x2="${R+25}" y2="${yT}" marker-end="url(#m1${id})"/>`;
+  s+=`<line class="ax" x1="${L}" y1="${yB}" x2="${R+25}" y2="${yB}" marker-end="url(#m1${id})"/>`;
+  s+=`<line class="tk" x1="${L}" y1="${yT-9}" x2="${L}" y2="${yT+9}"/><line class="tk" x1="${L}" y1="${yB-9}" x2="${L}" y2="${yB+9}"/>`;
+  const x1=X(1),x2=X(o.r||0);
+  if(!(o.show2&&x2-L<36)){s+=t(L,yT-16,'0','zero');s+=t(L,yB+32,'0','zero');}
+  const close=o.show2&&Math.abs(x2-x1)<90;
+  let a1='middle',a2='middle',d1=0,d2=0;
+  if(close){ if(o.r<1){a1='start';a2='end';d1=-4;d2=4;} else {a1='end';a2='start';d1=4;d2=-4;} }
+  if(o.show1){
+    s+=`<line class="dash" x1="${x1}" y1="${yT}" x2="${x1}" y2="${yB}"/>`;
+    s+=`<line class="tk" x1="${x1}" y1="${yT-9}" x2="${x1}" y2="${yT+9}"/><line class="tk" x1="${x1}" y1="${yB-9}" x2="${x1}" y2="${yB+9}"/>`;
+    s+=t(x1-d1,yT-44,o.name1,'nb',a1);
+    s+=t(x1-d1,yT-16,o.top1,'vb'+(o.top1.includes('□')?' unk':''),a1);
+    s+=t(x1-d1,yB+32,'1','vb',a1);
+  }
+  if(o.show2){
+    s+=`<line class="dash" x1="${x2}" y1="${yT}" x2="${x2}" y2="${yB}"/>`;
+    s+=`<line class="tk" x1="${x2}" y1="${yT-9}" x2="${x2}" y2="${yT+9}"/><line class="tk" x1="${x2}" y1="${yB-9}" x2="${x2}" y2="${yB+9}"/>`;
+    s+=t(x2-d2,yT-44,o.name2,'nc',a2);
+    s+=t(x2-d2,yT-16,o.top2,'vc'+(o.top2.includes('□')?' unk':''),a2);
+    s+=t(x2-d2,yB+32,o.bot2,'vr'+(o.bot2.includes('□')?' unk':''),a2);
+    if(o.sub2)s+=t(x2-d2,yB+52,o.sub2,'pct',a2);
+  }
+  if(o.arrow&&o.show1&&o.show2&&Math.abs(x2-x1)>24){
+    const y=yB+66,cy=yB+100,mx=(x1+x2)/2;
+    s+=`<path class="arw" d="M${x1},${y} Q${mx},${cy} ${x2},${y}" marker-end="url(#m2${id})"/>`;
+    s+=t(mx,cy+12,o.arrow,'arl');
+  }
+  svg.innerHTML=s;
+}
+
+/* ---------- ① 探究 ---------- */
+function drawScene(b,c){
+  const L=110,R=815,MAXR=2,X=r=>L+r/MAXR*(R-L),colW=(X(1)-X(0))/10,cellH=32;
+  const rows=b/10,r=c/b,sit=Math.min(b,c),stand=Math.max(0,c-b);
+  const top=62,busB=top+rows*cellH+14,yb=busB;
+  const t=(x,y,str,st,a)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" style="${st}">${esc(str)}</text>`;
+  let s=`<defs><marker id="scA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15803d"/></marker>
+   <marker id="scB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#374151"/></marker></defs>`;
+  // バス本体
+  s+=`<rect x="${L-18}" y="20" width="${X(2)-L+18+62}" height="${busB-20}" rx="22" fill="#f8fafc" stroke="#374151" stroke-width="3"/>`;
+  s+=`<rect x="${X(2)+12}" y="32" width="30" height="${busB-44}" rx="10" fill="#bfdbfe" stroke="#60a5fa"/>`;
+  s+=t(X(2)+27,(20+busB)/2+5,'まえ','font-size:13px;font-weight:700;fill:#1e40af');
+  s+=`<rect x="${X(1)}" y="${top-6}" width="${X(2)-X(1)}" height="${rows*cellH+6}" fill="#f1f5f9"/>`;
+  s+=t(X(0.5),46,`席（${b}席）`,'font-size:15px;font-weight:900;fill:#2563eb');
+  s+=t(X(1.5),46,'立つスペース','font-size:15px;font-weight:700;fill:#9ca3af');
+  s+=`<line x1="${X(1)}" y1="${top-8}" x2="${X(1)}" y2="${busB}" stroke="#2563eb" stroke-width="2.5"/>`;
+  // 席と人
+  for(let i=0;i<b;i++){
+    const col=Math.floor(i/rows),row=i%rows,x=X(0)+col*colW,y=top+row*cellH;
+    s+=`<rect x="${x+3}" y="${y+2}" width="${colW-6}" height="${cellH-5}" rx="6" fill="${i<sit?'#dbeafe':'#fff'}" stroke="#2563eb" stroke-width="1.5"/>`;
+    if(i<sit)s+=`<circle cx="${x+colW/2}" cy="${y+cellH/2}" r="9" fill="#ea580c"/>`;
+  }
+  for(let j=0;j<stand;j++){
+    const col=Math.floor(j/rows),row=j%rows,x=X(1)+col*colW+colW/2,y=top+row*cellH;
+    s+=`<circle cx="${x}" cy="${y+8}" r="5.5" fill="#ea580c"/><rect x="${x-4.5}" y="${y+14}" width="9" height="13" rx="4" fill="#ea580c"/>`;
+  }
+  { const yN0=yb+138,yR0=yN0+70;
+    s+=`<line x1="${X(1)}" y1="${yb+18}" x2="${X(1)}" y2="${yR0}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+    if(c>0)s+=`<line x1="${X(r)}" y1="${top-8}" x2="${X(r)}" y2="${yR0}" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 5"/>`; }
+  // かっこ（もとにする量・比べる量）
+  const brace=(x1,x2,y,col,label)=>`<path d="M${x1},${y-8} V${y} H${x2} V${y-8}" fill="none" stroke="${col}" stroke-width="2.5"/>`+t((x1+x2)/2,y+20,label,`font-size:15px;font-weight:900;fill:${col}`);
+  s+=brace(X(0),X(1),yb+18,'#2563eb',`席 ${b}席 → 1 とみる（もとにする量）`);
+  if(c>0)s+=brace(X(0),X(r),yb+58,'#ea580c',`乗っている人 ${c}人 → ${approx(r,2)}`);
+  // 二重数直線
+  const yN=yb+138,yR=yN+70;
+  s+=t(L-26,yN+6,'人数','font-size:16px;font-weight:700;fill:#6b7280','end');
+  s+=t(L-26,yR+6,'割合','font-size:16px;font-weight:700;fill:#6b7280','end');
+  [yN,yR].forEach(y=>s+=`<line x1="${L}" y1="${y}" x2="${R+22}" y2="${y}" stroke="#374151" stroke-width="2.5" marker-end="url(#scB)"/>`);
+  for(let k=0;k<=20;k++){const x=X(k/10),big=k%5===0;s+=`<line x1="${x}" y1="${yR-(big?9:5)}" x2="${x}" y2="${yR+(big?9:5)}" stroke="#374151" stroke-width="${big?2.5:1.3}"/>`;}
+  s+=`<line x1="${L}" y1="${yN-9}" x2="${L}" y2="${yN+9}" stroke="#374151" stroke-width="2.5"/><line x1="${X(1)}" y1="${yN-9}" x2="${X(1)}" y2="${yN+9}" stroke="#374151" stroke-width="2.5"/>`;
+  const near=v=>c>0&&Math.abs(X(v)-X(r))<44;
+  s+=t(L,yN-16,'0','font-size:19px;font-weight:700;fill:#374151');
+  if(!near(0))s+=t(L,yR+32,'0','font-size:19px;font-weight:700;fill:#374151');
+  [0.5,1.5,2].forEach(v=>{if(!near(v))s+=t(X(v),yR+30,fmt(v),'font-size:15px;font-weight:700;fill:#9ca3af');});
+  const cl=Math.abs(X(r)-X(1))<70&&c>0, aB=cl?(r<1?'start':'end'):'middle', aC=cl?(r<1?'end':'start'):'middle';
+  const dB=cl?(r<1?4:-4):0,dC=-dB;
+  s+=t(X(1)+dB,yN-16,b+'人','font-size:22px;font-weight:900;fill:#2563eb',aB);
+  s+=t(X(1)+dB,yR+32,'1','font-size:22px;font-weight:900;fill:#2563eb',aB);
+  if(c>0){
+    s+=t(X(r)+dC,yN-16,c+'人','font-size:22px;font-weight:900;fill:#ea580c',aC);
+    s+=t(X(r)+dC,yR+32,approx(r,2),'font-size:22px;font-weight:900;fill:#15803d',aC);
+    s+=t(X(r)+dC,yR+52,'('+approx(r*100,1)+'%)','font-size:15px;font-weight:700;fill:#15803d',aC);
+    if(Math.abs(X(r)-X(1))>24){
+      const y=yR+64,mx=(X(1)+X(r))/2;
+      s+=`<path d="M${X(1)},${y} Q${mx},${y+30} ${X(r)},${y}" fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#scA)"/>`;
+      s+=t(mx,y+44,'×'+approx(r,2),'font-size:19px;font-weight:900;fill:#15803d');
+    }
+  }
+  const H=yR+120,svg=$('#exScene');svg.setAttribute('viewBox',`0 0 900 ${H}`);svg.innerHTML=s;
+}
+function updExplore(){
+  const b=+$('#exBase').value,cs=$('#exCmp');
+  cs.max=2*b; if(+cs.value>2*b)cs.value=2*b;
+  const c=+cs.value,r=c/b;
+  $('#exBaseOut').textContent=b+'席';$('#exCmpOut').textContent=c+'人';
+  drawScene(b,c);
+  const dec=approx(r,2),d3=approx(r,3);
+  $('#exFour').innerHTML=`
+    <div></div><div class="h b">もとにする量<small>席の数</small></div><div></div><div class="h c">比べる量<small>乗っている人数</small></div>
+    <div class="rl">人数</div><div class="cell b">${b}</div><div class="ar">×${dec}<span>→</span></div><div class="cell c">${c}</div>
+    <div class="rl">割合</div><div class="cell b">1</div><div class="ar">×${dec}<span>→</span></div><div class="cell r">${d3}</div>`;
+  $('#exEq').innerHTML=`<span class="c">${c}</span> ÷ <span class="b">${b}</span> ＝ <span class="r">${d3}</span>`;
+  $('#exEq2').innerHTML=`たしかめ：<span class="b">${b}</span> × <span class="r">${d3}</span> ＝ <span class="c">${c}</span>`;
+  $('#exDec').textContent=d3;
+  $('#exPct').textContent=approx(r*100,1)+'%';
+  $('#exBuai').textContent=buai(r);
+  let m;
+  if(c===0)m='だれも乗っていないとき、割合は 0（0％）。';
+  else if(Math.abs(r-1)<1e-9)m='席がちょうどうまった！ 比べる量 ＝ もとにする量 のとき、割合は 1（100％）。';
+  else if(r>1)m='立っている人がいるね。比べる量が もとにする量より大きいと、割合は 1 より大きくなる（100％をこえる）。';
+  else if(Math.abs(r-0.5)<1e-9)m='席のちょうど半分がうまっている。割合は 0.5（50％、5割）。';
+  else m='あいている席があるね。比べる量が もとにする量より小さいと、割合は 1 より小さい（100％未満）。';
+  $('#exMsg').textContent=m;
+}
+$('#exBase').addEventListener('input',updExplore);
+$('#exCmp').addEventListener('input',updExplore);
+document.querySelectorAll('.presets button').forEach(bt=>bt.onclick=()=>{
+  const b=+$('#exBase').value;$('#exCmp').value=Math.round(b*(+bt.dataset.k));updExplore();
+});
+
+/* ---------- ② 問題 ---------- */
+// type: ratio=割合を求める / cmp=比べる量を求める / base=もとにする量を求める
+// rg: 問題文での割合の表し方 pct / dec / times,  ask: 答え方 pct / dec / num
+const P=[
+ {type:'ratio',text:'定員が{b:40人}のバスに、{c:30人}が乗っています。乗っている人数は、定員の何％ですか。',
+  b:{n:'定員',v:40,u:'人'},c:{n:'乗っている人数',v:30,u:'人'},r:0.75,ask:'pct',
+  hint:'「定員の何％」の「の」の前を見よう。',note:''},
+ {type:'ratio',text:'シュート練習で{b:20回}シュートして、そのうち{c:8回}ゴールに入りました。ゴールに入った割合を小数で答えましょう。',
+  b:{n:'シュートした回数',v:20,u:'回'},c:{n:'入った回数',v:8,u:'回'},r:0.4,ask:'dec',
+  hint:'「シュートした回数のうち、何回入ったか」を考えよう。全体はどっち？',note:'0.4 は百分率で40％、歩合で4割。'},
+ {type:'ratio',text:'兄の身長は{b:150cm}、弟の身長は{c:120cm}です。弟の身長は、兄の身長の何％ですか。',
+  b:{n:'兄の身長',v:150,u:'cm'},c:{n:'弟の身長',v:120,u:'cm'},r:0.8,ask:'pct',
+  hint:'「兄の身長の何％」と聞いているね。「の」の前は？',note:'次の問題と見くらべてみよう。'},
+ {type:'ratio',text:'兄の身長は{c:150cm}、弟の身長は{b:120cm}です。兄の身長は、弟の身長の何％ですか。',
+  b:{n:'弟の身長',v:120,u:'cm'},c:{n:'兄の身長',v:150,u:'cm'},r:1.25,ask:'pct',
+  hint:'前の問題と同じ数だけど、今度は「弟の身長の何％」だよ。',note:'同じ2つの数でも、もとにする量が変わると割合も変わる（80％と125％）。比べる量のほうが大きいので100％をこえる。'},
+ {type:'cmp',text:'定価{b:600円}の本を、定価の{r:80%}のねだんで買いました。代金は何円ですか。',
+  b:{n:'定価',v:600,u:'円'},c:{n:'代金',v:480,u:'円'},r:0.8,rg:'pct',ask:'num',
+  hint:'「定価の80％」の「の」の前を見よう。',note:'80％は0.8。1より小さい割合をかけると、もとにする量より小さくなる。'},
+ {type:'cmp',text:'ある学校の児童{b:350人}のうち、{r:40%}の人が図書館で本を借りました。本を借りた人は何人ですか。',
+  b:{n:'児童全体の人数',v:350,u:'人'},c:{n:'借りた人数',v:140,u:'人'},r:0.4,rg:'pct',ask:'num',
+  hint:'「350人のうちの40％」。全体はどっち？',note:''},
+ {type:'cmp',text:'子ども会のイベントの去年の参加者は{b:500人}でした。今年の参加者は、去年の{r:120%}でした。今年の参加者は何人ですか。',
+  b:{n:'去年の参加者',v:500,u:'人'},c:{n:'今年の参加者',v:600,u:'人'},r:1.2,rg:'pct',ask:'num',
+  hint:'「去年の120％」の「の」の前を見よう。',note:'120％は1.2。1より大きい割合をかけると、もとにする量より大きくなる。'},
+ {type:'cmp',text:'赤いテープの長さは{b:150cm}です。青いテープの長さは、赤いテープの長さの{r:0.6倍}です。青いテープは何cmですか。',
+  b:{n:'赤いテープ',v:150,u:'cm'},c:{n:'青いテープ',v:90,u:'cm'},r:0.6,rg:'times',ask:'num',
+  hint:'「赤いテープの長さの0.6倍」。何をもとにしているかな？',note:'「0.6倍」も割合。4年で学んだ「倍」と同じ考え方だよ。'},
+ {type:'base',text:'めがねをかけている人は{c:45人}で、これは学年全体の人数の{r:15%}にあたります。学年全体の人数は何人ですか。',
+  b:{n:'学年全体の人数',v:300,u:'人'},c:{n:'めがねの人数',v:45,u:'人'},r:0.15,rg:'pct',ask:'num',
+  hint:'「学年全体の人数の15％」。もとにする量が □（わからない数）になっている問題だよ。',note:'わからない数を□にして「□ × 0.15 ＝ 45」と考えると、わり算になることが分かる。'},
+ {type:'base',text:'ジュースを{c:240mL}飲みました。これは、はじめにあったジュースの{r:60%}にあたります。はじめにジュースは何mLありましたか。',
+  b:{n:'はじめの量',v:400,u:'mL'},c:{n:'飲んだ量',v:240,u:'mL'},r:0.6,rg:'pct',ask:'num',
+  hint:'「はじめにあったジュースの60％」。もとにする量は分かっている？',note:'□ × 0.6 ＝ 240 → □ ＝ 240 ÷ 0.6'},
+ {type:'base',text:'今年のミニトマトの収穫数は{c:36こ}で、これは去年の収穫数の{r:120%}です。去年の収穫数は何こですか。',
+  b:{n:'去年の収穫数',v:30,u:'こ'},c:{n:'今年の収穫数',v:36,u:'こ'},r:1.2,rg:'pct',ask:'num',
+  hint:'「去年の収穫数の120％」。「の」の前は？',note:'割合が1より大きいので、もとにする量（去年）は比べる量（今年）より小さくなる。'},
+ {type:'ratio',text:'ある選手は、{b:30回}打って、そのうち{c:9回}がヒットでした。ヒットになった割合（打率）を小数で答えましょう。',
+  b:{n:'打った回数',v:30,u:'回'},c:{n:'ヒットの回数',v:9,u:'回'},r:0.3,ask:'dec',
+  hint:'「30回のうち9回」。全体はどっち？',note:'0.3 は歩合で「3割」。野球の「打率3割」はこの意味。'}
+];
+const TYPE_L={ratio:'割合を求める',cmp:'比べる量を求める',base:'もとにする量を求める'};
+let list=[],idx=0,st=null,solved=0,perfect=0;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function rDisp(p){
+  if(p.type==='ratio')return p.ask==='pct'?'□％':'□';
+  if(p.rg==='pct')return fmt(p.r*100)+'％';
+  if(p.rg==='times')return fmt(p.r)+'倍';
+  return fmt(p.r);
+}
+function itemLabel(p,role){
+  if(role==='b')return p.type==='base'?`${p.b.n}（□${p.b.u}）`:`${p.b.n}（${p.b.v}${p.b.u}）`;
+  if(role==='c')return p.type==='cmp'?`${p.c.n}（□${p.c.u}）`:`${p.c.n}（${p.c.v}${p.c.u}）`;
+  return p.type==='ratio'?`求める割合（${rDisp(p)}）`:rDisp(p);
+}
+function answerVal(p){
+  if(p.type==='ratio')return p.ask==='pct'?p.r*100:p.r;
+  if(p.type==='cmp')return p.c.v; return p.b.v;
+}
+function ansUnit(p){if(p.type==='ratio')return p.ask==='pct'?'％':'';return p.type==='cmp'?p.c.u:p.b.u;}
+function formulas(p){
+  const b=fmt(p.b.v),c=fmt(p.c.v),r=fmt(p.r);
+  if(p.type==='ratio')return [[`${c} ÷ ${b}`,1],[`${b} ÷ ${c}`,0],[`${c} × ${b}`,0]];
+  if(p.type==='cmp')return [[`${b} × ${r}`,1],[`${b} ÷ ${r}`,0],[`${r} ÷ ${b}`,0]];
+  return [[`${c} ÷ ${r}`,1],[`${c} × ${r}`,0],[`${r} ÷ ${c}`,0]];
+}
+function startSet(f){
+  list=P.filter(p=>f==='all'||p.type===f);idx=0;solved=0;perfect=0;load();
+}
+function load(){
+  const p=list[idx];
+  st={p,step:1,miss:0,fb:null,items:shuffle(['b','c','r']),forms:shuffle(formulas(p))};
+  renderCh();
+}
+function qHTML(p){
+  return esc(p.text).replace(/\{([bcr]):([^}]*)\}/g,(m,role,txt)=>{
+    const show=(role==='b'&&st.step>=2)||(role!=='b'&&st.step>=3);
+    return show?`<span class="tok ${role}">${txt}</span>`:txt;
+  });
+}
+function renderCh(){
+  const p=st.p,s=st.step;
+  const names=['もとにする量','比べる量','式','答え'];
+  let h=`<div class="qhead">問題 ${idx+1} / ${list.length}<span class="tag">${TYPE_L[p.type]}</span>
+    <button class="chip" id="toEx">📘 このパターンの例題を見る</button>
+    <span class="score">正解 ${solved}問（ノーミス ${perfect}問）</span></div>
+    <div class="qtext">${qHTML(p)}</div>
+    <div class="steps">${names.map((n,i)=>`<span class="st ${s===i+1?'now':s>i+1?'done':''}">${i+1} ${n}</span>`).join('')}</div>
+    <svg class="nl" id="chLine" viewBox="0 0 900 300" role="img" aria-label="二重数直線"></svg>`;
+  if(s===1){
+    h+=`<div class="prompt">① <span class="b">もとにする量</span>（1 とみる量）はどれかな？</div><div class="choices">`+
+      st.items.map(r=>`<button data-role="${r}">${esc(itemLabel(p,r))}</button>`).join('')+'</div>';
+  }else if(s===2){
+    h+=`<div class="prompt">② <span class="c">比べる量</span>はどれかな？</div><div class="choices">`+
+      st.items.filter(r=>r!=='b').map(r=>`<button data-role="${r}">${esc(itemLabel(p,r))}</button>`).join('')+'</div>';
+  }else if(s===3){
+    h+=`<div class="prompt">③ 数直線を見て、□を求める式をえらぼう。</div>`;
+    if(p.type!=='ratio'&&p.rg==='pct')h+=`<div class="conv">${fmt(p.r*100)}％ を小数になおすと ${fmt(p.r)}</div>`;
+    h+=`<div class="choices">`+st.forms.map((f,i)=>`<button data-f="${i}">${f[0]}</button>`).join('')+'</div>';
+  }else if(s===4){
+    const f=st.forms.find(f=>f[1])[0];
+    h+=`<div class="prompt">④ 計算して答えよう。　<span style="font-weight:700">${f} ＝ ？</span></div>`;
+    if(p.type==='ratio')h+=`<div class="conv">${p.ask==='pct'?'百分率（％）で答えよう':'小数で答えよう'}</div>`;
+    h+=`<div class="ansrow"><input id="ans" inputmode="decimal" autocomplete="off"><span class="u">${esc(ansUnit(p))}</span>
+       <button class="btn" id="ansBtn">こたえる</button></div>`;
+  }else{
+    const f=st.forms.find(f=>f[1])[0];
+    let res=fmt(p.type==='ratio'?p.r:answerVal(p));
+    if(st.fb){h+=`<div class="fb ok">${st.fb.msg}</div>`;st.fb=null;}
+    h+=`<div class="explain"><div style="font-weight:700">考え方</div>
+      <div class="eq">${f} ＝ ${res}${p.type==='ratio'?'':esc(ansUnit(p))}</div>
+      ${p.type==='ratio'&&p.ask==='pct'?`<div class="eq">${res} → ${fmt(p.r*100)}％</div>`:''}
+      <div>答え：<b>${fmt(answerVal(p))}${esc(ansUnit(p))}</b></div>
+      ${p.note?`<div style="margin-top:6px">💡 ${esc(p.note)}</div>`:''}</div>
+      <div style="margin-top:12px;display:flex;gap:10px">`+
+      (idx<list.length-1?`<button class="btn" id="nextBtn">つぎの問題へ</button>`:`<button class="btn" id="endBtn">結果を見る</button>`)+`</div>`;
+  }
+  if(st.fb)h+=`<div class="fb ${st.fb.ok?'ok':'ng'}">${st.fb.msg}</div>`;
+  $('#chCard').innerHTML=h;
+
+  // 数直線
+  const solvedNow=s>=5;
+  const top1=p.type==='base'&&!solvedNow?'□':fmt(p.b.v)+p.b.u;
+  const top2=p.type==='cmp'&&!solvedNow?'□':fmt(p.c.v)+p.c.u;
+  const bot2=p.type==='ratio'&&!solvedNow?'□':fmt(p.r);
+  const showPct=(p.type==='ratio'&&p.ask==='pct')||p.rg==='pct';
+  const sub2=showPct&&!(p.type==='ratio'&&!solvedNow)?`(${fmt(p.r*100)}%)`:'';
+  drawLine($('#chLine'),{r:p.r,qLabel:'量（'+p.b.u+'）',show1:s>=2,show2:s>=3,name1:p.b.n,name2:p.c.n,
+    top1,top2,bot2,sub2,arrow:s>=4?(p.type==='ratio'&&!solvedNow?'×□':'×'+fmt(p.r)):null});
+
+  // イベント
+  $('#toEx').onclick=()=>{showView('patterns');openPattern(p.type);window.scrollTo(0,0);};
+  document.querySelectorAll('#chCard [data-role]').forEach(b=>b.onclick=()=>pickRole(b.dataset.role));
+  document.querySelectorAll('#chCard [data-f]').forEach(b=>b.onclick=()=>pickForm(+b.dataset.f));
+  if(s===4){const i=$('#ans');i.focus();i.onkeydown=e=>{if(e.key==='Enter')checkAns();};$('#ansBtn').onclick=checkAns;}
+  if($('#nextBtn'))$('#nextBtn').onclick=()=>{idx++;load();};
+  if($('#endBtn'))$('#endBtn').onclick=showEnd;
+}
+function pickRole(role){
+  const p=st.p;
+  if(st.step===1){
+    if(role==='b'){st.step=2;st.fb={ok:1,msg:`そのとおり！「${esc(p.b.n)}」がもとにする量。数直線の下の段の <b>1</b> にあたるよ。`};}
+    else{st.miss++;st.fb={ok:0,msg:role==='r'?'それは「割合」だよ。もとにする量は、人数・金額・長さなどの「量」から選ぼう。':'ちがうよ。'+esc(p.hint)};}
+  }else{
+    if(role==='c'){st.step=3;st.fb={ok:1,msg:`そのとおり！「${esc(p.c.n)}」が比べる量。数直線に整理できたね。`};}
+    else{st.miss++;st.fb={ok:0,msg:'それは「割合」だよ。もとにする量と比べられている「量」はどれかな？'};}
+  }
+  renderCh();
+}
+function pickForm(i){
+  const p=st.p,f=st.forms[i];
+  if(f[1]){st.step=4;st.fb={ok:1,msg:'そのとおり！ 数直線の矢印（×割合）を確かめよう。'};}
+  else{
+    st.miss++;
+    const r=fmt(p.r),b=fmt(p.b.v),c=fmt(p.c.v);
+    const m={
+      ratio:`下の段で 1 → □ は「×□」。上の段も同じだけかけて ${b} × □ ＝ ${c}。□を求めるには？`,
+      cmp:`下の段で 1 → ${r} は「×${r}」。上の段の ${b} にも同じだけかけると…？`,
+      base:`下の段で 1 → ${r} は「×${r}」。上の段も □ × ${r} ＝ ${c}。□を求めるには、かけ算の逆を考えよう。`
+    }[p.type];
+    st.fb={ok:0,msg:'もう一度考えよう。'+m};
+  }
+  renderCh();
+}
+function checkAns(){
+  const p=st.p;
+  let raw=$('#ans').value.replace(/[０-９．]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/[^0-9.]/g,'');
+  if(raw===''){st.fb={ok:0,msg:'数を入れてね。'};renderCh();return;}
+  const v=parseFloat(raw),a=answerVal(p);
+  if(Math.abs(v-a)<1e-6){
+    st.step=5;solved++;if(st.miss===0)perfect++;
+    st.fb={ok:1,msg:st.miss===0?'正解！ ノーミスでできたね。':'正解！'};
+  }else{
+    st.miss++;let m='計算をもう一度たしかめよう。';
+    if(p.type==='ratio'&&p.ask==='pct'&&Math.abs(v-p.r)<1e-6)m='それは小数の割合だよ。百分率（％）になおすと？（小数 × 100）';
+    else if(p.type==='ratio'&&p.ask==='dec'&&Math.abs(v-p.r*100)<1e-6)m='それは百分率になっているよ。小数で答えよう。';
+    else if(p.type!=='ratio'){
+      const big=p.type==='cmp'?(p.r>1):(p.r<1);
+      m+= big?` 割合が ${fmt(p.r)} だから、答えは ${p.type==='cmp'?fmt(p.b.v):fmt(p.c.v)} より大きくなるはずだよ。`
+             :` 割合が ${fmt(p.r)} だから、答えは ${p.type==='cmp'?fmt(p.b.v):fmt(p.c.v)} より小さくなるはずだよ。`;
+    }
+    st.fb={ok:0,msg:m};
+  }
+  renderCh();
+}
+function showEnd(){
+  $('#chCard').innerHTML=`<h2>おつかれさま！</h2>
+   <div class="big">${list.length}問中　ノーミス ${perfect}問</div>
+   <p>まちがえた問題は「もとにする量」の見つけ方を、もう一度ふりかえってみよう。</p>
+   <button class="btn" id="again">もう一度チャレンジ</button>`;
+  $('#again').onclick=()=>{idx=0;solved=0;perfect=0;load();};
+}
+document.querySelectorAll('.filters .chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filters .chip').forEach(x=>x.classList.toggle('on',x===b));
+  startSet(b.dataset.f);
+});
+
+/* ---------- ① パターンずかん ---------- */
+const EX={
+ ratio:{no:1,title:'割合を求める',key:'Aは Bの 何％？',fx:'比べる量 ÷ もとにする量',
+  text:'{b:200ページ}の本のうち、{c:60ページ}を読みました。読んだページ数は、{k:本全体の}{q:何％}ですか。',
+  eq:'200 × □ ＝ 60',solve:'□ ＝ 60 ÷ 200 ＝ 0.3',ans:'0.3 → 30％',
+  msgs:[
+   '何を聞かれているかな？「何％」→ <b>割合</b>を聞いている問題だね。',
+   '「<span class="b">本全体の</span> 何％」→「〇〇の」の〇〇が <span class="b">もとにする量</span>。本全体の200ページを、下の段の <b>1</b> の真上にかこう。',
+   '<span class="c">読んだ60ページ</span>が 比べる量。上の段にかこう。真下の割合は まだ分からないから <b class="unk">□</b>。',
+   '<b class="unk">□</b> は <b>下の段（割合）</b>にあるね。割合を求める問題は、□ が下の段にくるよ。',
+   '下の段で 1 → □ は「×□」。上の段も同じだけかけるから、<b>200 × □ ＝ 60</b>。',
+   '□ を求めるには、かけ算の逆で わり算。<b>60 ÷ 200 ＝ 0.3</b>。百分率になおすと <b>30％</b>。'
+  ]},
+ cmp:{no:2,title:'比べる量を求める',key:'Bの ○％は いくつ？',fx:'もとにする量 × 割合',
+  text:'{b:200ページ}の本があります。{k:本全体の}{r:30％}を読みました。読んだのは{q:何ページ}ですか。',
+  eq:'200 × 0.3 ＝ □',solve:'□ ＝ 200 × 0.3 ＝ 60',ans:'60ページ',
+  msgs:[
+   '何を聞かれているかな？「何ページ」→ 読んだページ数（<span class="c">比べる量</span>）を聞いているね。',
+   '「<span class="b">本全体の</span> 30％」→ 本全体の200ページが <span class="b">もとにする量</span>。下の段の <b>1</b> の真上にかこう。',
+   '割合は 30％。小数になおすと <b class="r">0.3</b>。下の段にかこう。真上の読んだページ数は分からないから <b class="unk">□</b>。',
+   '<b class="unk">□</b> は <b>上の段の、0.3 の真上</b> にあるね。',
+   '下の段で 1 → 0.3 は「×0.3」。上の段も同じだけかけるから、<b>200 × 0.3 ＝ □</b>。',
+   'そのまま かけ算で求められる。<b>200 × 0.3 ＝ 60</b>。答えは <b>60ページ</b>。'
+  ]},
+ base:{no:3,title:'もとにする量を求める',key:'□の ○％が A',fx:'比べる量 ÷ 割合',
+  text:'{c:60ページ}を読みました。これは、{k:本全体の}{r:30％}にあたります。本は全部で{q:何ページ}ですか。',
+  eq:'□ × 0.3 ＝ 60',solve:'□ ＝ 60 ÷ 0.3 ＝ 200',ans:'200ページ',
+  msgs:[
+   '何を聞かれているかな？「全部で何ページ」→ <span class="b">本全体のページ数</span>を聞いているね。',
+   '「<span class="b">本全体の</span> 30％」→ 本全体が もとにする量。でも、本全体のページ数は分からない！ 下の段の 1 の真上に <b class="unk">□</b> をかこう。',
+   '<span class="c">読んだ60ページ</span>が 比べる量、割合は 30％（<b class="r">0.3</b>）。上と下をそろえてかこう。',
+   '<b class="unk">□</b> は <b>上の段の、1 の真上</b> にあるね。もとにする量が分からないパターンだよ。',
+   '下の段で 1 → 0.3 は「×0.3」。上の段も同じだけかけるから、<b>□ × 0.3 ＝ 60</b>。',
+   '□ を求めるには、かけ算の逆で わり算。<b>60 ÷ 0.3 ＝ 200</b>。答えは <b>200ページ</b>。'
+  ]}
+};
+const PSTEPS=['問題を読む','もとにする量','比べる量・割合','□の場所','×の関係','式と答え'];
+let ps={type:'ratio',step:0};
+
+function miniLine(type){
+  const L=30,R=285,yT=48,yB=90,X=r=>L+r/1.15*(R-L),x1=X(1),x2=X(0.3);
+  const t=(x,y,s,c)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:19px;font-weight:900;fill:${s==='□'?'#b91c1c':c}">${s}</text>`;
+  return `<svg viewBox="0 0 300 120">
+   <line x1="${L}" y1="${yT}" x2="${R+8}" y2="${yT}" stroke="#374151" stroke-width="2"/>
+   <line x1="${L}" y1="${yB}" x2="${R+8}" y2="${yB}" stroke="#374151" stroke-width="2"/>
+   <line x1="${x1}" y1="${yT}" x2="${x1}" y2="${yB}" stroke="#9ca3af" stroke-dasharray="4 4"/>
+   <line x1="${x2}" y1="${yT}" x2="${x2}" y2="${yB}" stroke="#9ca3af" stroke-dasharray="4 4"/>
+   ${t(L,yT-10,'0','#374151')}${t(L,yB+24,'0','#374151')}
+   ${t(x2,yT-10,type==='cmp'?'□':'60','#ea580c')}${t(x1,yT-10,type==='base'?'□':'200','#2563eb')}
+   ${t(x2,yB+24,type==='ratio'?'□':'0.3','#15803d')}${t(x1,yB+24,'1','#2563eb')}</svg>`;
+}
+function renderPCards(){
+  $('#pCards').innerHTML=Object.entries(EX).map(([k,e])=>`<button class="pcard ${ps.type===k?'on':''}" data-p="${k}">
+    <div class="no">パターン${e.no}</div><h3>${e.title}</h3><div class="key">「${e.key}」</div>
+    ${miniLine(k)}<div class="fx">${e.fx}</div></button>`).join('');
+  document.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>openPattern(b.dataset.p));
+}
+function openPattern(type){ps={type,step:0};renderPCards();renderPDetail();}
+function renderPDetail(){
+  const e=EX[ps.type],s=ps.step,T=ps.type;
+  const hl={0:['q'],1:['q','k','b'],2:['q','k','b','c','r']};
+  const on=hl[s]||['q','k','b','c','r'];
+  const txt=esc(e.text).replace(/\{([bcrqk]):([^}]*)\}/g,(m,r,x)=>on.includes(r)?`<span class="tok ${r}">${x}</span>`:x);
+  let h=`<div class="qhead">パターン${e.no}　${e.title} の例題</div>
+    <div class="qtext">${txt}</div>
+    <div class="steps">${PSTEPS.map((n,i)=>`<span class="st ${s===i?'now':s>i?'done':''}">${i+1} ${n}</span>`).join('')}</div>
+    <div class="guide">${e.msgs[s]}</div>
+    <svg class="nl ${s===3?'pulse':''}" id="pLine" viewBox="0 0 900 300" role="img" aria-label="二重数直線"></svg>`;
+  if(s>=4){
+    h+=`<div class="eqbox"><div class="lab">どのパターンも：もとにする量 × 割合 ＝ 比べる量</div><div class="e">${e.eq}</div>`;
+    if(s>=5)h+=`<div class="e">${e.solve}</div><div class="lab" style="font-size:16px">答え：${e.ans}</div>`;
+    h+='</div>';
+  }
+  h+=`<div class="pnav"><button class="btn sub" id="pPrev" ${s===0?'disabled':''}>← もどる</button>`+
+    (s<5?`<button class="btn" id="pNext">つぎへ →</button>`
+        :`<button class="btn" id="pTry">このパターンの問題にチャレンジ →</button><button class="btn sub" id="pRe">はじめから</button>`)+`</div>`;
+  $('#pDetail').innerHTML=h;
+  const solved=s>=5;
+  drawLine($('#pLine'),{r:0.3,qLabel:'ページ数',show1:s>=1,show2:s>=2,name1:'本全体',name2:'読んだページ',
+    top1:T==='base'&&!solved?'□':'200ページ',top2:T==='cmp'&&!solved?'□':'60ページ',
+    bot2:T==='ratio'&&!solved?'□':'0.3',sub2:T==='ratio'&&!solved?'':'(30%)',
+    arrow:s>=4?(T==='ratio'&&!solved?'×□':'×0.3'):null});
+  $('#pPrev').onclick=()=>{ps.step--;renderPDetail();};
+  if($('#pNext'))$('#pNext').onclick=()=>{ps.step++;renderPDetail();};
+  if($('#pRe'))$('#pRe').onclick=()=>{ps.step=0;renderPDetail();};
+  if($('#pTry'))$('#pTry').onclick=()=>{showView('challenge');document.querySelector(`.filters .chip[data-f="${ps.type}"]`).click();window.scrollTo(0,0);};
+}
+
+/* ---------- タブ ---------- */
+function showView(v){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  ['patterns','explore','challenge','summary'].forEach(k=>$('#v-'+k).classList.toggle('hidden',k!==v));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+
+updExplore();
+startSet('all');
+openPattern('ratio');
+</script>
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる・学年の 漢字 -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.47.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.47.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.47.0" data-svgwords='{"割合":"わりあい"}' data-words='{"割合": "わり|あい", "割": "わり", "段": "だん", "厘": "りん"}' defer></script>
+</body>
+</html>

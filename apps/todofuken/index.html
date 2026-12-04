@@ -1,0 +1,744 @@
+<meta charset="utf-8">
+<title>都道府県マスター</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: 地図帳の色。左に地図（出題県を赤で示しズーム）、右に問題パネル。設定 → 出題 → 結果の3画面 */
+:root{
+  --bg:#eef3f1; --surface:#ffffff; --ink:#1f2b2a; --muted:#5e6d6a; --line:#d2ddd9;
+  --sea:#d7e9f2; --land:#f3efe2; --border:#9aa8a3; --hit:#e0453a; --hit-ink:#ffffff;
+  --ok:#2e9a5e; --ok-soft:#d8efe1; --ng:#d2493e; --ng-soft:#f8dcd8; --accent:#1f6f8b; --accent-ink:#ffffff; --cap:#1f2b2a;
+  --m1:#f2594b; --m1s:#ffe4e0; --m2:#f6b500; --m2s:#fff1c7; --m2d:#c98f00; --m3:#1fa776; --m3s:#d8f3e7; --m4:#8a5cf0; --m4s:#ece4ff; --m5:#2b8fd6; --m5s:#dcecfa; --m6:#e2589b; --m6s:#fde1ee;
+  --rc0:#4f8ff0; --rc1:#f2668b; --rc2:#2db37b; --rc3:#ff9a3c; --rc4:#9a6cf0; --rc5:#17b3c6; --rc6:#f2bf1a; --rc7:#8a6a4f;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101716; --surface:#18211f; --ink:#e7efec; --muted:#9db0ab; --line:#2b3835;
+  --sea:#13293a; --land:#2f3a33; --border:#6f817b; --hit:#ff6a5c; --hit-ink:#1a0d0b;
+  --ok:#4cc184; --ok-soft:#173a28; --ng:#ff7d70; --ng-soft:#47211d; --accent:#4fb3d4; --accent-ink:#06202a; --cap:#f3f6f5;
+  --m1:#ff7a6d; --m1s:#3d1f1c; --m2:#f6c22a; --m2s:#3a2f10; --m2d:#a87a00; --m3:#3cc690; --m3s:#14352a; --m4:#a888ff; --m4s:#2a2145; --m5:#55aaf0; --m5s:#16304a; --m6:#f27ab4; --m6s:#3f1a2d;
+  --rc0:#5f9bf2; --rc1:#f27a9b; --rc2:#3cc08a; --rc3:#ffa857; --rc4:#a983f2; --rc5:#2cc3d5; --rc6:#f2c94c; --rc7:#c49a78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101716; --surface:#18211f; --ink:#e7efec; --muted:#9db0ab; --line:#2b3835;
+  --sea:#13293a; --land:#2f3a33; --border:#6f817b; --hit:#ff6a5c; --hit-ink:#1a0d0b;
+  --ok:#4cc184; --ok-soft:#173a28; --ng:#ff7d70; --ng-soft:#47211d; --accent:#4fb3d4; --accent-ink:#06202a; --cap:#f3f6f5;
+  --m1:#ff7a6d; --m1s:#3d1f1c; --m2:#f6c22a; --m2s:#3a2f10; --m2d:#a87a00; --m3:#3cc690; --m3s:#14352a; --m4:#a888ff; --m4s:#2a2145; --m5:#55aaf0; --m5s:#16304a; --m6:#f27ab4; --m6s:#3f1a2d;
+  --rc0:#5f9bf2; --rc1:#f27a9b; --rc2:#3cc08a; --rc3:#ffa857; --rc4:#a983f2; --rc5:#2cc3d5; --rc6:#f2c94c; --rc7:#c49a78; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding-block:16px 24px;min-height:100vh;min-height:100dvh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:14px}
+button,input{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-family:var(--display);font-weight:900;font-size:1.5rem;margin:0}
+h1 small{display:inline-block;word-break:keep-all;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--muted);margin-left:10px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0}
+.btn{font:700 .95rem var(--body);border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:10px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-family:var(--display);font-weight:900;font-size:1.2rem;padding:12px 32px}
+.btn:disabled{opacity:.4;cursor:default}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+/* 設定 */
+.setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.setup .panel{display:flex;flex-direction:column;gap:12px}
+.lbl{font:900 1rem var(--display);display:flex;align-items:center;gap:8px}
+.lbl em{font-style:normal;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--surface);font-size:.85rem}
+.sub{font-size:.85rem;color:var(--muted);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{--c:var(--accent);--cs:var(--bg);position:relative;display:flex;align-items:center;gap:12px;text-align:left;border:3px solid transparent;background:var(--cs);border-radius:16px;padding:10px 14px 10px 10px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt .ic{flex:none;width:50px;height:50px;border-radius:14px;background:var(--surface);display:grid;place-items:center}
+.opt .ic svg{width:40px;height:40px}
+.opt .tx{display:flex;flex-direction:column;min-width:0}
+.opt b{font-family:var(--display);font-size:1.2rem;line-height:1.3;color:var(--ink)}
+.opt .tx>span{font-size:.85rem;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+.opt .ok-badge{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900;display:none;place-items:center;font-size:.9rem;border:3px solid var(--surface)}
+.opt[aria-pressed="true"]{border-color:var(--c);box-shadow:0 5px 0 var(--c)}
+.opt[aria-pressed="true"] .ok-badge{display:grid}
+.opt:disabled{opacity:.5;cursor:default;transform:none}
+.m-all{--c:var(--m1);--cs:var(--m1s)} .m-rand{--c:var(--m2);--cs:var(--m2s)} .m-region{--c:var(--m3);--cs:var(--m3s)} .m-review{--c:var(--m4);--cs:var(--m4s)}
+.m-choice{--c:var(--m5);--cs:var(--m5s)} .m-input{--c:var(--m6);--cs:var(--m6s)}
+.tip{margin:0;font-size:.88rem;color:var(--ink);background:var(--bg);border-radius:10px;padding:8px 12px;word-break:keep-all;overflow-wrap:anywhere}
+.tip:empty{display:none}
+.regions{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rchip{--c:var(--accent);font:700 .95rem var(--display);border:2px solid var(--c);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rchip::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.rchip small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:.75rem}
+.rchip[aria-pressed="true"]{background:var(--c);color:#fff}
+.rchip[aria-pressed="true"]::before{background:#fff}
+.rchip[aria-pressed="true"] small{color:inherit;opacity:.85}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.ck{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:700;background:var(--surface)}
+.ck:has(input:checked){border-color:var(--ink)}
+.ck input{width:18px;height:18px;accent-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.startrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:4px}
+.note{font-size:.9rem;color:var(--muted);margin:0;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.btn.go{background:var(--m2);color:#2b1d00;border:0;font:900 1.45rem var(--display);padding:14px 44px;border-radius:999px;box-shadow:0 6px 0 var(--m2d);transition:transform .1s,box-shadow .1s}
+.btn.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 0 var(--m2d)}
+.btn.go:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--m2d)}
+.hero{background:var(--sea)!important;border-color:transparent!important;position:relative;overflow:hidden}
+.hero .map{background:transparent;border:0;position:relative}
+.bubble{align-self:flex-start;background:var(--surface);border-radius:18px;padding:10px 18px;font:900 clamp(1.15rem,2.4vw,1.5rem) var(--display);position:relative;box-shadow:0 4px 0 var(--line);word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+.bubble::after{content:"";position:absolute;left:36px;bottom:-12px;border:8px solid transparent;border-top:12px solid var(--surface)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.people{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pchip{font:700 .9rem var(--display);border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pchip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.pchip.add{border-style:dashed;color:var(--muted)}
+.people input{font:700 .9rem var(--display);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;width:8em;background:var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px;font:700 .85rem var(--display)}
+.legend i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.pf.rc{fill:var(--c);stroke:var(--surface);stroke-width:.8;transition:fill .5s ease var(--dl,0s),opacity .3s}
+.pf.rc.off{fill:var(--land);stroke:var(--border)}
+.pf.weak{fill:var(--ng)!important}
+.hero .pf.rc{cursor:default}
+.hero.picking .pf{cursor:pointer}
+
+/* 地図 */
+.map{background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.map svg{display:block;width:100%;height:auto;aspect-ratio:800/650;max-width:100%}
+#vSetup,#vQuiz,#vResult{margin-block:auto}
+.quiz .map{width:100%;max-width:calc((100dvh - 110px) * 800 / 650);justify-self:center}
+.preview .map{max-width:calc((100dvh - 200px) * 800 / 650);margin:0 auto;width:100%}
+.pf{fill:var(--land);stroke:var(--border);stroke-width:.7;vector-effect:non-scaling-stroke;transition:fill .25s}
+.pf.ok{fill:var(--ok-soft)} .pf.ng{fill:var(--ng-soft)}
+.pf.hit{fill:var(--hit);stroke:var(--hit);}
+.pf.rsel{fill:var(--accent);opacity:.55}
+.inset{fill:none;stroke:var(--border);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.insetlbl{font:700 12px var(--body);fill:var(--muted)}
+.capdot{fill:var(--cap);stroke:var(--land);stroke-width:2;vector-effect:non-scaling-stroke}
+.caplbl{font-family:var(--display);font-weight:900;fill:var(--cap);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.mapbar{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.map::after{content:"地球地図日本（国土地理院）を加工して作成";position:absolute;left:10px;bottom:6px;font:700 11px var(--body);color:var(--muted);pointer-events:none;line-height:1.3}
+.mapbar .btn{padding:6px 12px;font-size:.85rem}
+
+/* 出題 */
+.quiz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:center}
+.qp{display:flex;flex-direction:column;gap:14px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.prog b{font-family:var(--display);font-size:1.1rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ask{word-break:keep-all;overflow-wrap:anywhere;font-family:var(--display);font-weight:900;font-size:clamp(1.25rem,2.6vw,1.6rem);margin:0;line-height:1.4}
+.ask em{font-style:normal;color:var(--hit)}
+.field{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.field .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.field .fh b{font-family:var(--display);font-size:1.05rem}
+.verdict{font-weight:900;font-family:var(--display)}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{font:700 1.2rem var(--display);border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 8px;cursor:pointer;min-height:56px;line-height:1.3}
+.ch:hover:not(:disabled){border-color:var(--accent)}
+.ch:disabled{cursor:default}
+.ch.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.ch.ng{background:var(--ng-soft);border-color:var(--ng)}
+.ch.dim{opacity:.45}
+.ch .key{display:inline-block;font:700 .7rem var(--body);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:6px;vertical-align:middle}
+ruby rt{font-size:.5em;font-weight:700;color:var(--muted)}
+.inp{display:flex;gap:8px;align-items:center}
+.inp input{flex:1;min-width:0;font:700 1.3rem var(--display);padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.inp input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.inp input.ng{border-color:var(--ng);background:var(--ng-soft)}
+.correct{font-family:var(--display);font-weight:700;font-size:1.1rem}
+.correct span{color:var(--ok)}
+.qnav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{font-size:.8rem;color:var(--muted)}
+
+/* 結果 */
+.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+.score{font-family:var(--display);font-weight:900;font-size:clamp(3rem,8vw,5rem);line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:.35em;color:var(--muted);margin-left:.2em}
+.byfield{display:flex;flex-direction:column;gap:6px}
+.byfield div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0;font-weight:700}
+.byfield span{font-variant-numeric:tabular-nums}
+.rlist{width:100%;border-collapse:collapse;font-size:.95rem}
+.rlist th,.rlist td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rlist th{font-size:.8rem;color:var(--muted)}
+.rlist td.ng{color:var(--ng);font-weight:700}
+.rlist td.ok{color:var(--ok)}
+.rlist td small{color:var(--muted);font-weight:400;margin-left:4px}
+.tblwrap{overflow-x:auto;max-height:60vh;overflow-y:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.stamp{font-family:var(--display);font-weight:900;font-size:1.3rem;color:var(--ok)}
+
+@media (max-width:860px){
+  .setup,.quiz,.result{grid-template-columns:minmax(0,1fr)}
+  .hero{order:-1}
+}
+@media (max-width:460px){.modes,.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>都道府県マスター<small>都道府県名・<wbr>県庁所在地・<wbr>地方名</small></h1>
+    <div class="actions">
+      <button class="btn" id="homeBtn" hidden>設定にもどる</button>
+      <button class="btn" id="fsBtn">全画面</button>
+    </div>
+  </header>
+
+  <!-- 設定 -->
+  <section id="vSetup" class="setup">
+    <div class="panel">
+      <div class="lbl"><em>1</em>出題のしかた</div>
+      <div class="modes" id="modes">
+        <button class="opt m-all" data-mode="all"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="30" rx="5" fill="var(--c)" opacity=".35" transform="rotate(-8 24 27)"/><rect x="10" y="8" width="28" height="32" rx="5" fill="var(--c)"/><text x="24" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Zen Maru Gothic,sans-serif">47</text></svg></span><span class="tx"><b>47問ぜんぶ</b><span>全国の<wbr>総テスト</span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+        <button class="opt m-rand" data-mode="rand"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="14" width="22" height="22" rx="5" fill="var(--c)" transform="rotate(-12 15 25)"/><circle cx="10" cy="21" r="2.2" fill="#fff"/><circle cx="15" cy="25" r="2.2" fill="#fff"/><circle cx="20" cy="29" r="2.2" fill="#fff"/><rect x="22" y="10" width="22" height="22" rx="5" fill="var(--c)" opacity=".75" transform="rotate(14 33 21)"/><circle cx="29" cy="17" r="2.2" fill="#fff"/><circle cx="37" cy="25" r="2.2" fill="#fff"/><circle cx="29" cy="25" r="2.2" fill="#fff"/><circle cx="37" cy="17" r="2.2" fill="#fff"/></svg></span><span class="tx"><b>ランダム10問</b><span>全国から<wbr>10問</span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+        <button class="opt m-region" data-mode="region"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c-8 0-14 6-14 14 0 10 14 26 14 26s14-16 14-26c0-8-6-14-14-14z" fill="var(--c)"/><circle cx="24" cy="18" r="6" fill="#fff"/></svg></span><span class="tx"><b>地方ごと</b><span>えらんだ<wbr>地方だけ</span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+        <button class="opt m-review" data-mode="review" id="modeReview"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="var(--c)"/><path d="M24 13v11l7 5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M8 12l3 8 8-3" stroke="var(--c)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>にがて復習</b><span><span id="weakCount">まちがえた<wbr>問題から</span></span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+      </div>
+      <div id="regionBox" hidden>
+        <div class="sub">地方をえらぶ（いくつでも・右の地図をタップしてもOK）</div>
+        <div class="regions" id="regions"></div>
+      </div>
+      <p class="tip" id="modeTip"></p>
+      <div class="lbl"><em>2</em>答えること</div>
+      <div class="checks">
+        <label class="ck"><input type="checkbox" id="fPref" checked> 都道府県名</label>
+        <label class="ck"><input type="checkbox" id="fCap" checked> 県庁所在地</label>
+        <label class="ck" id="fRegLbl"><input type="checkbox" id="fReg"> 地方名</label>
+      </div>
+      <div class="lbl"><em>3</em>答え方</div>
+      <div class="two" id="ansModes">
+        <button class="opt m-choice" data-ans="choice"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="17" height="14" rx="4" fill="var(--c)" opacity=".35"/><rect x="26" y="8" width="17" height="14" rx="4" fill="var(--c)"/><rect x="5" y="26" width="17" height="14" rx="4" fill="var(--c)" opacity=".35"/><rect x="26" y="26" width="17" height="14" rx="4" fill="var(--c)" opacity=".35"/><path d="M30 15l3 3 6-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>えらんで 答える</b><span>4つの<wbr>中から</span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+        <button class="opt m-input" data-ans="input"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="30" width="40" height="12" rx="4" fill="var(--c)" opacity=".35"/><path d="M14 30L34 8l6 6-20 22-8 2z" fill="var(--c)"/><path d="M30 12l6 6" stroke="#fff" stroke-width="2.5"/></svg></span><span class="tx"><b>書いて 答える</b><span>漢字でも<wbr>ひらがなでも<wbr>OK</span></span><i class="ok-badge" aria-hidden="true">✓</i></button>
+      </div>
+      <div class="checks">
+        <label class="ck"><input type="checkbox" id="optRuby"> ふりがなをつける</label>
+      </div>
+      <div class="startrow">
+        <span class="note" id="setupNote"></span>
+        <button class="btn go" id="startBtn">スタート！</button>
+      </div>
+    </div>
+    <div class="panel hero">
+      <div class="who">
+        <span class="sub">だれの きろく？</span>
+        <div class="people" id="people"></div>
+      </div>
+      <div class="bubble" id="heroBubble">47都道府県、<wbr>ぜんぶ<wbr>言えるかな？</div>
+      <div class="map" id="previewMap"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <!-- 出題 -->
+  <section id="vQuiz" class="quiz" hidden>
+    <div class="map" id="quizMap">
+      <div class="mapbar"><button class="btn" id="zoomBtn">全国を見る</button></div>
+    </div>
+    <div class="panel qp">
+      <div class="prog"><div class="bar"><i id="progBar"></i></div><b id="progTxt"></b></div>
+      <p class="ask" id="ask"></p>
+      <div id="fields"></div>
+      <div class="qnav">
+        <span class="hint" id="qHint"></span>
+        <button class="btn main" id="qBtn">こたえあわせ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="vResult" class="result" hidden>
+    <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+      <div class="lbl" id="resTitle">けっか</div>
+      <div class="score" id="score"></div>
+      <div class="stamp" id="stamp"></div>
+      <div class="byfield" id="byField"></div>
+      <div class="actions">
+        <button class="btn main" id="retryWrong">まちがえた問題だけもう一度</button>
+        <button class="btn" id="retryAll">同じ設定でもう一度</button>
+      </div>
+      <div class="map" id="resultMap"></div>
+    </div>
+    <div class="panel">
+      <div class="lbl" style="margin-bottom:8px">答えの一覧</div>
+      <div class="tblwrap"><table class="rlist" id="rlist"></table></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const MAP = {"paths":{"10":"M511.2,387L511.2,387L509.9,386.6L509.2,387.5L508.9,388.4L507.7,390.5L507.8,391.7L507,392.8L506,392.5L505.1,393.1L504.6,392.9L504.6,393.5L503.7,394.3L502.9,394.1L501.1,395.1L500.5,396.1L500.5,396.3L499.3,396.6L498.2,396.4L497.9,397.2L496.8,398.3L496.1,398.1L495.8,397.3L494.3,396.6L494.7,395.8L494.2,394.2L494.7,393.1L494.4,392.5L493.2,392.4L492.6,391.2L494.4,390.9L494,390.1L494.4,389.8L493.4,388.1L493.3,386.9L495,385.9L494.8,381.9L494.7,381.7L493.7,381.3L492.4,381.4L491.4,382L490.8,381.9L490.3,381.6L489.8,382.1L488.8,381.7L487,380.8L486.9,378.7L487.4,376.6L487.9,376.1L487.6,375.2L488.3,373.9L489.3,372.7L490.5,372.5L490.9,372.4L491.2,371.8L490.8,370.9L491.5,370.3L493.1,369.9L493.6,370.2L494.6,369.5L496.2,368.9L496.8,368.9L497.2,368L499.2,368.7L500.3,367.6L500.2,365.9L501.2,366.1L502.1,365.5L503.5,365.3L503.1,364.5L503.6,362.9L505.1,363L504.7,361.4L504.8,359.5L507.2,359.2L508.5,357.9L508.7,356.4L509.5,356.8L509.8,357.7L511.3,359L511.3,360.1L512.8,360.2L512.9,361L514,361L515.2,361.5L516.4,361.5L516.6,362L518,362.1L516.6,364.4L518.4,365.3L516.8,367.5L517.2,369.3L516.3,370.7L516,372.9L516.9,373.7L519.2,374.2L520.3,373.9L520.9,375L519.9,376.2L518.9,378.1L519.3,379.8L518.6,380.2L517.2,382.7L517.4,383.4L519,384.5L518.9,385.3L519.8,386.4L520.7,387L521.6,386.8L522.7,386.6L523.5,387.2L524.4,387.1L525.2,386.9L526.8,388.8L526.8,389.4L526.3,389.9L525.1,389.9L524.3,389.4L522.4,390.1L521.5,390.1L521.4,390.1L519.8,389.9L519,389.1L517.9,388.3L517.2,387.8L516.2,388.3L514.4,387.9L513.5,388.1Z","11":"M532.2,398.7L532.7,399.9L533.5,400.8L534.3,402.6L534,404.1L534.2,405.9L533.1,405.5L532.7,405.4L532.1,405.5L531.9,404.7L530.7,405L530.2,404.6L529.3,406.1L528,405.4L528,405.4L526.4,405.4L525.7,406.1L524.8,406.2L524.7,406.2L523.8,406.9L523.2,407.1L523.3,406.4L522.3,406.7L523.1,406.1L523.1,405.1L521.7,406.2L519.9,406.7L518.3,406.9L517.9,406.5L518,406.4L517.6,405.8L516.4,405.7L515.9,404.7L514.8,403.9L512.1,403.9L511.1,403.5L510.3,403L509.1,402.9L507.6,402.4L506.7,401.7L504.9,402.3L504.2,403.4L502.5,404L501.6,403.2L500,403.1L498.9,401.6L497.4,401.3L497.7,400.1L496.8,398.9L496.8,398.3L497.9,397.2L498.2,396.4L499.3,396.6L500.5,396.3L500.5,396.1L501.1,395.1L502.9,394.1L503.7,394.3L504.6,393.5L504.6,392.9L505.1,393.1L506,392.5L507,392.8L507.8,391.7L507.7,390.5L508.9,388.4L509.2,387.5L509.9,386.6L511.2,387L511.2,387L513.5,388.1L514.4,387.9L516.2,388.3L517.2,387.8L517.9,388.3L519,389.1L519.8,389.9L521.4,390.1L521.5,390.1L522.4,390.1L524.3,389.4L525.1,389.9L526.3,389.9L526.8,389.4L527.5,389.7L528,391.9L528.2,392.2L528.8,393.3L528.9,394.1L530.2,394.3L530.3,393.9L530.8,395.1L531.3,395.8L531.7,396.2L531.6,397.6Z","12":"M550.9,417.7L550.4,419.8L550.3,421.2L550.5,423.3L551,424.2L550.6,425.4L550.8,426.8L550.2,428.7L549,429.3L548.3,430.7L547.5,430.3L547.2,430.9L545.9,431L545.4,431.7L544.7,431.8L544.1,431.3L541.5,432.1L541.2,433.3L540.4,434.1L539.2,434.3L537.4,435.9L536.8,437.6L536.9,438.7L535.5,440L532.9,440.2L532.5,439.9L532,438.7L530.2,437.9L530.2,437.3L531.5,437.5L532.6,436.8L533.4,436.8L533.5,435.9L532.7,435.2L532.3,433.9L532.9,433L532.7,432.6L532.8,431.4L532.1,430.4L532.3,428.8L533.7,427.9L533.5,426.4L532.8,425L531,424.3L532.1,424.1L533.1,422.8L532.9,421.8L534.2,422.3L535.2,421.5L534.5,419.9L535.4,419.2L536.1,419.2L537,418.9L536.7,418.1L538.1,417.7L538.5,418.1L538.1,417.5L540,414.9L541.4,414.8L540.6,414.4L540.3,413.1L538.3,410.9L537.7,410.4L536.5,409.8L535.1,410.8L535.7,411.4L534.4,412.4L533.6,411.5L534,410.3L535,409.2L534.1,407.2L534.1,407.1L534.2,405.9L534,404.1L534.3,402.6L533.5,400.8L532.7,399.9L532.2,398.7L531.6,397.6L531.7,396.2L531.3,395.8L530.8,395.1L530.3,393.9L530.7,393.4L531.7,395.2L533.6,397.2L533.8,397.9L535.1,398.6L535.4,398.6L535.3,399.4L536,399.9L537.3,400.9L538.5,401.2L539.9,402.1L540.3,401.9L541.5,402.4L542.2,403.3L542.8,403.3L544.3,402.7L545.2,402.9L546.7,402.2L547.6,402.5L549.4,401L549.5,401L551.2,400.6L551.9,400L553.4,400.8L552.9,399.9L553.6,398.7L556.4,400.8L557.5,402.5L558,402.6L559.9,403.3L560.3,404.2L561.2,405.4L563.5,407L564.5,406.8L565.1,407.1L565,408.8L564.1,408.1L563.3,408.1L561.7,408.7L559.3,408.7L557.4,409.8L555.4,411.6L554.3,412.6L552.6,414.8L551.4,416.7Z","13":"M530.2,410.9L529.8,412.1L529.6,413.5L530.2,414.6L530.9,414.2L531.6,415.5L531.1,415.9L530,415.3L528.3,415.6L528.3,414.9L527.5,414.5L526.8,413.5L525.6,412.6L524.7,412.4L523.8,411.9L522.6,411.5L521.5,413L520.7,412.2L520.2,412.7L520.7,412.8L522.1,414.1L521.3,414.3L520.9,414.4L521.2,414.8L521.4,416.9L520.8,417L520.4,416.3L520.5,416L518.6,413.8L516.8,413L514.5,412.9L513.4,412.8L512.3,411.2L511.3,411.3L511.1,410.6L510.1,410.5L509.4,409.8L508.1,409.5L506.8,408.6L506.4,407.9L506.3,407.9L505.4,406.7L505,404.3L504.2,403.4L504.9,402.3L506.7,401.7L507.6,402.4L509.1,402.9L510.3,403L511.1,403.5L512.1,403.9L514.8,403.9L515.9,404.7L516.4,405.7L517.6,405.8L518,406.4L517.9,406.5L518.3,406.9L519.9,406.7L521.7,406.2L523.1,405.1L523.1,406.1L522.3,406.7L523.3,406.4L523.2,407.1L523.8,406.9L524.7,406.2L524.8,406.2L525.7,406.1L526.4,405.4L528,405.4L528,405.4L529.3,406.1L530.2,404.6L530.7,405L531.9,404.7L532.1,405.5L532.7,405.4L533.1,405.5L534.2,405.9L534.1,407.1L534.1,407.2L535,409.2L534,410.3L533.6,411.5L532.7,411.4L531.5,411.5L531.3,412.2L530.6,411.4L531,410.8ZM529.7,413.5L529.8,412.4L530.5,413.3L530.9,413.8Z","14":"M522.6,411.5L523.8,411.9L524.7,412.4L525.6,412.6L526.8,413.5L527.5,414.5L528.3,414.9L528.3,415.6L530,415.3L531.1,415.9L531.1,416.7L530.3,416.5L528.6,417.4L526.5,418L526.2,418.9L528,419.4L527.3,420.8L526.8,420.4L525.8,421.1L526.5,421.8L526.9,423.2L526.1,423.8L526.3,423.8L526.3,423.8L527.1,423.7L526.2,425L527.4,425.3L528.2,426.2L529.8,426.6L529.1,427.1L529.2,428.2L527.9,428.5L527.2,429L526.9,429.7L527.7,430.4L527.7,431.1L525.6,431L525.7,429.1L525.2,429L525.8,427.9L524.4,426.7L524.2,425.4L523.6,424.9L521.6,424.6L520,424.2L517.9,424.3L516.5,424.5L514.6,425L513.5,425.5L512.8,425.8L510.6,427.6L510.4,429.7L510.9,431.2L510.5,430.9L509.6,431.2L507,430.8L506.9,429.8L506.5,429.6L506.1,429.3L505.3,427.5L505.3,426.5L505.8,425.6L506.2,425.4L506.6,423.8L506.1,421.1L505.1,420.9L503.4,421.1L504,419.2L505.7,418.2L506.8,417.9L507.5,416.8L508.1,416.8L508.7,416.7L509.5,415.2L510.1,414.7L509.8,413.8L510.2,412.6L509.7,411.2L510.1,410.5L511.1,410.6L511.3,411.3L512.3,411.2L513.4,412.8L514.5,412.9L516.8,413L518.6,413.8L520.5,416L520.4,416.3L520.8,417L521.4,416.9L521.2,414.8L520.9,414.4L521.3,414.3L522.1,414.1L520.7,412.8L520.2,412.7L520.7,412.2L521.5,413Z","15":"M524.7,322.8L524.9,323.7L526.5,325.5L526.5,325.5L527.4,325.2L528.4,326.6L528,326.8L526.5,328.3L524.8,330.9L524.9,331.7L523.9,332.6L522.5,333.3L522.5,334.1L523.2,336.1L523.1,337.3L523.9,338L523.7,338.6L523,339L522.4,338.6L521,338.6L520.3,339L519.7,338.4L518.4,338.8L517.9,340.7L516.8,340.3L513.6,341.2L513.4,341L512.5,341.2L511.7,342.7L512.8,343.6L512.9,345.3L512.2,347.5L510.8,349.4L512.1,351.1L512.4,350.5L513.1,351.3L513.5,352.4L513,354.2L513.7,357L513.3,358.1L513.5,360.1L512.9,361L512.8,360.2L511.3,360.1L511.3,359L509.8,357.7L509.5,356.8L508.7,356.4L508.5,357.9L507.2,359.2L504.8,359.5L504.7,361.4L505.1,363L503.6,362.9L503.1,364.5L503.5,365.3L502.1,365.5L501.2,366.1L500.2,365.9L500.3,367.6L499.2,368.7L497.2,368L496.8,368.9L496.2,368.9L495.5,367.7L496.2,366.3L495.8,365.7L496.1,364.8L495.7,364L494.1,363.4L493.7,362.3L493.2,362.4L492.7,361.5L492.8,359.3L492.2,357.9L491.4,358L490.9,357.6L488.8,358L486.9,358.9L486.4,359.5L485.2,361.8L484.5,361.7L483.6,362.7L483.8,364.4L483.1,364.9L482.5,363.8L481.2,363.9L479.7,364.8L478.1,364.6L477.3,365.1L476.7,366.3L474.6,365.5L475.5,363L475,362.5L473.6,362.2L473.4,362.5L472.1,361.8L470.4,362L470.2,362.9L470.7,363.9L468.9,366.5L467.2,367.7L467.1,367.8L466.8,366.7L466.1,365.4L466.2,363.7L465.6,362.9L465.8,361.5L465.5,360.8L464.2,360.6L463.2,359.4L466.2,358.5L469.3,357.1L471.8,356.4L474.8,354.2L476.2,353.7L476.7,353L477.8,351.9L479.2,352.4L481.6,352L482.5,351.5L485.4,349L487.6,346.8L489.9,345.1L491.8,344L492.8,342.4L493.8,340.4L495.1,338.3L496.7,337L497.1,336.2L498.4,333.5L498.9,331.2L500,327.8L501.4,326.1L505.4,323.4L507.8,321.6L510.2,321L512.4,320L514.3,318.5L515.1,317.8L516.3,316.3L518,313.7L519.2,310.3L519.2,309L519.3,304.5L520.2,302.3L522,298.7L522.1,298L523.7,299.2L524.7,299.2L525.4,299.8L527.4,300.2L527.1,300.9L527.3,303L526.9,304.1L527.8,305.1L529.6,305.9L530.4,305.6L532.2,307.1L533,308.7L532.3,309.3L531.8,310.5L529.6,312L528.6,312L527.3,311.5L526.5,312.4L526.5,313.3L526.7,315.1L526.1,316.6L526.8,317.3L525.7,318.1L525.6,319.7L525.3,319.8L525.1,322.2ZM482.3,327.5L481.4,327.2L481.4,326.1L482.9,325.8L483.4,324.9L483.5,322.9L485.3,321.2L484.8,320L484,319.5L483.2,319.7L482.6,321.1L482,320.8L482.1,318.6L481.9,317.4L484.1,313.8L484.8,312.2L486.8,310.6L487.1,309.9L487.9,309.9L489,307.2L490.6,306.8L490.3,310L489.9,311.8L488.6,314L488.2,315.2L488.3,316.7L489.6,317.3L492,316.3L492.4,317.3L491.6,319.5L490.3,321.9L490.1,322.9L489.2,323.8L488,324.4L486.1,326.2L485.4,326.6L484.2,326.5ZM512.2,302.7L512.2,301.8L513.2,300.5L512.9,302.1Z","16":"M455.2,366.3L456.2,364.5L456.1,364L456.1,362.6L456.7,361.6L458.9,360.3L460.3,360.1L463.2,359.4L464.2,360.6L465.5,360.8L465.8,361.5L465.6,362.9L466.2,363.7L466.1,365.4L466.8,366.7L467.1,367.8L466.7,370.2L467,371.7L466.6,373.3L466.7,374.4L464.7,375.7L464.6,376.7L465.2,377.1L464.9,377.7L464.1,377.7L463.6,378.5L463.7,379.7L462.9,381L462.2,381.3L461.5,382.4L460,382.3L459.1,381.1L458,381L457.5,381.5L455.8,380.9L455.3,379.6L454.3,380.5L452.9,381L453,379.6L450.9,379.5L449.5,380.5L449.1,379.7L448.1,379.7L446.9,381.2L444.9,382.9L444.9,384.1L443.2,386.2L442.2,386.7L441.7,386.5L442.1,385.3L441.6,384.2L440.1,383.3L439.4,384L437.9,383.8L437.6,385.5L436.5,385.6L436.3,383.9L437,383.3L436.6,381.7L435.8,380.5L436.7,380L436.9,378.2L436.7,377.5L437.4,375.8L436.7,375.1L436.6,373.7L436.5,372.7L437.7,371.2L437.5,370L436.7,369.3L438.1,368.3L438.4,367.8L438.6,366.6L438.9,364.6L439.4,363.5L439.8,361.7L441.2,360.3L442.5,360.6L443,359.7L444.6,359.7L445,360L444.2,360.8L444.4,361.4L442.9,363.4L443.8,365.1L445.4,366.5L446.3,367.2L446.2,367.3L446.2,367.3L446.5,367.4L447.4,367.3L448.9,367.9L451,367.7L453.1,367.9L453.6,367.8Z","17":"M423.3,382.1L425.1,380.3L426.3,378.7L429.3,375L431.3,372.3L432.9,369.9L434.7,366.4L435.8,363.5L436.1,361.4L435.6,361L436.2,359.7L436.2,358.2L435.5,357.8L435.5,357.1L434.8,356.1L435.1,354.4L434.9,352.7L433.3,352.4L434.1,349.7L434.3,348.8L434.9,348.2L435.4,347.1L435,345.7L436.1,344.5L436.1,344.1L438.8,342.7L439.8,342.5L441.3,343L444.2,341.5L444.6,341.5L446.4,340.3L446.6,339.8L448.3,339L449.2,339L451.8,337.8L453.9,337.9L454.6,338.9L454.2,339.6L454.9,340.9L454.2,341.4L452.7,341.3L451.6,341.7L451.1,344L451.9,344.6L451.8,345.7L450.9,346.9L448.7,346.6L446.7,347.6L446.2,348.8L445.7,349.9L443.8,351.2L442.1,349.8L442.5,349.3L441.2,349.4L440.7,349.9L441.4,350.3L440.1,351.8L439.6,352.6L440.4,353L440.2,354L439.1,354.2L439.1,355.2L439.8,355.7L440.9,354.8L441.7,355.1L442.6,356.5L443.5,356.2L444.4,354.2L445.3,354.2L444.9,356.9L445,360L444.6,359.7L443,359.7L442.5,360.6L441.2,360.3L439.8,361.7L439.4,363.5L438.9,364.6L438.6,366.6L438.4,367.8L438.1,368.3L436.7,369.3L437.5,370L437.7,371.2L436.5,372.7L436.6,373.7L436.7,375.1L437.4,375.8L436.7,377.5L436.9,378.2L436.7,380L435.8,380.5L436.6,381.7L437,383.3L436.3,383.9L436.5,385.6L437.2,386.9L438.3,387.6L436.6,390.5L435.6,390.9L435.9,392.2L435.5,393.1L435.1,393.9L432.1,394.5L431.7,393.4L430.8,393L430.4,392.2L428.8,391.1L427.1,391.3L426.9,390.9L426,391.7L425.3,391.7L424.3,390.3L422.8,390.6L421.8,389.1L422,388L421,386.9L419.9,386.6L419.3,385.4L420.1,384.6L421.1,383.2L422.6,382.7ZM441.8,354.8L441.4,353.6L440.6,353.2L440.7,352.3L441.4,353.1L441.7,352.7L442.8,352.6L443.7,353.1L444.7,351.9L445.2,352.6L445.1,353.6L444.2,354.1L443.4,353.7L442.7,354.6Z","18":"M426.9,390.9L427.1,391.3L428.8,391.1L430.4,392.2L430.8,393L431.7,393.4L432.1,394.5L435.1,393.9L435.4,394.6L434.4,395.3L434.2,397.4L435,397.6L435,399L436.2,399.3L436,400.2L436.8,400.7L437.4,402.8L436.5,403.4L436,405.1L434,404.7L433.5,405.3L432.1,405.6L431.5,404.7L430.7,405.5L430.1,405L429.1,405.8L427.6,405.4L427.3,406.4L427,406.8L426.4,405.8L425.2,405.9L424.2,405.5L423,405L422.4,405.3L421.5,405.7L421.1,406.8L421.3,408L420.2,409.2L419.8,410.3L417.1,408.5L415.7,408.6L415.2,409.7L416.5,412.6L416,413.6L414.5,413.1L414.2,415.2L413.5,414.7L413,415.2L411.7,415.1L411,416.6L410.2,416.7L409.1,415.4L408.2,417.2L408,418.8L407.2,419.9L406.3,420.2L406,419.6L404.7,419.5L404.6,420.5L404,420.5L403.3,421.6L401.7,421.6L401.1,422.1L399.3,421.1L395.9,420.6L395.7,418.9L394.7,418.7L394.4,417.8L393.9,417.5L393.6,416.8L394.1,415.5L393.4,414.8L393.7,413.9L394.6,413.5L394,414.6L395,414.9L395.6,413.9L395.2,415.5L396,416.2L397.3,416.1L398.2,415.3L399.1,414.4L400.1,414.1L399.2,415.2L398.9,416.3L398.3,416.3L398.2,416.6L399.5,416.7L400.1,416.2L402.4,416.3L403.2,414.5L401.8,415.1L401.9,414.4L401,414.2L401.8,413.3L402.9,413.4L403.2,414.4L403.8,414.1L404.4,415.1L405.6,414.7L404.6,413.3L405,413.3L405.8,413.6L406.3,412.9L406.3,412.1L405.4,411.8L405.1,410.5L406,410.8L406.7,411.9L408.9,411.7L410.5,410.7L409.8,410.1L410.2,409L409.9,407.2L411.6,406L412.2,407L412.2,408.7L411.8,409.2L412.6,410.2L413.3,410L413.7,409.1L414.2,406L414.2,405.5L413.3,403.6L411.5,401.7L411,400.8L411.1,399.3L410,397.6L410.2,396.8L411.7,395.4L412.5,392.8L413.1,391.8L414.4,390.7L414.6,390.1L415.7,388.1L415.5,387.1L417.3,386.8L419.3,385.4L419.9,386.6L421,386.9L422,388L421.8,389.1L422.8,390.6L424.3,390.3L425.3,391.7L426,391.7Z","19":"M497.4,401.3L498.9,401.6L500,403.1L501.6,403.2L502.5,404L504.2,403.4L505,404.3L505.4,406.7L506.3,407.9L506.4,407.9L506.8,408.6L508.1,409.5L509.4,409.8L510.1,410.5L509.7,411.2L510.2,412.6L509.8,413.8L510.1,414.7L509.5,415.2L508.7,416.7L508.1,416.8L507.5,416.8L506.8,417.9L505.7,418.2L504,419.2L503.4,421.1L502,421.8L501.7,421.5L500.4,422.1L499.8,422L497.4,422.5L495.9,422.8L495.6,421.4L494.5,421.2L493.6,421.4L493.2,419.9L492.7,419.4L491.1,420.9L491,422L491.2,423.8L490.5,424.5L490.6,426.5L491.2,428L490.8,429L489.9,430.2L487.9,429.6L486.9,428.9L486.5,427.2L485.9,426.1L486.1,425.1L484.9,424L483.3,424.9L482.4,424.3L482.2,422.6L481.6,422.1L482.4,420.9L482.4,419.4L482,418.9L482.8,416.6L482.5,415.2L482.1,414.8L481.5,411.5L481.2,411.6L480.5,410.5L480.1,408.6L481.6,407.3L480.7,406.3L480.2,405.7L481.9,402.3L483.3,403.2L484.6,401.5L485.7,399.4L486,398.9L486,398.9L488.3,399.6L488.7,400.1L488.7,401.6L489.8,401.8L490.1,401.2L490.4,400.8L493.7,401.3L493.6,402.6L494,402.8L495.2,402.7L496,401.9Z","20":"M483.1,364.9L483.8,364.4L483.6,362.7L484.5,361.7L485.2,361.8L486.4,359.5L486.9,358.9L488.8,358L490.9,357.6L491.4,358L492.2,357.9L492.8,359.3L492.7,361.5L493.2,362.4L493.7,362.3L494.1,363.4L495.7,364L496.1,364.8L495.8,365.7L496.2,366.3L495.5,367.7L496.2,368.9L494.6,369.5L493.6,370.2L493.1,369.9L491.5,370.3L490.8,370.9L491.2,371.8L490.9,372.4L490.5,372.5L489.3,372.7L488.3,373.9L487.6,375.2L487.9,376.1L487.4,376.6L486.9,378.7L487,380.8L488.8,381.7L489.8,382.1L490.3,381.6L490.8,381.9L491.4,382L492.4,381.4L493.7,381.3L494.7,381.7L494.8,381.9L495,385.9L493.3,386.9L493.4,388.1L494.4,389.8L494,390.1L494.4,390.9L492.6,391.2L493.2,392.4L494.4,392.5L494.7,393.1L494.2,394.2L494.7,395.8L494.3,396.6L495.8,397.3L496.1,398.1L496.8,398.3L496.8,398.9L497.7,400.1L497.4,401.3L496,401.9L495.2,402.7L494,402.8L493.6,402.6L493.7,401.3L490.4,400.8L490.1,401.2L489.8,401.8L488.7,401.6L488.7,400.1L488.3,399.6L486,398.9L486,398.9L485.7,399.4L484.6,401.5L483.3,403.2L481.9,402.3L480.2,405.7L480.7,406.3L481.6,407.3L480.1,408.6L480.5,410.5L481.2,411.6L480.2,414.4L479.1,414.5L479.3,415.5L478.7,416.4L478.7,417.2L479.5,417.5L479.2,418.8L478.1,419L478.1,420L479.1,421.2L478.8,422.3L477.2,423L477,423.5L476,423.3L475.1,424.2L474.8,425L474.1,424.9L473.2,425.6L472,425.9L471.4,426.8L470.9,426.6L470.1,428.1L469.1,428.4L467.7,428.7L465.3,427.6L464.9,427.6L463.5,427.7L463.2,428.1L460.8,428.9L460.8,428.1L459.8,426.7L460.3,425.3L460.1,424.5L460.7,424.2L461.6,423.5L461.5,421.9L460.7,421L461.9,421.3L462.6,421L461.3,419.2L462.6,418.3L462.6,416.8L462.1,416.1L461,415.6L460.5,414.5L460.7,413.8L459.6,413.8L458.9,412.9L459.9,411.2L458.8,410L458.1,408.6L457,406.8L455.3,406.3L455.2,405.5L454.1,405.5L453,404.8L453.3,403.6L453.9,403.7L454.3,402.3L454.8,401.8L456.6,401.3L457.8,401.7L458,400.9L458.7,399.9L459.3,399.8L459.9,398.3L461.4,397.4L461.7,396.6L462.2,394.6L461,394.2L460.2,393.3L460.4,392.3L461.5,391.2L461.7,390.2L461.3,389L462.3,387.3L463.3,386.4L463.3,384.3L462.4,383.4L461.5,383L461.5,382.4L462.2,381.3L462.9,381L463.7,379.7L463.6,378.5L464.1,377.7L464.9,377.7L465.2,377.1L464.6,376.7L464.7,375.7L466.7,374.4L466.6,373.3L467,371.7L466.7,370.2L467.1,367.8L467.2,367.7L468.9,366.5L470.7,363.9L470.2,362.9L470.4,362L472.1,361.8L473.4,362.5L473.6,362.2L475,362.5L475.5,363L474.6,365.5L476.7,366.3L477.3,365.1L478.1,364.6L479.7,364.8L481.2,363.9L482.5,363.8Z","21":"M436,405.1L436.5,403.4L437.4,402.8L436.8,400.7L436,400.2L436.2,399.3L435,399L435,397.6L434.2,397.4L434.4,395.3L435.4,394.6L435.1,393.9L435.5,393.1L435.9,392.2L435.6,390.9L436.6,390.5L438.3,387.6L437.2,386.9L436.5,385.6L437.6,385.5L437.9,383.8L439.4,384L440.1,383.3L441.6,384.2L442.1,385.3L441.7,386.5L442.2,386.7L443.2,386.2L444.9,384.1L444.9,382.9L446.9,381.2L448.1,379.7L449.1,379.7L449.5,380.5L450.9,379.5L453,379.6L452.9,381L454.3,380.5L455.3,379.6L455.8,380.9L457.5,381.5L458,381L459.1,381.1L460,382.3L461.5,382.4L461.5,383L462.4,383.4L463.3,384.3L463.3,386.4L462.3,387.3L461.3,389L461.7,390.2L461.5,391.2L460.4,392.3L460.2,393.3L461,394.2L462.2,394.6L461.7,396.6L461.4,397.4L459.9,398.3L459.3,399.8L458.7,399.9L458,400.9L457.8,401.7L456.6,401.3L454.8,401.8L454.3,402.3L453.9,403.7L453.3,403.6L453,404.8L454.1,405.5L455.2,405.5L455.3,406.3L457,406.8L458.1,408.6L458.8,410L459.9,411.2L458.9,412.9L459.6,413.8L460.7,413.8L460.5,414.5L461,415.6L462.1,416.1L462.6,416.8L462.6,418.3L461.3,419.2L462.6,421L461.9,421.3L460.7,421L461.5,421.9L461.6,423.5L460.7,424.2L460.1,424.5L460.3,425.3L459,425.9L456,427.9L454.6,426.9L454.6,426.4L453.3,426.5L453.4,425.9L452.2,425.2L451.2,425.2L449.5,426.5L448.4,426.6L448,425.9L445.7,424.7L445.5,425.1L443.9,423.1L444,422.2L442.6,421.5L441.8,420.6L442.3,419.8L441.2,420.2L441.2,420.8L440,421.5L439,421.6L437.2,422.4L435.9,422L435.4,421.8L435.3,421.8L434.6,422.8L433.7,424.7L433,425.5L432.1,426.8L432.2,427.3L431.9,428.9L431.9,430.9L431.1,429.7L431,430.5L430.1,430.3L429.4,429.1L428.4,428.1L427.6,426.4L427.3,426.1L426.5,426.9L425.3,426.9L424.6,427.6L423.7,427.5L422.6,426.5L423.1,426.1L423,424.8L423.4,424.3L424,422.3L423.9,421.5L424.8,420.9L423.8,419.6L424.3,418.6L423.1,416.7L423.5,415.4L422.6,414.2L421.8,415.1L420.9,414.6L421.1,413.1L420.9,411.7L420.1,411.8L419.8,410.3L420.2,409.2L421.3,408L421.1,406.8L421.5,405.7L422.4,405.3L423,405L424.2,405.5L425.2,405.9L426.4,405.8L427,406.8L427.3,406.4L427.6,405.4L429.1,405.8L430.1,405L430.7,405.5L431.5,404.7L432.1,405.6L433.5,405.3L434,404.7Z","22":"M492.7,419.4L493.2,419.9L493.6,421.4L494.5,421.2L495.6,421.4L495.9,422.8L497.4,422.5L499.8,422L500.4,422.1L501.7,421.5L502,421.8L503.4,421.1L505.1,420.9L506.1,421.1L506.6,423.8L506.2,425.4L505.8,425.6L505.3,426.5L505.3,427.5L506.1,429.3L506.5,429.6L506.9,429.8L507,430.8L509.6,431.2L508.5,433.1L508.4,434.9L509.2,435.4L508.8,436.7L509.2,437.6L510.7,438.4L510.8,439.4L510.3,441.4L508.8,442.4L508.7,443.5L508,445.1L507,445.9L506.1,446.7L505.9,447.7L505.3,448.8L505.7,449.7L504.8,450.2L504.9,449.6L503.6,450.2L503.1,451.2L500.6,452.1L500.1,451.2L499.6,451.4L498.9,450.2L499.4,449.6L497.9,448.4L497.9,447.5L499,446L498.2,444.5L498.6,444.2L498.7,442.2L498.3,441.2L499.4,440.3L498.9,439.1L498.5,438.2L499.3,435.8L501.2,436.2L502.1,435.7L502.7,436L503.1,434.8L502.5,434.9L502,433.9L500.6,432.5L498.2,431.6L496.4,431.4L494.6,432.2L492.5,432.4L491.9,432.8L491.2,434.6L490.3,435.1L490.2,436.7L490.6,435.9L491.2,436.2L490.6,437.4L489.3,438.2L487.4,439L485.6,440L485.3,440.7L484.6,441.9L485,443.2L483.6,445.8L482,446.8L481.1,447.7L480.4,449.6L480.3,450.8L480.7,451.5L481.6,452.1L480.3,452.3L476.6,450.6L473.1,449.7L471.3,449.7L467.6,450.5L463.8,449.5L461.2,449.2L457.6,449.3L457.8,448.3L457.3,446.4L457.9,444.9L457.7,443.9L458.1,443.3L459.8,442.4L460.9,442.4L461.3,441.6L462.6,440.8L463,439.3L463.8,438.8L464.8,436.8L464.7,436.1L465.8,434.6L467,433.6L467.1,432.8L467.8,432.5L467.9,431.6L468.6,430.2L467.9,429.5L469.1,428.4L470.1,428.1L470.9,426.6L471.4,426.8L472,425.9L473.2,425.6L474.1,424.9L474.8,425L475.1,424.2L476,423.3L477,423.5L477.2,423L478.8,422.3L479.1,421.2L478.1,420L478.1,419L479.2,418.8L479.5,417.5L478.7,417.2L478.7,416.4L479.3,415.5L479.1,414.5L480.2,414.4L481.2,411.6L481.5,411.5L482.1,414.8L482.5,415.2L482.8,416.6L482,418.9L482.4,419.4L482.4,420.9L481.6,422.1L482.2,422.6L482.4,424.3L483.3,424.9L484.9,424L486.1,425.1L485.9,426.1L486.5,427.2L486.9,428.9L487.9,429.6L489.9,430.2L490.8,429L491.2,428L490.6,426.5L490.5,424.5L491.2,423.8L491,422L491.1,420.9Z","23":"M438.1,434.5L438.1,433.1L437.3,435L437.1,434.3L437.4,433L436.7,433.1L437.1,435.1L436.3,435.3L436.1,434.3L435.7,435.7L434.9,435.4L434.3,433.2L433.2,432.1L432.8,431.6L431.9,430.9L431.9,428.9L432.2,427.3L432.1,426.8L433,425.5L433.7,424.7L434.6,422.8L435.3,421.8L435.4,421.8L435.9,422L437.2,422.4L439,421.6L440,421.5L441.2,420.8L441.2,420.2L442.3,419.8L441.8,420.6L442.6,421.5L444,422.2L443.9,423.1L445.5,425.1L445.7,424.7L448,425.9L448.4,426.6L449.5,426.5L451.2,425.2L452.2,425.2L453.4,425.9L453.3,426.5L454.6,426.4L454.6,426.9L456,427.9L459,425.9L460.3,425.3L459.8,426.7L460.8,428.1L460.8,428.9L463.2,428.1L463.5,427.7L464.9,427.6L465.3,427.6L467.7,428.7L469.1,428.4L467.9,429.5L468.6,430.2L467.9,431.6L467.8,432.5L467.1,432.8L467,433.6L465.8,434.6L464.7,436.1L464.8,436.8L463.8,438.8L463,439.3L462.6,440.8L461.3,441.6L460.9,442.4L459.8,442.4L458.1,443.3L457.7,443.9L457.9,444.9L457.3,446.4L457.8,448.3L457.6,449.3L453,450.3L448,451.8L446.6,452.4L445.1,452.3L442.6,452.8L443.9,450.1L444.6,449.6L444.7,450.2L445.8,450.7L446.2,449.8L447.5,449.8L448.1,449.3L449.2,449.1L450.3,448.3L450.4,447.6L451.7,447.1L451.9,449L452.3,446.9L452.5,444.7L451.7,443.9L450.7,444.1L449.3,443.6L448.5,443.8L448.2,445.2L447.6,445.6L447.5,444.7L445.9,444.6L444.9,445.2L444.3,444.7L443,445.1L442,443.5L441.2,443.3L440.7,442L441.5,440L441.7,438.1L441.7,437.9L441.4,439L441.3,439.8L440.3,441.7L439.6,443.6L439.4,445.3L440.2,446.2L440.9,446.7L441.3,448L439.8,447.9L438,446.8L437.3,446.1L437,445.5L437.7,443.5L437.6,441.7L436.4,440.8L436.6,438.6L436.5,437.6L437.4,435.9L438.1,436L437.5,435.7Z","24":"M422.9,437.9L423.5,436.6L423.8,436L423.7,435.3L423.7,434.1L424.4,433.5L424.5,432.7L424.3,431L424.7,429.6L423.5,428.7L423.7,427.5L424.6,427.6L425.3,426.9L426.5,426.9L427.3,426.1L427.6,426.4L428.4,428.1L429.4,429.1L430.1,430.3L431,430.5L431.1,429.7L431.9,430.9L432.8,431.6L433.2,432.1L434.3,433.2L434.9,435.4L434.3,434.8L432.7,435.4L431.8,435.9L431.1,436.4L430.7,440.1L429.8,441.9L428.4,443.7L427.2,445.7L426.7,447.9L427.5,448.6L427.6,450.4L426.9,451.4L428.2,451.3L429.3,451.7L430.7,452.3L431.1,453.1L432.2,453.9L433.4,454.2L434.8,455.4L435.8,455.4L436,456.3L436.5,455.5L437.1,456.6L437.7,456.6L438.1,458.2L438.6,457.6L439.5,458.1L439.6,459.2L439,459.8L439.1,460.7L437.7,460.1L437.7,461.6L438.4,463.1L438.1,463.7L438.6,464.5L437.6,464.6L436.8,465.5L436.2,465.5L433.8,464.7L434.2,464.4L436.4,464.7L436.7,463.3L435.1,463.2L435.7,463.7L434.7,463.8L434.5,463.2L433.8,463.8L432.7,463.4L431.7,464.1L432.5,462L432,461.6L430.2,463.2L431.4,462.8L429.1,465.1L428.5,465.1L428.2,464.3L428.8,463.8L427.3,464.1L425.9,464.7L426.2,465.7L425.1,466.3L424.2,465.6L424.1,466.5L423.4,466.5L421.6,467.3L420.8,466.8L420.2,467.9L419.3,467.9L418.5,468.6L418.7,470.4L419.5,470.4L419.2,471.1L418.2,471.6L417.6,471.5L417.6,470.5L416.8,471L417.1,471.5L415.9,471.9L416.3,472.4L417.4,472.4L417.3,473.4L418.5,474.1L417.7,475.3L418.1,476L417.5,476.3L416.1,474.9L416.8,476.9L415.8,477L415.7,478L414.7,477.8L413.8,478.3L413.4,479.3L413,478.7L411.3,481L410.1,483.6L409.4,485.5L408.6,485L408,485.4L407.2,485L407.1,484.1L405.9,483.2L405.6,482.3L404.5,481.7L404.6,479.5L405.1,480L405.8,479.7L405.4,478.1L406.3,477.8L407,476.9L408.3,477.4L408.6,476L409.3,476.4L409.7,475.7L409.2,474.7L409.5,474.3L410,473.3L411.2,473.4L412.6,473.8L412.4,471.5L413.2,471.6L412.8,470.3L413.1,468.3L412.5,467.1L413.8,465L412.7,463L413.8,462.5L412.9,461.7L412.6,460.6L412,459.6L412.8,457.8L413.9,457.5L416.4,457.4L416.8,456L416.8,454.3L415.2,454.6L415.1,453.4L414.3,453L413.3,453.1L411.5,452.1L411.9,450.6L412,449.3L412.7,448.4L411.8,447.3L412.3,446.9L411.8,446L411,445.2L410.8,443.9L412.1,443.6L413.1,442.8L412.9,442.1L414.2,441.2L412.9,440.5L413.8,439.6L414.4,440.4L415.5,440.2L416.7,441L418.2,441.5L419.2,441L421.9,439.7L422.2,438.3ZM437.4,455.6L437.2,455.2L438.7,454.3L438.5,454.9Z","25":"M408.4,440.4L408.3,439.8L406.9,440.7L405.9,439.8L406.4,437.7L405.6,436.7L405.5,435.9L404.8,435.9L405,435.1L404.5,433.8L405,432.8L405.7,430.5L405.1,427L406.1,424.6L405.3,424.9L404.6,423.2L404.1,423L403.3,421.6L404,420.5L404.6,420.5L404.7,419.5L406,419.6L406.3,420.2L407.2,419.9L408,418.8L408.2,417.2L409.1,415.4L410.2,416.7L411,416.6L411.7,415.1L413,415.2L413.5,414.7L414.2,415.2L414.5,413.1L416,413.6L416.5,412.6L415.2,409.7L415.7,408.6L417.1,408.5L419.8,410.3L420.1,411.8L420.9,411.7L421.1,413.1L420.9,414.6L421.8,415.1L422.6,414.2L423.5,415.4L423.1,416.7L424.3,418.6L423.8,419.6L424.8,420.9L423.9,421.5L424,422.3L423.4,424.3L423,424.8L423.1,426.1L422.6,426.5L423.7,427.5L423.5,428.7L424.7,429.6L424.3,431L424.5,432.7L424.4,433.5L423.7,434.1L423.7,435.3L423.8,436L423.5,436.6L422.9,437.9L422.2,438.3L421.9,439.7L419.2,441L418.2,441.5L416.7,441L415.5,440.2L414.4,440.4L413.8,439.6L412.9,440.5L414.2,441.2L412.9,442.1L413.1,442.8L412.1,443.6L410.8,443.9L411,442.8L410.2,441.8L409.2,442L408.4,441.5Z","26":"M405.9,439.8L406.9,440.7L408.3,439.8L408.4,440.4L408.4,441.5L409.2,442L410.2,441.8L411,442.8L410.8,443.9L411,445.2L411.8,446L410.9,447.2L409.6,446.8L409.1,445.8L408.2,445.9L407.6,445.2L406.5,447L405.2,447.1L402.9,446.3L402.2,446.1L401.6,445.2L401.4,444.1L401.9,443.1L401.5,442.4L401.3,442.3L401.1,442L400.4,441.4L400,440.1L400,439.8L399.6,439.2L398.8,438.1L398.4,438L397.8,437.6L397.9,436.5L396.6,436.6L396.1,437.7L396.8,437.8L396.6,438.6L395.6,438.6L395.1,438.1L393.8,437.3L394.1,435.7L392.3,434.9L390.6,434.8L390.6,433.9L390.3,433.4L391.2,432.2L391,431.3L391,430.1L389.5,429.8L389.5,429.3L387.6,429.4L387.8,428.3L386.1,428.1L385.8,428.6L384.6,428.3L385,427.4L384.5,426.5L383.7,426.1L383.9,424.9L382.2,424.5L380.9,425.6L380.6,424.5L379.1,424.2L379.1,423.7L376.8,422.7L376.3,422.3L376.5,419.3L376.9,418.8L377.2,418.6L378.5,419.4L379.6,419.4L380.5,418.9L380.6,417.2L380.2,416.3L380.5,415L380.3,413.8L379,413.9L377.7,414.6L376.8,414.7L376.4,413.4L374.6,411.7L375.2,410.5L375.1,408.9L375.6,409.4L376.9,409.5L378.2,408.8L378.9,407.7L380,407.9L381.3,407.2L382.1,406L384,405.7L385.6,405L386.9,405L388.5,406.8L388.4,407.6L389,408L388.9,409.2L387.9,409.1L387.3,409.6L387,410.8L385.3,412.7L385.3,414L386.4,412.2L387,412.2L386.9,414.1L388.2,414.9L389.4,414.6L389.7,415.4L388.9,417.2L390,416.6L390.2,415.9L391.7,416.5L391.5,415L391.1,415.5L390,415.5L389.8,414.3L391.1,413.3L392.7,413.1L393,412.2L393.5,412.2L393.5,413.1L394.6,413.5L393.7,413.9L393.4,414.8L394.1,415.5L393.6,416.8L393.9,417.5L394.4,417.8L394.7,418.7L395.7,418.9L395.9,420.6L399.3,421.1L401.1,422.1L401.7,421.6L403.3,421.6L404.1,423L404.6,423.2L405.3,424.9L406.1,424.6L405.1,427L405.7,430.5L405,432.8L404.5,433.8L405,435.1L404.8,435.9L405.5,435.9L405.6,436.7L406.4,437.7Z","27":"M399.5,447.1L399.4,448.6L399.2,449.3L399,450.4L398.8,450.7L399.7,451.6L399.4,452.2L398.7,453.1L398.9,453.3L399.2,453.7L399.4,454.7L399.6,456.3L399.6,456.3L399.7,456.9L399,457.9L399.4,458.5L398.9,458.9L398.5,459.5L397.5,459.4L395.8,459.8L394.5,460.6L393.8,461.1L393.1,460.1L392.1,460.6L391.8,460.6L391.5,460.6L390.7,460.8L390.3,461.3L388.4,461L388.1,461.7L386.9,462.4L386.6,461.6L386.2,461.8L384.7,462.2L384.1,461.9L384,462.7L382.3,463.2L381,463.2L380.5,461.7L381.7,461.2L383.7,460.8L384.5,460.5L385.6,459.3L386.6,458.6L386.9,458.3L388.2,457.2L389.2,456.2L389.6,454.6L389.8,454.3L391.2,453.9L391.8,453.1L392.1,452.5L391,452.3L390.7,450.8L392.2,452.1L392.3,451.1L391.5,451L391.9,450.5L392.3,449L391.2,448.7L391.4,447.8L390.9,447.1L392.8,445.6L392.3,444.2L392.2,443.3L391.7,442.9L391.4,442.2L392.2,440L392.5,439.3L391.6,438.7L393.2,438L391.7,437.8L390.6,437L389.4,436.5L389.7,434.2L389.3,434.1L389.6,433.1L390.3,433.4L390.6,433.9L390.6,434.8L392.3,434.9L394.1,435.7L393.8,437.3L395.1,438.1L395.6,438.6L396.6,438.6L396.8,437.8L396.1,437.7L396.6,436.6L397.9,436.5L397.8,437.6L398.4,438L398.8,438.1L399.6,439.2L400,439.8L400,440.1L400.4,441.4L401.1,442L401.3,442.3L401.5,442.4L401.9,443.1L401.4,444.1L400.9,444L400.3,445.4L400.6,446.2L399.5,447.1Z","28":"M388.4,445.8L387.7,446L387.2,446.6L385.5,446.7L383.6,448L383.8,448.6L381.5,448.8L379.8,449.4L378.5,448.7L377.3,448.7L375,447.3L373.8,446.2L373.1,445.7L372.4,446L371.9,445.5L371.9,444.6L371.6,444.9L370.4,443.7L368.7,443.1L367.4,443.4L367.2,442.6L366.7,443.4L364.3,443.1L363.4,443.1L363,442.6L361.2,443.6L361.1,442.2L360.5,443.7L359.2,444.6L358.3,444.7L357.8,443.9L356.3,444.7L356.1,444L356.8,442.9L356.2,442.4L356.3,441.6L355.6,441L354.8,440.6L354.3,439.6L354.7,438.3L355.7,437.5L354.5,435.9L355.2,435.3L355.6,434L355,433.2L355.6,432.4L356.7,432.2L356.8,430.7L357.8,430.4L358.4,428.3L359.8,428.3L359.9,426.8L359,426.4L359,425.5L359.7,424.6L360.8,425.1L363.4,423.4L363.2,421L363.1,419.9L362.2,419.4L362.4,417.4L361.2,416.8L361.1,415.7L361,414.4L360.5,413.9L360.9,412.9L360.4,411.9L360.5,411.1L359.3,410L361.9,409.6L364,408.2L364.8,408.1L365.3,408.8L366,408.5L367.5,409.3L368.7,408.4L370,408.9L370.8,408.8L372.4,408.7L372.9,408.4L374.1,409L375.1,408.9L375.2,410.5L374.6,411.7L376.4,413.4L376.8,414.7L377.7,414.6L379,413.9L380.3,413.8L380.5,415L380.2,416.3L380.6,417.2L380.5,418.9L379.6,419.4L378.5,419.4L377.2,418.6L376.9,418.8L376.5,419.3L376.3,422.3L376.8,422.7L379.1,423.7L379.1,424.2L380.6,424.5L380.9,425.6L382.2,424.5L383.9,424.9L383.7,426.1L384.5,426.5L385,427.4L384.6,428.3L385.8,428.6L386.1,428.1L387.8,428.3L387.6,429.4L389.5,429.3L389.5,429.8L391,430.1L391,431.3L391.2,432.2L390.3,433.4L389.6,433.1L389.3,434.1L389.7,434.2L389.4,436.5L390.6,437L391.7,437.8L393.2,438L391.6,438.7L392.5,439.3L392.2,440L391.4,442.2L391.7,442.9L392.2,443.3L392.3,444.2L392.8,445.6L390.9,447.1L389.9,447.1ZM386.1,447.6L386.1,447L387.2,446.9L387.3,447.5ZM384.9,448.6L384.4,447.7L385,447.4L385.8,448.6ZM360.8,448.1L360.8,447.1L361.8,447L361.9,448ZM374.2,458.1L374.1,459.8L374.7,460.5L374.9,461.5L375.6,462L375.8,463.3L373.2,464.2L370.7,465.7L368.6,466L368.6,465.3L367.7,464.7L368.3,463.4L366.3,463.9L366.9,463.4L366.5,461.8L367.3,460.7L368,460.9L369.2,459.7L370.8,456.8L371.8,455.2L372.4,455.3L374.1,453L375.6,452.3L377.3,450.2L377.9,450L378.6,451.3L377.6,452.5L377.1,454.1L374.2,457.3Z","29":"M411.9,450.6L411.5,452.1L413.3,453.1L414.3,453L415.1,453.4L415.2,454.6L416.8,454.3L416.8,456L416.4,457.4L413.9,457.5L412.8,457.8L412,459.6L412.6,460.6L412.9,461.7L413.8,462.5L412.7,463L413.8,465L412.5,467.1L413.1,468.3L412.8,470.3L413.2,471.6L412.4,471.5L412.6,473.8L411.2,473.4L410,473.3L409.5,474.3L408.5,475.2L406.6,475.7L405.8,476.9L406.3,477.8L405.4,478.1L404.9,477.7L404.7,479L405.4,479.3L405.1,480L404.6,479.5L404.3,478.6L403.1,478.2L402.8,478.6L401.3,479L400.5,478.3L398.3,478.4L397.8,479.2L396.8,479.3L396.5,478.3L396.9,476.1L397.5,476.3L397.6,474.7L397.1,474L396.3,473.9L396.4,473.1L395.8,472.1L394.9,471.6L394.8,471.6L394.8,470.5L395.8,469.8L396.2,468.6L396.7,468.3L398.1,467L397.8,466.4L398.9,465.7L400.2,466.3L400.8,465.6L400.5,464.3L399.3,463.8L398.7,461.5L398.5,459.5L398.9,458.9L399.4,458.5L399,457.9L399.7,456.9L399.6,456.3L399.6,456.3L399.4,454.7L399.2,453.7L398.9,453.3L398.7,453.1L399.4,452.2L399.7,451.6L398.8,450.7L399,450.4L399.2,449.3L399.4,448.6L399.5,447.1L399.5,447.1L400.6,446.2L400.3,445.4L400.9,444L401.4,444.1L401.6,445.2L402.2,446.1L402.9,446.3L405.2,447.1L406.5,447L407.6,445.2L408.2,445.9L409.1,445.8L409.6,446.8L410.9,447.2L411.8,446L412.3,446.9L411.8,447.3L412.7,448.4L412,449.3Z","30":"M388.1,461.7L388.4,461L390.3,461.3L390.7,460.8L391.5,460.6L391.8,460.6L392.1,460.6L393.1,460.1L393.8,461.1L394.5,460.6L395.8,459.8L397.5,459.4L398.5,459.5L398.7,461.5L399.3,463.8L400.5,464.3L400.8,465.6L400.2,466.3L398.9,465.7L397.8,466.4L398.1,467L396.7,468.3L396.2,468.6L395.8,469.8L394.8,470.5L394.8,471.6L394.9,471.6L395.8,472.1L396.4,473.1L396.3,473.9L397.1,474L397.6,474.7L397.5,476.3L396.9,476.1L396.5,478.3L396.8,479.3L397.8,479.2L398.3,478.4L400.5,478.3L401.3,479L402.8,478.6L403.1,478.2L404.3,478.6L404.6,479.5L404.5,481.7L405.6,482.3L405.9,483.2L407.1,484.1L407.2,485L408,485.4L408.6,485L409.4,485.5L408.1,487.5L408.3,488.4L407,488.4L406.9,489.5L406.6,489.9L406.6,490.2L407.1,490.1L407.6,491L407,491.1L405.6,492.3L402.3,494L401.7,495.4L401.9,496.4L400.7,495.9L401.5,495.5L401,494.6L400,494.8L399.1,494.2L397.9,494.3L397,493.6L395.4,493.5L393,492.8L392.3,491.8L391.4,491.9L389.8,490.7L389.1,489.7L389.3,488.2L388.9,487.7L387.3,487.1L388.2,486.1L388.3,486.7L389,486.2L389.3,485.2L388.2,484.1L387.6,484L387.1,483.2L385.4,482.5L384.3,482.5L384.4,481.8L383.2,481.2L382.8,481L381.8,478.7L380.6,478L378.7,478.5L379,476.7L380.3,475.6L379.6,475.5L380,474.1L381.4,473.9L381.5,473.2L382.7,472.7L381.6,471.7L379.9,471.1L380.8,469.4L381.8,469.4L381.2,468.6L382.7,468.7L383.8,468.1L383.4,467.7L383.1,466.6L382.1,466.8L381.8,465.1L380.2,463.7L379.4,463.5L379.8,462L380.5,461.7L381,463.2L382.3,463.2L384,462.7L384.1,461.9L384.7,462.2L386.2,461.8L386.6,461.6L386.9,462.4ZM405.4,478.1L405.8,479.7L405.1,480L405.4,479.3L404.7,479L404.9,477.7ZM406.6,475.7L408.5,475.2L409.5,474.3L409.2,474.7L409.7,475.7L409.3,476.4L408.6,476L408.3,477.4L407,476.9L406.3,477.8L405.8,476.9ZM403.3,496L402.4,495.1L404.2,495.2Z","31":"M359.3,410L360.5,411.1L360.4,411.9L360.9,412.9L360.5,413.9L361,414.4L361.1,415.7L361.2,416.8L362.4,417.4L362.2,419.4L363.1,419.9L363.2,421L363.4,423.4L360.8,425.1L359.7,424.6L359,424.3L357.1,426L355.8,426.2L355.3,425.7L353.7,426.4L352.1,427L351.7,426.1L351.9,424.6L351.4,422.8L350.7,422.6L350.1,421.7L349.2,422L348,421.6L347.1,421.2L347.6,419.8L347,419.7L344.9,420.3L344.7,421.4L342.7,421.8L342.7,422.6L342,423.4L341.2,423.3L340.6,421.7L339.5,421L337.5,420.3L336.9,420.5L336,419.8L334.3,419.4L333.6,420.5L333.2,422.8L332.8,423.3L331.3,423.6L331.7,425.6L331.4,425.3L329,425.8L328,425.3L327.5,425.6L328,427.8L325.2,428.7L324.4,428.3L324,429.5L323.3,430L322.8,429.2L319.3,429.5L319.1,429.2L319.3,427.5L319.9,426.3L321.2,425.6L320.4,424L319.9,423.7L320.8,423.1L323.4,422.1L325,421.9L324.6,419.9L324.7,418.8L325.7,417.8L325.7,416.5L325.1,415.4L322.8,413.6L322.7,413.5L322.1,411.7L322.7,410.9L323.6,410.9L324,412.8L325.5,414.1L327.5,414.7L328,414.8L329.2,414.3L329.8,413.4L331.5,412.6L334.5,412.1L335,412.5L336.9,413.2L338.4,413.4L340.6,413.6L342.8,413.6L345.4,413.4L346.3,413L348.8,413.3L351.3,413.1L354.8,412.5L356,412.1L356.3,411.5L357.1,410.8L358.1,410.8Z","32":"M319.9,423.7L320.4,424L321.2,425.6L319.9,426.3L319.3,427.5L319.1,429.2L318.7,428.8L316.7,428.8L315.8,429.2L314.4,427.9L313.2,428.8L311.9,428.3L311.4,427.5L310.3,428L307.2,431.7L306.7,432.7L305.6,433.3L304.5,433.2L304.2,433.8L302.7,434.9L304.8,435.9L305,437.1L304.1,437L303.7,437.7L302,437.2L301.1,438L299.4,439L296.8,438.3L296.2,437.8L294.9,439.3L294.5,438.7L293,438.8L292.4,438.3L291.7,439.2L290.6,438L290,437.9L290,438.8L289.2,440.1L288.6,440.1L286.2,441.5L287.1,442.6L286.4,443.6L285.5,445.2L285.7,446.4L284.3,448.1L283.3,448.3L282.7,449.3L283.4,449.8L283.6,450.8L283.2,450.7L281.9,451.2L281,452.7L281.6,454L280.3,455.5L279.7,456.8L278.4,455.6L277.2,456.6L275.7,456.4L275.2,456.7L273.9,455.2L273.8,454.5L273.6,453.5L274.3,452.8L274.7,451.4L272.9,451.6L271.7,451.2L271.7,449.4L270.9,448.5L272.2,447.4L272.2,446.2L272.9,446L272.8,444.4L272,444L272.3,442.9L272.1,441.6L272.5,442L275.5,441.6L277.1,440.9L278,440L277.8,439.1L278.8,438.9L280.4,437.9L280.9,437L281.9,436.6L283.6,434.5L284.2,435L284.6,433.6L286.2,432L287.3,431.6L290.4,429L291.6,428.8L292.9,428L293.6,426.8L295.4,425.7L296.2,423.9L298.1,422.4L300.2,421.5L301.7,420.4L303.4,420L304.7,418.1L305.1,415.6L304,414.9L304.2,414.3L305.6,413.7L306.4,414.1L307.9,413.9L307,413L308.7,412.7L310.3,411.9L312.6,411.7L314.7,411.7L315.1,410.5L316.6,410.9L318.1,409.2L318.9,409.5L318.6,408.6L319.4,408.7L320.2,410.2L324.2,410L324.8,409.8L326.2,410.3L323.6,410.9L322.7,410.9L322.1,411.7L322.7,413.5L322.8,413.6L325.1,415.4L325.7,416.5L325.7,417.8L324.7,418.8L324.6,419.9L325,421.9L323.4,422.1L320.8,423.1ZM319,391.6L319.4,390.3L319,389.1L320.6,388.4L321.2,388.8L320.7,390.6ZM316.8,391.4L315.3,390.3L315.3,389.7L316.5,388.3L317.4,388.4L317.9,387.5L318.8,388L320,387.6L319.2,388.6L318.3,388.8L318.8,389.6L318.5,390.4L317.7,390.4L317.1,389.3L316.3,389.5ZM318.6,393.2L317.2,392.8L316.9,391.6L318,391.8L318.7,392.6ZM324.9,387L324.9,386.2L323.1,385L323.4,383.7L322.9,383.5L323.6,381.5L326.3,380.1L327.6,381.4L328.7,381.9L329.2,383.4L328.9,385.5L328.3,385.2L326.9,385.6L327.7,385.8L327.8,386.8L326.7,386.7L326,386L325.9,386.7Z","33":"M353.3,444.9L353.8,445.4L352,447.3L351.3,447.3L351.3,448.8L350.5,448.6L349.4,449.6L348.5,449.9L347.5,449.6L347.7,448.8L345.7,448.5L344.4,449.1L346.9,449.2L346.8,450.1L346.8,450.7L345.5,451.7L344.4,451.9L343.5,453.9L343.7,454.6L341.7,454.4L340.3,453.7L339.5,454.3L339.8,455.4L338.8,455L337.5,453L337.3,453.7L336.1,453.3L336.2,450.9L335.7,452L334.7,451.6L334.3,452.2L332.9,452.5L332.8,453.3L331.9,453.6L330.8,453.7L329.6,452.2L330.4,454L329.1,454.4L329,453.5L328.1,453.7L327.8,452.8L328,450.4L327.2,448.7L326.5,448.3L326.1,447.2L326.8,445.3L326.2,445L325.8,443.7L325.9,442.4L325.8,441.5L326.3,440.1L324.9,438.7L324.8,438.1L324.9,438L323.9,436.6L324.3,434.8L324,434.1L324.8,432.9L323.3,430L324,429.5L324.4,428.3L325.2,428.7L328,427.8L327.5,425.6L328,425.3L329,425.8L331.4,425.3L331.7,425.6L331.3,423.6L332.8,423.3L333.2,422.8L333.6,420.5L334.3,419.4L336,419.8L336.9,420.5L337.5,420.3L339.5,421L340.6,421.7L341.2,423.3L342,423.4L342.7,422.6L342.7,421.8L344.7,421.4L344.9,420.3L347,419.7L347.6,419.8L347.1,421.2L348,421.6L349.2,422L350.1,421.7L350.7,422.6L351.4,422.8L351.9,424.6L351.7,426.1L352.1,427L353.7,426.4L355.3,425.7L355.8,426.2L357.1,426L359,424.3L359.7,424.6L359,425.5L359,426.4L359.9,426.8L359.8,428.3L358.4,428.3L357.8,430.4L356.8,430.7L356.7,432.2L355.6,432.4L355,433.2L355.6,434L355.2,435.3L354.5,435.9L355.7,437.5L354.7,438.3L354.3,439.6L354.8,440.6L355.6,441L356.3,441.6L356.2,442.4L356.8,442.9L356.1,444L356.3,444.7L356,444.3L354.6,444.3L353.8,444.9L353.4,444.3L352.2,444.8ZM356.3,445.5L355,445.3L355.4,444.4L357.1,445.3Z","34":"M305,437.1L304.8,435.9L302.7,434.9L304.2,433.8L304.5,433.2L305.6,433.3L306.7,432.7L307.2,431.7L310.3,428L311.4,427.5L311.9,428.3L313.2,428.8L314.4,427.9L315.8,429.2L316.7,428.8L318.7,428.8L319.1,429.2L319.3,429.5L322.8,429.2L323.3,430L324.8,432.9L324,434.1L324.3,434.8L323.9,436.6L324.9,438L324.8,438.1L324.9,438.7L326.3,440.1L325.8,441.5L325.9,442.4L325.8,443.7L326.2,445L326.8,445.3L326.1,447.2L326.5,448.3L327.2,448.7L328,450.4L327.8,452.8L327.7,454.2L326.5,453.6L327.5,454.5L326.6,454.4L325.7,455.1L325.6,456.6L324.4,457.1L324.4,456.7L322.5,456.2L321.5,456.1L322.1,455.2L321.5,454L321.2,454.7L318.3,455.7L317.1,456.1L316,455.5L315.8,457.4L313.5,458L313,457.7L309.8,457.9L308.4,459L307.8,458.2L306.7,458.4L306.2,459.6L305.2,459.3L305.7,460.5L303.2,461.1L302.8,462L302.2,461.6L301.2,462.3L300,461.1L299,462.2L298,462.4L297.9,461.3L298.7,460.5L297.9,460.5L297.4,459.9L297.3,458.3L296.9,457.6L297.5,456.1L297.8,455.9L298,455.9L298,455.9L297.8,455.7L295.5,456.1L294,455.4L292.3,455.7L291.3,456.9L288.6,459.1L287.9,460.2L288.7,461.1L287,461.2L287.4,460.5L285.9,460.2L285.2,458.6L285,457.2L285.2,456.1L284.5,456.3L283.9,455.1L283.4,455.1L283.7,453.9L283.5,452.8L283.9,451.8L283.6,450.8L283.4,449.8L282.7,449.3L283.3,448.3L284.3,448.1L285.7,446.4L285.5,445.2L286.4,443.6L287.1,442.6L286.2,441.5L288.6,440.1L289.2,440.1L290,438.8L290,437.9L290.6,438L291.7,439.2L292.4,438.3L293,438.8L294.5,438.7L294.9,439.3L296.2,437.8L296.8,438.3L299.4,439L301.1,438L302,437.2L303.7,437.7L304.1,437ZM304.4,464.1L304.4,463.6L302.8,463.1L303.5,462.3L305.1,462.9L305.3,463.4ZM302,463.5L301.4,463.5L301.8,462.5L302.5,462.3L302.7,463ZM298.2,466.9L298,466.1L295.3,466.6L294.9,465.5L296.8,464.7L296.5,463.6L296.8,462.7L297.7,462.1L298.6,463L297.4,463.8L298.3,464L297.9,465.8L299.1,465ZM307,464.6L306.5,463.7L308,463L308.6,463.7ZM316.8,458.6L316.3,458.4L316.6,457L317.2,457.9ZM320,457.3L318.9,456.8L318.8,456L320.2,455.2L320.9,455.4ZM319.3,460.4L318.1,459.4L317.7,457.5L318.9,457.3L319.9,458.9ZM315.7,460.9L315.3,460.3L315.8,458.9L317.6,458.8L317.8,459.8ZM323,458L322.5,457.4L323.5,456.8L324,457.5ZM289.6,460.4L289.3,459.6L290.2,458.3L291.7,457.4L292.1,458.6L290.6,459.9ZM294.4,464.7L294.9,463.8L295.1,462.6L294.4,463L294.3,462L293.2,460.8L292.9,459.6L294.6,459.8L295,461L295.5,460.8L296,461.7L296.2,460.8L295.2,459.4L295.1,458.5L296.4,458.7L296.9,459.4L296.5,461.9L295.9,462.8L296.4,464ZM309,462.5L308.3,462.4L307.9,461.1L309.8,461L310.8,459.6L311.2,459.9L310.3,461.4L310.4,462.3Z","35":"M244.1,452.9L243.9,452.3L245,452L245.2,452.5ZM258.5,452.4L259.5,452.1L259.9,451.2L261.7,451.2L262.8,450.4L262.6,450.1L264.2,448.7L264,447.5L264.6,446.9L265.7,446.9L266.2,446.2L267.5,445.3L267.6,444.4L267.6,443.9L268.7,443.3L269.2,442.2L270.6,442.7L272.1,441.6L272.3,442.9L272,444L272.8,444.4L272.9,446L272.2,446.2L272.2,447.4L270.9,448.5L271.7,449.4L271.7,451.2L272.9,451.6L274.7,451.4L274.3,452.8L273.6,453.5L273.8,454.5L273.9,455.2L275.2,456.7L275.7,456.4L277.2,456.6L278.4,455.6L279.7,456.8L280.3,455.5L281.6,454L281,452.7L281.9,451.2L283.2,450.7L283.6,450.8L283.9,451.8L283.5,452.8L283.7,453.9L283.4,455.1L283.9,455.1L284.5,456.3L285.2,456.1L285,457.2L285.2,458.6L285.9,460.2L287.4,460.5L287,461.2L288.7,461.1L288.4,461.7L288.5,463.6L288.1,464.4L287.1,464.4L287.1,466.8L287.5,467.4L287.1,469.1L286.6,470L286.1,470.7L284.3,470.8L284.1,473.1L285,474.6L284.8,475.3L283.6,475.6L283.6,474.6L283.8,473.9L282.5,473.2L281.9,471.9L280.8,472.7L278.7,470.7L278.1,470.7L276.8,469.4L275.6,468.2L275,468.1L273.6,468.9L274.1,469.7L272.8,469.1L274,467.8L274.7,467.5L273.9,466.4L272.2,466.5L272.3,465.9L271,465.8L269.8,466.4L267.6,466.5L265.6,467.9L264.5,467.6L264.6,467.1L263.4,466.2L263.5,467.2L262.1,468.3L261.6,466.9L260.7,468.1L261.1,467L261,465.6L260.6,465.5L260.2,467.1L259.7,467.5L259.2,468.6L256.4,470.2L254.3,469.3L253.6,469.6L253.1,468.8L253.6,468L252,466.7L251.1,465.3L250.3,465.2L249.6,464.5L248.2,465.9L247.7,467.1L245.3,468.8L245.3,469.7L244.6,469.5L243.8,468.3L244.6,468.5L245.3,467.1L245.4,464L244.3,463.1L243.9,462.2L244.1,460.9L245,461L246.2,459.7L246.4,458.2L246.2,457L244.6,455L245.5,453.7L245.5,452.8L246.1,452.2L246.8,453.1L248.5,452.3L249.1,452L250.2,452.2L249.8,450.9L247.6,450.7L248.5,449.3L249.5,450.4L250.7,450.6L251.6,450.2L252.8,450.9L253.4,450.8L254.1,452.4L255.2,452.1L255.5,451.6L256,452.6L256.4,451.8L257.1,452.3L257.9,452ZM266.3,468.4L265.9,468.1L266.9,467L267.4,467.4ZM274.3,471.1L273.9,470.8L275.3,470.3L275.7,469.1L276,469.8L275.7,470.4ZM255.5,451.5L254.8,451.1L255.1,450.5L256.5,450.4ZM288,478.5L286.7,477.8L285.9,476.9L286.9,476.5L288.2,478ZM286.6,474.8L286.5,473.9L285.7,473.3L286,471.1L286.7,471.2L287.7,470.6L288.6,471.4L289.3,471.1L289.8,472.6L290.6,473.3L291.3,473.2L292,472.4L293.1,472.4L293.5,471.5L294.4,472L295.3,471.9L293.6,472.8L292,473.1L291.7,473.6L291.8,474.9L289.4,473.3L288.3,474.2L287.1,474.2ZM281.3,477.3L282.5,475.1L283.6,475.7L282.7,475.8ZM278.5,477.8L278,477.3L278.9,476.6L279.5,477.4Z","36":"M364.4,469.3L363.8,472.1L364.2,472.5L363.8,473L364.6,473.8L365.2,472.9L365.8,473.8L366.2,474.8L367.2,475.3L367.2,477L366.1,478L365,478.5L366.1,479.4L367.7,479.4L366.4,479.9L368.4,479.6L368.7,479.9L366.4,481L364.5,481.6L363.7,482.4L362.8,482.5L362.6,483.6L359.5,485.5L358.4,486.2L356.8,486.6L355.9,487.6L356.7,487.6L355.8,488.9L354.1,489.4L353.9,490.4L353.2,489.9L351.7,490.2L351.1,489.6L350.3,489.8L350,488.8L349.1,487.8L349,487.1L350.1,486.4L349.5,484.8L348.2,484.4L346.1,484.5L346.4,483.4L346.2,481.1L345.5,479.9L345.5,479.1L344.3,479.4L344,478.6L342.9,479L342.8,479.9L341.6,480.4L340.3,479.8L339.3,478.2L336.3,478.4L336,477.9L334.1,477.4L333.6,476.5L334.5,475.2L334.2,474.6L334.7,473.4L334.2,472.6L334.4,471.4L335.8,471.1L336.5,470.1L337.9,469L339.1,469.3L339.2,468.5L341.5,468L341.8,468.4L343,467.8L343.2,468.7L344,469.5L344.9,469.5L345.8,469.1L346.5,467.9L348.9,468L349.4,466.7L350,466.1L350.6,465.8L351.8,465.9L353.4,465.6L356.1,466.2L356.3,465.7L357.1,466.3L358.3,466.9L359.2,465.6L359.3,464.9L360.4,464.9L361.1,464.4L363.6,464.4L363.9,465.3L365.7,466.3L364.8,467.7ZM365.1,466L364,465.2L365.1,465L365,464.2L365.7,464.2Z","37":"M359.3,464.9L359.2,465.6L358.3,466.9L357.1,466.3L356.3,465.7L356.1,466.2L353.4,465.6L351.8,465.9L350.6,465.8L350,466.1L349.4,466.7L348.9,468L346.5,467.9L345.8,469.1L344.9,469.5L344,469.5L343.2,468.7L343,467.8L341.8,468.4L341.5,468L339.2,468.5L339.1,469.3L337.9,469L336.5,470.1L335.8,471.1L334.4,471.4L331.9,470.1L332.8,469.8L333.6,465.5L333.8,464.3L332.5,462.7L331.7,462.3L331.4,461.4L332.7,462L333,462.7L335.4,462.8L335.8,462.6L336.7,461.8L337.1,460.9L337.7,461L337.6,460.4L339,460L339.8,459.6L339.8,459.5L339.6,459L340.5,459.5L342,458.5L342.1,457.3L343.1,457.1L343.6,457.7L344.6,457.8L345.4,458.6L347.6,458.8L348.3,458.4L348.3,457.6L349.1,458.6L349.5,457.2L350.5,457.4L350.3,459.3L350.6,459.9L351.1,460L351.2,458.9L352.8,459.6L353.4,459.1L353.8,460.3L353.2,460.8L353.7,461.8L354.5,462.1L355.1,462L356.9,463.2L357.4,462.8L358.3,464.2ZM337.8,457.7L337.5,456.5L338.7,456.9ZM335.7,458.3L335.3,457.9L336.1,456.4L336.7,457.4ZM352,453.9L350.4,454.7L350.1,454.3L351.5,452.6L353.3,452.1L354,451.4L355.4,451.5L356.4,450.9L357.4,451.1L356.7,451.8L357.2,452.3L356.6,454L356.9,454.4L356.3,455.4L355.1,454.1L354.1,454.6L352.9,456.6L352.7,455.7L353.3,454.9L352.9,454ZM348.1,454.6L346.8,453.8L348.3,453L348.9,453.9Z","38":"M308.1,491.2L306.4,490.8L305.1,491.4L305.7,492L305.9,493.9L306.4,494.3L306.6,495.2L307.5,495.6L307.9,496.8L307.6,497.4L304,499L304,499.1L303.5,499.9L303.5,501.3L302.6,501.4L301.9,502.6L300.5,503.9L298.8,502.1L298.9,501.9L298.2,502.4L299.3,504.7L299.6,504.9L299.8,506.3L299.3,506.9L299.9,507.6L300.2,510.2L299.8,511.3L298.9,511.5L299,512L297.1,512.4L297,511.2L295.5,511L296.2,511.7L294.4,510.8L294.8,512L293.6,512.7L292.9,511.2L294.1,510.5L293.4,510.3L294,509.3L294.1,510.3L295.7,510.4L294.4,509.7L293.9,508.1L293.6,508.4L293.6,506.8L291.5,506.4L290.7,507.8L290.2,507.7L290.7,507.5L291.1,505.9L292,506.6L293.8,506.2L293.1,505.4L293.7,504.9L293.1,503.9L294.3,504.1L294.3,503.4L292.8,503.5L292.2,502.7L292.8,501.9L292,500.3L292.7,500.8L293.2,500.5L293.2,501.6L294.1,502.3L294.8,502L294.7,500.7L296,500.6L296.3,499.7L295.4,499L295.8,498.5L294.8,498.3L293.6,498.8L294.7,496.6L293.2,496.7L292.6,496.2L292.3,496.8L290.6,496L291.4,495.1L292,495.2L292.1,493.6L291.3,494.1L291,493.6L291.6,493.2L291.1,492.4L292.3,491.3L292.5,490.6L291,490.2L290.7,489.8L288.9,490L288,490.9L286.5,491.7L284.7,492.1L282.9,493.9L282,493.9L282.6,492.8L280.2,493.6L282.7,491.7L283.8,492.2L284.5,491.5L284.4,490.8L285.3,490.4L286.1,490.9L286.4,490.3L287.3,490.8L288.5,489.4L290.6,488.4L292.9,487.2L294.6,485.2L296.5,484L298.6,483.3L300.9,481.5L301.5,480.2L302.2,479.7L302.3,478.9L301.9,477.8L302,476.7L302.8,475.9L302.9,473.9L304.1,474L305,471.9L305.1,470.4L306.3,469.7L308,468.4L310.1,468.1L310.2,466.1L310.9,465.1L311.8,466.5L312,466.2L312.8,468.2L313.3,468.4L314.6,471.6L315.2,473L315.8,473L316.6,473.9L319.9,473.1L320.4,472.2L320.8,472.6L321.5,471.8L322.8,471.6L323.9,472.2L325,472L325.2,471.8L328.9,472.8L330,472.2L330.8,470.9L331.9,470.1L334.4,471.4L334.2,472.6L334.7,473.4L334.2,474.6L334.5,475.2L333.6,476.5L332.5,476.8L331.8,476.4L331,476.9L329.6,476.5L328.5,478L327.8,478.3L326.8,477.9L325.6,477.7L324.8,478.3L323.6,477.9L322.6,478.6L321.1,477.9L320.4,479.2L319.2,479.7L318.3,479.2L317.9,480.2L317.1,480.8L317.1,481.5L316.6,482.5L315.7,483L315.5,484.2L314.2,484.4L313.9,485.7L314.2,486.2L313.1,487.4L313.6,488.7L312.7,489.3L311.9,491L311,491.3L309.9,491.5ZM299.5,472.3L298.8,471.2L299.9,470.3L300.9,470L300.9,471.6ZM301.5,475.2L301.3,473.6L302.7,473.1L301.7,474.3L302.2,475ZM311.6,463.3L311.1,462.8L311.5,462L312.6,462.1L312.8,461L312.6,459.4L313.9,459.3L314.8,460.8L314.8,462.3L314,462.7L313,462.6ZM316.4,463.5L315.4,463.4L314.9,462.1L316.4,461.6L316.5,462.3L317.2,462.7ZM313.8,466.7L313.1,466.5L313.3,465.3L314.1,464.7L313.6,463.9L314,463.3L315,463.4L315.5,464.3L316.4,464ZM319.6,461.9L319.4,460.7L320.5,459.8L320.4,460.7ZM317.3,461.6L317.2,461L318,460.1L318.3,461.1Z","39":"M331,490.5L330,491.1L329.9,489.9L329.2,490.5L329.7,491.4L326.9,492.7L325.3,493.5L323.1,493.7L322.6,494.1L323.7,494.4L324.8,493.4L325.4,493.8L325.6,494.2L322.5,494.7L321.6,496L320.6,495.4L319.5,496L319.7,496.9L318.6,497.5L319.5,498.1L318.8,498.6L319.4,499.3L319.2,500.9L318.4,502.4L317.6,503L318,503.5L317.6,504.3L317,503.6L316,504.8L315.2,506.2L313.9,507.1L313.5,509L312.8,508.4L311.8,508.3L310.8,509.2L310.3,510.5L310,512.4L310.5,513.2L310.4,514.3L309.9,514.8L308.8,514.9L308.4,516.9L310,518L310.5,519L310.5,520.4L309.8,520.5L308.7,519.9L308.1,518.1L306.3,517.7L304.7,517.9L304.2,518.7L303,519.2L302.9,518.8L301.9,518.9L300.7,517.1L299.7,517.3L298.1,518.1L297.9,516.8L299.3,515.2L298.8,514.8L300.5,513.5L300.9,512.6L299,512L298.9,511.5L299.8,511.3L300.2,510.2L299.9,507.6L299.3,506.9L299.8,506.3L299.6,504.9L299.3,504.7L298.2,502.4L298.9,501.9L298.8,502.1L300.5,503.9L301.9,502.6L302.6,501.4L303.5,501.3L303.5,499.9L304,499.1L304,499L307.6,497.4L307.9,496.8L307.5,495.6L306.6,495.2L306.4,494.3L305.9,493.9L305.7,492L305.1,491.4L306.4,490.8L308.1,491.2L309.9,491.5L311,491.3L311.9,491L312.7,489.3L313.6,488.7L313.1,487.4L314.2,486.2L313.9,485.7L314.2,484.4L315.5,484.2L315.7,483L316.6,482.5L317.1,481.5L317.1,480.8L317.9,480.2L318.3,479.2L319.2,479.7L320.4,479.2L321.1,477.9L322.6,478.6L323.6,477.9L324.8,478.3L325.6,477.7L326.8,477.9L327.8,478.3L328.5,478L329.6,476.5L331,476.9L331.8,476.4L332.5,476.8L333.6,476.5L334.1,477.4L336,477.9L336.3,478.4L339.3,478.2L340.3,479.8L341.6,480.4L342.8,479.9L342.9,479L344,478.6L344.3,479.4L345.5,479.1L345.5,479.9L346.2,481.1L346.4,483.4L346.1,484.5L348.2,484.4L349.5,484.8L350.1,486.4L349,487.1L349.1,487.8L350,488.8L350.3,489.8L351.1,489.6L351.7,490.2L353.2,489.9L353.9,490.4L351.7,493.7L351.4,494.5L350.5,496.3L349.1,502.1L348.1,500L347.2,500.1L346.9,498.8L344.8,496.7L344.7,495.4L344.1,495L343.5,494.7L342.4,493.9L341.7,492.3L338.1,491L336.4,490.9L335.2,490L333.6,490.1ZM294.8,520.5L294.7,519.5L295,518.4L295.8,519.2L295.7,520.1Z","40":"M247.4,476.3L247.9,476.4L248,477.7L248.6,478.8L249.8,481L250.4,481.7L250.7,481.2L252.3,481.9L252.9,481.9L252.4,483L252.9,484.1L252.1,485.3L252.4,486.1L250.8,486.2L248.8,485.8L247.8,485.4L246.3,485.6L246,485.7L244.9,486.4L244.1,486.7L244.1,487.5L243.2,487.7L242.6,490.4L241.7,490.6L240.8,491.7L241.3,492L241.7,493.7L241.2,494.3L241.6,494.9L240.2,495.2L240.3,495.9L241.2,496.2L240.5,496.8L242,497.9L240.7,500.9L240.3,501L238.1,500.1L236.9,498.8L235.6,498.8L235.3,498L234.3,500.4L231.9,499.9L231.2,500.3L231.3,501L230.5,501.1L230.1,501.8L228.9,502.3L229.4,503.8L229.1,504.1L226.1,503.9L225.5,503.9L226.4,502.9L226.4,501.2L226.3,500.6L225.9,499.7L224.6,498.4L224.6,497.2L224.3,495.9L225.6,495.3L225.5,494.4L225.9,494.5L226.2,493.8L227,493.6L228.1,493.7L229.3,492.3L229.2,491.3L229.8,491.5L230.3,490.8L231.1,491L231.4,489L231.4,487.2L230.7,486.7L229,487.4L228.9,487.4L228.1,488.5L227.2,488.6L226.8,487.3L226.2,487.3L225.1,486.5L223,484.9L222.2,485.2L220.6,484.7L219.6,485.1L217.7,484.6L217,484.9L215.4,484.7L215.7,483.8L217.4,483.3L218.2,483.4L218.3,482.8L219.3,482.4L219.7,481.5L219,481.9L218.4,480.9L217.6,481.2L217.4,480.4L219.3,480.1L219.7,478.8L221.1,478.5L221.5,477.5L222.3,478.2L222.1,479.5L223.4,479.8L223.1,480.8L223.9,481.1L224.6,480.4L227,480.8L228.8,478.1L228.3,477.3L226.4,478.1L226.2,478.8L224.1,477.2L224.6,476.9L224.9,477.9L225.7,478.1L227.6,477.3L228.4,476.3L229.4,475.9L230.1,474.8L230.3,474L229.7,473.5L229.6,472.3L230.2,472.6L230.8,471L231.5,471L233,469.7L234.6,470.3L236,470.1L237.3,468.9L238.2,468.2L239.9,468.6L239.9,468.1L242.1,469.2L243.2,468.9L244.2,470.7L245.5,470L246.7,467.9L248,467.7L248.7,468.2L247.9,469.5L248.3,469.7L247.4,470.4L247.8,470.9L246.8,472.9L246.3,472.7L246.4,473.9L246.9,473.9L247.9,475.6ZM242.1,468.8L240.8,468.5L240.8,468.1L242.5,468.1ZM229.2,469.5L228.7,468.5L229.9,468.5Z","41":"M227.2,488.6L228.1,488.5L228.9,487.4L229,487.4L230.7,486.7L231.4,487.2L231.4,489L231.1,491L230.3,490.8L229.8,491.5L229.2,491.3L229.3,492.3L228.1,493.7L227,493.6L226.2,493.8L225.9,494.5L225.5,494.4L225.6,495.3L224.3,495.9L224.6,497.2L224.6,498.4L222.5,497.9L222.4,497.3L220.8,495.8L220.3,495.8L220.8,496.3L220.4,497L217.9,498.9L217,498.4L217.6,500.4L218.3,501.3L218.8,503.7L219.8,504.4L219.1,505.1L215.4,504.1L215.1,503.6L214.1,502.8L214,502.8L213,502.1L212.3,500.6L210.9,499.9L210.4,499.1L210.5,498.5L211.4,498.4L211.6,497.8L211.2,496.3L209.5,496.5L209,496.1L207.3,495.2L207.1,494.1L207.4,493.1L206.3,491.7L205.8,490.9L206.5,489.3L206.9,489L208.3,491.2L208.2,490.6L209.5,487.2L207.1,484.6L207.9,484.5L207.9,483.4L208.6,483.8L209.3,485L208.8,482.2L209.6,482.5L209.7,481.2L210.6,482L211.1,481.2L213.3,482.8L212.4,483.5L212.2,484.3L213,483.9L212.9,484.9L214,485.5L215.4,485.2L215.4,484.7L217,484.9L217.7,484.6L219.6,485.1L220.6,484.7L222.2,485.2L223,484.9L225.1,486.5L226.2,487.3L226.8,487.3Z","42":"M206.3,503.9L206.1,505.5L205.5,504.3L205.4,506.2L206.1,506.4L205.6,507.3L206.7,508.2L207.1,509L207.4,507.9L207.7,508.6L208.6,507.6L208.9,507.2L210,508.2L210.6,508L211.4,509.2L212.4,508.9L211.1,507.7L211.2,507L210.2,505.8L210.2,503.9L210.9,503.1L210.9,502.2L208.8,500L207.5,500.1L206.5,499.7L206.2,499L205.3,499.2L205.7,499.8L204.5,499.7L204.2,498.1L205.5,496.5L204.2,497.2L204.3,495.8L203.5,495.7L203.6,497.5L202.3,497.3L202.8,496.6L202.7,495.5L201.8,495.1L201.9,493.8L201.6,493.1L201.5,494.1L199,493.1L199.6,491.1L200.9,489.5L200.4,489.8L199.5,489L199.9,488.8L200.2,486.9L201.9,487.7L203.4,486.9L203.1,487.8L204,487.9L204.2,488.5L205.6,487.8L206.1,488.4L207,487.9L206.9,489L206.5,489.3L205.8,490.9L206.3,491.7L207.4,493.1L207.1,494.1L207.3,495.2L209,496.1L209.5,496.5L211.2,496.3L211.6,497.8L211.4,498.4L210.5,498.5L210.4,499.1L210.9,499.9L212.3,500.6L213,502.1L214,502.8L214.1,502.8L215.1,503.6L215.4,504.1L219.1,505.1L219,506.1L218.3,506.7L215.9,507.6L217,509.2L217.2,509.4L217.3,509.5L218.2,509.6L220.1,508.4L222.2,508.5L222.6,508.9L223.2,509.4L224.3,512.5L224,514.1L223,515.1L223.3,515.7L222.8,516.6L221.4,517.2L220.6,517.1L218.6,518.8L216.8,519.2L216.9,518L215.7,517.2L215.7,516.6L215.9,515.6L216.5,515.6L218.5,514L218.6,513L217.8,511.4L216.7,511.2L216,511.4L214.7,511.1L212.6,512.3L211.4,512.2L210.5,511.9L210.4,512.8L209.2,514L208.1,515.7L207.3,516.3L206.3,516.3L206.1,517.1L204.3,518.5L202.6,518.4L204.4,517.4L205.7,514.6L205.2,514.3L206.1,513.8L206,514.6L207.6,512.6L206.7,513.3L205.8,513.2L206.2,512.2L205.5,512.3L205.4,511L204.4,509.4L203.8,509L203.5,509.7L202.9,508.6L202.4,508.6L201.7,507.1L201.5,506L201.1,504.5L200.6,505L200.4,502.6L201.3,502.4L201.3,500.5L201.6,500.3L201.9,498.9L202.5,498.1L203.5,498.6L204.5,500.6L203.9,501.8L204.1,502.5L205,501.4L206.2,502L206.8,503.5L206.2,503.8L206.3,503.9ZM184.8,490.7L184.2,490.5L183.4,489.6L184.1,489L185.7,488.8L186.1,489.8ZM199.7,483.3L199,482.6L197.9,483.1L199.1,481.9L199.9,481.7L200.7,482.4ZM194.9,487.5L194.3,487.2L195.3,484.9L195.7,485.8L195.5,487.4ZM192.9,494.5L192.1,493.9L192.6,493.1L192.9,493.9L193.7,494.1L194,493.5L193.2,493L193.4,492.1L194.9,491.6L194.2,491.2L194.3,490.3L195.6,489.9L195.3,489L195.7,487.6L197.5,487.6L198,486.6L198,487.6L199.3,486.5L198.4,486.4L199.5,485.6L199.7,487.6L198.9,488.7L198,488.6L198.5,489.4L197.5,489.8L197.4,490.9L195.9,493L194.9,493.8ZM205.3,486.3L204.9,485.7L205.7,485.4L206.6,484.3L206.1,486ZM207.7,488.8L207.7,487.1L208.1,486.4L208.4,487.2L209.2,487.5L208.9,488.1ZM197.6,445.7L196.4,447L197.3,446.7L197,447.8L197.7,448.1L196.7,448.7L197,450L196.1,450.6L195.6,449.6L196.3,448.7L195.4,447.6L194.7,448.7L195,446.9L194.1,447.9L193.1,448.2L192.3,447.6L194,447L194,445.2L195.5,443.9L194.4,444.4L194.2,443.7L195.5,441.5L196.3,441.4L195.6,439.8L194.9,440.1L195.6,439L196.4,436.7L196.8,437.2L198.7,436.9L199.5,435.3L200.6,434.9L201.8,436.6L201.3,438.4L199.9,438.5L201,438.8L200.7,441L199.6,442.6L198.5,443.3L197.5,444.6ZM190.9,458.4L190,457L189.5,457.6L189.7,455.9L190.6,452L191,451.1L191.5,448.8L192.2,449.3L191.9,450.3L193,449.8L194,450L193.4,449.4L196,450.8L195.3,451.3L194.3,453.5L193.8,455.6L193.4,455.5L193.2,456.8ZM196.3,451.6L196.1,450.6L197.4,450.5ZM205.8,474.6L204.6,473.6L204.5,472.6L203.7,472.6L204.2,471.7L204,470.5L205.2,470.7L204.7,469.8L205.4,468.6L207.9,469.3L207.5,470.9L208.5,471.8L207.5,471.7L208.6,472.6L208.1,473.3L206.4,473.4ZM177.5,507.5L177.5,506.6L176,504.9L176,504.3L176.9,504.7L177.4,506.1L178,504.7L178.4,505.6L177.6,506.5ZM174.9,508.7L174,507.9L174.2,505.7L175.1,505.6L176.2,506.5L176.3,507.5L175.5,508.7ZM171.2,515.7L170.6,515.5L170.2,514.4L167.9,514.1L167.3,514.7L165.6,513.6L166.2,512.4L166.9,513.9L167.9,513.3L166.9,513.4L167.3,512.2L168.2,512.4L167.6,511.2L168,510.1L167.6,508.1L168.4,507.2L169.4,508L169.1,509.1L170.3,508.5L171.6,508.5L172.5,507.5L174.3,509L173.9,510.5L174.2,511.6L175.5,513.1L172.9,513.5L172.7,512.7L171.3,513.1L171,513.9L171.9,514.4ZM200,500.9L199.3,500.6L200.1,499.3L200.7,499.3L200.6,500.4ZM182.4,492.9L181.8,492.2L182.7,491.5L183.5,492L183.7,492.9L183,492.5ZM181.4,507.2L180.9,507L181.1,505L181.5,504L181.1,502L179.7,502.1L179.9,501.2L181.5,500.6L181.5,499.2L182.4,498.4L182.4,499.3L183.1,499.2L183.2,497.3L184.4,496.1L183.8,497.9L183.3,498.7L183,500.9L184.9,500.2L185.8,500.5L185.9,501.6L184.9,502L184.4,502.8L183.5,502.6L182.4,504.2L182.8,505.7L181.8,505.4ZM180.4,506L180.1,505.1L179,504.8L178.5,503.5L179.2,503.6L179.5,502.5L180.3,502.9L180.8,504.1Z","43":"M240.4,501.5L241.7,501.8L242.6,503.2L243.9,503.6L244.3,504.5L245.2,504.4L245.7,503.8L246,501.9L244.9,499.9L245.4,498.3L246.1,498.6L247,498L248.4,498.3L249.3,498.6L250.4,499.8L251.1,501.8L251.1,502.7L251.7,502.9L251.8,503.2L252.3,503.9L252.6,505.6L253.7,507L253.1,507.6L253.2,509.6L253.4,510.8L254.9,512L255.5,512.8L253.4,512.9L252.2,514.6L252.1,515.6L252.1,516L250.2,517.1L250,518.6L249.2,518.3L247.9,519.8L248,521.1L247.4,522.1L245.8,521.7L245.1,523L244.5,523.1L244.7,524.2L244.2,524.4L244.1,526.4L244.2,527.3L245,528.6L245.7,528.7L245.8,530.7L246.9,531.9L246.6,532.5L245.5,533.7L244.8,533.4L244.6,535L245.4,535.4L245.7,536.5L246.2,536.8L246.4,538.4L244.7,538.5L244.1,537.9L242.9,537.8L242.6,538.2L241.8,539.6L240.5,539.7L239.9,539.1L238.7,539.4L238,540.2L236.4,540.1L234,539.5L233.5,539.8L231.4,538.2L231.3,537.6L230.4,537.4L230.1,536.2L229.5,536.1L229.1,537.3L227.7,537.4L227.6,537.9L225.6,537.6L225.5,538.3L223.9,538.5L223.1,538.2L221.8,536.2L222.5,536L222.3,534.9L223.4,533.7L224.4,534L224.3,532.6L225.5,532.3L226.5,531.4L225.9,531.3L226,530.2L227.2,529.2L226.7,528.9L228.4,527.3L229.6,526.4L229.6,524.8L228.9,524.7L228.8,524L229.5,523.3L228.7,522.8L229.5,522.4L231.2,520.3L232,520L232,519.2L232.8,519.7L232.8,518.5L230.8,519.1L228.8,519L226.6,519.5L226.2,518.7L227.8,517.7L229.1,517.3L230.2,516.1L231.6,515.6L231.4,513.2L232,512.6L230.8,510.3L229.2,510L229.4,509L227.8,507.8L226.7,507.1L226.7,506.3L226.6,504.5L226.1,503.9L229.1,504.1L229.4,503.8L228.9,502.3L230.1,501.8L230.5,501.1L231.3,501L231.2,500.3L231.9,499.9L234.3,500.4L235.3,498L235.6,498.8L236.9,498.8L238.1,500.1L240.3,501ZM225,521.7L224.4,521.4L224.9,520.3L224.3,519.8L224.7,519.1L225.3,519.4L225.9,518.6L226.2,520.4L225.7,521.4ZM226.4,522L226.3,520.8L226.8,520.2L227.2,520.9ZM215,520.9L217.3,521L217.7,523.6L217.4,524.9L220.4,523.6L221.5,522.5L222.9,522.2L223.8,523.3L224.8,522.5L226,522.7L224.7,526.1L223.8,527.3L222.3,528.1L222.1,527.2L222.2,527.1L222.3,527L220.8,527.2L219.3,526.5L218.9,527.4L218.3,527.4L218.8,526.6L218,525.9L217.2,526.5L217.9,527.1L218,528.1L217,529.8L216.1,530.2L216.3,529L215.1,529.8L215.8,530.5L214.9,530.8L213.6,532.4L213.4,533.1L211.6,534.1L210.5,534.4L209.8,534L210.5,532.5L209.2,532.2L210.8,530.2L211.8,530.1L212.4,531.1L212.6,530.1L211.7,529.7L210.3,529.8L209.7,528.9L209.8,527.8L210.4,527.2L211,525.1L211.4,524.7L212.5,522.9L212.1,521.6L213.2,521.9ZM227.2,520.7L226.8,519.6L228,519.5ZM220.3,530.8L221.9,529.1L222.7,529.5L221.8,530.5Z","44":"M275.2,502.7L273.2,504L275.6,505L278,505.1L277.1,505.9L276,505.5L275.3,505.9L275.3,506.6L274.5,507.3L274.3,508.3L275.3,508.7L275.6,509.5L276.8,509.9L277.8,509.5L277.7,510.4L279.1,509.9L280.3,510.1L277.9,510.7L277.9,511.4L276.8,510.7L277.1,512.1L277.5,512.5L276,513.8L276.7,514.5L276.9,513.7L277.7,514.2L276.4,515.4L274.6,515.9L273.3,515.6L272.9,516.3L273.4,517.4L272.1,517.7L272.1,516.2L272.7,514.4L271.6,514L270.6,514.3L270.4,513.8L268.8,513.7L267.8,515.9L266.4,516.1L263.9,515.6L263.1,516.4L262,516.1L261.1,515.5L261.5,514.5L260.2,512.9L259,513.2L258.4,513.8L256.4,514L256,513L255.5,512.8L254.9,512L253.4,510.8L253.2,509.6L253.1,507.6L253.7,507L252.6,505.6L252.3,503.9L251.8,503.2L251.7,502.9L251.1,502.7L251.1,501.8L250.4,499.8L249.3,498.6L248.4,498.3L247,498L246.1,498.6L245.4,498.3L244.9,499.9L246,501.9L245.7,503.8L245.2,504.4L244.3,504.5L243.9,503.6L242.6,503.2L241.7,501.8L240.4,501.5L240.3,501L240.7,500.9L242,497.9L240.5,496.8L241.2,496.2L240.3,495.9L240.2,495.2L241.6,494.9L241.2,494.3L241.7,493.7L241.3,492L240.8,491.7L241.7,490.6L242.6,490.4L243.2,487.7L244.1,487.5L244.1,486.7L244.9,486.4L246,485.7L246.3,485.6L247.8,485.4L248.8,485.8L250.8,486.2L252.4,486.1L252.1,485.3L252.9,484.1L252.4,483L252.9,481.9L254.6,482.6L254.8,482.3L255.9,483.5L257.6,483.7L260.6,484.2L260.6,483.4L261.9,482.5L262.1,482.8L263.1,480.8L264.7,480.4L265.4,480.5L266.1,479.9L267.3,480.9L267.7,480.4L268.4,480.9L269.6,483.3L270.5,484.3L270.8,486.1L270.2,487.9L270.3,488.9L269.7,489.7L269.1,491.3L267,490.5L266.6,491L267.3,492L266.2,492.4L265.6,492.4L265.2,493.4L263.9,493L263.7,492.4L262.4,492.6L262.3,493.2L262.5,495.9L262.8,496.4L264.9,497.3L265.9,496.7L268.4,496.2L270.4,497.8L270.4,497.4L271.8,497.9L275.3,497.3L274.3,498L274.3,498.8L273.3,500.1L272.4,500.9L272.5,501.6L271.5,502.5L272.9,503L273.6,502.5ZM275.3,508.4L274.8,508.1L275.2,507.1L275.9,507ZM267.7,479.1L268.8,478.2L269.6,478.6L268.7,479.1Z","45":"M253.7,565L252.9,565.9L253.1,567.4L252.2,568.1L251.8,570.1L250.9,568.9L249.1,569.1L247.6,566.2L246.2,565.7L246.6,564.3L247.6,563.8L247.4,562.1L248,561.3L247.6,559.6L247,559.1L245.6,559.3L244,557.8L243.2,558.8L242.3,557.4L242.5,556.3L242,555.6L242.2,554.4L241,554L241.4,553.1L239.5,552.6L239,551.8L238,551.7L237.8,550.2L238.5,548.9L239.2,548.6L238.7,548.5L238.3,547.2L237.6,546.6L236.2,546.2L235.2,544.7L235.1,543.3L233.8,541.9L232.8,541.4L233.5,539.8L234,539.5L236.4,540.1L238,540.2L238.7,539.4L239.9,539.1L240.5,539.7L241.8,539.6L242.6,538.2L242.9,537.8L244.1,537.9L244.7,538.5L246.4,538.4L246.2,536.8L245.7,536.5L245.4,535.4L244.6,535L244.8,533.4L245.5,533.7L246.6,532.5L246.9,531.9L245.8,530.7L245.7,528.7L245,528.6L244.2,527.3L244.1,526.4L244.2,524.4L244.7,524.2L244.5,523.1L245.1,523L245.8,521.7L247.4,522.1L248,521.1L247.9,519.8L249.2,518.3L250,518.6L250.2,517.1L252.1,516L252.1,515.6L252.2,514.6L253.4,512.9L255.5,512.8L256,513L256.4,514L258.4,513.8L259,513.2L260.2,512.9L261.5,514.5L261.1,515.5L262,516.1L263.1,516.4L263.9,515.6L266.4,516.1L267.8,515.9L268.8,513.7L270.4,513.8L270.6,514.3L271.6,514L272.7,514.4L272.1,516.2L272.1,517.7L273.4,517.4L272.5,517.9L271.9,519.5L271.4,518.8L271,519.5L269.2,520.5L269.4,521.5L268.3,523.1L267.2,523.2L266.3,524.8L266.2,526.2L267.2,525.8L267.6,526.8L266.5,527.8L265.3,527.2L265,528.1L265.8,528.7L266,529.7L264.6,530.1L263.6,532.6L262.7,533.9L261.9,536.5L260.7,539.6L259.7,542.3L259,544.3L258.3,546.3L257,550.6L256.9,552.6L257.9,553.9L257.1,555.2L257.1,556.4L256.4,557.9L256.9,559.3L256.2,560.3L255.3,560.6L253.8,562.6Z","46":"M228.6,556.1L228.8,556.8L228.2,557.7L226.7,559L227,559.6L226.5,560.9L226.1,560.8L225.4,563.3L224.8,563.5L225,566L225.5,567.1L226,569.4L226.6,570.4L227.8,571.6L229.3,572.1L228.6,573L228.8,574L227.7,575.3L227.1,575.2L226.3,576.1L225.3,575.2L224.1,575.7L223.7,575.1L223.9,573.8L222.5,572.2L221.5,572.3L219.3,571.9L216.5,571.1L215.8,571.4L214.2,571.4L214.8,570.4L214,569.7L214.8,569.4L213.1,568.6L214.2,568.1L213.7,566.9L213.3,566.9L212.1,564.8L212.9,564L213.8,565.2L215,565.7L216.7,564.8L218.2,562.4L219.1,560L219.1,556.9L218.8,555.9L218.3,555.4L216.9,552.9L215.7,551.9L214.8,552L214.7,550.9L214.3,550.2L215.9,547.4L216.5,545.8L216.5,545.2L216.1,543L215.3,542.1L216.3,540.7L216.1,539L215.4,539.2L215.5,538.2L217.5,537.4L218.8,537.6L219.2,538.3L219.9,538.4L221.8,536.9L221.8,536.2L223.1,538.2L223.9,538.5L225.5,538.3L225.6,537.6L227.6,537.9L227.7,537.4L229.1,537.3L229.5,536.1L230.1,536.2L230.4,537.4L231.3,537.6L231.4,538.2L233.5,539.8L232.8,541.4L233.8,541.9L235.1,543.3L235.2,544.7L236.2,546.2L237.6,546.6L238.3,547.2L238.7,548.5L239.2,548.6L238.5,548.9L237.8,550.2L238,551.7L239,551.8L239.5,552.6L241.4,553.1L241,554L242.2,554.4L242,555.6L242.5,556.3L242.3,557.4L243.2,558.8L244,557.8L245.6,559.3L247,559.1L247.6,559.6L248,561.3L247.4,562.1L247.6,563.8L246.6,564.3L246.2,565.7L244.6,565.1L242.9,566.1L241.4,568L241.1,569.4L244.1,570.7L243.9,571.4L242.9,572.1L243.1,572.8L244.8,572.7L242.5,574.6L240.8,574.5L240.2,576L239.2,576.7L238.7,577.9L236.6,578.7L235.6,579.3L234.4,579.3L230.3,580.8L229,582.4L228.2,582.2L228.8,581.5L229,580L228.3,579.7L230.4,578.1L231,578.1L232.3,575.7L232,574.5L232.5,574L233.2,573.2L233.6,571.3L234,569.7L232.8,566.6L231.8,565L230.9,564.5L231.2,560.9L229.1,561.1L227.7,559.3L229,558.2L230.7,558L231.9,559.1L231.4,560.9L233.4,560.8L234.2,559.9L234.8,558.2L235.6,557.3L234.8,555.5L232.7,555L232.3,554.3L230.8,554.2L228.8,555.1ZM234.2,603.2L235,602.4L236.9,599.3L236.9,597.4L236.7,596L239,593.1L239.1,591.7L240.2,590.3L241.2,589.9L241.7,592.1L241.4,592.7L241.4,595.3L240.9,595.8L240.3,597.2L240.6,597.4L240.1,599.2L239.6,599.5L239.3,600.6L238.3,601L237,603.5L236.9,604.5L237.3,606.5L236.8,607.6L235.9,607.5L233.6,608.5L233.1,607.5L233.5,605.5L233.2,603.6ZM233.9,593.6L233.4,593.5L234.2,592.1L234.5,593ZM204.6,549.1L204.7,548.4L203,546.6L203.7,545.9L204.5,546.1L206,547.6L205.9,546.7L206.6,546.7L206.7,547.9L206.2,548.7ZM203.1,550L202.6,549L203.6,548.3ZM198.8,555.7L197.8,555.5L197.1,554.1L197.9,554L198.6,552L200.3,551.2L201.2,551.2L200.9,552.2L200.2,552.1L200,553.2L199.3,553.8L199.7,554.4ZM203.4,587.8L202.7,586.7L203.8,586.3L204.6,587.2ZM214.9,590.3L214.4,589.9L215.8,589L216.1,590.1ZM200.8,621.3L199.8,620.2L200.4,619.6L201.3,620.6ZM198.4,626.3L197.3,624.9L197.9,623.7L199.2,624.3L199.3,625.3L200,626.3ZM192.2,634.2L191.5,632.6L191.9,631.9L193.6,631.7L193.2,633.2ZM188.2,640L187.6,639.3L188,638.7L188.8,639.8ZM217.3,532.6L217.4,531.4L218.1,530.7L219.1,531L219.1,531.6ZM215,538.7L213.5,537.2L213.7,536L213,535L213.8,534.5L213.7,533.7L215.2,534.4L215.9,533.3L216.3,534.6L216.1,535.9L216.8,536.3L215.8,536.9L215.3,538.5ZM211.6,603.7L211.1,603.1L211.1,602.1L210.3,602.3L209.6,600.9L211.4,601.4L212.6,602L213.5,603ZM221.5,612.2L218.6,611.4L218,610.4L218,609.2L217.4,608.3L217,606.1L217.2,605.3L218.5,605.3L220.4,602.9L221.7,603.2L223.8,604.3L224.6,605.2L225.8,605.7L226.9,606.7L226.4,609L225.9,609.8L223.2,611.9ZM235.8,71.9L236.7,72L237.3,71.5L238.2,72.2L238.3,71.6L239.4,71.9L240.9,71.5L239.5,71.5L238.5,70.6L239.9,69.8L241.6,69.5L242.7,68.4L243.4,69L244.4,68L246.1,68.3L246.4,67.2L247.6,67.6L247.6,68.4L248.4,66.4L249.2,65.7L249.6,66.2L250.4,65.6L251.8,65.3L251,66.9L252.1,67.6L252.4,66.9L252.6,65.7L253,66.8L253.4,66L252.6,64.6L254,63.6L254.4,65.6L254.8,65.7L254.7,66.9L253.9,67.8L252.9,68.3L251.9,67.9L251.3,68.1L249.8,69.9L248.7,70.3L248.8,71.1L246.8,71.7L246,71.4L246,72.4L245.3,73.1L244.4,72.9L246.4,74.3L244.9,74.9L244.2,74.9L244,76.1L241.9,75.6L242.7,76.3L243.1,77.7L242.1,76.7L241.7,76.9L240.4,76L240.7,75.5L239.6,74.8L240.2,73.1L239.5,73L239.5,73.9L239,73.5L237.1,73.1ZM241.1,41L240.1,40L241.1,39.9ZM241,79.3L241.2,78.4L240.1,78.4L240,79.2L239.3,78.5L239.3,77.6L238.8,77.6L238,78.5L237.9,76.7L238.1,76.3L237.1,75.4L236.9,74.4L238,74.1L238,75.4L238.9,75.9L239.6,75.3L239.9,76L238.9,76.2L238.9,77L239.8,77.4L240.7,77.1L241.2,77.9L241.9,77.4L242.3,78ZM235.5,80.6L235.6,79.3L236.3,78.7L236.1,80.3ZM238.9,81.2L238.2,80.5L237.7,80.5L237.8,79.3L238.4,80.2L239.3,80.1ZM261.4,73.4L260.5,72.6L260.7,71.7L262.4,71.1L264,69.9L264.3,70.2L263.8,71.4L263.4,71.6L262.4,73.1ZM227,89.2L226.5,86.5L227,85.3L227,84.5L227.6,84.2L229.6,84.4L229.3,87L230.1,87.6L231.3,88.9L230.6,90.8L229.8,91.5L229.4,92.4L227.5,92.4L227.3,91.2L226.2,90.3ZM215.6,100.8L216.1,100.9L217.5,100.6L219.3,99.7L220,100L218.8,100.6L217.4,102.2L217,102.3L215.9,103.1L214.8,103.3L214.1,102.6L213.7,101.6L214.3,100.5ZM210.2,114L209.2,113.5L208.8,112.9L209.6,112.3L210.2,112.3L210.6,113.9Z","47":"M184.9,138.4L186,137.6L185.8,135.9L185.7,135.2L185.1,133.7L185,132.3L185.9,133L186.9,132.3L187.8,132.7L187.9,132.2L189.4,131.3L189.5,130.5L190.3,130.2L190.7,130.6L192.3,129.8L193.9,128.9L194.1,127.9L192.3,127L191.6,127L191,125.7L191.5,125L191,124L191.3,123.2L192.5,123.6L193.5,123.5L195.3,124.6L194.5,125.8L195.6,126.7L197.5,126.2L198,125.7L198.9,125.8L198.2,125.1L198.8,124.2L200.1,123.9L200.2,122.9L201,122.8L202.8,121.2L203.5,119.8L203.3,119.1L203.8,118.5L204.8,119.8L205.2,119.8L205.7,122L205.3,123.7L204.5,124.3L203.9,125.7L203.4,126L202.4,127.2L200.6,127.2L199.6,127L199.6,128.1L198.8,128.2L199.3,129L199,129.6L197.8,130L195.7,129.3L196.2,130.5L194.4,130.8L194.5,131.6L192.6,132.2L192.4,133L190.7,132.3L189.6,132.4L189.2,133L188.7,133.4L190,134.8L189.9,135.6L191.1,137.1L191.3,137.9L190.6,137.7L189.6,136.2L188.9,136.5L188.3,137.5L187.8,138L186.8,140L186.1,140.7L186.3,141.5L186.7,142.2L187.8,141.5L188,142.4L186.7,143.4L185.6,143.7L184.6,144.6L182.7,145.2L182.1,144.9L182.6,143.4L182,142.6L182.7,142.4L182.1,142.4L182.3,141.5L181.8,140.7L182.4,140L183.3,139.8L183,139.1L183.2,139.1L183.5,139.2L184.4,138.2ZM63.4,193.8L61.4,192.2L62.5,191.4L62.6,190.7L62.1,189.9L61.4,189.8L60.8,190.3L60.3,189.7L60.8,189L62,189.4L62.3,188.6L63.9,189.6L65.3,189.5L65.7,188L66.7,187.4L67.3,188L68,186.8L67.7,186.1L68.7,185.2L68.9,184.4L69.7,184.7L69.4,186L68.4,186.7L68.4,187.3L67.5,188L67.4,188.6L66.4,189.2L66.3,191.2L65.9,193.1L65.4,193.5L64.2,193ZM195.9,126L194.8,125.4L195.6,124.8ZM191.8,136.9L192.2,136.1L193.3,135.3L193.9,135.8L192.6,136.7ZM101.6,185L100.2,184L99.9,183.2L100.9,183.5L100.8,182.7L100.2,182L101,181.4L101,180.4L101.7,180.2L101,178.7L101.1,178L101.9,179L102.2,180.5L102.9,181.2L102.8,182L104.4,182.7L104.8,183.4L105.7,183.7L106.4,185L103.7,184.6ZM97.9,180.9L97.4,180.3L97.5,178.9L98.9,179.8L99,181.2ZM97.9,180.9L97.2,181.1L96.4,180.3L96.7,179.7ZM188.9,123.1L187.3,122.8L187.5,121.8L189.1,121.9L189.7,122.7ZM172.4,141.6L172.3,140.3L172.8,138.7L173.3,139L173.3,140.1L172.9,141.2ZM171.3,138.8L170.6,138.4L171.5,137.7L172.2,138.1ZM296.4,164.5L295.9,164.2L296.3,162.5L297.6,162.6L297.9,163.1L297.5,164.2ZM299.1,160.6L298.5,159.4L300,159.8ZM193.9,113.2L193.9,112.3L196.2,110.1L197,109.9L195.9,111.6L194.3,112.5ZM193.8,116.2L193.2,115.8L193.2,114.9L193.9,114.6L194.4,115L194.3,116.2ZM153.2,132.2L152.8,131.3L155.1,130.8L156.4,132.6L155.7,133.2L155.5,134.4L154.8,133.8L154.4,132.8ZM81.4,184.9L80.6,184.1L81.5,183.6L82.5,184L82.4,184.5ZM53.3,195L52.1,194.3L49.6,193.6L48.6,192.8L48.4,193.5L47.2,193.2L46.7,192.2L47.5,192.2L47.5,191.4L48.3,192.1L48.9,191.2L49.5,192.5L49.9,190.2L49.7,189.5L51.1,188.1L52,189.2L52,189.9L52.6,189.4L53.8,189.7L55.9,191.4L55.3,193.1L55,192.7L54.3,193.5L54.4,194.5L53.6,194.3ZM57.4,193.1L56.2,192.6L56.6,192.1L57.6,192.4ZM57.7,196.9L57.1,195.9L58.3,196.1ZM49.8,202.1L48.8,201.9L48.6,201.4L49.7,201.2L50.4,201.6ZM26.3,184.5L24,183.9L24.9,183L26.4,183.2L27.4,183.8Z","01":"M569.5,116.2L571.3,114L573.2,111L573.2,107.4L571.1,103.6L571.8,101L571.7,100.3L570.8,98.7L570,96L570.2,95.1L571.6,92.4L573.5,91.2L574.6,91.1L574.9,90.4L576.4,90.2L577.6,88.4L578.3,87.4L578.7,84.9L579,84L578.9,81.3L578.6,78.6L578.6,76.5L578.2,72.4L579.1,71.1L579.8,69.4L580.8,67.7L581,66.8L581.2,63L581.7,61.7L581.7,59.5L581.1,55.3L580.7,53.1L579.8,50.4L579.4,48.9L577.6,44.5L575.2,39.6L575,39L574.7,36.7L575.8,35.1L576,33.7L576.6,32.8L576.9,31.5L576.3,30.6L576.5,28.3L578.2,30.3L581.6,29.3L582.8,27.6L583.1,25.7L584.5,25.2L585.4,26.8L586.6,27.8L587.6,29.8L590.9,32L593.8,35.6L596.1,38.3L599.9,42.3L600.6,42.8L602,45.3L603.1,46.3L603.3,47.9L604.5,49L605.4,50.9L605.8,51L607.5,53.6L609.6,55.7L610.8,56.6L612.2,57.9L615.3,61.4L618.4,63.6L621.8,65.7L623.5,67.1L625.6,68.2L626.3,69.6L627.6,70.5L631.7,72.5L638,74.8L641.5,75.8L644.2,76.4L647.8,76.9L650.4,77.2L651.3,76.8L651.6,77.8L651.7,79.6L652.6,80.3L653.1,81.7L655,82.7L658.8,83.5L660.4,83.7L662.3,83.7L664.7,83.5L667.1,82.8L668.2,82L668.5,81.1L669.3,80.6L670.5,79.3L672.7,76.1L673.5,75.5L675.6,73.2L677.4,71.8L678.3,69.7L681.1,65.9L681.5,67.6L682.1,68.5L681.7,70.4L680.8,72.6L679.7,73.9L679.2,75.8L679.3,76.6L678.8,77.9L677.1,80.1L675.7,83.8L675.9,85L675.6,86.6L675,87.2L675.3,89.3L676.1,90.2L677.8,93.2L680.8,94.2L683,94.8L683.8,95.9L683.3,96.5L681.9,96.2L683.2,96.1L683.5,95.4L682.6,94.7L681.8,95.1L680.8,94.3L679.3,94L679.5,94.6L681,97.9L681.2,98.9L682.2,102.2L683.3,104L685.7,106.4L688.8,107.3L689.5,105.6L690.9,104.5L691.1,104L692.6,102.8L692.9,102.1L694.9,102.2L696,101.5L697.6,101.9L697.3,102.8L695.4,104.3L695.1,104L693.9,104.8L692,105.3L691.5,106.6L690.8,106.5L690.5,108.7L690.8,108.9L689.6,110.2L689.9,111.1L689.3,111.4L689.2,110.5L688.4,110.3L685.5,110.8L684.4,111.2L682.2,112L681,112.9L680,112.4L678.5,113.6L678.7,115.2L677.9,115.8L678,116.6L676.4,117.4L676.3,118.6L675.5,118.9L674.6,119.4L673.6,119.1L672.1,119.4L671.4,118.4L670.8,118.4L671.3,117L670.4,116.7L669.2,117L668,119.1L667.8,119.9L669.4,121.6L666.6,121.6L665.3,121.2L662.4,121.4L661.2,121.9L657.6,120.9L657.4,119.9L656.1,119.7L653.7,120.1L652,120.8L647.5,123.5L643.8,126.8L639,132.1L636.5,135L634.5,137.8L632.1,141.7L631,144.1L629.3,148.6L629,150.9L629.5,152.2L629.9,152.5L629.7,154.1L629.7,155.8L629.4,157.3L629.5,158.5L628.1,160.4L627.8,163.4L627,162.4L625.4,161.3L624.5,159.6L622.5,158.4L620.8,157.7L619.4,156.3L616.4,155.7L615.1,155.6L613.4,154.4L610.8,153.8L610.1,153.2L608.2,151.9L605,150.9L604.1,149.7L602.9,149.6L600.8,148.3L599.1,147.1L597.4,145.4L596.6,144.5L595.3,143.9L593.1,143.6L591.7,143.2L589.9,141.6L587.2,139.4L585.3,138.5L584.9,138.8L584.9,138.4L581.3,137.9L580.1,138L581.9,136.8L579.3,138.1L576.3,139.1L574,140.3L572.1,141.6L568.1,145.1L567.6,145.2L566.8,145.7L564.9,147.5L563.9,149.2L562.2,151.3L560.7,150.6L560.3,150L560.9,149.5L561.6,150.4L561.9,149.2L559.9,148.7L559.6,148.3L559.3,146.7L558.5,145.2L557.5,144.8L555.6,142.9L555.7,142.4L554.1,140.9L553.4,140.4L551.7,140.4L550.1,141.2L548.7,140.4L547,140.4L545.1,142.3L543.4,145L541.9,148.9L541.5,150.4L541.5,152.5L541.8,153.6L543.3,154.6L544.6,154.7L546.8,156.5L548.5,158.3L550.4,159.1L554,157.8L555.6,158.6L555.8,159.4L556.8,160.1L557.4,161.7L558.7,162.7L560,163.7L561.5,166.2L563.1,167.1L563.7,167.1L566,167.8L567.1,168.5L567.1,169.4L568.2,170L568.3,170.5L567.5,171.2L566.2,171.2L565.1,173L562,174.3L560.9,173.3L558.8,172.4L556.3,171.9L555.2,172.3L554.3,173.3L554,172.4L555,171.5L554.4,170.6L553.1,170.1L552,170.7L551.4,173.3L550,174.1L549.2,175L547.2,175.2L546.6,176.6L546.5,179.5L546.8,180.7L545.9,182.2L544.6,182.3L541.6,183.7L540.4,186.4L540.1,186.7L539.4,186.8L538.3,185.8L536.3,186L534.8,184.5L534.5,183.1L533.6,181.1L533.4,179L533.7,178L534.1,175.6L535.6,173.2L536,171.1L537.1,171L537.4,170.3L537.8,167.6L537.5,165.4L537.1,163.4L536.7,163.3L535.7,161.2L534.3,159.2L533.3,158.6L531.3,158.4L530.1,156.2L530.1,155.6L527.6,154.7L527,153.5L527.3,153L526.7,151.6L527.1,149.9L528.5,148.4L529.1,145.7L528.2,139.8L529.5,137.7L531.1,136.8L534,136.8L535.1,135.5L537.2,134.2L538.1,132.1L538.4,131.4L539.9,132.6L540.2,133.6L541.9,133.2L541.9,131.2L542.9,130.1L543.3,129.3L543.9,128.1L544.9,126.8L547.9,124.8L548.1,123.3L547.6,123.1L546.8,121.5L546.2,121.1L545.6,119.8L545,118.9L543.1,117.5L542.1,115.9L542.6,113.8L542.4,113.5L543,112.2L542.8,111.6L544.8,111.7L545.8,111L546,109.9L547.7,110.4L548.1,111.2L550,112.8L550.7,112.9L551,114L552.7,114.5L554.9,115.5L555.4,116.7L556.9,116.4L558.9,115.9L559.2,115.3L561.7,114.8L561.4,116.1L561.6,116.6L564.5,117.6L566,118.3L568,117.3ZM712,91.7L709.8,91.7L710.6,90.5L711.8,90.8ZM705.8,98.4L705.4,97.2L704.4,96.1L704.5,95.6L706.2,94.9L706.7,95.3L708.1,95.3L707.4,96.6L707.7,97.3ZM699.8,100.6L699.6,99.6L698.6,99.3L701.1,98.9L700.7,99.6L701.3,100.1ZM703.9,100.8L703.4,100.6L703.9,99.7L705.1,99.7L704.9,100.3ZM514.7,183.5L514.7,182.3L515.7,182.4L516,182.9ZM517.7,161.8L516.9,161L516.9,158.5L516.4,156.9L517.2,155.5L520.5,154.5L520.8,154.9L519.6,156.9L519.7,158.4L519.2,160ZM559.8,35.7L559.4,35.3L559.6,34.3L559.1,33.7L558.4,31.4L558.6,29.8L559.8,29.2L559.6,28.4L560.6,29.8L560.3,30.5L560.5,34L560.1,35.6ZM566,42.2L564.8,41.8L563.7,40.9L562.6,39L563.1,37.5L564.4,36.1L565.5,37.1L566.4,37L567.8,38.4L568.2,40.3L567.1,41.8ZM719.8,87.7L718.9,86.2L718.3,86.6L718.4,84.8L717.8,84L718.4,83.3L721.5,82.5L721.6,81.9L722.8,80.7L724.1,80.9L724.1,80.1L724.7,80L726.3,81.4L727,81.7L726.8,82.8L726,82.8L724.6,83.5L723.6,84.3L723.6,85.2L722.2,85.7L722,86.3L721.1,85.9L720.7,87.4ZM697.3,74.3L696.7,75.9L696.8,76.8L695.8,76.9L694.9,79L694.8,80.8L693.1,81.7L690.9,82.2L689.3,84.6L689.4,87.3L689.2,91.6L688.7,91.3L689,89.4L688.2,89L685.7,89.8L685.2,88.5L685.3,87.7L684.6,85.1L685.4,84.7L686.1,83.1L689.3,80.4L689.5,79.6L691.5,78L691.7,77.4L692.6,76.8L693.4,75.8L693.2,74.2L694.4,72.2L695.4,71.2L696.6,68.4L698.2,67L699.3,65.1L699.6,62.9L700.7,61.3L701.3,59.2L702.5,57.7L704.1,57.6L705.3,58.5L706.1,59.8L708.5,60.7L712.1,60.3L713.9,59.7L715.1,58.7L714.6,59.7L714.2,61.7L713.1,62.8L711.9,62L710.1,63.1L709.8,64.5L708.2,65.8L708.1,66.2L706.6,66.6L704.4,66.8L703,67.2L701.8,68.4L701.3,70.5L699.8,71L698.7,71.8L697.7,73.1ZM761.2,24.1L760.2,24.3L757.4,26.7L756.9,27.5L756.2,27.7L754.2,29.5L753.3,31.1L751.9,33L751.7,33.8L750.2,34.9L749.8,35.6L748.3,35.6L746.5,36.5L744.9,35.4L744.7,34.5L743.4,34.6L742,36L741.8,37.2L742.9,37.7L741.8,40.6L740.7,42.2L739.7,42.5L739.1,43.7L737.8,44.2L736.4,45.4L736,46.3L735.1,46.7L734.4,48.5L733.5,49.8L733.4,50.8L732.1,52.8L730.5,53.3L729.3,53L728.7,53.4L727.4,55.1L726.6,57.8L725.7,58.9L723.2,58.3L723,57.6L723.6,55.5L724.5,55.1L725.2,53.9L724.6,53L724.4,51.8L724.9,50.9L725.4,52.4L726.3,52.9L727,52L727.1,50.5L726.2,49.9L726.8,49.5L728.3,50.4L729.6,49.8L731,48.1L731.3,46.1L731,45.2L729.2,45.1L728.3,43.5L729,42.8L730.1,43.1L731.1,43.8L732.3,43.2L732.6,41L734.3,40L736,38.6L738.1,35.7L739,35.2L738.7,33.9L738.8,31.3L738,30.9L739.9,30.9L740.5,31.7L741.9,31.9L743.3,31.1L743.2,29.2L743.9,27.9L744.2,27L746.5,25.9L747.2,26.1L747.9,24.1L747.4,24L747.4,22.8L746.9,22L746.5,20.2L747,18.8L748.2,17.1L749.4,17.6L749.5,18.6L751.2,22.5L751.8,23.2L753,23.6L755.7,23.3L758.3,22.6L760.3,21.6L760.5,20.9L761.9,19.9L762.7,18.9L763.6,16.2L765.4,14.4L765.7,13.3L767.3,12.3L767.6,11.2L768.4,11L771.1,10L773.5,10.6L774.3,11.4L774.2,12.5L772.9,13.5L772.9,14.9L773.6,15.1L774.4,16.1L773.6,18.4L772.1,19L771,18.6L768.2,19L765.5,20.9L764.6,22.5L763.1,22.8Z","02":"M566.4,206.3L567.7,206.8L568.7,206.1L569.7,204.5L570.3,202.9L570.8,199.8L570.9,197.6L571.7,195.8L571.7,195.1L570.8,192.9L570,191.9L568.4,190.9L567.4,192.3L568,192.3L566.9,193.5L565.7,194.1L565.2,194.7L563.7,194.2L562.7,194.4L562,195.2L559.8,195.6L558.5,196.4L558.1,197.1L556.7,196.4L556.6,194.6L557,193.9L557,192.2L558.1,188.7L558.6,185.7L559.4,185L559.8,183.8L560.6,182.7L560.2,181.6L560.6,180.7L561.3,181.4L563.3,183L565.2,183.1L566.7,184.1L569,186.7L570.6,187.6L572.1,188L573,187.8L575,186.8L576.8,184.7L577,185.2L576.5,187.2L575.5,191.7L575,195L575.2,196.4L575.1,201.5L575.5,206L576.3,211.2L577.1,214.4L577.9,216.9L579.1,219.1L580.1,219.9L581.3,219.2L582.7,220.6L583.5,221.8L584.6,222.7L583.8,223.6L581.8,224.5L581.7,225.8L580.9,226.4L580.4,226.9L578.7,225.8L577.4,225.9L576.1,226.5L574.9,227.7L573.9,226.1L572.7,227.2L572.3,227L570.5,228.7L569.3,228.9L567.5,229.8L567.8,230.6L565.8,231.6L565.4,232.2L564,232.3L563.2,231.2L563,230.9L563.5,227.7L564.3,227.1L564,225.5L563.9,224.8L563.9,224.2L562.2,224.5L561.2,224.5L560.2,223.8L560.7,221.1L559.7,221.2L558.7,222L558.5,223.5L558.1,223.2L556.5,223.9L556.5,224.8L555.8,224.3L554.8,225L553.5,225.4L553.3,224.6L552.2,224.2L551.3,224.6L551.6,225.6L550.3,225.2L549.8,224.5L548.4,223.5L547.7,223.7L547.6,222.6L546.2,222.3L545,223.1L544.6,224.2L543.6,223.9L542.1,224.1L541.3,224.6L540.2,224.1L539.1,224.3L537.9,224.4L536.7,223.2L535.3,224L535.3,225.1L534.6,224.6L532.8,224.8L533.1,222.3L532.9,220.1L532.1,218.7L530.8,218.8L530.5,217.5L531.7,216.4L532.4,216.5L532.7,215.6L533.4,214.9L534.6,212.5L536,211.5L538.1,212.5L538.7,212.1L540.2,210.9L541,211L541.8,210.2L542.7,207.9L543.3,205.6L543.7,202.4L543.7,199L543.2,198.2L542.6,197.7L541.6,197.6L541.8,197L543.1,197.3L543.8,196.3L544,194.9L543.9,193.7L544.2,192.7L545.1,192.7L547.4,194.9L548.8,194.9L549.7,193.6L550.3,193.3L551.6,193.8L553,195.2L552.9,197L552.9,199.2L553.3,201L553.8,204.2L554.4,206.4L555,207.7L556.1,208.7L557.9,208.5L559.7,206.4L559.7,205.8L559.7,203.7L560.2,201.6L562.2,202.2L563.3,203.5L563.1,204.5L563.8,204.4L565.1,205.2L565.7,205.2Z","03":"M563.2,231.2L564,232.3L565.4,232.2L565.8,231.6L567.8,230.6L567.5,229.8L569.3,228.9L570.5,228.7L572.3,227L572.7,227.2L573.9,226.1L574.9,227.7L576.1,226.5L577.4,225.9L578.7,225.8L580.4,226.9L580.9,226.4L581.7,225.8L581.8,224.5L583.8,223.6L584.6,222.7L585.8,224.3L586.1,225L587.4,226.7L588.1,228.6L588.8,229.6L589.4,231.5L588.5,232.1L588.6,233L590.3,233.8L590.7,234.8L589.8,235L589.4,236.2L589.6,237.2L590.3,237.9L591.1,238.4L591.9,239.7L592.6,239.6L593.2,240.4L593.6,242.1L593,242.6L593.7,244.3L594.3,245.2L594.3,246.5L594.7,246.9L594.7,251.2L594.2,252.1L594.8,252.3L594.2,254L594.4,254.6L593.7,255.6L594.1,256.1L595.7,253.3L596.1,254.2L596.1,256.3L597,256.4L597.4,258L596.4,258.2L595.8,259.4L595.8,260.3L594.2,260.4L594.9,261.8L596.6,260L597.3,260.4L596.5,262.6L595,263L595,262.3L594.2,263.4L594.4,265L593.1,265.5L592.7,266L595.1,265.8L594.8,266.7L594.1,266.6L592.4,267.3L593.6,268.5L592.4,268.3L592.5,269.3L594.2,269.5L594.5,270.3L593.6,270.3L592.6,271.3L592.6,271.9L593.6,271.9L592.5,273L591.1,273.4L593.4,274.8L592.5,275.5L590.5,274.6L590.7,276.1L592.2,276.3L592,276.7L590.5,276.8L591.7,277.9L590,278.1L590,277.4L589,278.4L588.1,278.4L588.3,277.2L587.9,276.4L587.4,278.2L588,278.7L588.4,279.7L587.6,279.7L587.1,280.4L588,281L587.4,281.6L586.2,280.2L586.5,279.3L584.8,279.2L585.1,280.4L583.1,279.5L581.8,279.7L580.8,279.5L580.6,280.2L580.9,281.1L580.8,283L579.7,284.2L580.2,285L579.7,285.8L579.9,286.8L579.1,286.8L579.4,287.9L578.6,288.5L578.7,287.8L576.8,286.8L575.4,286.6L575.3,287.6L574.4,287.5L574,288.9L572.7,289.4L572.1,288.4L570.9,288.2L570.4,287.1L569.2,286.4L570.5,285.3L570.3,284.5L568.9,284.1L567.4,284.6L566.6,284.2L565.8,284.7L565,283.7L563.8,282.9L562.5,282.7L560.7,281.4L559.1,281.6L558.8,280L559.4,279.2L560.1,277.7L559.8,277L558.3,276.6L558.8,275.2L558.2,274.6L558.9,273.5L559.9,273L558.6,272.3L558.6,271.9L559.3,270.7L557.1,269.4L557.1,268.5L556.4,268.4L556.6,266.7L555.1,264.9L555.2,263.9L555.8,263.8L555.7,262.6L556.3,261.8L557.1,261.3L556.8,260.6L557.4,259.7L557.2,258L559.1,256.5L559.8,254.5L559.9,253.2L558.4,251.4L560.5,249.1L560.3,248.6L558.5,247.7L558.5,246L559.8,245.4L560.6,246.2L561.3,245.8L560.3,242.6L560.5,239.3L560.1,238.1L561,237.2L560.7,235.9L561.2,234.8L560.5,234.2L561.4,233.5L561.8,232.3L562.9,232Z","04":"M567.7,305.5L568.2,305.8L567.7,306.8L568.9,306.3L569.4,307L568,308L567.6,307.8L567.6,307.8L567.6,307.8L567.5,307.8L567.4,308.4L566.3,310.3L565.6,312L565,313.7L564.5,317L564.3,319.1L564.9,322.9L564,322.6L562.6,323.1L562.6,325.1L562.6,326.9L561.3,326.9L560.2,326.5L560.8,327.5L559.2,327.3L558.8,327.5L557.7,326.7L557.2,325.4L557.6,324.5L557.5,323.4L556.6,322.9L555.5,323L555.3,322.5L554.7,322.7L553.6,322.6L551.3,323.1L551.2,323L550.7,322.3L550.9,321.2L548.1,320.5L548.1,321.1L547,321.2L544.8,320.2L545.1,319L544.7,317.1L547.6,317L549.1,315.8L549.3,314.3L549.8,314.1L549.8,313.6L550.8,312.1L550.4,310.1L550.5,309.3L550.5,308.7L551.2,308.1L551.1,307.4L552.2,306.6L552,305.5L553.6,303.8L553.4,303L553.8,301.9L554.9,301.3L554.9,301.3L554.4,300.3L553.4,299.8L552.9,298.5L553.5,296.9L552.2,294.4L552.5,293.8L553.7,294.4L554.1,294.2L554.8,292.1L554.2,291L555.4,289.1L554.1,288.6L553.7,286.5L552.1,285.5L552.3,284.5L552.7,285.1L554.3,284.2L555,284.6L557.1,283.1L557.8,282.1L558.5,281.6L559.1,281.6L560.7,281.4L562.5,282.7L563.8,282.9L565,283.7L565.8,284.7L566.6,284.2L567.4,284.6L568.9,284.1L570.3,284.5L570.5,285.3L569.2,286.4L570.4,287.1L570.9,288.2L572.1,288.4L572.7,289.4L574,288.9L574.4,287.5L575.3,287.6L575.4,286.6L576.8,286.8L578.7,287.8L578.6,288.5L579.4,287.9L579.1,286.8L579.9,286.8L579.7,285.8L580.2,285L579.7,284.2L580.8,283L580.9,281.1L580.6,280.2L580.8,279.5L581.8,279.7L583.1,279.5L585.1,280.4L586.2,283.3L586.5,284.8L585.8,284.3L585.2,283.1L584.4,284L584,283.6L583.7,285.1L584.4,285.9L582,287.6L582.3,289.1L583.3,289.4L583.2,290.9L582.3,290.4L581.3,292.1L579.8,292.2L579.8,293.3L581.4,293.2L582.4,293.8L582.3,294.5L581.2,295.6L580.4,295.8L581.6,297.6L582.6,296.9L583.1,298L582.8,299.2L582.1,298.3L580.7,298.1L581.6,299.6L581.2,301.3L580.2,301L581,302L581,303L581.9,302.2L582,302.9L582.9,302.7L581.3,303.7L582.3,303.9L583.1,306L582.7,307.7L582.2,306.7L580.4,306.1L581.1,305.5L579.3,304.6L580.6,303.8L579.8,303.9L579,302.7L578.4,303.4L577.7,303.3L577.5,302.4L574.6,302.2L574.1,302.8L572.9,303.3L571.5,304.4L571.4,306.1L570.4,303.9L569.8,304.4L569.2,303.9L568.4,305.1ZM584.2,307.8L583.4,306.5L584,306.1L584.7,306.5ZM582,308.8L581.4,308.6L580.7,307.3L581.4,307.6ZM585,285.9L584.3,284.3L585.3,284.1Z","05":"M557.2,258L557.4,259.7L556.8,260.6L557.1,261.3L556.3,261.8L555.7,262.6L555.8,263.8L555.2,263.9L555.1,264.9L556.6,266.7L556.4,268.4L557.1,268.5L557.1,269.4L559.3,270.7L558.6,271.9L558.6,272.3L559.9,273L558.9,273.5L558.2,274.6L558.8,275.2L558.3,276.6L559.8,277L560.1,277.7L559.4,279.2L558.8,280L559.1,281.6L558.5,281.6L557.8,282.1L557.1,283.1L555,284.6L554.3,284.2L552.7,285.1L552.3,284.5L551.9,284L550.7,284.1L550.6,284L549.7,283.3L549.3,282.3L549.1,281L548.7,280.5L547,280.5L546.6,279.3L545.5,278.9L545,279.7L543.5,278.9L542.5,279.3L541.7,279L541.7,278L540.1,278.5L539.7,277.8L537.4,276.8L537.4,275.2L535.8,275.6L535.4,276.3L534,275.9L531.6,275.9L531.8,275.8L532.6,273.1L532.3,272.1L533.2,269.3L534.4,268.9L534.8,268.3L535.3,267.1L536.1,264.1L536.7,260.4L537,257.1L537.1,254.3L536.8,252L536.3,250.6L536.1,249.1L535.5,247.9L534.1,246.2L532.6,245.4L530.8,245.6L530.9,246.7L529,246.8L527.7,247.2L526.9,245.1L526.2,244.4L526.6,243.2L525.9,242.4L526,241.3L526.7,242.3L528,242.6L528.9,243.2L530.3,242.7L532.4,240.4L533.3,238.7L534.1,236.6L534.6,234.4L534.5,233.7L535.3,231.1L535.5,228.8L535,226.9L533.2,225.4L532.8,224.8L534.6,224.6L535.3,225.1L535.3,224L536.7,223.2L537.9,224.4L539.1,224.3L540.2,224.1L541.3,224.6L542.1,224.1L543.6,223.9L544.6,224.2L545,223.1L546.2,222.3L547.6,222.6L547.7,223.7L548.4,223.5L549.8,224.5L550.3,225.2L551.6,225.6L551.3,224.6L552.2,224.2L553.3,224.6L553.5,225.4L554.8,225L555.8,224.3L556.5,224.8L556.5,223.9L558.1,223.2L558.5,223.5L558.7,222L559.7,221.2L560.7,221.1L560.2,223.8L561.2,224.5L562.2,224.5L563.9,224.2L563.9,224.8L564,225.5L564.3,227.1L563.5,227.7L563,230.9L563.2,231.2L562.9,232L561.8,232.3L561.4,233.5L560.5,234.2L561.2,234.8L560.7,235.9L561,237.2L560.1,238.1L560.5,239.3L560.3,242.6L561.3,245.8L560.6,246.2L559.8,245.4L558.5,246L558.5,247.7L560.3,248.6L560.5,249.1L558.4,251.4L559.9,253.2L559.8,254.5L559.1,256.5Z","06":"M544.7,317.1L545.1,319L544.8,320.2L544.9,321.5L544.5,322.5L544.6,324.5L544.4,325.7L545.5,326.7L543.7,329.2L541.7,328.8L540.7,329.5L539.5,329.5L537.9,328L536.1,328.8L534.4,326.1L534,326.7L532.8,326.9L532,326.2L530.5,327.2L529.7,326.1L528.4,326.5L528.1,326.1L527.3,325.2L526.5,325.5L524.9,323.7L524.7,322.8L525.1,322.2L525.3,319.8L525.6,319.7L525.7,318.1L526.8,317.3L526.1,316.6L526.7,315.1L526.5,313.3L526.5,312.4L527.3,311.5L528.6,312L529.6,312L531.8,310.5L532.3,309.3L533,308.7L532.2,307.1L530.4,305.6L529.6,305.9L527.8,305.1L526.9,304.1L527.3,303L527.1,300.9L527.4,300.2L525.4,299.8L524.7,299.2L523.7,299.2L522.1,298L522.6,296.4L524.4,292.8L526.6,291.1L527,290.2L528,289.3L528.5,288.3L529,286.9L530.1,282.8L530.8,281.1L531.9,276.7L531.6,275.9L534,275.9L535.4,276.3L535.8,275.6L537.4,275.2L537.4,276.8L539.7,277.8L540.1,278.5L541.7,278L541.7,279L542.5,279.3L543.5,278.9L545,279.7L545.5,278.9L546.6,279.3L547,280.5L548.7,280.5L549.1,281L549.3,282.3L549.7,283.3L550.6,284L550.7,284.1L551.9,284L552.3,284.5L552.1,285.5L553.7,286.5L554.1,288.6L555.4,289.1L554.2,291L554.8,292.1L554.1,294.2L553.7,294.4L552.5,293.8L552.2,294.4L553.5,296.9L552.9,298.5L553.4,299.8L554.4,300.3L554.9,301.3L554.9,301.3L553.8,301.9L553.4,303L553.6,303.8L552,305.5L552.2,306.6L551.1,307.4L551.2,308.1L550.5,308.7L550.5,309.3L550.4,310.1L550.8,312.1L549.8,313.6L549.8,314.1L549.3,314.3L549.1,315.8L547.6,317Z","07":"M551.3,323.1L553.6,322.6L554.7,322.7L555.3,322.5L555.5,323L556.6,322.9L557.5,323.4L557.6,324.5L557.2,325.4L557.7,326.7L558.8,327.5L559.2,327.3L560.8,327.5L560.2,326.5L561.3,326.9L562.6,326.9L562.6,325.1L562.6,323.1L564,322.6L564.9,322.9L565.8,325L566.7,325.7L566.9,327.8L567.5,328.7L567.6,329.6L568.1,332.6L568.2,334.9L568.5,337.7L568.6,339.5L568.7,341.1L568.7,341.1L568.6,341.1L568.7,343.2L568.5,345.4L568.1,348.4L567.8,350.6L567.8,353.4L567.2,354.9L567.1,356.3L567.4,357.9L567,358.9L565.6,360.4L565.1,360L563.1,361.4L562.4,361.5L561.6,362.8L561.7,363.4L560,362.8L559.3,363L558.6,362.3L556.1,361.8L555.1,360.2L554.6,360.5L554.5,361.5L555.4,363L554.6,363.4L553.4,364.2L552.9,365L552.2,365.2L551.4,366.3L550.6,365.1L548.7,364.5L548.2,362.7L547.1,362.4L546.8,361.6L545.7,360.8L545.1,360.9L544.4,360.5L544.7,359.6L544.3,358.3L544.7,357.9L544.6,357.3L543.2,357.4L542.8,355.8L541.5,354.6L539.9,353.6L537.5,352.8L535.7,352.7L535.5,352.4L533.7,352.4L532.6,352.7L531.1,353.9L531.2,355.2L529.8,354.9L529.1,355.7L528.1,355.8L526.6,356.3L526.4,357L525.2,357.2L525,357.9L523.9,358L523.7,358.4L521.1,359.8L520,359.8L519.1,361.5L518,362.1L516.6,362L516.4,361.5L515.2,361.5L514,361L512.9,361L513.5,360.1L513.3,358.1L513.7,357L513,354.2L513.5,352.4L513.1,351.3L512.4,350.5L512.1,351.1L510.8,349.4L512.2,347.5L512.9,345.3L512.8,343.6L511.7,342.7L512.5,341.2L513.4,341L513.6,341.2L516.8,340.3L517.9,340.7L518.4,338.8L519.7,338.4L520.3,339L521,338.6L522.4,338.6L523,339L523.7,338.6L523.9,338L523.1,337.3L523.2,336.1L522.5,334.1L522.5,333.3L523.9,332.6L524.9,331.7L524.8,330.9L526.5,328.3L528,326.8L528.4,326.6L527.4,325.2L526.5,325.5L526.5,325.5L527.3,325.2L528.1,326.1L528.4,326.5L529.7,326.1L530.5,327.2L532,326.2L532.8,326.9L534,326.7L534.4,326.1L536.1,328.8L537.9,328L539.5,329.5L540.7,329.5L541.7,328.8L543.7,329.2L545.5,326.7L544.4,325.7L544.6,324.5L544.5,322.5L544.9,321.5L544.8,320.2L547,321.2L548.1,321.1L548.1,320.5L550.9,321.2L550.7,322.3L551.2,323Z","08":"M555.9,383.9L555.6,385L554.8,385.7L554.9,387.1L555.3,389.9L556.7,393.8L559.4,399.6L558.7,400.4L559.9,400.1L562,403.8L563.9,406.5L564.5,406.8L563.5,407L561.2,405.4L560.3,404.2L559.9,403.3L558,402.6L557.5,402.5L556.4,400.8L553.6,398.7L552.9,399.9L553.4,400.8L551.9,400L551.2,400.6L549.5,401L549.4,401L547.6,402.5L546.7,402.2L545.2,402.9L544.3,402.7L542.8,403.3L542.2,403.3L541.5,402.4L540.3,401.9L539.9,402.1L538.5,401.2L537.3,400.9L536,399.9L535.3,399.4L535.4,398.6L535.1,398.6L533.8,397.9L533.6,397.2L531.7,395.2L530.7,393.4L530.3,393.9L530.2,394.3L528.9,394.1L528.8,393.3L528.2,392.2L528,391.9L527.5,389.7L527.5,389.6L528.7,389.6L530.6,388.6L531.7,388.1L532.3,386.7L532.5,385.3L534,385.4L534.2,385.8L534.5,384.4L536.1,383.7L536.4,382.6L537.3,383L538.5,382.7L539.4,382.2L539.3,381.6L540.4,382L540.7,381.4L541.7,381.2L542.1,381.8L543,381.8L543.5,380.4L543.5,379.6L544.4,377.7L545.1,376.9L544.7,374.9L544.8,373.4L544.4,372.9L544.6,372.4L544,371L544.3,370L546.2,369.5L545.2,368.1L544.9,366.7L545.3,365.1L544.8,364.1L544.6,361.4L545.1,360.9L545.7,360.8L546.8,361.6L547.1,362.4L548.2,362.7L548.7,364.5L550.6,365.1L551.4,366.3L552.2,365.2L552.9,365L553.4,364.2L554.6,363.4L555.4,363L554.5,361.5L554.6,360.5L555.1,360.2L556.1,361.8L558.6,362.3L559.3,363L560,362.8L561.7,363.4L562.1,364.5L561,365L559.9,367.8L559.4,370L559.4,371.1L558.8,371.9L558.6,372.7L557.6,374.5L556.7,378.2L556.4,378.3L556.3,380.4L556.7,382.9Z","09":"M534.5,384.4L534.2,385.8L534,385.4L532.5,385.3L532.3,386.7L531.7,388.1L530.6,388.6L528.7,389.6L527.5,389.6L527.5,389.7L526.8,389.4L526.8,388.8L525.2,386.9L524.4,387.1L523.5,387.2L522.7,386.6L521.6,386.8L520.7,387L519.8,386.4L518.9,385.3L519,384.5L517.4,383.4L517.2,382.7L518.6,380.2L519.3,379.8L518.9,378.1L519.9,376.2L520.9,375L520.3,373.9L519.2,374.2L516.9,373.7L516,372.9L516.3,370.7L517.2,369.3L516.8,367.5L518.4,365.3L516.6,364.4L518,362.1L519.1,361.5L520,359.8L521.1,359.8L523.7,358.4L523.9,358L525,357.9L525.2,357.2L526.4,357L526.6,356.3L528.1,355.8L529.1,355.7L529.8,354.9L531.2,355.2L531.1,353.9L532.6,352.7L533.7,352.4L535.5,352.4L535.7,352.7L537.5,352.8L539.9,353.6L541.5,354.6L542.8,355.8L543.2,357.4L544.6,357.3L544.7,357.9L544.3,358.3L544.7,359.6L544.4,360.5L545.1,360.9L544.6,361.4L544.8,364.1L545.3,365.1L544.9,366.7L545.2,368.1L546.2,369.5L544.3,370L544,371L544.6,372.4L544.4,372.9L544.8,373.4L544.7,374.9L545.1,376.9L544.4,377.7L543.5,379.6L543.5,380.4L543,381.8L542.1,381.8L541.7,381.2L540.7,381.4L540.4,382L539.3,381.6L539.4,382.2L538.5,382.7L537.3,383L536.4,382.6L536.1,383.7Z"},"caps":{"10":[509.8,380.8],"11":[526.6,401.1],"12":[542.9,412.8],"13":[528.4,409.2],"14":[520.7,416.5],"15":[506.6,326.5],"16":[452.5,376.2],"17":[434,377],"18":[418.2,395.3],"19":[492.9,409.6],"20":[477.7,372.6],"21":[435,418.8],"22":[475.6,434],"23":[439.9,430.7],"24":[421.7,449.3],"25":[407.6,432.2],"26":[401.7,431.4],"27":[393.8,450.3],"28":[382.3,444.9],"29":[406.5,448.3],"30":[383.7,464.5],"31":[352.3,416.9],"32":[317.8,413.7],"33":[343.6,444.5],"34":[296,451.2],"35":[267.2,458.8],"36":[361.7,471.2],"37":[347,462],"38":[305.5,475],"39":[328.1,488],"40":[235.8,476],"41":[222.3,490.9],"42":[206.3,510.8],"43":[234.7,512.1],"44":[266.5,500],"45":[253.9,549.5],"46":[225.6,559.6],"47":[183.5,140.4],"01":[568.7,124.1],"02":[556.8,211.1],"03":[573.2,250.5],"04":[558.9,307.1],"05":[542.1,252.7],"06":[547.4,309.6],"07":[548.3,327.5],"08":[550.9,382.7],"09":[533.5,374.2]},"bb":{"10":[486.9,356.4,526.8,398.3],"11":[496.8,386.6,534.3,407.1],"12":[530.2,393.4,565.1,440.2],"13":[504.2,401.7,535,417],"14":[503.4,410.5,531.1,431.2],"15":[463.2,298,533,368.9],"16":[435.8,359.4,467.1,386.7],"17":[419.3,337.8,454.9,394.5],"18":[393.4,385.4,437.4,422.1],"19":[480.1,398.9,510.2,430.2],"20":[453,357.6,497.7,428.9],"21":[419.8,379.5,463.3,430.9],"22":[457.3,411.5,510.8,452.3],"23":[431.9,419.8,469.1,452.8],"24":[404.5,426.1,439.6,485.5],"25":[403.3,408.5,424.8,443.9],"26":[374.6,405,411.8,447.2],"27":[380.5,433.1,401.9,463.2],"28":[354.3,408.1,393.2,466],"29":[394.8,444,416.8,480],"30":[378.7,459.4,409.7,496.4],"31":[319.1,410,363.4,430],"32":[270.9,380.1,329.2,456.8],"33":[323.3,419.4,359.9,455.4],"34":[282.7,427.5,328,466.9],"35":[243.8,441.6,295.3,478.5],"36":[333.6,464.2,368.7,490.4],"37":[331.4,450.9,359.3,471.4],"38":[280.2,459.3,334.7,512.7],"39":[294.7,476.4,353.9,520.5],"40":[215.4,467.7,252.9,504.1],"41":[205.8,481.2,231.4,505.1],"42":[165.6,434.9,224.3,519.2],"43":[209.2,498,255.5,540.2],"44":[240.2,478.2,280.3,517.7],"45":[232.8,512.8,273.4,570.1],"46":[187.6,530.7,248,640],"01":[514.7,10,774.4,186.8],"02":[530.5,180.7,584.6,232.3],"03":[555.1,222.7,597.4,289.4],"04":[544.7,279.5,586.5,327.5],"05":[525.9,221.1,564.3,285.1],"06":[522.1,275.2,555.4,329.5],"07":[510.8,320.2,568.7,366.3],"08":[527.5,360.2,564.5,407],"09":[516,352.4,546.2,389.7]},"ib":[24,39.9,300,202.1]};
+(function(){
+  const $ = id => document.getElementById(id);
+  const REGIONS = [["北海道","ほっかいどう"],["東北","とうほく"],["関東","かんとう"],["中部","ちゅうぶ"],["近畿","きんき"],["中国","ちゅうごく"],["四国","しこく"],["九州","きゅうしゅう"]];
+  const RK = Object.fromEntries(REGIONS);
+  // 地方名の問題に出す地方（北海道地方は1道だけで答えが見えるので出さない）
+  const REGQ = REGIONS.map(r=>r[0]).filter(r=>r!=="北海道");
+  // [コード, 都道府県, よみ, 県庁所在地, よみ, 地方]
+  const RAW = [
+    ["01","北海道","ほっかいどう","札幌市","さっぽろ","北海道"],
+    ["02","青森県","あおもり","青森市","あおもり","東北"],["03","岩手県","いわて","盛岡市","もりおか","東北"],["04","宮城県","みやぎ","仙台市","せんだい","東北"],
+    ["05","秋田県","あきた","秋田市","あきた","東北"],["06","山形県","やまがた","山形市","やまがた","東北"],["07","福島県","ふくしま","福島市","ふくしま","東北"],
+    ["08","茨城県","いばらき","水戸市","みと","関東"],["09","栃木県","とちぎ","宇都宮市","うつのみや","関東"],["10","群馬県","ぐんま","前橋市","まえばし","関東"],
+    ["11","埼玉県","さいたま","さいたま市","さいたま","関東"],["12","千葉県","ちば","千葉市","ちば","関東"],["13","東京都","とうきょう","東京","とうきょう","関東"],
+    ["14","神奈川県","かながわ","横浜市","よこはま","関東"],
+    ["15","新潟県","にいがた","新潟市","にいがた","中部"],["16","富山県","とやま","富山市","とやま","中部"],["17","石川県","いしかわ","金沢市","かなざわ","中部"],
+    ["18","福井県","ふくい","福井市","ふくい","中部"],["19","山梨県","やまなし","甲府市","こうふ","中部"],["20","長野県","ながの","長野市","ながの","中部"],
+    ["21","岐阜県","ぎふ","岐阜市","ぎふ","中部"],["22","静岡県","しずおか","静岡市","しずおか","中部"],["23","愛知県","あいち","名古屋市","なごや","中部"],
+    ["24","三重県","みえ","津市","つ","近畿"],["25","滋賀県","しが","大津市","おおつ","近畿"],["26","京都府","きょうと","京都市","きょうと","近畿"],
+    ["27","大阪府","おおさか","大阪市","おおさか","近畿"],["28","兵庫県","ひょうご","神戸市","こうべ","近畿"],["29","奈良県","なら","奈良市","なら","近畿"],
+    ["30","和歌山県","わかやま","和歌山市","わかやま","近畿"],
+    ["31","鳥取県","とっとり","鳥取市","とっとり","中国"],["32","島根県","しまね","松江市","まつえ","中国"],["33","岡山県","おかやま","岡山市","おかやま","中国"],
+    ["34","広島県","ひろしま","広島市","ひろしま","中国"],["35","山口県","やまぐち","山口市","やまぐち","中国"],
+    ["36","徳島県","とくしま","徳島市","とくしま","四国"],["37","香川県","かがわ","高松市","たかまつ","四国"],["38","愛媛県","えひめ","松山市","まつやま","四国"],
+    ["39","高知県","こうち","高知市","こうち","四国"],
+    ["40","福岡県","ふくおか","福岡市","ふくおか","九州"],["41","佐賀県","さが","佐賀市","さが","九州"],["42","長崎県","ながさき","長崎市","ながさき","九州"],
+    ["43","熊本県","くまもと","熊本市","くまもと","九州"],["44","大分県","おおいた","大分市","おおいた","九州"],["45","宮崎県","みやざき","宮崎市","みやざき","九州"],
+    ["46","鹿児島県","かごしま","鹿児島市","かごしま","九州"],["47","沖縄県","おきなわ","那覇市","なは","九州"]
+  ];
+  const SUF = {"県":"けん","府":"ふ","都":"と"};
+  const P = RAW.map(([id,name,kana,cap,capKana,region])=>{
+    const last = name.slice(-1), isDo = name==="北海道";
+    const base = isDo ? name : name.slice(0,-1), sk = isDo ? "" : SUF[last];
+    const capBase = cap.endsWith("市") ? cap.slice(0,-1) : cap;
+    const pref = [name, base, kana, kana+sk, kana+(isDo?"":last)];
+    const capA = [cap, capBase, capKana, capKana+"し", capBase+"し", capKana+"市"];
+    if(id==="13") capA.push("東京都","とうきょうと","新宿","新宿区","しんじゅく","しんじゅくく");
+    return {id, name, kana: kana+sk, cap, capKana: capKana+(cap.endsWith("市")?"し":""), region,
+      acc:{pref:pref.map(norm), cap:capA.map(norm), reg:[region, region+"地方", RK[region], RK[region]+"ちほう"].map(norm)}};
+  });
+  const byId = Object.fromEntries(P.map(p=>[p.id,p]));
+
+  // 漢字とかなが まざっていても、読みが合っていれば正解にする
+  const YOMI = Object.fromEntries("北海道:ほっ.かい.どう 青森:あお.もり 岩手:いわ.て 宮城:みや.ぎ 秋田:あき.た 山形:やま.がた 福島:ふく.しま 茨城:いばら.き 栃木:とち.ぎ 群馬:ぐん.ま 埼玉:さい.たま 千葉:ち.ば 東京:とう.きょう 神奈川:か.な.がわ 新潟:にい.がた 富山:と.やま 石川:いし.かわ 福井:ふく.い 山梨:やま.なし 長野:なが.の 岐阜:ぎ.ふ 静岡:しず.おか 愛知:あい.ち 三重:み.え 滋賀:し.が 京都:きょう.と 大阪:おお.さか 兵庫:ひょう.ご 奈良:な.ら 和歌山:わ.か.やま 鳥取:とっ.とり 島根:しま.ね 岡山:おか.やま 広島:ひろ.しま 山口:やま.ぐち 徳島:とく.しま 香川:か.がわ 愛媛:え.ひめ 高知:こう.ち 福岡:ふく.おか 佐賀:さ.が 長崎:なが.さき 熊本:くま.もと 大分:おお.いた 宮崎:みや.ざき 鹿児島:か.ご.しま 沖縄:おき.なわ 札幌:さっ.ぽろ 盛岡:もり.おか 仙台:せん.だい 水戸:み.と 宇都宮:う.つの.みや 前橋:まえ.ばし 横浜:よこ.はま 金沢:かな.ざわ 甲府:こう.ふ 名古屋:な.ご.や 津:つ 大津:おお.つ 神戸:こう.べ 松江:まつ.え 高松:たか.まつ 松山:まつ.やま 那覇:な.は 新宿:しん.じゅく 東北:とう.ほく 関東:かん.とう 中部:ちゅう.ぶ 近畿:きん.き 中国:ちゅう.ごく 四国:し.こく 九州:きゅう.しゅう 地方:ち.ほう 県:けん 府:ふ 都:と 市:し 区:く".split(" ").map(x=>{ const [k,r]=x.split(":"); return [k, r.split(".")]; }));
+  const YKEYS = Object.keys(YOMI).sort((a,b)=>b.length-a.length);
+  function charsOf(word){
+    const w = norm(word), out = []; let i = 0;
+    while(i < w.length){
+      const k = YKEYS.find(key=>w.startsWith(key, i));
+      if(k){ [...k].forEach((c,j)=>out.push([c, YOMI[k][j]])); i += k.length; }
+      else { out.push([w[i], w[i]]); i++; }
+    }
+    return out;
+  }
+  function mixOK(input, word){
+    const g = norm(input), C = charsOf(word); let at = new Set([0]);
+    for(const [k,r] of C){
+      const nx = new Set();
+      at.forEach(j=>{ if(g.startsWith(k,j)) nx.add(j+k.length); if(g.startsWith(r,j)) nx.add(j+r.length); });
+      if(!nx.size) return false; at = nx;
+    }
+    return at.has(g.length);
+  }
+  function mixWords(p, k){
+    if(k==="pref") return [p.name, p.name==="北海道" ? p.name : p.name.slice(0,-1)];
+    const c = p.cap, b = c.endsWith("市") ? c.slice(0,-1) : c, w = [c, b];
+    if(p.id==="13") w.push("東京都","新宿","新宿区");
+    return w;
+  }
+  function norm(s){
+    return (s||"").normalize("NFKC").replace(/[\s　。．.、・･]/g,"").replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+  }
+  const FIELDS = [
+    {key:"pref", label:"都道府県名", short:"都道府県"},
+    {key:"cap", label:"県庁所在地", short:"県庁所在地"},
+    {key:"reg", label:"地方名", short:"地方"}
+  ];
+  const disp = (p, key, ruby) => {
+    const t = key==="pref" ? p.name : key==="cap" ? p.cap : p.region+"地方";
+    const k = key==="pref" ? p.kana : key==="cap" ? p.capKana : RK[p.region]+"ちほう";
+    return ruby ? `<ruby>${t}<rt>${k}</rt></ruby>` : t;
+  };
+  const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+  // 設定
+  const store = { get(){ try{ return JSON.parse(localStorage.getItem("todofuken-v1")); }catch(e){ return null; } }, set(v){ try{ localStorage.setItem("todofuken-v1", JSON.stringify(v)); }catch(e){} } };
+  let cfg = Object.assign({mode:"rand", regions:["関東"], fields:{pref:true,cap:true,reg:false}, ans:"choice", ruby:false}, store.get()||{});
+
+  cfg.regions = (cfg.regions||[]).flatMap(r=> r==="北海道・東北" ? ["北海道","東北"] : [r]).filter((r,i,a)=>a.indexOf(r)===i && RK[r]);
+  // 地図
+  const FULL = [0,0,800,650];
+  function regionBox(regs){
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9, hasInset=false;
+    P.forEach(p=>{ if(!regs.includes(p.region)) return;
+      const b = MAP.bb[p.id]; if(b){ x0=Math.min(x0,b[0]); y0=Math.min(y0,b[1]); x1=Math.max(x1,b[2]); y1=Math.max(y1,b[3]); }
+    });
+    return [x0,y0,x1,y1];
+  }
+  function fitBox(b, pad){
+    let [x0,y0,x1,y1] = b; const w = x1-x0, h = y1-y0, cx=(x0+x1)/2, cy=(y0+y1)/2;
+    let W = Math.max(w*(1+pad), 230), H = Math.max(h*(1+pad), 190);
+    const ar = 800/650; if(W/H > ar) H = W/ar; else W = H*ar;
+    return [cx-W/2, cy-H/2, W, H];
+  }
+  function makeMap(host){
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox", FULL.join(" ")); svg.setAttribute("role","img"); svg.setAttribute("aria-label","日本地図");
+    const ib = MAP.ib;
+    svg.innerHTML = `<rect class="inset" x="${ib[0]-12}" y="${ib[1]-26}" width="${ib[2]-ib[0]+24}" height="${ib[3]-ib[1]+38}" rx="6"></rect><text class="insetlbl" x="${ib[0]-4}" y="${ib[1]-10}">沖縄・あまみ</text>`;
+    const paths = {};
+    for(const id in MAP.paths){ const el = document.createElementNS(NS,"path"); el.setAttribute("d", MAP.paths[id]); el.setAttribute("class","pf"); el.dataset.id=id; svg.appendChild(el); paths[id]=el; }
+    const capLayer = document.createElementNS(NS,"g"); svg.appendChild(capLayer);
+    host.insertBefore(svg, host.firstChild);
+    let vb = FULL.slice(), anim = 0;
+    return {
+      svg, paths,
+      set(id, cls, on){ paths[id] && paths[id].classList.toggle(cls, on); },
+      clear(...cls){ Object.values(paths).forEach(p=>p.classList.remove(...cls)); },
+      zoom(to, instant){
+        cancelAnimationFrame(anim);
+        const from = vb.slice(), t0 = performance.now(), dur = instant || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
+        const step = now => {
+          const k = dur ? Math.min(1,(now-t0)/dur) : 1, e = 1-Math.pow(1-k,3);
+          vb = from.map((v,i)=>v+(to[i]-v)*e); svg.setAttribute("viewBox", vb.join(" "));
+          capLayer.querySelectorAll("text").forEach(t=>t.setAttribute("font-size", (vb[2]/800*20).toFixed(1)));
+          capLayer.querySelectorAll("circle").forEach(c=>c.setAttribute("r", (vb[2]/800*5).toFixed(2)));
+          if(k<1) anim = requestAnimationFrame(step);
+        };
+        anim = requestAnimationFrame(step);
+      },
+      cap(id, label){
+        capLayer.innerHTML = "";
+        if(!id) return;
+        const [x,y] = MAP.caps[id], s = vb[2]/800;
+        capLayer.innerHTML = `<circle class="capdot" cx="${x}" cy="${y}" r="${(5*s).toFixed(2)}"></circle><text class="caplbl" x="${x}" y="${y}" dx="${(8*s).toFixed(1)}" dy="${(-8*s).toFixed(1)}" font-size="${(20*s).toFixed(1)}">${label}</text>`;
+      },
+      boxOf(id){ return id==="47" ? MAP.ib : (MAP.bb[id]) }
+    };
+  }
+
+  const preview = makeMap($("previewMap"));
+  const qmap = makeMap($("quizMap"));
+  const rmap = makeMap($("resultMap"));
+
+  // きろく（名前ごと・このブラウザに保存）
+  const SK = "todofuken-stats-v1";
+  let ST = (()=>{ try{ return JSON.parse(localStorage.getItem(SK)); }catch(e){ return null; } })() || {cur:"ゲスト", people:{"ゲスト":{}}};
+  if(!ST.people || !ST.people[ST.cur]){ ST = {cur:"ゲスト", people:Object.assign({"ゲスト":{}}, ST.people||{})}; ST.cur = ST.people[ST.cur] ? ST.cur : "ゲスト"; }
+  const saveST = () => { try{ localStorage.setItem(SK, JSON.stringify(ST)); }catch(e){} };
+  const rec = () => ST.people[ST.cur];
+  const keyOf = (it, k) => it.t==="r" ? "r:"+it.r : "p:"+it.id+":"+k;
+  function record(it, k, ok){
+    const r = rec(), key = keyOf(it,k), v = r[key] || {w:0, s:0};
+    if(ok) v.s++; else { v.w++; v.s = 0; }
+    r[key] = v; saveST();
+  }
+  // にがて：まちがえたことがあって、その後2回続けて正解していない
+  const isWeak = v => v && v.w>0 && v.s<2;
+  function weakItems(){
+    const r = rec(), score = new Map();
+    for(const key in r){ const v = r[key]; if(!isWeak(v)) continue;
+      const [t,a,k] = key.split(":");
+      const id = t==="r" ? "r:"+a : "p:"+a;
+      const cur = score.get(id) || {it: t==="r" ? {t:"r", r:a} : {t:"p", id:a}, w:0, s:9};
+      cur.w += v.w; cur.s = Math.min(cur.s, v.s); score.set(id, cur);
+    }
+    return [...score.values()].filter(x=> x.it.t==="p" ? !!byId[x.it.id] : !!RK[x.it.r]).sort((x,y)=> x.s-y.s || y.w-x.w);
+  }
+  function renderPeople(){
+    const box = $("people"); box.innerHTML = "";
+    Object.keys(ST.people).forEach(n=>{
+      const b = document.createElement("button"); b.className="pchip"; b.textContent=n; b.setAttribute("aria-pressed", n===ST.cur);
+      b.addEventListener("click", ()=>{ ST.cur = n; saveST(); renderSetup(); });
+      box.appendChild(b);
+    });
+    const add = document.createElement("button"); add.className="pchip add"; add.id="addPerson"; add.textContent="＋ なまえ";
+    add.addEventListener("click", ()=>{
+      const inp = document.createElement("input"); inp.id="newPerson"; inp.maxLength=10; inp.placeholder="なまえ"; inp.setAttribute("aria-label","なまえ");
+      const done = ()=>{ const v = inp.value.trim(); if(v){ if(!ST.people[v]) ST.people[v] = {}; ST.cur = v; saveST(); } renderSetup(); };
+      inp.addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.isComposing) done(); if(e.key==="Escape") renderSetup(); });
+      inp.addEventListener("blur", done);
+      add.replaceWith(inp); inp.focus();
+    });
+    box.appendChild(add);
+  }
+
+  // 設定画面
+  const RIDX = Object.fromEntries(REGIONS.map((r,i)=>[r[0],i]));
+  REGIONS.forEach(([r],i)=>{
+    const b = document.createElement("button"); b.className="rchip"; b.dataset.r=r; b.id="reg-"+i; b.style.setProperty("--c", `var(--rc${i})`);
+    const n = P.filter(p=>p.region===r).length;
+    b.innerHTML = `${r}<small>${n}</small>`;
+    b.addEventListener("click", ()=>toggleRegion(r));
+    $("regions").appendChild(b);
+    const l = document.createElement("span"); l.style.setProperty("--c", `var(--rc${i})`); l.innerHTML = `<i></i>${r}`; $("legend").appendChild(l);
+  });
+  function toggleRegion(r){ const i = cfg.regions.indexOf(r); if(i>=0) cfg.regions.splice(i,1); else cfg.regions.push(r); renderSetup(); }
+  P.forEach(p=>{
+    const el = preview.paths[p.id]; el.classList.add("rc");
+    el.style.setProperty("--c", `var(--rc${RIDX[p.region]})`); el.style.setProperty("--dl", (RIDX[p.region]*0.08)+"s");
+    el.addEventListener("click", ()=>{ if(cfg.mode==="region") toggleRegion(p.region); });
+  });
+  document.querySelectorAll("#modes .opt").forEach(b=>b.addEventListener("click",()=>{ cfg.mode=b.dataset.mode; renderSetup(); }));
+  document.querySelectorAll("#ansModes .opt").forEach(b=>b.addEventListener("click",()=>{ cfg.ans=b.dataset.ans; renderSetup(); }));
+  [["fPref","pref"],["fCap","cap"],["fReg","reg"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{ cfg.fields[k]=e.target.checked; renderSetup(); }));
+  $("optRuby").addEventListener("change", e=>{ cfg.ruby = e.target.checked; renderSetup(); });
+
+  function pool(){
+    if(cfg.mode==="region") return P.filter(p=>cfg.regions.includes(p.region));
+    return P.slice();
+  }
+  const pFields = () => { const f = ["pref","cap"].filter(k=>cfg.fields[k]); return cfg.mode==="review" && !f.length ? ["pref","cap"] : f; };
+  const regOn = () => cfg.fields.reg && cfg.mode!=="region";
+  function plan(){
+    const pf = pFields(), pl = pool();
+    let np = 0, nr = 0;
+    if(cfg.mode==="review"){
+      const w = weakItems().slice(0,10);
+      np = w.filter(x=>x.it.t==="p").length; nr = w.length - np;
+      return {pf, np, nr, pts: np*pf.length + nr, weak:w};
+    }
+    if(cfg.mode==="region"){ np = pf.length ? pl.length : 0; }
+    else if(cfg.mode==="all"){ np = pf.length ? 47 : 0; nr = regOn() ? REGQ.length : 0; }
+    else { if(pf.length && regOn()){ np = 7; nr = 3; } else if(pf.length){ np = 10; } else if(regOn()){ nr = REGQ.length; } }
+    return {pf, np, nr, pts: np*pf.length + nr};
+  }
+  function renderSetup(){
+    renderPeople();
+    const weak = weakItems();
+    $("weakCount").innerHTML = weak.length ? `にがて <b style="font-size:1rem;color:var(--m4)">${weak.length}</b> 問` : `まちがえた<wbr>問題から`;
+    document.querySelectorAll("#modes .opt").forEach(b=>b.setAttribute("aria-pressed", b.dataset.mode===cfg.mode));
+    document.querySelectorAll("#ansModes .opt").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ans===cfg.ans));
+    $("regionBox").hidden = cfg.mode!=="region";
+    document.querySelectorAll(".rchip").forEach(b=>b.setAttribute("aria-pressed", cfg.regions.includes(b.dataset.r)));
+    $("fPref").checked = cfg.fields.pref; $("fCap").checked = cfg.fields.cap; $("fReg").checked = cfg.fields.reg; $("optRuby").checked = cfg.ruby;
+    const regDis = cfg.mode==="region" || cfg.mode==="review";
+    $("fReg").disabled = regDis; $("fRegLbl").style.opacity = regDis ? .45 : 1;
+    const tips = {
+      all: "47都道府県をぜんぶ出題します。地方名もえらぶと、地方の問題が7問ふえます（北海道地方はのぞく）。",
+      rand: "全国から10問。地方名もえらぶと、都道府県7問と地方3問になります。",
+      region: "えらんだ地方の都道府県だけを出題します。",
+      review: `${ST.cur}さんが まちがえた問題を、にがてな順に最大10問出します。2回続けて正解すると、にがてから卒業です。`
+    };
+    $("modeTip").textContent = tips[cfg.mode];
+    // 地図の色
+    const hero = document.querySelector(".hero"); hero.classList.toggle("picking", cfg.mode==="region");
+    const weakSet = new Set(weak.filter(x=>x.it.t==="p").map(x=>x.it.id));
+    P.forEach(p=>{
+      const off = cfg.mode==="region" ? !cfg.regions.includes(p.region) : cfg.mode==="review" ? !weakSet.has(p.id) : false;
+      preview.set(p.id, "off", off); preview.set(p.id, "weak", cfg.mode==="review" && weakSet.has(p.id));
+    });
+    $("heroBubble").innerHTML = cfg.mode==="review"
+      ? (weak.length ? `にがてを<wbr>やっつけよう！` : `まだ にがては<wbr>ないよ！`)
+      : cfg.mode==="region" ? `地図をタップして<wbr>地方をえらぼう` : `47都道府県、<wbr>ぜんぶ<wbr>言えるかな？`;
+    const pl = plan();
+    let msg = "";
+    if(cfg.mode==="review" && !pl.weak.length) msg = "まだまちがえた問題がありません。ほかのテストをやってみよう。";
+    else if(cfg.mode==="region" && !cfg.regions.length) msg = "地方を1つ以上えらんでください。";
+    else if(!pl.np && !pl.nr) msg = cfg.mode==="region" ? "都道府県名か県庁所在地をえらんでください。" : "答えることを1つ以上えらんでください。";
+    else {
+      const parts = [];
+      if(pl.np) parts.push(`都道府県 ${pl.np}問`);
+      if(pl.nr) parts.push(`地方 ${pl.nr}問`);
+      msg = `${parts.join("＋")}（${pl.pts}点満点）`;
+    }
+    $("setupNote").textContent = msg;
+    $("startBtn").disabled = !(pl.np || pl.nr);
+    store.set(cfg);
+  }
+
+  // 出題
+  // item: {t:"p", id} 都道府県の問題 / {t:"r", r} 地方の問題
+  let Q = null, cur = null;
+  function startQuiz(items, label){
+    Q = {list: items, i:0, answers:[], pf: pFields(), label, zoomed:true};
+    show("quiz"); qmap.clear("ok","ng","hit"); showQuestion();
+  }
+  function choicesFor(p, key){
+    const cands = P.filter(x=>x.id!==p.id);
+    const same = shuffle(cands.filter(x=>x.region===p.region)), other = shuffle(cands.filter(x=>x.region!==p.region));
+    return shuffle([p, ...[...same.slice(0,2), ...other].slice(0,3)]).map(x=>x.id);
+  }
+  const regChoices = r => shuffle([r, ...shuffle(REGIONS.map(x=>x[0]).filter(x=>x!==r)).slice(0,3)]);
+  const regLabel = (r, ruby) => ruby ? `<ruby>${r}地方<rt>${RK[r]}ちほう</rt></ruby>` : r+"地方";
+  const regAcc = r => [r, r+"地方", RK[r], RK[r]+"ちほう"].map(norm);
+  const FL = {pref:"都道府県名", cap:"県庁所在地", reg:"地方名"};
+
+  function showQuestion(){
+    const it = Q.list[Q.i], n = Q.list.length;
+    $("progTxt").textContent = `${Q.i+1} / ${n}`;
+    $("progBar").style.width = (Q.i/n*100)+"%";
+    qmap.cap(null);
+    let fields, p = null;
+    if(it.t==="r"){
+      fields = ["reg"];
+      $("ask").innerHTML = `<em>赤い都道府県</em>は、<wbr>まとめて<wbr>何地方？`;
+      P.forEach(x=>qmap.set(x.id,"hit", x.region===it.r));
+      qmap.zoom(FULL);
+      $("zoomBtn").hidden = true;
+    } else {
+      p = byId[it.id]; fields = Q.pf;
+      $("ask").innerHTML = fields.includes("pref")
+        ? `<em>赤い都道府県</em>の<wbr>${fields.map(k=>FL[k]).join("・<wbr>")}は？`
+        : `<em>${disp(p,"pref",cfg.ruby)}</em>の<wbr>${FL.cap}は？`;
+      qmap.set(p.id,"hit",true);
+      $("zoomBtn").hidden = false;
+      if(Q.zoomed) zoomTo(p); else qmap.zoom(FULL);
+    }
+    cur = {it, p, fields, res:{}, done:false};
+    const box = $("fields"); box.innerHTML = "";
+    fields.forEach(k=>{
+      const d = document.createElement("div"); d.className="field"; d.dataset.k=k;
+      d.innerHTML = `<div class="fh"><b>${FL[k]}</b><span class="verdict" id="v-${k}"></span></div>`;
+      if(cfg.ans==="choice"){
+        const g = document.createElement("div"); g.className="choices";
+        const opts = k==="reg" ? regChoices(it.r) : choicesFor(p,k);
+        opts.forEach((o,oi)=>{
+          const b = document.createElement("button"); b.className="ch"; b.id=`ch-${k}-${oi}`; b.dataset.v = o;
+          b.innerHTML = `<span class="key">${oi+1}</span>${k==="reg" ? regLabel(o,cfg.ruby) : disp(byId[o],k,cfg.ruby)}`;
+          b.addEventListener("click", ()=>pickChoice(k, o));
+          g.appendChild(b);
+        });
+        d.appendChild(g);
+      } else {
+        const w = document.createElement("div"); w.className="inp";
+        w.innerHTML = `<input id="in-${k}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${k==="cap"?"例：札幌（さっぽろ）":k==="reg"?"例：関東地方":"例：北海道"}" aria-label="${FL[k]}">`;
+        d.appendChild(w);
+        const c = document.createElement("div"); c.className="correct"; c.id=`co-${k}`; d.appendChild(c);
+        w.querySelector("input").addEventListener("keydown", e=>{
+          if(e.key==="Enter" && !e.isComposing){ e.preventDefault();
+            const ins = [...document.querySelectorAll(".inp input")]; const idx = ins.indexOf(e.target);
+            if(!cur.done && idx < ins.length-1 && !ins[idx+1].value) ins[idx+1].focus(); else qAction();
+          }
+        });
+      }
+      box.appendChild(d);
+    });
+    updateQBtn();
+    $("qHint").textContent = cfg.ans==="choice" ? "数字キー 1〜4 でもえらべます" : "Enterキーで次の欄へ・こたえあわせ";
+    if(cfg.ans==="input"){ const f = document.querySelector(".inp input"); if(f) setTimeout(()=>f.focus({preventScroll:true}), 60); }
+  }
+  function zoomTo(p){
+    if(p.id==="47") return qmap.zoom(fitBox(MAP.ib, .5));
+    qmap.zoom(fitBox(regionBox([p.region]), .35));
+  }
+  const rightVal = k => k==="reg" ? cur.it.r : cur.p.id;
+  const rightText = (k, ruby) => k==="reg" ? regLabel(cur.it.r, ruby) : disp(cur.p, k, ruby);
+  function pickChoice(k, val){
+    if(cur.done || cur.res[k]) return;
+    const ok = val===rightVal(k);
+    cur.res[k] = {ok, given: k==="reg" ? val+"地方" : (k==="pref" ? byId[val].name : byId[val].cap)};
+    document.querySelectorAll(`.field[data-k="${k}"] .ch`).forEach(b=>{
+      b.disabled = true;
+      if(b.dataset.v===rightVal(k)) b.classList.add("ok");
+      else if(b.dataset.v===val) b.classList.add("ng"); else b.classList.add("dim");
+    });
+    setVerdict(k, ok);
+    if(cur.fields.every(f=>cur.res[f])) finishQuestion(); else updateQBtn();
+  }
+  function setVerdict(k, ok){ const v = $("v-"+k); v.textContent = ok ? "○ せいかい" : "× ざんねん"; v.className = "verdict "+(ok?"ok":"ng"); }
+  function judgeInputs(){
+    cur.fields.forEach(k=>{
+      const el = $("in-"+k), g = el.value.trim();
+      const acc = k==="reg" ? regAcc(cur.it.r) : cur.p.acc[k];
+      const words = k==="reg" ? [cur.it.r, cur.it.r+"地方"] : mixWords(cur.p, k);
+      const ok = !!g && (acc.includes(norm(g)) || words.some(w=>mixOK(g, w)));
+      cur.res[k] = {ok, given: g || "（空らん）"};
+      el.classList.add(ok?"ok":"ng"); el.readOnly = true;
+      setVerdict(k, ok);
+      $("co-"+k).innerHTML = ok ? "" : `正しい答え：<span>${rightText(k,true)}</span>`;
+    });
+    finishQuestion();
+  }
+  function finishQuestion(){
+    cur.done = true;
+    const allOk = cur.fields.every(k=>cur.res[k].ok);
+    Q.answers[Q.i] = {it:cur.it, res:cur.res, fields:cur.fields};
+    cur.fields.forEach(k=>record(cur.it, k, cur.res[k].ok));
+    if(cur.it.t==="p"){
+      qmap.set(cur.p.id, allOk?"ok":"ng", true);
+      qmap.cap(cur.p.id, `${cur.p.name}・${cur.p.cap}`);
+    }
+    updateQBtn();
+    $("qBtn").focus({preventScroll:true});
+  }
+  function updateQBtn(){
+    const last = Q.i === Q.list.length-1, b = $("qBtn");
+    if(cur.done){ b.textContent = last ? "けっかを見る" : "つぎの問題"; b.disabled = false; }
+    else if(cfg.ans==="input"){ b.textContent = "こたえあわせ"; b.disabled = false; }
+    else { b.textContent = "えらんでください"; b.disabled = true; }
+  }
+  function qAction(){
+    if(!cur) return;
+    if(!cur.done){ if(cfg.ans==="input") judgeInputs(); return; }
+    qmap.clear("hit");
+    if(Q.i < Q.list.length-1){ Q.i++; showQuestion(); } else showResult();
+  }
+  $("qBtn").addEventListener("click", qAction);
+  $("zoomBtn").addEventListener("click", ()=>{
+    Q.zoomed = !Q.zoomed; $("zoomBtn").textContent = Q.zoomed ? "全国を見る" : "地方を大きく";
+    if(cur.p){ if(Q.zoomed) zoomTo(cur.p); else qmap.zoom(FULL); }
+  });
+  document.addEventListener("keydown", e=>{
+    if($("vQuiz").hidden || !cur) return;
+    if(cfg.ans==="choice" && /^[1-4]$/.test(e.key) && !cur.done){
+      const k = cur.fields.find(f=>!cur.res[f]); const b = k && $(`ch-${k}-${+e.key-1}`); if(b) b.click();
+    } else if(e.key==="Enter" && cur.done && document.activeElement.tagName!=="BUTTON"){ e.preventDefault(); qAction(); }
+  });
+
+  // 結果
+  function showResult(){
+    show("result");
+    const A = Q.answers, pf = Q.pf;
+    let got = 0, total = 0; const per = {pref:[0,0], cap:[0,0], reg:[0,0]};
+    A.forEach(a=>a.fields.forEach(k=>{ total++; per[k][1]++; if(a.res[k].ok){ got++; per[k][0]++; } }));
+    const pct = total ? Math.round(got/total*100) : 0;
+    $("resTitle").textContent = `けっか（${Q.label}）`;
+    $("score").innerHTML = `${got}<small>/ ${total} 点</small>`;
+    $("stamp").textContent = pct===100 ? "まんてん！ すばらしい！" : pct>=80 ? "よくできました！" : pct>=50 ? "もうすこし！" : "地図を見ながら おぼえよう";
+    $("byField").innerHTML = ["pref","cap","reg"].filter(k=>per[k][1]).map(k=>`<div>${FL[k]}<span>${per[k][0]} / ${per[k][1]}</span></div>`).join("");
+    const wrong = A.filter(a=>a.fields.some(k=>!a.res[k].ok)).map(a=>a.it);
+    $("retryWrong").disabled = !wrong.length;
+    $("retryWrong").textContent = wrong.length ? `まちがえた ${wrong.length} 問だけもう一度` : "まちがいはありません";
+    $("retryWrong").onclick = ()=>startQuiz(shuffle(wrong.slice()), "まちがえた問題");
+    rmap.clear("ok","ng","hit"); rmap.zoom(FULL, true);
+    A.forEach(a=>{ if(a.it.t==="p") rmap.set(a.it.id, a.fields.every(k=>a.res[k].ok) ? "ok":"ng", true); });
+    const cols = pf.length ? pf : ["reg"];
+    let h = `<thead><tr><th>#</th>${cols.map(k=>`<th>${FL[k]}</th>`).join("")}</tr></thead><tbody>`;
+    const cell = (ok, right, given, span) => `<td${span?` colspan="${span}"`:""} class="${ok?"ok":"ng"}">${ok?"○":"×"} ${right}${ok?"":`<small>（${escapeHtml(given)}）</small>`}</td>`;
+    A.forEach((a,i)=>{
+      h += `<tr><td>${i+1}</td>`;
+      if(a.it.t==="r"){
+        const r = a.res.reg;
+        h += cell(r.ok, `${a.it.r}地方 <small>（地方の問題）</small>`, r.given, cols.length);
+      } else {
+        const p = byId[a.it.id];
+        h += cols.map(k=>cell(a.res[k].ok, k==="pref"?p.name:p.cap, a.res[k].given)).join("");
+      }
+      h += `</tr>`;
+    });
+    $("rlist").innerHTML = h + "</tbody>";
+  }
+  const escapeHtml = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  function buildList(){
+    const pl = plan();
+    if(cfg.mode==="review") return shuffle(pl.weak.map(x=>x.it));
+    const ps = shuffle(pool()).slice(0, pl.np).map(p=>({t:"p", id:p.id}));
+    const rs = shuffle(REGQ.slice()).slice(0, pl.nr).map(r=>({t:"r", r}));
+    return shuffle([...ps, ...rs]);
+  }
+  function modeLabel(){
+    return cfg.mode==="review" ? `にがて復習・${ST.cur}` : cfg.mode==="all" ? "47問ぜんぶ" : cfg.mode==="rand" ? "ランダム10問" : cfg.regions.join("・")+"地方";
+  }
+  $("startBtn").addEventListener("click", ()=>startQuiz(buildList(), modeLabel()));
+  $("retryAll").addEventListener("click", ()=>startQuiz(buildList(), modeLabel()));
+  $("homeBtn").addEventListener("click", ()=>{ show("setup"); renderSetup(); });
+
+  function show(v){
+    $("vSetup").hidden = v!=="setup"; $("vQuiz").hidden = v!=="quiz"; $("vResult").hidden = v!=="result";
+    $("homeBtn").hidden = v==="setup";
+    window.scrollTo({top:0});
+  }
+  $("fsBtn").addEventListener("click", ()=>{ try{ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} });
+
+  renderSetup();
+})();
+</script>
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.47.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.47.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.47.0" data-words='{"庁": "ちょう", "在": "ざい", "設定": "せっ|てい", "総": "そう", "復習": "ふく|しゅう", "近畿": "きん|き", "一覧": "いち|らん"}' defer></script>

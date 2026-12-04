@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>もじまる ことばクエスト</title>
+<meta name="description" content="小学1・2年向け。かなづかい（づ・ず、のばす音、は・へ・を）とカタカナを、文の中で選んで覚える無料の学習アプリ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* layout: one centered "game board" column, big touch targets, sky + candy palette (single theme by choice) */
+:root{
+  --sky:#7fd3ff;
+  --sky-deep:#2f8fd0;
+  --sun:#ffd23f;
+  --candy:#ff6b8b;
+  --mint:#3ed6a2;
+  --ink:#24315e;
+  --paper:#fffdf6;
+  --grape:#8f6cff;
+  --font-display:"Mochiy Pop One","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --font-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --font-word:"Klee One","UD デジタル 教科書体 N-R","Hiragino Mincho ProN",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--sky);
+  background-image:
+    radial-gradient(circle at 20px 20px, rgba(255,255,255,.35) 6px, transparent 7px),
+    radial-gradient(circle at 60px 60px, rgba(255,255,255,.22) 4px, transparent 5px);
+  background-size:80px 80px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-weight:700;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 40px;min-height:100%;display:flex;flex-direction:column;gap:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:var(--paper);border:3px solid var(--ink);border-radius:999px;padding:6px 14px;display:flex;gap:6px;align-items:center;font-size:18px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.iconbtn{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:6px 12px;font-size:18px;box-shadow:0 4px 0 var(--ink);white-space:nowrap}
+.iconbtn:active,.big:active,.choice:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:20px}
+.screen{display:none;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+
+/* home */
+.hero{display:flex;align-items:center;gap:12px;padding:18px 18px 14px}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,7vw,36px);line-height:1.15;margin:0;text-wrap:balance}
+.hero h1 span{color:var(--candy)}
+.hero p{margin:6px 0 0;font-size:16px}
+.grade{display:inline-block;margin-top:6px;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:13px}
+.mascot{width:96px;height:96px;flex:none}
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+
+.modes{display:grid;gap:14px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;border:4px solid var(--ink);border-radius:26px;padding:16px 18px;box-shadow:0 7px 0 var(--ink);transition:transform .08s}
+.mode:hover{transform:translateY(-2px)}
+.mode:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.mode .badge{font-family:var(--font-word);font-size:28px;white-space:nowrap;flex:none;background:var(--paper);border:3px solid var(--ink);border-radius:18px;min-width:96px;padding:6px 8px;text-align:center;line-height:1.1}
+.mode .badge small{display:block;font-size:13px;font-family:var(--font-body)}
+.mode h2{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0 0 4px}
+.mode p{margin:0;font-size:15px;line-height:1.5}
+.mode .best{margin-top:6px;font-size:14px}
+.mode{position:relative;overflow:hidden;padding-bottom:66px}
+.mode.m1{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2756%27%20viewBox%3D%270%200%20120%2056%27%3E%3Cg%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2721%27%20y%3D%2730%27%20width%3D%278%27%20height%3D%2720%27%20fill%3D%27%238a5a2b%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2722%27%20r%3D%2715%27%20fill%3D%27%232fa055%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2730%27%20r%3D%278%27%20fill%3D%27%2345bf68%27/%3E%3Crect%20x%3D%2775%27%20y%3D%2740%27%20width%3D%277%27%20height%3D%2712%27%20fill%3D%27%238a5a2b%27/%3E%3Cpath%20d%3D%27M78%204%20L92%2026%20H64%20Z%27%20fill%3D%27%231f8a45%27/%3E%3Cpath%20d%3D%27M78%2016%20L97%2044%20H59%20Z%27%20fill%3D%27%231f8a45%27/%3E%3Ccircle%20cx%3D%27106%27%20cy%3D%2744%27%20r%3D%275%27%20fill%3D%27%23ff6b8b%27/%3E%3C/g%3E%3Cpath%20d%3D%27M-2%2048%20Q30%2040%2060%2048%20T122%2048%20V58%20H-2Z%27%20fill%3D%27%235cbf55%27%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27/%3E%3C/svg%3E") repeat-x left bottom/120px 56px, linear-gradient(180deg,#e4fbd6 0%,#b9eaa6 100%)}
+.mode.m2{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2752%27%20viewBox%3D%270%200%20120%2052%27%3E%3Cpath%20d%3D%27M-2%2016%20Q13%206%2028%2016%20T58%2016%20T88%2016%20T118%2016%20T148%2016%20V54%20H-2Z%27%20fill%3D%27%232f8fd0%27/%3E%3Cpath%20d%3D%27M-2%2016%20Q13%206%2028%2016%20T58%2016%20T88%2016%20T118%2016%20T148%2016%27%20fill%3D%27none%27%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M-2%2026%20Q13%2018%2028%2026%20T58%2026%20T88%2026%20T118%2026%20T148%2026%20V54%20H-2Z%27%20fill%3D%27%231f74b3%27/%3E%3Cg%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M42%2037%20q10%20-9%2020%200%20q-10%209%20-20%200z%27%20fill%3D%27%23ffd23f%27/%3E%3Cpath%20d%3D%27M62%2037%20l8%20-6%20v12z%27%20fill%3D%27%23ffd23f%27/%3E%3Cpath%20d%3D%27M92%2031%20q7%20-6%2014%200%20q-7%206%20-14%200z%27%20fill%3D%27%23ff8fa6%27/%3E%3Cpath%20d%3D%27M106%2031%20l6%20-4%20v8z%27%20fill%3D%27%23ff8fa6%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2735.5%27%20r%3D%271.6%27%20fill%3D%27%2324315e%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2730%27%20r%3D%271.3%27%20fill%3D%27%2324315e%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2738%27%20r%3D%273%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.8%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2730%27%20r%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27/%3E%3C/svg%3E") repeat-x left bottom/120px 52px, radial-gradient(circle at 88% 22%,rgba(255,255,255,.9) 0 5px,transparent 6px), radial-gradient(circle at 80% 40%,rgba(255,255,255,.8) 0 3px,transparent 4px), linear-gradient(180deg,#dff7ff 0%,#a8e4f8 100%)}
+.mode .badge{position:relative}
+.mode.m1 .badge{background:repeating-linear-gradient(0deg,#f0c487 0 8px,#e2b06c 8px 10px);border:3px solid #6b3f1d;border-radius:10px;box-shadow:0 3px 0 #6b3f1d;color:#4a2a10}
+.mode.m1 .badge::before,.mode.m1 .badge::after{content:"";position:absolute;top:100%;width:9px;height:26px;background:#8a5a2b;border:3px solid #6b3f1d;border-top:none;left:22%}
+.mode.m1 .badge::after{left:auto;right:22%}
+.mode.m2 .badge{background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#ff6b8b 0 9px,#fff 9px 18px) border-box;border:7px solid transparent;border-radius:20px;box-shadow:0 0 0 3px var(--ink),inset 0 0 0 3px var(--ink);color:var(--ink)}
+body.forest{--sky:#8fd68a}
+body.sea{--sky:#5fc3ee}
+body.forest .qcard{background:var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2756%27%20viewBox%3D%270%200%20120%2056%27%3E%3Cg%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2721%27%20y%3D%2730%27%20width%3D%278%27%20height%3D%2720%27%20fill%3D%27%238a5a2b%27/%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2722%27%20r%3D%2715%27%20fill%3D%27%232fa055%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2730%27%20r%3D%278%27%20fill%3D%27%2345bf68%27/%3E%3Crect%20x%3D%2775%27%20y%3D%2740%27%20width%3D%277%27%20height%3D%2712%27%20fill%3D%27%238a5a2b%27/%3E%3Cpath%20d%3D%27M78%204%20L92%2026%20H64%20Z%27%20fill%3D%27%231f8a45%27/%3E%3Cpath%20d%3D%27M78%2016%20L97%2044%20H59%20Z%27%20fill%3D%27%231f8a45%27/%3E%3Ccircle%20cx%3D%27106%27%20cy%3D%2744%27%20r%3D%275%27%20fill%3D%27%23ff6b8b%27/%3E%3C/g%3E%3Cpath%20d%3D%27M-2%2048%20Q30%2040%2060%2048%20T122%2048%20V58%20H-2Z%27%20fill%3D%27%235cbf55%27%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27/%3E%3C/svg%3E") repeat-x left bottom/96px 45px;padding-bottom:58px}
+body.sea .qcard{background:var(--paper) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%2752%27%20viewBox%3D%270%200%20120%2052%27%3E%3Cpath%20d%3D%27M-2%2016%20Q13%206%2028%2016%20T58%2016%20T88%2016%20T118%2016%20T148%2016%20V54%20H-2Z%27%20fill%3D%27%232f8fd0%27/%3E%3Cpath%20d%3D%27M-2%2016%20Q13%206%2028%2016%20T58%2016%20T88%2016%20T118%2016%20T148%2016%27%20fill%3D%27none%27%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.5%27/%3E%3Cpath%20d%3D%27M-2%2026%20Q13%2018%2028%2026%20T58%2026%20T88%2026%20T118%2026%20T148%2026%20V54%20H-2Z%27%20fill%3D%27%231f74b3%27/%3E%3Cg%20stroke%3D%27%2324315e%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M42%2037%20q10%20-9%2020%200%20q-10%209%20-20%200z%27%20fill%3D%27%23ffd23f%27/%3E%3Cpath%20d%3D%27M62%2037%20l8%20-6%20v12z%27%20fill%3D%27%23ffd23f%27/%3E%3Cpath%20d%3D%27M92%2031%20q7%20-6%2014%200%20q-7%206%20-14%200z%27%20fill%3D%27%23ff8fa6%27/%3E%3Cpath%20d%3D%27M106%2031%20l6%20-4%20v8z%27%20fill%3D%27%23ff8fa6%27/%3E%3C/g%3E%3Ccircle%20cx%3D%2747%27%20cy%3D%2735.5%27%20r%3D%271.6%27%20fill%3D%27%2324315e%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2730%27%20r%3D%271.3%27%20fill%3D%27%2324315e%27/%3E%3Ccircle%20cx%3D%2714%27%20cy%3D%2738%27%20r%3D%273%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.8%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2730%27%20r%3D%272%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.5%27/%3E%3C/svg%3E") repeat-x left bottom/96px 42px;padding-bottom:56px}
+
+.book h3,.result h3{font-family:var(--font-display);font-weight:400;font-size:20px;margin:0 0 4px}
+.book .sub{margin:0 0 12px;font-size:14px;font-weight:500}
+.meter{height:16px;border:3px solid var(--ink);border-radius:999px;background:#eef3ff;overflow:hidden;margin:0 0 14px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--candy),var(--sun));border-radius:999px}
+.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.st{aspect-ratio:1;border-radius:14px;border:3px dashed #b9c3e0;display:grid;place-items:center;background:#f2f5ff;color:#9aa6cc;font-family:var(--font-display);font-size:13px;padding:0;overflow:hidden;position:relative}
+.st.got{border:3px solid var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink)}
+.st img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:400px){.stickers{grid-template-columns:repeat(5,1fr)}}
+
+/* quiz */
+.progress{display:flex;gap:6px;align-items:center}
+.dot{flex:1;height:14px;border-radius:999px;background:rgba(255,255,255,.6);border:3px solid var(--ink)}
+.dot.ok{background:var(--mint)}
+.dot.ng{background:var(--candy)}
+.dot.now{background:var(--sun);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scaleY(1.25)}}
+
+.qcard{position:relative;text-align:center;padding:16px 18px 20px}
+.qtop{display:flex;justify-content:space-between;align-items:center}
+.qnum{font-family:var(--font-display);font-size:16px}
+.combo{font-family:var(--font-display);font-size:16px;color:var(--candy);min-height:1em}
+.pic{font-size:64px;line-height:1.1;margin:4px 0 6px}
+.sentence{font-family:var(--font-word);font-weight:600;font-size:clamp(24px,6.6vw,32px);line-height:1.9;margin:0;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:3.2em;padding:0 .3em;margin:0 .15em;border-bottom:4px solid var(--candy);background:#fff1f4;border-radius:10px 10px 0 0;color:var(--candy);line-height:1.5}
+.blank.filled{background:#d6ffe9;border-color:#0f8a5f;color:#0f8a5f;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.prompt{font-size:16px;margin:8px 0 0;font-weight:500}
+.choices{display:grid;gap:14px}
+.choices.three{grid-template-columns:1fr}
+.choices.short{grid-template-columns:1fr 1fr}
+.choice{font-family:var(--font-word);font-weight:600;font-size:clamp(32px,9vw,46px);letter-spacing:.06em;background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:12px 10px;box-shadow:0 7px 0 var(--ink);display:flex;align-items:center;justify-content:center;gap:12px;min-height:84px;position:relative}
+.choice .mark{position:absolute;right:14px;font-family:var(--font-body);font-size:30px}
+.key{position:absolute;left:12px;top:7px;font-family:var(--font-body);font-weight:700;font-size:14px;letter-spacing:0;line-height:1;color:#6b7699}
+.mode .key{left:10px;top:8px;color:var(--ink);opacity:.7}
+.kbd{display:inline-block;margin-left:10px;padding:2px 8px;border:2px solid currentColor;border-radius:8px;font-family:var(--font-body);font-size:13px;font-weight:700;vertical-align:middle;opacity:.85}
+.choice.right{background:#d6ffe9;border-color:#0f8a5f;box-shadow:0 7px 0 #0f8a5f}
+.choice.wrong{background:#ffe0e6;border-color:#c23455;box-shadow:0 7px 0 #c23455;animation:shake .4s}
+.choice.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+.feedback{display:none;align-items:flex-start;gap:12px}
+.feedback.on{display:flex}
+.feedback .mascot{width:76px;height:76px}
+.bubble{flex:1;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:12px 14px;position:relative}
+.bubble:before{content:"";position:absolute;left:-14px;top:22px;border:10px solid transparent;border-right-color:var(--ink)}
+.bubble .cheer{font-family:var(--font-display);font-size:21px;margin:0 0 4px}
+.bubble .tip{margin:0;font-size:17px;line-height:1.6;font-weight:700}
+.bubble .tip b{font-family:var(--font-word);font-size:22px;color:var(--candy)}
+.big{font-family:var(--font-display);font-size:22px;background:var(--candy);color:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px 18px;box-shadow:0 7px 0 var(--ink);width:100%}
+.big.alt{background:var(--sun);color:var(--ink)}
+.big.ghost{background:var(--paper);color:var(--ink)}
+
+/* result */
+.result{text-align:center}
+.stars{font-size:56px;letter-spacing:6px;margin:4px 0}
+.stars .off{filter:grayscale(1);opacity:.3}
+.score{font-family:var(--font-display);font-size:34px;margin:0}
+.gotrow{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:14px 0 4px}
+.newsticker{width:150px;text-align:center;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.newsticker:nth-child(2){animation-delay:.25s}
+.newsticker img{width:150px;height:150px;border-radius:22px;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);background:#fff;display:block}
+.newsticker span{display:block;margin-top:10px;font-family:var(--font-word);font-size:16px;line-height:1.35}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+.btnrow{display:grid;gap:12px}
+.misslist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 0}
+.misslist span{font-family:var(--font-word);font-size:22px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px}
+
+/* sticker zoom */
+.modal{position:fixed;inset:0;background:rgba(36,49,94,.55);display:none;place-items:center;z-index:70;padding:16px}
+.modal.on{display:grid}
+.modal .card{text-align:center;max-width:340px;width:100%}
+.modal img{width:240px;max-width:100%;border-radius:24px;border:4px solid var(--ink);display:block;margin:0 auto 12px}
+.modal .nm{font-family:var(--font-word);font-size:30px;margin:0 0 14px}
+
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);font-family:var(--font-display);font-size:44px;color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink);pointer-events:none;z-index:60;white-space:nowrap}
+.toast.go{animation:toast 1s ease-out forwards}
+@keyframes toast{0%{transform:translate(-50%,-50%) scale(0)}30%{transform:translate(-50%,-50%) scale(1.15)}70%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-80%) scale(1);opacity:0}}
+.foot{font-size:13px;text-align:center;opacity:.85;font-weight:500;margin:0}
+/* wide landscape screens (Chromebook): two columns so each screen fits without scrolling */
+@media (min-width:860px) and (orientation:landscape){
+  .app{max-width:1180px;padding:12px 24px 16px;gap:10px}
+  #home.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"hero book" "modes book" "x book";grid-template-rows:auto auto 1fr;gap:12px 20px;align-items:start}
+  #home .hero{grid-area:hero;padding:10px 16px}
+  #home .hero p{font-size:14px;margin-top:4px;display:inline}
+  #home .hero .grade{margin:4px 0 0 6px;font-size:12px;padding:1px 8px}
+  #home .hero h1{line-height:1.1}
+  #home .hero .mascot{width:76px;height:76px}
+  #home .hero h1{font-size:30px}
+  #home .modes{grid-area:modes;gap:12px}
+  #home .book{grid-area:book;padding:16px 18px}
+  .mode{padding:10px 16px 56px}
+  .mode h2{font-size:20px}
+  .mode p{font-size:14px;line-height:1.4}
+  .mode .best{margin-top:2px}
+  .stickers{grid-template-columns:repeat(10,1fr);gap:6px}
+  .st{border-radius:10px;font-size:11px}
+  .st.got{box-shadow:0 2px 0 var(--ink)}
+
+  #quiz.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"top top" "prog prog" "q c" "f n";grid-template-rows:auto auto auto 1fr;gap:12px 22px;align-items:start}
+  #quiz > .topbar{grid-area:top}
+  #quiz > .progress{grid-area:prog}
+  #quiz > .qcard{grid-area:q}
+  #quiz > .choices{grid-area:c;gap:10px}
+  #quiz > .feedback{grid-area:f}
+  #quiz > #nextBtn{grid-area:n}
+  .pic{font-size:60px;margin:0 0 4px}
+  .qcard{padding:12px 18px 16px}
+  body.forest .qcard{padding-bottom:52px}
+  body.sea .qcard{padding-bottom:50px}
+  .sentence{font-size:clamp(26px,2.6vw,34px)}
+  .choice{min-height:68px;padding:8px 10px;font-size:clamp(30px,3vw,40px)}
+  .feedback .mascot{width:60px;height:60px}
+  .bubble{padding:8px 12px}
+  .bubble .cheer{font-size:18px}
+  .bubble .tip{font-size:15px;line-height:1.5}
+  .big{padding:10px 16px;font-size:20px}
+
+  #result.on{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+  .result{padding:14px 18px}
+  .stars{font-size:44px}
+  .newsticker,.newsticker img{width:130px}
+  .newsticker img{height:130px}
+}
+@media (min-width:860px) and (orientation:landscape) and (max-height:640px){
+  .app{padding-top:8px;gap:8px}
+  #quiz.on{gap:8px 22px}
+  .pic{font-size:48px}
+  .sentence{font-size:27px;line-height:1.75}
+  .prompt{margin-top:4px;font-size:14px}
+  .choice{min-height:60px;font-size:34px}
+  .bubble .tip{font-size:14px}
+  .feedback .mascot{width:52px;height:52px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="pill" aria-label="あつめた ほし">⭐ <span id="starTotal">0</span></div>
+    <div class="pill" aria-label="あつめた シール">🗺️ <span id="stickerCount">0</span>/50</div>
+    <button class="iconbtn" id="soundBtn" aria-label="おとの オン・オフ">🔊</button>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="card hero">
+      <svg class="mascot bob" viewBox="0 0 100 100" aria-hidden="true" id="heroMascot"></svg>
+      <div>
+        <h1>もじまるの<br><span>ことば</span>クエスト</h1>
+        <p>ことばを えらんで アメリカの シールを あつめよう！</p>
+        <span class="grade">しょうがく 1・2ねんせい むけ</span>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode m1" data-mode="kana"><span class="key">1</span>
+        <div class="badge">づ？ず？<small>おお？おう？</small></div>
+        <div>
+          <h2>かなづかい の もり</h2>
+          <p>おもちゃの かたづけ？ かたずけ？<br>ぶんを よんで ただしい ほうを えらぼう</p>
+          <div class="best" id="best-kana"></div>
+        </div>
+      </button>
+      <button class="mode m2" data-mode="kata"><span class="key">2</span>
+        <div class="badge">テント<small>てんと？</small></div>
+        <div>
+          <h2>カタカナ の うみ</h2>
+          <p>ひらがな？ カタカナ？<br>ぶんに あう かきかたを みつけよう</p>
+          <div class="best" id="best-kata"></div>
+        </div>
+      </button>
+    </div>
+
+    <div class="card book">
+      <h3>🗺️ アメリカ 50しゅう シールちょう</h3>
+      <p class="sub">9もん いじょう せいかいで 1まい、ぜんもん せいかいなら 2まい！ さわると おおきく みられるよ。</p>
+      <div class="meter"><i id="meter" style="width:0%"></i></div>
+      <div class="stickers" id="stickers"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="topbar">
+      <button class="iconbtn" id="quitBtn">🏠 もどる</button>
+      <div class="pill" id="modeLabel"></div>
+    </div>
+    <div class="progress" id="progress"></div>
+    <div class="card qcard">
+      <div class="qtop"><span class="qnum" id="qnum"></span><span class="combo" id="combo"></span></div>
+      <div class="pic" id="pic"></div>
+      <p class="sentence" id="sentence"></p>
+      <p class="prompt" id="prompt"></p>
+          </div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback">
+      <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true" id="fbMascot"></svg>
+      <div class="bubble"><p class="cheer" id="cheer"></p><p class="tip" id="tip"></p></div>
+    </div>
+    <button class="big" id="nextBtn" style="display:none">つぎへ ▶</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result">
+    <div class="card result">
+      <h3 id="resTitle">クリア！</h3>
+      <div class="stars" id="resStars"></div>
+      <p class="score" id="resScore"></p>
+      <div id="resSticker"></div>
+      <p id="resMsg" style="font-size:18px;margin:10px 0 0"></p>
+      <div id="resMiss"></div>
+    </div>
+    <div class="btnrow">
+      <button class="big alt" id="retryMissBtn">にがてを もういちど 💪</button>
+      <button class="big" id="againBtn">もう 1かい あそぶ<span class="kbd">Enter</span></button>
+      <button class="big ghost" id="homeBtn">🏠 ホームへ</button>
+    </div>
+  </section>
+</div>
+<div class="modal" id="modal"><div class="card"><img id="mImg" alt=""><p class="nm" id="mName"></p><button class="big ghost" id="mClose">とじる<span class="kbd">Enter</span></button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"kana": [{"e": "🧸", "q": "あそんだ あとは おもちゃの ＿を しよう。", "a": "かたづけ", "w": ["かたずけ"], "t": "もとの ことばは「つける」。<b>つ</b> が にごって <b>づ</b> に なるよ。"}, {"e": "💡", "q": "けしゴムを おとした ことに ＿。", "a": "きづく", "w": ["きずく"], "t": "もとの ことばは「つく」。<b>つ</b> が にごって <b>づ</b> に なるよ。"}, {"e": "🏰", "q": "すなはまで おしろを ＿。", "a": "きずく", "w": ["きづく"], "t": "すなを つみあげて つくる ことは <b>きずく</b>。こっちは <b>ず</b> だよ！"}, {"e": "🌙", "q": "よぞらに ほそい ＿が でて いる。", "a": "みかづき", "w": ["みかずき"], "t": "おつきさまの「つき」だから みかづき。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "📦", "q": "おばあちゃんから ＿が とどいた。", "a": "こづつみ", "w": ["こずつみ"], "t": "ちいさな「つつみ」だから こづつみ。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "🎂", "q": "おかあさんの ＿の ケーキ。", "a": "てづくり", "w": ["てずくり"], "t": "「て」で「つくる」から てづくり。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "🪙", "q": "＿で おかしを かう。", "a": "おこづかい", "w": ["おこずかい"], "t": "じぶんで「つかう」おかねだから おこづかい。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "🌻", "q": "もうすぐ なつやすみが ＿。", "a": "ちかづく", "w": ["ちかずく"], "t": "「ちかく」に「つく」から ちかづく。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "📅", "q": "ノートに きょうの ＿を かく。", "a": "ひづけ", "w": ["ひずけ"], "t": "「ひにち」を「つける」から ひづけ。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "💪", "q": "＿ こえで うたう。", "a": "ちからづよい", "w": ["ちからずよい"], "t": "「ちから」が「つよい」から ちからづよい。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "🥫", "q": "＿を あけて たべる。", "a": "かんづめ", "w": ["かんずめ"], "t": "「かん」に「つめる」から かんづめ。<b>つ</b> が にごって <b>づ</b>。"}, {"e": "➡️", "q": "たのしい ひが ＿。", "a": "つづく", "w": ["つずく"], "t": "<b>つ</b> の つぎに にごった おと。「つ」の なかまの <b>づ</b> だよ。"}, {"e": "📚", "q": "おはなしの ＿を よむ。", "a": "つづき", "w": ["つずき"], "t": "<b>つ</b> の つぎに にごった おと。「つ」の なかまの <b>づ</b> だよ。"}, {"e": "🩹", "q": "ころんで ＿が でた。", "a": "はなぢ", "w": ["はなじ"], "t": "「はな」から でる「ち」だから はなぢ。<b>ち</b> が にごって <b>ぢ</b>。"}, {"e": "👕", "q": "せんたくしたら セーターが ＿。", "a": "ちぢむ", "w": ["ちじむ"], "t": "<b>ち</b> の つぎに にごった おと。「ち」の なかまの <b>ぢ</b>。"}, {"e": "🐑", "q": "ひつじの けが ＿ いる。", "a": "ちぢれて", "w": ["ちじれて"], "t": "<b>ち</b> の つぎに にごった おと。「ち」の なかまの <b>ぢ</b>。"}, {"e": "🛶", "q": "＿で ボートに のる。", "a": "みずうみ", "w": ["みづうみ"], "t": "「みず（おみず）」は もともと <b>ず</b> だよ。"}, {"e": "🎨", "q": "＿の じかんに えを かく。", "a": "ずこう", "w": ["づこう"], "t": "ふつうは <b>ず</b>。もとの ことばに「つ」が ある ときは <b>づ</b> に なるよ。"}, {"e": "🗺️", "q": "＿を みて みちを さがす。", "a": "ちず", "w": ["ちづ"], "t": "「ちず」の <b>ず</b> は もともとの おと。にごった わけでは ないので <b>ず</b> だよ。"}, {"e": "🪱", "q": "はたけの つちに ＿が いる。", "a": "みみず", "w": ["みみづ"], "t": "ふつうは <b>ず</b>。もとの ことばに「つ」が ある ときは <b>づ</b> に なるよ。"}, {"e": "🐦", "q": "でんせんに ＿が とまって いる。", "a": "すずめ", "w": ["すづめ"], "t": "「す」の つぎでも ふつうの <b>ず</b>。「つ」の つぎ なら <b>づ</b> だけどね。"}, {"e": "🐭", "q": "＿が チーズを たべる。", "a": "ねずみ", "w": ["ねづみ"], "t": "ふつうは <b>ず</b>。もとの ことばに「つ」が ある ときは <b>づ</b> に なるよ。"}, {"e": "🤫", "q": "としょしつでは ＿に しよう。", "a": "しずか", "w": ["しづか"], "t": "ふつうは <b>ず</b>。もとの ことばに「つ」が ある ときは <b>づ</b> に なるよ。"}, {"e": "🖼️", "q": "えが ＿に かけた。", "a": "じょうず", "w": ["じょうづ"], "t": "ふつうは <b>ず</b>。もとの ことばに「つ」が ある ときは <b>づ</b> に なるよ。"}, {"e": "🕳️", "q": "スコップで ＿に あなを ほる。", "a": "じめん", "w": ["ぢめん"], "t": "「じめん」は <b>じ</b> と かくよ。おぼえちゃおう！"}, {"e": "🚨", "q": "＿の くんれんを する。", "a": "じしん", "w": ["ぢしん"], "t": "「じしん」は <b>じ</b> と かくよ。「じめん」と おなじ なかま。"}, {"e": "🐌", "q": "＿の はっぱに かたつむりが いる。", "a": "あじさい", "w": ["あぢさい"], "t": "ふつうは <b>じ</b>。もとの ことばに「ち」が ある ときは <b>ぢ</b> に なるよ。"}, {"e": "🍁", "q": "あかい ＿の はっぱを ひろう。", "a": "もみじ", "w": ["もみぢ"], "t": "ふつうは <b>じ</b>。もとの ことばに「ち」が ある ときは <b>ぢ</b> に なるよ。"}, {"e": "👴", "q": "＿と しょうぎを する。", "a": "おじいさん", "w": ["おぢいさん"], "t": "ふつうは <b>じ</b>。もとの ことばに「ち」が ある ときは <b>ぢ</b> に なるよ。"}, {"e": "🧊", "q": "ジュースに ＿を いれる。", "a": "こおり", "w": ["こうり"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🐺", "q": "もりの なかに ＿が いる。", "a": "おおかみ", "w": ["おうかみ"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🍉", "q": "この すいかは とても ＿。", "a": "おおきい", "w": ["おうきい"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。「とおい」「こおり」も なかま。"}, {"e": "🏝️", "q": "うみは いえから ＿。", "a": "とおい", "w": ["とうい"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🕯️", "q": "ろうそくの ＿が ゆれる。", "a": "ほのお", "w": ["ほのう"], "t": "さいごは <b>お</b>。とくべつな ことば だよ。"}, {"e": "⭐", "q": "よぞらに ほしが ＿。", "a": "おおい", "w": ["おうい"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🚗", "q": "みちを くるまが ＿。", "a": "とおる", "w": ["とうる"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🔟", "q": "ひとつ、ふたつ…… ＿まで かぞえる。", "a": "とお", "w": ["とう"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "🦗", "q": "くさむらで ＿が なく。", "a": "こおろぎ", "w": ["こうろぎ"], "t": "「おー」と のばすけど <b>お</b> と かく とくべつな ことば。"}, {"e": "⚾", "q": "＿と キャッチボールを する。", "a": "おとうさん", "w": ["おとおさん"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "🏫", "q": "あさ はやく ＿に いく。", "a": "がっこう", "w": ["がっこお"], "t": "「こー」と のばす ときは <b>う</b> を かくよ。"}, {"e": "✈️", "q": "そらを ＿が とぶ。", "a": "ひこうき", "w": ["ひこおき"], "t": "「こー」と のばす ときは <b>う</b> を かくよ。"}, {"e": "🧢", "q": "あつい ひは ＿を かぶろう。", "a": "ぼうし", "w": ["ぼおし"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "🐘", "q": "どうぶつえんで ＿を みた。", "a": "ぞう", "w": ["ぞお"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "🎁", "q": "プレゼントを もらって「＿」と いう。", "a": "ありがとう", "w": ["ありがとお"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "☀️", "q": "＿は いい てんきだ。", "a": "きょう", "w": ["きょお"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "🧹", "q": "＿で へやを はく。", "a": "ほうき", "w": ["ほおき"], "t": "「おー」と のばす ときは ふつう <b>う</b> を かくよ。"}, {"e": "🎈", "q": "あかい ＿を ふくらませる。", "a": "ふうせん", "w": ["ふーせん"], "t": "「ふー」と のばす ときは <b>う</b>。ひらがなでは <b>ー</b> を つかわないよ。"}, {"e": "🌬️", "q": "まどを あけて ＿を いれかえる。", "a": "くうき", "w": ["くーき"], "t": "「くー」と のばす ときは <b>う</b>。ひらがなでは <b>ー</b> を つかわないよ。"}, {"e": "👧", "q": "となりの ＿に あいさつする。", "a": "おねえさん", "w": ["おねいさん"], "t": "「ねー」と のばす ときは <b>え</b> を かくよ。"}, {"e": "👦", "q": "＿と サッカーを する。", "a": "おにいさん", "w": ["おにーさん"], "t": "「にー」と のばす ときは <b>い</b>。ひらがなでは <b>ー</b> を つかわないよ。"}, {"e": "🐜", "q": "ありは とても ＿。", "a": "ちいさい", "w": ["ちーさい"], "t": "「ちー」と のばす ときは <b>い</b>。ひらがなでは <b>ー</b> を つかわないよ。"}, {"e": "⏰", "q": "＿を みて じかんを しる。", "a": "とけい", "w": ["とけえ"], "t": "「とけー」と きこえるけど <b>い</b> と かくよ。"}, {"e": "🧑‍🏫", "q": "＿に しつもんする。", "a": "せんせい", "w": ["せんせえ"], "t": "「せんせー」と きこえるけど <b>い</b> と かくよ。"}, {"e": "🎬", "q": "かぞくで ＿を みる。", "a": "えいが", "w": ["ええが"], "t": "「えーが」と きこえるけど <b>い</b> と かくよ。"}, {"e": "🌷", "q": "はなが ＿に さいた。", "a": "きれい", "w": ["きれえ"], "t": "「きれー」と きこえるけど <b>い</b> と かくよ。"}, {"e": "😄", "q": "ぼく＿ げんきです。", "a": "は", "w": ["わ"], "t": "「わ」と よむけど、くっつきの ことばは <b>は</b> と かくよ。"}, {"e": "📕", "q": "これ＿ ぼくの ほんです。", "a": "は", "w": ["わ"], "t": "「わ」と よむけど、くっつきの ことばは <b>は</b> と かくよ。"}, {"e": "🙋", "q": "わたし＿ いちねんせいです。", "a": "は", "w": ["わ"], "t": "「わ」と よむけど、くっつきの ことばは <b>は</b> と かくよ。"}, {"e": "👋", "q": "ひるまに あったら「＿」と いう。", "a": "こんにちは", "w": ["こんにちわ"], "t": "「こんにち」＋ くっつきの「は」で できた ことば。だから <b>は</b> と かくよ。"}, {"e": "🌃", "q": "よるに あったら「＿」と いう。", "a": "こんばんは", "w": ["こんばんわ"], "t": "「こんばん」＋ くっつきの「は」で できた ことば。だから <b>は</b> と かくよ。"}, {"e": "🛝", "q": "こうえん＿ いく。", "a": "へ", "w": ["え"], "t": "「え」と よむけど、くっつきの ことばは <b>へ</b> と かくよ。"}, {"e": "🏖️", "q": "みんなで うみ＿ いこう。", "a": "へ", "w": ["え"], "t": "「え」と よむけど、くっつきの ことばは <b>へ</b> と かくよ。"}, {"e": "🏠", "q": "はやく いえ＿ かえろう。", "a": "へ", "w": ["え"], "t": "「え」と よむけど、くっつきの ことばは <b>へ</b> と かくよ。"}, {"e": "📖", "q": "えほん＿ よむ。", "a": "を", "w": ["お"], "t": "「お」と よむけど、くっつきの ことばは <b>を</b> と かくよ。"}, {"e": "🧼", "q": "あさ、かお＿ あらう。", "a": "を", "w": ["お"], "t": "「お」と よむけど、くっつきの ことばは <b>を</b> と かくよ。"}, {"e": "🐔", "q": "＿が コケコッコーと なく。", "a": "にわとり", "w": ["にはとり"], "t": "ことばの なかの「わ」は そのまま <b>わ</b>。<b>は</b> と かくのは くっつきの ときだけ。"}, {"e": "🏞️", "q": "なつに ＿で あそぶ。", "a": "かわ", "w": ["かは"], "t": "ことばの なかの「わ」は そのまま <b>わ</b>。<b>は</b> と かくのは くっつきの ときだけ。"}, {"e": "🚉", "q": "＿で でんしゃを まつ。", "a": "えき", "w": ["へき"], "t": "ことばの なかの「え」は そのまま <b>え</b>。<b>へ</b> と かくのは くっつきの ときだけ。"}, {"e": "👹", "q": "ももたろうが ＿を たいじした。", "a": "おに", "w": ["をに"], "t": "ことばの なかの「お」は そのまま <b>お</b>。<b>を</b> と かくのは くっつきの ときだけ。"}], "kata": [{"e": "⛺", "q": "キャンプで ＿を はる。", "a": "テント", "w": ["てんと", "テソト"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "🍞", "q": "あさごはんに ＿を たべる。", "a": "パン", "w": ["ぱん"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🎂", "q": "たんじょうびに ＿を たべる。", "a": "ケーキ", "w": ["けーき", "ケエキ"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🦁", "q": "どうぶつえんで ＿が ほえた。", "a": "ライオン", "w": ["らいおん"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍌", "q": "さるが ＿を たべる。", "a": "バナナ", "w": ["ばなな"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "📺", "q": "よる ＿を みる。", "a": "テレビ", "w": ["てれび"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "⚽", "q": "こうえんで ＿を ける。", "a": "ボール", "w": ["ぼーる", "ボオル"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🎹", "q": "ゆびで ＿を ひく。", "a": "ピアノ", "w": ["ぴあの"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍅", "q": "はたけの ＿が あかく なった。", "a": "トマト", "w": ["とまと"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🐧", "q": "こおりの うえを ＿が あるく。", "a": "ペンギン", "w": ["ぺんぎん", "ペソギソ"], "t": "<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "🤖", "q": "＿が うごきだした。", "a": "ロボット", "w": ["ろぼっと", "ロボト"], "t": "ちいさい <b>ッ</b> を わすれないでね。"}, {"e": "🧃", "q": "のどが かわいたので ＿を のむ。", "a": "ジュース", "w": ["じゅーす"], "t": "ちいさい <b>ュ</b> と のばす <b>ー</b> に ちゅうい！"}, {"e": "📷", "q": "＿で しゃしんを とる。", "a": "カメラ", "w": ["かめら"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🚌", "q": "＿に のって えんそくに いく。", "a": "バス", "w": ["ばす"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍩", "q": "きょうの おやつは ＿です。", "a": "ドーナツ", "w": ["どーなつ", "ドーナシ"], "t": "<b>ツ</b> と <b>シ</b> は にてるね。ツは うえから したに はらうよ。"}, {"e": "🎄", "q": "クリスマスの ＿を かざる。", "a": "ツリー", "w": ["つりー", "シリー"], "t": "<b>ツ</b> と <b>シ</b> は にてるね。ツは うえから したに はらうよ。"}, {"e": "🐼", "q": "＿が ささを たべる。", "a": "パンダ", "w": ["ぱんだ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🐨", "q": "＿が きに つかまる。", "a": "コアラ", "w": ["こあら"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🎸", "q": "おにいさんが ＿を ひく。", "a": "ギター", "w": ["ぎたー"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🚀", "q": "＿が うちゅうへ とぶ。", "a": "ロケット", "w": ["ろけっと", "ロケト"], "t": "ちいさい <b>ッ</b> を わすれないでね。"}, {"e": "🍮", "q": "れいぞうこに ＿が ある。", "a": "プリン", "w": ["ぷりん"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "📓", "q": "＿に じを かく。", "a": "ノート", "w": ["のーと", "ノオト"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🎒", "q": "＿を せおって がっこうへ いく。", "a": "ランドセル", "w": ["らんどせる", "ラソドセル"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "👔", "q": "あたらしい ＿を きる。", "a": "シャツ", "w": ["しゃつ", "シヤツ"], "t": "ちいさい <b>ャ</b> に ちゅうい！ おおきい「ヤ」だと「シヤツ」に なっちゃう。"}, {"e": "🥄", "q": "＿で スープを のむ。", "a": "スプーン", "w": ["すぷーん", "スプン"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🍛", "q": "ばんごはんは ＿です。", "a": "カレー", "w": ["かれー", "カレエ"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🖍️", "q": "＿で えを かく。", "a": "クレヨン", "w": ["くれよん", "クレヨソ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "🍔", "q": "おひるに ＿を たべる。", "a": "ハンバーガー", "w": ["はんばーがー", "ハンバーガ"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🍕", "q": "みんなで ＿を わける。", "a": "ピザ", "w": ["ぴざ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍈", "q": "あまい ＿を たべる。", "a": "メロン", "w": ["めろん"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🧀", "q": "パンに ＿を のせる。", "a": "チーズ", "w": ["ちーず", "チーヅ"], "t": "のばす おとは <b>ー</b>。さいごは <b>ズ</b> だよ。"}, {"e": "🦍", "q": "＿が むねを たたく。", "a": "ゴリラ", "w": ["ごりら"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🦒", "q": "＿は くびが ながい。", "a": "キリン", "w": ["きりん", "キリソ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "🚁", "q": "そらを ＿が とぶ。", "a": "ヘリコプター", "w": ["へりこぷたー"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🚚", "q": "＿が にもつを はこぶ。", "a": "トラック", "w": ["とらっく", "トラク"], "t": "ちいさい <b>ッ</b> を わすれないでね。"}, {"e": "🚕", "q": "えきで ＿に のる。", "a": "タクシー", "w": ["たくしー", "タクシ"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "⛵", "q": "うみに ＿が うかんで いる。", "a": "ヨット", "w": ["よっと", "ヨト"], "t": "ちいさい <b>ッ</b> を わすれないでね。"}, {"e": "🥛", "q": "＿で みずを のむ。", "a": "コップ", "w": ["こっぷ", "コプ"], "t": "ちいさい <b>ッ</b> を わすれないでね。"}, {"e": "🛏️", "q": "よるは ＿で ねる。", "a": "ベッド", "w": ["べっど"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🥅", "q": "みんなで ＿を する。", "a": "サッカー", "w": ["さっかー", "サカー"], "t": "ちいさい <b>ッ</b> と のばす <b>ー</b> に ちゅうい！"}, {"e": "🏊", "q": "なつは ＿で およぐ。", "a": "プール", "w": ["ぷーる", "プウル"], "t": "カタカナで のばす ときは <b>ー</b> を つかうよ。"}, {"e": "🎮", "q": "ともだちと ＿を する。", "a": "ゲーム", "w": ["げーむ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍦", "q": "あつい ひに ＿を たべる。", "a": "ソフトクリーム", "w": ["そふとくりーむ", "ンフトクリーム"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。<b>ン</b> と <b>ソ</b> は にてるね。ンは したから うえに はらうよ。"}, {"e": "🥞", "q": "あさごはんは ＿です。", "a": "ホットケーキ", "w": ["ほっとけーき"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🥪", "q": "ピクニックで ＿を たべる。", "a": "サンドイッチ", "w": ["さんどいっち", "サンドイツチ"], "t": "ちいさい <b>ッ</b> に ちゅうい！ おおきい「ツ」と まちがえないでね。"}, {"e": "🃏", "q": "おしょうがつに ＿で あそぶ。", "a": "トランプ", "w": ["とらんぷ"], "t": "がいこくから きた ことばは <b>カタカナ</b> で かくよ。"}, {"e": "🍙", "q": "おべんとうに ＿を いれる。", "a": "おにぎり", "w": ["オニギリ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "☔", "q": "あめの ひは ＿を さす。", "a": "かさ", "w": ["カサ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "✏️", "q": "＿で なまえを かく。", "a": "えんぴつ", "w": ["エンピツ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "⛰️", "q": "たかい ＿に のぼる。", "a": "やま", "w": ["ヤマ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "🪑", "q": "＿に すわって べんきょうする。", "a": "いす", "w": ["イス"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "🚢", "q": "うみを ＿が すすむ。", "a": "ふね", "w": ["フネ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "⛄", "q": "ふゆに ＿が ふる。", "a": "ゆき", "w": ["ユキ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}, {"e": "🥢", "q": "＿で ごはんを たべる。", "a": "はし", "w": ["ハシ"], "t": "がいこくから きた ことば では ないので、カタカナ では なく <b>ひらがな</b>（や かんじ）で かくよ。"}]};
+const STATES = [["AR", "アーカンソー"], ["IA", "アイオワ"], ["ID", "アイダホ"], ["AK", "アラスカ"], ["AL", "アラバマ"], ["AZ", "アリゾナ"], ["IL", "イリノイ"], ["IN", "インディアナ"], ["WI", "ウィスコンシン"], ["WV", "ウェストバージニア"], ["OK", "オクラホマ"], ["OH", "オハイオ"], ["OR", "オレゴン"], ["CA", "カリフォルニア"], ["KS", "カンザス"], ["KY", "ケンタッキー"], ["CT", "コネチカット"], ["CO", "コロラド"], ["SC", "サウスカロライナ"], ["SD", "サウスダコタ"], ["GA", "ジョージア"], ["TX", "テキサス"], ["TN", "テネシー"], ["DE", "デラウェア"], ["NJ", "ニュージャージー"], ["NH", "ニューハンプシャー"], ["NM", "ニューメキシコ"], ["NY", "ニューヨーク"], ["NV", "ネバダ"], ["NE", "ネブラスカ"], ["NC", "ノースカロライナ"], ["ND", "ノースダコタ"], ["VA", "バージニア"], ["VT", "バーモント"], ["HI", "ハワイ"], ["FL", "フロリダ"], ["PA", "ペンシルベニア"], ["MA", "マサチューセッツ"], ["MI", "ミシガン"], ["MS", "ミシシッピ"], ["MO", "ミズーリ"], ["MN", "ミネソタ"], ["ME", "メーン"], ["MD", "メリーランド"], ["MT", "モンタナ"], ["UT", "ユタ"], ["LA", "ルイジアナ"], ["RI", "ロードアイランド"], ["WY", "ワイオミング"], ["WA", "ワシントン"]];
+const MODE_INFO = {
+  kana:{label:"🌳 かなづかい の もり", prompt:"？に はいる ただしい かきかたは どっち？"},
+  kata:{label:"🌊 カタカナ の うみ", prompt:"？に はいる ただしい かきかたは どれ？"}
+};
+const CHEERS = ["すごーい！","てんさい！","その ちょうし！","かんぺき！","やったね！","ばっちり！"];
+const OOPS = ["おしい！","だいじょうぶ！ つぎは いけるよ！","ドンマイ！"];
+const ROUND = 10, NEED = 9;
+
+/* ---------- save (per browser only) ---------- */
+const KEY = "mojimaru-quest-v2";
+let save = {stars:0, states:[], best:{kana:0,kata:0}, sound:true, seen:{}, miss:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s) save = Object.assign(save, s); }catch(e){}
+save.states = (save.states||[]).filter(c=>STATES.some(s=>s[0]===c));
+if(!save.seen || typeof save.seen!=="object") save.seen = {};
+if(!save.miss || typeof save.miss!=="object") save.miss = {};
+function persist(){ try{ localStorage.setItem(KEY, JSON.stringify(save)); }catch(e){} }
+
+/* ---------- mascot ---------- */
+function mascot(mood){
+  const eyes = mood==="happy"
+    ? '<path d="M36 50 q5 -7 10 0" stroke="#24315e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 50 q5 -7 10 0" stroke="#24315e" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : mood==="sad"
+    ? '<circle cx="41" cy="51" r="4.5" fill="#24315e"/><circle cx="61" cy="51" r="4.5" fill="#24315e"/><path d="M34 42 l10 3 M68 42 l-10 3" stroke="#24315e" stroke-width="3" stroke-linecap="round"/>'
+    : '<circle cx="41" cy="50" r="5" fill="#24315e"/><circle cx="61" cy="50" r="5" fill="#24315e"/><circle cx="43" cy="48" r="1.6" fill="#fff"/><circle cx="63" cy="48" r="1.6" fill="#fff"/>';
+  const mouth = mood==="sad"
+    ? '<path d="M45 66 q6 -5 12 0" stroke="#24315e" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    : '<path d="M44 61 q7 9 14 0" stroke="#24315e" stroke-width="4" fill="#ff6b8b" stroke-linecap="round"/>';
+  return `
+  <path d="M50 16 c4 -10 16 -12 20 -6 c-6 2 -12 6 -14 12" fill="#3ed6a2" stroke="#24315e" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="51" cy="57" rx="38" ry="33" fill="#fff" stroke="#24315e" stroke-width="4"/>
+  <ellipse cx="51" cy="78" rx="30" ry="10" fill="#fff3c4"/>
+  <circle cx="30" cy="62" r="6" fill="#ffb3c4"/><circle cx="72" cy="62" r="6" fill="#ffb3c4"/>
+  ${eyes}${mouth}
+  <g transform="rotate(30 86 66)"><rect x="80" y="44" width="10" height="34" rx="3" fill="#ffd23f" stroke="#24315e" stroke-width="3"/><path d="M80 78 l5 9 l5 -9 z" fill="#ffe7b0" stroke="#24315e" stroke-width="3" stroke-linejoin="round"/></g>`;
+}
+document.getElementById("heroMascot").innerHTML = mascot("normal");
+
+/* ---------- sound effects ---------- */
+let actx = null;
+function tone(freqs, dur=0.12, type="triangle", vol=0.18){
+  return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = f;
+      const t = actx.currentTime + i*dur;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur*1.6);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur*1.8);
+    });
+  }catch(e){}
+}
+const sfx = {
+  ok:()=>tone([784,988,1319],0.08),
+  ng:()=>tone([330,262],0.14,"sine"),
+  tap:()=>tone([660],0.05,"triangle",0.12),
+  fanfare:()=>tone([523,659,784,1047,784,1047],0.12)
+};
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pickIdx = n => Math.random()*n|0;
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on", s.id===id)); window.scrollTo(0,0); }
+function toast(text){ const t=$("toast"); t.textContent=text; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
+function confetti(n=40){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols=["#ffd23f","#ff6b8b","#3ed6a2","#8f6cff","#2f8fd0","#fff"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=cols[pickIdx(cols.length)];
+    c.style.animationDuration=(1.4+Math.random()*1.6)+"s"; c.style.animationDelay=(Math.random()*0.3)+"s";
+    document.body.appendChild(c); setTimeout(()=>c.remove(),3500);
+  }
+}
+const stateName = c => (STATES.find(s=>s[0]===c)||[c,c])[1] + (c==="DC" ? "" : "しゅう");
+
+/* ---------- home ---------- */
+function renderHome(){
+  document.body.className = "";
+  $("starTotal").textContent = save.stars;
+  $("stickerCount").textContent = save.states.length;
+  $("meter").style.width = (save.states.length/STATES.length*100)+"%";
+  $("soundBtn").textContent = save.sound ? "🔊" : "🔇";
+  $("stickers").innerHTML = STATES.map(([c,n],k) => save.states.includes(c)
+    ? `<button class="st got" data-c="${c}" aria-label="${n}"><img src="st/${c}.webp" alt="${n}" loading="lazy"></button>`
+    : `<div class="st" aria-hidden="true">${k+1}</div>`).join("");
+  $("stickers").querySelectorAll(".st.got").forEach(b=>b.addEventListener("click",()=>openSticker(b.dataset.c)));
+  ["kana","kata"].forEach(m=>{
+    const b = save.best[m]||0;
+    $("best-"+m).textContent = b ? `さいこう きろく：${b}/${ROUND} もん` : "まだ あそんで いないよ";
+  });
+}
+function openSticker(c){
+  $("mImg").src = `st/${c}.webp`; $("mImg").alt = stateName(c);
+  $("mName").textContent = stateName(c);
+  $("modal").classList.add("on");
+}
+$("mClose").addEventListener("click",()=>{ $("modal").classList.remove("on"); });
+$("modal").addEventListener("click",e=>{ if(e.target.id==="modal"){ $("modal").classList.remove("on"); } });
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{ sfx.tap(); startRound(b.dataset.mode); }));
+$("soundBtn").addEventListener("click",()=>{ save.sound=!save.sound; persist(); $("soundBtn").textContent = save.sound ? "🔊" : "🔇"; sfx.tap(); });
+
+/* ---------- quiz ---------- */
+let S = null;
+// まちがえた問題（3問まで）と、まだ出ていない問題を優先。1回の中で同じ答えは出さない
+const qkey = (mode,q) => mode + "|" + q.q;
+function pickRound(mode){
+  const all = DATA[mode].map((q,i)=>({i, k:qkey(mode,q), a:q.a}));
+  const missed = shuffle(all.filter(x=>save.miss[x.k])).slice(0,3);
+  const rest = shuffle(all.filter(x=>!missed.includes(x))).sort((x,y)=>(save.seen[x.k]||0)-(save.seen[y.k]||0));
+  const out = [], used = new Set();
+  for(const x of [...missed, ...rest]){
+    if(out.length>=ROUND) break;
+    if(used.has(x.a)) continue;
+    used.add(x.a); out.push(x.i);
+  }
+  return shuffle(out);
+}
+function startRound(mode, idxs){
+  const pool = idxs && idxs.length ? idxs : pickRound(mode);
+  S = {mode, qs:pool, i:0, ok:0, combo:0, results:[], miss:[]};
+  $("modeLabel").textContent = MODE_INFO[mode].label;
+  document.body.className = mode==="kana" ? "forest" : "sea";
+  show("quiz"); renderQ();
+}
+const Q = () => DATA[S.mode][S.qs[S.i]];
+function sentenceHTML(q, filled){
+  const parts = q.q.split("＿");
+  const blank = filled ? `<span class="blank filled">${q.a}</span>` : `<span class="blank">？</span>`;
+  return parts[0] + blank + (parts[1]||"");
+}
+function renderQ(){
+  const q = Q();
+  $("progress").innerHTML = S.qs.map((_,k)=>`<span class="dot ${k<S.i?(S.results[k]?"ok":"ng"):k===S.i?"now":""}"></span>`).join("");
+  $("qnum").textContent = `だい ${S.i+1} もん`;
+  $("combo").textContent = S.combo>=2 ? `🔥 ${S.combo} れんぞく！` : "";
+  $("pic").textContent = q.e;
+  $("sentence").innerHTML = sentenceHTML(q,false);
+  $("prompt").textContent = MODE_INFO[S.mode].prompt;
+  const opts = shuffle([q.a, ...q.w]);
+  const box = $("choices");
+  box.className = "choices" + (opts.every(o=>o.length<=1) ? " short" : "");
+  box.innerHTML = opts.map((o,k)=>`<button class="choice" data-v="${o}" aria-keyshortcuts="${k+1}"><span class="key">${k+1}</span>${o}</button>`).join("");
+  box.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>answer(b)));
+  $("feedback").classList.remove("on");
+  $("nextBtn").style.display="none";
+}
+
+function answer(btn){
+  const q = Q();
+  const correct = btn.dataset.v === q.a;
+  const k = qkey(S.mode, q);
+  save.seen[k] = (save.seen[k]||0) + 1;
+  if(correct) delete save.miss[k]; else save.miss[k] = true;
+  persist();
+  $("choices").querySelectorAll(".choice").forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.v===q.a){ b.classList.add("right"); b.insertAdjacentHTML("beforeend",'<span class="mark">⭕</span>'); }
+    else if(b===btn){ b.classList.add("wrong"); b.insertAdjacentHTML("beforeend",'<span class="mark">❌</span>'); }
+    else b.classList.add("dim");
+  });
+  $("sentence").innerHTML = sentenceHTML(q,true);
+  S.results[S.i] = correct;
+  let cheerIdx;
+  if(correct){
+    S.ok++; S.combo++; sfx.ok();
+    if(S.combo>=3){ toast(`${S.combo} れんぞく！`); confetti(18); }
+    cheerIdx = pickIdx(CHEERS.length);
+    $("cheer").textContent = CHEERS[cheerIdx];
+    $("fbMascot").innerHTML = mascot("happy");
+  }else{
+    S.combo=0; S.miss.push(S.qs[S.i]); sfx.ng();
+    cheerIdx = pickIdx(OOPS.length);
+    $("cheer").textContent = OOPS[cheerIdx] + "　こたえは「" + q.a + "」";
+    $("fbMascot").innerHTML = mascot("sad");
+  }
+  $("combo").textContent = S.combo>=2 ? `🔥 ${S.combo} れんぞく！` : "";
+  $("tip").innerHTML = q.t;
+  $("feedback").classList.add("on");
+  const nb = $("nextBtn");
+  nb.innerHTML = (S.i===S.qs.length-1 ? "けっかを みる 🎉" : "つぎへ ▶") + '<span class="kbd">Enter</span>';
+  nb.style.display = "";
+  setTimeout(()=>nb.scrollIntoView({behavior:"smooth",block:"nearest"}),60);
+}
+$("nextBtn").addEventListener("click",()=>{ sfx.tap(); S.i++; S.i<S.qs.length ? renderQ() : finish(); });
+$("quitBtn").addEventListener("click",()=>{ renderHome(); show("home"); });
+
+/* ---------- result ---------- */
+function finish(){
+  const n = S.qs.length, ok = S.ok, full = n===ROUND;
+  const stars = ok===n ? 3 : ok>=Math.ceil(n*0.7) ? 2 : 1;
+  save.stars += stars;
+  if(full) save.best[S.mode] = Math.max(save.best[S.mode]||0, ok);
+  const got = [];
+  if(full && ok>=NEED){
+    const left = shuffle(STATES.map(s=>s[0]).filter(c=>!save.states.includes(c)));
+    got.push(...left.slice(0, ok===n ? 2 : 1));
+    save.states.push(...got);
+  }
+  persist();
+  $("starTotal").textContent = save.stars;
+  $("stickerCount").textContent = save.states.length;
+  $("resTitle").textContent = ok===n ? "パーフェクト！" : ok>=NEED ? "クリア！" : "がんばったね！";
+  $("resStars").innerHTML = [1,2,3].map(k=>`<span class="${k<=stars?"":"off"}">⭐</span>`).join("");
+  $("resScore").textContent = `${ok} / ${n} もん せいかい`;
+  $("resSticker").innerHTML = got.length
+    ? `<div class="gotrow">${got.map(c=>`<div class="newsticker"><img src="st/${c}.webp" alt="${stateName(c)}"><span>${stateName(c)}</span></div>`).join("")}</div><p style="margin:6px 0 0">あたらしい シールを ゲット！</p>` : "";
+  let msg = "";
+  if(!full) msg = "にがての れんしゅう、おつかれさま！ シールは 10もんの ときに もらえるよ。";
+  else if(!got.length && ok>=NEED) msg = "50しゅう ぜんぶ あつめたよ！ すごい！";
+  else if(!got.length) msg = `あと ${NEED-ok}もん で シールが もらえるよ！`;
+  $("resMsg").textContent = msg;
+  $("resMiss").innerHTML = S.miss.length
+    ? `<p style="margin:14px 0 0;font-size:16px">にがての ことば</p><div class="misslist">${S.miss.map(i=>`<span>${DATA[S.mode][i].a}</span>`).join("")}</div>` : "";
+  $("retryMissBtn").style.display = S.miss.length ? "" : "none";
+  show("result");
+  if(got.length){
+    sfx.fanfare(); confetti(ok===n?90:50);
+  }
+}
+$("retryMissBtn").addEventListener("click",()=>{ sfx.tap(); startRound(S.mode, shuffle(S.miss)); });
+$("againBtn").addEventListener("click",()=>{ sfx.tap(); startRound(S.mode); });
+$("homeBtn").addEventListener("click",()=>{ renderHome(); show("home"); });
+
+/* ---------- keyboard: number keys choose, Enter goes on ---------- */
+document.addEventListener("keydown", e=>{
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const onScreen = id => $(id).classList.contains("on");
+  const num = /^[1-9]$/.test(e.key) ? +e.key : 0;
+  const enter = e.key==="Enter" || e.key===" ";
+  if($("modal").classList.contains("on")){
+    if(enter || e.key==="Escape"){ e.preventDefault(); $("mClose").click(); }
+    return;
+  }
+  if(onScreen("quiz")){
+    const next = $("nextBtn");
+    const answered = next.style.display !== "none";
+    if(num && !answered){
+      const b = $("choices").querySelectorAll(".choice")[num-1];
+      if(b){ e.preventDefault(); b.click(); }
+    }else if(enter){
+      e.preventDefault();
+      if(e.repeat) return;
+      if(answered) next.click();
+      else if(document.activeElement && document.activeElement.classList.contains("choice")) document.activeElement.click();
+    }
+  }else if(onScreen("home")){
+    const m = document.querySelectorAll(".mode")[num-1];
+    if(m){ e.preventDefault(); m.click(); }
+  }else if(onScreen("result")){
+    if(enter && !e.repeat){ e.preventDefault(); $("againBtn").click(); }
+  }
+});
+
+renderHome();
+</script>
+
+<!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる -->
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.47.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.47.0" defer></script>
+</body>
+</html>

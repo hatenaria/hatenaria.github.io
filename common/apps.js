@@ -15,7 +15,7 @@
 //   appsFor({ subject: 'math', grade: 5, unit: 'math.g5.C.u13' }) // ② 単元用：その 単元に むすびつく もの だけ
 //   location.href = appUrl(app);  // アプリに「🏝 しまに もどる」が 出て、今の 画面に もどれる
 
-export const APPS_VERSION = '0.4.5';
+export const APPS_VERSION = '0.4.7';
 
 /** @type {{id:string, subject:string, grades:number[], units?:string[], kind:'practice'|'explain', icon:string, title:string, about:string, path:string}[]} */
 export const APPS = [
@@ -24,7 +24,27 @@ export const APPS = [
     title: 'けいさん 1分チャレンジ', about: '1分で 何問 とける？ たし算・ひき算・かけ算・わり算',
     path: 'apps/keisan-1min/',
   },
-  // わりあいナビ・めんせき などは、アプリを apps/ に おいてから ここに 足す（units に 単元IDを 書く）
+  {
+    id: 'wariai', subject: 'math', grades: [5], units: ['math.g5.C.u13', 'math.g5.C.u17'], kind: 'explain', icon: '📏',
+    title: 'わりあいナビ', about: '二重数直線で、わりあいの 3つの パターンを 考えよう',
+    path: 'apps/wariai/',
+  },
+  {
+    id: 'menseki', subject: 'math', grades: [4], units: ['math.g4.B.u14'], kind: 'explain', icon: '📐',
+    title: '面積の 考え方ボード', about: 'L字の 形の 面積を、分ける・ひく の 3つの 考え方で',
+    path: 'apps/menseki/',
+  },
+  {
+    id: 'todofuken', subject: 'shakai', grades: [4], units: ['shakai.g4.u01'], kind: 'practice', icon: '🗾',
+    title: '都道府県マスター', about: '47都道府県の 名前・県庁所在地・地方を おぼえよう',
+    path: 'apps/todofuken/',
+  },
+  {
+    id: 'mojimaru', subject: 'kokugo', grades: [1, 2], units: ['kokugo.g1.Z.w03', 'kokugo.g1.Z.w06'], kind: 'practice', icon: '🦉',
+    title: 'もじまる ことばクエスト', about: 'かなづかいと カタカナで、アメリカの 50しゅうの シールを あつめよう',
+    path: 'apps/mojimaru/',
+  },
+  // ほかの アプリは、apps/ に おいてから ここに 足す（units に 単元IDを 書く）
 ];
 
 const BASE = 'https://hatenaria.github.io/';
