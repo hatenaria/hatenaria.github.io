@@ -266,6 +266,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 @media (max-width:700px),(max-height:520px){
   .title{font-size:40px}#dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}
   #act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}#hint{font-size:17px;top:calc(118px + env(safe-area-inset-top))}
+  @media (max-height:520px){#hint{font-size:13px;padding:3px 12px;min-height:0}}
   .glist{grid-template-columns:1fr}
   .sbar .ntag{font-size:17px}
   .talk .face{width:64px;height:64px}
@@ -308,7 +309,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.20.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.20.1" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -319,7 +320,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.20.0</div>
+  <div id="ver">りか アイランド v0.20.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -340,7 +341,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.20.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.20.1" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -466,13 +467,15 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.20.0',APP_ID='rika-island';
+const APP_VERSION='0.20.1',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
 const TOP=66;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fit();}
-function fit(){T=Math.max(28,Math.floor(Math.min(W/MAP.w,(H-TOP-6)/MAP.h)));OX=Math.floor((W-MAP.w*T)/2);OY=TOP+Math.floor((H-TOP-MAP.h*T)/2);}
+function fit(){T=Math.max(28,Math.floor(Math.min(W/MAP.w,(H-TOP-6)/MAP.h)));OX=Math.floor((W-MAP.w*T)/2);OY=TOP+Math.floor((H-TOP-MAP.h*T)/2);
+  /* ふくしゅうの 帯は、いちばん 上の たてものの 名前より 下に 出す（名前を かくさない） */
+  const hb=document.getElementById('hint');if(hb)hb.style.top=(OY+Math.round(T*0.22))+'px';}
 const sx=x=>OX+x*T,sy=y=>OY+y*T;
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const key=(x,y)=>x+','+y,hash=(x,y)=>(((x*73856093)^(y*19349663))>>>0);
@@ -1035,7 +1038,7 @@ $('#tGo').addEventListener('click',start);
 const ARRIVE=QP.get('arrive')==='balloon';   // 気球で 来た：タイトルを とばして 気球のりばの 前から（14-10）
 if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScroll:true});
 (async()=>{try{
-  resize();requestAnimationFrame(loop);
+  resize();addEventListener('resize',resize);requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'rika'});
   if(Island.connected){const nm=Island.book&&Island.book.name,gr=Island.grade;
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}　キーボードでも できるよ`;
