@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.27.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.27.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js';
 import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
@@ -42,6 +42,8 @@ const DAY = 864e5;
 let S = { soloGrade: 4, course: {}, miss: {}, notes: {}, mem: {}, seen: {}, tests: {} };
 async function load() {
   try { const v = await Island.loadState(); if (v && typeof v === 'object') S = Object.assign(S, v); } catch (e) { /* 単独モード */ }
+  // v0.27.0 の 🧩 コースID（単元ID#kt）を #musubu へ うつす
+  for (const k of Object.keys(S.course || {})) if (k.endsWith('#kt')) { const n = k.slice(0, -3) + '#musubu'; if (!S.course[n]) S.course[n] = S.course[k]; delete S.course[k]; }
   S.tests = S.tests || {};
 }
 let saveT = 0;
