@@ -5,9 +5,9 @@
 //  ・↑↓ は 下の ボタン、Enter で けってい、Esc・Backspace で やめる
 //  ・島へ とぶ 前に クラスの 設定を 読みなおす（さいだい 3秒）。島へは ?arrive=balloon（14-10）
 // 島の CSS と まざらない ように、ぜんぶ .hb の 中に 書く
-import { ISLANDS, islandWhy } from './islands.js?v=0.54.0';
+import { ISLANDS, islandWhy } from './islands.js?v=0.54.1';
 
-const BG = 'assets/home/bg_islands.webp?v=0.54.0';
+const BG = 'assets/home/bg_islands.webp?v=0.54.1';
 const CSS = `
 .hb{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:rgba(20,40,60,.45);padding:10px;
   font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:#3a3226;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
@@ -58,7 +58,7 @@ export function openBalloonMenu(o) {
   const root = new URL('./', o.homeUrl);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // ホームの 絵：isle_home（画像依頼セット17）。とどくまでは じぶんの いえの 絵を 島の 上に のせる
-  const dests = [{ id: 'home', name: 'ホーム', icon: '🏠', url: o.homeUrl, why: '', img: new URL('assets/home/isle_home.webp?v=0.54.0', root).href, alt: new URL('assets/home/bld_house.webp?v=0.54.0', root).href }];
+  const dests = [{ id: 'home', name: 'ホーム', icon: '🏠', url: o.homeUrl, why: '', img: new URL('assets/home/isle_home.webp?v=0.54.1', root).href, alt: new URL('assets/home/bld_house.webp?v=0.54.1', root).href }];
   for (const is of ISLANDS) {
     const here = is.subject === o.subject;
     const u = new URL(is.url, root); u.searchParams.set('arrive', 'balloon');
