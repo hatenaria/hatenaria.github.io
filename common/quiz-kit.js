@@ -12,7 +12,7 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.56.0';
+import { installFitText } from './fit-text.js?v=0.57.0';
 
 export const QUIZ_KIT_VERSION = '0.7.1';
 

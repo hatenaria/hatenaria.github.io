@@ -1,16 +1,16 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.56.0';
-import * as books from '../common/books.js?v=0.56.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, FACES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.56.0';
-import * as classroom from '../common/classroom.js?v=0.56.0';
-import { showPicker } from '../common/book-picker.js?v=0.56.0';
-import { installFitText } from '../common/fit-text.js?v=0.56.0';
-import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.56.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.56.0';
+import * as store from '../common/store.js?v=0.57.0';
+import * as books from '../common/books.js?v=0.57.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, FACES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.57.0';
+import * as classroom from '../common/classroom.js?v=0.57.0';
+import { showPicker } from '../common/book-picker.js?v=0.57.0';
+import { installFitText } from '../common/fit-text.js?v=0.57.0';
+import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.57.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_HUGE, ROOM_EXPAND_COST, ROOM_EXPAND2_COST, WALL_DECOR, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.57.0';
 
-export const HOME_VERSION = '0.56.0';
+export const HOME_VERSION = '0.57.0';
 installFitText(); // へんな 改行を なくす
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
@@ -713,20 +713,20 @@ function interact(o) {
   if (o.type === 'exchange') return openExchange();
   if (o.type === 'gacha') return openGacha();
   if (o.type === 'b_hanabatake' && PLANTS.ready) return openGarden(o);
-  if (o.type === 'b_lab') return import('./lab.js?v=0.56.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_library') return import('./library.js?v=0.56.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
-  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.56.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.56.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.56.0'), import('./cafe.js?v=0.56.0'), import('./lab.js?v=0.56.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
+  if (o.type === 'b_lab') return import('./lab.js?v=0.57.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_library') return import('./library.js?v=0.57.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
+  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.57.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.57.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.57.0'), import('./cafe.js?v=0.57.0'), import('./lab.js?v=0.57.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
     h, openModal, closeModal, store, bookId: book.id, note, grade: Number(cls?.settings?.grade || profile?.grade || book.grade) || 1,
     grantTicket: async (n) => { await addWallet((w) => { w.materials[PLAY_TICKET] = Math.min(PLAY_MAX, (w.materials[PLAY_TICKET] || 0) + n); }); renderHud(); },
     kigoUrl: 'https://hatenaria.github.io/shakai/data/kigo.js', cafeMenu: c.MENU, magnetItems: l.MAGNET_ITEMS, eigoBase: 'https://hatenaria.github.io/eigo/' }));
-  if (o.type === 'b_cafe') return import('./cafe.js?v=0.56.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
-  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.56.0').then((x) => { // 0.49.0
+  if (o.type === 'b_cafe') return import('./cafe.js?v=0.57.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
+  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.57.0').then((x) => { // 0.49.0
     let mx = 0, my = 0; for (const k of home.map?.land || []) { const [lx, ly] = String(k).split(',').map(Number); mx = Math.max(mx, lx + 1); my = Math.max(my, ly + 1); }
     return x.openTenbou({ h, openModal, closeModal, store, bookId: book.id, note, addCoin, objects: home.objects, TYPES: OBJECT_TYPES, mapW: mx || undefined, mapH: my || undefined });
   });
-  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.56.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
+  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.57.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
   if (t.built) return message(t.name, BUILDABLES.find((b) => b.type === o.type)?.desc || '');
   if (t.soon) return message(t.name, 'いま じゅんびちゅう だよ。もうすこし まってね。');
 }
@@ -747,7 +747,7 @@ function plantStage(p, now = new Date()) {
 const plantImgs = {};
 function plantSprite(o) {
   const key = o.plant ? `hana_${o.plant.kind}_${plantStage(o.plant).st + 1}` : 'hana_asagao_1'; // たねを まく まえ・とった あとは 土だけの はたけ
-  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.56.0`; }
+  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.57.0`; }
   return plantImgs[key];
 }
 function openGarden(o) {
@@ -1948,7 +1948,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.56.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.56.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.56.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.56.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.56.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.57.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.57.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.57.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.57.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.57.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2032,9 +2032,13 @@ let room = null;          // p1/room の中身
 let islandPos = null;     // へやに 入る まえに いた 島の 場所
 let roomEdit = null;      // もようがえ中：{ cur:[x,y], move:{item, from:[x,y]} | null, place:{type} | null }
 const roomImgs = {};      // 絵（へや・かぐ）
+// へやの 大きさ（0.57.0）：src＝はじめ（6×5）・big（8×6）・huge（10×7）
+const roomSizeKey = () => (room?.huge ? 'huge' : room?.big ? 'big' : 'src');
+const wallPrefix = () => ({ huge: 'wallhuge:', big: 'wallbig:', src: 'wall:' })[roomSizeKey()];
+function loadWallDecorImages() { for (const [k, d] of Object.entries(WALL_DECOR)) if (!roomImgs['wd:' + k]) { const im = new Image(); im.onload = () => { roomImgs['wd:' + k] = im; }; im.src = d.src; } }
 function loadRoomImages() {
-  const want = room?.big ? 'big' : 'src'; // いまの 大きさの 絵だけ よむ
-  for (const [k, w] of Object.entries(ROOM_WALLS)) { const key = (want === 'big' ? 'wallbig:' : 'wall:') + k; if (!roomImgs[key]) { const im = new Image(); im.onload = () => { roomImgs[key] = im; }; im.src = w[want]; } }
+  const want = roomSizeKey(); // いまの 大きさの 絵だけ よむ
+  for (const [k, w] of Object.entries(ROOM_WALLS)) { const key = wallPrefix() + k; if (!roomImgs[key]) { const im = new Image(); im.onload = () => { roomImgs[key] = im; }; im.src = w[want]; } }
   for (const [k, f] of Object.entries(FURNITURE)) {
     if (!roomImgs[k]) { const im = new Image(); im.onload = () => { roomImgs[k] = im; }; im.src = f.src; }
     for (const [d, v] of Object.entries(f.views || {})) if (!roomImgs[k + ':' + d]) { const im = new Image(); im.onload = () => { roomImgs[k + ':' + d] = im; }; im.src = v.src; }
@@ -2097,7 +2101,7 @@ async function loadRoom() {
   loadRoomImages();
 }
 // へやの 大きさ（v0.23.0）
-function applyRoomSize() { Object.assign(ROOM, room?.big ? ROOM_BIG : ROOM_SMALL); }
+function applyRoomSize() { Object.assign(ROOM, room?.huge ? ROOM_HUGE : room?.big ? ROOM_BIG : ROOM_SMALL); loadWallDecorImages(); }
 async function saveRoom() { if (visiting) return; await store.set(`${book.id}/room`, room); }
 
 async function enterRoom() {
@@ -2172,8 +2176,14 @@ function drawRoom(now) {
   const w = window.innerWidth, hh = window.innerHeight;
   ctx.fillStyle = '#f3e3c8'; ctx.fillRect(0, 0, w, hh);
   const V = roomView();
-  const wp = room.big ? 'wallbig:' : 'wall:', wall = roomImgs[wp + room.wall] || roomImgs[wp + 'stripe'];
+  const wp = wallPrefix(), wall = roomImgs[wp + room.wall] || roomImgs[wp + 'stripe'];
   if (wall) ctx.drawImage(wall, V.ox, V.oy, ROOM.img.w * V.k, ROOM.img.h * V.k);
+  // かべかざり（0.57.0）：おくの かべの 4つの 場所
+  (room.wallItems || []).forEach((t, i) => {
+    const im = t && roomImgs['wd:' + t], sl = ROOM.wallSlots?.[i]; if (!im || !sl) return;
+    const s2 = ROOM.wallSize * V.k, k2 = Math.min(s2 / im.width, s2 / im.height), w2 = im.width * k2, h2 = im.height * k2;
+    ctx.drawImage(im, V.ox + sl[0] * V.k - w2 / 2, V.oy + sl[1] * V.k - h2 / 2, w2, h2);
+  });
   // もようがえ中：マス目
   if (roomEdit) {
     ctx.save(); ctx.strokeStyle = 'rgba(120,90,50,.25)'; ctx.lineWidth = 1.5;
@@ -2256,7 +2266,9 @@ function openRoomMenu() {
       h('button', { class: 'btn', 'data-act': 'room-shop', onclick: openFurnitureShop }, '🛒 かぐを かう'),
       h('button', { class: 'btn', 'data-act': 'room-wall', onclick: openWallPicker }, '🖼 かべと ゆかを かえる'),
       h('button', { class: 'btn', 'data-act': 'album', onclick: openAlbum }, '📷 アルバム'),
+      h('button', { class: 'btn', 'data-act': 'room-walldeco', onclick: openWallDecor }, '🖼 かべに かざる'),
       ...(room.big ? [] : [h('button', { class: 'btn', 'data-act': 'room-expand', onclick: openRoomExpand }, `🏠 へやを ひろげる（🪙${ROOM_EXPAND_COST.coin}）`)]),
+      ...(room.big && !room.huge ? [h('button', { class: 'btn', 'data-act': 'room-expand2', onclick: openRoomExpand2 }, `🏠 へやを もっと ひろげる（🪙${ROOM_EXPAND2_COST.coin}）`)] : []),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'close', onclick: closeModal }, 'とじる')));
   });
 }
@@ -2348,6 +2360,84 @@ function openRoomExpand() {
           closeModal(); note('へやが ひろく なったよ！ かぐを おいてみよう');
         } }, `🪙${c}で ひろげる`)));
   });
+}
+
+// へやを もっと ひろげる（0.57.0）：8×6 → 10×7。かぐは その まま（右と 下に マスが ふえる）
+function openRoomExpand2() {
+  const c = ROOM_EXPAND2_COST.coin;
+  openModal((m) => {
+    m.append(h('h2', {}, '🏠 へやを もっと ひろげる'),
+      h('p', { class: 'body' }, 'へやが よこ10マス・たて7マスに ひろがるよ（いまは よこ8・たて6）。'),
+      h('p', { class: 'body small' }, `ひつような もの：🪙${c}（いまの コイン：🪙${wallet.coin || 0}）。ひろげた へやは もとに もどせないよ。`),
+      h('div', { class: 'row end' }, h('button', { class: 'btn', onclick: openRoomMenu }, 'やめる'),
+        h('button', { class: 'btn go', 'data-default': '', 'data-act': 'expand-room2', disabled: (wallet.coin || 0) < c ? '' : null, onclick: async () => {
+          if (!(await spendCoin(c))) return;
+          room.huge = true; room.big = true;
+          // まえの 出入り口（下の 段）に ある かぐは、ひとつ 上へ よける ことは しない（10×7 では 出入り口が べつの 場所）
+          applyRoomSize(); loadRoomImages(); await saveRoom();
+          const [dx, dy] = ROOM.door[0]; Object.assign(player, { x: dx, y: dy - 1, fx: dx, fy: dy - 1, dir: 'up' }); pathQueue = [];
+          closeModal(); note('へやが もっと ひろく なったよ！');
+        } }, `🪙${c}で ひろげる`)));
+  });
+}
+// かべかざり（0.57.0）。room.wallItems：4つの 場所の かざり（なし は null）、room.wallStock：もって いて かざって いない もの
+function openWallDecor() {
+  room.wallItems = room.wallItems || [null, null, null, null]; room.wallStock = room.wallStock || {};
+  const names = ['ひだりの はし', 'ひだり', 'みぎ', 'みぎの はし'];
+  openModal((m) => {
+    m.className = 'modal build';
+    m.append(h('h2', {}, '🖼 かべに かざる'), h('p', { class: 'body small' }, 'まどの 左右に 2つずつ かざれるよ。かざる 場所を えらんでね。'),
+      h('div', { class: 'wd-slots' }, ...names.map((nm, i) => {
+        const t = room.wallItems[i];
+        return h('button', { class: 'wd-slot', 'data-slot': String(i), onclick: () => openWallPick(i) },
+          t ? h('img', { src: WALL_DECOR[t].src, alt: '' }) : h('span', { class: 'wd-empty' }, '＋'), h('small', {}, t ? WALL_DECOR[t].name : nm));
+      })),
+      h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'wd-shop', onclick: openWallShop }, '🛒 かべかざりを かう'),
+        h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: openRoomMenu }, 'もどる')));
+  });
+}
+function openWallPick(i) {
+  const cur = room.wallItems[i];
+  const owned = Object.entries(room.wallStock).filter(([, n]) => n > 0);
+  openModal((m) => {
+    m.className = 'modal build';
+    m.append(h('h2', {}, '🖼 なにを かざる？'));
+    if (!owned.length && !cur) m.append(h('p', { class: 'body' }, 'まだ かべかざりを もって いないよ。「🛒 かべかざりを かう」で かえるよ。'));
+    const list = h('div', { class: 'blist', 'data-scroll': '1' });
+    for (const [t, n] of owned) list.append(h('div', { class: 'brow' }, h('img', { src: WALL_DECOR[t].src, alt: '' }),
+      h('div', { class: 'binfo' }, h('div', { class: 'bname' }, `${WALL_DECOR[t].name}　×${n}`)),
+      h('button', { class: 'btn go', 'data-wd': t, onclick: async () => {
+        if (cur) room.wallStock[cur] = (room.wallStock[cur] || 0) + 1;
+        room.wallStock[t] -= 1; room.wallItems[i] = t; await saveRoom(); openWallDecor();
+      } }, 'かざる')));
+    m.append(list, h('div', { class: 'row end' },
+      cur ? h('button', { class: 'btn', 'data-act': 'wd-off', onclick: async () => { room.wallStock[cur] = (room.wallStock[cur] || 0) + 1; room.wallItems[i] = null; await saveRoom(); openWallDecor(); } }, 'はずす') : null,
+      h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: openWallDecor }, 'もどる')));
+  });
+}
+function openWallShop() {
+  openModal((m) => {
+    m.className = 'modal build';
+    m.append(h('h2', {}, '🛒 かべかざりを かう'), h('p', { class: 'body small' }, 'かべに かざるので、ゆかの マスを つかわないよ。'));
+    const list = h('div', { class: 'blist', 'data-scroll': '1' });
+    for (const [t, d] of Object.entries(WALL_DECOR)) {
+      const ok = canGet(d.cost), trade = ok && !affordable(d.cost);
+      const chips = h('div', { class: 'chips' }, ...costParts(d.cost).map((c) => h('span', { class: 'chip' + (c.have >= c.n ? '' : ' short') }, c.k === 'coin' ? '🪙' : matIcon(c.k), ` ${c.n}`)));
+      list.append(h('div', { class: 'brow' + (ok ? '' : ' no') }, h('img', { src: d.src, alt: '' }),
+        h('div', { class: 'binfo' }, h('div', { class: 'bname' }, d.name), chips, ok ? (trade ? h('div', { class: 'bnote tr' }, 'こうかん すれば かえるよ') : null) : h('div', { class: 'bnote' }, 'まだ たりないよ')),
+        h('button', { class: 'btn go', 'data-buywd': t, disabled: ok ? null : '', onclick: () => (trade ? confirmPay({ title: `${d.name}を かう？`, cost: d.cost, verb: 'かえる', yes: 'かう', onYes: (tr) => buyWallDecor(t, tr), onNo: openWallShop }) : buyWallDecor(t)) }, 'かう')));
+    }
+    m.append(list, h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', onclick: openWallDecor }, 'もどる')));
+  });
+}
+async function buyWallDecor(t, trades = []) {
+  try { await payCost(WALL_DECOR[t].cost, trades); } catch { return message('たりないよ', 'コインか そざいが たりないみたい。しまで あつめてこよう。'); }
+  room.wallStock = room.wallStock || {}; room.wallStock[t] = (room.wallStock[t] || 0) + 1;
+  room.wallItems = room.wallItems || [null, null, null, null];
+  const free = room.wallItems.indexOf(null);
+  if (free >= 0) { room.wallStock[t] -= 1; room.wallItems[free] = t; } // あいて いる 場所が あれば すぐ かざる
+  await saveRoom(); renderHud();
+  message(`${WALL_DECOR[t].name}を かったよ！`, free >= 0 ? 'かべに かざったよ。「🖼 かべに かざる」で 場所を かえられるよ。' : 'かべが いっぱいなので、しまって あるよ。「🖼 かべに かざる」で かえられるよ。');
 }
 
 function startRoomEdit(opt = {}) {
@@ -2996,9 +3086,9 @@ function drawBalloonHint(now, cx, cy) {
   ctx.restore();
 }
 const GUIDE_STEPS = [
-  { img: 'assets/home/isle_home.webp?v=0.56.0', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
+  { img: 'assets/home/isle_home.webp?v=0.57.0', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
   { mats: true, title: 'しまで まなぶ', body: 'しまで もんだいに こたえると、コインと そざいが もらえるよ。\nいろいろな しまで まなぶと、いろいろな そざいが あつまるよ。' },
-  { img: 'assets/home/bld_house.webp?v=0.56.0', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
+  { img: 'assets/home/bld_house.webp?v=0.57.0', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
 ];
 function openTutorial(i = 0) {
   const st = GUIDE_STEPS[i], last = i === GUIDE_STEPS.length - 1;
@@ -3351,7 +3441,7 @@ async function uploadIsland() {
   if (!cls?.settings?.visit || cls.teacher || cls.invalid || PREVIEW) return;
   // v0.54.0：へや（かぐの ならび）と かざりだなも のせる。シートの 1マスに 入る 大きさ（4万字）まで
   const rm = room || (await store.get(`${book.id}/room`));
-  const vroom = rm && Array.isArray(rm.items) ? { items: rm.items, wall: rm.wall, walls: rm.walls, floor: rm.floor, big: !!rm.big } : null;
+  const vroom = rm && Array.isArray(rm.items) ? { items: rm.items, wall: rm.wall, walls: rm.walls, floor: rm.floor, big: !!rm.big, huge: !!rm.huge, wallItems: rm.wallItems || [] } : null;
   const col = ((await store.get(`${book.id}/collection`, [])) || []).map((x) => ({ subject: x.subject, name: x.name, img: x.img, kind: x.kind }));
   const base = { ...JSON.parse(snapOf(home)), look: { hero: profile?.hero || {}, color: tagColor(profile?.color) } }; // v0.32.0：すがたと いろも
   if (vroom && JSON.stringify({ ...base, room: vroom }).length < 40000) base.room = vroom;
@@ -3787,7 +3877,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.56.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.57.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3909,6 +3999,6 @@ async function start() {
   classroom.flush(book.id);
   classroom.flushBugs(book.id); // 🐞 の 知らせ（0.31.0）
   // テスト用
-  window.__home = { takePhoto: () => takePhoto(), openAlbum: () => openAlbum(), exitRoom: () => exitRoom(), sceneNow: () => scene, roomNow: () => room, openShelf: () => openShelf(), openTutorial: () => openTutorial(0), guide: () => guide, openRoomMenu: async () => { if (!room) await enterRoom(); openRoomMenu(); }, openKisekae: () => openKisekae(), openLab: () => interact({ type: 'b_lab' }), openTsuri: () => interact({ type: 'b_tsuribori' }), openIkimono: () => interact({ type: 'b_ikimonokan' }), grantPlayTickets, openLib: (o) => interact(o || home.objects.find((x) => x.type === 'b_library') || { type: 'b_library' }), PLANTS, openGarden, plantStage, openSky: () => interact({ type: 'b_planetarium' }), openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openIslands, openTenbou: () => interact({ type: 'b_tenboudai' }), openCafe: () => interact({ type: 'b_cafe' }), openTower: () => interact({ type: 'b_tower' }), openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
+  window.__home = { openWallDecor: () => openWallDecor(), roomExpand2: () => openRoomExpand2(), takePhoto: () => takePhoto(), openAlbum: () => openAlbum(), exitRoom: () => exitRoom(), sceneNow: () => scene, roomNow: () => room, openShelf: () => openShelf(), openTutorial: () => openTutorial(0), guide: () => guide, openRoomMenu: async () => { if (!room) await enterRoom(); openRoomMenu(); }, openKisekae: () => openKisekae(), openLab: () => interact({ type: 'b_lab' }), openTsuri: () => interact({ type: 'b_tsuribori' }), openIkimono: () => interact({ type: 'b_ikimonokan' }), grantPlayTickets, openLib: (o) => interact(o || home.objects.find((x) => x.type === 'b_library') || { type: 'b_library' }), PLANTS, openGarden, plantStage, openSky: () => interact({ type: 'b_planetarium' }), openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openIslands, openTenbou: () => interact({ type: 'b_tenboudai' }), openCafe: () => interact({ type: 'b_cafe' }), openTower: () => interact({ type: 'b_tower' }), openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
 }
 start();
