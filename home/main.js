@@ -1,16 +1,16 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.53.0';
-import * as books from '../common/books.js?v=0.53.0';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.53.0';
-import * as classroom from '../common/classroom.js?v=0.53.0';
-import { showPicker } from '../common/book-picker.js?v=0.53.0';
-import { installFitText } from '../common/fit-text.js?v=0.53.0';
-import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.53.0';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.53.0';
+import * as store from '../common/store.js?v=0.53.1';
+import * as books from '../common/books.js?v=0.53.1';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.53.1';
+import * as classroom from '../common/classroom.js?v=0.53.1';
+import { showPicker } from '../common/book-picker.js?v=0.53.1';
+import { installFitText } from '../common/fit-text.js?v=0.53.1';
+import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.53.1';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.53.1';
 
-export const HOME_VERSION = '0.53.0';
+export const HOME_VERSION = '0.53.1';
 installFitText(); // へんな 改行を なくす
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
@@ -711,20 +711,20 @@ function interact(o) {
   if (o.type === 'exchange') return openExchange();
   if (o.type === 'gacha') return openGacha();
   if (o.type === 'b_hanabatake' && PLANTS.ready) return openGarden(o);
-  if (o.type === 'b_lab') return import('./lab.js?v=0.53.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_library') return import('./library.js?v=0.53.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
-  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.53.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.53.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.53.0'), import('./cafe.js?v=0.53.0'), import('./lab.js?v=0.53.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
+  if (o.type === 'b_lab') return import('./lab.js?v=0.53.1').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_library') return import('./library.js?v=0.53.1').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
+  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.53.1').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.53.1').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.53.1'), import('./cafe.js?v=0.53.1'), import('./lab.js?v=0.53.1')]).then(([x, c, l]) => x.openTower({ // 0.50.0
     h, openModal, closeModal, store, bookId: book.id, note, grade: Number(cls?.settings?.grade || profile?.grade || book.grade) || 1,
     grantTicket: async (n) => { await addWallet((w) => { w.materials[PLAY_TICKET] = Math.min(PLAY_MAX, (w.materials[PLAY_TICKET] || 0) + n); }); renderHud(); },
     kigoUrl: 'https://hatenaria.github.io/shakai/data/kigo.js', cafeMenu: c.MENU, magnetItems: l.MAGNET_ITEMS, eigoBase: 'https://hatenaria.github.io/eigo/' }));
-  if (o.type === 'b_cafe') return import('./cafe.js?v=0.53.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
-  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.53.0').then((x) => { // 0.49.0
+  if (o.type === 'b_cafe') return import('./cafe.js?v=0.53.1').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
+  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.53.1').then((x) => { // 0.49.0
     let mx = 0, my = 0; for (const k of home.map?.land || []) { const [lx, ly] = String(k).split(',').map(Number); mx = Math.max(mx, lx + 1); my = Math.max(my, ly + 1); }
     return x.openTenbou({ h, openModal, closeModal, store, bookId: book.id, note, addCoin, objects: home.objects, TYPES: OBJECT_TYPES, mapW: mx || undefined, mapH: my || undefined });
   });
-  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.53.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
+  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.53.1').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
   if (t.built) return message(t.name, BUILDABLES.find((b) => b.type === o.type)?.desc || '');
   if (t.soon) return message(t.name, 'いま じゅんびちゅう だよ。もうすこし まってね。');
 }
@@ -745,7 +745,7 @@ function plantStage(p, now = new Date()) {
 const plantImgs = {};
 function plantSprite(o) {
   const key = o.plant ? `hana_${o.plant.kind}_${plantStage(o.plant).st + 1}` : 'hana_asagao_1'; // たねを まく まえ・とった あとは 土だけの はたけ
-  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.53.0`; }
+  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.53.1`; }
   return plantImgs[key];
 }
 function openGarden(o) {
@@ -1946,7 +1946,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.53.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.53.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.53.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.53.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.53.0']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.53.1'], ['t0', 'assets/home/xmas_tree0.webp?v=0.53.1'], ['t1', 'assets/home/xmas_tree1.webp?v=0.53.1'], ['t2', 'assets/home/xmas_tree2.webp?v=0.53.1'], ['t3', 'assets/home/xmas_tree3.webp?v=0.53.1']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2962,9 +2962,9 @@ function drawBalloonHint(now, cx, cy) {
   ctx.restore();
 }
 const GUIDE_STEPS = [
-  { img: 'assets/home/isle_home.webp?v=0.53.0', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
+  { img: 'assets/home/isle_home.webp?v=0.53.1', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
   { mats: true, title: 'しまで まなぶ', body: 'しまで もんだいに こたえると、コインと そざいが もらえるよ。\nいろいろな しまで まなぶと、いろいろな そざいが あつまるよ。' },
-  { img: 'assets/home/bld_house.webp?v=0.53.0', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
+  { img: 'assets/home/bld_house.webp?v=0.53.1', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
 ];
 function openTutorial(i = 0) {
   const st = GUIDE_STEPS[i], last = i === GUIDE_STEPS.length - 1;
@@ -3056,6 +3056,20 @@ async function backup() {
 }
 
 // ------------------------------------------------------------------ 持ち物の表示
+// 0.53.1：もちものが 右上の ボタンに かさなる ときは、ボタンの 下の 段に おろす
+function fitHud() {
+  const hud = document.querySelector('.hud'), tr = document.querySelector('.tr'); if (!hud || !tr) return;
+  const a = hud.getBoundingClientRect(), b = [...tr.children].filter((x) => !x.hidden && x.offsetParent).map((x) => x.getBoundingClientRect());
+  const low = b.some((r) => r.left < a.right + 6); // 横に かさなるか（上の 段に いる ときと おなじ 横はばで しらべる）
+  if (document.body.classList.contains('hudlow') !== low) document.body.classList.toggle('hudlow', low);
+}
+let fitHudObs = null;
+function watchHud() {
+  if (fitHudObs) return;
+  fitHudObs = new MutationObserver(() => requestAnimationFrame(fitHud));
+  fitHudObs.observe(document.querySelector('.tr'), { subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+  fitHudObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+}
 function renderHud() {
   const wm = document.getElementById('whoami');
   if (wm) { // 画面の 下：どの クラスの しまか（v0.18.0）
@@ -3072,9 +3086,18 @@ function renderHud() {
   who.textContent = cls?.teacher ? `👩‍🏫 先生（${kanjiClass(cls.className)}）` : `📖 ${book.name}`;
   who.classList.toggle('tap', !!cls?.teacher);
   updateGpBtn();
-  const mats = Object.entries(wallet?.materials || {}).filter(([, v]) => v > 0)
-    .map(([k, v]) => `<span class="mat" title="${MATERIALS[k]?.name || k}">${matIconHtml(k)} ${v}</span>`).join('');
-  document.getElementById('coins').innerHTML = `<span class="coin">🪙 ${wallet?.coin || 0}</span>${mats}`;
+  // 0.53.1：教科の 素材は 島と おなじ ならび（こくご・しゃかい・さんすう・りか・えいご）で、0こでも 出す。上に 教科の 名前（学年で ならった 漢字）
+  const gr = Number(profile?.grade || book.grade) || 1, mw = wallet?.materials || {};
+  const SUBJ = { kokugo: ['こくご', '国語', 2], shakai: ['しゃかい', '社会', 2], math: ['さんすう', '算数', 2], rika: ['りか', '理科', 2], eigo: ['えいご', '英語', 4] };
+  const RARE_LABEL = { 'fushigi-kakera': 'かけら', 'gacha-ticket': 'ガチャけん', 'play-ticket': 'あそびけん' };
+  const order = [...ISLANDS.map((i) => i.id).filter((k) => SUBJ[k] && (k !== 'shakai' || gr >= 3 || mw[k] > 0)),
+    ...Object.keys(mw).filter((k) => !SUBJ[k] && mw[k] > 0)];
+  const mats = order.map((k) => {
+    const v = mw[k] || 0, sj = SUBJ[k], lab = sj ? (gr >= sj[2] ? sj[1] : sj[0]) : (RARE_LABEL[k] || MATERIALS[k]?.name || k);
+    return `<span class="mat${v ? '' : ' zero'}" title="${MATERIALS[k]?.name || k}"><span class="mlab">${lab}</span><span class="mval">${matIconHtml(k)} ${v}</span></span>`;
+  }).join('');
+  document.getElementById('coins').innerHTML = `<span class="mat coinm" title="コイン"><span class="mlab">コイン</span><span class="mval">🪙 ${wallet?.coin || 0}</span></span>${mats}`;
+  fitHud(); watchHud();
 }
 
 // ------------------------------------------------------------------ 計算1分グランプリ（v0.20.0）
@@ -3613,7 +3636,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.53.0';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.53.1';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3709,6 +3732,7 @@ async function start() {
   renderHud();
   resize();
   window.addEventListener('resize', resize);
+  window.addEventListener('resize', fitHud);
   bindControls();
   document.body.classList.add('ready');
   requestAnimationFrame(loop);

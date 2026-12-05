@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.53.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.53.0">
-<link rel="manifest" href="manifest.json?v=0.53.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.53.1">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.53.1">
+<link rel="manifest" href="manifest.json?v=0.53.1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -20,7 +20,11 @@
   .hud{position:fixed;top:12px;left:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:62vw;pointer-events:none}
   .chip{background:rgba(255,250,240,.94);border-radius:16px;padding:10px 16px;font-size:19px;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.12)}
   #coins{display:flex;gap:12px;align-items:center}
-  .mat{font-size:16px;background:#eef6e8;border-radius:10px;padding:4px 10px}
+  .mat{font-size:16px;background:#eef6e8;border-radius:10px;padding:2px 9px 4px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+  .mat .mlab{font-size:11px;font-weight:700;color:#7a6a50;white-space:nowrap;letter-spacing:.02em}
+  .mat .mval{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+  .mat.zero{opacity:.55}
+  body.hudlow .hud{top:86px;max-width:calc(100vw - 24px)}.mat.coinm{background:#fff3cf}
   .tr{position:fixed;top:12px;right:12px;display:flex;gap:10px}
   .btn{min-height:64px;min-width:64px;padding:0 20px;border:none;border-radius:18px;background:var(--gold);color:var(--ink);font-size:21px;font-weight:bold;
     font-family:inherit;box-shadow:0 5px 0 var(--gold-d);cursor:pointer}
@@ -497,6 +501,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.53.0"></script>
+<script type="module" src="home/main.js?v=0.53.1"></script>
 </body>
 </html>
