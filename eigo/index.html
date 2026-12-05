@@ -1799,7 +1799,7 @@ function stadiumSession(){openPlay('🏟 ABC 1ぷん チャレンジ',0,'stadium
 const fmtSec=t=>t>=60?`${Math.floor(t/60)}ふん ${t%60}びょう`:`${t}びょう`;
 function wsBand(){return GRADE<=3?{k:'a',n:6,m:5,up:true,spell:true}:GRADE===4?{k:'b',n:7,m:5,up:false,spell:true}:{k:'c',n:8,m:6,up:false,spell:false};}
 /* すきまの 文字で たまたま できて しまう ことばを さける（英語と ローマ字） */
-const WS_BAD=['sex','ass','fuck','shit','dick','cum','tit','fag','nig','poo','pee','butt','damn','hell','kill','die','dead','gay','jap','cock','piss','porn','nazi','slut','hate','rape','dumb','fat','ugly','idiot','boob','baka','aho','kuso','unko','chin','shine','buta','debu','kimo','uzai','hage','manko','oppai'];
+const WS_BAD=['sex','ass','fuck','shit','dick','cum','tit','fag','nig','poo','pee','butt','damn','hell','kill','die','dead','gay','jap','cock','piss','porn','nazi','slut','hate','rape','dumb','fat','ugly','idiot','boob','baka','aho','kuso','unko','chin','shine','buta','debu','kimo','uzai','hage','manko','oppai','chinko','unchi','shinde','korosu','kasu','gomi','boke','kusai','bakka'];
 function wsWords(B){const en=id=>W[id].en.replace(/\.$/,'');const ok=id=>W[id]&&W[id].img&&/^[a-z]+$/.test(en(id))&&en(id).length>=3&&en(id).length<=B.n;
   const ug=ugOf(GRADE),cand=[];for(let g=ug;g>=1;g--)for(const u of units(g)){const ws=[...new Set(u.words.filter(ok))];if(ws.length>=B.m)cand.push({u,ws});}
   if(!cand.length)return null;const own=cand.filter(c=>c.u.ug===ug||c.u.g===ug);const c=pick(own.length&&Math.random()<0.7?own:cand);
