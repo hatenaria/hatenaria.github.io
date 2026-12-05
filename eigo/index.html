@@ -315,7 +315,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* よみかきの おか */
 .qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:calc(62vw / var(--pz,1))}
 .card.elw{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;aspect-ratio:auto;width:auto;max-width:100%}
-/* メニューと 料理の 絵を 横に ならべる（v0.9.6 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
+/* メニューと 料理の 絵を 横に ならべる（v0.9.7 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
 .qpic .card.elw{flex-direction:row;height:auto;max-height:none;width:auto;max-width:100%}
 .card.elw .side{width:min(calc(18vh / var(--pz,1)),140px)}.card.elw .side img{width:100%}
 .menu{min-width:260px;font-size:20px;background:#fffaf0;border:3px solid #e3d6bb;border-radius:14px;padding:8px 14px}
@@ -374,6 +374,25 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 
 /* スタジアム */
 .swrap{display:flex;flex-direction:column;align-items:center;gap:calc(2.4vh / var(--pz,1));width:100%;margin:auto 0}
+/* 中学への とびら */
+.tbsec{margin-top:18px;border-top:3px dashed #e2c9d3;padding-top:14px}
+.tbhead{display:flex;flex-direction:column;gap:4px;margin:0 6px 10px}.tbhead b{font-size:24px;color:#b3527a}.tbhead span{font-size:17px;color:var(--ink2)}
+.jwrap{position:relative}.jstg:empty{display:none}.tbsoon{font-size:16px;color:var(--ink2);margin:10px 8px 0;line-height:1.6}
+.jstg{align-self:flex-start;background:#c9668a;color:#fff;border-radius:999px;padding:4px 16px;font-size:18px;font-weight:700}
+.jsent{font-size:min(calc(5.2vh / var(--pz,1)),40px);color:var(--ink);white-space:nowrap}
+.jblank{display:inline-block;min-width:3.2em;border-bottom:4px solid #c9668a;margin:0 .15em;height:1em;vertical-align:-.1em}
+.jrule{background:#fff;border-radius:24px;box-shadow:0 6px 0 var(--line);padding:16px 26px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:900px}
+.jrule ul{margin:0;padding-left:1.2em;font-size:22px;line-height:1.7}.jrule li{margin:4px 0}.jrule b{color:#b3527a;font-size:1.15em}
+#play [data-look=sent] .qk-opts{flex-direction:column;align-items:center}
+#play [data-look=sent] .qk-b{width:min(640px,90%);aspect-ratio:auto;min-height:72px;font-size:min(calc(4.4vh / var(--pz,1)),32px);text-transform:none}
+.four.jletters{justify-content:center;column-gap:4px}
+.four .jslot{width:44px;height:84px;border-bottom:3px dashed #c9b88f;display:block}
+.tile.ltr{font-family:var(--en);min-width:64px;font-size:32px}
+.jopts .qcard{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}.jopts .qcard .cap{font-size:22px}.jopts .qcard .jbig{font-size:34px;padding:10px 6px}.jopts .qcard .jbig small{font-size:20px;color:var(--ink2);margin-left:4px}
+.jsp{justify-content:center}
+.jml{display:flex;flex-direction:column;gap:8px;align-items:center}
+@media (max-aspect-ratio:1/1){#play .jwrap .qhead{flex-wrap:wrap;justify-content:center}.jsent{white-space:normal;font-size:26px}.jblank{min-width:2.2em}.jopts .qcard .jbig{font-size:26px}.jrule ul{font-size:18px}}
+.jm{font-size:24px;background:#fff;border:3px solid #e2c9d3;border-radius:16px;padding:6px 18px;cursor:pointer;color:var(--ink)}
 /* スタジアム：ゲームを えらぶ */
 .glist{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:8px}
 .gcard{background:#fff;border-radius:26px;box-shadow:0 6px 0 var(--shadow);padding:18px 22px 20px;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
@@ -455,7 +474,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.6</div>
+  <div id="ver">えいごの しま v0.9.7</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -570,7 +589,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.6',APP_ID='eigo-island';
+const APP_VERSION='0.9.7',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -812,7 +831,7 @@ const PLACES=[
   {id:'balloon',name:'ききゅう',          node:'B', lab:[1212,790]},
 ];
 const placeAt=n=>PLACES.find(p=>p.node===n)||null;
-const okaOpen=()=>GRADE>=5;
+const okaOpen=()=>GRADE>=5||tobiraOpen();
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let VW=0,VH=0,DPR=1,K=1,OX=0,OY=0;
 function resize(){DPR=Math.min(window.devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
@@ -946,6 +965,8 @@ function learnMapData(){const path=[],cells=[],P={};
     us.filter(u=>u.def&&u.def.kid).forEach(u=>add(g,u.id+'#speak',u.name+'（はっぴょう）','mura'));
     const sv=GRADE;GRADE=g;const ph=phonicsUnits();GRADE=sv;ph.forEach(u=>add(g,u.id,u.name,'hamabe'));
     if(g>=5)OKA.forEach(o=>add(g,okaId(o.k),o.name,'oka'));}
+  /* 中学への とびら：中学校の 列（grade 7）・みちのりの いちばん うしろ（ホームの 返事 2026-12-04） */
+  if(tobiraOpen())TOBIRA.forEach(J=>add(7,tobiraId(J.k),J.name,'tobira'));
   const ids=(g,f)=>path.filter(x=>x.grade===g&&f(x)).map(x=>x.id);
   for(let g=1;g<=6;g++){
     if(g<=2){cells.push({strand:'nare',grade:g,units:ids(g,x=>x.area!=='hamabe')});}
@@ -953,15 +974,16 @@ function learnMapData(){const path=[],cells=[],P={};
       cells.push({strand:'happyo',grade:g,units:ids(g,x=>x.id.endsWith('#speak'))});}
     cells.push({strand:'moji',grade:g,units:ids(g,x=>x.area==='hamabe')});
     if(g>=5){cells.push({strand:'yomu',grade:g,units:ids(g,x=>/\.R\.(read|info)$/.test(x.id))});cells.push({strand:'kaku',grade:g,units:ids(g,x=>/\.R\.(order|write|mine)$/.test(x.id))});}}
+  const tbIds=ids(7,()=>true);if(tbIds.length)cells.push({strand:'chu',grade:7,units:tbIds});
   return {subject:'eigo',title:'えいごの ちず',
-    areas:[{id:'mori',name:'ことばの もり',color:'#6fb06d'},{id:'mura',name:'ともだちの むら',color:'#ee8a52'},{id:'hamabe',name:'はまべ',color:'#4fb8cf'},{id:'oka',name:'よみかきの おか',color:'#9b7fd0'}],
+    areas:[{id:'mori',name:'ことばの もり',color:'#6fb06d'},{id:'mura',name:'ともだちの むら',color:'#ee8a52'},{id:'hamabe',name:'はまべ',color:'#4fb8cf'},{id:'oka',name:'よみかきの おか',color:'#9b7fd0'},...(tobiraOpen()?[{id:'tobira',name:'中学への とびら',color:'#c9668a'}]:[])],
     path,
     strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
-      {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'}],
+      {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'},...(tobiraOpen()?[{id:'chu',name:'中学への とびら',note:'はってん（中1で よく ならう 形）'}]:[])],
     cells};}
 async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.2.0',location.href).href);}catch(e){}
   if(!mod||!mod.openLearnMap)return toast('ちずを ひらけなかったよ。インターネットに つながって いるか たしかめてね');
-  const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};
+  const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};for(const [k,t] of Object.entries(S.tobira||{}))if(t.clear)prog[tobiraId(k)]={star:1};
   busy=true;mod.openLearnMap(learnMapData(),prog,{grade:GRADE,ac:'#b99a62',acd:'#8f7340',acl:'#f4ecd9',
     onClose:()=>{busy=false;},
     onUnit:id=>{busy=false;if(!startCourse(id,null))toast('この たんげんは まだ ひらけないよ');}});}
@@ -1771,9 +1793,171 @@ function mineSession(hw){const id=okaId('mine'),pool=shuffle(minePool()).slice(0
     saveSoon();const cnt={self:0,hint:0,miss:0};R.res.forEach(r=>cnt[r.status]++);
     await report(R,[{id,correct:cnt.self,total:n,self:cnt.self,hint:cnt.hint,reveal:cnt.miss,review:0}],n,lines);
     showResult({title:'じぶんの ことを かけたね！',marks:R.res.map(r=>r.status==='self'?'⭕':r.status==='hint'?'🔺':'・'),lines,again:()=>mineSession(),area:'oka',star:got});}}
-function panelOka(){sheetPanel('oka','よみかきの おか','えいごを よんだり、かいたり しよう。きいた ことの ある ことばから ちょうせん！','smile',async main=>{
-  const l=h('div',{class:'ulist'});main.append(l);
-  for(const o of OKA){const id=okaId(o.k),open=await isOpen(id);l.append(ucard({iconText:o.icon,name:o.name,ds:o.ds,star:starOf(id),lock:!open,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();okaRun(o.k);}},'はじめる')]}));}});}
+function panelOka(){const only=GRADE<5;sheetPanel('oka','よみかきの おか',only?'ここは 5・6ねんせいの ばしょ。せんせいが「中学への とびら」を ひらいて くれたよ！':'えいごを よんだり、かいたり しよう。きいた ことの ある ことばから ちょうせん！','smile',async main=>{
+  if(!only){const l=h('div',{class:'ulist'});main.append(l);
+    for(const o of OKA){const id=okaId(o.k),open=await isOpen(id);l.append(ucard({iconText:o.icon,name:o.name,ds:o.ds,star:starOf(id),lock:!open,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();okaRun(o.k);}},'はじめる')]}));}}
+  const tb=tobiraSection();if(tb)main.append(tb);});}
+
+/* =========================================================
+   中学への とびら（はってん：中1で よく 習う 形を、小学校の 会話活動で 言える 1文に する）
+   ホームの 返事（2026-12-04）：5・6年は いつも、3・4年は 先生の クラス設定 eigoTobira が true の ときだけ。1・2年は 出さない。
+   ☆の 条件・学年の 達成には 入れない（award を つかわない）。学びの 地図は 中学校の 列（grade 7）・みちのりの いちばん うしろ。
+   3・4年（外国語活動）は ①気づく・②えらぶ・④使う だけ（ならべかえ・書く・「どちらが ただしい？」は 出さない）
+   ========================================================= */
+let CLS_TOBIRA=false;
+async function loadClassFlags(){try{if(!Island.connected||Island.mode!=='school'||!Island.book)return;
+    if(Island.classSettings){CLS_TOBIRA=Island.classSettings.eigoTobira===true;return;}
+    const v=Island.version?'?v='+Island.version:'';const st=await import(new URL('../common/store.js'+v,location.href).href);
+    const c=await st.get(`${Island.book.id}/class`);CLS_TOBIRA=!!(c&&c.settings&&c.settings.eigoTobira===true);}catch(e){}}
+const tobiraOpen=()=>GRADE>=5||(GRADE>=3&&CLS_TOBIRA);
+const tobiraId=k=>`eigo.g5.J.${k}`;
+const TOBIRA=[
+ {k:'me',icon:'🙋',name:'じぶんの ことを ひろげよう',ds:'I am … と I play … を つかいわけて、じこしょうかいを ふやそう',
+  notice:[['I am hungry.','am','play','hungry'],['I play tennis.','play','am','tennis'],['I am happy.','am','like','happy'],['I like cats.','like','am','cat'],['I have a dog.','have','am','dog'],["I don't like snakes.","don't",'do','snake']],
+  rule:['<b class="en">am</b> の あとは、じぶんが どんな 人か・どんな ようすか（hungry・happy・11さい など）',
+        '<b class="en">play・like・have</b> の あとは、する こと・すきな もの・もって いる もの',
+        '<b class="en">am</b> と <b class="en">play</b> は、いっしょに つかわない'],
+  choose:[
+   {q:'I ( ) soccer every day.',a:'play',o:['am','is','are'],pic:'soccer',h:'サッカーを「する」の ことばは？'},
+   {q:'I ( ) hungry.',a:'am',o:['play','is','have'],pic:'hungry',h:'I の あとで「〜です」は？'},
+   {q:'I ( ) a dog.',a:'have',o:['am','is','are'],pic:'dog',h:'いぬを「かって いる」は？'},
+   {q:'I ( ) Mika.',a:'am',o:['is','are','play'],h:'I の あとで「〜です」は？'},
+   {q:'I ( ) ice cream.',a:'like',o:['am','is','are'],pic:'ice_cream',h:'アイスクリームが「すき」は？'},
+   {q:'I ( ) the piano.',a:'play',o:['am','is','are'],pic:'play_piano',h:'ピアノを「ひく」も play だよ'},
+   {q:'I ( ) eleven years old.',a:'am',o:['have','is','are'],h:'としは「11さい です」と いうよ'},
+   {q:'I ( ) tired.',a:'am',o:['is','play','have'],pic:'tired',h:'I の あとで「〜です」は？'},
+   {q:'I ( ) like tomatoes.',a:"don't",o:['am not','not',"isn't"],pic:'tomato',h:'like の まえで「〜ない」は？'},
+   {q:'I ( ) play baseball.',a:"don't",o:['am not','not','no'],pic:'baseball',h:'play の まえで「〜ない」は？'},
+   {pair:['I play tennis.','I am play tennis.'],pic:'tennis',h:'am と play は いっしょに つかわないよ'},
+   {pair:['I am tired.','I tired.'],pic:'tired',h:'「〜です」には am が いるよ'},
+   {pair:['I like dogs.','I am like dogs.'],pic:'dog',h:'am と like は いっしょに つかわないよ'},
+   {pair:["I don't like snakes.",'I am not like snakes.'],pic:'snake',h:"like の まえは don't だよ"}],
+  order:[['I play basketball.','basketball'],['I am hungry.','hungry'],['I have a cat.','cat'],['I like pizza.','pizza'],["I don't like onions.",'onion'],["I don't play soccer.",'soccer']],
+  write:[['I ＿ soccer.','play','s','soccer'],['I ＿ cats.','like','s','cat'],['I ＿ a dog.','have','s','dog'],['I ＿ like tomatoes.',"don't",'e','tomato']],
+  use:[{pre:'I am',post:'years old.',opts:[['eight'],['nine'],['ten'],['eleven'],['twelve']]},
+       {pre:'I play',post:'.',opts:[['soccer','soccer'],['baseball','baseball'],['basketball','basketball'],['tennis','tennis'],['volleyball','volleyball'],['table tennis','table_tennis'],['dodgeball','dodgeball'],['the piano','play_piano']]},
+       {pre:"I don't like",post:'.',opts:[['tomatoes','tomato'],['onions','onion'],['green peppers','green_pepper'],['mushrooms','mushroom'],['carrots','carrot'],['snakes','snake'],['bugs','bug']]}]}];
+const TB_NAMES={me:'じぶんの ことを ひろげよう',friend:'ともだちを しょうかいしよう',ask:'じぶんで しつもんを つくろう',past:'おもいでを はなそう',town:'まちや がっこうを しょうかいしよう',now:'しゃしんを 見て つたえよう',spell:'つづりの とっくん'};
+function tobiraSection(){if(!tobiraOpen())return null;const box=h('div',{class:'tbsec'},
+    h('div',{class:'tbhead'},h('b',null,'🚪 中学への とびら'),h('span',null,'はってん：中学校で ならう えいごを ちょっとだけ。じゅぎょうで つかえる 1文を ふやそう')));
+  const l=h('div',{class:'ulist'});box.append(l);
+  for(const J of TOBIRA){const st=(S.tobira||{})[J.k];
+    l.append(ucard({iconText:J.icon,name:J.name,ds:J.ds,star:st&&st.clear?1:0,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();tobiraSession(J);}},'はじめる')]}));}
+  const soon=Object.keys(TB_NAMES).filter(k=>!TOBIRA.some(J=>J.k===k)&&(k!=='spell'||GRADE>=5));
+  if(soon.length)box.append(h('div',{class:'tbsoon'},'これから ふえるよ：'+soon.map(k=>TB_NAMES[k]).join('・')));
+  return box;}
+function tobiraRun(k,hw){const J=TOBIRA.find(x=>x.k===k);if(!J||!tobiraOpen())return false;tobiraSession(J,hw);return true;}
+const tbSent=t=>h('div',{class:'jsent en'},...t.split(/(\(\s*\)|＿)/).map(x=>x==='( )'||x==='＿'?h('span',{class:'jblank'},'　'):x));
+function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
+  const ch=shuffle(J.choose.filter(c=>up||!c.pair)).slice(0,up?8:6);
+  const items=[...J.notice.map(n=>({st:1,n})),{st:'rule'},...ch.map(c=>({st:2,c})),...(up?shuffle(J.order).slice(0,3).map(o=>({st:'o',o})):[]),...(up?J.write.map(w=>({st:3,w})):[]),{st:4}];
+  const scored=items.filter(x=>x.st!=='rule'&&x.st!==4).length;
+  openPlay(`🚪 ${J.name}`,scored+1,'oka');const R=SESS={t0:performance.now(),res:[],hw:hw||null,alive:true,urls:[],recMode:'unit'};
+  const alive=()=>R.alive&&SESS===R;let A=null;R.onQuit=()=>{R.alive=false;if(A)A.destroy();try{spRecord.stop&&spRecord.stop();}catch(e){}R.urls.forEach(x=>URL.revokeObjectURL(x));};
+  const body=$('#pBody');const STG={1:'① きづく',2:'② えらぶ',o:'② ならべる',3:'③ かく',4:'④ つかう'};
+  const stg=h('div',{class:'jstg'}),sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),pic=h('div',{class:'qpic'}),txt=h('div',{class:'qtext'}),area=h('div',{class:'qarea'}),fb=h('div',{class:'fb'});
+  const hintB=h('button',{class:'xbtn',type:'button'},'💡 ヒント');
+  let cur=null;sayB.onclick=()=>{if(cur)say(cur.say,{slow:cur.slow,btn:sayB});};
+  const layout=()=>{body.innerHTML='';body.append(h('div',{class:'qwrap jwrap'},stg,h('div',{class:'qhead'},sayB,pic,h('div',{class:'qtext'},txt,hintB)),area,fb));};
+  layout();
+  const setPic=(sent,w)=>{pic.innerHTML='';if(sent&&w&&W[w])pic.append(cardEl({kind:'el',el:sent,side:{kind:'img',w}}));else if(sent)pic.append(h('div',{class:'card elw'},sent));else if(w&&W[w])pic.append(cardEl({kind:'img',w}));};
+  /* えらぶ 1もん */
+  function choice(p,o){return new Promise(res=>{R.cur={ans:p.choices.find(c=>c.id===p.ans).t};hideTalk();fb.textContent='';fb.className='fb';cur=o.say?{say:o.say}:null;sayB.style.visibility=o.say?'':'hidden';hintB.hidden=!o.h;hintB.disabled=false;
+    if(A)A.destroy();
+    A=askChoice(area,p,{onHint:()=>{cur&&(cur.slow=true);showTalk('hint',`<span class="lead">ヒント</span>${o.h||'ゆっくり きこえるよ。よく きいてね'}`,{ex:'think'});if(o.say)say(o.say,{slow:true,btn:sayB});hintB.disabled=true;},
+      onDone:async({status})=>{if(!alive())return;hintB.hidden=true;
+        if(status!=='miss'){sOk();showTalk('ok',`<span class="lead">${status==='self'?'せいかい！':'できた！'}</span><span class="en">${o.full}</span>`,{ex:'wow'});}
+        else showTalk('miss',`<span class="lead">こたえは これ</span><span class="en">${o.full}</span>`,{ex:'think'});
+        await sleep(200);await say(kSay(o.full));await sleep(status==='miss'?900:400);if(alive())res(status);}},[o.h||HINTS[0]]);
+    if(o.look)area.setAttribute('data-look',o.look);
+    hintB.onclick=()=>{if(A&&A.useHint())hintB.disabled=true;};
+    if(o.say&&o.auto)setTimeout(()=>{if(alive())say(o.say,{btn:sayB});},350);});}
+  /* ならべる（語）・かく（文字）：タイルを じゅんに タッチ */
+  function tiles(toks,extra,o){return new Promise(res=>{R.cur={toks};hideTalk();area.innerHTML='';area.removeAttribute('data-look');fb.textContent='';fb.className='fb';hintB.hidden=false;hintB.disabled=false;
+    const line=h('div',{class:'four en'+(o.letters?' jletters':'')}),bank=h('div',{class:'tbank en'}),clrB=h('button',{class:'xbtn',type:'button'},'↩ もどす'),nextB=h('button',{class:'btn go',type:'button',hidden:true},'つぎへ ▶');
+    area.append(h('div',{class:'owrap'},line,bank,h('div',{class:'row'},clrB,nextB)));
+    let placed=[],miss=0,hinted=false,done=false;const all=shuffle([...toks.map((t,i)=>({t,i})),...extra.map((t,j)=>({t,i:-1-j}))]);
+    const tl=all.map(x=>{const b=h('button',{class:'tile'+(o.letters?' ltr':''),type:'button'},x.t);b.onclick=()=>{if(done||b.classList.contains('used'))return;sTap();b.classList.add('used');placed.push(x);draw();if(placed.length===toks.length)check();};bank.append(b);return {x,b};});
+    const sync=()=>tl.forEach(t=>t.b.classList.toggle('used',placed.includes(t.x)));
+    function draw(){line.innerHTML='';placed.forEach((x,k)=>{const s=flTile(x.t,'',true);s.onclick=()=>{if(done)return;placed.splice(k);sync();draw();};line.append(s);});
+      if(o.letters)for(let k=placed.length;k<toks.length;k++)line.append(h('span',{class:'jslot'}));}
+    draw();
+    clrB.onclick=()=>{if(done||!placed.length)return;placed.pop();sync();draw();};
+    hintB.onclick=()=>{if(done)return;hinted=true;if(o.say)say(o.say,{slow:true,btn:sayB});const k=placed.findIndex((x,j)=>x.t!==toks[j]);const nx=k<0?placed.length:k;if(k>=0){placed.splice(k);sync();draw();}
+      const t=tl.find(t=>!t.b.classList.contains('used')&&t.x.t===toks[nx]);if(t){t.b.classList.add('glow');setTimeout(()=>t.b.classList.remove('glow'),1600);}};
+    function check(){const ok=placed.every((x,j)=>x.t===toks[j]);
+      if(ok){done=true;sOk();fb.className='fb ok';fb.textContent=miss||hinted?'できた！':'せいかい！';line.innerHTML='';toks.forEach(t=>line.append(flTile(t,'ok')));hintB.hidden=true;
+        if(o.full)say(kSay(o.full));nextB.hidden=false;nextB.onclick=()=>res(miss||hinted?'hint':'self');setTimeout(()=>nextB.focus({preventScroll:true}),80);return;}
+      miss++;sNg();const k=placed.findIndex((x,j)=>x.t!==toks[j]);[...line.children].forEach((c,j)=>{if(j>=k&&placed[j])c.replaceWith(flTile(placed[j].t,'ng'));});
+      if(miss>=3){done=true;fb.className='fb ng';fb.textContent='こたえは これ。きいて たしかめよう';line.innerHTML='';toks.forEach(t=>line.append(flTile(t,'ok')));hintB.hidden=true;if(o.full)say(kSay(o.full),{slow:true});
+        nextB.hidden=false;nextB.onclick=()=>res('miss');return;}
+      fb.className='fb ng';fb.textContent='いろの ついた ところから、もういちど';setTimeout(()=>{if(done)return;placed.splice(k);sync();draw();},1100);}
+    });}
+  function ruleCard(){return new Promise(res=>{hideTalk();sayB.style.visibility='hidden';hintB.hidden=true;pic.innerHTML='';txt.textContent='わかった こと';area.innerHTML='';area.removeAttribute('data-look');fb.textContent='';
+    const go=h('button',{class:'btn go',type:'button'},'わかった ▶');go.onclick=()=>res();
+    area.append(h('div',{class:'jrule'},h('ul',null,J.rule.map(r=>h('li',{html:r}))),go));setTimeout(()=>go.focus({preventScroll:true}),80);});}
+  /* ④ つかう：ことばを えらんで 3つの 文を つくる → 1文ずつ こえに だす */
+  const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  if(canRec)asrLoad();
+  function pickOpt(u){return new Promise(res=>{hideTalk();area.innerHTML='';area.removeAttribute('data-look');fb.textContent='';hintB.hidden=true;
+    cur={say:null};sayB.style.visibility='hidden';const g=h('div',{class:'spopts jopts'});
+    for(const [t,w] of shuffle(u.opts).slice(0,u.opts.length>6?6:u.opts.length)){const b=h('button',{class:'qcard en',type:'button'},w&&W[w]&&W[w].img?h('img',{src:W[w].img,alt:''}):null,h('div',{class:w?'cap':'jbig'},t,!w&&NUMW.includes(t)?h('small',null,`（${NUMW.indexOf(t)}）`):null));b.onclick=()=>{sTap();res(t);};g.append(b);}
+    area.append(h('div',{class:'sphelp'},'🙋 じぶんの ことを えらんでね'),g);setTimeout(()=>{if(document.body.classList.contains('kb')){const f=g.querySelector('button');if(f)f.focus({preventScroll:true});}},60);});}
+  function speakLine(t){return new Promise(res=>{area.innerHTML='';area.removeAttribute('data-look');hideTalk();let best=null,tries=0,myUrl=null;
+    const sent=h('div',{class:'spsent en'},t),model=h('button',{class:'btn sub2',type:'button'},'🔊 おてほん'),mine=h('button',{class:'btn sub2',type:'button',hidden:true},'🔁 じぶんの こえ');
+    const mic=h('button',{class:'btn spmic',type:'button',disabled:!canRec},'🎤 いってみる'),meter=h('div',{class:'spmeter',hidden:true},h('i')),f2=h('div',{class:'spfb'}),nextB=h('button',{class:'btn go',type:'button',hidden:true},'つぎへ ▶');
+    area.append(h('div',{class:'spcard jsp'},h('div',{class:'spright'},sent,h('div',{class:'row'},model,mine),h('div',{class:'row'},mic,meter),f2,h('div',{class:'row'},nextB))));
+    const playModel=()=>say(kSay(t),{btn:model});model.onclick=playModel;
+    mine.onclick=()=>{if(!myUrl)return;stopSay();const a=new Audio(myUrl);a.play().catch(()=>{});};
+    const done=()=>{nextB.hidden=false;setTimeout(()=>nextB.focus({preventScroll:true}),60);};
+    if(!canRec){f2.textContent='おてほんの あとに、こえに だして いって みよう';done();}
+    nextB.onclick=()=>res(best||{level:canRec?'skip':'norec'});
+    mic.onclick=async()=>{if(mic.classList.contains('rec')){spRecord.stop&&spRecord.stop();return;}
+      stopSay();mic.classList.add('rec');mic.textContent='■ おわり';meter.hidden=false;f2.className='spfb';f2.textContent='🎤 どうぞ！';const bar=meter.firstChild;
+      let rec;try{rec=await spRecord(lv=>{bar.style.width=Math.round(lv*100)+'%';});}catch(e){mic.classList.remove('rec');mic.textContent='🎤 いってみる';meter.hidden=true;f2.className='spfb ng';f2.textContent='マイクが つかえないよ。おてほんの あとに こえに だして いって みよう';done();return;}
+      mic.classList.remove('rec');mic.textContent='🎤 もういちど';meter.hidden=true;if(!alive())return;tries++;
+      if(!rec.spoke&&rec.peak<0.004){f2.className='spfb ng';f2.textContent='こえが きこえなかったよ。もういちど';if(tries>=2)done();return;}
+      if(myUrl)URL.revokeObjectURL(myUrl);myUrl=URL.createObjectURL(rec.blob);R.urls.push(myUrl);mine.hidden=false;
+      if(ASR.st==='loading'){f2.textContent='🤖 きく AIを じゅんび ちゅう…';await ASR.promise;}
+      if(ASR.st!=='ready'){f2.className='spfb';f2.textContent='🔁 じぶんの こえと 🔊 おてほんを くらべてみよう';if(!best)best={level:'self'};done();return;}
+      f2.textContent='👂 きいてるよ…';let heard='';try{heard=await spHear(rec.blob);}catch(e){}if(!alive())return;
+      if(!/[a-z0-9]/i.test(heard)){f2.className='spfb ng';f2.textContent='よく きこえなかったよ。もういちど';if(tries>=2)done();return;}
+      const j=spJudge(t,heard);const rank={ok:3,close:2,again:1};if(!best||rank[j.level]>(rank[best.level]||0))best=j;
+      f2.innerHTML='';f2.className='spfb '+j.level;f2.append(h('b',null,j.level==='ok'?'⭕ つたわったよ！':j.level==='close'?'🔺 おしい！ いろの ついた ことばを もういちど':'🔁 おてほんを きいて、もういちど'),
+        h('div',{class:'spws en'},j.res.map(x=>h('span',{class:'w '+x.st},x.w))),heard?h('div',{class:'heard en'},'きこえた ことば：'+heard):null);
+      if(j.level==='ok'){sOk();done();}else{if(tries>=1)done();setTimeout(()=>{if(alive())playModel();},700);}};
+    setTimeout(playModel,250);});}
+  (async()=>{let di=0;const made=[];
+    for(const it of items){if(!alive())return;stg.textContent=STG[it.st]||'';
+      if(it.st==='rule'){await ruleCard();continue;}
+      if(it.st!==4)dots(di,R.res);
+      let status;
+      if(it.st===1){const [t,a,b,w]=it.n;txt.textContent='きこえた ことばは どっち？';setPic(null,w);
+        status=await choice({tag:'eigo.j.'+J.k,key:`jn:${J.k}:${t}`,choices:shuffle([{id:'a',kind:'text',t:a},{id:'b',kind:'text',t:b}]),ans:'a'},{say:kSay(t),auto:true,full:t});}
+      else if(it.st===2){const c=it.c;
+        if(c.pair){txt.textContent='ただしい 文は どっち？';setPic(null,c.pic);
+          status=await choice({tag:'eigo.j.'+J.k,key:`jp:${J.k}:${c.pair[0]}`,choices:shuffle([{id:'a',kind:'text',t:c.pair[0]},{id:'b',kind:'text',t:c.pair[1]}]),ans:'a'},{h:c.h,full:c.pair[0],look:'sent'});}
+        else{const full=c.q.replace('( )',c.a);txt.textContent='（　）に 入る ことばを えらぼう';setPic(tbSent(c.q),c.pic);
+          status=await choice({tag:'eigo.j.'+J.k,key:`jc:${J.k}:${c.q}`,choices:shuffle([c.a,...c.o].map((t,i)=>({id:i?'x'+i:'a',kind:'text',t}))),ans:'a'},{h:c.h,full});}}
+      else if(it.st==='o'){const [t,w]=it.o;txt.textContent='きいた 文を つくろう。ことばを じゅんばんに タッチ！';setPic(null,w);cur={say:kSay(t)};sayB.style.visibility='';
+        setTimeout(()=>{if(alive())say(kSay(t),{btn:sayB});},300);status=await tiles(t.split(' '),[],{say:kSay(t),full:t});}
+      else if(it.st===3){const [q,a,x,w]=it.w,full=q.replace('＿',a);txt.textContent='きいた ことばを、もじを ならべて かこう';setPic(tbSent(q),w);cur={say:kSay(full)};sayB.style.visibility='';
+        setTimeout(()=>{if(alive())say(kSay(full),{btn:sayB});},300);status=await tiles([...a],[x],{letters:true,say:kSay(full),full});}
+      else{/* ④ */txt.textContent='じぶんの ことを 3つの 文で いおう';setPic(null,null);
+        for(const u of J.use){if(!alive())return;stg.textContent=STG[4];pic.innerHTML='';pic.append(h('div',{class:'card elw'},tbSent(`${u.pre} ＿ ${u.post}`.replace(' .','.'))));
+          const t=await pickOpt(u);if(!alive())return;made.push(`${u.pre} ${t}${u.post==='.'?'.':' '+u.post}`);}
+        const lv=[];for(const t of made){if(!alive())return;pic.innerHTML='';txt.textContent='こえに だして いって みよう';lv.push((await speakLine(t)).level);}
+        R.made=made;R.spoke=lv;R.res.push({status:lv.some(l=>l==='ok')?'self':'hint',use:true});dots(di+1,R.res);break;}
+      if(!alive())return;R.res.push({status});di++;dots(di,R.res);}
+    if(alive())finish();})();
+  async function finish(){stopSay();hideTalk();R.urls.forEach(x=>URL.revokeObjectURL(x));R.urls=[];
+    const base=R.res.filter(r=>!r.use),n=base.length,selfN=base.filter(r=>r.status==='self').length,need=up?16:9;
+    const clear=selfN>=Math.min(need,n)&&!!R.made;S.tobira=S.tobira||{};const st=S.tobira[J.k]||(S.tobira[J.k]={});const first=clear&&!st.clear;if(clear)st.clear=dayKey();st.best=Math.max(st.best||0,selfN);saveSoon();
+    const lines=[first?`🚪 「${J.name}」 クリア！`:clear?'🚪 クリア！ ばっちり だね':`ヒントなしで ⭕が ${need}こ できたら クリア だよ`];
+    const cnt={self:0,hint:0,miss:0};base.forEach(r=>cnt[r.status]++);
+    await report(R,[{id,correct:cnt.self,total:n,self:cnt.self,hint:cnt.hint,reveal:cnt.miss,review:0}],n,lines);
+    const extra=R.made?h('div',{class:'wsres jmade'},h('div',{class:'wsrt'},'📝 きょうの 1文（じゅぎょうの じこしょうかいで つかおう）'),h('div',{class:'jml'},R.made.map(t=>{const b=h('button',{class:'jm en',type:'button',onclick:()=>say(kSay(t),{btn:b})},'🔊 '+t);return b;}))):null;
+    lines.unshift(`⭕ ${cnt.self}　🔺 ${cnt.hint}　・ ${cnt.miss}`);showResult({title:`${n}もんの うち ${selfN}もん できたね！`,marks:null,lines,again:()=>tobiraSession(J),area:'oka',extra});}}
 
 /* ---------- スタジアム：ABC 1ぷん チャレンジ（☆の 条件には 入れない） ---------- */
 function stadiumSession(){openPlay('🏟 ABC 1ぷん チャレンジ',0,'stadium');const R=SESS={t0:performance.now(),res:[],hw:null,alive:true};R.onQuit=()=>{R.alive=false;clearInterval(R.tm);};
@@ -1913,7 +2097,8 @@ addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
 async function refreshWallet(){if(!Island.connected)return;try{const w=await Island.wallet();$('#wCoin').textContent=w.coin||0;$('#wMat').textContent=(w.materials&&w.materials.eigo)||0;$('#wallet').classList.add('on');}catch(e){}}
 const ARRIVE=QS.get('arrive')==='balloon',START=QS.get('start')||'',HW=START==='note'?{n:+QS.get('n')||5,hw:QS.get('hw')||null}:null;
 /** 単元・コースの 宿題（共通仕様 13-4）：?start=<単元ID か コースID>&hw=<宿題ID>。わからない ID は ふつうに 島に つく */
-function startCourse(id,hw){const [base,course]=id.split('#');const m=base.match(/^eigo\.g(\d)\.(T|P|R)\.(\w+)$/);if(!m)return false;
+function startCourse(id,hw){const [base,course]=id.split('#');const m=base.match(/^eigo\.g(\d)\.(T|P|R|J)\.(\w+)$/);if(!m)return false;
+  if(m[2]==='J')return tobiraRun(m[3],hw);
   if(m[2]==='R'){if(!OKA.some(o=>o.k===m[3])||GRADE<5)return false;okaRun(m[3],hw);return true;}
   if(m[2]==='T'){const u=units(+m[1]).find(x=>x.id===base);if(!u)return false;const c=course||'words';if(!u.courses.includes(c)&&c!=='words')return false;
     if(+m[1]>=3&&+m[1]<ugOf(GRADE))VIEW_UG=+m[1];
@@ -1924,7 +2109,7 @@ function start(){if(started)return;started=true;updGradePill();$('#sTitle').clas
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
-if(QS.has('debug'))window.__eigo={sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
+if(QS.has('debug'))window.__eigo={tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
@@ -1933,7 +2118,7 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
   await loadImgList();
   if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.7.1',location.href).href);}catch(e){KIT=null;}
     try{const m=await import(new URL('../common/review.js?v=0.1.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
-  if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));
+  if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));await loadClassFlags();
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
     const nm=Island.book&&Island.book.name;$('#tBook').textContent=`📖 ${nm||''}（${GRADE}ねんせい）　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
