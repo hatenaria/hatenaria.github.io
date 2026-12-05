@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.55.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.55.0">
-<link rel="manifest" href="manifest.json?v=0.55.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.56.0">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.56.0">
+<link rel="manifest" href="manifest.json?v=0.56.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -160,6 +160,12 @@
   .chip.short{background:#fde2dc;color:#b23a2b}
   .bnote{font-size:16px;color:#8a5a10;margin-top:2px}
   .bnote.tr{color:#2f7a4a}
+  .photo-big{display:block;margin:6px auto;max-width:min(480px,80vw);max-height:56vh;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;max-height:60vh;overflow:auto;padding:4px}
+  .album-item{padding:0;border:none;background:none;cursor:pointer;border-radius:8px}.album-item img{width:100%;display:block;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.16)}
+  .album-item:focus-visible{outline:4px solid #3b82f6}
+  body.in-room #v-photo{display:none}
+  .flash{position:fixed;inset:0;background:#fff;z-index:9999;pointer-events:none;animation:flash .6s ease-out forwards}@keyframes flash{from{opacity:.95}to{opacity:0}}
   .modal.tut{text-align:center}.tutstep{font-size:15px;color:#8a6a40;font-weight:700}
   .tutimg{display:block;margin:6px auto;max-width:min(260px,60vw);max-height:30vh;object-fit:contain}
   .tutmats{display:flex;justify-content:center;align-items:center;gap:10px;font-size:40px;margin:10px 0}.tutmats .micon{width:48px;height:48px}
@@ -463,9 +469,11 @@
   @keyframes gpng{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
   .gp-count{font-size:120px;font-weight:bold;color:#c0661c;margin:40px 0}
   /* ともだちの しま（v0.21.0） */
-  .visitbar{display:none;position:fixed;top:12px;right:12px;gap:10px;align-items:center}
+  .visitbar{display:none;position:fixed;top:12px;right:12px;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
   body.visiting .visitbar{display:flex}body.visiting .tr{display:none}
-  .visitbar #visitname{background:#fff;border-radius:16px;padding:10px 16px;font-weight:bold;font-size:20px;box-shadow:0 3px 0 #e2d6bf}
+  .visitbar #visitname{background:#fff;border-radius:16px;padding:8px 16px;font-weight:bold;font-size:20px;box-shadow:0 3px 0 #e2d6bf;white-space:nowrap;display:flex;flex-direction:column;line-height:1.25}
+  .visitbar #visitname small{font-size:13px;font-weight:700;color:#7a6a50}
+  .visitbar .btn{white-space:nowrap}
   .visitbar .btn{display:inline-flex;align-items:center;justify-content:center}
   .friends{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:44vh;overflow:auto;padding:4px}
   .friends .btn{min-height:56px;font-size:18px}.friends .btn.seen{background:#e9f4ff;box-shadow:0 4px 0 #b9d4ee}
@@ -491,7 +499,7 @@
   <button class="btn" id="btn-help" aria-label="こまった ときは">？</button>
   <button class="btn" id="btn-settings" aria-label="せってい">⚙</button>
 </div>
-<div class="visitbar" id="visitbar"><span id="visitname"></span><button class="btn" id="v-stamp">🌟 すてき！</button><button class="btn sky" id="v-home">🏠 じぶんの しまへ かえる</button></div>
+<div class="visitbar" id="visitbar"><span id="visitname"></span><button class="btn" id="v-photo">📷 しゃしん</button><button class="btn" id="v-stamp">🌟 すてき！</button><button class="btn sky" id="v-home">🏠 かえる</button></div>
 <button class="btn" id="check">しらべる</button>
 <div class="pad" aria-label="いどう">
   <button data-dir="up" aria-label="うえ">▲</button>
@@ -501,6 +509,6 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.55.0"></script>
+<script type="module" src="home/main.js?v=0.56.0"></script>
 </body>
 </html>
