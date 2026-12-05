@@ -315,7 +315,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* よみかきの おか */
 .qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:calc(62vw / var(--pz,1))}
 .card.elw{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;aspect-ratio:auto;width:auto;max-width:100%}
-/* メニューと 料理の 絵を 横に ならべる（v0.9.8 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
+/* メニューと 料理の 絵を 横に ならべる（v0.9.9 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
 .qpic .card.elw{flex-direction:row;height:auto;max-height:none;width:auto;max-width:100%}
 .card.elw .side{width:min(calc(18vh / var(--pz,1)),140px)}.card.elw .side img{width:100%}
 .menu{min-width:260px;font-size:20px;background:#fffaf0;border:3px solid #e3d6bb;border-radius:14px;padding:8px 14px}
@@ -377,7 +377,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* 中学への とびら */
 .tbsec{margin-top:18px;border-top:3px dashed #e2c9d3;padding-top:14px}
 .tbhead{display:flex;flex-direction:column;gap:4px;margin:0 6px 10px}.tbhead b{font-size:24px;color:#b3527a}.tbhead span{font-size:17px;color:var(--ink2)}
-.jwrap{position:relative}.jstg:empty{display:none}.tbsoon{font-size:16px;color:var(--ink2);margin:10px 8px 0;line-height:1.6}
+.jwrap{position:relative}.jwrap .qhead{flex-wrap:wrap;justify-content:center}.jwrap .qhead>.qtext{min-width:min(300px,100%)}.jstg:empty{display:none}.tbsoon{font-size:16px;color:var(--ink2);margin:10px 8px 0;line-height:1.6}
 .jstg{align-self:flex-start;background:#c9668a;color:#fff;border-radius:999px;padding:4px 16px;font-size:18px;font-weight:700}
 .jsent{font-size:min(calc(5.2vh / var(--pz,1)),40px);color:var(--ink);white-space:nowrap}
 .jblank{display:inline-block;min-width:3.2em;border-bottom:4px solid #c9668a;margin:0 .15em;height:1em;vertical-align:-.1em}
@@ -388,7 +388,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .four.jletters{justify-content:center;column-gap:4px}
 .four .jslot{width:44px;height:84px;border-bottom:3px dashed #c9b88f;display:block}
 .tile.ltr{font-family:var(--en);min-width:64px;font-size:32px}
-.jopts .qcard{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}.jopts .qcard .cap{font-size:22px}.jopts .qcard .jbig{font-size:34px;padding:10px 6px}.jopts .qcard .jbig small{font-size:20px;color:var(--ink2);margin-left:4px}
+.jopts .qcard{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--line)}.jopts .qcard .cap{font-size:22px}.jopts .qcard.tx{min-width:0}.jopts .qcard .jbig{font-size:34px;padding:10px 6px}.jopts .qcard .jbig small{font-size:20px;color:var(--ink2);margin-left:4px}
 .jsp{justify-content:center}
 .jml{display:flex;flex-direction:column;gap:8px;align-items:center}
 @media (max-aspect-ratio:1/1){#play .jwrap .qhead{flex-wrap:wrap;justify-content:center}.jsent{white-space:normal;font-size:26px}.jblank{min-width:2.2em}.jopts .qcard .jbig{font-size:26px}.jrule ul{font-size:18px}}
@@ -474,7 +474,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.8</div>
+  <div id="ver">えいごの しま v0.9.9</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -589,7 +589,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.8',APP_ID='eigo-island';
+const APP_VERSION='0.9.9',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -966,7 +966,7 @@ function learnMapData(){const path=[],cells=[],P={};
     const sv=GRADE;GRADE=g;const ph=phonicsUnits();GRADE=sv;ph.forEach(u=>add(g,u.id,u.name,'hamabe'));
     if(g>=5)OKA.forEach(o=>add(g,okaId(o.k),o.name,'oka'));}
   /* 中学への とびら：中学校の 列（grade 7）・みちのりの いちばん うしろ（ホームの 返事 2026-12-04） */
-  if(tobiraOpen())TOBIRA.forEach(J=>add(7,tobiraId(J.k),J.name,'tobira'));
+  if(tobiraOpen())TOBIRA.filter(J=>!J.spell||GRADE>=5).forEach(J=>add(7,tobiraId(J.k),J.name,'tobira'));
   const ids=(g,f)=>path.filter(x=>x.grade===g&&f(x)).map(x=>x.id);
   for(let g=1;g<=6;g++){
     if(g<=2){cells.push({strand:'nare',grade:g,units:ids(g,x=>x.area!=='hamabe')});}
@@ -1834,17 +1834,189 @@ const TOBIRA=[
   write:[['I ＿ soccer.','play','s','soccer'],['I ＿ cats.','like','s','cat'],['I ＿ a dog.','have','s','dog'],['I ＿ like tomatoes.',"don't",'e','tomato']],
   use:[{pre:'I am',post:'years old.',opts:[['eight'],['nine'],['ten'],['eleven'],['twelve']]},
        {pre:'I play',post:'.',opts:[['soccer','soccer'],['baseball','baseball'],['basketball','basketball'],['tennis','tennis'],['volleyball','volleyball'],['table tennis','table_tennis'],['dodgeball','dodgeball'],['the piano','play_piano']]},
-       {pre:"I don't like",post:'.',opts:[['tomatoes','tomato'],['onions','onion'],['green peppers','green_pepper'],['mushrooms','mushroom'],['carrots','carrot'],['snakes','snake'],['bugs','bug']]}]}];
+       {pre:"I don't like",post:'.',opts:[['tomatoes','tomato'],['onions','onion'],['green peppers','green_pepper'],['mushrooms','mushroom'],['carrots','carrot'],['snakes','snake'],['bugs','bug']]}],made:'じゅぎょうの じこしょうかいで つかおう'},
+ {k:'friend',icon:'👫',name:'ともだちを しょうかいしよう',ds:'He plays … / She likes … で、ともだちや かぞくを しょうかいしよう',
+  notice:[['She plays the piano.','plays','play','ga_play_piano'],['He likes baseball.','likes','like','hb_baseball'],['She is my sister.','is','am','sister'],['He has a guitar.','has','have','playing_guitar'],['I play tennis.','play','plays','tennis'],['He is my brother.','is','are','brother']],
+  rule:['<b class="en">he</b>（かれ）・<b class="en">she</b>（かのじょ）・ともだちの なまえ の あとは、play → <b class="en">plays</b>、like → <b class="en">likes</b> の ように s が つく',
+        '<b class="en">have</b> は <b class="en">has</b> に かわる。watch → <b class="en">watches</b>、go → <b class="en">goes</b>（es が つく）',
+        '「〜です」は、I の ときは <b class="en">am</b>、he・she の ときは <b class="en">is</b>'],
+  choose:[
+   {q:'Ken ( ) baseball.',a:'plays',o:['play','is','are'],pic:'hb_baseball',h:'Ken は 1人の 男の子。play に s が つくよ'},
+   {q:'She ( ) the piano.',a:'plays',o:['play','is','am'],pic:'ga_play_piano',h:'she の あとは plays'},
+   {q:'He ( ) a guitar.',a:'has',o:['have','is','am'],pic:'playing_guitar',h:'he の あとは、have が has に かわるよ'},
+   {q:'She ( ) my sister.',a:'is',o:['am','are','plays'],pic:'sister',h:'she の あとで「〜です」は？'},
+   {q:'He ( ) kind.',a:'is',o:['am','are','likes'],pic:'father',h:'he の あとで「〜です」は？'},
+   {q:'Mika ( ) cats.',a:'likes',o:['like','is','are'],pic:'cat',h:'Mika は 1人。like に s が つくよ'},
+   {q:'He ( ) TV after dinner.',a:'watches',o:['watch','is','are'],h:'watch に s を つける ときは es'},
+   {q:'She ( ) to school by bus.',a:'goes',o:['go','is','are'],pic:'bus',h:'go に s を つける ときは es'},
+   {q:'I ( ) soccer.',a:'play',o:['plays','am','is'],pic:'soccer',h:'I の ときは s を つけないよ'},
+   {q:'My father ( ) tall.',a:'is',o:['am','are','has'],pic:'father',h:'my father は he と おなじ。「〜です」は？'},
+   {pair:['She plays tennis.','She play tennis.'],pic:'tennis',h:'she の あとは plays'},
+   {pair:['He has a dog.','He have a dog.'],pic:'dog',h:'he の あとは has'},
+   {pair:['He is my brother.','He am my brother.'],pic:'brother',h:'he の あとの「〜です」は is'},
+   {pair:['She likes music.','She is like music.'],pic:'ga_sing',h:'is と like は いっしょに つかわないよ'}],
+  order:[['She plays the piano.','ga_play_piano'],['He likes baseball.','hb_baseball'],['He is my brother.','brother'],['She has a cat.','cat'],['She is kind.','sister'],['He takes pictures.','taking_pictures']],
+  write:[['She ＿ tennis.','plays','e','tennis'],['He ＿ TV.','watches','s',null],['He ＿ a dog.','has','v','dog'],['She ＿ to school.','goes','s','bus']],
+  use:[{pre:'This is my',post:'.',opts:[['brother','brother',{P:'He'}],['sister','sister',{P:'She'}],['father','father',{P:'He'}],['mother','mother',{P:'She'}],['teacher','teacher',{P:'She'}]]},
+       {pre:'{P} is',post:'.',opts:[['kind','kind'],['funny','funny'],['smart','smart'],['strong','strong'],['friendly','friendly'],['active','active']]},
+       {pre:'{P}',post:'.',opts:[['plays soccer','soccer'],['plays the piano','play_piano'],['likes cats','cat'],['likes ramen','ramen'],['has a dog','dog'],['watches TV','watch_tv']]}],
+  made:'ともだちしょうかいで つかおう',useText:'しょうかいする 人を えらんで、3つの 文で いおう'},
+ {k:'ask',icon:'❓',name:'じぶんで しつもんを つくろう',ds:'What・Where・When・Who・Do you …? で、きく ことを じぶんで きめよう',
+  notice:[['What sport do you like?','What','Where','soccer'],['Where do you live?','Where','What','house'],['When is your birthday?','When','Where','cake'],['Who is that boy?','Who','How','brother'],['Do you like cats?','Do','Are','cat'],['How many dogs do you have?','How many','What','dog']],
+  rule:['<b class="en">What</b> は「なに」、<b class="en">Where</b> は「どこ」、<b class="en">When</b> は「いつ」、<b class="en">Who</b> は「だれ」',
+        '<b class="en">How many</b> は「いくつ」、<b class="en">How old</b> は「なんさい」',
+        '「〜が すき？」「〜を する？」は <b class="en">Do you</b> 〜? で きく（Are you like 〜? とは いわない）'],
+  choose:[
+   {q:'( ) is your birthday? — It is May 5th.',a:'When',o:['Where','What','Who'],pic:'cake',h:'こたえは「5月5日」。いつ？'},
+   {q:'( ) do you live? — I live in Tokyo.',a:'Where',o:['What','When','Who'],pic:'house',h:'こたえは「東京に」。どこ？'},
+   {q:'( ) is that girl? — She is my sister.',a:'Who',o:['What','Where','When'],pic:'sister',h:'こたえは「わたしの しまい」。だれ？'},
+   {q:'( ) sport do you like? — I like soccer.',a:'What',o:['Where','When','Who'],pic:'soccer',h:'こたえは「サッカー」。なに？'},
+   {q:'( ) you like cats? — Yes, I do.',a:'Do',o:['Are','Is','Can'],pic:'cat',h:'「すき？」と きく ときは Do you 〜?'},
+   {q:"( ) you play the piano? — No, I don't.",a:'Do',o:['Are','Is','Am'],pic:'play_piano',h:"こたえが I don't だから、Do you 〜?"},
+   {q:'How ( ) dogs do you have? — I have two.',a:'many',o:['old','much','is'],pic:'dog',h:'かずを きく ときは How many'},
+   {q:'( ) are you? — I am eleven.',a:'How old',o:['How many','What','Who'],h:'としを きく ときは How old'},
+   {q:'( ) time do you get up? — At six.',a:'What',o:['When','Where','Who'],h:'「なんじ」は What time'},
+   {q:'( ) is the library? — It is by the station.',a:'Where',o:['What','When','Who'],pic:'library',h:'こたえは「えきの そば」。どこ？'},
+   {pair:['Do you like cats?','Are you like cats?'],pic:'cat',h:'「すき？」は Do you like 〜?'},
+   {pair:['Where do you live?','Where you live?'],pic:'house',h:'where の あとに do が いるよ'},
+   {pair:['What sport do you like?','What do you like sport?'],pic:'soccer',h:'What sport を さいしょに まとめて いうよ'},
+   {pair:['When is your birthday?','When your birthday is?'],pic:'cake',h:'when の すぐ あとに is'}],
+  order:[['What sport do you like?','soccer'],['Where do you live?','house'],['When is your birthday?','cake'],['Do you like dogs?','dog'],['Who is that boy?','brother'],['How many cats do you have?','cat']],
+  write:[['＿ do you live?','Where','a','house'],['＿ is your birthday?','When','r','cake'],['＿ is that girl?','Who','e','sister'],['＿ sport do you like?','What','e','soccer']],
+  use:[{pre:'What',post:'do you like?',opts:[['sport'],['food'],['color'],['animal'],['subject']]},
+       {pre:'Do you like',post:'?',opts:[['soccer','soccer'],['pizza','pizza'],['sushi','sushi'],['cats','cat'],['dogs','dog'],['music','sing']]},
+       {pre:'',post:'',opts:[['When is your birthday?'],['Where do you live?'],['Who is your hero?'],['How many pets do you have?']]}],
+  made:'インタビューで つかおう',useText:'インタビューで きく 文を 3つ つくろう'},
+ {k:'past',icon:'🎆',name:'おもいでを はなそう',ds:'played・went・ate・saw で、なつやすみや おもいでを はなそう',
+  notice:[['I played tennis.','played','play','tennis'],['I went to the sea.','went','go','went_sea'],['I ate watermelon.','ate','eat','ate_watermelon'],['I saw fireworks.','saw','see','saw_fireworks'],['It was fun.','was','is','happy'],['I watched TV.','watched','watch','watch_tv']],
+  rule:['きのう・きょねんの なつ など、<b>すぎた こと</b>は 形が かわる',
+        'play → <b class="en">played</b>、watch → <b class="en">watched</b> の ように ed が つく',
+        'go → <b class="en">went</b>、eat → <b class="en">ate</b>、see → <b class="en">saw</b> は 形が がらりと かわる',
+        '「たのしかった」は It <b class="en">was</b> fun.'],
+  choose:[
+   {q:'I ( ) to the beach last summer.',a:'went',o:['go','goes','going'],pic:'went_sea',h:'last summer（きょねんの なつ）だから、go は went'},
+   {q:'I ( ) watermelon yesterday.',a:'ate',o:['eat','eats','eating'],pic:'ate_watermelon',h:'yesterday だから、eat は ate'},
+   {q:'I ( ) soccer yesterday.',a:'played',o:['play','plays','playing'],pic:'soccer',h:'yesterday だから、play に ed'},
+   {q:'I went to the zoo. It ( ) fun.',a:'was',o:['is','were','did'],pic:'zoo',h:'すぎた ことの「〜でした」は was'},
+   {q:'I ( ) fireworks last night.',a:'saw',o:['see','sees','seeing'],pic:'saw_fireworks',h:'last night だから、see は saw'},
+   {q:'I ( ) TV last night.',a:'watched',o:['watch','watches','watching'],pic:'watch_tv',h:'last night だから、watch に ed'},
+   {q:'I ( ) my grandparents last week.',a:'visited',o:['visit','visits','visiting'],pic:'visited_grandparents',h:'last week だから、visit に ed'},
+   {q:'I ( ) camping last summer.',a:'went',o:['go','goes','going'],pic:'went_camping',h:'last summer だから、go は went'},
+   {q:'I ( ) shaved ice yesterday.',a:'ate',o:['eat','eats','eating'],pic:'ate_shaved_ice',h:'yesterday だから、eat は ate'},
+   {q:'I ( ) fishing last Sunday.',a:'enjoyed',o:['enjoy','enjoys','enjoying'],pic:'enjoyed_fishing',h:'last Sunday だから、enjoy に ed'},
+   {pair:['I went to the sea yesterday.','I go to the sea yesterday.'],pic:'went_sea',h:'yesterday だから went'},
+   {pair:['I ate pizza last night.','I eat pizza last night.'],pic:'pizza',h:'last night だから ate'},
+   {pair:['I played tennis yesterday.','I play tennis yesterday.'],pic:'tennis',h:'yesterday だから played'},
+   {pair:['It was fun.','It fun.'],pic:'happy',h:'「〜でした」には was が いるよ'}],
+  order:[['I went to the sea.','went_sea'],['I ate shaved ice.','ate_shaved_ice'],['I saw fireworks.','saw_fireworks'],['I played soccer yesterday.','soccer'],['It was fun.','happy'],['I visited my grandparents.','visited_grandparents']],
+  write:[['I ＿ tennis.','played','s','tennis'],['I ＿ TV.','watched','s','watch_tv'],['I ＿ to the sea.','went','o','went_sea'],['I ＿ fireworks.','saw','e','saw_fireworks']],
+  use:[{pre:'I went to',post:'.',opts:[['the sea','went_sea'],['the mountains','went_mountains'],['the zoo','zoo'],['the park','park'],['the aquarium','aquarium'],['the museum','museum']]},
+       {pre:'I',post:'.',opts:[['ate watermelon','ate_watermelon'],['ate shaved ice','ate_shaved_ice'],['saw fireworks','saw_fireworks'],['played soccer','soccer'],['enjoyed fishing','enjoyed_fishing'],['caught insects','caught_insects']]},
+       {pre:'It was',post:'.',opts:[['fun'],['great'],['exciting'],['beautiful']]}],
+  made:'おもいでの はっぴょうで つかおう',useText:'おもいでを 3つの 文で いおう'},
+ {k:'town',icon:'🏙',name:'まちや がっこうを しょうかいしよう',ds:'two parks・many trees・We have …・You can … で、まちを しょうかいしよう',
+  notice:[['I have two cats.','cats','cat','cat'],['We have two parks.','parks','park','park'],['I have three boxes.','boxes','box','box'],['We have many trees.','trees','tree','tree'],['We have a library.','library','libraries','library'],['I have two dogs.','dogs','dog','dog']],
+  rule:['2つ いじょうの ときは、ことばの おわりに <b class="en">s</b> が つく（cat → <b class="en">cats</b>）',
+        'box → <b class="en">boxes</b>、bus → <b class="en">buses</b>（es が つく）。library → <b class="en">libraries</b>（y が i に かわって es）',
+        '1つの ときは <b class="en">a</b>（あいうえおの 音の まえは <b class="en">an</b>）を つける（a park・an apple）'],
+  choose:[
+   {q:'I have three ( ).',a:'cats',o:['cat','a cat'],pic:'cat',h:'three（3）だから、おわりに s'},
+   {q:'We have two ( ).',a:'libraries',o:['library','a library'],pic:'library',h:'two（2）だから、library は libraries'},
+   {q:'We have ( ) trees in our park.',a:'many',o:['a','one'],pic:'tree',h:'trees は 2つ いじょう。「たくさんの」は？'},
+   {q:'I have two ( ).',a:'boxes',o:['box','a box'],pic:'box',h:'two だから、box は boxes'},
+   {q:'We have ( ) big zoo.',a:'a',o:['two','many'],pic:'zoo',h:'zoo は 1つ（s が ない）'},
+   {q:'I have ( ) apple.',a:'an',o:['a','two'],pic:'apple',h:'apple は「ア」の 音で はじまるよ'},
+   {q:'We have two ( ) in our town.',a:'parks',o:['park','a park'],pic:'park',h:'two だから、おわりに s'},
+   {q:'I see five ( ).',a:'buses',o:['bus','a bus'],pic:'bus',h:'five だから、bus は buses'},
+   {q:'You can ( ) many animals.',a:'see',o:['sees','seeing','saw'],pic:'zoo',h:'can の あとは、形を かえない'},
+   {q:'We ( ) a nice aquarium.',a:'have',o:['has','is','are'],pic:'aquarium',h:'we の あとは have'},
+   {pair:['I have two dogs.','I have two dog.'],pic:'dog',h:'two だから dogs'},
+   {pair:['We have a big park.','We have big park.'],pic:'park',h:'1つの ときは a を つける'},
+   {pair:['We have many trees.','We have many tree.'],pic:'tree',h:'many の あとは s が つく'},
+   {pair:['You can see the sea.','You can sees the sea.'],pic:'beach',h:'can の あとは、形を かえない'}],
+  order:[['We have a big park.','park'],['We have two libraries.','library'],['You can see many animals.','zoo'],['We have many trees.','tree'],['You can swim in the river.','river'],['I have three cats.','cat']],
+  write:[['We have two ＿.','parks','e','park'],['I have three ＿.','boxes','s','box'],['I see two ＿.','buses','s','bus'],['We have two ＿.','libraries','y','library']],
+  use:[{pre:'We have',post:'.',opts:[['a big park','park'],['a library','library'],['a zoo','zoo'],['an aquarium','aquarium'],['a museum','museum'],['many trees','tree']]},
+       {pre:'You can',post:'.',opts:[['see many animals','zoo'],['read books','library'],['play soccer','soccer'],['swim','swimming'],['see fish','aquarium'],['enjoy shopping','shopping_mall']]},
+       {pre:"It's",post:'.',opts:[['fun'],['great'],['beautiful'],['nice']]}],
+  made:'まちしょうかい・がっこうしょうかいで つかおう',useText:'まちの いい ところを 3つの 文で いおう'},
+ {k:'now',icon:'📷',name:'しゃしんを 見て つたえよう',ds:'He is cooking. の ように、いま して いる ことを つたえよう',
+  notice:[['She is dancing.','dancing','dances','ga_dance'],['He is cooking.','cooking','cooks','ga_cook'],['She is singing.','singing','sings','ga_sing'],['He is playing the guitar.','playing','plays','playing_guitar'],['She is reading a book.','is','does','reading_books'],['They are playing basketball.','are','is','basketball']],
+  rule:['「いま 〜して いる」は <b class="en">is</b> ＋ <b class="en">〜ing</b>（He is cooking.）',
+        'I の ときは <b class="en">am</b>、they（かれら）の ときは <b class="en">are</b>',
+        'run → <b class="en">running</b>、swim → <b class="en">swimming</b>（さいごの 字を かさねる）、dance → <b class="en">dancing</b>（e を とる）'],
+  choose:[
+   {q:'He ( ) cooking.',a:'is',o:['are','am','does'],pic:'ga_cook',h:'he の あとは is ＋ 〜ing'},
+   {q:'She is ( ).',a:'singing',o:['sing','sings','sang'],pic:'ga_sing',h:'is の あとは 〜ing'},
+   {q:'They ( ) playing basketball.',a:'are',o:['is','am','do'],pic:'basketball',h:'they の あとは are'},
+   {q:'She is ( ) the dishes.',a:'washing',o:['wash','washes','washed'],pic:'wash_dishes',h:'is の あとは 〜ing'},
+   {q:'He is ( ) the guitar.',a:'playing',o:['play','plays','played'],pic:'playing_guitar',h:'is の あとは 〜ing'},
+   {q:'She is ( ) a book.',a:'reading',o:['read','reads','to read'],pic:'reading_books',h:'is の あとは 〜ing'},
+   {q:'He is ( ) pictures.',a:'taking',o:['take','takes','took'],pic:'taking_pictures',h:'take は e を とって taking'},
+   {q:'I ( ) studying now.',a:'am',o:['is','are','do'],pic:'study',h:'I の あとは am'},
+   {q:'She is ( ).',a:'dancing',o:['dance','dances','danced'],pic:'ga_dance',h:'dance は e を とって dancing'},
+   {q:'She is ( ) the flowers.',a:'watering',o:['water','waters','watered'],pic:'water_flowers',h:'is の あとは 〜ing'},
+   {pair:['He is cooking.','He cooking.'],pic:'ga_cook',h:'〜ing の まえには is が いるよ'},
+   {pair:['She is singing.','She is sing.'],pic:'ga_sing',h:'is の あとは 〜ing'},
+   {pair:['They are playing basketball.','They is playing basketball.'],pic:'basketball',h:'they の あとは are'},
+   {pair:['She is skating.','She skating.'],pic:'ga_skate',h:'〜ing の まえには is が いるよ'}],
+  order:[['He is cooking.','ga_cook'],['She is singing.','ga_sing'],['They are playing basketball.','basketball'],['She is reading a book.','reading_books'],['He is playing the guitar.','playing_guitar'],['She is washing the dishes.','wash_dishes']],
+  write:[['She is ＿.','dancing','e','ga_dance'],['She is ＿.','running','e','ga_run_fast'],['I am ＿.','swimming','e','swimming'],['He is ＿.','cooking','s','ga_cook']],
+  use:[{pre:'Look! This is my',post:'.',opts:[['brother','brother',{P:'He',be:'is'}],['sister','sister',{P:'She',be:'is'}],['father','father',{P:'He',be:'is'}],['mother','mother',{P:'She',be:'is'}]]},
+       {pre:'{P} {be}',post:'.',opts:[['cooking','ga_cook'],['singing','ga_sing'],['dancing','ga_dance'],['reading a book','reading_books'],['playing the guitar','playing_guitar'],['taking pictures','taking_pictures'],['washing the dishes','wash_dishes']]}],
+  made:'ショー・アンド・テルで つかおう',useText:'しゃしんの 人を えらんで、いま して いる ことを いおう'},
+ {k:'spell',icon:'✍️',name:'つづりの とっくん',ds:'えと おとを きいて、もじを ならべて ことばを かこう（5・6ねん）',spell:true}
+];
 const TB_NAMES={me:'じぶんの ことを ひろげよう',friend:'ともだちを しょうかいしよう',ask:'じぶんで しつもんを つくろう',past:'おもいでを はなそう',town:'まちや がっこうを しょうかいしよう',now:'しゃしんを 見て つたえよう',spell:'つづりの とっくん'};
 function tobiraSection(){if(!tobiraOpen())return null;const box=h('div',{class:'tbsec'},
     h('div',{class:'tbhead'},h('b',null,'🚪 中学への とびら'),h('span',null,'はってん：中学校で ならう えいごを ちょっとだけ。じゅぎょうで つかえる 1文を ふやそう')));
   const l=h('div',{class:'ulist'});box.append(l);
-  for(const J of TOBIRA){const st=(S.tobira||{})[J.k];
-    l.append(ucard({iconText:J.icon,name:J.name,ds:J.ds,star:st&&st.clear?1:0,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();tobiraSession(J);}},'はじめる')]}));}
+  for(const J of TOBIRA){if(J.spell&&GRADE<5)continue;const st=(S.tobira||{})[J.k];
+    l.append(ucard({iconText:J.icon,name:J.name,ds:J.ds,star:st&&st.clear?1:0,acts:[h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();J.spell?spellSession(J):tobiraSession(J);}},'はじめる')]}));}
   const soon=Object.keys(TB_NAMES).filter(k=>!TOBIRA.some(J=>J.k===k)&&(k!=='spell'||GRADE>=5));
   if(soon.length)box.append(h('div',{class:'tbsoon'},'これから ふえるよ：'+soon.map(k=>TB_NAMES[k]).join('・')));
   return box;}
-function tobiraRun(k,hw){const J=TOBIRA.find(x=>x.k===k);if(!J||!tobiraOpen())return false;tobiraSession(J,hw);return true;}
+function tobiraRun(k,hw){const J=TOBIRA.find(x=>x.k===k);if(!J||!tobiraOpen()||(J.spell&&GRADE<5))return false;J.spell?spellSession(J,hw):tobiraSession(J,hw);return true;}
+/* ---- J7 つづりの とっくん（5・6年）：えと おとから、もじを ならべて ことばを かく。まちがえた ことばは つぎの 回に 先に 出す ---- */
+const SP_NEAR={b:'d',d:'b',p:'q',q:'p',m:'n',n:'m',i:'e',e:'i',a:'u',u:'a',r:'l',l:'r',v:'b',f:'v',s:'c',c:'s',o:'a',h:'n',t:'f',g:'j',j:'g',k:'c',w:'v',y:'i',x:'s',z:'s'};
+function spellPool(){const ug=ugOf(GRADE),L=[];for(let g=ug;g>=3;g--)for(const u of units(g))for(const id of u.words){const w=W[id];if(!w||!w.img||w.label||w.tint||/^(ltr_|ga_|cty_|hb_|wk_|tm_|rt_)/.test(id))continue;
+    const e=w.en.replace(/\.$/,'');if(/^[a-z]{3,8}$/.test(e)&&!L.includes(id))L.push(id);}return L;}
+function spellSession(J,hw){const pool=spellPool(),st=(S.tobira=S.tobira||{}).spell||(S.tobira.spell={}),miss=(st.miss||[]).filter(x=>pool.includes(x));
+  const pickW=[...new Set([...shuffle(miss).slice(0,3),...shuffle(pool)])].slice(0,6);
+  const id=tobiraId('spell');openPlay(`✍️ ${J.name}`,pickW.length,'oka');const R=SESS={t0:performance.now(),res:[],hw:hw||null,alive:true};const alive=()=>R.alive&&SESS===R;R.onQuit=()=>{R.alive=false;};
+  const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),pic=h('div',{class:'qpic'}),line=h('div',{class:'four en jletters'}),bank=h('div',{class:'tbank en'}),fb=h('div',{class:'fb'}),
+    hintB=h('button',{class:'xbtn',type:'button'},'💡 ヒント'),clrB=h('button',{class:'xbtn',type:'button'},'↩ もどす'),nextB=h('button',{class:'btn go',type:'button',hidden:true},'つぎへ ▶');
+  $('#pBody').append(h('div',{class:'owrap'},h('div',{class:'qhead'},sayB,pic,h('div',{class:'qtext'},'きいた ことばを、もじを ならべて かこう',hintB)),line,bank,h('div',{class:'row'},clrB,fb,nextB)));
+  const wrong=new Set();
+  (async()=>{for(let i=0;i<pickW.length;i++){if(!alive())return;dots(i,R.res);const w=pickW[i];const stt=await one(w);if(!alive())return;R.res.push({status:stt,w});if(stt!=='self')wrong.add(w);dots(i+1,R.res);}finish();})();
+  function one(w){return new Promise(res=>{const word=W[w].en.replace(/\.$/,''),toks=[...word];pic.innerHTML='';pic.append(cardEl({kind:'img',w}));fb.textContent='';fb.className='fb';nextB.hidden=true;hintB.disabled=false;R.cur={toks};
+    const near=toks.map(c=>SP_NEAR[c]).filter(c=>c&&!toks.includes(c));const vw='aeiou'.split('').filter(c=>!toks.includes(c));const ex=near.length?pick(near):vw.length?pick(vw):'x';
+    let placed=[],miss=0,hinted=false,done=false;const all=shuffle([...toks.map((t,i)=>({t,i})),{t:ex,i:-1}]);bank.innerHTML='';
+    const play=slow=>say(wordSay(w),{slow,btn:sayB});sayB.onclick=()=>play(hinted);
+    const tl=all.map(x=>{const b=h('button',{class:'tile ltr',type:'button'},x.t);b.onclick=()=>{if(done||b.classList.contains('used'))return;sTap();b.classList.add('used');placed.push(x);draw();if(placed.length===toks.length)check();};bank.append(b);return {x,b};});
+    const sync=()=>tl.forEach(t=>t.b.classList.toggle('used',placed.includes(t.x)));
+    function draw(){line.innerHTML='';placed.forEach((x,k)=>{const s2=flTile(x.t,'',true);s2.onclick=()=>{if(done)return;placed.splice(k);sync();draw();};line.append(s2);});for(let k=placed.length;k<toks.length;k++)line.append(h('span',{class:'jslot'}));}
+    draw();clrB.onclick=()=>{if(done||!placed.length)return;placed.pop();sync();draw();};
+    hintB.onclick=()=>{if(done)return;hinted=true;play(true);const k=placed.findIndex((x,j)=>x.t!==toks[j]);const nx=k<0?placed.length:k;if(k>=0){placed.splice(k);sync();draw();}
+      const t=tl.find(t=>!t.b.classList.contains('used')&&t.x.t===toks[nx]);if(t){t.b.classList.add('glow');setTimeout(()=>t.b.classList.remove('glow'),1600);}};
+    function check(){const ok=placed.every((x,j)=>x.t===toks[j]);
+      if(ok){done=true;sOk();fb.className='fb ok';fb.textContent=miss||hinted?'できた！':'せいかい！';line.innerHTML='';line.append(flTile(word,'ok'));play(false);nextB.hidden=false;nextB.onclick=()=>res(miss||hinted?'hint':'self');setTimeout(()=>nextB.focus({preventScroll:true}),80);return;}
+      miss++;sNg();const k=placed.findIndex((x,j)=>x.t!==toks[j]);[...line.children].forEach((c,j)=>{if(j>=k&&placed[j])c.replaceWith(flTile(placed[j].t,'ng'));});
+      if(miss>=3){done=true;fb.className='fb ng';fb.textContent='こたえは これ。きいて たしかめよう';line.innerHTML='';line.append(flTile(word,'ok'));play(true);nextB.hidden=false;nextB.onclick=()=>res('miss');return;}
+      fb.className='fb ng';fb.textContent='いろの ついた ところから、もういちど';setTimeout(()=>{if(done)return;placed.splice(k);sync();draw();},1100);}
+    setTimeout(()=>play(false),300);});}
+  async function finish(){const n=R.res.length,selfN=R.res.filter(r=>r.status==='self').length;
+    st.miss=[...new Set([...wrong,...(st.miss||[]).filter(x=>!R.res.some(r=>r.w===x&&r.status==='self'))])].slice(0,20);
+    const clear=selfN>=Math.min(5,n),first=clear&&!st.clear;if(clear)st.clear=dayKey();st.best=Math.max(st.best||0,selfN);saveSoon();
+    const lines=[first?`🚪 「${J.name}」 クリア！`:clear?'🚪 クリア！ ばっちり だね':'ヒントなしで 5つ できたら クリア だよ'];
+    if(wrong.size)lines.push(`📒 まちがえた ことば（つぎの 回に また 出るよ）：${[...wrong].map(w=>W[w].en.replace(/\.$/,'')).join('・')}`);
+    const cnt={self:0,hint:0,miss:0};R.res.forEach(r=>cnt[r.status]++);
+    await report(R,[{id,correct:cnt.self,total:n,self:cnt.self,hint:cnt.hint,reveal:cnt.miss,review:0}],n,lines);
+    showResult({title:`${n}この うち ${selfN}こ かけたね！`,marks:R.res.map(r=>r.status==='self'?'⭕':r.status==='hint'?'🔺':'・'),lines,again:()=>spellSession(J),area:'oka'});}}
+
+/* ④ の 文：{P}（He・She）などを うめて、ことばを つなぐ（. ? の まえには すきまを 入れない） */
+const tbVar=(t,V)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>V[k]||(k==='be'?'is':m));
+const tbJoin=(...a)=>a.filter(x=>x).join(' ').replace(/ ([.?!])/g,'$1').trim();
 const tbSent=t=>h('div',{class:'jsent en'},...t.split(/(\(\s*\)|＿)/).map(x=>x==='( )'||x==='＿'?h('span',{class:'jblank'},'　'):x));
 function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
   const ch=shuffle(J.choose.filter(c=>up||!c.pair)).slice(0,up?8:6);
@@ -1899,7 +2071,7 @@ function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
   if(canRec)asrLoad();
   function pickOpt(u){return new Promise(res=>{hideTalk();area.innerHTML='';area.removeAttribute('data-look');fb.textContent='';hintB.hidden=true;
     cur={say:null};sayB.style.visibility='hidden';const g=h('div',{class:'spopts jopts'});
-    for(const [t,w] of shuffle(u.opts).slice(0,u.opts.length>6?6:u.opts.length)){const b=h('button',{class:'qcard en',type:'button'},w&&W[w]&&W[w].img?h('img',{src:W[w].img,alt:''}):null,h('div',{class:w?'cap':'jbig'},t,!w&&NUMW.includes(t)?h('small',null,`（${NUMW.indexOf(t)}）`):null));b.onclick=()=>{sTap();res(t);};g.append(b);}
+    for(const o of shuffle(u.opts).slice(0,u.opts.length>6?6:u.opts.length)){const [t,w]=o;const b=h('button',{class:'qcard en'+(w?'':' tx'),type:'button'},w&&W[w]&&W[w].img?h('img',{src:W[w].img,alt:''}):null,h('div',{class:w?'cap':'jbig'},t,!w&&NUMW.includes(t)?h('small',null,`（${NUMW.indexOf(t)}）`):null));b.onclick=()=>{sTap();res(o);};g.append(b);}
     area.append(h('div',{class:'sphelp'},'🙋 じぶんの ことを えらんでね'),g);setTimeout(()=>{if(document.body.classList.contains('kb')){const f=g.querySelector('button');if(f)f.focus({preventScroll:true});}},60);});}
   function speakLine(t){return new Promise(res=>{area.innerHTML='';area.removeAttribute('data-look');hideTalk();let best=null,tries=0,myUrl=null;
     const sent=h('div',{class:'spsent en'},t),model=h('button',{class:'btn sub2',type:'button'},'🔊 おてほん'),mine=h('button',{class:'btn sub2',type:'button',hidden:true},'🔁 じぶんの こえ');
@@ -1941,9 +2113,9 @@ function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
         setTimeout(()=>{if(alive())say(kSay(t),{btn:sayB});},300);status=await tiles(t.split(' '),[],{say:kSay(t),full:t});}
       else if(it.st===3){const [q,a,x,w]=it.w,full=q.replace('＿',a);txt.textContent='きいた ことばを、もじを ならべて かこう';setPic(tbSent(q),w);cur={say:kSay(full)};sayB.style.visibility='';
         setTimeout(()=>{if(alive())say(kSay(full),{btn:sayB});},300);status=await tiles([...a],[x],{letters:true,say:kSay(full),full});}
-      else{/* ④ */txt.textContent='じぶんの ことを 3つの 文で いおう';setPic(null,null);
-        for(const u of J.use){if(!alive())return;stg.textContent=STG[4];pic.innerHTML='';pic.append(h('div',{class:'card elw'},tbSent(`${u.pre} ＿ ${u.post}`.replace(' .','.'))));
-          const t=await pickOpt(u);if(!alive())return;made.push(`${u.pre} ${t}${u.post==='.'?'.':' '+u.post}`);}
+      else{/* ④ */txt.textContent=J.useText||'じぶんの ことを 3つの 文で いおう';setPic(null,null);
+        const V={};for(const u of J.use){if(!alive())return;stg.textContent=STG[4];pic.innerHTML='';pic.append(h('div',{class:'card elw'},tbSent(tbJoin(tbVar(u.pre,V),'＿',tbVar(u.post,V)))));
+          const o=await pickOpt(u);if(!alive())return;Object.assign(V,o[2]||{});made.push(tbJoin(tbVar(u.pre,V),o[0],tbVar(u.post,V)));}
         const lv=[];for(const t of made){if(!alive())return;pic.innerHTML='';txt.textContent='こえに だして いって みよう';lv.push((await speakLine(t)).level);}
         R.made=made;R.spoke=lv;R.res.push({status:lv.some(l=>l==='ok')?'self':'hint',use:true});dots(di+1,R.res);break;}
       if(!alive())return;R.res.push({status});di++;dots(di,R.res);}
@@ -1954,7 +2126,7 @@ function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
     const lines=[first?`🚪 「${J.name}」 クリア！`:clear?'🚪 クリア！ ばっちり だね':`ヒントなしで ⭕が ${need}こ できたら クリア だよ`];
     const cnt={self:0,hint:0,miss:0};base.forEach(r=>cnt[r.status]++);
     await report(R,[{id,correct:cnt.self,total:n,self:cnt.self,hint:cnt.hint,reveal:cnt.miss,review:0}],n,lines);
-    const extra=R.made?h('div',{class:'wsres jmade'},h('div',{class:'wsrt'},'📝 きょうの 1文（じゅぎょうの じこしょうかいで つかおう）'),h('div',{class:'jml'},R.made.map(t=>{const b=h('button',{class:'jm en',type:'button',onclick:()=>say(kSay(t),{btn:b})},'🔊 '+t);return b;}))):null;
+    const extra=R.made?h('div',{class:'wsres jmade'},h('div',{class:'wsrt'},`📝 きょうの 1文（${J.made||'じゅぎょうで つかおう'}）`),h('div',{class:'jml'},R.made.map(t=>{const b=h('button',{class:'jm en',type:'button',onclick:()=>say(kSay(t),{btn:b})},'🔊 '+t);return b;}))):null;
     lines.unshift(`⭕ ${cnt.self}　🔺 ${cnt.hint}　・ ${cnt.miss}`);showResult({title:`${n}もんの うち ${selfN}もん できたね！`,marks:null,lines,again:()=>tobiraSession(J),area:'oka',extra});}}
 
 /* ---------- スタジアム：ABC 1ぷん チャレンジ（☆の 条件には 入れない） ---------- */
@@ -2107,7 +2279,7 @@ function start(){if(started)return;started=true;updGradePill();$('#sTitle').clas
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
-if(QS.has('debug'))window.__eigo={tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
+if(QS.has('debug'))window.__eigo={hasImg:k=>!!(W[k]&&W[k].img),spellPool:()=>spellPool(),tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
