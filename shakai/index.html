@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.27.2（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.28.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -328,6 +328,16 @@ ruby{white-space:nowrap}
 
 /* 大きな 画面では パネルの 幅も 字も 大きく（仕様書 14-18 B。--uiz は 画面の 大きさから。1024×768 などは 1 の まま） */
 .modal.sheet .sin{zoom:var(--uiz,1);max-width:max(1180px,calc(90vw / var(--uiz,1)))}
+
+/* 問題の とちゅうで やめる ときの 確かめ（ホーム 0.4.10 の 決まり） */
+#quitAsk{z-index:60}
+#quitAsk .qa{background:#fff9ea;border-radius:26px;padding:22px 26px;box-shadow:0 8px 0 var(--shadow);text-align:center;min-width:280px}
+#quitAsk p{font-size:22px;font-weight:900;margin:0 0 16px;color:var(--ink)}
+.qabtns{display:flex;gap:14px;justify-content:center}
+.qabtn{font:inherit;font-size:19px;font-weight:900;border:none;border-radius:18px;padding:10px 22px;cursor:pointer;box-shadow:0 4px 0 var(--shadow)}
+.qabtn.go{background:#f6a15b;color:#fff}
+.qabtn.quit{background:#fff;color:var(--ink)}
+.qabtn:focus-visible{outline:4px solid #2f6fdd;outline-offset:2px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,7 +358,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.27.2</div>
+  <div id="ver">しゃかいの しま v0.28.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -445,6 +455,13 @@ ruby{white-space:nowrap}
   </div>
 </div>
 
+<div id="quitAsk" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="qaMsg">
+  <div class="qa paper">
+    <p id="qaMsg">とちゅうで やめる？</p>
+    <div class="qabtns"><button class="qabtn go" id="qaGo" type="button">つづける</button><button class="qabtn quit" id="qaQuit" type="button">やめる</button></div>
+  </div>
+</div>
+
 <script>
 // =====================================================================
 // ハテナリア つなぎ口（island-link.js） 版 0.1.6
@@ -498,7 +515,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.53.2', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -526,7 +543,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.27.2',APP_ID='shakai-island';
+const APP_VERSION='0.28.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -754,7 +771,7 @@ function backOut(){busy=false;P.dir='down';pendingAct=null;path=[];
   if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus))lastFocus.focus({preventScroll:true});else $('#act').focus({preventScroll:true});}
 function closeAnnai(){$('#annai').classList.remove('on');backOut();}
 function closeTop(){if(document.querySelector('.lm'))return;const m=[...document.querySelectorAll('.modal.on')].pop();if(!m)return;
-  if(m.id==='annai')closeAnnai();else if(m.id==='area'){m.classList.remove('on');backOut();}
+  if(m.id==='quitAsk')$('#qaGo').click();else if(m.id==='annai')closeAnnai();else if(m.id==='area'){m.classList.remove('on');backOut();}
   else if(m.id==='apps')$('#apClose').click();else if(m.id==='lesson')$('#lQuit').click();else if(m.id==='result')$('#rBack').click();else if(m.id==='howto')$('#hClose').click();}
 document.querySelectorAll('#annai .tab[data-t]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);if(b.dataset.t==='note')renderNote();if(b.dataset.t==='rev')renderRev();}));
 $('#aRevGo').addEventListener('click',()=>{$('#annai').classList.remove('on');if(!SH.startReview(5,null)){openModal('#annai');showTab('rev');renderRev();}});

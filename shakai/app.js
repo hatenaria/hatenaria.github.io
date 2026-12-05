@@ -1,10 +1,10 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
-import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js';
-const ISLAND_VERSION = '0.27.2'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
-import { learnedUpTo } from '../common/kanji-grade.js';
-import * as Rv from '../common/review.js'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
-import { openLearnMap } from '../common/learn-map.js'; // 14-8：みちのりと 6年間の ちず
+import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.53.2';
+const ISLAND_VERSION = '0.28.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.53.2';
+import * as Rv from '../common/review.js?v=0.53.2'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
+import { openLearnMap } from '../common/learn-map.js?v=0.53.2'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
 import { QNO } from './data/qno.js'; // 14-11：問題番号の 台帳
 import { KIGO_BY } from './data/kigo.js';
@@ -201,7 +201,7 @@ export async function openPlace(place) {
 }
 // ---------- とっくんの やかた・なるほど こや（共通 apps.js 0.4.5〜） ----------
 let APPS_MOD = null;
-const appsLoad = import('../common/apps.js?v=0.4.7').then((m) => { APPS_MOD = m; }).catch(() => {});
+const appsLoad = import('../common/apps.js?v=0.53.2').then((m) => { APPS_MOD = m; }).catch(() => {});
 function appsHere(o = {}) { try { return APPS_MOD ? APPS_MOD.appsFor({ subject: 'shakai', ...o }) : []; } catch { return []; } }
 const apic = (f, e) => `<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;
 let apFrom = null; // こやから 来た ときは もとの エリアに もどる
@@ -358,7 +358,17 @@ function finishQ(q, status) {
 $('#lHint').addEventListener('click', () => { if (!ctl) return; const h = ctl.hint(); $('#lHint').hidden = !ctl.hintsLeft; if (h) say('hint', '💡 ヒント', rubyHtml(F(h)), false); });
 let nxT = 0;
 $('#lNext').addEventListener('click', () => { const t = performance.now(); if (t - nxT < 250) return; nxT = t; L.i++; if (L.i < L.qs.length) show(); else result(); });
-$('#lQuit').addEventListener('click', () => { ctl?.destroy(); ctl = null; hideTalk(); $('#lesson').classList.remove('on'); if (L && (L.mode === 'course' || L.mode === 'test')) openPlace(curPlace); else window.SHMAP?.resume(); L = null; });
+function quitLesson() { ctl?.destroy(); ctl = null; hideTalk(); $('#lesson').classList.remove('on'); if (L && (L.mode === 'course' || L.mode === 'test')) openPlace(curPlace); else window.SHMAP?.resume(); L = null; }
+// 「✕ やめる」・Esc・Backspace は すぐに やめない（ホームの 決まり 0.4.10）。［つづける］が さいしょに えらばれて いる
+let qaBack = null;
+$('#lQuit').addEventListener('click', () => {
+  if (!L) return quitLesson();
+  qaBack = document.activeElement;
+  $('#quitAsk').classList.add('on');
+  setTimeout(() => $('#qaGo').focus({ preventScroll: true }), 30);
+});
+$('#qaGo').addEventListener('click', () => { $('#quitAsk').classList.remove('on'); if (qaBack && document.body.contains(qaBack)) qaBack.focus({ preventScroll: true }); qaBack = null; });
+$('#qaQuit').addEventListener('click', () => { $('#quitAsk').classList.remove('on'); qaBack = null; quitLesson(); });
 
 // ---------- チャレンジ ノート・ふくしゅう（共通仕様書 13-2・13-6） ----------
 // ノートに 入る：同じ タグを 2週間に 2回 まちがえる。
