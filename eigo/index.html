@@ -315,7 +315,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* よみかきの おか */
 .qpic:has(.card.elw){width:auto;height:auto;aspect-ratio:auto;max-width:calc(62vw / var(--pz,1))}
 .card.elw{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px 14px;aspect-ratio:auto;width:auto;max-width:100%}
-/* メニューと 料理の 絵を 横に ならべる（v0.9.5 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
+/* メニューと 料理の 絵を 横に ならべる（v0.9.6 まで：たてに ならんで 絵が 選択肢の うしろに かくれて いた） */
 .qpic .card.elw{flex-direction:row;height:auto;max-height:none;width:auto;max-width:100%}
 .card.elw .side{width:min(calc(18vh / var(--pz,1)),140px)}.card.elw .side img{width:100%}
 .menu{min-width:260px;font-size:20px;background:#fffaf0;border:3px solid #e3d6bb;border-radius:14px;padding:8px 14px}
@@ -395,6 +395,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .wsi{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid transparent;border-radius:16px;padding:6px 14px 6px 6px;box-shadow:0 4px 0 var(--shadow);cursor:pointer;font:inherit;color:var(--ink);min-width:0}
 .wsi img{width:calc(9vh / var(--pz,1));height:calc(9vh / var(--pz,1));max-width:72px;max-height:72px;object-fit:contain}
 .wsi .wt{font-family:var(--en);font-size:26px;white-space:nowrap}
+.wsres{margin-top:10px}.wsrt{font-size:18px;margin-bottom:8px}.wsrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.wsrl .wsi{padding:4px 10px 4px 4px}.wsrl .wsi img{width:48px;height:48px}.wsrl .wsi .wt{font-size:22px}.wsrl .wsi.done::after{content:none}
 .wsi.done{border-color:#3f8f30}.wsi.done::after{content:'✓';color:#3f8f30;font-weight:900;font-size:24px;margin-left:auto}
 @media (max-aspect-ratio:1/1){.wsgrid{--gw:min(calc(88vw / var(--pz,1)),calc(46vh / var(--pz,1)),560px)}.wswrap{gap:12px}.wsq{font-size:16px}.wsi{padding:4px 8px 4px 4px;gap:6px;border-radius:12px}.wsi img{max-width:44px;max-height:44px}.wsi .wt{font-size:19px}.wsi.done::after{font-size:18px}}
 .stop{display:flex;gap:18px;font-size:30px;align-items:center;font-family:var(--en)}
@@ -454,7 +455,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.5</div>
+  <div id="ver">えいごの しま v0.9.6</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -569,7 +570,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.5',APP_ID='eigo-island';
+const APP_VERSION='0.9.6',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -1259,10 +1260,10 @@ async function report(R,skills,amount,lines){
   try{await Island.record({minutes:+((performance.now()-R.t0)/60000).toFixed(1),mode:R.recMode||'unit',skills,notes:notesForRecord(),due:Rv.dueList(S.mem),...(R.hw?{homework:R.hw}:{})});}catch(e){}
   let gain=null;try{gain=await Island.reward(amount);}catch(e){}
   if(gain)lines.push(`🪙 コイン ＋${gain.coin}　⭐ ABCの ほし ＋${gain.material}${gain.bonus?'（きょう はじめての えいごで ＋2こ！）':''}`);}
-function showResult({title,marks,lines,again,area,star}){$('#play').classList.remove('on');SESS=null;area=area||'annai';$('#res').dataset.area=area;$('#rFace').src=face(HOST[area],'wow');
+function showResult({title,marks,lines,again,area,star,extra}){$('#play').classList.remove('on');SESS=null;area=area||'annai';$('#res').dataset.area=area;$('#rFace').src=face(HOST[area],'wow');
   const st=$('#rStamp');st.innerHTML='';if(star)st.append(h('div',{class:'bigstamp'+(star===1?' s1':'')},star===2?'★':'☆'));
   $('#rTitle').textContent=title;$('#rMarks').innerHTML='';if(marks)$('#rMarks').append(...marks.map(m=>h('span',null,m)));
-  $('#rLines').innerHTML='';(lines||[]).forEach(l=>$('#rLines').append(h('div',null,l)));
+  $('#rLines').innerHTML='';(lines||[]).forEach(l=>$('#rLines').append(h('div',null,l)));if(extra)$('#rLines').append(extra);
   $('#rAgain').hidden=!again;$('#rAgain').onclick=()=>{$('#res').classList.remove('on');again();};
   $('#res').classList.add('on');sFan();setTimeout(()=>$('#rBack').focus({preventScroll:true}),60);}
 $('#rBack').addEventListener('click',backToMap);
@@ -1848,9 +1849,11 @@ function wsSession(){const B=wsBand();let pk=null,bd=null;for(let i=0;i<20&&!bd;
     say(wordSay(ids[i]));e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),1800);}
   async function finish(){R.alive=false;clearInterval(R.tm);await sleep(1300);
     const key='ws'+B.k,best=S.best[key]||0,nb=!best||sec<best;if(nb)S.best[key]=sec;saveSoon();
-    const lines=[`⏱ ${fmtSec(sec)}　💡 ヒント ${hints}かい`,nb?(best?`🏆 じこベスト こうしん！（まえは ${fmtSec(best)}）`:'🏆 はじめての きろく！'):`じこベストは ${fmtSec(best)}`];
+    const lines=[...(hints===0?['🌟 ヒントなしで ぜんぶ みつけた！']:[]),`⏱ ${fmtSec(sec)}　💡 ヒント ${hints}かい`,nb?(best?`🏆 じこベスト こうしん！（まえは ${fmtSec(best)}）`:'🏆 はじめての きろく！'):`じこベストは ${fmtSec(best)}`];
     await report(R,[{id:'eigo.stadium.wordsearch',correct:ids.length,total:ids.length+miss,self:ids.length,hint:hints,reveal:0,review:0}],Math.min(20,ids.length*3),lines);
-    showResult({title:'ぜんぶ みつけた！',marks:null,lines,again:wsSession,area:'stadium'});}
+    /* みつけた ことばを もう いちど きいて、いって みる */
+    const extra=h('div',{class:'wsres'},h('div',{class:'wsrt'},'タッチして きいて、いって みよう'),h('div',{class:'wsrl'},ids.map((id,i)=>{const b=h('button',{class:'wsi done f'+(i%6),type:'button','aria-label':ens[i],onclick:()=>say(wordSay(id),{btn:b})},h('img',{src:W[id].img,alt:''}),h('span',{class:'wt'+(B.up?'':' lower')},cs(ens[i])));return b;})));
+    showResult({title:'ぜんぶ みつけた！',marks:null,lines,again:wsSession,area:'stadium',extra});}
   setTimeout(()=>{if(document.body.classList.contains('kb'))cells[0][0].focus({preventScroll:true});},80);}
 
 /* =========================================================
