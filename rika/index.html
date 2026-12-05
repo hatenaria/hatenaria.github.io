@@ -196,6 +196,12 @@ body:has(.sheet.on) [data-island=home],body:has(.ov.on) [data-island=home],body.
 [data-area=kanji] p.stem{font-size:32px}
 #quiz .sin{background-color:var(--paper)}
 #quiz,#area{zoom:var(--qz,1)}
+.qconf{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(40,32,20,.35)}
+.qconf[hidden]{display:none!important}
+.qcbox{background:#fffdf7;border-radius:24px;padding:26px 30px;box-shadow:0 8px 0 rgba(0,0,0,.12);text-align:center;max-width:min(92vw,460px)}
+.qct{font-size:24px;font-weight:900;margin:0 0 8px}.qcs{font-size:16px;margin:0 0 18px;color:var(--ink2)}
+.qcrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.qcrow .btn{min-width:140px}
+
 /* quiz-kit 0.5.0 の theme:'island'（14-7）に エリアの 色と 文字を わたす */
 #quiz{--qk-ac:var(--ac);--qk-acd:var(--acd);--qk-acl:var(--acl);--qk-font:var(--ui);--qk-book:var(--ui);--qk-ink:var(--ink);--qk-line:var(--line);--qk-shadow:var(--shadow)}
 .dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
@@ -312,7 +318,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.23.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.24.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -323,7 +329,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.23.0</div>
+  <div id="ver">りか アイランド v0.24.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -344,7 +350,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.23.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.24.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -383,6 +389,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
     <div class="sbar"><span class="ntag" id="qHead"></span><span class="sp"></span><div class="dots" id="qDots" aria-hidden="true"></div><span class="sp"></span><span id="qCount" class="small"></span><span id="qTools"></span><button class="xbtn" id="qQuit" type="button">✕ やめる</button></div>
     <div class="sbody" id="qScroll">
       <div id="qMain"><div class="qgrid" id="qGrid"><div id="qLeft"></div><div id="qBody"></div></div></div>
+      <div id="qConfirm" class="qconf" hidden role="alertdialog" aria-labelledby="qcT"><div class="qcbox"><p class="qct" id="qcT">とちゅうで やめる？</p><p class="qcs">やめると、ここまでの こたえで おわりに なるよ。</p><div class="qcrow"><button type="button" class="btn ac" id="qcGo">つづける</button><button type="button" class="btn sub2" id="qcQuit">やめる</button></div></div></div>
       <div id="qRes" hidden><div class="rwrap"><img class="face" id="rFace" alt=""><div id="rStamp"></div><h2 class="ntag big" id="rTitle">おわり！</h2><div class="rbig" id="rBig"></div><div class="rline" id="rLine"></div><div class="row" id="rBtns"></div></div></div>
     </div>
     <div class="talk" id="qTalk" hidden><img class="face" id="qFace" alt=""><div class="tb"><span class="ntag who" id="qWho"></span><div class="tx" id="qFb" role="status"></div></div><button class="btn ac" id="qNext" type="button">つぎへ ▶</button></div>
@@ -442,7 +449,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.53.2', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -470,7 +477,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.23.0',APP_ID='rika-island';
+const APP_VERSION='0.24.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -749,7 +756,7 @@ $('#aGo').addEventListener('click',redeem);
 $('#aClose').addEventListener('click',closeAnnai);
 /* りかの ちず（共通の learn-map。14-8）：行＝学習指導要領の 4つの 柱、列＝学年。単元を おすと その エリアへ */
 $('#aMap').addEventListener('click',async()=>{try{
-    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v='+APP_VERSION,location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
+    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.53.2',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
     await loadData();if(!ST)await loadST();
     const prog={};for(const u of DATA.U){const st=u.courses.map(starOf);prog[u.id]={star:st.length?Math.min(...st):0};}
     closeAnnai();busy=true;
@@ -924,7 +931,7 @@ function pickNote(n,area,grade,advOnly){const inA=t=>!area||tagArea(t)===area,us
   return out;}
 
 /* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
-let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v='+APP_VERSION,location.href).href);return KIT;}
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.53.2',location.href).href);return KIT;}
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
@@ -985,8 +992,21 @@ function applyNote(q,r){if(!q.tag)return 0;const now=Date.now(),N=ST.notes;let n
   if(ST.errs.filter(e=>e.tag===q.tag).length>=2){N[q.tag]={since:ymd(),cleared:false};ST.errs=ST.errs.filter(e=>e.tag!==q.tag);S.events.push({add:q.tag});}
   return 0;}
 let qN=0;$('#qNext').addEventListener('click',()=>{const n=performance.now();if(n-qN<250)return;qN=n;if(S.i+1<S.list.length){S.i++;showQ();}else endSet(false);});
-$('#qQuit').addEventListener('click',()=>{if(!$('#qRes').hidden){const b=$('#rBtns .btn:last-child');if(b)b.click();return;}if(S&&S.res.length)endSet(true);else closeQuiz();});
-function closeQuiz(){if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
+/* 問題の とちゅうで やめる ときは 確かめる（✕・Esc・Backspace とも。共通 0.4.10）。さいしょは［つづける］ */
+function doQuit(){if(S&&S.res.length)endSet(true);else closeQuiz();}
+let qcLast=null;
+function askQuit(){const c=$('#qConfirm');if(!c.hidden)return;qcLast=document.activeElement;c.hidden=false;setTimeout(()=>$('#qcGo').focus({preventScroll:true}),0);}
+function qcClose(){$('#qConfirm').hidden=true;if(qcLast&&qcLast.isConnected)try{qcLast.focus({preventScroll:true});}catch(e){}}
+$('#qcGo').addEventListener('click',qcClose);
+$('#qcQuit').addEventListener('click',()=>{$('#qConfirm').hidden=true;doQuit();});
+addEventListener('keydown',e=>{const c=$('#qConfirm');if(c.hidden||!$('#quiz').classList.contains('on'))return;
+  const k=e.key;e.stopPropagation();
+  if(k==='Escape'||k==='Backspace'){e.preventDefault();if(!e.repeat)qcClose();return;}
+  if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();($('#qcGo')===document.activeElement?$('#qcQuit'):$('#qcGo')).focus();return;}
+  if(k==='Enter'||k===' ')return;   // えらんで いる ボタンを おす
+  e.preventDefault();},true);
+$('#qQuit').addEventListener('click',()=>{if(!$('#qRes').hidden){const b=$('#rBtns .btn:last-child');if(b)b.click();return;}askQuit();});
+function closeQuiz(){$('#qConfirm').hidden=true;if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
 
 async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),selfN=main.filter(x=>x.r==='self').length,total=main.length;
   let starMsg='',stamp=0;
