@@ -85,6 +85,18 @@ export const ACCESSORIES = {
   'corsage':    { name: 'おはなの コサージュ', src: 'accessory_corsage.webp' },
 };
 
+/** かお（画像依頼セット18）。体の 上段（立ち）の 4コマに 合わせた 768×256。上むきの コマは からっぽ。
+ *  base は 体に 描いて ある いつもの かお。いちど えらんだら かえられない（ホームで faceSet） */
+export const FACES = {
+  base: { name: 'いつもの かお', src: null },
+  f01:  { name: 'にっこり',   src: 'face_01.webp' },
+  f02:  { name: 'まんまる',   src: 'face_02.webp' },
+  f03:  { name: 'きりっ',     src: 'face_03.webp' },
+  f04:  { name: 'おっとり',   src: 'face_04.webp' },
+  f05:  { name: 'げんき',     src: 'face_05.webp' },
+  f06:  { name: 'そばかす',   src: 'face_06.webp' },
+};
+
 /** profile.hero で null（まだ決めていない）のときに使う値 */
 export const DEFAULTS = {
   gender: 'boy',
@@ -92,4 +104,5 @@ export const DEFAULTS = {
   hairColor: 'brown',
   outfit: 'casual-c', // はじめの服（ただ）。肌着だけの すがたには しない
   accessory: null,
+  face: 'base',
 };

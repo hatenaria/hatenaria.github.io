@@ -14,9 +14,9 @@
 // 重ねる順（共通仕様書 2-4）：奥の髪 → 体 → 服 → アクセサリー → 手前の髪
 // 画像が読めないときは createHero が例外を投げる。呼ぶ側で仮の絵に切り替える
 // =====================================================================
-import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, DEFAULTS } from './parts.js?v=0.54.1';
+import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, FACES, DEFAULTS } from './parts.js?v=0.55.0';
 
-export const HERO_VERSION = '1.2.2';
+export const HERO_VERSION = '1.3.0'; // 1.3.0：かお（FACES）
 const { cellW: CW, cellH: CH, footX: FX, footY: FY, dirs: DIRS } = SHEET;
 const DEFAULT_BASE = new URL('./', import.meta.url).href;
 
@@ -117,6 +117,7 @@ export function resolveHero(hero = {}) {
     hairColor: HAIR_COLORS[hero?.hairColor] ? hero.hairColor : DEFAULTS.hairColor,
     outfit: OUTFITS[hero?.outfit] ? hero.outfit : DEFAULTS.outfit,
     accessory: ACCESSORIES[hero?.accessory] ? hero.accessory : DEFAULTS.accessory,
+    face: FACES[hero?.face] ? hero.face : DEFAULTS.face,
   };
 }
 
@@ -127,6 +128,7 @@ export async function createHero(hero = {}, basePath) {
   const list = { body: BODY.src, hair: HAIRS[h.hair].src };
   if (h.outfit) list.outfit = OUTFITS[h.outfit].src;
   if (h.accessory) list.accessory = ACCESSORIES[h.accessory].src;
+  if (FACES[h.face]?.src) list.face = FACES[h.face].src;
   const img = {};
   await Promise.all(Object.entries(list).map(async ([k, src]) => { img[k] = await loadImage(src, base); }));
   if (!measures.has(BODY.src)) measures.set(BODY.src, measureBody(img.body));
@@ -134,7 +136,7 @@ export async function createHero(hero = {}, basePath) {
   let om = null;
   if (img.outfit) { if (!measures.has(list.outfit)) measures.set(list.outfit, measureOutfit(img.outfit)); om = measures.get(list.outfit); }
   const hairImg = tintHair(img.hair, h.hairColor);
-  const id = [h.hair, h.hairColor, h.outfit, h.accessory].join('|');
+  const id = [h.hair, h.hairColor, h.outfit, h.accessory, h.face].join('|');
 
   function frameCanvas(dir, fr) {
     const k = id + '|' + dir + fr;
@@ -145,13 +147,14 @@ export async function createHero(hero = {}, basePath) {
     const [hx, hy] = fr ? bm[dir + 'head'] : [0, 0];
     const [ax, ay] = fr ? bm[dir + 'chest'] : [0, 0];
     x.drawImage(hairImg, col * CW, CH, CW, CH, hx, hy, CW, CH);                       // 奥の髪
+    const drawFace = () => { if (img.face && dir !== 'up') x.drawImage(img.face, col * CW, 0, CW, CH, hx, hy, CW, CH); }; // かお（頭に 合わせて 動く）
     if (img.outfit) {                                                                   // 体（首より下は服で描くので切る）
       const clipY = Math.max(bm[dir + fr].neck - 4, om[dir + fr] + 3);
       x.save(); x.beginPath(); x.rect(0, 0, CW, clipY); x.clip();
-      x.drawImage(img.body, col * CW, fr * CH, CW, CH, 0, 0, CW, CH); x.restore();
+      x.drawImage(img.body, col * CW, fr * CH, CW, CH, 0, 0, CW, CH); drawFace(); x.restore();
       x.drawImage(img.outfit, col * CW, fr * CH, CW, CH, 0, 0, CW, CH);                 // 服
     } else {
-      x.drawImage(img.body, col * CW, fr * CH, CW, CH, 0, 0, CW, CH);
+      x.drawImage(img.body, col * CW, fr * CH, CW, CH, 0, 0, CW, CH); drawFace();
     }
     const onHead = img.accessory && ACCESSORIES[h.accessory]?.at === 'head';
     if (img.accessory && !onHead) x.drawImage(img.accessory, col * CW, 0, CW, CH, ax, ay, CW, CH); // アクセサリー（胸）
@@ -175,4 +178,4 @@ export async function createHero(hero = {}, basePath) {
   };
 }
 
-export { SHEET, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS };
+export { SHEET, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, FACES, DEFAULTS };
