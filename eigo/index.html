@@ -386,6 +386,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .tcard{width:min(calc(20vh / var(--pz,1)),170px);aspect-ratio:1;padding:8px;border-radius:24px;border:4px solid transparent;background:#fff;box-shadow:0 5px 0 var(--shadow);cursor:pointer}
 .tcard img{width:100%;height:100%;object-fit:contain}
 .tcard.ok{background:#dff5d6;border-color:#7cc46a;animation:pop .3s}.tcard.ng{background:#fde3dc;border-color:#ea9b8a;animation:shake .3s}.tcard.ans{border:4px dashed #5aae48}
+.twrap .say{position:relative}.tleft{position:absolute;right:-6px;top:-6px;min-width:30px;height:30px;border-radius:15px;background:#fff;color:var(--ink);font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--line)}.twrap .say.done{opacity:.4;pointer-events:none}
 .tmsg{min-height:1.6em;font-size:20px}@media (max-aspect-ratio:1/1){.trow{flex-wrap:wrap;justify-content:center}.tcard{width:min(36vw,170px)}}.tmsg b{font-size:24px;color:#3f8f30}
 /* とちゅうで やめる？（ホーム 14-20） */
 #quitAsk{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(60,45,30,.35)}
@@ -2247,7 +2248,7 @@ const MP=[['right','mp_right','light','mp_light','L・R'],['rock','mp_rock','loc
   ['cap','cap','cup','cup','ぼいん'],['hat','hat','hot','hot','ぼいん'],['bag','bag','bug','bug','ぼいん'],['cat','cat','cut','mp_cut','ぼいん'],['ship','mp_ship','sheep','mp_sheep','ぼいん'],['pen','pen','pan','mp_pan','ぼいん'],['map','map','mop','mp_mop','ぼいん'],['walk','mp_walk','work','mp_work','ぼいん']];
 for(const p of MP)for(const [en,id] of [[p[0],p[1]],[p[2],p[3]]])if(!W[id])addW(id,en,id,{g:'mp'});
 const TUG_END=6;
-function tugSession(){openPlay('🪢 聞き分け つなひき',0,'stadium');const R=SESS={t0:performance.now(),res:[],hw:null,alive:true};R.onQuit=()=>{R.alive=false;clearInterval(R.tm);clearInterval(R.bear);};
+function tugSession(){openPlay('🪢 聞き分け つなひき',0,'stadium');const R=SESS={t0:performance.now(),res:[],hw:null,alive:true};R.onQuit=()=>{R.alive=false;clearInterval(R.tm);clearInterval(R.bear);clearTimeout(rep);};
   let pos=0,left=60,ok=0,ng=0,cur=null,lock=false;const missed=[];const bearMs=GRADE<=4?4600:3600;
   const team=h('div',{class:'tteam'},h('img',{class:'tkids',src:'assets/tug_kids.webp?v='+APP_VERSION,alt:''}),h('img',{class:'tbears',src:'assets/tug_bears.webp?v='+APP_VERSION,alt:''}),h('i',{class:'tflag'}));
   const scene=h('div',{class:'tscene'},team),tm=h('div',{class:'tm'},'⏱ 60'),sc=h('div',{class:'sc'},'⭕ 0');
@@ -2255,14 +2256,19 @@ function tugSession(){openPlay('🪢 聞き分け つなひき',0,'stadium');con
   $('#pBody').append(h('div',{class:'twrap'},h('div',{class:'stop'},tm,sc),scene,h('div',{class:'trow'},sayB,ch),msg,cnt));sayB.style.visibility='hidden';
   const setPos=v=>{pos=Math.max(-TUG_END,Math.min(TUG_END,v));team.style.setProperty('--p',pos);};
   let order=shuffle(MP.flatMap((p,i)=>[[i,0],[i,1]]));
-  const play=slow=>say(wordSay(cur.id),{slow,btn:sayB});sayB.onclick=()=>{if(cur)play(false);};
+  /* 1問で 聞けるのは 3回まで（はじめ 1回＋答えないで 3びょう たったら 自動で 1回＋🔊 で のこり）。まちがえた あとの 聞き直しは 数えない */
+  const play=slow=>say(wordSay(cur.id),{slow,btn:sayB});let plays=0,rep=0;const MAXP=3;
+  const left2=h('span',{class:'tleft'});sayB.append(left2);
+  const showLeft=()=>{left2.textContent=Math.max(0,MAXP-plays);sayB.classList.toggle('done',plays>=MAXP);sayB.setAttribute('aria-label',plays>=MAXP?'もう きけないよ':`もういちど きく（のこり ${MAXP-plays}かい）`);};
+  const playQ=()=>{if(!cur||lock||plays>=MAXP)return;plays++;showLeft();play(false);};
+  sayB.onclick=playQ;
   function q(){if(!R.alive)return;if(!order.length)order=shuffle(MP.flatMap((p,i)=>[[i,0],[i,1]]));const [i,k]=order.pop(),p=MP[i];
     cur={p,id:k?p[3]:p[1],en:k?p[2]:p[0]};R.cur={id:cur.id,img:W[cur.id].img};lock=false;msg.textContent='';ch.innerHTML='';
     for(const [en,id] of shuffle([[p[0],p[1]],[p[2],p[3]]])){const b=h('button',{class:'tcard',type:'button','aria-label':'え'},h('img',{src:W[id].img,alt:''}));
       b.onclick=()=>pickIt(b,id===cur.id,en);ch.append(b);}
     if(document.body.classList.contains('kb'))setTimeout(()=>{const f=ch.querySelector('button');if(f)f.focus({preventScroll:true});},40);
-    play(false);}
-  async function pickIt(b,good,en){if(lock||!R.alive)return;lock=true;
+    plays=0;clearTimeout(rep);playQ();const me=cur;rep=setTimeout(()=>{if(R.alive&&cur===me&&!lock&&plays<2)playQ();},3000);}
+  async function pickIt(b,good,en){if(lock||!R.alive)return;lock=true;clearTimeout(rep);
     if(good){ok++;sc.textContent='⭕ '+ok;sOk();b.classList.add('ok');setPos(pos-1);R.res.push({status:'self'});if(pos<=-TUG_END)return end();await sleep(450);q();}
     else{ng++;sNg();b.classList.add('ng');[...ch.children].forEach(x=>{if(x!==b)x.classList.add('ans');});setPos(pos+1);R.res.push({status:'miss'});
       if(!missed.some(m=>m.p===cur.p))missed.push({p:cur.p});msg.innerHTML='';msg.append('こたえは ',h('b',{class:'en'},cur.en),'（',h('span',{class:'en'},en),' では ない）');
