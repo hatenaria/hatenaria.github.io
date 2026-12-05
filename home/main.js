@@ -1,16 +1,16 @@
 // ホームアイランド v0.2
 // 島を歩く・建物を調べる・掲示板・気球で島めぐり・島から戻ったときの「おかえり」
 
-import * as store from '../common/store.js?v=0.53.2';
-import * as books from '../common/books.js?v=0.53.2';
-import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.53.2';
-import * as classroom from '../common/classroom.js?v=0.53.2';
-import { showPicker } from '../common/book-picker.js?v=0.53.2';
-import { installFitText } from '../common/fit-text.js?v=0.53.2';
-import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.53.2';
-import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.53.2';
+import * as store from '../common/store.js?v=0.54.0';
+import * as books from '../common/books.js?v=0.54.0';
+import { createHero, HAIRS, HAIR_COLORS, OUTFITS, ACCESSORIES, DEFAULTS, resolveHero } from '../common/hero/hero.js?v=0.54.0';
+import * as classroom from '../common/classroom.js?v=0.54.0';
+import { showPicker } from '../common/book-picker.js?v=0.54.0';
+import { installFitText } from '../common/fit-text.js?v=0.54.0';
+import { islandWhy as commonIslandWhy } from '../common/islands.js?v=0.54.0';
+import { OBJECT_TYPES, DEFAULT_HOME, migrateHome, PATH_TILES, RESERVED, ISLANDS, SAMPLE_NOTICES, SUBJECT_LABELS, TEXTURES, ISLANDS_BG, MATERIALS, BUILDABLES, EXCHANGE_RATE, ROOM, ROOM_SMALL, ROOM_BIG, ROOM_EXPAND_COST, ROOM_WALLS, FURNITURE, DEFAULT_ROOM, WARDROBE_KINDS, WARDROBE_COST, WARDROBE_PRICES, WARDROBE_FREE, WARDROBE_RELEASE, WARDROBE_SEASON, WARDROBE_REWARD, GACHA, PLANTS } from './data.js?v=0.54.0';
 
-export const HOME_VERSION = '0.53.2';
+export const HOME_VERSION = '0.54.0';
 installFitText(); // へんな 改行を なくす
 const PREVIEW = !!window.GI_PREVIEW; // アーティファクトでの試作表示（島へは移動しない）
 
@@ -170,7 +170,7 @@ function tryStep(dir) {
   if (scene === 'room' && dir === 'down' && isDoor(player.x, player.y) && ny >= ROOM.rows) { exitRoom(); return false; }
   if (scene === 'island' && dir === 'up' && settings?.autoDoor) { // とびらに ふれたら はいる（せってい）
     const o = objectAt(nx, ny);
-    if (o && o.type === 'house' && ny === o.y + OBJECT_TYPES.house.h - 1) { enterRoom(); return false; }
+    if (o && o.type === 'house' && ny === o.y + OBJECT_TYPES.house.h - 1) { if (!visiting || visiting.hasRoom) enterRoom(); return false; }
   }
   if (!walkable(nx, ny)) return false;
   player.from = [player.x, player.y];
@@ -699,6 +699,7 @@ function openTimetable() {
 
 function interact(o) {
   const t = OBJECT_TYPES[o.type];
+  if (visiting && o.type === 'house' && visiting.hasRoom) return enterRoom(); // v0.54.0：ともだちの へやは 見るだけ
   if (visiting) return message(`${visiting.name}の しま`, `${t?.name || ''}だね。ともだちの しまは みるだけ だよ。`);
   if (o.type === 'board') return openBoard();
   if (o.type === 'todo') return openTodo();
@@ -711,20 +712,20 @@ function interact(o) {
   if (o.type === 'exchange') return openExchange();
   if (o.type === 'gacha') return openGacha();
   if (o.type === 'b_hanabatake' && PLANTS.ready) return openGarden(o);
-  if (o.type === 'b_lab') return import('./lab.js?v=0.53.2').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_library') return import('./library.js?v=0.53.2').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
-  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.53.2').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.53.2').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
-  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.53.2'), import('./cafe.js?v=0.53.2'), import('./lab.js?v=0.53.2')]).then(([x, c, l]) => x.openTower({ // 0.50.0
+  if (o.type === 'b_lab') return import('./lab.js?v=0.54.0').then((x) => x.openLab({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_library') return import('./library.js?v=0.54.0').then((x) => x.openLibrary({ h, openModal, closeModal, store, bookId: book.id, note, builtAt: o.builtAt, addCoin }));
+  if (o.type === 'b_tsuribori') return import('./tsuri.js?v=0.54.0').then((x) => x.openTsuri({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_ikimonokan') return import('./ikimono.js?v=0.54.0').then((x) => x.openIkimono({ h, openModal, closeModal, store, bookId: book.id, note, wallet: () => wallet, spendTicket: spendPlayTicket, addCoin, cls }));
+  if (o.type === 'b_tower') return Promise.all([import('./tower.js?v=0.54.0'), import('./cafe.js?v=0.54.0'), import('./lab.js?v=0.54.0')]).then(([x, c, l]) => x.openTower({ // 0.50.0
     h, openModal, closeModal, store, bookId: book.id, note, grade: Number(cls?.settings?.grade || profile?.grade || book.grade) || 1,
     grantTicket: async (n) => { await addWallet((w) => { w.materials[PLAY_TICKET] = Math.min(PLAY_MAX, (w.materials[PLAY_TICKET] || 0) + n); }); renderHud(); },
     kigoUrl: 'https://hatenaria.github.io/shakai/data/kigo.js', cafeMenu: c.MENU, magnetItems: l.MAGNET_ITEMS, eigoBase: 'https://hatenaria.github.io/eigo/' }));
-  if (o.type === 'b_cafe') return import('./cafe.js?v=0.53.2').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
-  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.53.2').then((x) => { // 0.49.0
+  if (o.type === 'b_cafe') return import('./cafe.js?v=0.54.0').then((x) => x.openCafe({ h, openModal, closeModal, store, bookId: book.id, note, addCoin })); // 0.49.0
+  if (o.type === 'b_tenboudai') return import('./tenbou.js?v=0.54.0').then((x) => { // 0.49.0
     let mx = 0, my = 0; for (const k of home.map?.land || []) { const [lx, ly] = String(k).split(',').map(Number); mx = Math.max(mx, lx + 1); my = Math.max(my, ly + 1); }
     return x.openTenbou({ h, openModal, closeModal, store, bookId: book.id, note, addCoin, objects: home.objects, TYPES: OBJECT_TYPES, mapW: mx || undefined, mapH: my || undefined });
   });
-  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.53.2').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
+  if (o.type === 'b_planetarium') return import('./planetarium.js?v=0.54.0').then((x) => x.openPlanetarium({ h, openModal, closeModal, store, bookId: book.id, note, addCoin }));
   if (t.built) return message(t.name, BUILDABLES.find((b) => b.type === o.type)?.desc || '');
   if (t.soon) return message(t.name, 'いま じゅんびちゅう だよ。もうすこし まってね。');
 }
@@ -745,7 +746,7 @@ function plantStage(p, now = new Date()) {
 const plantImgs = {};
 function plantSprite(o) {
   const key = o.plant ? `hana_${o.plant.kind}_${plantStage(o.plant).st + 1}` : 'hana_asagao_1'; // たねを まく まえ・とった あとは 土だけの はたけ
-  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.53.2`; }
+  if (plantImgs[key] === undefined) { plantImgs[key] = null; const im = new Image(); im.onload = () => { plantImgs[key] = im; }; im.src = `assets/home/${key}.webp?v=0.54.0`; }
   return plantImgs[key];
 }
 function openGarden(o) {
@@ -1946,7 +1947,7 @@ function drawMon(m, cx, cy) {
 const GATE = { type: 'gate', gate: true };
 function unclaimedEvent() { return doneEvents().find((e) => !claimedEvents.includes(e.id)); }
 const eventImgs = {};
-for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.53.2'], ['t0', 'assets/home/xmas_tree0.webp?v=0.53.2'], ['t1', 'assets/home/xmas_tree1.webp?v=0.53.2'], ['t2', 'assets/home/xmas_tree2.webp?v=0.53.2'], ['t3', 'assets/home/xmas_tree3.webp?v=0.53.2']]) {
+for (const [k, src] of [['gate', 'assets/home/event_gate.webp?v=0.54.0'], ['t0', 'assets/home/xmas_tree0.webp?v=0.54.0'], ['t1', 'assets/home/xmas_tree1.webp?v=0.54.0'], ['t2', 'assets/home/xmas_tree2.webp?v=0.54.0'], ['t3', 'assets/home/xmas_tree3.webp?v=0.54.0']]) {
   const im = new Image(); im.onload = () => { eventImgs[k] = im; }; im.src = new URL('../' + src, import.meta.url).href;
 }
 function drawGate(now) {
@@ -2096,11 +2097,12 @@ async function loadRoom() {
 }
 // へやの 大きさ（v0.23.0）
 function applyRoomSize() { Object.assign(ROOM, room?.big ? ROOM_BIG : ROOM_SMALL); }
-async function saveRoom() { await store.set(`${book.id}/room`, room); }
+async function saveRoom() { if (visiting) return; await store.set(`${book.id}/room`, room); }
 
 async function enterRoom() {
   if (scene === 'room') return;
-  if (!room) await loadRoom();
+  if (visiting && !visiting.hasRoom) return;
+  if (!room && !visiting) await loadRoom();
   pathQueue = []; pendingInteract = null; heldDir = null;
   islandPos = { x: player.x, y: player.y, dir: player.dir };
   await saveHome();
@@ -2130,6 +2132,10 @@ function roomFacing() {
 }
 function roomInteract(it) {
   const f = FURNITURE[it.type];
+  if (visiting) { // v0.54.0：ともだちの へや
+    if (f.act === 'shelf') return openShelf();
+    return message(`${visiting.name}の へや`, `${f.name}だね。ともだちの へやは 見るだけ だよ。`);
+  }
   if (f.act === 'desk') return openDesk();
   if (f.act === 'shelf') return openShelf();
   if (f.act === 'bed') return message('ベッド', `${book.name}さんの ベッド。\nよく ねると、あたまも からだも げんきに なるよ。`);
@@ -2498,12 +2504,12 @@ async function grantBeta() {
   if (added) message('🚩 せんこう たんけんたい', 'ハテナリアを だれよりも はやく たんけんして くれて ありがとう！\nかざりだなに「せんこう たんけんたい」の きねんバッジが ならんだよ。\nこの バッジは、ずっと のこるよ。');
 }
 async function openShelf() {
-  const list = (await store.get(`${book.id}/collection`, [])) || [];
+  const list = visiting ? (visiting.col || []) : ((await store.get(`${book.id}/collection`, [])) || []);
   openModal((m) => {
     m.className = 'modal build shelf';
-    m.append(h('h2', {}, '🏆 かざりだな'));
+    m.append(h('h2', {}, visiting ? `🏆 ${visiting.name}の かざりだな` : '🏆 かざりだな'));
     if (!list.length) {
-      m.append(h('p', { class: 'body' }, 'まだ なにも ないよ。\nしまで がんばると、バッジや トロフィーが ここに ならぶよ。'));
+      m.append(h('p', { class: 'body' }, visiting ? 'まだ なにも かざって いないよ。' : 'まだ なにも ないよ。\nしまで がんばると、バッジや トロフィーが ここに ならぶよ。'));
     } else {
       const box = h('div', { class: 'shelf-box', 'data-scroll': '1' });
       for (const s of [...SUBJECT_ORDER, ...new Set(list.map((x) => x.subject))].filter((v, i, a) => a.indexOf(v) === i)) {
@@ -2962,9 +2968,9 @@ function drawBalloonHint(now, cx, cy) {
   ctx.restore();
 }
 const GUIDE_STEPS = [
-  { img: 'assets/home/isle_home.webp?v=0.53.2', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
+  { img: 'assets/home/isle_home.webp?v=0.54.0', title: 'ききゅうで しまへ', body: 'ききゅう のりばで「しらべる」と、いろいろな きょうかの しまへ いけるよ。\nみぎうえの「🎈 しまめぐり」からも いけるよ。' },
   { mats: true, title: 'しまで まなぶ', body: 'しまで もんだいに こたえると、コインと そざいが もらえるよ。\nいろいろな しまで まなぶと、いろいろな そざいが あつまるよ。' },
-  { img: 'assets/home/bld_house.webp?v=0.53.2', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
+  { img: 'assets/home/bld_house.webp?v=0.54.0', title: 'ホームを つくる', body: 'もらった コインと そざいで、たてものを たてたり、いえに かぐを おいたり、ふくを かったり できるよ。\n「やること」の ボードも 見てね。' },
 ];
 function openTutorial(i = 0) {
   const st = GUIDE_STEPS[i], last = i === GUIDE_STEPS.length - 1;
@@ -3315,11 +3321,25 @@ const visitDay = () => new Date().toISOString().slice(0, 10);
 function snapOf(hm) { const { player: _p, readNotices: _r, decoStock: _d, ...rest } = hm; return JSON.stringify(rest); }
 async function uploadIsland() {
   if (!cls?.settings?.visit || cls.teacher || cls.invalid || PREVIEW) return;
-  const s = JSON.stringify({ ...JSON.parse(snapOf(home)), look: { hero: profile?.hero || {}, color: tagColor(profile?.color) } }); let hsh = 0; // v0.32.0：すがたと いろも for (let i = 0; i < s.length; i++) hsh = (hsh * 31 + s.charCodeAt(i)) | 0;
+  // v0.54.0：へや（かぐの ならび）と かざりだなも のせる。シートの 1マスに 入る 大きさ（4万字）まで
+  const rm = room || (await store.get(`${book.id}/room`));
+  const vroom = rm && Array.isArray(rm.items) ? { items: rm.items, wall: rm.wall, walls: rm.walls, floor: rm.floor, big: !!rm.big } : null;
+  const col = ((await store.get(`${book.id}/collection`, [])) || []).map((x) => ({ subject: x.subject, name: x.name, img: x.img, kind: x.kind }));
+  const base = { ...JSON.parse(snapOf(home)), look: { hero: profile?.hero || {}, color: tagColor(profile?.color) } }; // v0.32.0：すがたと いろも
+  if (vroom && JSON.stringify({ ...base, room: vroom }).length < 40000) base.room = vroom;
+  let n = col.length; while (n > 0 && JSON.stringify({ ...base, col: col.slice(0, n) }).length > 40000) n = Math.floor(n * .8);
+  if (n) base.col = col.slice(0, n);
+  const s = JSON.stringify(base); let hsh = 0; for (let i = 0; i < s.length; i++) hsh = (hsh * 31 + s.charCodeAt(i)) | 0;
   const key = `${s.length}:${hsh}`;
   if ((await store.get(`${book.id}/visitSent`)) === key) return;
-  const r = await classroom.visit(book.id, 'put', { snap: s });
+  const r = await classroom.visit(book.id, 'put', { snap: JSON.stringify({ ...base, at: new Date().toISOString() }) }); // at：いつの しまか（v0.54.0）
   if (r && r.ok) await store.set(`${book.id}/visitSent`, key);
+}
+// いつの しまか（v0.54.0）：「12月4日 午後3時の ようす」（1年は「ごご」「じ」）
+function visitWhen(at) {
+  const d = new Date(at); if (!at || isNaN(d)) return '';
+  const g = Number(profile?.grade || book.grade) || 1, hr = d.getHours(), pm = hr >= 12, h12 = hr % 12 || 12;
+  return g >= 2 ? `${d.getMonth() + 1}月${d.getDate()}日 ${pm ? '午後' : '午前'}${h12}時の ようす` : `${d.getMonth() + 1}月${d.getDate()}日 ${pm ? 'ごご' : 'ごぜん'}${h12}じの ようす`;
 }
 async function openFriends() {
   if (modalOpen || visiting) return;
@@ -3360,14 +3380,17 @@ async function startVisit(n, name) {
   if (editMode) return;
   if (scene === 'room') exitRoom();
   await saveHome();
-  visiting = { n, name, stash: { home, player: { x: player.x, y: player.y, dir: player.dir } } };
-  const look = snap.look || null; delete snap.look;
+  visiting = { n, name, stash: { home, room, player: { x: player.x, y: player.y, dir: player.dir } }, col: Array.isArray(snap.col) ? snap.col : null, hasRoom: !!snap.room };
+  const look = snap.look || null, at = snap.at || '';
+  if (snap.room && Array.isArray(snap.room.items)) { room = { storage: {}, ...snap.room }; room.walls = room.walls || ['stripe', 'flower']; applyRoomSize(); loadRoomImages(); }
+  delete snap.look; delete snap.room; delete snap.col; delete snap.at;
   home = { ...DEFAULT_HOME(), ...snap, player: { x: 7, y: 8, dir: 'up' } };
   migrateHome(home); refreshLand();
   const b = home.objects.find((o) => o.type === 'balloon');
   if (b) Object.assign(player, { x: b.x, y: b.y + OBJECT_TYPES.balloon.h, dir: 'down' }); else Object.assign(player, home.player);
   player.fx = player.x; player.fy = player.y; pathQueue = [];
-  document.getElementById('visitname').textContent = `👫 ${name}の しま`;
+  const when = visitWhen(at);
+  document.getElementById('visitname').textContent = `👫 ${name}の しま${when ? `（${when}）` : ''}`;
   const sb = document.getElementById('v-stamp'); const st = (await store.get(`${book.id}/stampLog`)) || {};
   sb.disabled = st.day === visitDay() && (st.to || []).includes(n); sb.textContent = sb.disabled ? '🌟 おくったよ' : '🌟 すてき！';
   document.body.classList.add('visiting');
@@ -3379,6 +3402,8 @@ async function startVisit(n, name) {
 }
 function endVisit() {
   if (!visiting) return;
+  if (scene === 'room') { scene = 'island'; document.body.classList.remove('in-room'); }
+  room = visiting.stash.room; if (room) { applyRoomSize(); loadRoomImages(); }
   home = visiting.stash.home; refreshLand();
   Object.assign(player, visiting.stash.player); player.fx = player.x; player.fy = player.y; pathQueue = [];
   visiting = null; friendHero = null; document.body.classList.remove('visiting'); renderHud();
@@ -3663,7 +3688,7 @@ function heroGender() { return profile?.hero?.gender === 'girl' ? 'girl' : 'boy'
 
 // ------------------------------------------------------------------ タイトル画面
 // ブラウザを開いて最初の1回だけ出す（島から戻ったときや、同じタブで開き直したときは出さない）
-const LOGO_SRC = 'assets/home/logo.webp?v=0.53.2';
+const LOGO_SRC = 'assets/home/logo.webp?v=0.54.0';
 function titleShownThisSession() { try { return sessionStorage.getItem('hatenaria-title') === '1'; } catch { return false; } }
 function markTitleShown() { try { sessionStorage.setItem('hatenaria-title', '1'); } catch { /* 使えなくても動く */ } }
 const openGuide = () => { location.href = new URL('./asobikata.html', import.meta.url).href; };
@@ -3783,6 +3808,6 @@ async function start() {
   classroom.flush(book.id);
   classroom.flushBugs(book.id); // 🐞 の 知らせ（0.31.0）
   // テスト用
-  window.__home = { openTutorial: () => openTutorial(0), guide: () => guide, openRoomMenu: async () => { if (!room) await enterRoom(); openRoomMenu(); }, openKisekae: () => openKisekae(), openLab: () => interact({ type: 'b_lab' }), openTsuri: () => interact({ type: 'b_tsuribori' }), openIkimono: () => interact({ type: 'b_ikimonokan' }), grantPlayTickets, openLib: (o) => interact(o || home.objects.find((x) => x.type === 'b_library') || { type: 'b_library' }), PLANTS, openGarden, plantStage, openSky: () => interact({ type: 'b_planetarium' }), openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openIslands, openTenbou: () => interact({ type: 'b_tenboudai' }), openCafe: () => interact({ type: 'b_cafe' }), openTower: () => interact({ type: 'b_tower' }), openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
+  window.__home = { exitRoom: () => exitRoom(), sceneNow: () => scene, roomNow: () => room, openShelf: () => openShelf(), openTutorial: () => openTutorial(0), guide: () => guide, openRoomMenu: async () => { if (!room) await enterRoom(); openRoomMenu(); }, openKisekae: () => openKisekae(), openLab: () => interact({ type: 'b_lab' }), openTsuri: () => interact({ type: 'b_tsuribori' }), openIkimono: () => interact({ type: 'b_ikimonokan' }), grantPlayTickets, openLib: (o) => interact(o || home.objects.find((x) => x.type === 'b_library') || { type: 'b_library' }), PLANTS, openGarden, plantStage, openSky: () => interact({ type: 'b_planetarium' }), openGifts, checkGifts, openPosterForm, player, get home() { return home; }, get T() { return T; }, camera, version: HOME_VERSION, get editMode() { return editMode; }, expandCandidates, get scene() { return scene; }, get room() { return room; }, get roomEdit() { return roomEdit; }, enterRoom, exitRoom, roomPt, roomTileAt, walkable, openEvent, gateTile, treeTile, openKisekae, openSchool, refreshHomework, openMissions, refreshCrowns, get crownTotal() { return crownTotal; }, get hwProg() { return hwProg; }, get wardrobe() { return wardrobe; }, openGacha, pullGacha, grantDailyTickets, openExchange, openSell, monTile, isMon, openTeacherClasses, openGp, gpQuestion, openFriends, openIslands, openTenbou: () => interact({ type: 'b_tenboudai' }), openCafe: () => interact({ type: 'b_cafe' }), openTower: () => interact({ type: 'b_tower' }), openRoomExpand, startVisit, endVisit, uploadIsland, get visiting() { return visiting; }, get friendHero() { return friendHero; } };
 }
 start();

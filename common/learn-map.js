@@ -16,11 +16,11 @@
 // cells の soon：まだ ない マスに 出す ことば（ふつう「じゅんびちゅう」。'' で 出さない。例：'せいかつかで まなぶよ'）。strands の note：行の 名前の 下の 小さい せつめい
 
 import { rich } from './quiz-kit.js';
-import { installFitText } from './fit-text.js?v=0.53.2';
+import { installFitText } from './fit-text.js?v=0.54.0';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
-export const LEARN_MAP_VERSION = '0.3.0';
+export const LEARN_MAP_VERSION = '0.3.1';
 
 const CSS = `
 .lm{position:fixed;inset:0;z-index:900;display:flex;align-items:stretch;justify-content:center;background:rgba(40,60,70,.35);padding:clamp(6px,1.4vh,12px);
@@ -168,8 +168,8 @@ export function openLearnMap(data, progress = {}, opts = {}) {
   function drawPath() {
     body.innerHTML = '';
     const head = h('div', 'lm-head'), gs = h('div', 'lm-grades');
-    for (let g = 1; g <= 6; g++) {
-      const b = h('button', 'lm-g', `${g}年`); b.type = 'button'; b.setAttribute('aria-pressed', String(g === grade));
+    for (let g = 1; g <= (grades.includes(7) ? 7 : 6); g++) { // 0.3.1：中学校（grade 7）の みちのりが ある ときは「中学」の タブ
+      const b = h('button', 'lm-g', g === 7 ? '中学' : `${g}年`); b.type = 'button'; b.setAttribute('aria-pressed', String(g === grade));
       if (!grades.includes(g)) { b.disabled = true; b.title = 'じゅんびちゅう'; }
       b.addEventListener('click', () => { grade = g; focusStrand = null; drawPath(); body.querySelector('.lm-g[aria-pressed="true"]')?.focus(); });
       gs.appendChild(b);
