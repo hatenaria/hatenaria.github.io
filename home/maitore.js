@@ -1,7 +1,7 @@
 // ハテナリア ホーム：🔁 まいトレ（0.58.0・仕様書「まいトレ 仕様書（第1段：けいさん）」）
 // がっこうの いちばん ひだりの タブ。百ます（同じ ならびを 1しゅうかん）で、まいにち すこしずつ きたえる。
 // 記録は `${bookId}/maitore` に。ほかの 子とは くらべない（じぶんの 記録だけ）。
-export const MAITORE_VERSION = '0.58.0';
+export const MAITORE_VERSION = '0.59.0';
 
 // ------------------------------------------------------------------ 形（form）
 // grid：たて（rows）と よこ（cols）の 数が まじわる ますに こたえる。sub は 上（cols）が ひかれる 数
@@ -27,6 +27,16 @@ const STEP_DAYS = 14;
 // 習ってから えらべる（その 学年より 上なら いつも えらべる）
 const NEED = { mul100: ['math.g2.A.kuku', 2], div100: ['math.g3.A.div', 3], rem100: ['math.g3.A.rem', 3] };
 
+// けいさん1分チャレンジ（算数アイランド v0.43.0 の スタジアム）へ：まいトレの 形 → 種目。記録は 島の スタジアムと 同じ 1つ
+export const K1M_OF = { add10: 'add1', add25: 'add2', add100: 'add2', sub10: 'sub1', sub25: 'sub2', sub100: 'sub2', mul100: 'mul1', div100: 'div1', rem100: 'div4' };
+const K1M_GRADES = { add1: [1], add2: [1], sub1: [1], sub2: [1], mul1: [2], div1: [3], div4: [3] };
+/** その 子の スタジアムに その 種目が あるか（島の k1mWorlds と 同じ きまり。1年は 島の しゅもくに おきかえて くれる） */
+export function k1mFor(form, g, settings = {}) {
+  const id = K1M_OF[form]; if (!id) return null;
+  const gs = K1M_GRADES[id], sc = settings?.stadium || 'grade';
+  const ok = sc === 'all' ? true : sc === 'upto' ? gs[0] <= g : (gs.includes(g) || (g >= 5 && gs[0] >= 3 && gs[0] <= g));
+  return ok ? id : null;
+}
 /** 目標タイム（びょう）。先生の せってい maitoreTarget[form] が あれば それ */
 export function targetSec(form, g, settings = {}) {
   const t = settings?.maitoreTarget?.[form]; if (Number(t) > 0) return Number(t);
@@ -131,7 +141,7 @@ export async function renderMaitore(body, ctx) {
     `${SIGN[FORMS[f].op]} ${FORMS[f].label}`, mt.best[f] ? h('small', {}, `⭐ ${fmt(mt.best[f].ms)}`) : null))));
   body.append(h('div', { class: 'hopts mt-more' },
     h('button', { class: 'btn xmat', disabled: '', 'data-act': 'mtflash' }, '⚡ フラッシュ', h('small', {}, 'じゅんびちゅう')),
-    h('button', { class: 'btn xmat', disabled: '', 'data-act': 'mt1min' }, '⏱ 1ぷん チャレンジ', h('small', {}, 'じゅんびちゅう')),
+    (() => { const k = ctx.goK1m && k1mFor(rec, g, ctx.settings); return h('button', { class: 'btn xmat', ...(k ? {} : { disabled: '' }), 'data-act': 'mt1min', onclick: () => k && ctx.goK1m(k) }, '⏱ 1ぷん チャレンジ', h('small', {}, k ? 'さんすうの しまで' : 'いまの けいさんには ないよ')); })(),
     h('button', { class: 'btn xmat', 'data-act': 'mtcal', onclick: () => openRecord(ctx) }, '📅 きろく')));
   body.append(h('p', { class: 'body small' }, 'おなじ ならびを 1しゅうかん（げつようから にちようまで） くりかえすよ。\nきのうの じぶんより はやく なるかな？'));
 }
@@ -364,6 +374,8 @@ function showResultScreen(ctx, form, r) {
     for (const b of r.badges.filter((x) => x.id.startsWith('days'))) msgs.push(`🏆 ${b.name}！ つづけて えらいね。`);
     msgs.push(r.coin ? `🪙${r.coin} もらったよ。` : 'きょうの コインは もう おしまい。きろくは のこるよ。');
     m.append(h('h2', {}, `🔁 ${FORMS[form].label}`), ...lines, h('p', { class: 'body mt-msgs' }, msgs.join('\n')),
+      (() => { const k = ctx.goK1m && k1mFor(form, ctx.grade, ctx.settings); return k ? h('div', { class: 'mt-k1m' }, h('span', {}, 'ちがう もんだいでも できるかな？'),
+        h('button', { class: 'btn go small', 'data-act': 'mtk1m', 'data-k1m': k, onclick: () => ctx.goK1m(k) }, '⏱ けいさん1ぷんにも ちょうせん！')) : null; })(),
       h('div', { class: 'row end' },
         h('button', { class: 'btn', 'data-act': 'mtend', onclick: () => ctx.back() }, 'おわる'),
         h('button', { class: 'btn go', 'data-act': 'mtagain', 'data-default': '', onclick: () => play(ctx, form) }, '🔁 もう いっかい')));
