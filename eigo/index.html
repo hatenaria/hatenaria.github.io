@@ -156,7 +156,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #pDots i.self{background:var(--ac)}
 #pDots i.hint{background:var(--ac);opacity:.55}
 #pDots i.miss{background:#f3b6a8}
-#pBody{display:flex;align-items:center;justify-content:center}
+#pBody{display:flex;align-items:center;justify-content:center;align-items:safe center;justify-content:safe center}
 .qwrap{display:flex;flex-direction:column;align-items:center;gap:calc(2.4vh / var(--pz,1));width:100%;max-width:1100px;margin:auto 0}
 .qhead{display:flex;align-items:center;gap:22px;justify-content:center}
 .say{width:calc(15vh / var(--pz,1));height:calc(15vh / var(--pz,1));min-width:92px;min-height:92px;max-width:128px;max-height:128px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;padding:0;
@@ -439,7 +439,9 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .stop{display:flex;gap:18px;font-size:30px;align-items:center;font-family:var(--en)}
 .stop .tm,.stop .sc{background:#fff;border-radius:999px;padding:6px 26px;min-width:4.5em;box-shadow:0 5px 0 var(--shadow)}
 .stop .tm{color:#c0606a}.stop .sc{color:#3f8f30}
-.count{font-size:140px;color:var(--ac);font-family:var(--en);text-shadow:0 7px 0 #fff}
+.count{font-size:140px;color:var(--ac);font-family:var(--en);text-shadow:0 7px 0 #fff;
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}/* 3・2・1 は 上に かさねる（ならびの 高さに 入れない） */
+.count:empty{display:none}
 
 /* けっか・あそびかた（小さい まど） */
 .ov{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(70,50,40,.35);padding:12px}
@@ -468,6 +470,11 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 @media (max-height:700px){.aside .nushi{width:120px}.talk .face{width:70px;height:70px}.talk .tx{font-size:18px}.ucard{min-height:70px}}
 @media (max-width:700px),(max-height:520px){#dpad{grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px)}#act{width:92px;height:92px;right:calc(210px + env(safe-area-inset-right))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* よこ画面 かぎり（ホーム 0.61.0。さんすうの しまと 同じ） */
+#rotate{position:fixed;inset:0;z-index:10000;background:#fff2cf;display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:16px;color:#8a5a3c;font-size:32px;font-weight:bold}
+#rotate div{font-size:80px}
+@media (orientation:portrait){#rotate{display:flex}}
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}
@@ -493,7 +500,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.13</div>
+  <div id="ver">えいごの しま v0.9.14</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -501,6 +508,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
     <span></span><button class="dbtn" data-d="down" type="button" aria-label="した">▼</button><span></span>
   </div>
 </div>
+<div id="rotate"><div>📱↻</div>よこむきに してね</div>
 <div id="toast" role="status"></div>
 
 <div id="panel" class="sheet" role="dialog" aria-modal="true"><div class="sin" id="pnl"></div></div>
@@ -527,6 +535,9 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <div class="hnav"><button class="btn sub2" id="hPrev" type="button">◀ まえ</button><div class="hdots" id="hDots"></div><button class="btn ac" id="hNext" type="button">つぎ ▶</button></div>
 </div></div>
 
+<script>/* たて向きで「よこむきに してね」が 出て いる ときは、うらの 画面を inert に する（v0.39.4。キーボードで うらへ 行かない・点検も うらを 見ない） */
+(()=>{try{const mq=matchMedia('(orientation:portrait)');const f=()=>{for(const el of document.body.children){if(el.id==='rotate'||el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;if(mq.matches){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.rotInert='1';}}else if(el.dataset.rotInert){el.removeAttribute('inert');delete el.dataset.rotInert;}}};
+mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);new MutationObserver(f).observe(document.body,{childList:true});f();}catch(e){}})();</script>
 <script>
 // =====================================================================
 // ハテナリア つなぎ口（island-link.js） 版 0.1.6
@@ -608,7 +619,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.13',APP_ID='eigo-island';
+const APP_VERSION='0.9.14',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -715,6 +726,24 @@ const nChoices=()=>GRADE<=1?3:4;
 /* パネルの 大きさ（14-18 B）：画面が 大きい ときは 幅も 字も いっしょに 大きく */
 function fitZoom(){const k=Math.max(1,Math.min(innerWidth/1440,innerHeight/900,1.35));document.documentElement.style.setProperty('--pz',k.toFixed(3));}
 addEventListener('resize',fitZoom);fitZoom();
+/* 問題画面を 画面いっぱいに 大きく（ホーム 0.61.0「よこ画面 かぎり・大きく」）。
+   #pBody の 中身を まるごと zoom で 大きく し、スクロールが 出ない いちばん 大きい 倍率を さがす（0.6〜1.9 倍）。
+   ぬしの ふきだしが 出て いない ときは、その ぶんの 高さを 下に あけて おく（出ても 問題が 動かない・かくれない） */
+const TALK_H=128;
+function playFits(b){return b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1;}
+function fitPlay(){const b=$('#pBody'),el=b&&b.firstElementChild;if(!el||!$('#play').classList.contains('on'))return;
+  padTalk();b.style.alignItems=b.style.justifyContent='flex-start';/* はかる ときは 上・左に よせる（まん中に よせると 上に はみだした ぶんが 見えない） */
+  let lo=0.6,hi=1.9;el.style.zoom=hi;if(!playFits(b)){for(let i=0;i<8;i++){const m=(lo+hi)/2;el.style.zoom=m;if(playFits(b))lo=m;else hi=m;}el.style.zoom=lo;}
+  b.style.alignItems=b.style.justifyContent='';b.scrollTop=0;b.scrollLeft=0;}
+function padTalk(){const b=$('#pBody'),t=$('#pTalk');b.style.paddingBottom=$('#play').dataset.talk&&t.hidden?(16+TALK_H)+'px':'';}
+let fitQ=0;function fitSoon(){cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(fitPlay);}
+addEventListener('resize',fitSoon);
+(function(){const b=document.getElementById('pBody');if(!b)return;
+  new MutationObserver(fitSoon).observe(b,{childList:true});
+  /* 中身が あとから 大きく なって はみだした とき（絵の 読みこみ・字の 読みこみ・ふきだしが 2行 など）だけ 合わせ直す */
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!playFits(b))fitSoon();});ro.observe(b);new MutationObserver(()=>{const el=b.firstElementChild;if(el)ro.observe(el);}).observe(b,{childList:true});}
+  const t=document.getElementById('pTalk');if(t)new MutationObserver(()=>{padTalk();if(!playFits(b))fitSoon();}).observe(t,{attributes:true,attributeFilter:['hidden']});
+})();
 
 /* チャレンジ ノートの タグ（設計書 7-2b） */
 const TAGS={
@@ -1065,7 +1094,7 @@ let talkHost='sam';
 function showTalk(kind,html,o){o=o||{};const t=$('#pTalk');t.className='talk '+kind;t.hidden=false;$('#pFace').src=face(talkHost,o.ex);$('#pWho').textContent=NAME[talkHost];$('#pTx').innerHTML=html;
   const nb=$('#pNext');nb.hidden=!o.next;nb.onclick=o.next||null;if(o.next)setTimeout(()=>nb.focus({preventScroll:true}),80);}
 function hideTalk(){$('#pTalk').hidden=true;$('#pNext').hidden=true;}
-function openPlay(title,n,area){busy=true;held=null;area=area||'annai';$('#play').dataset.area=area;talkHost=HOST[area]||'sam';hideTalk();$('#pTitle').textContent=title;const d=$('#pDots');d.innerHTML='';for(let i=0;i<(n||0);i++)d.append(h('i'));
+function openPlay(title,n,area){busy=true;delete $('#play').dataset.talk;held=null;area=area||'annai';$('#play').dataset.area=area;talkHost=HOST[area]||'sam';hideTalk();$('#pTitle').textContent=title;const d=$('#pDots');d.innerHTML='';for(let i=0;i<(n||0);i++)d.append(h('i'));
   $('#pBody').innerHTML='';$('#play').classList.add('on');{const q=$('#quitAsk');if(q)q.remove();}}
 function dots(i,res){[...$('#pDots').children].forEach((e,k)=>{e.className=k<res.length?res[k].status:k===i?'now':'';});}
 function closePlay(){{const q=$('#quitAsk');if(q)q.remove();}stopSay();$('#play').classList.remove('on');SESS=null;}
@@ -1251,7 +1280,7 @@ function problemForTag(tag){
 function unitFor(k){const ug=ugOf(GRADE);for(const g of [ug,5,4,3,2,6,1]){const u=units(g).find(x=>x.k===k);if(u)return u;}return null;}
 /* ---------- 5もんの クイズ ---------- */
 function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mode:'lesson'|'note'|'adv',hw,again} */
-  openPlay(cfg.title,cfg.problems.length,cfg.area);
+  openPlay(cfg.title,cfg.problems.length,cfg.area);$('#play').dataset.talk='1';
   const R=SESS={recMode:'unit',...cfg,i:0,res:[],t0:performance.now(),noteNew:[],noteDone:[]};
   const body=$('#pBody');
   const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK});
@@ -2051,7 +2080,7 @@ function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
   const ch=shuffle(J.choose.filter(c=>up||!c.pair)).slice(0,up?8:6);
   const items=[...J.notice.map(n=>({st:1,n})),{st:'rule'},...ch.map(c=>({st:2,c})),...(up?shuffle(J.order).slice(0,3).map(o=>({st:'o',o})):[]),...(up?J.write.map(w=>({st:3,w})):[]),{st:4}];
   const scored=items.filter(x=>x.st!=='rule'&&x.st!==4).length;
-  openPlay(`🚪 ${J.name}`,scored+1,'oka');const R=SESS={t0:performance.now(),res:[],hw:hw||null,alive:true,urls:[],recMode:'unit'};
+  openPlay(`🚪 ${J.name}`,scored+1,'oka');$('#play').dataset.talk='1';const R=SESS={t0:performance.now(),res:[],hw:hw||null,alive:true,urls:[],recMode:'unit'};
   const alive=()=>R.alive&&SESS===R;let A=null;R.onQuit=()=>{R.alive=false;if(A)A.destroy();try{spRecord.stop&&spRecord.stop();}catch(e){}R.urls.forEach(x=>URL.revokeObjectURL(x));};
   const body=$('#pBody');const STG={1:'① きづく',2:'② えらぶ',o:'② ならべる',3:'③ かく',4:'④ つかう'};
   const stg=h('div',{class:'jstg'}),sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK}),pic=h('div',{class:'qpic'}),txt=h('div',{class:'qtext'}),area=h('div',{class:'qarea'}),fb=h('div',{class:'fb'});
