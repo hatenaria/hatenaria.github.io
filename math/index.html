@@ -475,7 +475,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.42.1</div>
+  <div id="proto">さんすう アイランド v0.43.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3004,12 +3004,20 @@ async function fluEnd(){F.run=false;$('#fluPad').style.visibility='hidden';$('#f
     (best&&prev!=null?'<div class="best">🎉 しんきろく！</div>':`<div>さいこう：${Math.max(prev||0,sc)}てん</div>`)+`<div><span class="rank ${fluRank(F.skill,sc)}">${fluRank(F.skill,sc)}</span> ランク${(n=>n?`　あと ${n.need}てんで ${n.rk}ランク`:'')(fluNextRank(F.skill,Math.max(prev||0,sc)))}</div>`+
     (k?`<div>${k===10?'👑 れんしゅう スタンプが 10こ！':`📮 れんしゅう スタンプ ${Math.min(k,10)} / 10`}</div>`:'')+
     (miss.length?`<div style="font-size:18px">まちがえた もんだい：${[...new Set(miss.map(x=>x.key))].slice(0,6).join('　')}</div>`:'')+
-    '<div class="btns"><button class="big" id="fluAgain" type="button">もういちど</button><button class="big" id="fluBack" type="button">おわる</button></div>';
+    '<div class="btns"><button class="big" id="fluAgain" type="button">もういちど</button><button class="big" id="fluBack" type="button">おわる</button>'+(F.from==='maitore'?'<button class="big" id="fluMaitore" type="button">🏠 まいトレに もどる</button>':'')+'</div>';
   $('#fluEnd').classList.add('on');
   $('#fluAgain').addEventListener('click',()=>{const w=F.w,fr=F.from;$('#flu').classList.remove('on');startFluency(w,fr);});
   $('#fluBack').addEventListener('click',fluClose);$('#fluBack').focus({preventScroll:true});
+  {const mb=$('#fluMaitore');if(mb)mb.addEventListener('click',async()=>{mb.disabled=true;try{await flush();}catch(e){}location.href='../index.html?back=maitore';});}
   speak(`${sc}てん！`+(best&&prev!=null?'しんきろく！':''));}
-function fluClose(){const back=F&&F.from==='stadium';if(F)F.run=false;F=null;$('#flu').classList.remove('on');if(back){openStadium();return;}busy=false;$('#hud').classList.add('on');}
+/* ?start=math.k1m.<id>（または スタジアムの 種目ID）で 1ぷんチャレンジの 開始画面を ひらく。
+   1年は 島の 4しゅもく（たしざん・ひきざん・くりあがり・くりさがり）に おきかえる（記録を 1つに する） */
+const K1M_G1={'math.k1m.add1':'math.g1.A.add10','math.k1m.add2':'math.g1.A.addcarry','math.k1m.sub1':'math.g1.A.sub10','math.k1m.sub2':'math.g1.A.subborrow'};
+const isFluId=id=>/^math\.k1m\.[a-z0-9]+$/.test(id)||Object.values(K1M_G1).includes(id)&&/[?&]from=/.test(location.search);
+function startFluById(id,from){const ws=fluWorlds();let w=ws.find(x=>x.id===id);if(!w&&K1M_G1[id])w=ws.find(x=>x.id===K1M_G1[id]);
+  if(!w){openStadium();toast('この しゅもくは まだ ひらいて いないよ');return;}
+  startFluency(w,from||'stadium');}
+function fluClose(){const back=F&&(F.from==='stadium'||F.from==='maitore');if(F)F.run=false;F=null;$('#flu').classList.remove('on');if(back){openStadium();return;}busy=false;$('#hud').classList.add('on');}
 $('#fluGo').addEventListener('click',()=>{if(F&&!F.run)fluGo();});
 $('#fluQuit').addEventListener('click',fluClose);
 addEventListener('keydown',e=>{if(!F||!F.run||document.body.classList.contains('bgr-open')||document.body.classList.contains('pk-open'))return;
@@ -4963,7 +4971,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.42.1';
+const ISLAND_VERSION='0.43.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -5771,7 +5779,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
-window.__sq={bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
 (async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.42.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
@@ -5800,6 +5808,7 @@ window.__sq={bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island
   if(BACKT){map=MAPS.island;P.x=P.tx=15;P.y=P.ty=11;P.dir='down';}
   fit();updToggles();$('#btnStart').focus({preventScroll:true});
   try{const q=new URLSearchParams(location.search);const sv=q.get('start');if(!sv&&(ARRIVE||BACKT)){$('#sTitle').classList.remove('on');enter();if(BACKT)try{history.replaceState(null,'',location.pathname);}catch(e){}}
+  else if(sv&&isFluId(sv)){$('#sTitle').classList.remove('on');enter();const fr=q.get('from')==='maitore'?'maitore':'stadium';try{history.replaceState(null,'',location.pathname);}catch(e){}setTimeout(()=>startFluById(sv,fr),400);}   // 1ぷんチャレンジへ じかに（ホームの まいトレから、v0.43.0）
   else if(sv&&sv!=='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>startById(sv,+q.get('n')||0,q.get('hw')),400);}
   else if(sv==='note'){$('#sTitle').classList.remove('on');enter();setTimeout(()=>{if(!noteHomework(+q.get('n')||5,q.get('hw')))startDialog([{n:HK,t:'いまは チャレンジ ノートの もんだいが ないようじゃ。\nしまを ぼうけんして みよう。'}]);},400);}}catch(e){}
   /* タイトルを とばさなかった とき（はじめての 子など）は、かくした タイトルを もどす（v0.39.1） */
