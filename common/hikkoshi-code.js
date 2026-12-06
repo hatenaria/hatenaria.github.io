@@ -43,9 +43,16 @@ export function checkHikkoshiValues(v) {
  */
 export function makeHikkoshiCode(v, opts = {}) {
   const c = checkHikkoshiValues(v); if (!c.ok) return c;
-  const day = dayOf(opts.date || new Date());
-  if (day < 0 || day > 4095) return { ok: false, error: 'bad_date' };
+  if (!opts || typeof opts !== 'object' || Array.isArray(opts)) return { ok: false, error: 'bad_value', field: 'options' };
+  const issuedDate = opts.date == null ? new Date() : opts.date;
+  let stamp;
+  try { stamp = Date.prototype.getTime.call(issuedDate); }
+  catch (_) { return { ok: false, error: 'bad_date' }; }
+  if (!Number.isFinite(stamp)) return { ok: false, error: 'bad_date' };
+  const day = dayOf(new Date(stamp));
+  if (!Number.isInteger(day) || day < 0 || day > 4095) return { ok: false, error: 'bad_date' };
   const nonce = opts.nonce != null ? opts.nonce : (typeof crypto !== 'undefined' && crypto.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296)) & 0xFFFFF;
+  if (typeof nonce !== 'number' || !Number.isInteger(nonce) || nonce < 0 || nonce > 0xFFFFF) return { ok: false, error: 'bad_value', field: 'nonce' };
   let n = BigInt(VERSION);
   for (const [k, b] of BITS) n = (n << BigInt(b)) | BigInt(c.values[k]);
   n = (n << 12n) | BigInt(day);
@@ -79,24 +86,24 @@ export function readHikkoshiCode(code) {
   return { ok: true, values, day, date, nonce, key: 'RM1' + s, saturated };
 }
 
-/** ボーナスの 計算（ハテナリア）。第1案：表は「ひっこしコード仕様書」を 見る */
+/** ボーナスの 計算（ハテナリア）。第3案（2026-12-05 決定・合計の 上限 500）：表は「ひっこしコード仕様書」を 見る */
 export const HIKKOSHI_RULE = {
   perSection: 2,          // 区画 1つ → 2コイン（最大 360）
-  answersPerCoin: 20,     // 回答 20回 → 1コイン
-  answerCap: 200,         // 回答からは 最大 200コイン（4,000回で とどく）
-  perBoss: 10,            // ボス 1つ → 10コイン（最大 250）
-  studyCap: 600,          // 学習ボーナスの 上限
-  perWin: 1,              // りか遊び 1回 → 1コイン
-  playCap: 50,            // 遊びボーナスの 上限
+  answersPerCoin: 30,     // 回答 30回 → 1コイン
+  answerCap: 130,         // 回答からは 最大 130コイン（3,900回で とどく）
+  perBoss: 8,             // ボス 1つ → 8コイン（最大 200）
+  studyCap: 460,          // 学習ボーナスの 上限
+  winsPerCoin: 1,         // りか遊び 1回 → 1コイン
+  playCap: 40,            // 遊びボーナスの 上限
   coinsPerMaterial: 10,   // 学習ボーナス 10コインごとに 理科の 素材 1こ
-  materialCap: 60,
+  materialCap: 45,
 };
 export function calcHikkoshiBonus(v, rule = HIKKOSHI_RULE) {
   const sec = v.clearedSections * rule.perSection;
   const ans = Math.min(rule.answerCap, Math.floor(v.answerCount / rule.answersPerCoin));
   const boss = v.bossClears * rule.perBoss;
   const study = Math.min(rule.studyCap, sec + ans + boss);
-  const play = Math.min(rule.playCap, v.minigameWins * rule.perWin);
+  const play = Math.min(rule.playCap, Math.floor(v.minigameWins / rule.winsPerCoin));
   const material = Math.min(rule.materialCap, Math.floor(study / rule.coinsPerMaterial));
   return { parts: { sections: sec, answers: ans, bosses: boss }, study, play, coin: study + play, material };
 }
