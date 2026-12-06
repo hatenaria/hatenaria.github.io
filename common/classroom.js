@@ -1,7 +1,7 @@
 // 先生とのつながり（共通仕様書 4章）
 // 児童の端末 → 先生のGAS：参加の登録、学習の要約（片道）。先生のGAS → 端末：クラス設定とお知らせだけ。
 // 児童の記録は先生から返ってこない。実名は送らない（出席番号とハンドルネームだけ）。
-import * as store from './store.js?v=0.59.0';
+import * as store from './store.js?v=0.60.0';
 
 const REFRESH_MS = 2 * 60 * 1000;   // クラス設定（おしらせ・宿題など）はホームを開くたびに読む。続けて開いたときだけ2分あける
 const SEND_MAX = 50;                     // 1回に送る要約の数
@@ -290,6 +290,15 @@ export async function giftClaim(bookId, ids) {
   try { return (await post(cls.url, { action: 'giftClaim', code: cls.code, number: cls.number, token: cls.token, ids }, 20000)) || null; } catch { return null; }
 }
 
+/** ひっこしコード（GAS 2.34.0）：k は 'claim' か 'done'。{ ok, state, code } か 'offline' */
+export async function hikkoshi(bookId, k, key, claim, extra = {}) {
+  const cls = await store.get(`${bookId}/class`);
+  if (!cls || !cls.url || cls.invalid) return 'offline';
+  try {
+    const res = await post(cls.url, { action: 'hikkoshi', k, code: cls.code, number: cls.number, token: cls.token, key, claim, ...extra }, 20000);
+    return res || 'offline';
+  } catch { return 'offline'; }
+}
 export async function useCode(bookId, key) {
   const cls = await store.get(`${bookId}/class`);
   if (!cls || !cls.url || cls.invalid) return 'offline';
