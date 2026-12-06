@@ -278,6 +278,10 @@ ruby rt{font-size:.45em}
 #qText.long{font-size:clamp(17px,min(4.4vh,5.6vw),34px)!important;white-space:normal!important;line-height:1.35;text-align:center;max-width:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 #pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:96vw}
 #tts,#lSpeak{display:none!important}
+/* よこ画面 かぎり・画面を 大きく つかう（ホーム 0.61.0）：答えの ボタンと 問題文を 画面の 高さに あわせて 大きく */
+#pad .num{height:clamp(64px,11vh,110px);font-size:clamp(28px,5vh,52px)}
+#pad.dig .num{width:clamp(56px,6.4vw,110px)}
+#qText.long{font-size:clamp(17px,min(4.4vh,5.6vw),42px)!important}
 .bxu{white-space:nowrap;display:inline-block}   /* 読み上げは つかわない */
 /* 大きい 画面（アプリの ウィンドウ・大きい モニター）では 図と あたらしい 答え方を 大きく（1024×768・1366×768 は 今の まま） */
 @media (min-width:1400px) and (min-height:860px){#qkBox{zoom:1.2}}
@@ -475,7 +479,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.43.0</div>
+  <div id="proto">さんすう アイランド v0.43.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -4971,7 +4975,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.43.0';
+const ISLAND_VERSION='0.43.1';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
