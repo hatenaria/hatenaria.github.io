@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.29.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.30.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -370,7 +370,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.29.0</div>
+  <div id="ver">しゃかいの しま v0.30.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -462,6 +462,8 @@ ruby{white-space:nowrap}
     <details class="small credits"><summary>絵・写真の 出典</summary>
       <p>6年 歴史の 写真は、ColBase（https://colbase.nich.go.jp/）の 画像を 加工して 作成しました（背景を ひろげ、大きさを そろえた）。</p>
       <ul><li>深鉢形土器（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/J-12074?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/J-12074</a></li><li>土偶（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J627?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J627</a></li><li>弥生土器（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/J-35002?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/J-35002</a></li><li>銅鐸（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J3?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J3</a></li><li>埴輪 農夫（九州国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/kyuhaku/J649?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/kyuhaku/J649</a></li><li>紫糸逆沢瀉威鎧（大鎧の模造・明治時代）（東京国立博物館）<br><a href="https://colbase.nich.go.jp/collection_items/tnm/F-16592?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/F-16592</a></li></ul>
+      <p>6年 歴史の 肖像（「肖像を 見て 考える」）は、つぎの 画像を 使いました。昔の 絵は、人物の まわりを 切りぬき、大きさを そろえました（『源頼朝像（模本）』は 右上の 文字を 消しました）。</p>
+      <ul><li>聖徳太子二王子像（模本）・織田信長像（模本）（東京国立博物館）：ColBase<br><a href="https://colbase.nich.go.jp/collection_items/tnm/A-9208?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/A-9208</a><br><a href="https://colbase.nich.go.jp/collection_items/tnm/A-9204?locale=ja" target="_blank" rel="noopener">https://colbase.nich.go.jp/collection_items/tnm/A-9204</a></li><li>『藤原鎌足像』『源頼朝像（模本）』『足利義政像（模本）』『徳川家康像』『本居宣長像』（京都大学総合博物館所蔵）を 加工：京都大学貴重資料デジタルアーカイブ<br><a href="https://rmda.kulib.kyoto-u.ac.jp/collection/museum/portraits" target="_blank" rel="noopener">https://rmda.kulib.kyoto-u.ac.jp/collection/museum/portraits</a></li><li>明治の 人物 12人の 肖像：出典 国立国会図書館「近代日本人の肖像」（大きさを そろえ、野口英世は 下の 文字を 切りぬいた）<br><a href="https://www.ndl.go.jp/portrait/" target="_blank" rel="noopener">https://www.ndl.go.jp/portrait/</a></li></ul>
       <p>そのほかの 歴史の 絵は「イメージ図」です（AI で 作った 絵。じっさいの ものと ちがう ところが あります）。</p>
     </details>
   </div>
@@ -560,7 +562,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.29.0',APP_ID='shakai-island';
+const APP_VERSION='0.30.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
