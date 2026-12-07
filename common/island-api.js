@@ -2,11 +2,11 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.61.0';
-import * as classroom from './classroom.js?v=0.61.0';
-import * as books from './books.js?v=0.61.0';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.61.0';
-import { installFitText } from './fit-text.js?v=0.61.0';
+import * as store from './store.js?v=0.62.0';
+import * as classroom from './classroom.js?v=0.62.0';
+import * as books from './books.js?v=0.62.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.62.0';
+import { installFitText } from './fit-text.js?v=0.62.0';
 
 export const COMMON_VERSION = '0.4.11';
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
@@ -103,9 +103,9 @@ export async function connect({ appId, subject, version = '' }) {
     /** 0.4.9：ききゅうはまから ホームや ほかの 島へ じかに とぶ 行き先の 画面を 出す（島の ききゅうはまを しらべた ときに よぶ）。
      *  行き先を えらぶと ページが かわる。「やめる」なら そのまま もどる（Promise が おわる） */
     /** 0.4.9：小窓の 中を ↑↓←→ で えらび、Esc・Backspace で もどる（common/keynav.js）。かえす 関数で とめる */
-    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.61.0'); return installKeyNav(root, opts); },
+    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.62.0'); return installKeyNav(root, opts); },
     async openBalloon() {
-      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.61.0');
+      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.62.0');
       const c = await store.get(`${p}/class`);
       return openBalloonMenu({ subject, cls: c && c.code ? c : null, grade, homeUrl: HOME_URL,
         refresh: c && c.code && !c.invalid ? () => classroom.refresh(p, { force: true }) : null });
@@ -177,7 +177,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.61.0');
+      const { openBugReport } = await import('./bug-report.js?v=0.62.0');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });

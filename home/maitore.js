@@ -1,7 +1,8 @@
 // ハテナリア ホーム：🔁 まいトレ（0.58.0・仕様書「まいトレ 仕様書（第1段：けいさん）」）
 // がっこうの いちばん ひだりの タブ。百ます（同じ ならびを 1しゅうかん）で、まいにち すこしずつ きたえる。
 // 記録は `${bookId}/maitore` に。ほかの 子とは くらべない（じぶんの 記録だけ）。
-export const MAITORE_VERSION = '0.59.0';
+export const MAITORE_VERSION = '0.62.0'; // 0.62.0：えいご タイピング（mt-typing.js）
+import { typingSection, typeRuns, typeBest, TYPE_FORM } from './mt-typing.js?v=0.62.0';
 
 // ------------------------------------------------------------------ 形（form）
 // grid：たて（rows）と よこ（cols）の 数が まじわる ますに こたえる。sub は 上（cols）が ひかれる 数
@@ -139,6 +140,7 @@ export async function renderMaitore(body, ctx) {
   body.append(h('h3', { class: 'sec' }, '✏ ほかの けいさんを えらぶ'));
   body.append(h('div', { class: 'hopts mt-forms' }, ...forms.map((f) => h('button', { class: 'btn xmat' + (f === rec ? ' on' : ''), 'data-form': f, onclick: () => play(ctx, f) },
     `${SIGN[FORMS[f].op]} ${FORMS[f].label}`, mt.best[f] ? h('small', {}, `⭐ ${fmt(mt.best[f].ms)}`) : null))));
+  await typingSection(body, ctx, mt);
   body.append(h('div', { class: 'hopts mt-more' },
     h('button', { class: 'btn xmat', disabled: '', 'data-act': 'mtflash' }, '⚡ フラッシュ', h('small', {}, 'じゅんびちゅう')),
     (() => { const k = ctx.goK1m && k1mFor(rec, g, ctx.settings); return h('button', { class: 'btn xmat', ...(k ? {} : { disabled: '' }), 'data-act': 'mt1min', onclick: () => k && ctx.goK1m(k) }, '⏱ 1ぷん チャレンジ', h('small', {}, k ? 'さんすうの しまで' : 'いまの けいさんには ないよ')); })(),
@@ -180,12 +182,16 @@ function openRecord(ctx) {
       const k = `${y}-${pad(mo + 1)}-${pad(d)}`, n = cnt[k] || (mt.days.includes(k) ? 1 : 0);
       cells.push(h('span', { class: 'mt-cd' + (n ? ' on' : '') + (n >= 3 ? ' lots' : '') + (k === ymd() ? ' now' : ''), title: n ? `${n}かい` : '' }, h('i', {}, String(d)), n ? h('b', {}, '🔁') : null));
     }
-    const forms = [...new Set(mt.runs.map((r) => r.form))];
+    const forms = [...new Set(mt.runs.filter((r) => r.kind !== 'type').map((r) => r.form))];
     const lines = forms.map((f) => {
       const wk = {}; for (const r of mt.runs) if (r.form === f && r.correct === r.total) { const w = mondayOf(new Date(r.day + 'T12:00')); wk[w] = Math.min(wk[w] ?? Infinity, r.ms); }
       const ws = Object.keys(wk).sort().slice(-8);
       return h('div', { class: 'mt-wl' }, h('b', {}, FORMS[f]?.label || f), h('span', {}, ws.map((w) => `${Number(w.slice(5, 7))}/${Number(w.slice(8))}〜 ${fmt(wk[w])}`).join('　') || 'まだ ぜんぶ せいかいの きろくが ないよ'));
     });
+    // 0.62.0：えいご タイピング（しゅうごとの いちばん おおい 文字数）
+    const tw = {}; for (const r of typeRuns(mt)) { const w = mondayOf(new Date(r.day + 'T12:00')); tw[w] = Math.max(tw[w] || 0, r.chars || 0); }
+    const tws = Object.keys(tw).sort().slice(-8);
+    if (tws.length) lines.push(h('div', { class: 'mt-wl' }, h('b', {}, '🔤 えいご タイピング（1ぷん）'), h('span', {}, tws.map((w) => `${Number(w.slice(5, 7))}/${Number(w.slice(8))}〜 ${tw[w]}もじ`).join('　'))));
     m.append(h('h2', {}, '📅 まいトレの きろく'),
       h('div', { 'data-scroll': '1', class: 'room-body' },
         h('h3', { class: 'sec' }, `${mo + 1}がつ（やった ひ：${mt.days.length}にち）`),
