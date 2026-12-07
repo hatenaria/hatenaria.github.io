@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.64.0';
-import { nearest } from './keynav.js?v=0.64.0';
+import { installFitText } from './fit-text.js?v=0.65.0';
+import { nearest } from './keynav.js?v=0.65.0';
 
-export const QUIZ_KIT_VERSION = '0.7.2'; // 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）
+export const QUIZ_KIT_VERSION = '0.7.3'; // 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -816,17 +816,29 @@ export function mountQuestion(root, question, opts = {}) {
     setTimeout(() => finish(res), opts.flash ?? FLASH);
   }
   // 0.7.2：矢印キーで 答え（えらぶ ボタン・ヒント など）の あいだを 見た目の とおりに うごく。Enter・スペースで おす。
+  // 0.7.3：答えの はしで おすと、同じ 小窓の 中の 島の ボタン（「ヒント」「✕ やめる」など）へ。そこから ↓ などで 答えに もどる。
   // 島が 自分で 矢印を つかう（preventDefault する・ほかへ うごかす）ときは 何も しない ので、二重に うごかない
+  const FOCUSABLE = 'button:not([disabled]),a[href],[tabindex="0"]';
+  const shown = (x) => x.getClientRects().length && !x.closest('[hidden],[inert]') && getComputedStyle(x).visibility !== 'hidden';
+  const scope = () => { // box を ふくむ 小窓（いちばん 外の position:fixed の 親）。なければ box の 親
+    let s = null; for (let el = box.parentElement; el && el !== document.body; el = el.parentElement) if (getComputedStyle(el).position === 'fixed') s = el;
+    return s || box.parentElement || box;
+  };
   const onArrow = (e) => {
     if (e.defaultPrevented || !box.isConnected || document.body.classList.contains('bgr-open') || document.body.classList.contains('pk-open')) return;
     const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
     const before = document.activeElement;
     setTimeout(() => {
       if (e.defaultPrevented || document.activeElement !== before || !box.isConnected) return;
-      const items = [...box.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter((x) => x.getClientRects().length && !x.closest('[hidden]'));
-      if (!items.length) return;
-      if (!items.includes(before)) { if (before && before !== document.body && !box.contains(before) && before.closest('.modal,dialog,[role=dialog]') && !before.closest('.modal,dialog,[role=dialog]').contains(box)) return; items[0].focus(); return; }
-      const nx = nearest(items, before, e.key);
+      const items = [...box.querySelectorAll(FOCUSABLE)].filter(shown); // 答えた あとは 答えの ボタンが おせない ことも ある（0 こでも よい）
+      const sc = scope();
+      if (before && before !== document.body && !sc.contains(before)) return; // ほかの 小窓に いる
+      const all = [...sc.querySelectorAll(FOCUSABLE)].filter(shown); // 島の「つぎへ」「ヒント」「✕ やめる」も ふくむ
+      if (!all.length) return;
+      if (!all.includes(before)) { (items[0] || all[0]).focus(); return; }
+      // 問題の 中では 答えの あいだを 先に。島の ボタン（つぎへ・✕ やめる）から ↑↓ は 問題の 中へ もどる のを 先に（← → は となりの 島の ボタンへ）
+      const toBox = box.contains(before) || /^Arrow(Up|Down)$/.test(e.key);
+      const nx = (toBox && items.length && nearest(items, before, e.key)) || nearest(all, before, e.key);
       if (nx) { nx.focus(); try { nx.scrollIntoView({ block: 'nearest' }); } catch { /* */ } }
     }, 0);
   };
