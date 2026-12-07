@@ -233,19 +233,21 @@ body #quiz .qk-opts:has(+ .qk-groups) > .qk-b,body #quiz .qk-group .qk-b,body #q
 /* ↑ 1行に おさまる「語」は 札の まん中に、2行以上の「文」は 左ぞろえに なる（中身の はばだけの かたまりを まん中に おく） */
 body #quiz .qk-row ~ .qk-opts:has(> .qk-b img) .qk-b img,body #quiz .qk-row .qk-b img{max-height:min(20vh,140px)}
 body #quiz .qk-row:has(~ .qk-opts .qk-b img){min-height:min(22vh,160px)}
-body #quiz .qk-group{min-height:min(150px,15vh)}
-body #quiz .qk-go{margin-top:12px}
+body #quiz .qk-group{min-height:min(150px,13vh)}
+body #quiz .qk-go{margin-top:8px}
 /* 長い 問題文（資料つき）は 行の 間を 少し つめる */
 body #quiz .qk-prompt{line-height:1.5}
 /* 選択肢が みじかい ときは、4つを 2列に（高さを とらない） */
 body #quiz .qk-opts:not(.long):not(.qk-tf):not(:has(> .qk-b img)):not(.qk-row ~ .qk-opts):not(.qk-fill ~ .qk-opts):not(:has(+ .qk-groups)){grid-template-columns:1fr 1fr}
-/* 問題番号は 右下に 小さく かさねる（高さを とらない） */
+/* 問題番号（と 先生の「ほうこく」）は 答えの 下に 1行 とる（かさねると 選択肢と 重なる） */
 body #quiz .qk{position:relative}
-body #quiz .qk > .qk-no{position:absolute;right:0;bottom:-18px;margin:0;line-height:1}
+body #quiz .qk > .qk-no{position:static;margin-top:3px;line-height:1}
 body #quiz .qk-match .col{gap:8px}
 body #quiz .qk-match ~ .qk-go{margin-top:8px}
 /* 横書きの 文は 左ぞろえ（中央ぞろえだと、さいごの 行に 数文字だけ 残る 不自然な 改行に なる） */
 body #quiz .qk-prompt,body #quiz .qk-note,body #quiz .qk-fill,body #quiz .talk .tx{text-align:left}
+/* 4択・すべて えらぶ の 選択肢は、番号を 左に たてに そろえる（2列でも 1と3、2と4が そろう） */
+body #quiz .qk-opts:not(.qk-tf):not(:has(> .qk-b img)):not(.qk-row ~ .qk-opts):not(.qk-fill ~ .qk-opts):not(:has(+ .qk-groups)) > .qk-b{justify-content:flex-start;text-align:left}
 /* たて向きでは「よこむきに してね」 */
 #rotate{position:fixed;inset:0;z-index:9999;background:#fff2cf;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#8a5a3c;font-size:32px;font-weight:bold}
 #rotate div{font-size:80px}
@@ -367,7 +369,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.25.2" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.25.3" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -378,7 +380,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.25.2</div>
+  <div id="ver">りか アイランド v0.25.3</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -399,7 +401,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.25.2" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.25.3" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -526,7 +528,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.25.2',APP_ID='rika-island';
+const APP_VERSION='0.25.3',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -992,8 +994,23 @@ async function startSet(o){await loadData();if(!ST)await loadST();
   const adv=list.every(q=>q.level==='adv');
   S={...o,adv:o.mode==='test'?false:adv,list,i:0,res:[],t0:Date.now(),events:[],extra:0,area:o.unit?o.unit.area:o.area};busy=true;held=null;path=[];
   knOff('#qRes');$('#qMain').hidden=false;$('#qRes').hidden=true;$('#quiz').classList.add('on');showQ();
-  /* 問題の 画面でも ↑↓←→ で「✕ やめる」まで 行ける（Enter で 確かめの 小窓。Esc・Backspace も 同じ） */
-  if(!KN['#qQ'])kn('#qQ',askQuit,'#quiz');}
+  /* 問題の 画面の ↑↓←→ は 共通の quiz-kit（0.7.3）に まかせる（答え → つぎへ・✕ やめる、つぎへ ↑ → 答え）。
+     部品が 動かさなかった ときだけ 島が 動かす。Esc・Backspace は「とちゅうで やめる？」 */
+  if(!KN['#qQ'])knQ();}
+function knQ(){knOff('#qQ');knLoad().then(m=>{if(!knOpen('#qQ')||KN['#qQ'])return;const root=$('#quiz');
+  const SEL='button:not([disabled]),a[href],[tabindex="0"],[data-nav]';
+  const items=()=>[...root.querySelectorAll(SEL)].filter(el=>!el.closest('[data-nonav],[hidden],[inert]')&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+  const typing=t=>t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);
+  const onKey=e=>{if(!knOpen('#qQ'))return;const k=e.key;
+    if(k==='Escape'||(k==='Backspace'&&!typing(e.target))){if(e.repeat)return;e.preventDefault();e.stopPropagation();askQuit();return;}
+    if(!/^Arrow(Up|Down|Left|Right)$/.test(k)||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(typing(e.target)&&(k==='ArrowLeft'||k==='ArrowRight'))return;
+    const before=document.activeElement;
+    /* 部品の setTimeout(0) より あとに 見る（2だん） */
+    setTimeout(()=>setTimeout(()=>{if(e.defaultPrevented||document.activeElement!==before||!knOpen('#qQ'))return;
+      const list=items();if(!list.length)return;const nx=list.includes(before)?m.nearest(list,before,k):list[0];
+      if(nx){nx.focus();try{nx.scrollIntoView({block:'nearest',inline:'nearest'});}catch(_){}}},0),0);};
+  addEventListener('keydown',onKey,true);KN['#qQ']=()=>removeEventListener('keydown',onKey,true);}).catch(()=>{});}
 function headText(){return S.mode==='test'?`📝 まとめテスト　${S.unit.name}`:S.mode==='unit'?`${AREAS[S.unit.area].emoji} ${S.unit.name}`:S.adv?'🌟 はってん もんだい':S.mode==='review'?'🔁 きょうの ふくしゅう':'📒 チャレンジ ノート';}
 /* すすみぐあい：もんだいの 数だけ 点。いまは 輪、できたら エリアの 色、まちがえたら うすい 赤 */
 function drawDots(){const D=$('#qDots');D.innerHTML='';
