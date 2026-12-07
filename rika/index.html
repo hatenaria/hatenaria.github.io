@@ -367,7 +367,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.25.1" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.25.2" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -378,7 +378,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.25.1</div>
+  <div id="ver">りか アイランド v0.25.2</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -399,7 +399,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.25.1" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.25.2" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -526,7 +526,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.25.1',APP_ID='rika-island';
+const APP_VERSION='0.25.2',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -690,7 +690,10 @@ $('#go').addEventListener('pointerdown',e=>{if(e.target.id==='go')closeGo();});
 $('#goto').addEventListener('click',()=>{if(!locked())openGo();});
 /* ↑↓←→ で 小窓の ボタンを えらぶ・Esc／Backspace で とじる（共通 keyNav、0.4.9） */
 const KN={};
-function kn(sel,onBack){knOff(sel);try{Island.keyNav($(sel),{onBack}).then(off=>{if($(sel).classList.contains('on'))KN[sel]=off;else off();}).catch(()=>{});}catch(e){}}
+/* 冒険の書が なくても 動く ように、共通の keynav.js を じかに 読む（0.25.2） */
+let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.53.2',location.href).href));
+const knOpen=(sel)=>sel==='#qRes'?!$('#qRes').hidden&&$('#quiz').classList.contains('on'):sel==='#qQ'?$('#qRes').hidden&&$('#quiz').classList.contains('on'):$(sel).classList.contains('on');
+function kn(sel,onBack,root){knOff(sel);knLoad().then(m=>{const off=m.installKeyNav($(root||sel),{onBack});if(knOpen(sel))KN[sel]=off;else off();}).catch(()=>{});}
 function knOff(sel){if(KN[sel]){try{KN[sel]();}catch(e){}delete KN[sel];}}
 function hideArea(){$('#area').classList.remove('on');knOff('#area');}
 function closeOv2(sel){if(sel==='#go')closeGo();else if(sel==='#annai')closeAnnai();else if(sel==='#area')closeArea();}
@@ -988,7 +991,9 @@ async function startSet(o){await loadData();if(!ST)await loadST();
   if(!list.length){toast('きょうの ふくしゅうは おわりだよ');busy=false;stepOffDoor();return;}
   const adv=list.every(q=>q.level==='adv');
   S={...o,adv:o.mode==='test'?false:adv,list,i:0,res:[],t0:Date.now(),events:[],extra:0,area:o.unit?o.unit.area:o.area};busy=true;held=null;path=[];
-  $('#qMain').hidden=false;$('#qRes').hidden=true;$('#quiz').classList.add('on');showQ();}
+  knOff('#qRes');$('#qMain').hidden=false;$('#qRes').hidden=true;$('#quiz').classList.add('on');showQ();
+  /* 問題の 画面でも ↑↓←→ で「✕ やめる」まで 行ける（Enter で 確かめの 小窓。Esc・Backspace も 同じ） */
+  if(!KN['#qQ'])kn('#qQ',askQuit,'#quiz');}
 function headText(){return S.mode==='test'?`📝 まとめテスト　${S.unit.name}`:S.mode==='unit'?`${AREAS[S.unit.area].emoji} ${S.unit.name}`:S.adv?'🌟 はってん もんだい':S.mode==='review'?'🔁 きょうの ふくしゅう':'📒 チャレンジ ノート';}
 /* すすみぐあい：もんだいの 数だけ 点。いまは 輪、できたら エリアの 色、まちがえたら うすい 赤 */
 function drawDots(){const D=$('#qDots');D.innerHTML='';
@@ -1049,13 +1054,13 @@ function qcClose(){$('#qConfirm').hidden=true;if(qcLast&&qcLast.isConnected)try{
 $('#qcGo').addEventListener('click',qcClose);
 $('#qcQuit').addEventListener('click',()=>{$('#qConfirm').hidden=true;doQuit();});
 addEventListener('keydown',e=>{const c=$('#qConfirm');if(c.hidden||!$('#quiz').classList.contains('on'))return;
-  const k=e.key;e.stopPropagation();
+  const k=e.key;e.stopImmediatePropagation();
   if(k==='Escape'||k==='Backspace'){e.preventDefault();if(!e.repeat)qcClose();return;}
   if(k==='Tab'||k.startsWith('Arrow')){e.preventDefault();($('#qcGo')===document.activeElement?$('#qcQuit'):$('#qcGo')).focus();return;}
   if(k==='Enter'||k===' ')return;   // えらんで いる ボタンを おす
   e.preventDefault();},true);
 $('#qQuit').addEventListener('click',()=>{if(!$('#qRes').hidden){const b=$('#rBtns .btn:last-child');if(b)b.click();return;}askQuit();});
-function closeQuiz(){$('#qConfirm').hidden=true;if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
+function closeQuiz(){knOff('#qRes');knOff('#qQ');$('#qConfirm').hidden=true;if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
 
 async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),selfN=main.filter(x=>x.r==='self').length,total=main.length;
   let starMsg='',stamp=0;
@@ -1083,7 +1088,7 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
   const tags=[...new Set(res.map(x=>x.q.tag).filter(Boolean))],nd=tags.map(t=>ST.mem[t]&&nextDay(ST.mem[t])).filter(Boolean).sort()[0];
   const again=res.filter(x=>x.q._again).length;
   const ev=S.events.map(e=>e.add?`📒 ノートに「${labelOf(e.add)}」を かいたよ`:`🎉 ノートの「${labelOf(e.done)}」を クリア！`);
-  if(CTL){CTL.destroy();CTL=null;}hideTalk();$('#qMain').hidden=true;$('#qRes').hidden=false;$('#qDots').innerHTML='';$('#qTools').innerHTML='';$('#qCount').textContent='';
+  if(CTL){CTL.destroy();CTL=null;}hideTalk();$('#qMain').hidden=true;$('#qRes').hidden=false;knOff('#qQ');kn('#qRes',()=>{const b=$('#rBtns .btn:last-child');if(b)b.click();},'#quiz');$('#qDots').innerHTML='';$('#qTools').innerHTML='';$('#qCount').textContent='';
   const ra=S.area||'mori';setFace($('#rFace'),ra,selfN>=Math.ceil(total*0.8)?'happy':'');
   $('#rStamp').innerHTML=stamp?`<div class="bigstamp ${stamp===1?'s1':''}">${stamp===2?'★':'☆'}</div>`:'';
   $('#rTitle').textContent=partial?'ここまで できたよ':'おわり！';
