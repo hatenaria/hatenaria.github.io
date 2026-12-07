@@ -281,7 +281,8 @@ ruby rt{font-size:.45em}
 /* よこ画面 かぎり・画面を 大きく つかう（ホーム 0.61.0）：答えの ボタンと 問題文を 画面の 高さに あわせて 大きく */
 #pad .num{height:clamp(64px,11vh,110px);font-size:clamp(28px,5vh,52px)}
 #pad.dig .num{width:clamp(56px,6.4vw,110px)}
-#qText.long{font-size:clamp(20px,min(5.4vh,3.2vw),60px)!important}   /* どの 問題も 同じ 大きさ。長い 文は 改行の きまりで 折り返す */
+#qText.long{font-size:clamp(20px,min(5.4vh,3.2vw),60px)!important}
+#qText.long{text-align:left;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}   /* 2行以上の 文は 左よせ（かたまりは 中央）。理科クエストと そろえる */   /* どの 問題も 同じ 大きさ。長い 文は 改行の きまりで 折り返す */
 .bxu{white-space:nowrap;display:inline-block}   /* 読み上げは つかわない */
 /* 大きい 画面（アプリの ウィンドウ・大きい モニター）では 図と あたらしい 答え方を 大きく（1024×768・1366×768 は 今の まま） */
 @media (min-width:1400px) and (min-height:860px){#qkBox{zoom:1.2}}
@@ -525,7 +526,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.44.0</div>
+  <div id="proto">さんすう アイランド v0.44.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
