@@ -12,9 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.63.0';
+import { installFitText } from './fit-text.js?v=0.64.0';
+import { nearest } from './keynav.js?v=0.64.0';
 
-export const QUIZ_KIT_VERSION = '0.7.1';
+export const QUIZ_KIT_VERSION = '0.7.2'; // 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -814,7 +815,23 @@ export function mountQuestion(root, question, opts = {}) {
     part.mark(res);
     setTimeout(() => finish(res), opts.flash ?? FLASH);
   }
+  // 0.7.2：矢印キーで 答え（えらぶ ボタン・ヒント など）の あいだを 見た目の とおりに うごく。Enter・スペースで おす。
+  // 島が 自分で 矢印を つかう（preventDefault する・ほかへ うごかす）ときは 何も しない ので、二重に うごかない
+  const onArrow = (e) => {
+    if (e.defaultPrevented || !box.isConnected || document.body.classList.contains('bgr-open') || document.body.classList.contains('pk-open')) return;
+    const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
+    const before = document.activeElement;
+    setTimeout(() => {
+      if (e.defaultPrevented || document.activeElement !== before || !box.isConnected) return;
+      const items = [...box.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter((x) => x.getClientRects().length && !x.closest('[hidden]'));
+      if (!items.length) return;
+      if (!items.includes(before)) { if (before && before !== document.body && !box.contains(before) && before.closest('.modal,dialog,[role=dialog]') && !before.closest('.modal,dialog,[role=dialog]').contains(box)) return; items[0].focus(); return; }
+      const nx = nearest(items, before, e.key);
+      if (nx) { nx.focus(); try { nx.scrollIntoView({ block: 'nearest' }); } catch { /* */ } }
+    }, 0);
+  };
   const onKey = (e) => {
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { onArrow(e); return; }
     if (locked || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     if (part.key?.(e)) { e.preventDefault(); return; }
