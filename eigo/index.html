@@ -521,7 +521,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.16</div>
+  <div id="ver">えいごの しま v0.9.17</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -640,7 +640,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.16',APP_ID='eigo-island';
+const APP_VERSION='0.9.17',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -2402,6 +2402,9 @@ $('#hClose').addEventListener('click',closeHowto);
 /* ↑↓←→：見た目の その 向きに いちばん ちかい ボタンへ（共通 0.4.9 の keynav と 同じ きまり。向きの ずれは 2ばいに 数える） */
 function moveFocus(root,key){const bs=[...root.querySelectorAll('button')].filter(b=>!b.disabled&&!b.hidden&&b.offsetParent!==null&&getComputedStyle(b).visibility!=='hidden'&&!b.closest('.gone,[data-nonav]'));
   if(!bs.length)return;const a=document.activeElement;const go=b=>{b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',inline:'nearest'});};if(!bs.includes(a)){go(bs[0]);return;}
+  /* 問題の 画面：「つぎへ ▶」から ↑ は 答えの ボタンへ もどる（ホーム 0.65.0。よこ ならびでは つぎへが 左下に あり、真上は 🔈 に なる ため） */
+  if(key==='ArrowUp'&&a.id==='pNext'){const ans=bs.filter(b=>b.closest('#pBody')&&b.closest('.qk,.qarea'));
+    if(ans.length){const r0=a.getBoundingClientRect();ans.sort((p,q)=>{const P=p.getBoundingClientRect(),Q=q.getBoundingClientRect();return (Q.bottom-P.bottom)||(Math.abs(P.left-r0.left)-Math.abs(Q.left-r0.left));});go(ans[0]);return;}}
   const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   let best=null,bd=1e9;for(const b of bs){if(b===a)continue;const q=b.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;let main,side;
     if(key==='ArrowRight'){if(q.left<r.right-4&&dx<=4)continue;main=dx;side=Math.abs(dy);}
