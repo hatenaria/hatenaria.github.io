@@ -196,6 +196,25 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #play .qk-local .qk-b.ans{border:3px dashed #5aae48;background:#f0fbeb}
 #play .qk-b.ok{animation:pop .3s}
 #play .qk-b.ng{animation:shake .3s}
+/* よこ ならび（v0.9.15）：左に きく ボタン・問題文、右に えらぶ カード。カードを 画面の 高さ いっぱいまで 大きく する。
+   大きさは app.js の fitSide で 左右 べつべつに 合わせる。ぬしの ふきだしは 左の 下に 出す */
+#play .qwrap.side{flex-direction:row;align-items:stretch;justify-content:center;max-width:none;width:100%;height:100%;margin:0;gap:calc(2.6vw / var(--pz,1))}
+#play .qwrap.side>.qhead{flex:0 0 34%;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:16px;overflow:hidden;padding-bottom:var(--talkH,150px)}
+#play .qwrap.side>.qhead:has(.qpic .card.elw){flex-basis:56%}/* メニューを よむ：メニューを 大きく。ねだんの ボタンは みじかいので 右は せまくて よい */
+#play .qwrap.side>.qhead:has(.qpic .card.word){flex-basis:40%}
+#play .qwrap.side>.qhead>.say[style*="hidden"]{display:none}/* きく ボタンを まだ 出さない 問題（よむ）は 場所も とらない */
+#play .qwrap.side>.qhead .qtext{justify-content:center;text-align:center;max-width:100%}
+#play .qwrap.side>.qarea{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#play .qwrap.side>.qarea>*{flex:none}
+#play .qwrap.side .qk{width:auto}
+#play .qwrap.side .qk-opts{display:grid;justify-content:center;justify-items:center}
+#play .qwrap.side [data-look=sent] .qk-b{width:min(640px,100%)}
+#play.side .talk{position:absolute;left:0;bottom:0;width:36%;z-index:2;padding:6px 10px 12px 14px;gap:8px}
+#play.side .talk .face{width:64px;height:64px}
+#play.side .talk .tx{font-size:18px;line-height:1.55}
+#play.side .talk .tx .lead{font-size:21px;display:block}
+#play.side .talk .tx .en{font-size:24px}
+#play.side .talk .btn{position:absolute;right:14px;top:-34px}
 #play .qk-b.used{visibility:hidden}
 #play .qk-hint{display:none}
 #play .qk-no,.bside .qk-no{margin-top:10px;text-align:right;font-size:12px;color:#a89c86;letter-spacing:.05em;font-family:var(--ui)}
@@ -500,7 +519,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.14</div>
+  <div id="ver">えいごの しま v0.9.15</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -619,7 +638,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.14',APP_ID='eigo-island';
+const APP_VERSION='0.9.15',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -732,17 +751,34 @@ addEventListener('resize',fitZoom);fitZoom();
 const TALK_H=128;
 function playFits(b){return b.scrollHeight<=b.clientHeight+1&&b.scrollWidth<=b.clientWidth+1;}
 function fitPlay(){const b=$('#pBody'),el=b&&b.firstElementChild;if(!el||!$('#play').classList.contains('on'))return;
-  padTalk();b.style.alignItems=b.style.justifyContent='flex-start';/* はかる ときは 上・左に よせる（まん中に よせると 上に はみだした ぶんが 見えない） */
-  let lo=0.6,hi=1.9;el.style.zoom=hi;if(!playFits(b)){for(let i=0;i<8;i++){const m=(lo+hi)/2;el.style.zoom=m;if(playFits(b))lo=m;else hi=m;}el.style.zoom=lo;}
+  padTalk();
+  if(el.matches('.qwrap.side')){fitSide(el);return;}
+  b.style.alignItems=b.style.justifyContent='flex-start';/* はかる ときは 上・左に よせる（まん中に よせると 上に はみだした ぶんが 見えない） */
+  el.style.zoom=fitZoomOf([el],()=>playFits(b));
   b.style.alignItems=b.style.justifyContent='';b.scrollTop=0;b.scrollLeft=0;}
-function padTalk(){const b=$('#pBody'),t=$('#pTalk');b.style.paddingBottom=$('#play').dataset.talk&&t.hidden?(16+TALK_H)+'px':'';}
+/* はみださない いちばん 大きい 倍率を さがす（0.6〜1.9 倍） */
+function fitZoomOf(els,ok){const set=z=>els.forEach(e=>e.style.zoom=z);let lo=0.6,hi=1.9;set(hi);if(ok())return hi;
+  for(let i=0;i<8;i++){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m;}set(lo);return lo;}
+/* よこ ならび（左：きく ボタン・問題文、右：えらぶ カード）。左と 右を べつべつに 大きく する。
+   ぬしの ふきだしは 左の 下に 出る（その ぶんを 左の 下に あけて おく） */
+function sideCols(el){const L=el.querySelector(':scope>.qhead'),R=el.querySelector(':scope>.qarea');return [L,R];}
+function colFits(c){return c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.clientWidth+1;}
+function fitSide(el){const [L,R]=sideCols(el);if(!L||!R)return;
+  const o=R.querySelector('.qk-opts');
+  if(o){const n=o.children.length,look=R.getAttribute('data-look')||'';
+    o.style.gridTemplateColumns=/sent/.test(look)?'1fr':`repeat(${n<=2?n:n===4?2:n<=6?3:4},auto)`;}
+  for(const [c,kids] of [[L,[...L.children]],[R,[...R.children]]]){if(!kids.length)continue;
+    const st=c.style;st.justifyContent='flex-start';st.alignItems='flex-start';
+    fitZoomOf(kids,()=>colFits(c));st.justifyContent=st.alignItems='';}}
+function sideFits(){const el=$('#pBody').firstElementChild;if(!el||!el.matches('.qwrap.side'))return true;return sideCols(el).every(c=>!c||colFits(c));}
+function padTalk(){const b=$('#pBody'),t=$('#pTalk');b.style.paddingBottom=$('#play').dataset.talk&&t.hidden&&!$('#play').classList.contains('side')?(16+TALK_H)+'px':'';}
 let fitQ=0;function fitSoon(){cancelAnimationFrame(fitQ);fitQ=requestAnimationFrame(fitPlay);}
 addEventListener('resize',fitSoon);
 (function(){const b=document.getElementById('pBody');if(!b)return;
   new MutationObserver(fitSoon).observe(b,{childList:true});
   /* 中身が あとから 大きく なって はみだした とき（絵の 読みこみ・字の 読みこみ・ふきだしが 2行 など）だけ 合わせ直す */
-  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!playFits(b))fitSoon();});ro.observe(b);new MutationObserver(()=>{const el=b.firstElementChild;if(el)ro.observe(el);}).observe(b,{childList:true});}
-  const t=document.getElementById('pTalk');if(t)new MutationObserver(()=>{padTalk();if(!playFits(b))fitSoon();}).observe(t,{attributes:true,attributeFilter:['hidden']});
+  if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!playFits(b)||!sideFits())fitSoon();});ro.observe(b);new MutationObserver(()=>{const el=b.firstElementChild;if(el)ro.observe(el);}).observe(b,{childList:true});}
+  const t=document.getElementById('pTalk');if(t)new MutationObserver(()=>{padTalk();if(!playFits(b)||!sideFits())fitSoon();}).observe(t,{attributes:true,attributeFilter:['hidden']});
 })();
 
 /* チャレンジ ノートの タグ（設計書 7-2b） */
@@ -1094,7 +1130,7 @@ let talkHost='sam';
 function showTalk(kind,html,o){o=o||{};const t=$('#pTalk');t.className='talk '+kind;t.hidden=false;$('#pFace').src=face(talkHost,o.ex);$('#pWho').textContent=NAME[talkHost];$('#pTx').innerHTML=html;
   const nb=$('#pNext');nb.hidden=!o.next;nb.onclick=o.next||null;if(o.next)setTimeout(()=>nb.focus({preventScroll:true}),80);}
 function hideTalk(){$('#pTalk').hidden=true;$('#pNext').hidden=true;}
-function openPlay(title,n,area){busy=true;delete $('#play').dataset.talk;held=null;area=area||'annai';$('#play').dataset.area=area;talkHost=HOST[area]||'sam';hideTalk();$('#pTitle').textContent=title;const d=$('#pDots');d.innerHTML='';for(let i=0;i<(n||0);i++)d.append(h('i'));
+function openPlay(title,n,area){busy=true;delete $('#play').dataset.talk;$('#play').classList.remove('side');held=null;area=area||'annai';$('#play').dataset.area=area;talkHost=HOST[area]||'sam';hideTalk();$('#pTitle').textContent=title;const d=$('#pDots');d.innerHTML='';for(let i=0;i<(n||0);i++)d.append(h('i'));
   $('#pBody').innerHTML='';$('#play').classList.add('on');{const q=$('#quitAsk');if(q)q.remove();}}
 function dots(i,res){[...$('#pDots').children].forEach((e,k)=>{e.className=k<res.length?res[k].status:k===i?'now':'';});}
 function closePlay(){{const q=$('#quitAsk');if(q)q.remove();}stopSay();$('#play').classList.remove('on');SESS=null;}
@@ -1280,14 +1316,14 @@ function problemForTag(tag){
 function unitFor(k){const ug=ugOf(GRADE);for(const g of [ug,5,4,3,2,6,1]){const u=units(g).find(x=>x.k===k);if(u)return u;}return null;}
 /* ---------- 5もんの クイズ ---------- */
 function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mode:'lesson'|'note'|'adv',hw,again} */
-  openPlay(cfg.title,cfg.problems.length,cfg.area);$('#play').dataset.talk='1';
+  openPlay(cfg.title,cfg.problems.length,cfg.area);$('#play').dataset.talk='1';$('#play').classList.add('side');
   const R=SESS={recMode:'unit',...cfg,i:0,res:[],t0:performance.now(),noteNew:[],noteDone:[]};
   const body=$('#pBody');
   const sayB=h('button',{class:'say',type:'button','aria-label':'もういちど きく',html:SPK});
   const pic=h('div',{class:'qpic'}),txt=h('div',{class:'qtext'}),area=h('div',{class:'qarea'});
   const hintB=h('button',{class:'xbtn',type:'button'},'💡 ヒント');
   const jaB=h('button',{class:'xbtn',type:'button','aria-label':'にほんごで よむ'},'🔈');
-  body.append(h('div',{class:'qwrap'},h('div',{class:'qhead'},sayB,pic,h('div',{class:'qtext'},txt,jaB,hintB)),area));let justWrong=false;
+  body.append(h('div',{class:'qwrap side'},h('div',{class:'qhead'},sayB,pic,h('div',{class:'qtext'},txt,jaB,hintB)),area));let justWrong=false;
   let p=null,stage=0,A=null;
   const play=slow=>say(p.say,{slow,btn:sayB});
   sayB.onclick=()=>{if(p)play(stage>=1);};
@@ -1311,7 +1347,7 @@ function runQuiz(cfg){/* cfg:{title,problems,skillId,prog:{id,name,area}|null,mo
           sOk();showTalk('ok',`<span class="lead">${status==='self'?'せいかい！':'できた！'}</span><span class="en">${word(p)}</span>`,{ex:'wow'});
           setTimeout(()=>say(p.say),200);setTimeout(()=>{if(SESS===R)next();},1700);}
         else{showTalk('miss',`<span class="lead">こたえは これ</span><span class="en">${word(p)}</span>　もう いちど きいてね`,{ex:'think',next:()=>next()});setTimeout(()=>{if(SESS===R)play(false);},400);}}});
-    sayB.style.visibility=p.noAuto?'hidden':'';
+    sayB.style.visibility=p.noAuto?'hidden':'';fitSoon();/* 問題ごとに 大きさを 合わせ直す */
     if(!p.noAuto)setTimeout(()=>{if(SESS===R&&R.problems[R.i]===p)play(false);},350);}
   function next(){if(SESS!==R)return;R.i++;
     if(R.i>=R.problems.length&&!R.redone&&R.mode!=='adv'){R.redone=true;/* その場で やり直し：まちがえた タグを、ちがう もんだいで もう1もん（さいだい 2もん。☆には 数えない） */
