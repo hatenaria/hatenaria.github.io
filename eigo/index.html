@@ -114,7 +114,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* ---------- シート（ばしょ・もんだい）＝ 画面 いっぱい ---------- */
 .sheet{position:fixed;inset:0;z-index:40;display:none;padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));background:rgba(70,50,40,.35)}
 .sheet.on{display:flex}
-.sin{position:relative;flex:1;display:flex;flex-direction:column;border-radius:36px;box-shadow:0 10px 0 rgba(120,90,60,.22);overflow:hidden;max-width:1180px;margin:0 auto;width:100%;animation:rise .25s ease-out}
+.sin{position:relative;flex:1;display:flex;flex-direction:column;border-radius:36px;box-shadow:0 10px 0 rgba(120,90,60,.22);overflow:hidden;max-width:calc(96vw / var(--pz,1));/* よこに 広く（v0.9.16。前は 1180px まで） */margin:0 auto;width:100%;animation:rise .25s ease-out}
 /* 大きい 画面では パネルを まるごと 大きく（仕様書 14-18 B）。--pz は JS で きめる：1440×900 までは 1、1920×1080 で 1.2、さいだい 1.35。
    パネルの 中の vh・vw・vmin は --pz で わって ある（パネルの 中は「画面を 1/--pz に した ときと 同じ ならび」に なる） */
 .sin,.pcard{zoom:var(--pz,1)}
@@ -294,6 +294,8 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .ileft .face.talk{animation:bob .5s ease-in-out infinite}
 .ileft .nm{position:relative;margin-top:-12px;font-family:var(--en)}
 .iright{flex:1;display:flex;flex-direction:column;gap:calc(1.6vh / var(--pz,1));justify-content:center;min-width:0}
+.iright>*{flex-shrink:0}.iright{justify-content:safe center}/* ふきだしが ちぢんで 字が はみださない ように（v0.9.16） */
+.bub .txt{line-height:1.25}
 .iscene{font-size:19px;color:var(--acd);background:#fff;border-radius:999px;padding:6px 18px;align-self:flex-start;box-shadow:0 4px 0 var(--line)}
 .iscene:empty{display:none}
 .bub{position:relative;background:#fff;border-radius:28px;padding:12px 18px;display:flex;align-items:center;gap:14px;min-height:76px;box-shadow:0 6px 0 var(--line)}
@@ -519,7 +521,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.15</div>
+  <div id="ver">えいごの しま v0.9.16</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -638,7 +640,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.15',APP_ID='eigo-island';
+const APP_VERSION='0.9.16',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -776,6 +778,8 @@ let fitQ=0;function fitSoon(){cancelAnimationFrame(fitQ);fitQ=requestAnimationFr
 addEventListener('resize',fitSoon);
 (function(){const b=document.getElementById('pBody');if(!b)return;
   new MutationObserver(fitSoon).observe(b,{childList:true});
+  /* 問題の とちゅうで 中身が ふえて はみだした とき（インタビューの メモ・ふきだしが 2行 など）も 合わせ直す */
+  new MutationObserver(()=>{if(!playFits(b)||!sideFits())fitSoon();}).observe(b,{childList:true,subtree:true,characterData:true});
   /* 中身が あとから 大きく なって はみだした とき（絵の 読みこみ・字の 読みこみ・ふきだしが 2行 など）だけ 合わせ直す */
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(!playFits(b)||!sideFits())fitSoon();});ro.observe(b);new MutationObserver(()=>{const el=b.firstElementChild;if(el)ro.observe(el);}).observe(b,{childList:true});}
   const t=document.getElementById('pTalk');if(t)new MutationObserver(()=>{padTalk();if(!playFits(b)||!sideFits())fitSoon();}).observe(t,{attributes:true,attributeFilter:['hidden']});
@@ -858,6 +862,16 @@ function award(id,name,area,ok){const r=S.stars[id]||(S.stars[id]={star:0});cons
   if(ok){if(r.star<1){r.star=1;r.day=t;got=1;}else if(r.star<2&&r.day!==t){r.star=2;got=2;}}
   if(got)try{Island.progress({id,name,star:r.star,area});}catch(e){}
   return got;}
+/* v0.9.16：ばしょの 名前を 変えた（はまべ→ABCの はまべ、ともだちの むら→かいわの むら）。
+   前に ホームの「まなびの きろく」へ 送った ☆★の 場所の 名前も、新しい 名前で 送り直す（1回だけ。☆★は へらない） */
+function migrateAreas(){if(S.areaV>=2)return;const list=[],g0=GRADE;
+  try{for(const [id,r] of Object.entries(S.stars||{})){if(!r||!r.star)continue;let name=null,area=null;
+      const m=id.match(/^(.*)#(talk|speak)$/);
+      if(m){for(let ug=1;ug<=6&&!name;ug++){const u=units(ug).find(x=>x.id===m[1]);if(u){name=`${u.name}（${m[2]==='talk'?'インタビュー':'はっぴょう'}）`;area='かいわの むら';}}}
+      else{const p=id.match(/^eigo\.g(\d)\.P\./);if(p){GRADE=+p[1];const u=phonicsUnits().find(x=>x.id===id);GRADE=g0;if(u){name=u.name;area='ABCの はまべ';}}}
+      if(name)list.push({id,name,star:r.star,area});}}
+  finally{GRADE=g0;}
+  (async()=>{try{for(const x of list)await Island.progress(x);S.areaV=2;saveSoon();}catch(e){}})();}
 const starOf=id=>(S.stars[id]&&S.stars[id].star)||0;
 function starHtml(id){const s=starOf(id);return s===2?'★':s===1?'☆':'<span class="dim">☆</span>';}
 
@@ -905,14 +919,14 @@ const NODES={A:[920,975],B:[1210,948],P1:[715,968],S2:[540,870],S:[430,748],L1:[
   St:[938,322],R1:[1090,556],V1:[1300,452],V:[1462,348],H1:[1300,666],H:[1545,684]};
 const EDGES=[['A','B'],['A','P1'],['P1','S2'],['S2','S'],['S','L1'],['L1','L2'],['L2','J'],['J','F1'],['F1','Fo'],['J','St'],['J','R1'],['R1','V1'],['V1','V'],['R1','H1'],['H1','H']];
 const ADJ={};for(const k in NODES)ADJ[k]=[];for(const [a,b] of EDGES){ADJ[a].push(b);ADJ[b].push(a);}
-const PLACES=[
-  {id:'annai',  name:'あんないじょ',      node:'A', lab:[920,770]},
-  {id:'hamabe', name:'はまべ',            node:'S', lab:[300,640]},
-  {id:'mori',   name:'ことばの もり',     node:'Fo',lab:[380,255]},
-  {id:'stadium',name:'スタジアム',        node:'St',lab:[945,230]},
-  {id:'mura',   name:'ともだちの むら',   node:'V', lab:[1530,415]},
-  {id:'oka',    name:'よみかきの おか',   node:'H', lab:[1620,470]},
-  {id:'balloon',name:'ききゅう',          node:'B', lab:[1212,790]},
+const PLACES=[/* sub：なにを まなぶ ばしょか（ちずに 小さく 出す。v0.9.16） */
+  {id:'annai',  name:'あんないじょ',      sub:'ふくしゅう・あそびかた',        node:'A', lab:[920,770]},
+  {id:'hamabe', name:'ABCの はまべ',      sub:'もじの なまえと おと',          node:'S', lab:[300,640]},
+  {id:'mori',   name:'ことばの もり',     sub:'ことばを きく・ビンゴ',         node:'Fo',lab:[380,255]},
+  {id:'stadium',name:'ゲーム スタジアム', sub:'ABC・ことばさがし・つなひき',   node:'St',lab:[945,230]},
+  {id:'mura',   name:'かいわの むら',     sub:'インタビュー・はっぴょう',      node:'V', lab:[1420,400]},
+  {id:'oka',    name:'よみかきの おか',   sub:'よむ・かく・中学への とびら',   node:'H', lab:[1600,740]},
+  {id:'balloon',name:'ききゅう',          sub:'ホームアイランドへ',            node:'B', lab:[1212,790]},
 ];
 const placeAt=n=>PLACES.find(p=>p.node===n)||null;
 const okaOpen=()=>GRADE>=5||tobiraOpen();
@@ -938,8 +952,16 @@ function startSeg(to){const [x0,y0]=NODES[P.node],[x1,y1]=NODES[to];P.seg={from:
 function goTo(node,goal){if(P.seg){P.want={node,goal};return;}
   if(node===P.node){if(goal)openPlace(goal);return;}
   const p=bfs(P.node,node);if(!p)return;P.path=p;P.goal=goal||null;startSeg(P.path.shift());}
-function stepDir(d){const v={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[d];const [x0,y0]=NODES[P.node];let best=null,bs=0.45;
-  for(const n of ADJ[P.node]){const [x1,y1]=NODES[n],l=Math.hypot(x1-x0,y1-y0),dot=((x1-x0)*v[0]+(y1-y0)*v[1])/l;if(dot>bs){bs=dot;best=n;}}
+/* やじるしキー：かどごとに、となりの 道を 4つの むきに 1つずつ わりあてる（v0.9.16）。
+   2本の 道が おなじ むきに 近い とき（まん中の 分かれ道で「ことばの もり」と「はまべ」が どちらも 左）でも、どちらにも 行ける */
+const DIRV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},DIRMAP={};
+for(const k in NODES){const [x0,y0]=NODES[k],ns=ADJ[k],ds=Object.keys(DIRV);let best=null,bs=-1e9;
+  const dot=(n,d)=>{const [x1,y1]=NODES[n],l=Math.hypot(x1-x0,y1-y0);return ((x1-x0)*DIRV[d][0]+(y1-y0)*DIRV[d][1])/l;};
+  (function rec(i,used,acc,sc){if(i===ns.length){if(sc>bs){bs=sc;best={...acc};}return;}
+    for(const d of ds)if(!used.has(d)){const v=dot(ns[i],d);if(v<-0.2)continue;used.add(d);acc[d]=ns[i];rec(i+1,used,acc,sc+v);used.delete(d);delete acc[d];}
+    rec(i+1,used,acc,sc-2);/* どの むきにも わりあてない（4本より 多い とき） */})(0,new Set(),{},0);
+  DIRMAP[k]=best||{};}
+function stepDir(d){const best=DIRMAP[P.node]&&DIRMAP[P.node][d];
   if(best){P.path=[];P.goal=null;startSeg(best);return true;}P.dir=d;return false;}
 function update(dt){time+=dt;if(!started)return;
   if(P.seg){const s=P.seg;s.t+=SPEED*dt/Math.max(1,s.len);
@@ -968,6 +990,9 @@ cv.addEventListener('pointerdown',e=>{if(!started||busy)return;const mx=(e.clien
   marker={x:NODES[best.node][0],y:NODES[best.node][1],t:0};sTap();goTo(best.node,best.goal);});
 
 /* かく */
+function subLabel(c,t,x,y,fs,dim){c.save();c.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const w=c.measureText(t).width+fs*1.1,hh=fs*1.5;c.fillStyle=dim?'rgba(255,255,255,.6)':'rgba(39,66,74,.72)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
+  c.fillStyle=dim?'#7d8a8e':'#fff';c.fillText(t,x,y+1);c.restore();}
 function pillLabel(c,s,x,y,size,lock){c.font=`700 ${size}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;const w=c.measureText(s).width+size*1.4,hh=size*1.8,d=Math.max(3,size*0.16);
   c.fillStyle=lock?'rgba(120,140,145,.55)':'rgba(18,110,124,.55)';rr(c,x-w/2,y-hh/2+d,w,hh,hh/2);c.fill();
   c.fillStyle=lock?'rgba(236,236,230,.95)':'rgba(255,246,230,.97)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
@@ -987,9 +1012,9 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#46c3
     if(marker){marker.t+=1/60;const a=1-marker.t/0.8;if(a<=0)marker=null;else{c.strokeStyle=`rgba(255,201,60,${a})`;c.lineWidth=4;c.beginPath();
       c.ellipse(X(marker.x),Y(marker.y),40*K*(1+marker.t),16*K*(1+marker.t),0,0,7);c.stroke();}}
     drawHero(c,X(P.x),Y(P.y));
-    const fs=Math.max(14,Math.round(30*K));
-    for(const p of PLACES){const lock=p.id==='oka'&&!okaOpen();pillLabel(c,p.name,X(p.lab[0]),Y(p.lab[1]),fs,lock);
-      if(lock)pillLabel(c,'5・6ねんせい',X(p.lab[0]),Y(p.lab[1])+fs*1.9,Math.round(fs*0.72),true);}
+    const fs=Math.max(13,Math.round(23*K)),fs2=Math.max(11,Math.round(16*K));/* 名前は 小さめ・下に まなぶ ことを そえる（ほかの 島に そろえて きゅうくつに しない） */
+    for(const p of PLACES){const lock=p.id==='oka'&&!okaOpen(),x=X(p.lab[0]),y=Y(p.lab[1]);pillLabel(c,p.name,x,y,fs,lock);
+      subLabel(c,lock?'5・6ねんせい':p.sub,x,y+fs*1.65,fs2,lock);}
     const here=!P.seg&&placeAt(P.node);$('#act').classList.toggle('off',!here||busy);
     if(here&&!busy){const bx=X(P.x),by=Y(P.y)-110*K+Math.sin(time*5)*3;c.fillStyle='#FFC93C';rr(c,bx-20,by-14,40,28,14);c.fill();
       c.fillStyle='#27424A';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*8,by-1,2.6,0,7);c.fill();}}
@@ -1060,7 +1085,7 @@ function learnMapData(){const path=[],cells=[],P={};
     if(g>=5){cells.push({strand:'yomu',grade:g,units:ids(g,x=>/\.R\.(read|info)$/.test(x.id))});cells.push({strand:'kaku',grade:g,units:ids(g,x=>/\.R\.(order|write|mine)$/.test(x.id))});}}
   const tbIds=ids(7,()=>true);if(tbIds.length)cells.push({strand:'chu',grade:7,units:tbIds});
   return {subject:'eigo',title:'えいごの ちず',
-    areas:[{id:'mori',name:'ことばの もり',color:'#6fb06d'},{id:'mura',name:'ともだちの むら',color:'#ee8a52'},{id:'hamabe',name:'はまべ',color:'#4fb8cf'},{id:'oka',name:'よみかきの おか',color:'#9b7fd0'},...(tobiraOpen()?[{id:'tobira',name:'中学への とびら',color:'#c9668a'}]:[])],
+    areas:[{id:'mori',name:'ことばの もり',color:'#6fb06d'},{id:'mura',name:'かいわの むら',color:'#ee8a52'},{id:'hamabe',name:'ABCの はまべ',color:'#4fb8cf'},{id:'oka',name:'よみかきの おか',color:'#9b7fd0'},...(tobiraOpen()?[{id:'tobira',name:'中学への とびら',color:'#c9668a'}]:[])],
     path,
     strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
       {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'},...(tobiraOpen()?[{id:'chu',name:'中学への とびら',note:'はってん（中1で よく ならう 形）'}]:[])],
@@ -1100,14 +1125,14 @@ function cardsPanel(u){const sp=GRADE>=2;
         sp&&!isL&&!w.label&&!w.ja?h('div',{class:'sp en'},w.en.replace(/\.$/,'')):null);
       g.append(b);}});}
 function panelMura(){
-  sheetPanel('mura','ともだちの むら',gradeNote()||'ともだちに インタビュー したり、じぶんの ことを えいごで はっぴょう したり しよう！','smile',async main=>{
+  sheetPanel('mura','かいわの むら',gradeNote()||'ともだちに インタビュー したり、じぶんの ことを えいごで はっぴょう したり しよう！','smile',async main=>{
   const tabs=ugTabs(panelMura);if(tabs)main.append(tabs);
   const list=h('div',{class:'ulist'});main.append(list);
   for(const u of units().filter(x=>x.courses.includes('talk'))){const open=await isOpen(u.id);const who=u.k==='world'?u.hosts:GRADE>=3?u.hosts.slice(0,2):u.hosts.slice(0,1);
     list.append(ucard({...uIcon(u),name:u.name,ds:h('span',{class:'faces'},who.map(w=>h('img',{src:face(w),alt:NAME[w]}))),star:starOf(u.id+'#talk'),lock:!open,acts:[
       h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();talkSession(u);}},'🏠 インタビュー'),
       u.def&&u.def.kid?h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();speakSession(u);}},'🎤 はっぴょう'):null]}));}});}
-function panelHamabe(){sheetPanel('hamabe','はまべ',GRADE>=3?'ABCの なまえと、えいごの おとを まなぶよ。⭐ はってんは すこし むずかしい ちょうせんだよ。':'ABCの なまえを まなぶよ。まいにち すこしずつ！','smile',async main=>{
+function panelHamabe(){sheetPanel('hamabe','ABCの はまべ',GRADE>=3?'ABCの なまえと、えいごの おとを まなぶよ。⭐ はってんは すこし むずかしい ちょうせんだよ。':'ABCの なまえを まなぶよ。まいにち すこしずつ！','smile',async main=>{
   const mk=async u=>{const open=await isOpen(u.id);return ucard({...(u.icon&&W[u.icon]&&W[u.icon].img?{icon:W[u.icon].img}:{iconText:u.iconText||'Aa'}),name:u.name,ds:u.sub,star:starOf(u.id),lock:!open,adv:u.adv,acts:[
       h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();phonicsSession(u);}},'はじめる')]});};
   const us=phonicsUnits(),base=us.filter(u=>!u.adv),adv=us.filter(u=>u.adv);
@@ -1116,7 +1141,7 @@ function panelHamabe(){sheetPanel('hamabe','はまべ',GRADE>=3?'ABCの なま�
 function panelStadium(){const b=S.best.abc1,wb=S.best['ws'+wsBand().k];
   const game=(icon,name,ds,best,go)=>h('div',{class:'gcard'},h('div',{class:'gi'},icon),h('div',{class:'gn'},name),h('div',{class:'gd'},ds),h('div',{class:'gb'},best),
     h('button',{class:'btn ac',type:'button',onclick:()=>{closePanel();go();}},'▶ スタート'));
-  sheetPanel('stadium','スタジアム','ゲームで えいごの もじや ことばに なれよう！ どれで あそぶ？','wow',main=>{
+  sheetPanel('stadium','ゲーム スタジアム','ゲームで えいごの もじや ことばに なれよう！ どれで あそぶ？','wow',main=>{
     main.append(h('div',{class:'glist'},
       game('🔤','ABC 1ぷん チャレンジ','きこえた もじを タッチ！ 1ぷんで いくつ できるかな？',b?`じこベスト：${b}こ`:'まだ きろくが ないよ',stadiumSession),
       game('🔍','ことばさがし','かくれた えいごの ことばを みつけよう！',wb?`じこベスト：${fmtSec(wb)}`:'まだ きろくが ないよ',wsSession),
@@ -1395,11 +1420,11 @@ function phonicsSession(u,hw){let ps=[];const T={sound2:'🐚 はじめの お�
   if(u.k==='sound2'||u.k==='sound3'){const rows=shuffle(EIGO2.phon[u.k]);const used=new Set();for(const r of rows){if(ps.length>=5)break;if(used.has(r[0]))continue;used.add(r[0]);ps.push(soundProblem(u.k,r));}}
   if(u.k==='lower')ps=shuffle(LOWERS).slice(0,5).map(l=>lowerProblem(l));
   if(u.k==='blend')ps=shuffle(EIGO2.phon.blend).slice(0,5).map(w=>blendProblem(w));
-  runQuiz({title:T[u.k],problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>phonicsSession(u)});}
+  runQuiz({title:T[u.k],problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'ABCの はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>phonicsSession(u)});}
 function sound1Session(u,hw){const rows=shuffle(SND);const used=new Set(),ps=[];for(const r of rows){if(ps.length>=5)break;if(used.has(r[0])&&used.size<4)continue;used.add(r[0]);ps.push(sound1Problem(r));}
-  runQuiz({title:'🐚 はじめの おと',problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>sound1Session(u)});}
+  runQuiz({title:'🐚 はじめの おと',problems:ps,skillId:u.id,prog:{id:u.id,name:u.name,area:'ABCの はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>sound1Session(u)});}
 function upperSession(u,hw){const ls=shuffle(LETTERS).slice(0,5);
-  runQuiz({title:'🐚 ABCの なまえ',problems:ls.map(L=>upperProblem(L)),skillId:u.id,prog:{id:u.id,name:u.name,area:'はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>upperSession(u)});}
+  runQuiz({title:'🐚 ABCの なまえ',problems:ls.map(L=>upperProblem(L)),skillId:u.id,prog:{id:u.id,name:u.name,area:'ABCの はまべ'},area:'hamabe',mode:'lesson',hw,again:()=>upperSession(u)});}
 /** れんしゅうの じゅん（共通仕様 13-6 の 1-2）：ノートで きょう ふくしゅう → ノート いがいで きょう ふくしゅう → ノートの のこり → はってん */
 function reviewPlan(){const known=Object.keys(TAGS).filter(tagUsable),notes=activeNotes(),due=Rv.dueTags(S.mem,{notes:S.cnote,known});
   return {notes,due,order:[...due.filter(t=>notes.includes(t)),...due.filter(t=>!notes.includes(t)),...notes.filter(t=>!due.includes(t))]};}
@@ -1576,7 +1601,7 @@ function talkSession(u,hw){const rounds=talkRounds(u),two=GRADE>=3;
       setFace(host,'wow');await speak(host,u.k==='greet'?'Nice to meet you!':'Nice!');}
     if(!alive())return;finishTalk();})();
   async function finishTalk(){stopSay();const n=R.res.length,selfN=R.res.filter(r=>r.status==='self').length,id=u.id+'#talk',name=`${u.name}（インタビュー）`,lines=[];
-    const got=award(id,name,'ともだちの むら',selfN>=3);
+    const got=award(id,name,'かいわの むら',selfN>=3);
     if(got===1)lines.push(`☆ 「${name}」 クリア！ べつの ひにも できたら ★に なるよ`);else if(got===2)lines.push(`★ 「${name}」 が ていちゃく！`);
     else if(!starOf(id))lines.push('メモを ヒントなしで 3つ できたら ☆ だよ');
     for(const t of R.noteNew)lines.push(`📒 チャレンジ ノートに 「${TAGS[t]}」 を かいたよ`);
@@ -1691,7 +1716,7 @@ function speakSession(u,hw){const rounds=speakRounds(u);if(!rounds.length)return
   async function finish(){stopSay();R.urls.forEach(x=>URL.revokeObjectURL(x));R.urls=[];
     const n=R.res.length,okN=R.res.filter(r=>r.level==='ok').length,judged=R.res.some(r=>['ok','close','again'].includes(r.level));
     const id=u.id+'#speak',name=`${u.name}（はっぴょう）`,lines=[];
-    const got=judged?award(id,name,'ともだちの むら',okN>=Math.min(2,n)):0;
+    const got=judged?award(id,name,'かいわの むら',okN>=Math.min(2,n)):0;
     if(got===1)lines.push(`☆ 「${name}」 クリア！ べつの ひにも できたら ★に なるよ`);else if(got===2)lines.push(`★ 「${name}」 が ていちゃく！`);
     else if(judged&&!starOf(id))lines.push('⭕ が 2つ できたら ☆ だよ');
     if(!judged)lines.push('🔁 じぶんの こえと おてほんを くらべて、じょうずに いえたね');
@@ -2354,7 +2379,7 @@ function tugSession(){openPlay('🪢 聞き分け つなひき',0,'stadium');con
    ========================================================= */
 const HOWTO=[
   {t:'しまを あるこう',items:[['👆','いきたい ばしょに タッチすると、あるいて いくよ。'],['⬆️','やじるしキー（がめんの ▲▼◀▶）でも あるけるよ。'],['🚪','ばしょに ついたら「はいる」か Enterキー。'],['🔙','Escキーで もどれるよ。']]},
-  {t:'しまの ばしょ',items:[['img:annaijo','あんないじょ：あそびかた・チャレンジ ノート'],['img:mori','ことばの もり：ことばを きく・ビンゴ'],['img:mura','ともだちの むら：インタビュー・はっぴょう'],['img:hamabe','はまべ：ABCと えいごの おと'],['img:stadium','スタジアム：ABC 1ぷん チャレンジ・ことばさがし・聞き分け つなひき'],['img:oka','よみかきの おか：5・6ねんせい（よむ・かく）']]},
+  {t:'しまの ばしょ',items:[['img:annaijo','あんないじょ：あそびかた・チャレンジ ノート'],['img:mori','ことばの もり：ことばを きく・ビンゴ'],['img:mura','かいわの むら：インタビュー・はっぴょう'],['img:hamabe','ABCの はまべ：ABCの なまえと えいごの おと'],['img:stadium','ゲーム スタジアム：ABC 1ぷん チャレンジ・ことばさがし・聞き分け つなひき'],['img:oka','よみかきの おか：5・6ねんせい（よむ・かく・中学への とびら）']]},
   {t:'こたえかた',items:[['🔊','まるい スピーカーの ボタンで、なんかいでも きけるよ。'],['💡','ヒント：ゆっくり きこえるよ。まちがえたら ヒントが でて、もう いちど こたえられるよ。'],['⭕','まちがえても だいじょうぶ。こたえを みて、もういちど きいてね。'],['🔈','にほんごの せつめいも よみあげ できるよ。']]},
   {t:'☆と★、チャレンジ ノート',items:[['☆','ヒントなしで 5もんの うち 4もん できたら ☆。'],['★','べつの ひにも できたら ★（ていちゃく）。'],['📒','2かい まちがえた ことは チャレンジ ノートに かくよ。ひを あけて ふくしゅうし、ヒントなしで できると クリア！'],['🔁','わすれそうな ころに「きょうの ふくしゅう」が でるよ。あんないじょで できるよ。'],['⭐','がんばると コインと「ABCの ほし」が もらえるよ。']]}];
 let hp=0,howFrom=null;
@@ -2419,7 +2444,7 @@ function start(){if(started)return;started=true;updGradePill();$('#sTitle').clas
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
-if(QS.has('debug'))window.__eigo={dumpAllW:()=>Object.values(W).map(w=>({id:w.id,en:w.en,img:w.img&&String(w.img).startsWith('assets/')?String(w.img).split('?')[0]:null})),dumpWords:()=>{const out={},g0=GRADE;for(let g=1;g<=6;g++){GRADE=g;for(const u of units(g))for(const id of u.words){if(!W[id])continue;if(!out[id])out[id]={id,en:W[id].en,img:W[id].img,label:W[id].label||null,tint:W[id].tint||null,ja:W[id].ja||null,g,unit:u.k,uname:u.name||'',units:[]};out[id].units.push(g+':'+u.k);}}GRADE=g0;return Object.values(out);},tugSession,hasImg:k=>!!(W[k]&&W[k].img),spellPool:()=>spellPool(),tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
+if(QS.has('debug'))window.__eigo={migrateAreas,S,dumpAllW:()=>Object.values(W).map(w=>({id:w.id,en:w.en,img:w.img&&String(w.img).startsWith('assets/')?String(w.img).split('?')[0]:null})),dumpWords:()=>{const out={},g0=GRADE;for(let g=1;g<=6;g++){GRADE=g;for(const u of units(g))for(const id of u.words){if(!W[id])continue;if(!out[id])out[id]={id,en:W[id].en,img:W[id].img,label:W[id].label||null,tint:W[id].tint||null,ja:W[id].ja||null,g,unit:u.k,uname:u.name||'',units:[]};out[id].units.push(g+':'+u.k);}}GRADE=g0;return Object.values(out);},tugSession,hasImg:k=>!!(W[k]&&W[k].img),spellPool:()=>spellPool(),tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
@@ -2430,6 +2455,7 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
     try{const m=await import(new URL('../common/review.js?v=0.54.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));loadClassFlags();
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
+    migrateAreas();
     const nm=Island.book&&Island.book.name;$('#tBook').textContent=`📖 ${nm||''}（${GRADE}ねんせい）　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else{try{idb=await idbOpen();const st=await idbGet('state');if(st&&typeof st==='object')Object.assign(S,st);}catch(e){idb=null;}
