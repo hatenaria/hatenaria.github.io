@@ -8,7 +8,7 @@
 //   ・3年から（1・2年は 先生の せってい typingLow が ある とき だけ。3年の ことばで）
 //   ・きろくは ホームだけ（えいごの しまの ☆とは まぜない）
 //   ・「かいて みよう」プリント：その しゅうの 40ごを 4せんに なぞる・かきうつす
-import { learnedUpTo } from '../common/kanji-grade.js?v=0.62.0';
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.63.0';
 
 export const TYPING_VERSION = '0.62.0';
 export const TYPE_FORM = 'eitype';
@@ -93,6 +93,7 @@ async function saveRun(ctx, r) {
   for (const d of [5, 10, 20]) if (out.days === d && out.nth === 1) badges.push({ id: `days-${d}`, name: `まいトレ ${d}にち`, kind: 'trophy' });
   for (const b of badges) if (ctx.giveBadge) await ctx.giveBadge({ appId: 'maitore', subject: 'math', img: '', ...b });
   out.badges = badges;
+  if (ctx.report) ctx.report({ form: TYPE_FORM, ms: SEC * 1000, chars: r.chars, words: r.words, keys: r.miss, miss: [...new Set(r.missWords)].slice(0, 20) }); // クラスの 先生へ
   if (ctx.onDone) ctx.onDone(out);
   return out;
 }

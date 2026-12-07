@@ -2,7 +2,7 @@
 // 島は ふつう Island.askReport(info) から つかう（この ファイルを 直接 読みこまなくて よい）。
 //   const r = await openBugReport({ no: 'こ1-024', answer: 'いぬ' });  // → { where, note } か null（やめた）
 // 子どもも つかうので、ことばは ひらがな・カタカナだけ。キーボードだけでも つかえる（Tab・矢印・Enter・Esc）。
-import { installFitText } from './fit-text.js?v=0.62.0';
+import { installFitText } from './fit-text.js?v=0.63.0';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 export const BUG_REPORT_VERSION = '0.1.2';

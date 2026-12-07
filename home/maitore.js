@@ -2,7 +2,7 @@
 // がっこうの いちばん ひだりの タブ。百ます（同じ ならびを 1しゅうかん）で、まいにち すこしずつ きたえる。
 // 記録は `${bookId}/maitore` に。ほかの 子とは くらべない（じぶんの 記録だけ）。
 export const MAITORE_VERSION = '0.62.0'; // 0.62.0：えいご タイピング（mt-typing.js）
-import { typingSection, typeRuns, typeBest, TYPE_FORM } from './mt-typing.js?v=0.62.0';
+import { typingSection, typeRuns, typeBest, TYPE_FORM } from './mt-typing.js?v=0.63.0';
 
 // ------------------------------------------------------------------ 形（form）
 // grid：たて（rows）と よこ（cols）の 数が まじわる ますに こたえる。sub は 上（cols）が ひかれる 数
@@ -358,6 +358,7 @@ async function saveRun(ctx, form, sheet, ms, first) {
   for (const d of [5, 10, 20]) if (out.days === d && out.nth === 1) badges.push({ id: `days-${d}`, name: `まいトレ ${d}にち`, kind: 'trophy' });
   for (const b of badges) if (ctx.giveBadge) await ctx.giveBadge({ appId: 'maitore', subject: 'math', img: '', ...b });
   out.badges = badges;
+  if (ctx.report) ctx.report({ form, ms, correct, total, miss }); // 0.62.0：クラスの 先生へ（GAS 2.35.0「まいトレ」シート）
   if (ctx.onDone) ctx.onDone(out);
   return out;
 }
