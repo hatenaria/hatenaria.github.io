@@ -163,7 +163,7 @@
       const box = body.querySelector('.ktpadbox'); if (!box) { fitRes(); return; }
       const sv = box.querySelector('svg'); sv.style.width = sv.style.height = '10px';
       const port = body.clientWidth < body.clientHeight * 1.1; body.classList.toggle('port', port);
-      requestAnimationFrame(() => { const r = box.getBoundingClientRect(); const s = Math.max(140, Math.floor(Math.min(r.width, r.height))); sv.style.width = sv.style.height = s + 'px'; });
+      requestAnimationFrame(() => { const s = Math.max(140, Math.floor(Math.min(box.clientWidth, box.clientHeight))); sv.style.width = sv.style.height = s + 'px'; });   // clientWidth：小窓を zoom で 大きく しても 正しい 大きさ
     }
     function fitRes() {
       const g = body.querySelector('.ktgrid'); if (!g) return;
