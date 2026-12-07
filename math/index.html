@@ -79,7 +79,7 @@ ruby rt{font-size:.45em}
   padding:10px 24px;border-radius:20px;opacity:0;transition:opacity .4s;pointer-events:none;z-index:12;white-space:nowrap}
 #toast.on{opacity:1}
 #fade{position:fixed;inset:0;background:#1d2430;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
-#rotate{position:fixed;inset:0;z-index:50;background:#fff2cf;display:none;align-items:center;justify-content:center;
+#rotate{position:fixed;inset:0;z-index:10000;background:#fff2cf;display:none;align-items:center;justify-content:center;
   flex-direction:column;gap:16px;color:#8a5a3c;font-size:32px;font-weight:bold}
 #rotate div{font-size:80px}
 @media (orientation:portrait){#rotate{display:flex}}
@@ -479,7 +479,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.43.1</div>
+  <div id="proto">さんすう アイランド v0.43.3</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2754,7 +2754,7 @@ function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
   qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,p.skill||L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=boxUnit(kidHTML(p.html));$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
-  if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;requestAnimationFrame(()=>{fitFig();memoSize();memoClear();});buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
+  if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
 function updHintBtn(){const b=$('#lHint');b.disabled=L.stage>=3||L.lock;b.textContent=L.stage?`💡 ヒント ${L.stage}/3`:'💡 ヒント';}
 function showHint(){
@@ -2820,6 +2820,14 @@ function learnKey(e){
 }
 $('#lHint').addEventListener('click',e=>{if(!L||L.lock||L.stage>=3)return;L.stage++;showHint();});
 /* グラフ・表・図は カードの あいて いる ところいっぱいに 大きく（依頼者 2026-12-04）。図が 1つの ときだけ */
+/* 計算などの みじかい 問題（図なし・1行）は、数字を 大きく（カードの 幅と 画面の 高さに あわせる。依頼者 2026-12-06） */
+function fitQText(){const t=$('#qText');if(!t)return;t.style.removeProperty('font-size');const q=$('#qPic');
+  if(!$('#learn').classList.contains('on')||(q&&q.innerHTML.trim())||$('#learn').classList.contains('qkm'))return;
+  const txt=t.textContent.replace(/\s+/g,'');if(txt.length>22)return;
+  const card=$('#qcard').getBoundingClientRect(),base=parseFloat(getComputedStyle(t).fontSize);const ws=t.style.whiteSpace;t.style.whiteSpace='nowrap';
+  const w=t.scrollWidth||1;let f=Math.min(base*(card.width*0.84)/w,innerHeight*0.11,110);t.style.whiteSpace=ws;
+  if(f>base*1.05)t.style.setProperty('font-size',Math.round(f)+'px','important');}
+addEventListener('resize',()=>requestAnimationFrame(fitQText));
 function fitFig(){const q=$('#qPic'),sv=q&&q.children.length===1&&q.firstElementChild.tagName.toLowerCase()==='svg'?q.firstElementChild:null;if(!sv||!$('#learn').classList.contains('on'))return;
   const vb=(sv.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);if(vb.length!==4||!(vb[2]>0&&vb[3]>0))return;
   sv.style.width=sv.style.height='';const card=$('#qcard').getBoundingClientRect(),tx=$('#qText').getBoundingClientRect().height+($('#qkBox').getBoundingClientRect().height||0);
@@ -4975,7 +4983,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.43.1';
+const ISLAND_VERSION='0.43.3';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
