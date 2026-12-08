@@ -237,6 +237,11 @@ body:has(.sheet.on) #hud,body:has(.ov.on) #hud{display:none!important}   /* ま�
 :root{--vh:calc(1vh / var(--z,1));--vw:calc(1vw / var(--z,1))}   /* 大きく した 小窓の 中では vh・vw も 大きく なるので、もどして つかう */
 #go,#annai,#apps,#area,#books,#pre,#kt,#quiz{zoom:var(--z,1)}   /* 画面に 合わせて 大きく（engine の fitZoom） */
 #quiz .qk-opts .qk-b{min-height:64px}   /* 指で 押せる 大きさ */
+/* 選択肢が 2行に なる ときは 左よせ：番号は いちばん 左、文は 2行目も 1行目と 同じ ところから（校閲 2026-12） */
+#quiz .qk-opts .qk-b.hang{display:flex;align-items:center;justify-content:center;gap:.35em}
+#quiz .qk-opts .qk-b.hang>.num{flex:none;margin-right:0}
+#quiz .qk-opts .qk-b.hang>.qt{text-align:left;min-width:0}
+#quiz .qk-opts.long .qk-b.hang{justify-content:flex-start}   /* 2行に なると 文が はばいっぱいに なるので、番号は 左はし・文は 左よせに なる */
 /* 1れつの 問題（本文の ない もの）は、画面の 高さに 合わせて 字と ボタンを 大きく */
 #quiz:not(.tight) .qgrid:not(.two):not(:has(.psg)) .qk-prompt{font-size:clamp(23px,calc(4.2*var(--vh)),34px)}
 #quiz:not(.tight) .qgrid:not(.two):not(:has(.psg)) p.stem{font-size:clamp(25px,calc(5*var(--vh)),42px)}
@@ -1340,6 +1345,9 @@ function showQ(){const mp=$('#memoPanel');if(mp)mp.remove();const q=S.list[S.i];
   syncRuby();
   /* ながい 答えは 1れつに */
   const op=$('#qBody .qk-opts');if(op&&kq.options&&kq.options.some(o=>typeof o==='string'&&o.replace(RB,'$1').length>12))op.classList.add('long');
+  /* 選択肢が 2行に なる とき（校閲 2026-12 先生の 決定）：番号は いちばん 左、文は 1行目も 2行目も 番号の となりから そろえて 左よせ */
+  document.querySelectorAll('#qBody .qk-opts .qk-b').forEach(bt=>{if(bt.querySelector('img,.qt'))return;const nm=bt.querySelector(':scope>.num'),sp=document.createElement('span');sp.className='qt';
+    [...bt.childNodes].forEach(n=>{if(n!==nm)sp.appendChild(n);});bt.appendChild(sp);bt.classList.add('hang');});
   /* 「」で はじまる 問題文は、2行目から 1字 さげて「の つぎの 字に そろえる */
   const pr=$('#qBody .qk-prompt');if(pr&&/^[「『]/.test(pr.textContent))pr.classList.add('kg');
   if(S.listen){const mb=document.createElement('button');mb.type='button';mb.className='qk-rubybtn';mb.textContent='📝 メモ';mb.addEventListener('click',memoToggle);$('#qTools').prepend(mb);}
