@@ -459,7 +459,7 @@ body .lm-u .nm{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 
 <div id="sTitle" class="screen on">
   <div class="title"><img src="../assets/home/isle_kokugo.webp?v=0.28.0" alt="">こくごの しま</div>
-  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.21.2" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
+  <div class="tk"><img src="assets/island/kotoha_wave.webp?v=0.22.0" alt=""><div class="bubble">ことはだよ。こくごの しまへ ようこそ！</div></div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -470,7 +470,7 @@ body .lm-u .nm{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">📖 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint" hidden></div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">こくごの しま v0.21.2</div>
+  <div id="ver">こくごの しま v0.22.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -495,7 +495,7 @@ body .lm-u .nm{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">こくごの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.21.2" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
+    <div class="tk" style="justify-content:center"><img src="assets/island/kotoha_wave.webp?v=0.22.0" alt=""><div class="bubble">こくごの アプリで もらった<br><b>ハテナリアコード</b>を はってね。</div></div>
     <input id="code" placeholder="HQ-XXXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="ハテナリアコード" inputmode="latin">
     <div class="row"><button class="btn" id="aGo" type="button">🎁 うけとる</button></div>
     <div class="res" id="aRes" role="status"></div>
@@ -629,7 +629,7 @@ const Island = (() => {
 })();
 (()=>{
 'use strict';
-const APP_VERSION='0.21.2',APP_ID='kokugo-island';
+const APP_VERSION='0.22.0',APP_ID='kokugo-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -1057,7 +1057,7 @@ const RB=/\{([^|{}]+)\|([^{}]+)\}/g;
    {=字|よみ}：字を 見せて ふりがなを つけない（読み方・おくりがなを 答える 問題） */
 function conv(s){return String(s??'').replace(RB,(m,k,y)=>k[0]==='='?k.slice(1):k[0]==='!'?`{${k.slice(1)}|${y}}`:[...k].every(ch=>!isKanji(ch)||LEARNED.has(ch))?m:y);}
 /* ふりがなの 字と、前後の かな（「開(あ)いて」の「いて」）を ひとまとまりに して、ことばの とちゅうで 折り返さない */
-function ruby(s){return conv(s).replace(/([ぁ-んァ-ヶー一-龯々]*)\{([^|{}]+)\|([^{}]+)\}([ぁ-んァ-ヶー一-龯々]*)/g,(m,a,k,y,b)=>`<span class="rw">${a}<ruby>${k}<rt>${y}</rt></ruby>${b}</span>`);}
+function ruby(s){return conv(s).replace(/([ぁ-んァ-ヶー一-龯々]*)\{([^|{}]+)\|([^{}]+)\}([ぁ-んァ-ヶー一-龯々]*[、。，．」』）！？]*)/g,(m,a,k,y,b)=>`<span class="rw">${a}<ruby>${k}<rt>${y}</rt></ruby>${b}</span>`);}
 function richH(s){return ruby(esc(s)).replace(/\n/g,'<br>');}   // { } | は esc で かわらない
 const hasRb=s=>/\{[^|{}]+\|[^{}]+\}/.test(s);
 
@@ -1066,6 +1066,15 @@ function passageHtml(p,opt={}){const lines=String(p.text).split('\n');
   return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+'<div class="vt" data-nowrapcheck>'+
     lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span${/^[「『]/.test(l)?' class="kg"':''}>${richH(l)}</span></p>`).join('')+'</div></div>';}
 
+/* 書きぬき（校閲 2026-12 先生の 決定）：①答えの ある 段落だけを 出す ②行の 頭に「、」「。」などが 来ない ように、前の 字と 1つに する */
+const KINSOKU=/^[、。，．」』）！？]$/;
+function pickText(t,ans){const a=[].concat(ans)[0]||'',ls=t.split('\n'),pl=x=>x.replace(RB,(m,k,y)=>k[0]==='='||k[0]==='!'?k.slice(1):k);
+  const hit=ls.filter(l=>pl(l).includes(a)||l.includes(a));const src=hit.length===1?hit[0]:t;
+  const u=src.match(/\{[^|{}]+\|[^{}]+\}|\n|./gsu)||[],out=[];
+  for(const x of u){if(KINSOKU.test(x)&&out.length&&out[out.length-1]!=='\n')out[out.length-1]+=x;else out.push(x);}
+  return out.map(x=>x.replace(/\//g,'／')).join('/');}
+function pickAns(ans){const L=[].concat(ans),o=[];for(const a of L){o.push(a);for(const p of '、。！？')o.push(a+p);}return o;}   // 句読点つきで えらんでも ○
+
 /* 問題を quiz-kit に わたす 形に する（もとの データは かえない） */
 function prepQ(q){const k={id:q.id,no:q.no,tag:q.tag,kind:q.kind};
   if(q.prompt)k.prompt=conv(q.prompt);
@@ -1073,7 +1082,7 @@ function prepQ(q){const k={id:q.id,no:q.no,tag:q.tag,kind:q.kind};
   if(q.options){k.options=q.options.map(o=>typeof o==='string'?conv(o):o);k.answer=q.answer;k.shuffle=q.shuffle;}
   if(q.items)k.items=q.items.map(o=>typeof o==='string'?conv(o):Object.assign({},o,{label:conv(o.label)}));
   if(q.groups)k.groups=q.groups.map(o=>typeof o==='string'?conv(o):Object.assign({},o,{label:conv(o.label)}));
-  if(q.kind==='pick'){k.text=conv(q.text);k.answer=q.answer;k.tate=true;}
+  if(q.kind==='pick'){k.text=pickText(conv(q.text),q.answer);k.answer=pickAns(q.answer);k.tate=true;}
   if(q.kind!=='choice'&&q.answer!==undefined&&k.answer===undefined)k.answer=q.answer;
   const media=[];let rb=false;const heard=S&&S.listen&&sayOf(q)&&sayOf(q).say===S.listen.say;
   const story=q.story&&STORIES[q.story];
