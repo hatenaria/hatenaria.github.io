@@ -494,6 +494,9 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 #tablet .ubtn .st{flex:0 0 auto;width:clamp(30px,5.4vh,46px);height:clamp(30px,5.4vh,46px);border-radius:50%;border:3px dashed #e3d6bb;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,2.8vh,24px);color:#e2a500}
 #tablet .ubtn .st.s1{border:3px solid #f2c23c;background:#fff8d8}
 #tablet .ubtn .st.s2{border:3px solid #d9a520;background:#f2c23c;color:#fff}
+#tablet .uhead .tbn small.isl{margin-left:.5em;font-size:clamp(12px,1.8vh,15px);font-weight:bold;color:var(--ink2)}
+.umark{display:inline-block;padding:2px 10px;border-radius:999px;font-size:clamp(13px,2vh,17px);font-weight:bold;white-space:nowrap;line-height:1.5}
+.umark.now{background:#fff1c9;border:2px solid #e2a500;color:#7a4a00}.umark.rec{background:#e9f6e2;border:2px solid #5fa85a;color:#2f5f2a}
 #tablet .uhead .st{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border-radius:50%;border:3px dashed #e3d6bb;color:#e2a500;font-size:.8em}
 #tablet .uhead .st.s1{border-style:solid;border-color:#f2c23c}#tablet .uhead .st.s2{border:3px solid #d9a520;background:#f2c23c;color:#fff}
 #tablet .ubtn.shut{background:#f1ece2;color:#a39a88;box-shadow:0 5px 0 #ddd3c0}
@@ -529,7 +532,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.45.0</div>
+  <div id="proto">さんすう アイランド v0.46.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -797,6 +800,13 @@ function plain(s){return [...s].map(ch=>KANJI[ch]&&KANJI[ch][1]>GRADE?KANJI[ch][
 /* キャンバスにふりがな付きで文字を書く（x は中央） */
 /* どうくつの中では 名前の文字を あとで まとめて かく（かべ・人・くらさに かくれないように） */
 let LQ=null;
+/* 地図の 印の ふきだし（📍 いま ならって いるよ／⭐ おすすめ）。画面から はみ出さない */
+function markBalloon(c,t,x,y,size,k){c.save();c.font=`bold ${size}px sans-serif`;const w=c.measureText(t).width+size*1.3,h=size*1.65,cx=Math.max(w/2+4,Math.min(W-w/2-4,x));y=Math.max(h+4,y);
+  const bg=k==='now'?'#fff1c9':'#e9f6e2',bd=k==='now'?'#e2a500':'#5fa85a',fg=k==='now'?'#7a4a00':'#2f5f2a';
+  c.fillStyle=bg;c.strokeStyle=bd;c.lineWidth=2.5;rr(c,cx-w/2,y-h,w,h,h/2);c.fill();c.stroke();
+  const tx=Math.max(cx-w/2+h/2,Math.min(cx+w/2-h/2,x));c.beginPath();c.moveTo(tx-size*0.35,y-1.5);c.lineTo(tx,y+size*0.45);c.lineTo(tx+size*0.35,y-1.5);c.closePath();c.fill();
+  c.beginPath();c.moveTo(tx-size*0.35,y);c.lineTo(tx,y+size*0.45);c.lineTo(tx+size*0.35,y);c.stroke();
+  c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(t,cx,y-h/2+1);c.restore();}
 function label(c,s,x,y,size,col){if(LQ){LQ.push([c,s,x,y,size,col]);return;}
   c.font=`bold ${size}px "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='left';c.textBaseline='alphabetic';
   const w=c.measureText(s).width,x0=x-w/2;
@@ -984,15 +994,42 @@ const ROAD={1:{
     ['D.count','いくつ あるかな','shirabe'],['A.num20','10より おおきい かず','keisan'],['C.clock','なんじ なんじはん','kurabe'],['B.shape','かたちあそび','katachi'],['A.add3','たしたり ひいたり してみよう','keisan'],
     ['A.addcarry','たしざん（くりあがり）','keisan'],['A.subborrow','ひきざん（くりさがり）','keisan'],['C.length|C.volume|C.area','くらべてみよう','kurabe'],['B.make','かたちを つくろう','katachi'],
     ['A.num100|A.calc100','大きい かず','keisan'],['C.clock2','なんじ なんぷん','kurabe'],['A.story','たすのかな ひくのかな ずに かいて かんがえよう','keisan'],['D.count2','かずしらべ','shirabe']]}};
-function roadNodes(){const R=(ROAD[GRADE]||{})[S.textbook==='gakuto'?'gakuto':'tosho']||[];
+function roadBase(){const R=(ROAD[GRADE]||{})[S.textbook==='gakuto'?'gakuto':'tosho']||[];
   return R.map(([ids,name,area])=>{const L=ids.split('|').map(x=>`math.g${GRADE}.`+x),ws=L.map(id=>worldById(id)).filter(Boolean);
     return {ids:L,name,area,worlds:ws,soon:!ws.length,bossDone:ws.length&&ws.every(w=>S.cleared.includes(w.boss.id))};});}
-function roadState(){const ns=roadNodes(),ni=S.nowUnit?ns.findIndex(n=>n.ids.includes(S.nowUnit)):-1;
-  ns.forEach((n,i)=>{n.st=ni>=0?(i<ni?'done':i===ni?'now':'todo'):(n.bossDone?'done':'todo');});
+/* ===== 教科書の 単元の 対応表と「いま ならって いるよ」「おすすめ」（v0.46.0。ホーム 0.67.0・共通 0.4.13） =====
+   クラスに 入って いて、先生用ページの 対応表（Island.textbook）が ある ときだけ 教科書の じゅん・番号・名前に する。
+   ない とき（ひとりで あそぶ・表が まだ）は 今までの 島の じゅん（roadBase）。いまの 単元も クラスでは 先生の えらんだ もの（Island.nowUnit）。 */
+const sameU=(id,p)=>!!id&&!!p&&(id===p||id.startsWith(p+'.')||id.startsWith(p+'#'));
+function TBK(){try{const t=MODE==='school'&&Island.connected?Island.textbook:null;return t&&t.units&&t.units.length?t:null;}catch(e){return null;}}
+function tbOfW(id){if(!TBK())return null;try{return typeof Island.tbOf==='function'?Island.tbOf(id):null;}catch(e){return null;}}
+function nowIds(){if(MODE==='school'&&Island.connected)return Island.nowUnit?String(Island.nowUnit).split(',').map(x=>x.trim()).filter(Boolean):[];return S.nowUnit?[S.nowUnit]:[];}
+function roadNodes(){const tb=TBK(),base=roadBase();if(!tb)return base;
+  const seen=new Set(),out=[],all=[];for(const a of AREA_ORDER)for(const w of worldsOf(a)||[])all.push(w);
+  tb.units.forEach(u=>{const ws=[];for(const p of u.ids)for(const w of all)if(sameU(w.id,p)&&!seen.has(w.id)){seen.add(w.id);ws.push(w);}
+    if(ws.length)out.push({ids:ws.map(w=>w.id),name:u.name,no:u.no,tb:true,area:areaOfWorld(ws[0]),worlds:ws,soon:false,bossDone:ws.every(w=>S.cleared.includes(w.boss.id))});});
+  for(const n of base)if(!n.ids.some(id=>seen.has(id)))out.push(n); // 表に ない 島の 単元は うしろ（島の 名前の まま）
+  return out;}
+/* 地図の 印（Island.unitMarks。先生が いまの 単元を えらんで いる ときだけ。全島 同じ きまり） */
+const wDone=w=>w.all.every(x=>['clear','mastered'].includes(stageState(x)));
+function unitMarksNow(){if(MODE!=='school'||!Island.connected||!Island.nowUnit||typeof Island.unitMarks!=='function')return null;
+  try{const units=roadNodes().flatMap(n=>n.worlds||[]).map(w=>({id:w.id,done:wDone(w)}));const r=Island.unitMarks(units);return r&&(r.now||r.rec)?r:null;}catch(e){return null;}}
+/* その 単元（または エリア）に つける 印の ことば。📍 と ⭐ の 2つまで */
+function marksFor(ids,r=unitMarksNow()){if(!r)return [];const out=[];const T=r.text||{};
+  if((r.nowAll||[r.now]).some(id=>ids.includes(id)))out.push({k:'now',t:T.now||'📍 いま ならって いるよ'});
+  if(r.rec&&r.rec.why!=='now'&&ids.includes(r.rec.id))out.push({k:'rec',t:r.rec.why==='review'?(T.review||'⭐ おすすめ：ふくしゅう'):(T.next||'⭐ おすすめ：つぎは ここ')});
+  return out;}
+window.__tbdbg=()=>({nodes:roadNodes().map(n=>[n.no??'',n.name,n.ids.map(i=>i.replace(/^math\.g\d\./,'')).join('|'),n.tb?1:0]),marks:unitMarksNow()});window.__tbOpenRoad=()=>openRoad();
+const markHTML=ids=>marksFor(ids).map(m=>`<span class="umark ${m.k}">${m.t}</span>`).join('');
+function roadState(){const ns=roadNodes(),nu=nowIds(),ni=nu.length?ns.findIndex(n=>n.ids.some(id=>nu.some(p=>sameU(id,p)))):-1;
+  const cl=inClass();/* クラスでは 先生の いまの 単元より 前でも、☆が ない 単元は「おわった」に しない（⭐ ふくしゅうと 合わせる） */
+  ns.forEach((n,i)=>{n.st=ni>=0?(i===ni?'now':cl?(n.bossDone?'done':'todo'):i<ni?'done':'todo'):(n.bossDone?'done':'todo');});
   if(ni<0){const k=ns.findIndex(n=>!n.soon&&n.st!=='done');if(k>=0)ns[k].st='now';}return ns;}
 const AREA_COL={keisan:'#8a6fd1',katachi:'#5fa85a',kurabe:'#4a9bd6',shirabe:'#e0913a',tower:'#c06a8a'};
 function openRoad(){const ns=roadState(),done=ns.filter(n=>n.st==='done').length,now=ns.find(n=>n.st==='now'),nx=now&&ns[ns.indexOf(now)+1];
-  $('#rdHead').innerHTML=`${rubyHTML(roadName())}　<b>${ns.length}の うち ${done} おわったよ</b>${now?`<br><small>いま：${now.name}${nx?`　→ つぎ：${nx.name}`:''}</small>`:''}`;
+  const um=unitMarksNow(),nodeOf=id=>ns.find(n=>n.ids.includes(id)),tbN=TBK();
+  const mkLine=um?[um.now&&nodeOf(um.now)?`${um.text.now}：${nodeOf(um.now).name}`:'',um.rec&&um.rec.why!=='now'&&nodeOf(um.rec.id)?`${um.rec.why==='review'?um.text.review:um.text.next}：${nodeOf(um.rec.id).name}`:''].filter(Boolean).join('　'):'';
+  $('#rdHead').innerHTML=`${rubyHTML(roadName())}${tbN&&tbN.name?`<small>（📘${escH(tbN.name)}）</small>`:''}　<b>${ns.length}の うち ${done} おわったよ</b>${mkLine?`<br><small>${mkLine}</small>`:now?`<br><small>いま：${now.name}${nx?`　→ つぎ：${nx.name}`:''}</small>`:''}`;
   // 4つの エリアを たてに ならべ、教科書の じゅんばんに 上から 駅を おく（路線図のように せんで つなぐ）
   const LANES=['keisan','katachi','kurabe','shirabe'],LM={keisan:'lm_cave',katachi:'lm_shape_mountain',kurabe:'lm_bridge',shirabe:'lm_forest_gate'};
   const W=960,colW=W/4,top=120,rowH=46,H=top+ns.length*rowH+20,pos=ns.map((n,i)=>[colW*Math.max(0,LANES.indexOf(n.area))+40,top+i*rowH+rowH/2]);
@@ -1005,8 +1042,8 @@ function openRoad(){const ns=roadState(),done=ns.filter(n=>n.st==='done').length
   ns.forEach((n,i)=>{const [x,y]=pos[i],col=AREA_COL[n.area]||'#888',d=n.st==='done',nw=n.st==='now';
     g+=`<g class="rdn" data-i="${i}" style="cursor:pointer">${nw?`<circle cx="${x}" cy="${y}" r="22" fill="#ffe28a"><animate attributeName="r" values="19;25;19" dur="1.6s" repeatCount="indefinite"/></circle>`:''}
       <circle cx="${x}" cy="${y}" r="16" fill="${d?col:'#fff'}" stroke="${col}" stroke-width="4" ${n.soon?'stroke-dasharray="4 4"':''}/>
-      <text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="${d?'#fff':col}">${i+1}</text>
-      <text x="${x+26}" y="${y+5}" font-size="15" font-weight="${nw?'bold':'normal'}" fill="${n.soon?'#a89a8a':'#3a2a20'}">${n.name.length>11?n.name.slice(0,10)+"…":n.name}${d?' ✓':''}${nw?'　◀ いま':''}</text></g>`;});
+      <text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="${d?'#fff':col}">${tbN?(n.tb&&n.no?n.no:'・'):i+1}</text>
+      <text x="${x+26}" y="${y+5}" font-size="15" font-weight="${nw?'bold':'normal'}" fill="${n.soon?'#a89a8a':'#3a2a20'}">${n.name.length>11?n.name.slice(0,10)+"…":n.name}${d?' ✓':''}${um?marksFor(n.ids).map(m=>m.k==='now'?'　📍':'　⭐').join(''):nw?'　◀ いま':''}</text></g>`;});
   $('#rdMap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${GRADE}ねんせいの 4つの エリアと たんげんの じゅんばん">${g}</svg>`;
   $('#rdLegend').innerHTML='<span>ばんごう＝ならう じゅんばん　● ぬりつぶし＝おわった　◯ てんせん＝じゅんびちゅう</span>';
   $('#road').querySelectorAll('.rdn').forEach(el=>el.addEventListener('click',()=>{const n=ns[+el.dataset.i];toast(n.soon?`「${n.name}」は じゅんびちゅう`:`「${n.name}」は ${plain(AREAS[n.area].name)}で できるよ`);}));
@@ -2124,6 +2161,8 @@ function render(){
     for(const o of map.objs)if(o.k==='lm'){const ws=(worldsOf(o.area)||[]).filter(w=>S.cleared.includes(w.boss.id));ws.forEach((w,i)=>{const X=sx(o.x)+o.w*T/2+(i-(ws.length-1)/2)*T*0.5,Y=sy(o.y)+(o.area==='tower'?T*0.1:T*0.35)-T*0.62,r=T*0.24,u=unitNo(w),gold=w.all.every(x=>S.mastered.includes(x.id));
       c.save();if(IMG.am_star_badge){c.globalAlpha=gold?1:0.75;c.drawImage(IMG.am_star_badge,X-r*1.25,Y-r*1.25,r*2.5,r*2.5);c.globalAlpha=1;}else{c.beginPath();for(let j=0;j<10;j++){const rr=j%2?r*0.48:r,an=-Math.PI/2+j*Math.PI/5;c.lineTo(X+Math.cos(an)*rr,Y+Math.sin(an)*rr);}c.closePath();c.fillStyle=gold?'#f2b200':'#ffe28a';c.fill();c.lineWidth=2;c.strokeStyle='#8a5a1c';c.stroke();}
       c.fillStyle='#5a3a10';c.font=`bold ${Math.round(r*0.85)}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(u,X,Y+r*0.08);c.textBaseline='alphabetic';c.restore();});}
+    {const um=unitMarksNow();if(um)for(const o of map.objs)if(o.k==='lm'&&o.area){const mk=marksFor((worldsOf(o.area)||[]).map(w=>w.id),um);
+      const fz=Math.max(12,Math.round(T*0.22));mk.forEach((m,j)=>markBalloon(c,m.t,sx(o.x)+o.w*T/2,sy(o.y)+(o.area==='tower'?T*0.1:T*0.35)-T*1.0-j*(fz*1.65+5),fz,m.k));}}
     label(c,'けいさん スタジアム',sx(4)+T/2,sy(8)+T*0.1,Math.max(12,Math.round(T*0.26)));
     label(c,'とっくんの やかた',sx(15)+T/2,sy(8)+T*0.1,Math.max(12,Math.round(T*0.26)));
   }
@@ -3290,9 +3329,13 @@ function openTablet(a){setAreaColor(a);TB_A=a;const ws=worldsOf(a)||[],list=$('#
   const CIRC='①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
   const tile=(o)=>{const b=document.createElement('button');b.type='button';b.className='ubtn'+(o.cls?' '+o.cls:'');
     b.innerHTML=`<span class="ico">${o.ico}</span><span class="nm">${o.nm}${o.lk?`<span class="lk">${o.lk}</span>`:''}</span><span class="st ${o.stc||''}">${o.st||''}</span>`;b.addEventListener('click',o.go);return b;};
-  ws.forEach(w=>{const open=worldOpen(w),sec=document.createElement('section');sec.className='unit'+(open?'':' shut');
+  const rIdx=w=>{const ns=roadNodes(),i=ns.findIndex(n=>n.ids.includes(w.id));return i<0?999:i;};
+  const wsD=TBK()?ws.slice().sort((p,q)=>rIdx(p)-rIdx(q)):ws; // 教科書の 対応表が ある ときは 教科書の じゅんに ならべる
+  wsD.forEach(w=>{const open=worldOpen(w),sec=document.createElement('section');sec.className='unit'+(open?'':' shut');
     const allDone=w.all.every(x=>['clear','mastered'].includes(stageState(x))),allM=w.all.every(x=>stageState(x)==='mastered');
-    sec.innerHTML=`<div class="uhead"><span class="tagr">${GRADE}年</span><span>${unitNo(w)||''}${unitNo(w)?'. ':''}${kidHTML(w.raw||w.name)}</span><span class="st ${allM?'s2':allDone?'s1':''}">${allM?'★':allDone?'☆':''}</span><small>${open?`スタンプ ${Math.min(stampsOf(w),10)}/10${hasCrown(w)?' 👑':''}`:'まだ ひらいていない'}</small></div>`;
+    const tb=tbOfW(w.id),isl=w.raw||w.name;
+    const nmH=tb?`<span class="tbn">📘${tb.no?tb.no+' ':''}${kidHTML(tb.name)}${plain(isl)!==plain(tb.name)?`<small class="isl">${kidHTML(isl)}</small>`:''}</span>`:`<span>${unitNo(w)||''}${unitNo(w)?'. ':''}${kidHTML(isl)}</span>`;
+    sec.innerHTML=`<div class="uhead"><span class="tagr">${GRADE}年</span>${nmH}${markHTML([w.id])}<span class="st ${allM?'s2':allDone?'s1':''}">${allM?'★':allDone?'☆':''}</span><small>${open?`スタンプ ${Math.min(stampsOf(w),10)}/10${hasCrown(w)?' 👑':''}`:'まだ ひらいていない'}</small></div>`;
     const row=document.createElement('div');row.className='ulist';
     w.all.forEach((x,k)=>{const st=stageState(x),nm=x.boss?'まとめ':kidHTML((x.rawName||x.name).replace(/^[①-⑳]\s*/,''));
       const b=tile({ico:x.boss?'👑':String(k+1),nm,cls:(x.boss?'boss':'')+(st==='locked'?' shut':''),lk:st==='locked'?(x.boss?'🔒 ぜんぶ ☆で ひらく':'🔒 まえの ☆で ひらく'):'',st:st==='mastered'?'★':st==='clear'?'☆':'',stc:st==='mastered'?'s2':st==='clear'?'s1':'',
@@ -3377,7 +3420,7 @@ const K1M_OP={add:'たし算',sub:'ひき算',mul:'かけ算',div:'わり算'};
 K1M_MODES.forEach(m=>{const k='k1m_'+m.id;FLU_MODE[k]=K1M_OP[m.op]+m.n;S_LINE[k]=K1M_S[m.id];
   SKILLS[k]={id:'math.k1m.'+m.id,name:m.title,k1m:m,pad:null,all(){const o=[],seen=new Set();for(let t=0;t<600&&o.length<240;t++){const p=m.gen();if(seen.has(p.text))continue;seen.add(p.text);
     o.push({key:p.text,ans:p.q,rem:p.r,html:`${p.text.replace('+','＋').replace('−','－')} ＝ ${BOX}${p.r!==null?' <small>あまり</small> <span class="box b2"></span>':''}`});}return o;}};});
-function k1mScope(){let v=null;try{v=Island.settings&&Island.settings.stadium;}catch(e){}return v||S.stadiumScope||'grade';}
+function k1mScope(){let v=null;try{v=((MODE==='school'&&Island.classSettings&&Island.classSettings.stadium)||(Island.settings&&Island.settings.stadium));}catch(e){}return v||S.stadiumScope||'grade';}
 function k1mWorlds(){const sc=k1mScope();let ms=K1M_MODES.filter(m=>sc==='all'?true:sc==='upto'?m.grades[0]<=GRADE:m.grades.includes(GRADE));
   if(GRADE===1)ms=ms.filter(m=>sc==='all'||m.grades[0]>1); // 1年は 島の 4しゅもくが あるので アプリの 1年モードは 出さない
   if(!ms.length&&sc==='grade')ms=K1M_MODES.filter(m=>m.grades[0]<=GRADE&&m.grades[0]>=3); // 5・6年：3・4年の しゅもくを ふくしゅうに
@@ -3462,7 +3505,7 @@ function radar(cv,names,vals,low){const c=cv.getContext('2d'),W=cv.width,H=cv.he
    ========================================================= */
 const AM_BG={keisan:['#3a3060','#7a6aa8'],katachi:['#5a8a4a','#b8d890'],kurabe:['#4a7ab0','#a8d0e8'],shirabe:['#4a6a3a','#e0b870']};
 let AM=null;
-function unitNo(w){const ns=roadNodes(),i=ns.findIndex(n=>n.ids.includes(w.id));return i+1||0;}
+function unitNo(w){if(TBK()){const t=tbOfW(w.id);return t?t.no:'';}const ns=roadNodes(),i=ns.findIndex(n=>n.ids.includes(w.id));return i+1||0;}
 function openAreaMap(a){if(a==null)return;openTablet(a);}
 function openAreaMapOld(a,pg){const all=worldsOf(a)||[],COLS=6,MAXR=3,W=1600,H=1000;
   const PG=[];let cur=[],used=0;all.forEach((w,wi)=>{const r=Math.ceil(w.all.length/COLS);if(used+r>MAXR&&cur.length){PG.push(cur);cur=[];used=0;}cur.push(wi);used+=r;});if(cur.length)PG.push(cur);const pages=PG.length||1;
@@ -3722,7 +3765,7 @@ $('#tLong').addEventListener('pointerdown',e=>{e.preventDefault();$('#tLong').cl
 $('#tLong').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();$('#tLong').classList.add('hold');longT=setTimeout(openTeacher,1500);}});
 $('#tLong').addEventListener('keyup',e=>{if(e.key==='Enter'){clearTimeout(longT);$('#tLong').classList.remove('hold');}});
 function openTeacher(){$('#tLong').classList.remove('hold');$('#tRep').innerHTML=teacherHTML();$('#tSolo').style.display=Island.connected?'none':'';
-  $('#tGrade').value=String(S.soloGrade||1);$('#tRule').value=S.clearRule==='all'?'all':'h4';$('#tBook').value=S.textbook||'tosho';{let L=null;try{L=Island.settings&&Island.settings.stadium;}catch(e){}$('#tStad').value=k1mScope();$('#tStad').disabled=!!L;$('#tStad').title=L?'ホームの 先生用ページの せっていを つかっています':'';}$('#tBook').disabled=!!TB_LOCK;$('#tBook').title=TB_LOCK?'ホームの 先生用ページで えらんだ 教科書を つかっています':'';fillNowSel();$('#tLimit').value=String(S.limitMin);$('#tMode').value=S.limitMode;updUse();$('#tArea').classList.add('on');}
+  $('#tGrade').value=String(S.soloGrade||1);$('#tRule').value=S.clearRule==='all'?'all':'h4';$('#tBook').value=S.textbook||'tosho';{let L=null;try{L=((MODE==='school'&&Island.classSettings&&Island.classSettings.stadium)||(Island.settings&&Island.settings.stadium));}catch(e){}$('#tStad').value=k1mScope();$('#tStad').disabled=!!L;$('#tStad').title=L?'ホームの 先生用ページの せっていを つかっています':'';}$('#tBook').disabled=!!TB_LOCK;$('#tBook').title=TB_LOCK?'ホームの 先生用ページで えらんだ 教科書を つかっています':'';fillNowSel();$('#tLimit').value=String(S.limitMin);$('#tMode').value=S.limitMode;{const cl=inClass();$('#tLimit').disabled=$('#tMode').disabled=cl;$('#tLimit').title=$('#tMode').title=cl?'クラスでは ホームの 先生用ページの「1日に つかえる 時間」を つかいます':'';}updUse();$('#tArea').classList.add('on');}
 function teacherHTML(){
   const per=days=>{let ms=0,n=0,self=0;for(const d of days){const x=REC.daily[d];if(!x)continue;ms+=x.ms;n+=x.n;for(const k in x.s)self+=x.s[k].self;}
     return `<td>${(ms/60000).toFixed(1)}分</td><td>${n}</td><td>${n?Math.round(self/n*100)+'%':'―'}</td>`;};
@@ -3737,7 +3780,10 @@ function teacherHTML(){
 $('#tRule').addEventListener('change',e=>{S.clearRule=e.target.value;saveSoon();$('#tMsg').textContent='コースの クリアの きじゅんを かえました。';});
 $('#tGrade').addEventListener('change',e=>{S.soloGrade=+e.target.value;GRADE=S.soloGrade;buildMaps();map=MAPS.island;P.x=P.tx=8;P.y=P.ty=11;fit();saveSoon();$('#tRep').innerHTML=teacherHTML();$('#tMsg').textContent=`${GRADE}年生の島にしました（2〜6年は けいさんどうくつ だけ）。`;});
 $('#tLimit').addEventListener('change',e=>{S.limitMin=+e.target.value;saveSoon();updUse();});
-function fillNowSel(){const sel=$('#tNow'),ns=roadNodes();sel.innerHTML='<option value="">（きめない：☆で じゅんに すすむ）</option>'+ns.map((n,i)=>`<option value="${n.ids[0]}">${i+1}. ${n.name}${n.soon?'（じゅんびちゅう）':''}</option>`).join('');sel.value=S.nowUnit||'';}
+const inClass=()=>MODE==='school'&&!!Island.connected;
+function fillNowSel(){const sel=$('#tNow'),ns=roadNodes();
+  if(inClass()){const nu=nowIds(),n=nu.length?ns.find(x=>x.ids.some(id=>nu.some(p=>sameU(id,p)))):null;sel.innerHTML=`<option value="">${n?escH(n.name):'（先生用ページで きめていない）'}</option>`;sel.value='';sel.disabled=true;sel.title='クラスでは ホームの 先生用ページで えらんだ「いま 学習している 単元」を つかいます';return;}
+  sel.disabled=false;sel.title='';sel.innerHTML='<option value="">（きめない：☆で じゅんに すすむ）</option>'+ns.map((n,i)=>`<option value="${n.ids[0]}">${i+1}. ${n.name}${n.soon?'（じゅんびちゅう）':''}</option>`).join('');sel.value=S.nowUnit||'';}
 $('#tNow').addEventListener('change',e=>{S.nowUnit=e.target.value||null;saveSoon();buildMaps();$('#tMsg').textContent=e.target.value?`いま学習中の単元を「${e.target.selectedOptions[0].textContent}」にしました。`:'いま学習中の単元を きめない ように しました。';});
 $('#tStad').addEventListener('change',e=>{S.stadiumScope=e.target.value;saveSoon();$('#tMsg').textContent=`けいさん スタジアムの しゅもくを「${e.target.selectedOptions[0].textContent}」にしました。`;});
 $('#tBook').addEventListener('change',e=>{S.textbook=e.target.value;saveSoon();fillNowSel();$('#tMsg').textContent=`教科書を「${e.target.selectedOptions[0].textContent}」にしました。`;});
@@ -3758,10 +3804,12 @@ let lastInput=performance.now(),usageSaveT=0;
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{lastInput=performance.now();},true));
 function usageToday(){const d=dayKey();if(S.usage.day!==d){S.usage.day=d;S.usage.ms=0;}return S.usage;}
 const funPun=m=>[1,3,4,6,8,0].includes(m%10)?'ぷん':'ふん';
-function overLimit(){return S.limitMin>0&&usageToday().ms>=S.limitMin*60000;}
+/* クラスでは 島の 上限を 使わず、共通の「1日に つかえる 時間」（playtime.js）に まかせる（ホーム 0.66.0） */
+const ownLimit=()=>inClass()?0:S.limitMin;
+function overLimit(){return ownLimit()>0&&usageToday().ms>=ownLimit()*60000;}
 function tickUsage(dt){if(document.hidden||performance.now()-lastInput>30000)return;
   const u=usageToday();u.ms+=dt*1000;usageSaveT+=dt;if(usageSaveT>10){usageSaveT=0;saveSoon();}
-  const el=$('#timeLeft');if(S.limitMin>0){const left=Math.max(0,S.limitMin*60000-u.ms),m=Math.ceil(left/60000);el.classList.add('on');el.classList.toggle('low',left<60000);
+  const el=$('#timeLeft');if(ownLimit()>0){const left=Math.max(0,ownLimit()*60000-u.ms),m=Math.ceil(left/60000);el.classList.add('on');el.classList.toggle('low',left<60000);
     el.textContent=left>0?`⏱ あと ${m}${funPun(m)}`:'⏱ きょうは おしまい';}else el.classList.remove('on');
   if(S.limitMode==='all'&&overLimit()&&!L&&!dlg){started=false;flush();$('#hud').classList.remove('on');$('#endScr').classList.add('on');}}
 function updUse(){$('#tUse').textContent=`今日の使用時間：${(usageToday().ms/60000).toFixed(1)}分`;}
@@ -5310,7 +5358,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.44.0';
+const ISLAND_VERSION='0.46.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -6156,7 +6204,7 @@ window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeA
   if(Island.connected){
     MODE=Island.mode==='school'?'school':'home';GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));FURI=Island.furigana!==false;
     const st=await Island.loadState();if(st){applyState(st.state);applyLearning(st.learning);}
-    const tb=Island.settings&&Island.settings.textbook;if(tb){TB_LOCK=tb;S.textbook=tb==='学校図書'||tb==='gakuto'?'gakuto':'tosho';}
+    const tb=(MODE==='school'&&Island.classSettings&&Island.classSettings.textbook)||(Island.settings&&Island.settings.textbook);if(tb){TB_LOCK=tb;S.textbook=tb==='学校図書'||tb==='gakuto'?'gakuto':'tosho';}
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});
     $('#titleSub').textContent=`📖 ${Island.book.name}（${GRADE}ねんせい）　キーボードでも できるよ`;
   }else{
