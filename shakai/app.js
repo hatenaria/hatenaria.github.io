@@ -1,10 +1,10 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
-import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.53.2';
-const ISLAND_VERSION = '0.30.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
-import { learnedUpTo } from '../common/kanji-grade.js?v=0.53.2';
-import * as Rv from '../common/review.js?v=0.53.2'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
-import { openLearnMap } from '../common/learn-map.js?v=0.53.2'; // 14-8：みちのりと 6年間の ちず
+import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.67.0';
+const ISLAND_VERSION = '0.32.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.67.0';
+import * as Rv from '../common/review.js?v=0.67.0'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
+import { openLearnMap } from '../common/learn-map.js?v=0.67.0'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
 import { QNO } from './data/qno.js'; // 14-11：問題番号の 台帳
 import { KIGO_BY } from './data/kigo.js';
@@ -47,7 +47,7 @@ async function load() {
   S.tests = S.tests || {};
 }
 let saveT = 0;
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { Island.saveState(S); } catch (e) { /* なにも しない */ } }, 300); }
+function save() { MK = null; clearTimeout(saveT); saveT = setTimeout(() => { try { Island.saveState(S); } catch (e) { /* なにも しない */ } }, 300); }
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 export function grade() { return Island.connected && Island.grade ? Island.grade : S.soloGrade; }
@@ -109,6 +109,45 @@ const starOf = (cid) => (S.course[cid] && S.course[cid].star) || 0;
 // 教科書の 例・地域の問題（extra）は 単元の ☆に 入れない
 function unitStar(u) { const cs = u.courses.filter((c) => !c.extra || c.extra === 'kt'); return Math.min(...(cs.length ? cs : u.courses).map((c) => starOf(c.id))); }
 
+// ---------- 教科書の じゅんと「いま ならって いるよ」「おすすめ」（ホーム 0.67.0・COMMON 0.4.13） ----------
+// 先生が えらんだ 教科書の 対応表（Island.textbook）と いまの 単元（Island.nowUnit）が ある ときだけ。ないと 何も かわらない
+const tbOf = (id) => { try { return Island.textbook && Island.tbOf ? Island.tbOf(id) : null; } catch (e) { return null; } };
+const tbPos = (u) => { const t = tbOf(u.id); return t ? t.index : 1e6; };
+const plainNm = (x) => String(x || '').replace(/\{([^|}]*)\|[^}]*\}/g, '$1').replace(/[\s　]/g, '');
+let MK = null;
+/** 印：{ unit: { 単元id: 'now'|'review'|'next' }, place: { 場所id: [ことば…] } }。☆が かわると 作りなおす（save で けす） */
+export function marks() {
+  if (MK) return MK;
+  MK = { unit: {}, place: {} };
+  try {
+    if (!Island.connected || !Island.nowUnit || !Island.unitMarks || grade() < 3) return MK;
+    const g = grade(), us = UNITS.filter((u) => u.grade === g);
+    const r = Island.unitMarks(us.map((u) => ({ id: u.id, done: unitStar(u) >= 1 })));
+    const T = r.text || {}, pl = (id) => (UNITS.find((u) => u.id === id) || {}).place;
+    const addP = (place, t) => { if (!place || !t) return; const a = (MK.place[place] ||= []); if (!a.includes(t)) a.push(t); };
+    if (r.now) { for (const id of r.nowAll && r.nowAll.length ? r.nowAll : [r.now]) MK.unit[id] = 'now'; addP(pl(r.now), T.now); }
+    if (r.rec && r.rec.why !== 'now') { MK.unit[r.rec.id] = r.rec.why; addP(pl(r.rec.id), T[r.rec.why]); }
+    MK.text = T;
+  } catch (e) { /* 印は 出さない */ }
+  return MK;
+}
+export const mapMarks = () => marks().place;
+const markH = (id) => { const m = marks(), w = m.unit[id]; return w && m.text && m.text[w] ? `<span class="mk ${w === 'now' ? 'mnow' : 'mrec'}">${m.text[w]}</span>` : ''; };
+/** 単元の 見出し：教科書の 表に あれば「📘番号 教科書の 単元名」（島の 名前は 小さく そえる。同じなら 出さない） */
+// 教科書の 単元名の ふりがな（表の 名前は 学年の 漢字だけ ふりがな。島では ほかの 名前と そろえて ぜんぶに つける）
+const TB_RUBY = Object.fromEntries([
+  '{市|し}の {様子|ようす}と {人々|ひとびと}の くらしの うつりかわり', 'わたしたちの {県|けん}', '{地震|じしん}から くらしを {守|まも}る',
+  '{残|のこ}したい もの・{伝|つた}えたい もの', '{谷|たに}に {囲|かこ}まれた {台地|だいち}に {水|みず}を {引|ひ}く', '{特色|とくしょく}ある {地|ち}いきと {人々|ひとびと}の くらし',
+  '{工業生産|こうぎょうせいさん}を {支|ささ}える {輸送|ゆそう}と {貿易|ぼうえき}',
+].map((r) => [plainNm(r), r]));
+function unitTitle(u) {
+  const t = tbOf(u.id);
+  if (!t) return wordsHtml(F(u.ruby));
+  const same = plainNm(t.name) === plainNm(u.ruby);
+  const nm = same ? u.ruby : TB_RUBY[plainNm(t.name)] || t.name;
+  return `<span class="tbno">📘${t.no}</span>${wordsHtml(F(nm))}${same ? '' : `<small class="isn">（${wordsHtml(F(u.ruby))}）</small>`}`;
+}
+
 // ---------- エリアの 画面 ----------
 let curPlace = null;
 const SAY = {
@@ -143,7 +182,7 @@ export async function openPlace(place) {
   const list = unitsFor(place);
   if (grade() < 3) { box.innerHTML = '<p class="small">しゃかいの べんきょうは 3年生から だよ。</p>'; }
   else if (!list.length) { box.innerHTML = '<p class="small">ここは まだ じゅんびちゅう だよ。<br>もうすこし まってね。</p>'; }
-  const sorted = list.sort((a, b) => b.grade - a.grade || (a.floor || 0) - (b.floor || 0) || a.id.localeCompare(b.id));
+  const sorted = list.sort((a, b) => b.grade - a.grade || (a.floor || 0) - (b.floor || 0) || tbPos(a) - tbPos(b) || a.id.localeCompare(b.id)); // 教科書の 表が あれば 教科書の じゅん
   // れきしの とう：かいごとに 1つの まとまり（1つの 単元＝1まいの カード）
   const groups = [];
   for (const u of sorted) {
@@ -158,15 +197,16 @@ export async function openPlace(place) {
     const rel = u0.grade < grade() ? '<span class="tagr">ふくしゅう</span>' : u0.grade > grade() ? '<span class="tagr">ちょうせん</span>' : '';
     sec.innerHTML = g.floor
       ? `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${wordsHtml(F(FLOOR[g.floor]))}</div>`
-      : `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${wordsHtml(F(u0.ruby))}${stampH(unitStar(u0))}</div>`;
+      : `<div class="uhead"><span class="tagr">${rubyHtml(F(`${u0.grade}{年|ねん}`))}</span>${rel}${unitTitle(u0)}${stampH(unitStar(u0))}${markH(u0.id)}</div>`;
     const row = document.createElement('div'); row.className = 'ulist';
     let no = 0;
     for (const u of g.units) for (const c of u.courses) {
       no++;
       const open = await courseOpen(c), st = starOf(c.id);
-      const nm = g.floor && u.courses.length === 1 ? u.ruby : c.ruby;
+      const nm = g.floor && (u.courses.length === 1 || c === u.courses[0]) ? u.ruby : c.ruby; // れきしの とう：単元の さいしょの ボタンは 単元名（「れんしゅう」だけでは どの 時代か 分からない）
+      const tf = g.floor && u.courses[0] === c ? tbOf(u.id) : null; // れきしの とう：教科書の 番号と 印は 単元の さいしょの ボタンに
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${tf ? `<span class="tbno">📘${tf.no}</span>` : ''}${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}${g.floor && u.courses[0] === c ? markH(u.id) : ''}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
@@ -201,7 +241,7 @@ export async function openPlace(place) {
 }
 // ---------- とっくんの やかた・なるほど こや（共通 apps.js 0.4.5〜） ----------
 let APPS_MOD = null;
-const appsLoad = import('../common/apps.js?v=0.53.2').then((m) => { APPS_MOD = m; }).catch(() => {});
+const appsLoad = import('../common/apps.js?v=0.67.0').then((m) => { APPS_MOD = m; }).catch(() => {});
 function appsHere(o = {}) { try { return APPS_MOD ? APPS_MOD.appsFor({ subject: 'shakai', ...o }) : []; } catch { return []; } }
 const apic = (f, e) => `<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;
 let apFrom = null; // こやから 来た ときは もとの エリアに もどる
@@ -654,5 +694,5 @@ export async function boot() {
   const st = new URLSearchParams(location.search).get('start') || '';
   if (st.includes('#ち')) await lp; else await Promise.race([lp, new Promise((r) => setTimeout(r, 1500))]);
   if (!localDone) lp.then(() => { if ($('#area')?.classList.contains('on') && curPlace) openPlace(curPlace); });
-  window.__sh = { S, TAGS, UNITS, makeSet, grade, QUIZ_KIT_VERSION }; // 確かめ用
+  window.__sh = { S, TAGS, UNITS, makeSet, grade, QUIZ_KIT_VERSION, run, genOf, kanAll, QNO }; // 確かめ用（校閲の 画面写真も これで 1問ずつ 出す）
 }

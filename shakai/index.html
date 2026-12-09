@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.30.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.32.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -208,6 +208,8 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 #lesson .qk.two>.qk-media{grid-column:1;grid-row:1/span 8;margin:0}
 #lesson .qk.two>:not(.qk-media){grid-column:2}
 #lesson .qk.two .qk-prompt{text-align:left}
+/* 問題文の 左よせ・選択肢の 番号の そろえ方は 共通の quiz-kit 0.7.4 に まかせる（先生の 決定 2026-12-07） */
+#lesson .qk:not(.two) .qk-prompt{margin-left:auto;margin-right:auto} /* 上の margin で 左に よって いた。かたまりは 中央 */
 #lesson .qk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 #lesson .qk.two .qk-opts,#lesson .qk-opts.long{grid-template-columns:1fr}
 #lesson .qk-b{min-height:66px;font-size:22px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
@@ -350,6 +352,14 @@ ruby{white-space:nowrap}
 #lesson .qk-text{font-size:clamp(22px,4vh,40px)}
 #lesson .qk-note{font-size:clamp(15px,2.4vh,22px)}
 #lesson .qk-row{min-height:clamp(90px,16vh,200px)}
+
+/* 教科書の 番号と 印（ホーム 0.67.0） */
+.tbno{display:inline-block;margin-right:6px;padding:0 8px;border-radius:10px;background:#eaf3ff;color:#2f5f8f;font-size:.8em;font-weight:900;white-space:nowrap;vertical-align:.08em}
+.uhead .isn{font-size:14px;font-weight:700;color:#8a7f6c}
+.mk{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:900;white-space:nowrap;line-height:1.5}
+.mk.mnow{background:#e3f3ff;border:2px solid #4aa3d8;color:#1f5f86}
+.mk.mrec{background:#fff3c4;border:2px solid #e8b84a;color:#7a5610}
+.ubtn .nm .mk{display:table;margin-top:3px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,7 +380,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.30.0</div>
+  <div id="ver">しゃかいの しま v0.32.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -534,7 +544,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.53.2', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.67.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -562,7 +572,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.30.0',APP_ID='shakai-island';
+const APP_VERSION='0.32.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -573,6 +583,10 @@ const sx=x=>OX+x*T,sy=y=>OY+y*T;
 const DIRS={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 const key=(x,y)=>x+','+y,hash=(x,y)=>(((x*73856093)^(y*19349663))>>>0);
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function markBubble(c,lines,x,yb){const fs=Math.max(11,Math.round(T*0.22)),lh=fs*1.45,pad=fs*0.5;c.font=`bold ${fs}px "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;
+  const w=Math.max(...lines.map(t=>c.measureText(t).width))+pad*2,h=lh*lines.length+pad*0.6;let x0=Math.min(Math.max(4,x-w/2),W-w-4);const y0=Math.max(4,yb-h);
+  c.fillStyle='rgba(255,255,255,.96)';c.strokeStyle='#e8a03a';c.lineWidth=2;rr(c,x0,y0,w,h,Math.min(12,h/2));c.fill();c.stroke();
+  c.fillStyle='#5a3a22';c.textAlign='left';c.textBaseline='middle';lines.forEach((t,i)=>c.fillText(t,x0+pad,y0+pad*0.3+lh*(i+0.5)));}
 function label(c,s,x,y,size,col){c.font=`bold ${size}px "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';
   c.lineWidth=Math.max(3,size*0.22);c.strokeStyle='rgba(255,255,255,.95)';c.lineJoin='round';c.strokeText(s,x,y);c.fillStyle=col||'#5a3a22';c.fillText(s,x,y);}
 
@@ -675,6 +689,7 @@ addEventListener('keydown',e=>{document.body.classList.add('kb');
   if(document.querySelector('.modal.on')){const tp=document.activeElement,typing=tp&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tp.tagName)||tp.isContentEditable);
     if(e.key==='Escape'||(e.key==='Backspace'&&!typing&&!e.defaultPrevented)){e.preventDefault();closeTop();return;} /* Backspace でも とじる・もどる（共通 0.4.9。字を 入れて いる ときは 字を けす） */
     const om=[...document.querySelectorAll('.modal.on')].pop(),ae=document.activeElement;
+    if(om.id==='lesson'&&e.key.startsWith('Arrow')&&!(ae&&/^(TEXTAREA|SELECT)$/.test(ae.tagName))&&!(ae&&ae.tagName==='INPUT'&&e.key!=='ArrowUp'&&e.key!=='ArrowDown')){lessonArrow(e,om,ae);return;} /* 問題の 画面：答えの ボタンの はしから「ヒント」「✕ やめる」へ（ホーム 0.63.0） */
     if(!e.defaultPrevented&&e.key.startsWith('Arrow')&&om.id!=='lesson'&&!(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))){e.preventDefault();spatial(e.key,om);}
     return;}
   if(!started){return;}
@@ -692,7 +707,19 @@ function spatial(k,box){const f=[...box.querySelectorAll('button,a[href]')].filt
     else if(k==='ArrowDown'){if(q.top<r.bottom-4&&dy<=4)continue;main=dy;side=Math.abs(dx);}
     else{if(q.bottom>r.top+4&&dy>=-4)continue;main=-dy;side=Math.abs(dx);}
     if(main<=0)continue;const sc=main+side*2;if(sc<bs){bs=sc;best=b;}}
+  if(!best&&k==='ArrowRight'&&!a.classList.contains('xbtn')&&!f.some(b=>!b.classList.contains('xbtn')&&b.getBoundingClientRect().bottom<=r.top+4)){best=[...box.querySelectorAll('.xbtn')].filter(x=>!x.hidden&&x.offsetParent!==null).pop()||null;} /* 上の だんの いちばん 右で → を おしたら「✕ とじる」へ（ホーム 0.63.0） */
   if(best){best.focus();try{best.scrollIntoView({block:'nearest'});}catch(_){}}}
+/* 問題の 画面の やじるし：答えの ボタンの あいだは 共通部品（quiz-kit）に まかせ、はしで 動かなかった ときだけ 上の「ヒント」「✕ やめる」へ */
+function lessonArrow(e,om,ae){const hd=[...om.querySelectorAll('.sbar button')].filter(x=>!x.hidden&&x.offsetParent!==null);
+  if(hd.includes(ae)){e.preventDefault();if(e.key==='ArrowDown'){const t=[...om.querySelectorAll('#lQ button,#lQ input,#lQ [tabindex]:not([tabindex="-1"]),#lNext')].find(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null);if(t)t.focus();}else if(e.key!=='ArrowUp')spatial(e.key,om.querySelector('.sbar'));return;}
+  const nx=om.querySelector('#lNext');if(nx&&ae===nx){e.preventDefault();if(e.key==='ArrowUp'||e.key==='ArrowLeft'){const c=[...om.querySelectorAll('#lQ button,#lQ input,#lQ [tabindex]:not([tabindex="-1"])')].filter(b=>!b.disabled&&b.getClientRects().length).sort((a,b)=>b.getBoundingClientRect().bottom-a.getBoundingClientRect().bottom)[0];if(c)c.focus();}return;} /* 「つぎへ」から ↑← で 問題へ もどる */
+  if(e.key==='ArrowDown'&&om.contains(ae)){setTimeout(()=>{if(document.activeElement!==ae||!nx||nx.hidden||!nx.offsetParent)return;const r=ae.getBoundingClientRect();
+    if([...om.querySelectorAll('#lQ button,#lQ input,#lQ [tabindex]:not([tabindex="-1"])')].some(b=>b!==ae&&!b.disabled&&b.getClientRects().length&&b.getBoundingClientRect().top>=r.bottom-4))return;nx.focus();},0);return;} /* いちばん 下で ↓ → 「つぎへ」（ホーム 0.63.0 の あと、先生の 指摘） */
+  if(!om.contains(ae)||!(e.key==='ArrowUp'||e.key==='ArrowRight'))return;const k=e.key;
+  setTimeout(()=>{if(document.activeElement!==ae)return;const r=ae.getBoundingClientRect();
+    if([...om.querySelectorAll('#lQ button,#lQ input,#lQ [tabindex]:not([tabindex="-1"])')].some(b=>b!==ae&&!b.disabled&&b.getClientRects().length&&b.getBoundingClientRect().bottom<=r.top+4))return; /* 上の だんの ときだけ（地図の 県なども ふくめて） */
+    if(k==='ArrowRight'){const q=om.querySelector('#lQuit');if(q)q.focus();return;}
+    const cx=r.left+r.width/2;let best=null,bd=1e9;for(const b of hd){const q=b.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-cx);if(d<bd){bd=d;best=b;}}if(best)best.focus();},0);}
 addEventListener('pointerdown',()=>document.body.classList.remove('kb'),true);
 for(const b of document.querySelectorAll('.dbtn')){const d=b.dataset.d;
   const on=e=>{e.preventDefault();held=d;b.classList.add('on');try{b.setPointerCapture(e.pointerId);}catch(_){}};
@@ -767,6 +794,7 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
     label(c,p.name,cx,sy(p.y)+(p.open?T*0.05:T*0.35),p.open?Math.max(13,Math.round(T*0.28)):fs);
     if(!p.open)label(c,'じゅんびちゅう',cx,sy(p.y+p.h)-T*0.6,Math.max(11,Math.round(T*0.22)),'#7a7a8a');}
   label(c,'ききゅうのりば',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
+  if(SH&&SH.mapMarks){let mk={};try{mk=SH.mapMarks();}catch(e){}for(const p of PLACES){const m=mk[p.id];if(m&&m.length)markBubble(c,m,sx(p.x)+p.w*T/2,sy(p.y)-T*0.28);}}
   const f=started&&!busy&&!P.moving&&facing();$('#act').classList.toggle('off',!f);
   if(f&&f.open){const bx=sx(f.door[0])+T/2,byy=sy(f.door[1]-1)+T*0.1+Math.sin(time*5)*3;c.fillStyle='#fff';c.strokeStyle='#2f84a8';c.lineWidth=3;rr(c,bx-T*0.22,byy-T*0.32,T*0.44,T*0.3,8);c.fill();c.stroke();
     c.fillStyle='#2f84a8';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*T*0.1,byy-T*0.17,T*0.03,0,7);c.fill();}}
