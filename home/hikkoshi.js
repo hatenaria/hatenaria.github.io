@@ -1,7 +1,7 @@
 // ハテナリア ホーム：📦 理科クエストの ひっこしコードを うけとる（0.60.0・ひっこしコード仕様書 v1.1）
 // 先生が えらんだ クラスだけ・期間中だけ ⚙ に 出る（cls.settings.hikkoshi）。期間が おわったら この ファイルごと はずせる。
 // 1つの コード＝1さつの 冒険の書。冒険の書の「うけとりID」で、とちゅうで 切れても 同じ コードで 再開できる。
-import { readHikkoshiCode, calcHikkoshiBonus } from '../common/hikkoshi-code.js?v=0.66.0';
+import { readHikkoshiCode, calcHikkoshiBonus } from '../common/hikkoshi-code.js?v=0.67.0';
 export const HIKKOSHI_VERSION = '0.60.0';
 export const HK_BADGE = { appId: 'hikkoshi', subject: 'rika', id: 'rq-hikkoshi', name: '理科クエスト ひっこし きねん', img: '', kind: 'badge' };
 const ERR = {

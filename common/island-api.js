@@ -2,13 +2,13 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.66.0';
-import * as classroom from './classroom.js?v=0.66.0';
-import * as books from './books.js?v=0.66.0';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.66.0';
-import { installFitText } from './fit-text.js?v=0.66.0';
+import * as store from './store.js?v=0.67.0';
+import * as classroom from './classroom.js?v=0.67.0';
+import * as books from './books.js?v=0.67.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.67.0';
+import { installFitText } from './fit-text.js?v=0.67.0';
 
-export const COMMON_VERSION = '0.4.12'; // 0.4.12：1日に つかえる 時間（playtime.js。ホーム 0.66.0）
+export const COMMON_VERSION = '0.4.13'; // 0.4.13：nowUnit・unitMarks・textbook・tbOf（先生が えらんだ いまの 単元と おすすめ、教科書の 単元の じゅんと 名前。ホーム 0.67.0・GAS 2.38.0）。0.4.12： // 0.4.12：1日に つかえる 時間（playtime.js。ホーム 0.66.0）
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -60,6 +60,11 @@ function guideToHome() {
  * @param {{appId:string, subject:string, version?:string}} opt  appId 例 'keisan-1min'、subject 例 'math'、version 島の版（🐞 の 知らせに のる。0.4.0）
  * @returns 連携用の命令のまとまり。冒険の書がなくホームへ案内した場合は null
  */
+// 0.4.13：島の 単元 id と 先生の 単元（はじめの 部分）が 同じ 単元か（こまかい id・あらい id の どちらでも）
+const sameUnit = (id, p) => !!id && !!p && (id === p || id.startsWith(p + '.') || id.startsWith(p + '#') || p.startsWith(id + '.'));
+// 0.4.13：地図の 印の ことば（島は この ことばを そのまま 出す。かな だけ）
+export const MARK_TEXT = Object.freeze({ now: '📍 いま ならって いるよ', nowRec: '📍 いま ならって いるよ', review: '⭐ おすすめ：ふくしゅう', next: '⭐ おすすめ：つぎは ここ' });
+
 export async function connect({ appId, subject, version = '' }) {
   if (!/^[a-z0-9-]+$/.test(appId || '')) throw new Error('appId は 半角英小文字・数字・ハイフンで');
   if (!/^[a-z]+$/.test(subject || '')) throw new Error('subject は 半角英小文字で（例 math, rika, kokugo, shakai, eigo）');
@@ -74,7 +79,7 @@ export async function connect({ appId, subject, version = '' }) {
   const cls = await store.get(`${p}/class`);
   const settings = await store.get(`${p}/settings`, {});
   // 0.4.12：1日に つかえる 時間（先生の 設定。島でも ホームと 合わせて 数える）
-  import('./playtime.js?v=0.66.0').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
+  import('./playtime.js?v=0.67.0').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
   // 学校モード：クラスに入っている（先生の設定で単元が開く）／家庭モード：自習（全単元が開く）
   const mode = cls && cls.code ? 'school' : 'home';
   // 学年：クラスに入っていれば先生のクラス設定の学年、なければ冒険の書を作るときに選んだ学年
@@ -105,9 +110,9 @@ export async function connect({ appId, subject, version = '' }) {
     /** 0.4.9：ききゅうはまから ホームや ほかの 島へ じかに とぶ 行き先の 画面を 出す（島の ききゅうはまを しらべた ときに よぶ）。
      *  行き先を えらぶと ページが かわる。「やめる」なら そのまま もどる（Promise が おわる） */
     /** 0.4.9：小窓の 中を ↑↓←→ で えらび、Esc・Backspace で もどる（common/keynav.js）。かえす 関数で とめる */
-    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.66.0'); return installKeyNav(root, opts); },
+    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.67.0'); return installKeyNav(root, opts); },
     async openBalloon() {
-      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.66.0');
+      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.67.0');
       const c = await store.get(`${p}/class`);
       return openBalloonMenu({ subject, cls: c && c.code ? c : null, grade, homeUrl: HOME_URL,
         refresh: c && c.code && !c.invalid ? () => classroom.refresh(p, { force: true }) : null });
@@ -127,6 +132,49 @@ export async function connect({ appId, subject, version = '' }) {
     //   例：classSettings.eigoTobira（えいごの しま「中学への とびら」を 3・4年にも）。古い 先生用コードでは ない 値も ある
     classSettings: Object.freeze(mode === 'school' && cls && !cls.invalid ? { ...(cls.settings || {}) } : {}),
     volatile: store.isVolatile,
+    // 0.4.13：先生が えらんだ「いま 学習している 単元」（この 島の 教科。単元IDの はじめの 部分）。きめて いなければ null（共通仕様書 14-21）
+    //   教科書の 1単元が 島の いくつかの 単元に あたる ときは、カンマで つないだ 文字（'math.g3.A.kake,math.g3.A.kake2'）
+    nowUnit: (mode === 'school' && cls && !cls.invalid && cls.settings && cls.settings.nowUnit && cls.settings.nowUnit[subject]) || null,
+    // 0.4.13：先生が えらんだ 教科書と、その クラスの 学年の 単元（教科書の じゅん）。対応表が まだ ない ときは null
+    //   { name: '東京書籍', units: [{ no: '3', name: '教科書の 単元名', ids: ['島の 単元ID', …] }] }
+    textbook: (() => {
+      const st = mode === 'school' && cls && !cls.invalid ? (cls.settings || {}) : {};
+      const units = st.tbUnits && Array.isArray(st.tbUnits[subject]) ? st.tbUnits[subject] : null;
+      return units && units.length ? Object.freeze({ name: (st.textbookOf || {})[subject] || '', units: units.map((u) => Object.freeze({ no: String(u.no), name: String(u.name), ids: (u.ids || []).map(String) })) }) : null;
+    })(),
+    /** 0.4.13：島の 単元 id が 教科書の どの 単元か（看板に「📘3 かけ算」などと 出す ため）。{ no, name, index } か null */
+    tbOf(id) {
+      const tb = this.textbook; if (!tb) return null; id = String(id || '');
+      for (let i = 0; i < tb.units.length; i++) { const u = tb.units[i]; if (u.ids.some((x) => sameUnit(id, x))) return { no: u.no, name: u.name, index: i }; }
+      return null;
+    },
+    /**
+     * 0.4.13：地図に 出す 印を きめる（全島 同じ きまり。共通仕様書 14-21）。
+     * units：いま 地図に 出して いる 単元を、教科書（島）の じゅんに [{ id, done }]。done＝その 単元の コースが ぜんぶ ☆。
+     * かえす もの：{ now: 単元id|null, nowAll: いまの 単元に あたる 島の 単元id の 配列, rec: { id, why: 'now'|'review'|'next' }|null, text }
+     * 教科書の 対応表（Island.textbook）が ある ときは、教科書の じゅんで きめる。
+     *   ① いまの 単元が まだ → rec＝いまの 単元（why 'now'。印は 1つに まとめて よい）
+     *   ② いまより 前に まだの 単元 → いちばん 前の もの（'review'＝ふくしゅう）
+     *   ③ いまの 次で まだの 単元 → いちばん 近い もの（'next'）
+     *   先生が いまの 単元を きめて いない・この 地図に いまの 単元が ない ときは now も rec も null（何も 出さない）。
+     */
+    unitMarks(units) {
+      const nu = this.nowUnit; const none = { now: null, rec: null, text: MARK_TEXT };
+      if (!nu || !Array.isArray(units) || !units.length) return none;
+      // 教科書の 対応表が ある ときは、教科書の じゅんに ならべて から きめる（表に ない 単元は うしろ。もとの じゅんは かえない）
+      if (this.textbook) { const pos = (u) => { const t = this.tbOf(u && u.id); return t ? t.index : 1e6; }; units = units.map((u, k) => [u, k]).sort((a, b) => (pos(a[0]) - pos(b[0])) || (a[1] - b[1])).map((x) => x[0]); }
+      const nus = String(nu).split(',');
+      const hit = (id) => nus.some((n) => sameUnit(String(id || ''), n));
+      // いまの 単元に あたる 島の 単元は 1つとは かぎらない（教科書の 1単元が 島の いくつかに 分かれる とき）
+      const idx = units.map((u, k) => (u && hit(u.id) ? k : -1)).filter((k) => k >= 0);
+      if (!idx.length) return none;
+      const first = idx[0], last = idx[idx.length - 1], now = units[first].id;
+      let rec = null;
+      const left = idx.map((k) => units[k]).find((u) => !u.done);
+      if (left) rec = { id: left.id, why: 'now' };
+      else { const b = units.slice(0, first).find((u) => u && !u.done); if (b) rec = { id: b.id, why: 'review' }; else { const a = units.slice(last + 1).find((u) => u && !u.done); if (a) rec = { id: a.id, why: 'next' }; } }
+      return { now, nowAll: idx.map((k) => units[k].id), rec, text: MARK_TEXT };
+    },
 
     /**
      * 学習のひと区切りごとに呼ぶ。取り組んだ量（amount）に応じて
@@ -179,7 +227,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.66.0');
+      const { openBugReport } = await import('./bug-report.js?v=0.67.0');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });
