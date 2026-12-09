@@ -2,7 +2,7 @@
 // がっこうの いちばん ひだりの タブ。百ます（同じ ならびを 1しゅうかん）で、まいにち すこしずつ きたえる。
 // 記録は `${bookId}/maitore` に。ほかの 子とは くらべない（じぶんの 記録だけ）。
 export const MAITORE_VERSION = '0.62.0'; // 0.62.0：えいご タイピング（mt-typing.js）
-import { typingSection, typeRuns, typeBest, TYPE_FORM } from './mt-typing.js?v=0.67.0';
+import { typingSection, typeRuns, typeBest, TYPE_FORM } from './mt-typing.js?v=0.68.0';
 
 // ------------------------------------------------------------------ 形（form）
 // grid：たて（rows）と よこ（cols）の 数が まじわる ますに こたえる。sub は 上（cols）が ひかれる 数

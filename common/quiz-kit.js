@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.67.0';
-import { nearest } from './keynav.js?v=0.67.0';
+import { installFitText } from './fit-text.js?v=0.68.0';
+import { nearest } from './keynav.js?v=0.68.0';
 
-export const QUIZ_KIT_VERSION = '0.7.4'; // 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.5'; // 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -104,7 +104,8 @@ const CSS = `
 .qk *{box-sizing:border-box}
 .qk button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;font-family:inherit;color:#3a3226;cursor:pointer;border:none}
 .qk button:focus{outline:none}
-.qk button:focus-visible,.qk input:focus-visible,.qk textarea:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
+.qk.qk button:focus-visible,body.kb .qk button:focus,.qk.qk input:focus-visible,.qk.qk textarea:focus-visible{outline:3px dashed #1d4ed8;outline-offset:5px}
+.qk.qk.qk-quiet .qk-b:focus,.qk.qk.qk-quiet .qk-b:focus-visible{outline:none}
 .qk-prompt{font-size:24px;line-height:1.7;margin:4px 0 14px}
 .qk-prompt rt,.qk rt{font-size:.5em}
 .qk.noruby rt{visibility:hidden}
@@ -188,7 +189,7 @@ const CSS = `
 .qk-checks li{margin:4px 0}
 .qk-no{margin-top:10px;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:12px;color:#a89c86;letter-spacing:.05em}
 .qk-bug{min-height:36px;padding:0 12px;border:2px solid #e2d6bd;border-radius:12px;background:#fffdf7;color:#7a6d56;font:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0;touch-action:manipulation}
-.qk-bug:focus-visible{outline:4px solid #3b82f6;outline-offset:2px}
+.qk-bug:focus-visible{outline:3px dashed #1d4ed8;outline-offset:4px}
 .qk-hint{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#fff3c4;text-align:left;font-size:19px;line-height:1.7}
 .qk-hint b{color:#b06b00}
 .qk-ans{max-width:620px;margin:14px auto 0;padding:10px 16px;border-radius:14px;background:#e6f8e9;font-size:20px;line-height:1.7}
@@ -857,6 +858,7 @@ export function mountQuestion(root, question, opts = {}) {
     }, 0);
   };
   const onKey = (e) => {
+    if (/^(Arrow(Up|Down|Left|Right)|Tab)$/.test(e.key)) box.classList.remove('qk-quiet'); // 0.7.5：矢印・Tab を 押したら「いま ここ」の わくを 見せる
     if (/^Arrow(Up|Down|Left|Right)$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) { onArrow(e); return; }
     if (locked || e.ctrlKey || e.metaKey || e.altKey) return;
     const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
@@ -864,6 +866,7 @@ export function mountQuestion(root, question, opts = {}) {
     if (e.key === 'Enter' && kit.goBtn && !kit.goBtn.disabled && document.activeElement === document.body) { e.preventDefault(); submit(); }
   };
   document.addEventListener('keydown', onKey);
+  box.classList.add('qk-quiet'); // 0.7.5：はじめの 答えに わくを 出さない（えらんだ ように 見える ため。英語の 島の 指摘）
   setTimeout(() => (part.focus ? part.focus() : null), 0);
 
   return {
