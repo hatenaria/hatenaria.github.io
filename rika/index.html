@@ -158,6 +158,9 @@ body:not(.kb) .howto .kbonly{display:none}
 .gtab small{font-size:11px;font-weight:700}
 .gtab i{position:absolute;top:-9px;right:-6px;font-style:normal;font-size:11px;background:#ffd86b;color:#6b4a00;border-radius:999px;padding:1px 6px}
 .uhead{grid-column:1/-1;margin:6px 0 0;font-size:18px;color:var(--acd)}
+.uhead .tb{font-size:.9em}.uhead .isl{font-size:13px;color:#7a8a96;font-weight:700;margin-left:4px}
+.umark{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:14px;line-height:1.5;vertical-align:2px;background:#fff4c9;color:#8a5a00;border:2px solid #f2c04a;white-space:nowrap}
+.umark.now{background:#e3f4ff;color:#1f6f9a;border-color:#7cc3ea}
 .ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .ubtn{position:relative;min-height:78px;border:none;border-radius:26px;background:#fff;box-shadow:0 5px 0 var(--shadow);font-size:21px;font-weight:900;color:var(--ink);
   display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;text-align:left}
@@ -372,7 +375,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.25.4" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.26.0" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -383,7 +386,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.25.4</div>
+  <div id="ver">りか アイランド v0.26.0</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -404,7 +407,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.25.4" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.26.0" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -503,7 +506,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.53.2', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.67.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -531,7 +534,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.25.4',APP_ID='rika-island';
+const APP_VERSION='0.26.0',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -696,7 +699,7 @@ $('#goto').addEventListener('click',()=>{if(!locked())openGo();});
 /* ↑↓←→ で 小窓の ボタンを えらぶ・Esc／Backspace で とじる（共通 keyNav、0.4.9） */
 const KN={};
 /* 冒険の書が なくても 動く ように、共通の keynav.js を じかに 読む（0.25.2） */
-let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.53.2',location.href).href));
+let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.67.0',location.href).href));
 const knOpen=(sel)=>sel==='#qRes'?!$('#qRes').hidden&&$('#quiz').classList.contains('on'):sel==='#qQ'?$('#qRes').hidden&&$('#quiz').classList.contains('on'):$(sel).classList.contains('on');
 function kn(sel,onBack,root){knOff(sel);knLoad().then(m=>{const off=m.installKeyNav($(root||sel),{onBack});if(knOpen(sel))KN[sel]=off;else off();}).catch(()=>{});}
 function knOff(sel){if(KN[sel]){try{KN[sel]();}catch(e){}delete KN[sel];}}
@@ -758,6 +761,10 @@ function drawObj(c,o){const lx=sx(o.x),by=sy(o.y+o.h),ww=o.w*T,cx=lx+ww/2,img=IM
 function drawFog(c,o){const lx=sx(o.x)-T*0.3,ty=sy(o.y)-T*0.9,ww=o.w*T+T*0.6,hh=(o.h+0.9)*T+T*0.3;
   if(IMG.block_fog){c.drawImage(IMG.block_fog,lx,ty,ww,hh);return;}
   c.fillStyle='rgba(250,250,255,.9)';for(let i=0;i<7;i++){const fx=lx+ww*(0.1+0.8*((i*37)%7)/6),fy=ty+hh*(0.2+0.6*((i*53)%5)/4);c.beginPath();c.arc(fx,fy,T*0.75,0,7);c.fill();}}
+function markBubble(c,s,x,y,k){const z=Math.max(12,Math.round(T*0.22));c.font=`900 ${z}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;
+  const w=c.measureText(s).width+z*1.2,h=z*1.7;x=Math.max(w/2+4,Math.min(W-w/2-4,x));
+  c.fillStyle=k==='now'?'#e3f4ff':'#fff4c9';c.strokeStyle=k==='now'?'#7cc3ea':'#f2c04a';c.lineWidth=2.5;rr(c,x-w/2,y-h/2,w,h,h/2);c.fill();c.stroke();
+  c.fillStyle=k==='now'?'#1f6f9a':'#8a5a00';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y+1);c.textBaseline='alphabetic';}
 function playerPos(){const k=P.moving?P.t:0;return [P.x+(P.tx-P.x)*k,P.y+(P.ty-P.y)*k];}
 function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
   c.fillStyle=IMG.island_bg?'#89cdf0':'#9fd0e8';c.fillRect(0,0,W,H);
@@ -776,6 +783,9 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
     {const ly=sy(p.y)+(p.open?T*0.05:T*0.35),lz=p.open?Math.max(13,Math.round(T*0.28)):fs;label(c,p.name,avoidHud(c,p.name,cx,ly,lz),ly,lz);}
     if(!p.open)label(c,'じゅんびちゅう',cx,sy(p.y+p.h)-T*0.6,Math.max(11,Math.round(T*0.22)),'#7a7a8a');}
   label(c,'ききゅうはま',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
+  /* 0.26.0：いまの 単元・おすすめの 印（小さな ふきだし。建物の 名前は かくさない ように、建物の 下の 方に 出す） */
+  for(const p of PLACES){const ms=MARK_AREA[p.id];if(!ms||!p.open)continue;let y=sy(p.y+p.h)-T*0.55;
+    for(const k of ms){markBubble(c,MARKS.text[k]||MARK_DEF[k],sx(p.x)+p.w*T/2,y,k);y+=Math.max(22,T*0.4);}}
   const f=started&&!busy&&!P.moving&&facing();$('#act').classList.toggle('off',!f);
   if(f&&f.open){const bx=sx(f.door[0])+T/2,byy=sy(f.door[1]-1)+T*0.1+Math.sin(time*5)*3;c.fillStyle='#fff';c.strokeStyle='#2f84a8';c.lineWidth=3;rr(c,bx-T*0.22,byy-T*0.32,T*0.44,T*0.3,8);c.fill();c.stroke();
     c.fillStyle='#2f84a8';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*T*0.1,byy-T*0.17,T*0.03,0,7);c.fill();}
@@ -813,7 +823,7 @@ $('#aGo').addEventListener('click',redeem);
 $('#aClose').addEventListener('click',closeAnnai);
 /* りかの ちず（共通の learn-map。14-8）：行＝学習指導要領の 4つの 柱、列＝学年。単元を おすと その エリアへ */
 $('#aMap').addEventListener('click',async()=>{try{
-    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.53.2',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
+    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.67.0',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
     await loadData();if(!ST)await loadST();
     const prog={};for(const u of DATA.U){const st=u.courses.map(starOf);prog[u.id]={star:st.length?Math.min(...st):0};}
     closeAnnai();busy=true;
@@ -898,6 +908,28 @@ function notesPayload(){const lim=ymd(new Date(Date.now()-60*DAY));
 async function refreshClosed(){closedU=new Set();if(!Island.connected)return;
   for(const u of DATA.units){const sk=[...new Set(DATA.questions.filter(q=>q.set===u.key).map(q=>q.skill))];
     for(const s of sk){try{if(!(await Island.isUnitOpen(s))){closedU.add(u.key);break;}}catch(e){}}}}
+/* ---- 0.26.0：教科書の 単元の じゅん・名前（Island.textbook・tbOf）と、いまの 単元・おすすめの 印（Island.unitMarks。共通仕様書 14-21） ---- */
+/* 先生が 教科書を えらんで いない ときの じゅん（東京書籍の 単元の じゅん） */
+const TB_DEF='g3.B.spring,g3.B.plant,g3.B.butterfly,g3.A.wind,g3.B.insect,g3.B.sun,g3.A.light,g3.A.sound,g3.A.weight,g3.A.circuit,g3.A.magnet,g4.B.season,g4.B.body,g4.B.temp,g4.A.current,g4.B.rain,g4.B.moon,g4.B.nwater,g4.A.air,g4.A.volume,g4.A.heat,g4.A.water,g5.B.weather,g5.B.sprout,g5.B.medaka,g5.B.flower,g5.B.typhoon,g5.B.river,g5.A.dissolve,g5.B.human,g5.A.emag,g5.A.pendulum,g6.A.burn,g6.B.body,g6.B.plant,g6.B.eco,g6.B.moon,g6.B.strata,g6.B.quake,g6.A.lever,g6.A.elec,g6.A.solution,g6.B.earth'.split(',').map(s=>'rika.'+s);
+const MARK_DEF={now:'📍 いま ならって いるよ',review:'⭐ おすすめ：ふくしゅう',next:'⭐ おすすめ：つぎは ここ'};
+let MARKS={now:null,nowAll:[],rec:null,text:MARK_DEF},MARK_AREA={};
+const sameU=(id,p)=>!!id&&!!p&&(id===p||id.startsWith(p+'.')||p.startsWith(id+'.'));
+const tbOf=u=>{try{return Island.textbook&&typeof Island.tbOf==='function'?Island.tbOf(u.id):null;}catch(e){return null;}};
+/* 教科書の 表に ある 単元は 表の じゅん。ない 単元（ほかの 学年 など）は 東京書籍の じゅんで その あと */
+const tbPos=u=>{const t=tbOf(u);if(t)return t.index;const k=TB_DEF.indexOf(u.id);return 1e4+(k<0?999:k);};
+const tbName=u=>{const t=tbOf(u);return t?t.name:u.name;};
+const nmKey=x=>plainTx(x).replace(/[\s\u200b]/g,'');
+const unitDone=u=>u.courses.length>0&&u.courses.every(c=>starOf(c)>=1);
+function refreshMarks(){MARKS={now:null,nowAll:[],rec:null,text:MARK_DEF};MARK_AREA={};
+  if(!DATA||!ST||!Island.nowUnit||typeof Island.unitMarks!=='function')return;
+  const nus=String(Island.nowUnit).split(','),hit=DATA.U.find(u=>nus.some(n=>sameU(u.id,n)));if(!hit)return;
+  /* いまの 単元の 学年の 単元を、教科書の じゅんに ならべて わたす（done＝コースが ぜんぶ ☆） */
+  const list=DATA.U.filter(u=>u.grade===hit.grade).sort((a,b)=>tbPos(a)-tbPos(b)).map(u=>({id:u.id,done:unitDone(u)}));
+  try{const m=Island.unitMarks(list);if(m)MARKS={...m,nowAll:m.nowAll||[],text:{...MARK_DEF,...(m.text||{})}};}catch(e){return;}
+  const areaOf=id=>(DATA.U.find(u=>u.id===id)||{}).area,add=(a,k)=>{if(a&&!(MARK_AREA[a]=MARK_AREA[a]||[]).includes(k))MARK_AREA[a].push(k);};
+  if(MARKS.now)add(areaOf(MARKS.now),'now');
+  if(MARKS.rec&&MARKS.rec.why!=='now')add(areaOf(MARKS.rec.id),MARKS.rec.why);}
+const markOf=u=>{const m=[];if(MARKS.nowAll.includes(u.id))m.push('now');if(MARKS.rec&&MARKS.rec.why!=='now'&&MARKS.rec.id===u.id)m.push(MARKS.rec.why);return m;};
 function sendProgress(){if(!Island.connected||typeof Island.progress!=='function')return;
   for(const u of DATA.units){const s=starOf(u);if(s)Island.progress({id:u.id,name:plainTx(u.name),star:s,area:AREAS[u.area].name}).catch(()=>{});}}
 
@@ -919,13 +951,18 @@ function setFace(el,a,mood){const f=faceOf(a,mood);el.src=f.src;el.classList.tog
 /* 学年：じぶんの 学年（Island.grade）に もんだいが あれば それ。なければ 近い 学年。タブで ほかの 学年も えらべる */
 const gradesIn=a=>[...new Set(DATA.U.filter(u=>u.area===a).map(u=>u.grade))].sort();
 function pickGrade(a){if(curGrade[a])return curGrade[a];const gs=gradesIn(a),my=Island.grade||0;if(!gs.length)return my||3;
+  /* 0.26.0：いまの 単元・おすすめが この エリアに ある ときは、その 学年を ひらく */
+  {const id=MARKS.now&&MARK_AREA[a]&&MARK_AREA[a].includes('now')?MARKS.now:MARKS.rec&&MARK_AREA[a]?MARKS.rec.id:null,u=id&&DATA.U.find(x=>x.id===id&&x.area===a);if(u)return u.grade;}
   if(gs.includes(my))return my;const low=gs.filter(g=>g<my);return low.length?low[low.length-1]:gs[0];}
 async function openArea(a){busy=true;held=null;path=[];arLast=document.activeElement;$('#hint').hidden=true;
-  await loadData();if(!ST)await loadST();await refreshClosed();curArea=a;renderArea();$('#area').classList.add('on');kn('#area',closeArea);tone([392,523],0.15);
-  setTimeout(()=>{const b=$('#arList .ubtn:not([disabled])')||$('#arClose');b.focus({preventScroll:true});},60);}
+  await loadData();if(!ST)await loadST();await refreshClosed();refreshMarks();curArea=a;renderArea();$('#area').classList.add('on');kn('#area',closeArea);tone([392,523],0.15);
+  setTimeout(()=>{let b=$('#arList .ubtn:not([disabled])')||$('#arClose');
+    /* 0.26.0：いまの 単元・おすすめの 印が ある ときは、その 単元の さいしょの コースへ */
+    const m=$('#arList .uhead .umark');if(m){let e=m.closest('.uhead').nextElementSibling;while(e&&!e.classList.contains('uhead')){if(e.classList.contains('ubtn')&&!e.disabled){b=e;break;}e=e.nextElementSibling;}{const h=m.closest('.uhead'),r=h.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight*0.6)h.scrollIntoView({block:'start'});}}
+    b.focus({preventScroll:true});},60);}
 function closeArea(){hideArea();busy=false;stepOffDoor();backFocus(arLast);}
 function stepOffDoor(){P.dir='down';held=null;path=[];pendingAct=null;}
-function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.filter(u=>u.area===curArea&&u.grade===g).sort((x,y)=>(x.order||0)-(y.order||0));$('#area').dataset.area=curArea;
+function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.filter(u=>u.area===curArea&&u.grade===g).sort((x,y)=>(tbPos(x)-tbPos(y))||((x.order||0)-(y.order||0)));$('#area').dataset.area=curArea;
   const bg=$('#arBg');if(hasImg('amap_'+curArea)){bg.src=asset('amap_'+curArea);bg.classList.remove('none');}else bg.classList.add('none');
   const cs=units.flatMap(u=>u.courses);setFace($('#arNushi'),curArea,cs.length&&cs.every(c=>starOf(c)>=1)?'happy':'');
   $('#arTitle').textContent=`${A.emoji} ${A.name}`;$('#arSay').textContent=A.say;
@@ -935,10 +972,14 @@ function renderArea(){const A=AREAS[curArea],g=pickGrade(curArea),units=DATA.U.f
     b.innerHTML=`${k}年${has.includes(k)?'':'<small>じゅんびちゅう</small>'}`+(k===Island.grade?'<i>じぶん</i>':'');b.disabled=!has.includes(k);
     b.addEventListener('click',()=>{curGrade[curArea]=k;renderArea();const f=$('#arGrades .gtab.on');if(f)f.focus({preventScroll:true});});G.appendChild(b);}
   const my=Island.grade||0;
-  $('#arSub').innerHTML=rb((units.length?`${g}年「${units.map(u=>u.name).join('」「')}」`+(my&&g>my?`（${g}年生で ならうよ）`:'')+'　':'この 学年の もんだいは じゅんびちゅう。')
+  $('#arSub').innerHTML=rb((units.length?`${g}年「${[...new Set(units.map(tbName))].join('」「')}」`+(my&&g>my?`（${g}年生で ならうよ）`:'')+'　':'この 学年の もんだいは じゅんびちゅう。')
     +(units.length?'5もんの うち 4もん ヒントなしで できたら ☆。べつの 日に もう一ど できたら ★':''));
   const L=$('#arList');L.innerHTML='';
-  for(const u of units){if(units.length>1){const h=document.createElement('h3');h.className='uhead';h.textContent=u.name;L.appendChild(h);}
+  for(const u of units){const t=tbOf(u),mk=markOf(u);
+    /* 単元の 看板：教科書の 表が ある ときは「📘番号 教科書の 単元名」（島の 名前は 小さく そえる）。いまの 単元・おすすめの 印も ここに */
+    if(units.length>1||t||mk.length){const h=document.createElement('h3');h.className='uhead';
+      h.innerHTML=(t?`<span class="tb">📘${esc(t.no)}</span> ${rb(t.name)}`+(nmKey(t.name)!==nmKey(u.name)?`<small class="isl">（${rb(u.name)}）</small>`:''):rb(u.name))
+        +mk.map(k=>`<span class="umark ${k}">${esc(MARKS.text[k]||MARK_DEF[k])}</span>`).join('');L.appendChild(h);}
     u.courses.forEach((c,i)=>{const s=starOf(c),open=courseOpen(c),cl=closedU.has(c.key);
       const b=document.createElement('button');b.type='button';b.className='ubtn';
       b.innerHTML=`<span class="ico">${i+1}</span><span class="nm">${rb(c.name)}${!open?'<span class="lk">🔒 まえの ☆を とると ひらくよ</span>':cl?'<span class="lk">🔒 せんせいが まだ ひらいて いないよ</span>':''}</span>`+
@@ -988,7 +1029,7 @@ function pickNote(n,area,grade,advOnly){const inA=t=>!area||tagArea(t)===area,us
   return out;}
 
 /* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
-let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.53.2',location.href).href);return KIT;}
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.67.0',location.href).href);return KIT;}
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
@@ -1090,7 +1131,7 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
       else if(o.star===1){stamp=1;starMsg='☆ クリア！（★は、べつの 日に もう一ど できたら もらえるよ）';}
       else{stamp=2;starMsg='★ ていちゃく ずみ！';}}
     else starMsg='5もんの うち 4もん ヒントなしで できたら ☆ だよ';
-    ST.units[u.id]=o;if(o.star&&typeof Island.progress==='function'&&Island.connected)Island.progress({id:u.id,name:plainTx(u.name),star:o.star,area:AREAS[u.area].name}).catch(()=>{});}
+    ST.units[u.id]=o;if(o.star&&typeof Island.progress==='function'&&Island.connected)Island.progress({id:u.id,name:plainTx(u.name),star:o.star,area:AREAS[u.area].name}).catch(()=>{});refreshMarks();}
   /* まとめテスト：観点ごとに じぶんで（ヒントなし）・ヒントで・もんだいの 数。☆★・クリアには かんけい しない */
   let TK=null;
   if(S.mode==='test'){const c={chi:{self:0,hint:0,total:0},shi:{self:0,hint:0,total:0}};
@@ -1160,7 +1201,7 @@ if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScrol
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else await loadHero({gender:'boy'});
-  try{await loadRV();await loadData();await loadST();sendProgress();const D=dueTags(),d=D.length;if(d){const as=[...new Set(D.map(tagArea))].filter(Boolean);$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ`+(as.length===1?`（${AREAS[as[0]].name}）`:'');visitedAnnai=true;}}catch(e){}
+  try{await loadRV();await loadData();await loadST();sendProgress();refreshMarks();const D=dueTags(),d=D.length;if(d){const as=[...new Set(D.map(tagArea))].filter(Boolean);$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ`+(as.length===1?`（${AREAS[as[0]].name}）`:'');visitedAnnai=true;}}catch(e){}
   if(await startFromHomework())return;
   if(ARRIVE){start();return;}
   $('#tGo').focus({preventScroll:true});
