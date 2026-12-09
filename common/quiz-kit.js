@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.65.0';
-import { nearest } from './keynav.js?v=0.65.0';
+import { installFitText } from './fit-text.js?v=0.66.0';
+import { nearest } from './keynav.js?v=0.66.0';
 
-export const QUIZ_KIT_VERSION = '0.7.3'; // 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.4'; // 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -207,6 +207,15 @@ const CSS = `
 .qk-island .qk-b.ng{background:#fde3dc;border-color:#ea9b8a;box-shadow:0 5px 0 #f0c2b6}
 .qk-island .qk-b.ans{outline:none;border:3px dashed #5aae48;background:#f0fbeb}
 .qk-island .qk-b:disabled{opacity:.35}
+.qk-island .qk-prompt{text-align:left;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.qk-island .qk-opts:not(.qk-tf)>.qk-b:has(>.num):has(>.qk-t){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px}
+.qk-island .qk-opts:not(.qk-tf)>.qk-b:has(>.qk-t)>.num{margin:0}
+.qk-island .qk-opts>.qk-b>.qk-t{display:inline-block;text-align:left;justify-self:var(--qk-t-align,center)}
+.qk-island .qk-opts.qk-left{--qk-t-align:start}
+.qk-island .qk-opts.qk-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.qk-island .qk-opts.qk-ch>.qk-b{flex:1 1 180px;max-width:280px}
+.qk-island .qk-opts.qk-ch.qk-long{display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;min-width:min(100%,480px);max-width:100%;margin-left:auto;margin-right:auto;--qk-t-align:start}
+.qk-island .qk-opts.qk-ch.qk-long>.qk-b{max-width:none;padding-left:22px;padding-right:72px;column-gap:14px}
 .qk-island .qk-go{border-radius:999px;background:var(--_ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--_acd)}
 .qk-island .qk-go:disabled{background:#e7e0d2;color:#a89c86;box-shadow:0 6px 0 #d3c8b2}
 .qk-island .qk-row{border-radius:24px;border-color:var(--_line);background:#fffdf7}
@@ -246,6 +255,11 @@ function optHtml(o) {
   if (o && typeof o === 'object') return (o.img ? `<img src="${esc(o.img)}" alt="${esc(o.alt || plain(o.label) || '')}">` : '') + (o.label != null ? `<span>${rich(o.label)}</span>` : '');
   return rich(o);
 }
+// 答えの ことばを 1つの かたまりに する（0.7.4。絵の ある 答えは そのまま）
+const optT = (o) => (o && typeof o === 'object' && o.img ? optHtml(o) : `<span class="qk-t">${optHtml(o)}</span>`);
+// 文の 答え（0.7.4）：絵が なく、いちばん 長い ことばが 10字 以上なら 1列・左よせ。短い ことばは 中央に ならべる
+const optLen = (o) => plain(o && typeof o === 'object' ? (o.label ?? '') : o).replace(/<[^>]*>/g, '').replace(/[\s　]/g, '').length;
+const isLong = (os) => !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) >= 10;
 const optKey = (o) => (o && typeof o === 'object' ? String(o.label ?? o.img) : String(o));
 function btn(cls, html, onTap) {
   const b = h('button', 'qk-b ' + (cls || ''), html); b.type = 'button';
@@ -282,10 +296,10 @@ function mediaEl(m) {
 const EMPTY = '<span style="font-size:16px;color:#a89c86">▼ えらぶ</span>';
 const BUILD = {
   choice(q, done) {
-    const wrap = h('div', 'qk-opts'), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
+    const wrap = h('div', 'qk-opts qk-ch' + (isLong(q.options) ? ' qk-long' : '')), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     let pick = -1; const bs = [];
     opts.forEach((oi, n) => {
-      const b = btn('', (q.options.length <= 9 && !q.noNumbers ? `<span class="num">${n + 1}</span>` : '') + optHtml(q.options[oi]), () => { pick = oi; done(); });
+      const b = btn('', (q.options.length <= 9 && !q.noNumbers ? `<span class="num">${n + 1}</span>` : '') + optT(q.options[oi]), () => { pick = oi; done(); });
       b.dataset.i = oi; bs.push(b); wrap.appendChild(b);
     });
     return {
@@ -318,10 +332,10 @@ const BUILD = {
     const wrap = h('div'), need = asList(q.answer).length;
     if (q.showCount !== false) wrap.appendChild(h('p', 'qk-note', `${need}つ えらぼう`));
     else wrap.appendChild(h('p', 'qk-note', 'あてはまる ものを ぜんぶ えらぼう'));
-    const opts = h('div', 'qk-opts'), on = new Set(), bs = [];
+    const opts = h('div', 'qk-opts qk-ch' + (isLong(q.options) ? ' qk-long' : '')), on = new Set(), bs = [];
     const order = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     order.forEach((oi) => {
-      const b = btn('', '<span class="num">　</span>' + optHtml(q.options[oi]), () => {
+      const b = btn('', '<span class="num">　</span>' + optT(q.options[oi]), () => {
         on.has(oi) ? on.delete(oi) : on.add(oi);
         b.classList.toggle('on', on.has(oi)); b.querySelector('.num').textContent = on.has(oi) ? '✓' : '　';
         b.setAttribute('aria-pressed', on.has(oi)); kit.update();
