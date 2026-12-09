@@ -83,6 +83,7 @@ ruby rt{font-size:.45em}
   flex-direction:column;gap:16px;color:#8a5a3c;font-size:32px;font-weight:bold}
 #rotate div{font-size:80px}
 @media (orientation:portrait){#rotate{display:flex}}
+body.pk-open #rotate{display:none!important}   /* プリントの 画面は たてでも 見られる ように */
 /* ---- 学習画面 ---- */
 .lscreen{position:fixed;inset:0;display:none;z-index:25;background:linear-gradient(#fff6dc,#ffe6bf);flex-direction:column;
   padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));box-sizing:border-box;gap:10px}
@@ -514,6 +515,8 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 .tbrow button.now rt{color:#fff}
 /* けっか */
 .resitem{border:none;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--shadow)}
+#lHint[hidden]{display:none!important}
+#learn #qText.long{margin-top:clamp(34px,7vh,64px)}   /* 長い 文が ヒントの ボタンの 下に もぐらない */
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start')||q.get('back')==='tokkun')document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}</style>
@@ -526,7 +529,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.44.1</div>
+  <div id="proto">さんすう アイランド v0.45.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -2787,7 +2790,7 @@ function startLesson(skill,stage,opt){opt=opt||{};
   $('#lSkill').innerHTML=stage&&stage.world?`${kidHTML(stage.world.raw||stage.world.name)}　${stage.boss?'👑 まとめ':MARU[stage.k-1]}`:kidHTML(SKILLS[skill].name);$('#learn').classList.add('on');buildPad();showProblem();
 }
 function buildPadFor(p){const pad=$('#pad'),D=SKILLS[p.skill];pad.classList.toggle('chs',!!p.choices);pad.classList.toggle('dig',!!(p.digits||D.digits));
-  $('#kbTip').textContent=p.fin?'キーボード：分子 → エンター（または /）→ 分母 → エンター。帯分数は 整数 → スペース':p.rem?'キーボードでも こたえられるよ（すうじ → スペースで「あまり」→ すうじ → エンター）':p.choices?'キーボードでも こたえられるよ（← → で えらんで エンター）':(p.digits||D.digits)?'キーボードでも こたえられるよ（すうじを うって エンター）':'キーボードでも こたえられるよ（すうじを うつ）';L.sel=null;
+  $('#kbTip').style.visibility='';$('#kbTip').textContent=p.fin?'キーボード：分子 → エンター（または /）→ 分母 → エンター。帯分数は 整数 → スペース':p.rem?'キーボードでも こたえられるよ（すうじ → スペースで「あまり」→ すうじ → エンター）':p.choices?'キーボードでも こたえられるよ（← → で えらんで エンター）':(p.digits||D.digits)?'キーボードでも こたえられるよ（すうじを うって エンター）':'キーボードでも こたえられるよ（すうじを うつ）';L.sel=null;
   if(p.choices){pad.innerHTML='';p.choices.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='num ch';b.innerHTML=kidHTML(c.label);
       b.addEventListener('pointerdown',e=>{e.preventDefault();answer(c.v);});b.addEventListener('click',e=>{if(e.detail===0)answer(c.v);});pad.appendChild(b);});pad.dataset.k='';if(L){L.sel=0;pad.firstChild&&pad.firstChild.classList.add('sel');}return;}
   if(p.digits||D.digits){{const dk='dig'+(D.dec||p.dec?'d':'')+(p.rem?'r':'')+(p.fin?'f':'');if(pad.dataset.k===dk)return;pad.dataset.k=dk;}pad.innerHTML='';
@@ -2808,7 +2811,8 @@ function showProblem(){
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
-function updHintBtn(){const b=$('#lHint');b.disabled=L.stage>=3||L.lock;b.textContent=L.stage?`💡 ヒント ${L.stage}/3`:'💡 ヒント';}
+function hintN(p){p=p||(L&&L.set&&L.set[L.i]);const S=p&&SKILLS[p.skill];return S&&S.hintN?S.hintN(p):3;}   // ヒントの 数は 問題ごとに 0〜3（v0.44.2）
+function updHintBtn(){const b=$('#lHint'),N=hintN();b.hidden=N===0;b.disabled=L.stage>=N||L.lock;b.textContent=L.stage?`💡 ヒント ${L.stage}/${N}`:'💡 ヒント';}
 function showHint(){
   const p=L.set[L.i];$('#hintBox').classList.add('on');$('#hintTitle').textContent=`ヒント ${L.stage}`;$('#hintFrame').innerHTML='';
   const text=SKILLS[p.skill].hint(p,L.stage);setHint(text);methodBar(p);updHintBtn();speak(text);
@@ -2852,7 +2856,7 @@ function answer(v){
     if(p.qk&&p.qk.kind==='choice'&&(p.qk.options||[]).length===2&&!L.reveal){reveal();}
     else if(p.qk){if(L.stage<p.hints.length){L.stage++;showHint();if(L.qctl)L.qctl.retry();}else if(!L.reveal)reveal();else if(L.qctl)L.qctl.retry();}
     else if(p.choices&&p.choices.length===2&&!L.reveal){reveal();}  // ○×・2つから えらぶ もんだいは、もう一度 こたえても あてずっぽうに なるので すぐ 答えと 解説（共通仕様 13-1 の 例外）
-    else if(L.stage<3){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{fb('もういちど かぞえてみよう',true);speak('もういちど かぞえてみよう');}}updHintBtn();},400);
+    else if(L.stage<hintN(p)){L.stage++;showHint();}else{L.after3++;if(L.after3>=2&&!L.reveal)reveal();else{const m=/^g19_/.test(p.skill)?'もういちど 考えて みよう':'もういちど かぞえてみよう';fb(kidText(m,GRADE),true);speak(m);}}updHintBtn();},400);
   const em=ERR_MSG[tg]||'おしい！';fb(em,true);if(ERR_MSG[tg])speak(em);
 }
 /* キーボードで答える：数字をそのまま打つ。「1」と「10」で迷うときは約0.9秒待つ。Backspace で打ち直し。Esc は 右上の「✕ やめる」 */
@@ -2870,7 +2874,7 @@ function learnKey(e){
   if(e.key==='Backspace'||e.key==='Escape'){e.preventDefault();L.buf='';clearTimeout(L.kt);setBox('');return;}
   if(KEYS[e.key]){e.preventDefault();moveFocus($('#learn'),e.key);return;}
 }
-$('#lHint').addEventListener('click',e=>{if(!L||L.lock||L.stage>=3)return;L.stage++;showHint();});
+$('#lHint').addEventListener('click',e=>{if(!L||L.lock||L.stage>=hintN())return;L.stage++;showHint();});
 /* グラフ・表・図は カードの あいて いる ところいっぱいに 大きく（依頼者 2026-12-04）。図が 1つの ときだけ */
 /* 計算などの みじかい 問題（図なし・1行）は、数字を 大きく（カードの 幅と 画面の 高さに あわせる。依頼者 2026-12-06） */
 function fitQText(){const t=$('#qText');if(!t)return;t.style.removeProperty('font-size');return;   // 問題ごとに 字の 大きさを かえない（依頼者 2026-12-06）。下は つかわないconst q=$('#qPic');
@@ -2883,8 +2887,10 @@ addEventListener('resize',()=>requestAnimationFrame(fitQText));
 function fitFig(){const q=$('#qPic'),sv=q&&q.children.length===1&&q.firstElementChild.tagName.toLowerCase()==='svg'?q.firstElementChild:null;if(!sv||!$('#learn').classList.contains('on'))return;
   const vb=(sv.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);if(vb.length!==4||!(vb[2]>0&&vb[3]>0))return;
   sv.style.width=sv.style.height='';const card=$('#qcard').getBoundingClientRect(),tx=$('#qText').getBoundingClientRect().height+($('#qkBox').getBoundingClientRect().height||0);
-  const aw=card.width-60,ah=card.height-56-90-tx;let k=Math.min(aw/vb[2],ah/vb[3],2.4);if(!(k>0))return;k=Math.max(k,0.6);
-  sv.style.width=Math.round(vb[2]*k)+'px';sv.style.height=Math.round(vb[3]*k)+'px';sv.style.maxWidth='none';}
+  const tip=$('#kbTip');if(tip)tip.style.visibility='hidden';   /* 図の ある 問題は、下の キーボードの 案内を 出さずに 図を 大きく（v0.45.0） */
+  const aw=card.width-60,ah=card.height-56-48-tx;let k=Math.min(aw/vb[2],ah/vb[3],2.4);if(!(k>0))return;k=Math.max(k,0.6);
+  sv.style.width=Math.round(vb[2]*k)+'px';sv.style.height=Math.round(vb[3]*k)+'px';sv.style.maxWidth='none';
+  const pn=$('#qno')||document.querySelector('#qcard .qno');if(pn&&pn.offsetParent){const over=sv.getBoundingClientRect().bottom-pn.getBoundingClientRect().top+4;if(over>0){const k2=Math.max(0.5,k*(1-over/Math.max(1,vb[3]*k)));sv.style.width=Math.round(vb[2]*k2)+'px';sv.style.height=Math.round(vb[3]*k2)+'px';}}}   /* 図が 下の 案内に 重ならない ように（v0.45.0） */
 addEventListener('resize',()=>requestAnimationFrame(fitFig));
 /* メモ（右の あいて いる ところ）：ゆびや ペンで かける。つぎの 問題で きえる（依頼者 2026-12-04） */
 const MEMO={cv:null,ctx:null,down:false,last:null};
@@ -4499,7 +4505,7 @@ const R={
    if(f.show_all_fan_diagonals||f.fan_diagonals_from_vertex!=null)for(let j=2;j<n-1;j++)g+=ln(Q[0][0],Q[0][1],Q[j][0],Q[j][1],{d:'6 4'});
    if(f.show_one_side_label&&f.side_length!=null){const a=Q[0],b=Q[1];g+=txt((a[0]+b[0])/2-14,(a[1]+b[1])/2-10,`${f.side_length}${f.unit||''}`,{s:15});}return svg(W,H,g);}
 };
-const SUP={text_tokens:['tokens','arrangement_columns'],table:['headers','values','row_labels','column_labels','unit'],bar:['categories','values','value_unit','axis_min','axis_max','tick_step','orientation'],line:['x_labels','series','value_unit','axis_min','axis_max','tick_step'],
+const SUP={text_tokens:['tokens','arrangement_columns'],table:['headers','values','row_labels','column_labels','unit'],bar:['categories','values','value_unit','axis_min','axis_max','tick_step','orientation'],line:['x_labels','series','value_unit','axis_min','axis_max','tick_step','title','axis_break'],
  dot_plot:['data','unit','axis_min','axis_max','tick_step'],clock:['hour','minute','second','minute_ticks','show_digital'],clock_pair:['clocks'],ruler:['unit','start','end','major_step','minor_step','segment_start','segment_end'],tape:['lengths','labels','unit','origin_aligned','layout','total_label'],
  polygon:['vertices','closed','unit','show_edge_lengths','edge_labels','show_right_angle_marks','vertex_labels','edge_lengths','diagonals'],angle:['vertex','ray1_angle_degrees','ray2_angle_degrees','ray_length','show_degree_label'],fraction_rectangle:['width','height','equal_parts','shaded_parts','cut_positions','show_fraction_label'],
  cuboid:['dimensions','unit','highlight_face','show_hidden_edges'],circle:['center','radius','unit','point_labels','segments','radius_label','diameter_label'],regular_polygon:['sides','circumradius','show_angle_labels','fan_diagonals_from_vertex','show_all_fan_diagonals','side_length','unit','show_one_side_label']};
@@ -4535,7 +4541,7 @@ function angleArc(o,start,sweep,r=28,stroke=ORANGE,w=2){
  if(Math.abs(sweep)<1e-7)return dot(add(o,[r*Math.cos(rad(start)),-r*Math.sin(rad(start))]),2,stroke);
  const count=Math.max(2,Math.ceil(Math.abs(sweep)/7)),p=[];for(let j=0;j<=count;j++){const a=rad(start+sweep*j/count);p.push([o[0]+r*Math.cos(a),o[1]-r*Math.sin(a)]);}return path('M'+p.map(pn).join(' L'),'none',stroke,w);
 }
-function angleAt(q,i,value){const o=q[i],a=q[(i+q.length-1)%q.length],b=q[(i+1)%q.length];if(!a||!b)return '';const u=norm(sub(a,o)),v=norm(sub(b,o));let a1=Math.atan2(-u[1],u[0])*180/PI,a2=Math.atan2(-v[1],v[0])*180/PI,d=((a2-a1+540)%360)-180;const arcRadius=Math.min(22,Math.hypot(...sub(a,o))*.3,Math.hypot(...sub(b,o))*.3);let g=angleArc(o,a1,d,arcRadius,INK,1.6);if(value!=null){const bis=norm(add(u,v));g+=label(add(o,mul(bis,45)),value,'°');}return g;}
+function angleAt(q,i,value){const o=q[i],a=q[(i+q.length-1)%q.length],b=q[(i+1)%q.length];if(!a||!b)return '';const u=norm(sub(a,o)),v=norm(sub(b,o));let a1=Math.atan2(-u[1],u[0])*180/PI,a2=Math.atan2(-v[1],v[0])*180/PI,d=((a2-a1+540)%360)-180;const arcRadius=Math.min(28,Math.hypot(...sub(a,o))*.3,Math.hypot(...sub(b,o))*.3),Qm=String(value)==='?';let g=angleArc(o,a1,d,arcRadius,Qm?'#b96f36':INK,Qm?3:1.8);if(value!=null){const bis=norm(add(u,v)),pp=add(o,mul(bis,Math.abs(d)<50?62:50));g+=`<text x="${pp[0]}" y="${pp[1]}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${Qm?'#b96f36':'#3b2a1a'}">${Qm?'?':esc(String(value))+'°'}</text>`;}return g;}   // 角の 数は 大きく、?は 色を かえる（v0.45.0）
 function dimension(T,a,b,value,unit='',offset=0){if(!pt(a)||!pt(b))return '';const A=T(a),B=T(b),u=norm(sub(B,A)),n=[-u[1],u[0]],AA=add(A,mul(n,offset)),BB=add(B,mul(n,offset));let g=ln(...AA,...BB,{w:1.3});for(const p of [AA,BB])g+=ln(p[0]-n[0]*5,p[1]-n[1]*5,p[0]+n[0]*5,p[1]+n[1]*5,{w:1.3});return g+label(add(mid(AA,BB),mul(n,15)),value,unit);}
 function grid2(T,x0,x1,y0,y1,step=1){let g='';for(const x of ticks(x0,x1,step,100))g+=ln(...T([x,y0]),...T([x,y1]),{c:GRID,w:1});for(const y of ticks(y0,y1,step,100))g+=ln(...T([x0,y]),...T([x1,y]),{c:GRID,w:1});return g;}
 // ---------- Polygon and angles (explicit labels only) ----------
@@ -4615,9 +4621,11 @@ function barChart(f,mode){const categories=arr(f.categories),series=mode==='bar'
  });
  if(mode!=='bar')series.forEach((s,k)=>{const x=95+k*130;g+=rect(x-10,15,14,14,COLORS[k%5])+label([x+14,22],s.name,'',{a:'start'});});return svg(W,H,g);}
 R.bar=f=>barChart(f,'bar');R.grouped_bar=f=>barChart(f,'grouped');R.stacked_bar=f=>barChart(f,'stacked');
-R.line=function(f){const W=540,H=360,L=65,B=58,Rr=35,T=60,labels=arr(f.x_labels),series=arr(f.series),min=num(f.axis_min),max=Math.max(min+1,num(f.axis_max,Math.max(...series.flatMap(s=>arr(s.values).map(x=>num(x))),1))),step=positive(f.tick_step,(max-min)/5),X=i=>L+(W-L-Rr)*i/Math.max(1,labels.length-1),Y=v=>H-B-(H-B-T)*(v-min)/(max-min);let g='';const ts=ticks(min,max,step),every=Math.max(1,Math.ceil(ts.length/12));ts.forEach((v,i)=>{g+=ln(L,Y(v),W-Rr,Y(v),{c:GRID,w:1});if(f.label_step?isLab(v,f.label_step):(i%every===0||i===ts.length-1))g+=label([L-9,Y(v)],nice(v),'',{a:'end'});});g+=ln(L,T,L,H-B)+ln(L,H-B,W-Rr,H-B);labels.forEach((s,i)=>g+=label([X(i),H-B+22],s));if(f.value_unit)g+=label([L,37],`（${f.value_unit}）`,'',{a:'start'});
- if(arr(f.axis_break).length===2){g+=rect(L-7,H-B-23,14,15,'white','none')+path(`M${L-6} ${H-B-10} l12 -6 l-12 -1 l12 -6`);g+=label([L+20,H-B-13],'〰');}
- series.forEach((s,k)=>{const p=arr(s.values).slice(0,labels.length).map((v,i)=>[X(i),Y(num(v))]);if(p.length)g+=path('M'+p.map(pn).join(' L'),'none',['#b76c3c','#41779b','#568855'][k%3],2.5)+p.map(p=>dot(p,3.5,['#b76c3c','#41779b','#568855'][k%3])).join('');if(series.length>1)g+=label([W-85-k*110,22],s.name,'',{c:['#b76c3c','#41779b','#568855'][k%3]});});return svg(W,H,g);};
+/* 1目もりが 小さすぎる ときは、0の 上に 波線を 入れて とちゅうから 目もる（教科書と 同じ。v0.45.0） */
+function autoBreak(f){const st=num(f.tick_step,1),mn=num(f.axis_min),mx=num(f.axis_max,0),vs=arr(f.series).flatMap(s=>arr(s.values).map(x=>num(x)));if(arr(f.axis_break).length||mn!==0||!vs.length||(mx-mn)/st<=20)return f;const F=5*st,lo=Math.floor(Math.min(...vs)/F)*F,hi=Math.min(mx,Math.ceil((Math.max(...vs)+st/2)/F)*F);if(lo<F)return f;return Object.assign({},f,{axis_min:lo,axis_max:hi,axis_break:[0,lo]});}
+R.line=function(f){f=autoBreak(f);const W=540,H=360,L=65,B=58,Rr=70,T=60,labels=arr(f.x_labels),series=arr(f.series),min=num(f.axis_min),max=Math.max(min+1,num(f.axis_max,Math.max(...series.flatMap(s=>arr(s.values).map(x=>num(x))),1))),step=positive(f.tick_step,(max-min)/5),BK=arr(f.axis_break).length===2,B0=BK?B+30:B,X=i=>L+(W-L-Rr)*i/Math.max(1,labels.length-1),Y=v=>H-B0-(H-B0-T)*(v-min)/(max-min);let g='';const ts=ticks(min,max,step),every=Math.max(1,Math.ceil(ts.length/12));ts.forEach((v,i)=>{const big=step<5&&Math.abs(Math.round(v/(5*step))*(5*step)-v)<1e-9;g+=ln(L,Y(v),W-Rr,Y(v),{c:big?'#9a9a9a':GRID,w:big?1.6:1});if(f.label_step?isLab(v,f.label_step):(i%every===0||i===ts.length-1))g+=label([L-9,Y(v)],nice(v),'',{a:'end'});});g+=ln(L,T,L,H-B)+ln(L,H-B,W-Rr,H-B);labels.forEach((s,i)=>g+=label([X(i),H-B+22],s));if(f.value_unit)g+=label([L,37],`（${f.value_unit}）`,'',{a:'start'});
+ if(BK){g+=rect(L-9,H-B-24,18,14,'white','none')+path(`M${L-9} ${H-B-12} q4.5 -5 9 0 t9 0`,'none',INK,1.6)+path(`M${L-9} ${H-B-20} q4.5 -5 9 0 t9 0`,'none',INK,1.6)+label([L-9,H-B],'0','',{a:'end'});}   /* 0 → 波線 → 目もり */
+ series.forEach((s,k)=>{const C=['#b76c3c','#41779b','#568855'][k%3],p=arr(s.values).slice(0,labels.length).map((v,i)=>[X(i),Y(num(v))]);if(p.length){g+=`<path d="M${p.map(pn).join(' L')}" fill="none" stroke="${C}" stroke-width="2.8"${k===1?' stroke-dasharray="9 6"':''}/>`;g+=p.map(q=>k===1?`<rect x="${q[0]-4.5}" y="${q[1]-4.5}" width="9" height="9" fill="${C}"/>`:dot(q,4.2,C)).join('');if(series.length>1){const e=p[p.length-1];g+=`<text x="${e[0]+10}" y="${e[1]+(k===0?-6:6)}" dominant-baseline="middle" font-size="17" font-weight="bold" fill="${C}">${esc(String(s.name))}</text>`;}}});   /* 2本めは 点線と ■（白黒でも 分かる）。名前は 線の 右はし（v0.45.0） */if(f.title)g+=`<text x="${(L+W-Rr)/2}" y="26" text-anchor="middle" font-size="22" font-weight="bold" fill="${INK}">${esc(String(f.title))}</text>`;/* グラフの 題（問題文を みじかく する ため） */return svg(W,H,g);};
 function coordinates(f,graph=false){const W=520,H=400,L=65,B=65,Rr=45,T=38,x0=num(f.x_min),x1=Math.max(x0+1,num(f.x_max,5)),y0=num(f.y_min),y1=Math.max(y0+1,num(f.y_max,5)),sx=positive(f.x_tick??f.tick,1),sy=positive(f.y_tick??f.tick,1);let tr;
  if(graph)tr=p=>[L+(num(p[0])-x0)*(W-L-Rr)/(x1-x0),H-B-(num(p[1])-y0)*(H-B-T)/(y1-y0)];else tr=fit([[x0,y0],[x1,y1]],W,H,70);
  let g='';const xs=ticks(x0,x1,sx),ys=ticks(y0,y1,sy),ex=Math.max(1,Math.ceil(xs.length/14)),ey=Math.max(1,Math.ceil(ys.length/14)),axisY=y0<=0&&y1>=0?0:y0,axisX=x0<=0&&x1>=0?0:x0;
@@ -4643,8 +4651,8 @@ R.coordinate_graph=f=>coordinates(f,true);R.coordinate_grid=f=>coordinates(f,fal
 R.coordinate_space=function(f){const O=arr(f.origin).length===3?f.origin.map(x=>num(x)):[0,0,0],max=arr(f.axis_max),angles=arr(f.projection_axes_degrees).length===3?f.projection_axes_degrees:[0,135,90],names=arr(f.axis_names),proj=p=>[0,1,2].reduce((s,j)=>add(s,[(num(p[j])-O[j])*Math.cos(rad(angles[j])),(num(p[j])-O[j])*Math.sin(rad(angles[j]))]),[0,0]),ends=[0,1,2].map(j=>{const p=[...O];p[j]=num(max[j],5);return p;}),points=Object.entries(f.points||{}).filter(([,p])=>arr(p).length===3),T=fit([proj(O),...ends.map(proj),...points.map(([,p])=>proj(p))],520,400,75);let g='';const tr=p=>T(proj(p));
  ends.forEach((end,j)=>{g+=ln(...tr(O),...tr(end));const values=ticks(O[j],end[j],positive(f.tick),100),pixelLength=Math.hypot(...sub(tr(end),tr(O))),labelEvery=Math.max(1,Math.ceil(values.length*(j===2?24:37)/Math.max(1,pixelLength)));values.forEach((v,vi)=>{const p=[...O];p[j]=v;const q=tr(p);g+=ln(q[0]-3,q[1]-3,q[0]+3,q[1]+3);if(v!==O[j]&&vi%labelEvery===0)g+=label(add(q,j===2?[19,0]:j===1?[-20,8]:[0,23]),nice(v));});g+=label(add(tr(end),j===2?[0,-24]:j===1?[-20,-16]:[24,-12]),names[j]||['x','y','z'][j]);});
  points.forEach(([name,p])=>{if(f.dashed_projection_lines){for(let j=0;j<3;j++){const axis=[...O];axis[j]=p[j];const pair=[...p];pair[j]=O[j];g+=ln(...tr(p),...tr(pair),{d:'4 4',c:'#8a7967'});for(let k=0;k<3;k++)if(k!==j){const two=[...axis];two[k]=p[k];g+=ln(...tr(axis),...tr(two),{d:'4 4',c:'#b8a88f'});}}}g+=dot(tr(p),4)+label(add(tr(p),[14,-16]),name,'',{b:true});});return svg(520,400,g);};
-R.frequency_table=function(f){const e=arr(f.class_edges),counts=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>arr(f.data).filter(v=>num(v)>=num(lo)&&num(v)<num(e[i+1])).length);return R.table({headers:[`はんい（${f.unit||''}）`,'かず'],values:e.slice(0,-1).map((lo,i)=>[`${nice(num(lo))}いじょう ${nice(num(e[i+1]))}みまん`,counts[i]])});};
-R.histogram=function(f){const e=arr(f.class_edges).map(x=>num(x)),data=arr(f.data),counts=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>data.filter(v=>num(v)>=lo&&num(v)<e[i+1]).length),W=540,H=350,L=60,B=65,T=35,x0=num(e[0]),x1=Math.max(x0+1,num(e[e.length-1],1)),max=Math.max(...counts.map(v=>num(v)),1),step=positive(f.frequency_tick,1),top=Math.ceil(max/step)*step,X=x=>L+(W-L-35)*(x-x0)/(x1-x0),Y=y=>H-B-(H-B-T)*y/top;let g='';ticks(0,top,step).forEach(v=>g+=ln(L,Y(v),W-35,Y(v),{c:GRID,w:1})+label([L-12,Y(v)],nice(v),'',{a:'end'}));e.slice(0,-1).forEach((lo,i)=>g+=rect(X(lo),Y(num(counts[i])),X(e[i+1])-X(lo),H-B-Y(num(counts[i])),BLUE));e.forEach(v=>g+=label([X(v),H-B+22],nice(v)));g+=label([W-35,H-15],`（${f.unit||''}）`,'',{a:'end'})+label([L+35,17],'かず')+ln(L,T,L,H-B)+ln(L,H-B,W-35,H-B);return svg(W,H,g);};
+R.frequency_table=function(f){const e=arr(f.class_edges),counts=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>arr(f.data).filter(v=>num(v)>=num(lo)&&num(v)<num(e[i+1])).length);return R.table({headers:[`階級（${f.unit||''}）`,'度数（人）'],values:e.slice(0,-1).map((lo,i)=>[`${nice(num(lo))}以上 ${nice(num(e[i+1]))}未満`,counts[i]])});};
+R.histogram=function(f){const e=arr(f.class_edges).map(x=>num(x)),data=arr(f.data),counts=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>data.filter(v=>num(v)>=lo&&num(v)<e[i+1]).length),W=540,H=350,L=60,B=65,T=35,x0=num(e[0]),x1=Math.max(x0+1,num(e[e.length-1],1)),max=Math.max(...counts.map(v=>num(v)),1),step=positive(f.frequency_tick,1),top=Math.ceil(max/step)*step,X=x=>L+(W-L-35)*(x-x0)/(x1-x0),Y=y=>H-B-(H-B-T)*y/top;let g='';ticks(0,top,step).forEach(v=>g+=ln(L,Y(v),W-35,Y(v),{c:GRID,w:1})+label([L-12,Y(v)],nice(v),'',{a:'end'}));e.slice(0,-1).forEach((lo,i)=>g+=rect(X(lo),Y(num(counts[i])),X(e[i+1])-X(lo),H-B-Y(num(counts[i])),BLUE));e.forEach(v=>g+=label([X(v),H-B+22],nice(v)));g+=label([W-35,H-15],`（${f.unit||''}）`,'',{a:'end'})+label([L+35,17],'（人）')+ln(L,T,L,H-B)+ln(L,H-B,W-35,H-B);return svg(W,H,g);};
 R.pie=function(f){const cats=arr(f.categories),vs=arr(f.percentages).map(x=>Math.max(0,num(x))),total=vs.reduce((a,b)=>a+b,0);if(total<=0)return svg(440,160,'');const O=[170,170],r=120,start=num(f.start_angle_degrees,90),dir=f.clockwise===false?1:-1;let g='',a=start;
  vs.forEach((v,i)=>{const sweep=dir*360*v/total,b=a+sweep;if(v>=total)g+=`<circle cx="170" cy="170" r="120" fill="${COLORS[i%5]}" stroke="${INK}"/>`;else if(v>0){const A=[O[0]+r*Math.cos(rad(a)),O[1]-r*Math.sin(rad(a))],B=[O[0]+r*Math.cos(rad(b)),O[1]-r*Math.sin(rad(b))];g+=path(`M${pn(O)} L${pn(A)} A${r} ${r} 0 ${Math.abs(sweep)>180?1:0} ${dir<0?1:0} ${pn(B)} Z`,COLORS[i%5]);}a=b;});
  const tick=positive(f.tick_percent,5);ticks(0,100,tick,200).forEach(v=>{const a=start+dir*360*v/100,x=Math.cos(rad(a)),y=-Math.sin(rad(a));g+=ln(O[0]+r*x,O[1]+r*y,O[0]+(r+6)*x,O[1]+(r+6)*y,{w:1});if(v%10===0&&v<100)g+=label([O[0]+(r+22)*x,O[1]+(r+22)*y],nice(v));});
@@ -4765,6 +4773,17 @@ R.sector=function(f){const r0=positive(f.radius),sweep=cap(f.central_angle_degre
 R.sphere=function(f){const radius=positive(f.radius),raw=arr(f.cut_plane?.normal).length===3?f.cut_plane.normal.map(x=>num(x)):[0,0,1],len=Math.hypot(...raw)||1,n=raw.map(x=>x/len),offset=num(f.cut_plane?.offset)/len,C=[230,175],r=110;let g=`<circle cx="230" cy="175" r="110" fill="${PALE}" stroke="${INK}" stroke-width="2"/>`;
  if(Math.abs(offset)<radius){const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u0=cross3(n,Math.abs(n[0])<.8?[1,0,0]:[0,1,0]),ul=Math.hypot(...u0)||1,u=u0.map(x=>x/ul),v=cross3(n,u),rr=Math.sqrt(radius*radius-offset*offset),center=n.map(x=>x*offset),p=[];for(let j=0;j<=120;j++){const a=j*2*PI/120,q=[0,1,2].map(k=>center[k]+rr*(u[k]*Math.cos(a)+v[k]*Math.sin(a)));p.push([C[0]+r*q[0]/radius,C[1]-r*(q[1]*.5+q[2]*Math.sqrt(.75))/radius]);}g+=path('M'+p.map(pn).join(' L')+' Z',f.show_cross_section===true?BLUE:'none','#697d87',1.5,f.show_cross_section===true?'':'5 4');}
  return svg(460,350,g);};
+// 平行な 2本の 直線（ア・イ）と 交わる 直線。上の 角が わかって いて、下の ?の 角を きく（v0.44.2）
+R.parallel_transversal=function(f){const T=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="26" font-weight="bold" fill="${c||INK}">${t}</text>`;const th=cap(num(f.known_degrees,50),10,170),h=Math.min(140,Math.max(90,280*Math.tan(rad(Math.min(th,180-th))))),yt=100,yb=yt+h,dx=h/Math.tan(rad(th)),xt=310+dx/2,xb=310-dx/2,c=Math.cos(rad(th)),sn=Math.sin(rad(th)),e=60,Pt=[xt,yt],Pb=[xb,yb];let g=ln(50,yt,590,yt,{w:3})+ln(50,yb,590,yb,{w:3})+ln(xb-e*c,yb+e*sn,xt+e*c,yt-e*sn,{w:2.5})+T(24,yt,'ア')+T(24,yb,'イ');const mk=(o,a0,sw,r,v,col,w)=>{const m=a0+sw/2,rr=r+(sw<40?40:30);return angleArc(o,a0,sw,r,col,w)+T(o[0]+rr*Math.cos(rad(m)),o[1]-rr*Math.sin(rad(m)),v==='?'?'?':v+'°',col);};g+=mk(Pt,0,th,th<40?64:46,th,INK,2.5);g+=f.target==='next'?mk(Pb,th,180-th,46,'?','#b96f36',4):mk(Pb,0,th,th<40?70:52,'?','#b96f36',4);return svg(620,340,g);};
+// 円・ボールを 一列に ならべた 図（v0.44.2）
+R.circle_row=function(f){const n=Math.max(1,Math.min(6,Math.round(num(f.count,2)))),r=Math.min(62,250/n),cy=150,x0=300-n*r,u=f.unit||'cm',T=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="${sz||22}" font-weight="bold" fill="${c||INK}">${t}</text>`,L=v=>v==null?'':(v==='?'?'?':v+u);let g='';if(f.box)g+=`<rect x="${x0}" y="${cy-r}" width="${2*n*r}" height="${2*r}" fill="#f3ead8" stroke="${INK}" stroke-width="3"/>`;for(let i=0;i<n;i++){const cx=x0+r+2*r*i;g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f.ball?'#fde9c8':'#fff'}" stroke="${INK}" stroke-width="2.5"/>`+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;}const c1=x0+r;if(f.radius_label!=null)g+=ln(c1,cy,c1,cy-r,{w:2.5,c:'#b96f36'})+T(c1+(String(L(f.radius_label)).length>3?30:22),cy-r/2,L(f.radius_label),'#b96f36');if(f.diameter_label!=null)g+=ln(c1-r,cy,c1+r,cy,{w:2.5,c:'#b96f36'})+T(c1,cy-18,L(f.diameter_label),'#b96f36');if(f.total_label!=null){const y=cy+r+34;g+=ln(x0,y,x0+2*n*r,y,{w:2})+ln(x0,y-8,x0,y+8,{w:2})+ln(x0+2*n*r,y-8,x0+2*n*r,y+8,{w:2})+T(300,y+26,L(f.total_label));}return svg(600,cy+r+90,g);};
+// ドーナツ形（大きい 円から 小さい 円を のぞいた 形）
+R.ring=function(f){const R0=positive(f.outer),r0=positive(f.inner),C=[230,180],Rp=150,rp=Rp*r0/R0,u=f.unit||'cm',T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;let g=`<circle cx="${C[0]}" cy="${C[1]}" r="${Rp}" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/><circle cx="${C[0]}" cy="${C[1]}" r="${rp}" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${C[0]}" cy="${C[1]}" r="3.5" fill="${INK}"/>`;const a=rad(-25),b=rad(155);const m1=(rp+Rp)/2;g+=ln(C[0],C[1],C[0]+Rp*Math.cos(a),C[1]-Rp*Math.sin(a),{w:2})+T(C[0]+m1*Math.cos(a)+8,C[1]-m1*Math.sin(a)+22,f.outer+u);g+=ln(C[0],C[1],C[0]+rp*Math.cos(b),C[1]-rp*Math.sin(b),{w:2})+T(C[0]+rp*.55*Math.cos(b),C[1]-rp*.55*Math.sin(b)-20,f.inner+u);return svg(460,360,g);};
+// 半円（直径の 長さを 書く）
+R.semicircle=function(f){const C=[250,250],Rp=180,u=f.unit||'cm',T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;let g=`<path d="M${C[0]-Rp} ${C[1]} A${Rp} ${Rp} 0 0 1 ${C[0]+Rp} ${C[1]} Z" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/>`;if(f.diameter_label!=null)g+=T(C[0],C[1]+28,f.diameter_label+u);return svg(500,300,g);};
+// 円柱を たてに 半分に 切った 立体
+R.half_cylinder=function(f){const d=positive(f.diameter),h=positive(f.height),u=f.unit||'cm',Rp=95,k=Math.min(1.6,Math.max(.6,h/d)),dx=150*k,dy=75*k,O=[150,280],B=[O[0]+dx,O[1]-dy],P=(c,a,r)=>[c[0]+r*Math.cos(rad(a)),c[1]-r*Math.sin(rad(a))],arc=(c,a0,a1)=>{let p=[];for(let j=0;j<=36;j++)p.push(P(c,a0+(a1-a0)*j/36,Rp));return 'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');},th=Math.atan2(dy,dx)*180/PI+90,T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;let g=`<path d="${arc(B,0,th)}" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="${arc(B,th,180)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="6 5"/>`;g+=ln(...P(B,180,Rp),...P(B,0,Rp),{w:1.5,d:'6 5'});g+=`<path d="${arc(O,0,180)} Z" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/>`;g+=ln(...P(O,0,Rp),...P(B,0,Rp),{w:2.5})+ln(...P(O,th,Rp),...P(B,th,Rp),{w:2.5})+ln(...P(O,180,Rp),...P(B,180,Rp),{w:1.5,d:'6 5'});g+=T(O[0],O[1]+26,f.diameter+u);const m=[(P(O,0,Rp)[0]+P(B,0,Rp)[0])/2+34,(P(O,0,Rp)[1]+P(B,0,Rp)[1])/2+14];g+=T(m[0],m[1],f.height+u);return svg(500,330,g);};
+SUP.circle_row=['count','unit','box','ball','radius_label','diameter_label','total_label'];SUP.ring=['outer','inner','unit'];SUP.semicircle=['diameter_label','unit'];SUP.half_cylinder=['diameter','height','unit'];
 // A known source angle and an unknown corresponding angle, not all three angles.
 const scaledBase=R.scaled_triangle;
 R.scaled_triangle=function(f){const P=triangleFromAngles(f.angles_degrees,f.base_length);if(!P.length)return svg(440,150,'');const factor=positive(f.scale_factor),xs=P.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...P.map(p=>p[1])),A=P.map(p=>[p[0]-x0,p[1]-y0]),gap=Math.max(1,(x1-x0)*.35,Math.max(...P.map(p=>p[1]-y0))*Math.max(1,factor)*.65),B=A.map(p=>[p[0]*factor+(x1-x0)+gap,p[1]*factor]),T=fit([...A,...B],600,380,65),g=angleAt(A.map(T),0,arr(f.angles_degrees)[0])+angleAt(B.map(T),0,'?');return scaledBase(f).replace('</svg>',g.replace(/font-size="([0-9.]+)"/g,(_m,n)=>`font-size="${Math.max(Number(n),14*600/440)}"`)+'</svg>');};
@@ -4780,7 +4799,7 @@ R.table=function(f){let rows=arr(f.values).map(r=>arr(r).map(v=>v==null?'□':v)
  }else{if(headers.length)matrix.push([...(rowLabels.length?['']:[]),...headers]);rows.forEach((r,i)=>matrix.push([...(rowLabels.length?[rowLabels[i]??'']:[]),...r]));if(headers.length)for(let j=0;j<(matrix[0]||[]).length;j++)headerCells.add('0,'+j);if(rowLabels.length)for(let i=0;i<matrix.length;i++)headerCells.add(i+',0');}
  const cols=Math.max(1,...matrix.map(r=>r.length)),widths=Array.from({length:cols},(_,j)=>Math.max(76,Math.min(350,Math.max(1,...matrix.map(r=>Array.from(String(r[j]??'□')).length))*16+28))),W=widths.reduce((a,b)=>a+b,0)+30;let g='',y=15;
  matrix.forEach((r,i)=>{const lines=Array.from({length:cols},(_,j)=>tableLines(r[j]??'□',Math.max(3,Math.floor((widths[j]-24)/16)))),height=Math.max(48,Math.max(...lines.map(x=>x.length))*22+20);let x=15;for(let j=0;j<cols;j++){g+=rect(x,y,widths[j],height,headerCells.has(i+','+j)?BLUE:'white');const ll=lines[j],y0=y+height/2-(ll.length-1)*11;ll.forEach((t,k)=>g+=txt(x+widths[j]/2,y0+k*22,t,{s:16}));x+=widths[j];}y+=height;});if(f.unit){g+=label([W/2,y+25],`たんい：${f.unit}`);y+=42;}return svg(W,y+15,g);};
-R.frequency_table=function(f){const e=arr(f.class_edges),ct=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>arr(f.data).filter(v=>num(v)>=num(lo)&&num(v)<num(e[i+1])).length);return R.table({headers:[`はんい（${f.unit||''}）`,'かず'],orientation:'vertical',values:e.slice(0,-1).map((lo,i)=>[`${nice(num(lo))}いじょう ${nice(num(e[i+1]))}みまん`,ct[i]])});};
+R.frequency_table=function(f){const e=arr(f.class_edges),ct=arr(f.counts).length?f.counts:e.slice(0,-1).map((lo,i)=>arr(f.data).filter(v=>num(v)>=num(lo)&&num(v)<num(e[i+1])).length);return R.table({headers:[`階級（${f.unit||''}）`,'度数（人）'],orientation:'vertical',values:e.slice(0,-1).map((lo,i)=>[`${nice(num(lo))}以上 ${nice(num(e[i+1]))}未満`,ct[i]])});};
 const angleWithoutTool=R.angle;
 R.angle=function(f){if(!f.protractor)return angleWithoutTool(f);
  const W=500,H=350,O=[250,285],r=230,a0=num(f.ray1_angle_degrees),a1=num(f.ray2_angle_degrees),pr=f.protractor||{},start=num(pr.start_degrees),end=num(pr.end_degrees,180),step=positive(pr.tick_degrees,1),numberStep=10;
@@ -4825,6 +4844,7 @@ R.scaled_polygon=function(f){const P=pts(f.original_vertices||f.vertices);if(P.l
  if(f.target_edge_label!=null)g+=edgeText(QB[edge],QB[next],f.target_edge_label,f.unit,center(QB),28);
  g+=label([QA.reduce((s,p)=>s+p[0],0)/QA.length,405],'もとのず')+label([QB.reduce((s,p)=>s+p[0],0)/QB.length,405],`${f.scale_factor}ばい`);
  if(f.grid_step){const step=positive(f.grid_step);g=grid2(T,0,(x1-x0)+(x1-x0)*factor+gap,0,Math.max(...A.map(p=>p[1]))*Math.max(1,factor),step)+g;}return svg(600,435,g);};
+SUP.parallel_transversal=['known_degrees','target'];
 SUP.scaled_polygon=[...new Set([...(SUP.scaled_polygon||[]),'original_edge_index','original_edge_label','original_edge_length','show_original_edge_label'])];
 
 // SUP is descriptive; keys never authorize evaluation or hidden-value labels.
@@ -4904,7 +4924,7 @@ const R={
    if(f.show_all_fan_diagonals||f.fan_diagonals_from_vertex!=null)for(let j=2;j<n-1;j++)g+=ln(Q[0][0],Q[0][1],Q[j][0],Q[j][1],{d:'6 4'});
    if(f.show_one_side_label&&f.side_length!=null){const a=Q[0],b=Q[1];g+=txt((a[0]+b[0])/2-14,(a[1]+b[1])/2-10,`${f.side_length}${f.unit||''}`,{s:15});}return svg(W,H,g);}
 };
-const SUP={text_tokens:['tokens','arrangement_columns'],table:['headers','values','row_labels','column_labels','unit'],bar:['categories','values','value_unit','axis_min','axis_max','tick_step','orientation'],line:['x_labels','series','value_unit','axis_min','axis_max','tick_step'],
+const SUP={text_tokens:['tokens','arrangement_columns'],table:['headers','values','row_labels','column_labels','unit'],bar:['categories','values','value_unit','axis_min','axis_max','tick_step','orientation'],line:['x_labels','series','value_unit','axis_min','axis_max','tick_step','title','axis_break'],
  dot_plot:['data','unit','axis_min','axis_max','tick_step'],clock:['hour','minute','second','minute_ticks','show_digital'],clock_pair:['clocks'],ruler:['unit','start','end','major_step','minor_step','segment_start','segment_end'],tape:['lengths','labels','unit','origin_aligned','layout','total_label'],
  polygon:['vertices','closed','unit','show_edge_lengths','edge_labels','show_right_angle_marks','vertex_labels','edge_lengths','diagonals'],angle:['vertex','ray1_angle_degrees','ray2_angle_degrees','ray_length','show_degree_label'],fraction_rectangle:['width','height','equal_parts','shaded_parts','cut_positions','show_fraction_label'],
  cuboid:['dimensions','unit','highlight_face','show_hidden_edges'],circle:['center','radius','unit','point_labels','segments','radius_label','diameter_label'],regular_polygon:['sides','circumradius','show_angle_labels','fan_diagonals_from_vertex','show_all_fan_diagonals','side_length','unit','show_one_side_label']};
@@ -4973,18 +4993,256 @@ const G19H={
 '6-13':['xが 2倍、3倍に なると、yは どう 変わるかな。','比例は y＝決まった数×x、反比例は x×y＝決まった数。','比例：y＝決まった数×x。反比例：x×y＝決まった数（y＝決まった数÷x）。'],
 '6-14':['何を 知りたいのか、目的を たしかめよう。','ちらばりを 見たい ときは ヒストグラムや ドットプロット。','目的に 合わせて 代表値や グラフを えらぶ。']
 };
+/* コースごとの ヒント（v0.44.2）。たんげんの ヒントが コースに あわない ものを なくす */
+const G19HX={
+'2-1':{1:['しらべたい ものだけを 見つけよう。','見つけた ものに しるしを つけながら 数えよう。','しるしを つけながら 数えると、数えわすれや 2回 数える まちがいが なくなる。'],
+ 2:['ひょうの 中で、きかれて いる ものの らんを さがそう。','その らんの 下に 書いて ある 数を 読もう。','ひょうは、ものの 名前と 数が ならんで いるので、数を すぐに 読む ことが できる。']},
+'2-2':{1:['みじかい はりで 何時、長い はりで 何分を 読もう。','長い はりが さして いる 数字の 1つ分は 5分。5、10、15…と 数えよう。','みじかい はりで 時、長い はりで 分を 読む。数字の 1つ分は 5分。'],
+ 2:['はじめの 時こくと おわりの 時こくを たしかめよう。','長い はりが 何目もり すすんだかを 数えよう。','長い はりが 1目もり すすむと 1分。すすんだ 目もりの 数が かかった 時間。']},
+'2-6':{2:['線の はしが 0の 目もりに 合って いるか 見よう。','もう 一方の はしが、どの cmの 目もりに あるかを 読もう。','0に はしを 合わせると、もう 一方の はしの 目もりが 長さに なる。'],
+ 3:['小さい 目もり 1つ分が 1mmだよ。','0から 小さい 目もりを いくつ すすんだかを 数えよう。','ものさしの いちばん 小さい 目もり 1つ分が 1mm。'],
+ 4:['1cmは 10mm だよ。','何cmを mmに なおして、のこりの mmを たそう。','1cm＝10mm。何cm何mmは、cmを mmに なおして mmを たす。']},
+'2-7':{1:['2つの 数を 合わせると いくつに なるかを 考えよう。','テープ図の 2つの ぶぶんを あわせた ぜんたいを もとめよう。','合わせた 数は たし算で もとめる。'],
+ 2:['はじめの 数から、つかった 数を とった のこりを 考えよう。','テープ図の ぜんたいから ぶぶんを ひこう。','のこりの 数は ひき算で もとめる。'],
+ 3:['2つの 数の どちらが 多いかを 見よう。','多い ほうから 少ない ほうを ひこう。','ちがいは、大きい 数から 小さい 数を ひいて もとめる。']},
+'2-10':{1:['Aと Bの 水が、それぞれ どれだけ あるかを 読もう。','同じ たんいに そろえてから くらべよう。','かさは、同じ たんいに そろえると くらべられる。'],
+ 3:['1L＝10dL だよ。','何Lを dLに なおして、のこりの dLを たそう。','1L＝10dL。何L何dLは、Lを dLに なおして dLを たす。'],
+ 5:['1L＝1000mL だよ。','Lを mLに する ときは 1000を、mLを Lに する ときは 1000で 考えよう。','1L＝1000mL。'],
+ 6:['あわせるのか、のこりを もとめるのかを 考えよう。','同じ たんいどうしで たしたり ひいたり しよう。','かさも、同じ たんいどうしで 計算する。']},
+'2-11':{2:['まわりが まっすぐな 線（直線）だけで かこまれて いるかを 見よう。','直線の 数を 数えよう。','3本の 直線で かこまれた 形は 三角形、4本なら 四角形。'],
+ 5:['直角の かどが あるかを 見よう。','三角じょうぎの 直角の かどを 当てて たしかめよう。','直角の かどが ある 三角形を 直角三角形と いう。'],
+ 6:['たての ならびと よこの ならびを 見よう。','1れつに いくつ ならんで いるか、それが 何れつ あるかを 数えよう。','同じ 数ずつ ならんで いる ときは、かけ算で 数を もとめられる。']},
+'2-15':{1:['もとの 大きさが 同じ 大きさに いくつに 分けられて いるかを 数えよう。','色の ついた ところは、その うちの 1つ分だよ。','同じ 大きさに □こに 分けた 1つ分を □分の1と いう。'],
+ 2:['分けた ところが みんな 同じ 大きさに なって いるかを 見よう。','大きさが ちがう ところが あれば、分数とは いえないよ。','同じ 大きさに 分けた 1つ分だけを 分数で あらわす。'],
+ 3:['もとの 数を 同じ 数ずつに 分けて 考えよう。','2分の1なら 2つに、8分の1なら 8つに 同じ 数ずつ 分けよう。','□分の1は、もとの 数を 同じ 数ずつ □こに 分けた 1つ分。'],
+ 4:['テープを 何こ ならべるかを 考えよう。','もとの 長さを、その ばいの 数だけ たそう。','□ばいの 長さは、もとの 長さを □こ ならべた 長さ。'],
+ 5:['Aと Bの もとの 大きさを くらべよう。','同じ 4分の1でも、もとの 大きさが ちがうと 大きさも ちがうよ。','もとの 大きさが 大きい ほうが、同じ 分数でも 大きい。']},
+'2-16':{1:['まず ちょうどの 時こくまで 何分 あるかを 考えよう。','ちょうどの 時こくまでの 分と、その あとの 分に 分けよう。','時こくは、ちょうどの 時こくで 区切ると もとめやすい。'],
+ 2:['長い はりを もどして 考えよう。','ちょうどの 時こくまで もどしてから、のこりの 分を もどそう。','前の 時こくも、ちょうどの 時こくで 区切ると もとめやすい。'],
+ 3:['2つの 時間を あわせよう。','分どうしを たそう。','時間も たし算で あわせられる。']},
+'2-18':{1:['1m＝100cm だよ。','mを cmに する ときは 100、cmを mに する ときは 100を 1つ分と 考えよう。','1m＝100cm。'],
+ 2:['1mは 100cm だよ。','mの ぶぶんを cmに なおして、のこりの cmと あわせよう。','何m何cmは、mを 100cmに なおして cmを たす。'],
+ 3:['左と 右の 長さの たんいを そろえよう。','どちらも cmに なおして くらべよう。','長さは、同じ たんいに そろえると くらべられる。'],
+ 4:['mは mどうし、cmは cmどうしで 計算しよう。','cmの ぶぶんだけ 計算すると □が わかるよ。','長さの 計算は、同じ たんいどうしで する。']},
+'2-19':{1:['ふえる 前の 数を きかれて いるよ。','テープ図に かくと、ぜんたいから もらった 数を ひけば よいと わかるよ。','ふえる 前の 数は、ふえた あとの 数から ふえた 数を ひいて もとめる。'],
+ 2:['へる 前の 数を きかれて いるよ。','テープ図に かくと、のこりと あげた 数を たせば よいと わかるよ。','へる 前の 数は、のこりの 数と へった 数を たして もとめる。'],
+ 3:['はじめの 数と あとの 数の ちがいを 考えよう。','テープ図に かいて、ちがいの ぶぶんを 見つけよう。','へった 数・ふえた 数は、2つの 数の ちがいで もとめる。']},
+'2-20':{1:['しらべたい ことは 何かを たしかめよう。','しらべたい ことに あう 分け方を えらぼう。','目的に あう 分け方で 分けると、くらべやすい。'],
+ 2:['ひょうの 数を ぜんぶ 見よう。','ぜんぶの 数を たそう。','しらべた 人の 合計は、ひょうの 数を ぜんぶ たして もとめる。'],
+ 3:['いちばん 多い もの、少ない ものを さがそう。','えらぶ 文を ひょうの 数と 1つずつ くらべよう。','ひょうの 数を くらべると、多い・少ないが わかる。']},
+'2-21':{1:['はこの 1つの 面を よく 見よう。','かどが 直角で、むかいあう へんの 長さが 同じ 形だよ。','はこの 形の 面は、長方形や 正方形。'],
+ 2:['きかれた 大きさの 面を さがそう。','むかいあう 面は 同じ 形・同じ 大きさだよ。','はこの 形では、むかいあう 2つの 面が 同じ 大きさ。'],
+ 3:['組み立てた ときに となりあう 面と、むかいあう 面を 考えよう。','1つ とばした ところに ある 面が むかいあう ことが 多いよ。','ひらいた 形を 組み立てると、となりあわない 面どうしが むかいあう。'],
+ 4:['同じ 長さの へんを さがそう。','たて・よこ・高さの それぞれに 同じ 長さの へんが 4本ずつ あるよ。','はこの 形の へんは 12本。同じ 長さの へんが 4本ずつ 3組 ある。'],
+ 5:['1つの かどに あつまって いる へんや、かどの 数を 考えよう。','はこの かど（ちょう点）は、上に 4つ、下に 4つ だよ。','はこの 形の ちょう点は 8つ。1つの ちょう点に へんが 3本 あつまる。']},
+'3-2':{1:['ちょうどの 時こくまで 何分 あるかを 考えよう。','のこりの 分を ちょうどの 時こくから すすめよう。','あとの 時こくは、ちょうどの 時こくで 区切ると もとめやすい。'],
+ 2:['はじめの 時こくから ちょうどの 時こくまでを 考えよう。','ちょうどの 時こくまでの 分と、その あとの 分を たそう。','かかった 時間は、ちょうどの 時こくで 区切ると もとめやすい。'],
+ 3:['長い はりを もどして 考えよう。','ちょうどの 時こくまで もどしてから、のこりの 分を もどそう。','前の 時こくも、ちょうどの 時こくで 区切ると もとめやすい。'],
+ 4:['分どうしを たそう。','60分を こえたら、60分を 1時間に なおそう。','1時間＝60分。60分を こえた ぶんが □分。'],
+ 5:['1分は 60秒 だよ。','分を 秒に なおして、のこりの 秒を たそう。秒から 分に する ときは 60の まとまりを 考えよう。','1分＝60秒。']},
+'3-倍':{1:['どちらの テープを もとに するかを 見よう。','青い テープの 中に、赤い テープが いくつ 入るかを 考えよう。','何倍かは、くらべる 大きさ÷もとに する 大きさ で もとめる。'],
+ 2:['もとに する 大きさを 何倍かするよ。','もとに する 大きさ×何倍 で 計算しよう。','何倍かの 大きさは、もとに する 大きさ×何倍 で もとめる。'],
+ 3:['わからないのは もとに する 大きさだよ。','□×何倍＝わかって いる 大きさ に して、□を もとめよう。','もとに する 大きさは、くらべる 大きさ÷何倍 で もとめる。']},
+'3-5':{1:['しらべたい ものだけを 見つけよう。','見つけた ものに しるしを つけながら 数えよう。','しるしを つけながら 数えると、数えわすれや 2回 数える まちがいが なくなる。'],
+ 2:['ぼうの いちばん 上が、どの 目もりに あるかを 見よう。','1目もりが 何人かを たしかめてから 読もう。','ぼうグラフは、1目もりの 大きさを たしかめてから 読む。'],
+ 3:['きかれた 組の 2本の ぼうを さがそう。','2本の ぼうの 数を 読んで、ちがいを もとめよう。','ちがいは、多い ほうから 少ない ほうを ひいて もとめる。'],
+ 4:['ぼうの 右の はしが、どの 目もりに あるかを 見よう。','1目もりが 何人かを たしかめてから 読もう。','よこの ぼうグラフも、1目もりの 大きさを たしかめてから 読む。'],
+ 5:['数字が 書いて ある 目もりを 見よう。','その 間が いくつに 分かれて いるかを 数えよう。','1目もりの 大きさ＝数字の 目もりの 間の 大きさ÷目もりの 数。'],
+ 6:['きかれて いる けがの 行を さがそう。','その 行の 数を、組ごとに ぜんぶ たそう。','2つの ことがらの 表は、行と 列の 見出しを たしかめて 読む。']},
+'3-6':{2:['1km＝1000m だよ。','kmを mに なおして、のこりの mを たそう。','1km＝1000m。何km何mは、kmを mに なおして mを たす。'],
+ 3:['左と 右の 長さの たんいを そろえよう。','どちらも mに なおして くらべよう。','長さは、同じ たんいに そろえると くらべられる。'],
+ 4:['道のりは 道に そった 長さ、きょりは まっすぐ はかった 長さ。','道に そった 長さは、とちゅうの 長さを たして もとめよう。','道のりは 道に そった 長さ、きょりは まっすぐな 長さ。']},
+'3-7':{1:['円の まん中の 点を さがそう。','中心を 通って、円の まわりから まわりまで ひいた 直線が 直けいだよ。','円の まん中の 点が 中心。中心から まわりまでが 半けい、中心を 通る 直線が 直けい。'],
+ 3:['直けいは 半けいの 2つ分だよ。','直けいから 半けいは ÷2、半けいから 直けいは ×2。','直けい＝半けい×2。']},
+'3-13':{1:['3つの へんの 長さを くらべよう。','同じ 長さの へんが いくつ あるかを 数えよう。','2つの へんが 等しいと 二等辺三角形、3つの へんが 等しいと 正三角形。'],
+ 2:['正三角形は 3つの へんの 長さが みんな 同じ だよ。','まわりの 長さを 3つに 同じように 分けよう。','正三角形の まわりの 長さ＝1つの へんの 長さ×3。'],
+ 3:['のこりの 2つの へんの 長さを 考えよう。','コンパスは、かきたい へんの 長さに ひらくよ。','コンパスで、まだ かいて いない へんの 長さを うつしとる。']},
+'3-16':{1:['数字が 書いて ある 目もりを 見よう。','いちばん 小さい 1目もりが 何gかを たしかめてから 読もう。','はかりは、1目もりの 大きさを たしかめてから 読む。'],
+ 2:['1kg＝1000g だよ。','kgを gに する ときは 1000の 何こ分かを 考えよう。','1kg＝1000g。'],
+ 3:['1kgは 1000g だよ。','kgを gに なおして、のこりの gを たそう。','何kg何gは、kgを gに なおして gを たす。'],
+ 4:['重さの たんいを たしかめよう。','gは gどうしで 計算し、1000gに なったら 1kgに なおそう。1t＝1000kg。','1kg＝1000g、1t＝1000kg。'],
+ 6:['2つの 重さを あわせよう。','gどうしで たそう。','いっしょに はかった 重さは、それぞれの 重さの 和。']},
+'3-17':{1:['はじめの 数に □を たすと、ぜんぶの 数に なるよ。','ぜんぶの 数から、はじめの 数を ひいて □を もとめよう。','□を つかうと、わからない 数が あっても お話の じゅんに 式に できる。'],
+ 2:['□が ひかれる 数か、ひく 数かを 見よう。','テープ図に かいて、たし算で もとめるか ひき算で もとめるかを 考えよう。','ひき算の □は、テープ図に かくと もとめ方が わかる。'],
+ 3:['□に いくつを 入れると 式が あうかを 考えよう。','九九を つかって □を さがそう。','かけ算の □は、わり算で もとめられる。'],
+ 4:['□を 何人かで 分けた お話だよ。','1人分×人数 で、もとの 数が わかるよ。','わる 数×答え で、わられる 数が もとめられる。']},
+'3-18':{1:['きかれた 組の 2本の ぼうを さがそう。','2本の ぼうの 数を 読んで、ちがいを もとめよう。','ならべた ぼうグラフは、同じ 組の ぼうを くらべやすい。'],
+ 2:['つみあげた ぼうの うち、男子の ぶぶんを 見よう。','その ぶぶんの 下と 上の 目もりを 読んで、ちがいを もとめよう。','つみあげた ぼうグラフの ぶぶんは、上の 目もり－下の 目もり。'],
+ 3:['ぼうの いちばん 上の 目もりを 見よう。','つみあげた ぼう ぜんたいの 高さが 合計だよ。','つみあげた ぼうグラフは、ぼうの 高さが 合計を あらわす。'],
+ 4:['2つの 組の ぼう ぜんたいの 高さを 読もう。','多い ほうから 少ない ほうを ひこう。','合計の ちがいは、ぼう ぜんたいの 高さの ちがい。']},
+'4-2':{1:['よこの じくで、きかれた 時こくを さがそう。','その 点の 高さを、たての じくの 目もりで 読もう。','折れ線グラフは、点の 高さで 大きさを あらわす。'],
+ 2:['きかれた 2つの 時こくの 気温を、それぞれ 読もう。','2つの 気温の ちがいを もとめよう。','上がった（下がった）気温は、2つの 時こくの 気温の ちがい。大きい 方から 小さい 方を ひいて もとめる。'],
+ 3:['線の かたむきを 見よう。','線が いちばん 急に 上がって いる ところを さがそう。','折れ線グラフは、線の かたむきが 急な ほど 変わり方が 大きい。'],
+ 4:['きかれた 時こくの 2つの 点を 見よう。','2つの 点の 気温を 読んで、ちがいを もとめよう。','2本の 折れ線は、同じ 時こくの 点の 高さで くらべる。'],
+ 5:['あらわしたい ことは、変わり方か、多い・少ないかを 考えよう。',null,'変わり方は 折れ線グラフ、大きさの くらべは ぼうグラフが 見やすい。'],
+ 6:['数字が 書いて ある 目もりを 見よう。','数字の 目もりの 間が、いくつに 分かれて いるかを 数えよう。','1目もりの 大きさは、数字の 目もりの 間を いくつに 分けて いるかで 決まる。2つに 分けて いれば、1目もりは 半分の 大きさ。']},
+'4-4':{1:['直角は 90°、1回転は 360° だよ。','直角が いくつ分かを 考えよう。','直角＝90°、半回転＝180°、1回転＝360°。'],
+ 2:['分度器の 中心を 角の ちょう点に 合わせよう。','0°の 線を 角の 一方の へんに 合わせて、もう 一方の へんの 目もりを 読もう。','分度器は 中心と 0°の 線を 合わせてから 目もりを 読む。'],
+ 5:['かきたい 角の 大きさを たしかめよう。','0°の 線から 数えて、その 大きさの 目もりに しるしを つけよう。','角を かく ときも、0°の 線から 目もりを 読む。']},
+'4-7':{1:['たての 見出しと、よこの 見出しを たしかめよう。','2つの 見出しが 交わる ところの 数を 読もう。','2つの 観点の 表は、行と 列が 交わる ところを 読む。'],
+ 2:['きかれた 行（または 列）を さがそう。','その 行の 数を ぜんぶ たそう。','合計は、行や 列の 数を ぜんぶ たして もとめる。'],
+ 3:['あいて いる ところの 行と 列の 合計を 見よう。','合計から、わかって いる 数を ひこう。','あいて いる ところは、合計－わかって いる 数 で もとめる。'],
+ 4:['○と ×の 見出しを たしかめよう。','きかれた ことに あう ますを さがして 数を 読もう。','○×の 表は、2つの ことがらの あてはまり方で 分けて 数を まとめる。']},
+'4-倍1':{1:['どちらの ひもを もとに するかを 見よう。','くらべる 長さ÷もとに する 長さ で 計算しよう。','何倍かは、くらべる 大きさ÷もとに する 大きさ で もとめる。'],
+ 2:['もとに する 大きさを 何倍かするよ。','もとに する 大きさ×何倍 で 計算しよう。','何倍かに あたる 大きさは、もとに する 大きさ×何倍 で もとめる。'],
+ 3:['わからないのは もとに する 大きさだよ。','□×何倍＝わかって いる 大きさ に して、□を もとめよう。','もとに する 大きさは、くらべる 大きさ÷何倍 で もとめる。']},
+'4-9':{1:['2本の 直線が 交わって できる 角を 見よう。','三角じょうぎの 直角の かどを 当てて、直角かどうか たしかめよう。','2本の 直線が 直角に 交わる とき、すい直と いう。'],
+ 2:['平行な 直線は、ほかの 直線と 同じ 角度で 交わるよ。','アと 交わる 角と、イと 交わる 同じ 位置の 角を くらべよう。一直線の 角は 180°。','平行な 直線は ほかの 直線と 等しい 角度で 交わる。一直線の 角は 180°。'],
+ 3:['平行な 直線の はばは、すい直な 直線の 長さだよ。','どこで はかっても 同じ 長さに なるよ。','平行な 2本の 直線の はばは、どこでも 等しい。'],
+ 5:['平行四辺形は むかいあう へんの 長さが 等しいよ。ひし形は 4つの へんが みんな 等しいよ。','同じ 長さの へんが いくつ あるかを 考えて たそう。','平行四辺形の まわり＝（となりあう 2つの へん）×2、ひし形の まわり＝1つの へん×4。']},
+'4-倍2':{1:['もとの 長さを 1と みよう。','のびた あとの 長さ÷もとの 長さ で 計算しよう。','何倍に なったかは、のびた あとの 長さ÷もとの 長さ で もとめる。'],
+ 2:['のびた 長さの ちがいでは なく、何倍に なったかで くらべよう。','それぞれ、のびた あとの 長さ÷もとの 長さ を 計算しよう。','もとの 長さが ちがう ときは、何倍に なったか（割合）で くらべる。'],
+ 3:['もとの ねだんを 1と みよう。','それぞれ、あとの ねだん÷もとの ねだん を 計算しよう。','ねだんの 上がり方は、何倍に なったかで くらべる。']},
+'4-14':{1:['1cm²の ますが いくつ あるかを 数えよう。','1れつの ますの 数×れつの 数 で もとめよう。','面積は、1cm²の 正方形が いくつ分かで あらわす。'],
+ 2:['長方形の たてと よこの 長さを 見よう。','たて×よこ で 計算しよう。','長方形の 面積＝たて×よこ。'],
+ 3:['正方形は 4つの へんの 長さが みんな 同じ だよ。','1辺×1辺 で 計算しよう。','正方形の 面積＝1辺×1辺。']},
+'4-倍3':{1:['どちらの テープを もとに するかを 見よう。','くらべる 長さ÷もとに する 長さ を、小数まで わり進もう。','何倍かは、くらべる 大きさ÷もとに する 大きさ。わり切れない ときは 小数に なる。'],
+ 2:['くらべる ほうが もとに する ほうより 短いね。','くらべる 長さ÷もとに する 長さ を 計算すると、1より 小さく なるよ。','くらべる 大きさが もとに する 大きさより 小さい とき、何倍かは 1より 小さい。'],
+ 3:['もとに する 長さを 小数倍するよ。','もとに する 長さ×小数 で 計算しよう。','小数倍の 大きさも、もとに する 大きさ×何倍 で もとめる。']},
+'4-18':{1:['きかれて いるのは 面・辺・頂点の どれかを たしかめよう。','見取図を 見て、1つずつ しるしを つけながら 数えよう。','直方体は 面が 6、辺が 12、頂点が 8。'],
+ 3:['1つの 辺を えらんで、その 辺と 同じ むきの 辺を さがそう。','平行な 辺は 同じ むき、すい直な 辺は その 辺と 直角に 交わる 辺だよ。','直方体の 1つの 辺に 平行な 辺は 3本、すい直な 辺は 4本。'],
+ 4:['きかれて いる 面や 辺を たしかめよう。','面の 面積は たて×よこ。辺の 長さの 合計は、同じ 長さの 辺が いくつ あるかを 考えよう。','直方体には 同じ 長さの 辺が 4本ずつ ある。立方体の 辺は 12本 みんな 同じ 長さ。']},
+'4-19':{1:['たてと よこの 和は、まわりの 長さの 半分だよ。','まわりの 長さ÷2 から たての 長さを ひこう。','長方形の たて＋よこ＝まわりの 長さ÷2。'],
+ 2:['表の □と △を たてに 見て、どんな きまりが あるかを 考えよう。','たした 数が 同じか、□を 何倍かすると △に なるかを しらべよう。','表を たてに 見ると、2つの 量の きまりを 式に あらわせる。'],
+ 3:['だんの 数を 1、2、3…と ふやして、まわりの 長さを 表に しよう。','まわりの 長さが だんの 数の 何倍に なって いるかを 見よう。','だんの 数と まわりの 長さの きまりを 見つけると、どんな だんでも もとめられる。'],
+ 4:['よこの じくで、きかれた □の 数を さがそう。','そこから まっすぐ 上に たどり、点の 高さを たての じくで 読もう。','グラフは、□の 目もりから △の 目もりを 読む。']},
+'4-20':{1:['知りたい ことは 何かを たしかめよう。','その ことを 正しく 調べられる 方法を えらぼう。','目的に あった 調べ方を えらぶと、正しい しりょうが あつまる。'],
+ 2:['あらわしたい ことは、変わり方か、多い・少ないかを 考えよう。','変わり方なら 折れ線グラフ、多い・少ないを くらべるなら ぼうグラフ。','変わり方は 折れ線グラフ、大きさの くらべは ぼうグラフが 見やすい。'],
+ 3:['えらぶ 文を 1つずつ 表と くらべよう。','表の 数で たしかめられる 文を えらぼう。','しりょうから いえる ことは、表の 数で たしかめられる ことだけ。']},
+'5-2':{1:['きかれた 辺に 対応する 辺を、もう 一方の 三角形で さがそう。','頂点の 名前の じゅんばんで 対応を 見つけよう。','合同な 図形では、対応する 辺の 長さは 等しい。'],
+ 2:['角Bに 対応する 角を さがそう。','合同な 図形を 重ねると、対応する 角が ぴったり 重なるよ。','合同な 図形では、対応する 角の 大きさは 等しい。'],
+ 3:['3つの 辺の 長さや 角の 大きさを くらべよう。','ぴったり 重なる 三角形を さがそう。','合同な 三角形は、3つの 辺や 角が それぞれ 等しい。']},
+'5-3':{1:['一方を 2倍、3倍に して みよう。','もう 一方も 2倍、3倍に なるかを たしかめよう。','一方が 2倍、3倍…に なると、もう 一方も 2倍、3倍…に なる とき、比例して いる。'],
+ 2:['長さ（時間）が 何倍に なったかを 見よう。','重さ（深さ）も 同じ 倍に なるよ。','比例する 2つの 量は、一方が □倍に なると もう 一方も □倍に なる。'],
+ 3:['表で、高さが 何倍に なって いるかを 見よう。','体積も 同じ 倍に しよう。','比例する 表では、一方が □倍なら もう 一方も □倍。']},
+'5-4':{1:['記録を ぜんぶ たそう。','合計を 記録の 数で わろう。','平均＝合計÷個数。'],
+ 2:['平均と 個数が わかって いるよ。','平均×個数 で 合計を もとめよう。','合計＝平均×個数。'],
+ 3:['平均から、ぜんぶの 合計を もとめよう。','合計から、わかって いる 記録を ひこう。','合計＝平均×個数。わからない 記録＝合計－わかって いる 記録の 和。'],
+ 4:['0さつの 日も 1日として 数に 入れよう。','合計を 日数で わろう。','平均を もとめる ときは、0の 記録も 個数に 入れる。'],
+ 5:['10歩で 進んだ 長さが わかって いるよ。','進んだ 長さを 歩数で わろう。','歩はばの 平均＝進んだ 長さ÷歩数。']},
+'5-6':{1:['広さも 人数も ちがうので、そろえて くらべよう。','人数÷広さ で 1m²あたりの 人数を もとめよう。','こみぐあいは、1m²あたりの 人数で くらべる。多い ほうが こんで いる。'],
+ 2:['ぜんたいの 数を 広さで 分けるよ。','ぜんたいの 数÷広さ で 計算しよう。','1m²あたりの 数＝ぜんたいの 数÷広さ。'],
+ 3:['人口密度は 1km²あたりの 人口だよ。','人口÷面積 で 計算しよう。','人口密度＝人口÷面積（km²）。'],
+ 4:['1Lあたりを もとめるよ。','進む 道のり÷ガソリンの 量 で 計算しよう。','1Lあたりの 量＝ぜんたいの 量÷L。'],
+ 5:['1mあたりの 重さが わかって いるよ。','ぜんたいの 重さ÷1mあたりの 重さ で 長さを もとめよう。','長さ＝ぜんたいの 重さ÷1mあたりの 重さ。'],
+ 6:['広さが ちがうので、1aあたりに そろえよう。','それぞれ、とれた 量÷広さ を 計算しよう。','とれぐあいは、1aあたりの 量で くらべる。']},
+'5-倍':{1:['どちらの テープを もとに するかを 見よう。','くらべる 長さ÷もとに する 長さ を 計算しよう。','何倍かは、くらべる 大きさ÷もとに する 大きさ。小数に なる ことも ある。'],
+ 2:['もとに する 長さを 小数倍するよ。','もとに する 長さ×何倍 で 計算しよう。','何倍かに あたる 大きさ＝もとに する 大きさ×何倍。'],
+ 3:['わからないのは もとに する 長さだよ。','□×何倍＝わかって いる 長さ に して、□を もとめよう。','もとに する 大きさ＝くらべる 大きさ÷何倍。'],
+ 4:['上がった 金がくでは なく、何倍に なったかで くらべよう。','それぞれ、あとの ねだん÷もとの ねだん を 計算しよう。','もとの ねだんが ちがう ときは、何倍に なったかで くらべる。']},
+'5-9':{1:['三角形の 3つの 角の 和は 180°。','180°から、わかって いる 2つの 角を ひこう。','三角形の 3つの 角の 和は 180°。'],
+ 2:['直角は 90°。','180°から 90°と わかって いる 角を ひこう。','直角三角形の 直角でない 2つの 角の 和は 90°。'],
+ 3:['四角形の 4つの 角の 和は 360°。','360°から、わかって いる 3つの 角を ひこう。','四角形は 2つの 三角形に 分けられるので、4つの 角の 和は 360°。']},
+'5-10':{1:['分速は 1分あたりに 進む 道のりだよ。','道のり÷時間 で 計算しよう。','速さ＝道のり÷時間。'],
+ 3:['速さと 時間が わかって いるよ。','速さ×時間 で 計算しよう。','道のり＝速さ×時間。'],
+ 4:['速さと 道のりが わかって いるよ。','道のり÷速さ で 計算しよう。','時間＝道のり÷速さ。']},
+'5-13':{1:['もとに する 量と くらべられる 量を 見つけよう。','くらべられる 量÷もとに する 量 で 計算しよう。','割合＝くらべられる 量÷もとに する 量。'],
+ 2:['もとに する 量は ぜんたいの 人数だよ。','割合を 小数で もとめて、100倍すると 百分率に なるよ。','百分率（%）＝割合×100。'],
+ 3:['1が 100%、0.01が 1% だよ。','百分率を 100で わると 小数に なるよ。','100%＝1、1%＝0.01。'],
+ 4:['1割は 0.1、1分は 0.01 だよ。','割合を 小数に して、もとに する 量に かけよう。','割合の 0.1を 1割、0.01を 1分と いう。']},
+'5-14':{1:['底辺と、それに すい直な 高さを 見つけよう。','底辺×高さ で 計算しよう。','平行四辺形の 面積＝底辺×高さ。'],
+ 2:['底辺と、それに すい直な 高さを 見つけよう。','底辺×高さ÷2 で 計算しよう。','三角形の 面積＝底辺×高さ÷2。'],
+ 3:['面積の 公式に、わかって いる 数を あてはめよう。','わからない 長さを □に して、□を もとめよう。','三角形の 面積＝底辺×高さ÷2 から、底辺や 高さを 逆に もとめる。'],
+ 4:['上底・下底・高さを 見つけよう。','（上底＋下底）×高さ÷2 で 計算しよう。','台形の 面積＝（上底＋下底）×高さ÷2。'],
+ 5:['2本の 対角線の 長さを 見よう。','対角線×対角線÷2 で 計算しよう。','ひし形の 面積＝対角線×対角線÷2。'],
+ 6:['ぜんたいの 面積から、切りとった 面積を ひこう。','長方形の 面積と 三角形の 面積を それぞれ もとめよう。','組み合わせた 形の 面積は、たしたり ひいたり して もとめる。']},
+'5-15':{1:['正多角形は 辺の 長さが みんな 等しいよ。','辺の 数を 考えて、かけ算や わり算を しよう。','正多角形の まわりの 長さ＝1辺の 長さ×辺の 数。'],
+ 2:['円の 中心の まわりは 360°。','360°を 辺の 数で 等しく 分けよう。','正多角形の 中心の 角＝360°÷辺の 数。'],
+ 3:['正六角形は、正三角形 6つに 分けられるよ。','1辺の 長さは 円の 半径と 同じ だよ。','円に ぴったり 入る 正六角形の 1辺は、円の 半径に 等しい。'],
+ 4:['円周は 直径の 約3.14倍 だよ。','直径×3.14 で 計算しよう。','円周＝直径×円周率（3.14）。'],
+ 5:['半円の まわりは、曲がった ところと 直線の ところで できて いるよ。','曲がった ところは 直径×3.14÷2。それに 直径を たそう。','半円の まわり＝直径×3.14÷2＋直径。']},
+'5-16':{1:['1cm³の 立方体が いくつ あるかを 数えよう。','1だんの 数×だんの 数 で もとめよう。','体積は、1cm³の 立方体が いくつ分かで あらわす。'],
+ 2:['たて・よこ・高さを 見よう。','たて×よこ×高さ で 計算しよう。','直方体の 体積＝たて×よこ×高さ。'],
+ 3:['体積の 公式に、わかって いる 数を あてはめよう。','たて×よこ×□＝体積 に して、□を もとめよう。','高さ＝体積÷（たて×よこ）。'],
+ 4:['1m³＝1000000cm³、1L＝1000cm³ だよ。','どの たんいから どの たんいに なおすかを たしかめよう。','1m³＝1000000cm³、1L＝1000cm³。'],
+ 5:['2つの 直方体に 分かれて いるよ。','それぞれの 体積を もとめて たそう。','組み合わせた 形の 体積は、分けて もとめて たす。'],
+ 6:['内のりで 体積を もとめよう。','たて×よこ×深さ で cm³を もとめ、1000cm³＝1L で Lに なおそう。','容積は 内のりで もとめる。1L＝1000cm³。']},
+'5-17':{1:['もとに する 量は 去年の 数だよ。','今年の 数÷去年の 数 を 計算して、100倍しよう。','百分率＝くらべられる 量÷もとに する 量×100。100%を こえる ことも ある。'],
+ 2:['もとに する 量と 割合が わかって いるよ。','百分率を 小数に して、もとに する 量に かけよう。','くらべられる 量＝もとに する 量×割合。'],
+ 4:['わからないのは もとに する 量だよ。','□×割合＝くらべられる 量 に して、□を もとめよう。','もとに する 量＝くらべられる 量÷割合。'],
+ 5:['それぞれの 店の ねだんを もとめよう。','%引きは、もとの ねだん×割合 を ひくよ。','□%引きの ねだん＝もとの ねだん－もとの ねだん×割合。']},
+'5-18':{1:['円グラフの 目もりは、ぜんたいを 100%に して いるよ。','きかれた ぶぶんの はじめと おわりの 目もりを 読んで、ちがいを もとめよう。','円グラフは、ぜんたいを 100%として 割合を あらわす。'],
+ 2:['帯グラフの 目もりは、ぜんたいを 100%に して いるよ。','きかれた ぶぶんの はじめと おわりの 目もりを 読んで、ちがいを もとめよう。','帯グラフは、ぜんたいを 100%として 割合を あらわす。'],
+ 3:['きかれた ぶぶんの 割合を 読もう。','ぜんたいの 人数×割合 で 計算しよう。','人数＝ぜんたいの 人数×割合。'],
+ 4:['2つの ぶぶんの 割合を それぞれ 読もう。','何倍かは わり算、何%多いかは ひき算で もとめよう。','割合どうしも、わり算で 何倍か、ひき算で ちがいを くらべられる。']},
+'5-19':{1:['底面の 形が 何角形かを 見よう。','側面の 数は 底面の 辺の 数と 同じ。面の 数は それに 底面 2つを たそう。','□角柱の 側面は □こ、面は ぜんぶで □＋2こ。'],
+ 2:['底面の 形が 何角形かを 見よう。','頂点は 上の 底面と 下の 底面に あるよ。','□角柱の 頂点は □×2こ。'],
+ 3:['底面の 形が 何角形かを 見よう。','上の 底面の 辺、下の 底面の 辺、高さの 辺を たそう。','□角柱の 辺は □×3本。'],
+ 4:['底面の 形と、側面の ようすを 見よう。','底面が 円で 側面が 曲がった 面なら 円柱。底面が 多角形なら 角柱。','底面の 形で 立体の 名前が きまる。']},
+'5-20':{1:['知りたい ことは 何かを たしかめよう。','その ことを 正しく 調べられる 方法を えらぼう。','目的に あった 調べ方を えらぶと、正しい しりょうが あつまる。'],
+ 2:['あらわしたい ことは、変わり方か、大きさの くらべか、割合かを 考えよう。','変わり方は 折れ線グラフ、大きさの くらべは ぼうグラフ、割合は 円グラフや 帯グラフ。','目的に あわせて グラフを えらぶ。'],
+ 3:['ぜんたいの 人数と、それぞれの 割合を 読もう。','人数は、ぜんたいの 人数×割合 で たしかめよう。','グラフから いえる ことは、数で たしかめられる ことだけ。']},
+'6-1':{1:['1本の 直線で おって みよう。','おり目の 両がわが ぴったり 重なるかを 考えよう。','1本の 直線で おって ぴったり 重なる 図形が 線対称な 図形。'],
+ 2:['対称の 軸で おると 重なる 角を さがそう。','対応する 角の 大きさは 等しいよ。','線対称な 図形では、対応する 辺の 長さや 角の 大きさは 等しい。'],
+ 3:['点Aから 対称の 軸までの 目もりの 数を 数えよう。','軸の 反対がわに、同じ 目もりの 数だけ 進もう。','対応する 2つの 点は、対称の 軸から 等しい きょりに ある。'],
+ 4:['1つの 点の まわりに 180°回して みよう。','もとの 図形と ぴったり 重なるかを 考えよう。','1つの 点の まわりに 180°回して ぴったり 重なる 図形が 点対称な 図形。'],
+ 5:['180°回すと 重なる 辺や 点を さがそう。','対応する 辺の 長さは 等しく、対応する 点は 対称の 中心から 同じ きょりだよ。','点対称な 図形では、対応する 辺の 長さが 等しく、対応する 点は 中心から 等しい きょりに ある。'],
+ 6:['おって 重なるか、180°回して 重なるかを 考えよう。','正多角形の 対称の 軸は、辺の 数と 同じ 本数 あるよ。','正多角形は 線対称。辺の 数が 偶数なら 点対称でも ある。']},
+'6-6':{1:['記録を ぜんぶ たそう。','合計を 人数で わろう。','平均値＝合計÷人数。'],
+ 2:['きかれた 記録の 上の ●を 見よう。','●の 数を 数えよう。','ドットプロットは、1つの ●が 1人の 記録を あらわす。'],
+ 3:['記録を 小さい じゅんに ならべよう。','ちょうど まん中に ある 値を さがそう。','中央値は、小さい じゅんに ならべた ときの まん中の 値。'],
+ 4:['●が いちばん 多く つみあがって いる ところを さがそう。','その 記録が 最頻値だよ。','最頻値は、いちばん 多く 出て くる 値。'],
+ 5:['階級の 区切りを たしかめよう。','「以上」は その 数を ふくみ、「未満」は ふくまないよ。','□以上△未満は、□を ふくみ △を ふくまない。'],
+ 6:['柱の 高さが 人数を あらわすよ。','すべての 柱の 人数を たそう。','ヒストグラムの 柱の 高さを ぜんぶ たすと、ぜんたいの 人数に なる。']},
+'6-7':{1:['先頭に だれが 来るかで 分けて 考えよう。','記号に して、図や 表に じゅんばんに 書き出そう。','落ちや 重なりが ない ように、きまりに したがって 書き出す。'],
+ 2:['十の位に 何が 来るかで 分けて 考えよう。','0は 十の位に 置けないよ。','2けたの 数を つくる ときは、十の位に 0を 置かない。'],
+ 3:['1回ごとに 表と うらの 2通りが あるよ。','樹形図に かいて 数えよう。','1回ごとに 2通り ずつ 分かれるので、樹形図で 数える。'],
+ 4:['「AとB」と「BとA」は 同じ 組み合わせだよ。','表に かいて、同じ 組み合わせを 消して 数えよう。','組み合わせでは、じゅんばんが ちがっても 同じ もの として 数える。'],
+ 5:['えらぶ ものと、えらばない ものを 考えよう。','記号に して、同じ 組み合わせが 出ない ように 書き出そう。','組み合わせは、じゅんばんを 考えずに えらび方を 数える。'],
+ 6:['それぞれ 何通りの えらび方が あるかを 見よう。','1つめの えらび方 ごとに、2つめの えらび方が 何通り あるかを 考えよう。','組み合わせは、図や 表に まとめて 落ちが ない ように 数える。']},
+'6-倍':{1:['もとに する 長さを 分数倍するよ。','もとに する 長さ×分数 で 計算しよう。','何倍かに あたる 大きさ＝もとに する 大きさ×何倍。'],
+ 2:['どちらの リボンを もとに するかを 見よう。','くらべる 長さ÷もとに する 長さ を 分数で あらわそう。','何倍か＝くらべる 大きさ÷もとに する 大きさ。'],
+ 3:['わからないのは もとに する 長さだよ。','□×分数＝わかって いる 長さ に して、□を もとめよう。','もとに する 大きさ＝くらべる 大きさ÷何倍。']},
+'6-9':{2:['半径を たしかめよう。直径なら 半分に しよう。','半径×半径×3.14 で 計算しよう。','円の 面積＝半径×半径×3.14。'],
+ 3:['半円は 円の 半分だよ。','半径×半径×3.14 を 2で わろう。','半円の 面積＝半径×半径×3.14÷2。'],
+ 4:['円の 4分の1の 形だよ。','半径×半径×3.14 を 4で わろう。','円の 4分の1の 面積＝半径×半径×3.14÷4。'],
+ 5:['大きい 円から 小さい 円を のぞいた 形だよ。','大きい 円の 面積から 小さい 円の 面積を ひこう。','ドーナツ形の 面積＝大きい 円の 面積－小さい 円の 面積。'],
+ 6:['色を ぬった 部分が、どの 形の 組み合わせかを 見よう。','正方形や 円の 4分の1の 面積を もとめて、たしたり ひいたり しよう。','色を ぬった 部分は、知って いる 形に 分けたり、ぜんたいから ひいたり して もとめる。']},
+'6-10':{1:['底面の 形と 高さを 見よう。','まず 底面積を もとめ、高さを かけよう。','角柱の 体積＝底面積×高さ。'],
+ 2:['底面は 円だよ。','底面積（半径×半径×3.14）に 高さを かけよう。','円柱の 体積＝底面積×高さ。'],
+ 3:['L字形が 底面だよ。','底面積を もとめてから、高さを かけよう。','どんな 角柱も、体積＝底面積×高さ。'],
+ 4:['直方体と みて、たて・よこ・高さを 見よう。','たて×よこ×高さ で 計算しよう。','およその 体積は、知って いる 形と みて もとめる。'],
+ 5:['体積と 底面積が わかって いるよ。','底面積×□＝体積 に して、□を もとめよう。','高さ＝体積÷底面積。'],
+ 6:['どの 形と みるかを たしかめよう。','その 形の 面積の 公式に 数を あてはめよう。','およその 面積は、知って いる 形と みて もとめる。']},
+'6-12':{1:['何倍の 拡大図かを たしかめよう。','もとの 辺の 長さ×何倍 で 計算しよう。','拡大図では、対応する 辺の 長さが すべて 同じ 倍に なる。'],
+ 2:['何分の一の 縮図かを たしかめよう。','もとの 辺の 長さ×分数 で 計算しよう。','縮図では、対応する 辺の 長さが すべて 同じ 分数倍に なる。'],
+ 3:['拡大図でも、角の 大きさは 変わらないよ。','三角形の 3つの 角の 和 180°から のこりの 角を もとめよう。','拡大図・縮図では、対応する 角の 大きさは 等しい。'],
+ 4:['対応する 辺の 長さを くらべよう。','あとの 長さ÷もとの 長さ で 何倍かを もとめよう。','何倍の 拡大図か＝対応する 辺の 長さ÷もとの 辺の 長さ。'],
+ 5:['たても よこも 同じ 倍に なって いるかを 見よう。','同じ 長さを たした ときは、倍が そろわないよ。','すべての 辺が 同じ 倍に なり、角が 等しい とき、拡大図・縮図に なる。'],
+ 6:['たても よこも 同じ 倍に なって いるかを 見よう。','同じ 長さを たした ときは、倍が そろわないよ。','すべての 辺が 同じ 倍に なり、角が 等しい とき、拡大図・縮図に なる。'],
+ 7:['縮図の 何倍が 実際の 長さかを 考えよう。','縮図の 長さ×縮尺の 分母 で、cmから mに なおそう。','実際の 長さ＝縮図の 長さ×縮尺の 逆数。100cm＝1m。']},
+'6-13':{1:['xが 何倍に なって いるかを 見よう。','yも 同じ 倍に しよう。','比例では、xが □倍に なると yも □倍に なる。'],
+ 2:['表の yを xで わって みよう。','いつも 同じ 数に なる ときは、y＝きまった 数×x。','比例の 式は y＝きまった 数×x。'],
+ 3:['よこの じくで、x＝3を さがそう。','そこから まっすぐ 上に たどり、yの 目もりを 読もう。','比例の グラフは、0の 点を 通る 直線に なる。'],
+ 4:['まい数が 何倍に なったかを 考えよう。','1まいあたりの 重さを もとめて、まい数を かけても よいよ。','比例を つかうと、全部を はからなくても 重さが わかる。'],
+ 5:['xが 2倍に なると、yは どう なるかを 見よう。','x×yが いつも 同じ 数に なるよ。','反比例では、xが □倍に なると yは □分の1に なる。x×yは いつも 同じ。'],
+ 6:['たて×よこ＝面積 だよ。','よこ＝面積÷たて の 形に しよう。','反比例の 式は y＝きまった 数÷x。'],
+ 7:['xが 2倍に なると、yが 2倍か、半分かを しらべよう。','y÷xが 同じなら 比例、x×yが 同じなら 反比例。どちらでも ない ことも あるよ。','比例は y÷xが 一定、反比例は x×yが 一定。']},
+'6-14':{1:['知りたい ことは 何かを たしかめよう。','その ことを 正しく 調べられる 方法を えらぼう。','目的に あった 調べ方を えらぶと、正しい しりょうが あつまる。'],
+ 2:['きかれた 長さより 小さい 階級の 柱を さがそう。','その 柱の 人数を たそう。','ヒストグラムは、階級ごとの 人数を 柱の 高さで あらわす。'],
+ 3:['とびはなれた 値が あると、平均値は 大きく 動くよ。','小さい じゅんに ならべた まん中の 値は、あまり 動かないよ。','とびはなれた 値が ある ときは、中央値が 代表値に 向いて いる。'],
+ 4:['平均値・中央値・最頻値の ちがいを 思い出そう。','いちばん 多い 値なら 最頻値、まん中なら 中央値。','目的に あわせて 代表値を えらぶ。']}
+};
+/* 前から ある コース別の ヒントで、問題に あわない ものを さしかえ（null＝その ヒントは 出さない） */
+const G19HF={'2-2':{3:['1時間は 60分、1日は 24時間 だよ。','午前と 午後は それぞれ 12時間。昼の 12時（正午）で 分けて 考えよう。','1時間＝60分、1日＝24時間。午前と 午後は 12時間ずつ。']},
+ '3-7':{5:['ボールの 直けいが いくつ ならんで いるかを 見よう。',null,'球の 直けいは 半けいの 2つ分。ならんだ ボールの 直けいを たすと はこの 長さに なる。']},
+ '4-9':{5:['辺の 長さを きかれて いるのか、角の 大きさを きかれて いるのかを たしかめよう。','平行四辺形や ひし形は、向かい合う 辺の 長さが 等しい。となり合う 角を たすと 180°。','平行四辺形は 向かい合う 辺・角が 等しく、となり合う 角の 和は 180°。ひし形は 4つの 辺が みんな 等しい。'],6:['2本の 対角線の 長さが 等しいか、すい直に 交わるかを それぞれ 考えよう。','長方形・正方形・ひし形・平行四辺形の 対角線を 頭の 中で かいて みよう。','長方形は 対角線が 等しい。ひし形は すい直に 交わる。正方形は 等しく、すい直に 交わる。平行四辺形は それぞれの まん中で 交わる。']},
+ '5-9':{4:['1つの 頂点から 対角線を ひいて、三角形に 分けよう。',null,'□角形は、1つの 頂点から ひいた 対角線で（□－2）この 三角形に 分けられる。']},
+ '5-17':{3:['わり引きは もとの 量×（1－割合）、わり増しは もとの 量×（1＋割合）。',null,'□%増量なら もとの 量の（1＋□÷100）倍、□%引きなら（1－□÷100）倍。']}};
+for(const [K,C] of Object.entries(G19HX)){const E=G19H[K];if(!E)continue;if(!E[3])E[3]={};for(const [k,v] of Object.entries(C))if(!E[3][k])E[3][k]=v;}   // コースごとの ヒント（v0.44.2）
+for(const [K,C] of Object.entries(G19HF)){const E=G19H[K];if(!E)continue;if(!E[3])E[3]={};Object.assign(E[3],C);}   // たんげんの ヒントが あわない コースに 入れる
 const g19H=(G,u,k)=>{const E=G19H[G+'-'+u];if(!E)return null;const o=(E[3]&&E[3][k])||E;return [o[0],o[1],o[2]];};
 /* 評価問題の 単元（g19_）：プリントの ひな形（WORDQ・FIGQ）で 数を かえた 問題を 足す（v0.39.0）。
    同じ 問題ばかり 出ないように。たねを きめて 作るので、何回 よんでも 同じ ならび（ノート・問題番号が かわらない） */
 const G19MORE={},G19MORE_N=24;
 function seededRun(seed,fn){const orig=Math.random;let x=(seed>>>0)||1;Math.random=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};try{return fn();}finally{Math.random=orig;}}
-function g19More(sk,G,qs){if(G19MORE[sk])return G19MORE[sk];const out=[],kinds=[...new Set(qs.map(p=>p.kind))],have=new Set(qs.map(p=>p.key));
+function g19More(sk,G,qs){if(G19MORE[sk])return G19MORE[sk];const out=[],kinds=[...new Set(qs.map(p=>p.kind))],have=new Set(qs.map(p=>p.key)),figR={};kinds.forEach(k=>{const a=qs.filter(p=>p.kind===k);figR[k]=a.filter(p=>p.fig).length/Math.max(1,a.length);});const sk0=h=>String(h).split('<span class="box"')[0].replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]+>/g,'').replace(/[\d.]+/g,'#').replace(/\s/g,''),figS=new Set(qs.filter(p=>p.fig).map(p=>sk0(p.html)));   // 図の ある コースでは、図の ない 自動の 問題を 出さない（v0.44.2）
   const hs=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
   for(const kind of kinds){const wk=`${sk}:${kind}`,fm=typeof FIG_MAP!=='undefined'&&FIG_MAP[sk],ft=fm&&(!fm.only||fm.only==='kd.'+kind)?((fm.t&&fm.t['kd.'+kind])||fm.d):null;
     if(!(typeof WORDQ!=='undefined'&&WORDQ.W[wk])&&!ft)continue;const seen=new Set();
     seededRun(hs(wk),()=>{for(let t=0;seen.size<G19MORE_N&&t<G19MORE_N*6;t++){let p=null;
       try{if(WORDQ.W[wk]){const o=WORDQ.make(wk);if(o)p=g19FromW(o,kind);}else{const q=FIGQ.make(fm.gen,fm.g,ft);if(q)p=g19FromF(q,kind);}}catch(e){p=null;}
-      if(!p||seen.has(p.key)||have.has(p.key))continue;seen.add(p.key);out.push(p);}});}
+      if(!p||seen.has(p.key)||have.has(p.key)||(!p.fig&&(figR[kind]>=.5||figS.has(sk0(p.html)))))continue;seen.add(p.key);out.push(p);}});}
   return (G19MORE[sk]=out);}
 /* 2つの らんに 書く 時こく（○時 ○分）は、アプリでは 4つから えらぶ（まちがいやすい 答えを まぜる） */
 function g19FromFill(q,kind){const B=q.blanks||[];if(B.length!==2||!B.every(b=>/^\d+$/.test(b.answer)))return null;const fill=(x,y)=>String(q.text).replace('[[0]]',x).replace('[[1]]',y);
@@ -4997,19 +5255,21 @@ const g19Fig=m=>!m?undefined:m.html?m.html:m.img?`<img src="${m.img}" alt="${m.a
 function g19FromW(o,kind){const h=String(o.prompt).replace(/□/g,'<span class="sq">□</span>'),p={kind,key:'w.'+o.key,lv:0,g19:true,gen:true,read:o.prompt,fig:g19Fig(o.media)};
   if(o.kind==='choice'){const opts=o.options.map(String);if(opts.some(t=>/</.test(t)))return null;p.html=h;p.choices=opts.map(t=>({v:t,label:t}));p.ans=opts[+o.answer];p.wexp=o.explain.includes(o.ansText||'\u0000')?o.explain:`${o.explain}こたえは「${o.ansText||p.ans}」。`;return p;}
   const A=g19Ans(o.answer);if(!A)return null;Object.assign(p,A);p.html=h+` <span class="box"></span>${o.unit?' '+o.unit:''}`;p.wexp=o.explain;return p;}
-function g19FromF(q,kind){if(q.kind==='fill')return g19FromFill(q,kind);if(q.kind==='choice')return null;const A=g19Ans(q.answer);if(!A)return null;
+function g19FromF(q,kind){if(q.kind==='fill')return g19FromFill(q,kind);if(q.kind==='choice'){const p=g19FromW(q,kind);if(p)p.key='f.'+q.key;return p;}const A=g19Ans(q.answer);if(!A)return null;
   return Object.assign({kind,key:'f.'+q.key,lv:0,g19:true,gen:true,read:q.prompt,html:String(q.prompt)+` <span class="box"></span>${q.unit?' '+q.unit:''}`,fig:g19Fig(q.media),wexp:q.explain},A);}
+/* 校閲（先生の 採否）で コースから はずした 問題。番号は 欠番に して、データには のこす。アプリの コースには 出さず、苦手の 復習プリント（類題）に だけ 使う */
+const G19_MIN3=new Set(['g19_4_2']),G19_RETIRED=new Set(["4-2-6-02", "4-2-6-03", "4-2-6-04", "4-2-6-06", "4-2-6-08", "4-2-6-09", "4-2-6-10", "4-2-1-01", "4-2-1-02", "4-2-1-04", "4-2-1-06", "4-2-1-07", "4-2-1-08", "4-2-1-11", "4-2-1-12", "4-2-2-02", "4-2-2-04", "4-2-2-05", "4-2-2-06", "4-2-2-07", "4-2-2-09", "4-2-2-10", "4-2-2-11", "4-2-3-02", "4-2-3-03", "4-2-3-05", "4-2-3-06", "4-2-3-07", "4-2-3-09", "4-2-3-10", "4-2-3-11", "4-2-4-01", "4-2-4-02", "4-2-4-04", "4-2-4-05", "4-2-4-06", "4-2-4-07", "4-2-4-08", "4-2-4-10", "4-2-5-01", "4-2-5-05", "4-2-5-06", "4-2-5-08"]),G19_NOPRINT=new Set(['4-2-6-04']);
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
     for(const U of units){const wid=`math.g${G}.${U.area==='katachi'?'B':U.area==='kurabe'?'C':'D'}.u${U.u}`,sk='g19_'+G+'_'+U.u;
-      const qs=[];U.c.forEach(C=>C.q.forEach(([id,mode,text,fig,ch,ans])=>{if(!G19FIG.ok(fig))return;const fh=fig?G19FIG.render(fig):null;if(fig&&!fh)return;
+      const qs=[],ret=[];U.c.forEach(C=>C.q.forEach(([id,mode,text,fig,ch,ans])=>{if(!G19FIG.ok(fig))return;const fh=fig?G19FIG.render(fig):null;if(fig&&!fh)return;
         const p={kind:'c'+C.k,key:id,html:text.replace(/□/g,'<span class="sq">□</span>'),read:text,lv:+id.split('-')[3]||0,fig:fh||undefined,g19:true};
         if(mode==='A'){const fr=/^\d+\/\d+$/.test(ans);p.ans=fr?ans:+ans;if(fr)p.fin=true;if(/\./.test(ans))p.dec=true;p.html+=` <span class="box"></span>`;}
         else if(mode==='C'){const m={'＞':'>','＜':'<','＝':'='};p.ans=m[ans]||ans;p.choices=[{v:'>',label:'＞'},{v:'=',label:'＝'},{v:'<',label:'＜'}];}
         else{p.ans=ans;p.choices=(ch||[]).map(c=>({v:String(c),label:String(c)}));if(!p.choices.some(c=>c.v===ans))return;}
-        qs.push(p);}));
-      SKILLS[sk]={id:wid,name:U.name,digits:true,all:()=>[...qs,...g19More(sk,G,qs)].map(p=>Object.assign({},p)),hint:(p,st)=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?(st<2?H[0]:H[1]):kidText(st<2?'図や 問題文を もう一度 よく 見よう。':'わかっている ことと、きかれている ことを 分けて 考えよう。',G);},reveal:p=>{if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
-      const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=5).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
+        if(G19_RETIRED.has(id)){if(!G19_NOPRINT.has(id))ret.push(p);}else qs.push(p);}));
+      SKILLS[sk]={id:wid,name:U.name,digits:true,retired:ret,all:()=>[...qs,...g19More(sk,G,qs)].map(p=>{const o=Object.assign({},p);if(G>=4&&typeof o.ans==='number'&&!o.fin&&!(o.choices&&o.choices.length))o.dec=true;/* 4年から「.」キーを いつも 出す（答えが 小数だと 分からない ように） */if(G>=3){const f=t=>typeof t==='string'?t.replace(/なん(?=\s?(?:[a-zA-Z%℃]|人|こ|本|まい|倍|ばい|円|分|回|時間|時|秒|点|角形|通り|試合|ページ|さつ|番|日|度))/g,'何'):t;o.html=f(o.html);o.read=f(o.read);}return o;})/* 3年から「何cm」「何人」（教科書と 同じ。v0.44.2） */,hintN:p=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?[H[0],H[1]].filter(Boolean).length:0;},hint:(p,st)=>{const H=g19H(G,U.u,String(p.kind).slice(1));return H?(H[st-1]||H[0]||''):'';},reveal:p=>{if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
+      const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=(G19_MIN3.has(sk)?3:5)).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
       if(st.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,g19u:U.u});}}
   const KN={2:{add:4,sub:5,num1000:8,kufu:8.5,add3d:9,kuku1:12,kuku2:13,kuku3:14,num10000:17},3:{kake:1,div:3,add4:4,rem:8,mul1:10,big:11,dec:12,mul2:14,frac:15},4:{big:1,div0:3,div:6,rem:8,round:10,rule:11,dec:12,decmd:16,frac:17},5:{seisu:1,multiple:5,decmul:7,decdiv:8,frac:11,fdec:12},6:{moji:2,fint:3,fracmul:4,fracdiv:5,mixcalc:8,hi:11}};
   /* 東京書籍の 単元の じゅんばん（教科書の 目次どおり。学図だけの 単元は さいごに） */
@@ -5443,15 +5703,41 @@ const FIGQ=(()=>{
     for(let k=0;k<=T;k++){const y=y0-k*dy;b+=`<line x1="50" y1="${y}" x2="${W-10}" y2="${y}" stroke="${k%5===0?'#888':'#ddd'}"/>`;if(k%5===0)b+=tx(44,y+4,k*s,'text-anchor="end"');}
     HRS.forEach((h,i)=>{b+=`<line x1="${X(i)}" y1="${top}" x2="${X(i)}" y2="${y0}" stroke="#eee"/>`+tx(X(i),y0+17,HL(h),'text-anchor="middle" font-size="12"');});
     b+=`<polyline points="${vals.map((v,i)=>`${X(i)},${y0-v/s*dy}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="2"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${y0-v/s*dy}" r="3.2" fill="${INK}"/>`).join('');
-    return svg(W,y0+40,tx(8,16,'（度）')+tx(W-10,y0+34,'（時）','text-anchor="end" font-size="12"')+`<line x1="50" y1="${top-6}" x2="50" y2="${y0}" stroke="${INK}" stroke-width="1.5"/><line x1="50" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+b);}
+    return svg(W+34,y0+30,tx(8,16,'（℃）')+tx(W+30,y0+17,'（時）','text-anchor="end" font-size="12"')+`<line x1="50" y1="${top-6}" x2="50" y2="${y0}" stroke="${INK}" stroke-width="1.5"/><line x1="50" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+b);}
+  /* 2本の 折れ線（2本めは 点線と ■。名前は 線の 右はし）v0.45.0 */
+  function lineSvg2(a,b,s,T,na,nb){const W=360,y0=176,top=36,dy=(y0-top)/T,X=i=>62+i*44,Y=v=>y0-v/s*dy;let g='';
+    for(let k=0;k<=T;k++){const y=y0-k*dy;g+=`<line x1="50" y1="${y}" x2="${W-10}" y2="${y}" stroke="${k%5===0?'#888':'#ddd'}"/>`;if(k%5===0)g+=tx(44,y+4,k*s,'text-anchor="end"');}
+    HRS.forEach((h,i)=>{g+=`<line x1="${X(i)}" y1="${top}" x2="${X(i)}" y2="${y0}" stroke="#eee"/>`+tx(X(i),y0+17,HL(h),'text-anchor="middle" font-size="12"');});
+    g+=`<polyline points="${a.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="2"/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="${INK}"/>`).join('');
+    g+=`<polyline points="${b.map((v,i)=>`${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`+b.map((v,i)=>`<rect x="${X(i)-3.5}" y="${Y(v)-3.5}" width="7" height="7" fill="${INK}"/>`).join('');
+    const L=a.length-1,ya=Y(a[L]),yb=Y(b[L]),up=ya<=yb;g+=tx(X(L)+8,ya+(up?-4:12),na,'font-size="12" font-weight="bold"')+tx(X(L)+8,yb+(up?12:-4),nb,'font-size="12" font-weight="bold"');
+    return svg(W+40,y0+30,tx(8,16,'（℃）')+tx(W+36,y0+17,'（時）','text-anchor="end" font-size="12"')+`<line x1="50" y1="${top-6}" x2="50" y2="${y0}" stroke="${INK}" stroke-width="1.5"/><line x1="50" y1="${y0}" x2="${W-10}" y2="${y0}" stroke="${INK}" stroke-width="1.5"/>`+g);}
+  const SC=(arr,ans)=>{const o=[...new Set([ans,...arr.filter(x=>x!==ans)])].slice(0,4);for(let i=o.length-1;i>0;i--){const j=RN(0,i);[o[i],o[j]]=[o[j],o[i]];}return {options:o,answer:o.indexOf(ans)};};
+  const IV=i=>`${HL(HRS[i])}から${HL(HRS[i+1])}`;
+  const PICK=[['1日の 気温を 1時間ごとに はかった 記録',0],['毎年 4月に はかった 自分の 身長',0],['へやの 温度を 10分ごとに はかった 記録',0],['1月から 12月までの、月ごとの 図書室の 利用者数',0],['1週間の 毎日の 最高気温',0],['ヘチマの くきの 長さを 毎週 はかった 記録',0],['プールの 水の 温度を 1時間ごとに はかった 記録',0],['5年間の、毎年の 自分の 体重',0],
+    ['組ごとの 好きな 給食の 人数',1],['5つの 町の 人口',1],['すきな スポーツ しらべの 人数',1],['学校で 育てて いる 花の 種類ごとの 本数',1],['4月に 図書室で かりた 本の、しゅるいごとの さっ数',1],['クラスごとの 落とし物の 数',1],['家の 人に 聞いた、すきな 果物と 人数',1],['町ごとの 公園の 数',1]];
   function line(g,type){const s=PK([1,2]),T=s===1?25:15,vals=[];let v=s*RN(Math.ceil(10/s),Math.floor(16/s));
     for(let i=0;i<7;i++){vals.push(v);const d=i<4?s*RN(0,3):-s*RN(0,2);v=Math.max(s*2,Math.min(s*T,v+d));}
-    const media={html:lineSvg(vals,s,T)},why=`0から ${5*s}度までが 5目もりなので、1目もりは ${s}度。`;
-    if(type==='scale')return {key:`ln.${s}.${vals.join('_')}.s`,prompt:'気温の 折れ線グラフです。たての じくの 1目もりは 何度ですか。',media,answer:s,unit:'度',explain:why};
-    if(type==='rise'){let i,j,t=0;do{i=RN(0,3);j=RN(i+1,Math.min(6,i+3));t++;}while(vals[j]<=vals[i]&&t<40);if(vals[j]<=vals[i]){i=0;j=vals.indexOf(Math.max(...vals));if(j===0)return line(g,'read');}
-      return {key:`ln.${s}.${vals.join('_')}.u${i}${j}`,prompt:`気温の 折れ線グラフです。${HL(HRS[i])}から ${HL(HRS[j])}までに 気温は 何度 上がりましたか。`,media,answer:vals[j]-vals[i],unit:'度',
-        explain:`${why}${HL(HRS[i])}は ${vals[i]}度、${HL(HRS[j])}は ${vals[j]}度。${vals[j]}－${vals[i]}＝${vals[j]-vals[i]}で、${vals[j]-vals[i]}度 上がった。`};}
-    const i=RN(0,6);return {key:`ln.${s}.${vals.join('_')}.r${i}`,prompt:`気温の 折れ線グラフです。${HL(HRS[i])}の 気温は 何度ですか。`,media,answer:vals[i],unit:'度',explain:`${why}${HL(HRS[i])}の 点は ${vals[i]/s}目もりの ところなので ${vals[i]}度。`};}
+    const media={html:lineSvg(vals,s,T)},why=`0から ${5*s}℃までが 5目もりなので、1目もりは ${s}℃。`;
+    if(type==='scale')return {key:`ln.${s}.${vals.join('_')}.s`,prompt:'たての じくの 1目もりは 何℃ですか。',media,answer:s,unit:'℃',explain:why};
+    if(type==='rise'){const up=(i,j)=>{for(let k=i;k<j;k++)if(vals[k+1]<vals[k])return false;return vals[j]>vals[i];};let i,j,t=0;do{i=RN(0,3);j=RN(i+1,Math.min(6,i+3));t++;}while(!up(i,j)&&t<60);if(!up(i,j))return line(g,'read');   /* きく 区間は 上がりつづける ところ だけ */
+      return {key:`ln.${s}.${vals.join('_')}.u${i}${j}`,prompt:`${HL(HRS[i])}から ${HL(HRS[j])}までに 気温は 何℃ 上がりましたか。`,media,answer:vals[j]-vals[i],unit:'℃',
+        explain:`${why}${HL(HRS[i])}は ${vals[i]}℃、${HL(HRS[j])}は ${vals[j]}℃。${vals[j]}－${vals[i]}＝${vals[j]-vals[i]}で、${vals[j]-vals[i]}℃ 上がった。`};}
+    if(type==='updown'&&RN(0,1)){const dn=(i,j)=>{for(let k=i;k<j;k++)if(vals[k+1]>vals[k])return false;return vals[j]<vals[i];};const c=[];for(let i=0;i<6;i++)for(let j=i+1;j<=Math.min(6,i+3);j++)if(dn(i,j))c.push([i,j]);if(c.length){const [i,j]=c[RN(0,c.length-1)];
+      return {key:`ln.${s}.${vals.join('_')}.d${i}${j}`,prompt:`${HL(HRS[i])}から ${HL(HRS[j])}までに 気温は 何℃ 下がりましたか。`,media,answer:vals[i]-vals[j],unit:'℃',explain:`${why}${HL(HRS[i])}は ${vals[i]}℃、${HL(HRS[j])}は ${vals[j]}℃。${vals[i]}－${vals[j]}＝${vals[i]-vals[j]}で、${vals[i]-vals[j]}℃ 下がった。`};}}
+    if(type==='updown')return line(g,'rise');
+    if(type==='maxchg'){const d=vals.slice(1).map((v,i)=>v-vals[i]),up=RN(0,1)===1,sg=up?1:-1,m=Math.max(...d.map(x=>sg*x));if(m<=0||d.filter(x=>sg*x===m).length!==1)return line(g,'maxchg');const k=d.findIndex(x=>sg*x===m);
+      const others=[0,1,2,3,4,5].filter(i=>i!==k).sort(()=>Math.random()-.5).slice(0,3).map(IV),c=SC(others,IV(k));
+      return {kind:'choice',key:`ln.${s}.${vals.join('_')}.m${up?'u':'d'}${k}`,prompt:`1時間で 気温の ${up?'上がり方':'下がり方'}が いちばん 大きいのは どこですか。`,media,options:c.options,answer:c.answer,ansText:IV(k),explain:`線の かたむきが いちばん 急な ところ。${IV(k)}で ${Math.abs(d[k])}℃ ${up?'上がって':'下がって'} いる。`};}
+    if(type==='two'){const b=[];let w=vals[0]-s*RN(1,4);for(let i=0;i<7;i++){b.push(Math.max(s,w));w=w+(i<3?s*RN(0,2):-s*RN(0,1));}if(b.some((x,i)=>x>vals[i]))return line(g,'two');const df=vals.map((v,i)=>v-b[i]),m=Math.max(...df);
+      const med={html:lineSvg2(vals,b,s,T,'A町','B町')};
+      if(RN(0,1)&&df.filter(x=>x===m).length===1){const k=df.indexOf(m),o=SC([0,1,2,3,4,5,6].filter(i=>i!==k).sort(()=>Math.random()-.5).slice(0,3).map(i=>HL(HRS[i])),HL(HRS[k]));
+        return {kind:'choice',key:`ln2.${s}.${vals.join('_')}.${b.join('_')}.m`,prompt:'2つの 町の 気温の ちがいが いちばん 大きいのは 何時ですか。',media:med,options:o.options,answer:o.answer,ansText:HL(HRS[k]),explain:`2本の 線の 間が いちばん 開いて いる ところ。${HL(HRS[k])}は ${vals[k]}－${b[k]}＝${m}℃の ちがい。`};}
+      const i=[0,1,2,3,4,5,6].filter(i=>df[i]>0)[RN(0,df.filter(x=>x>0).length-1)];if(i==null)return line(g,'two');
+      return {key:`ln2.${s}.${vals.join('_')}.${b.join('_')}.d${i}`,prompt:`${HL(HRS[i])}の 気温は、A町は B町より 何℃ 高いですか。`,media:med,answer:df[i],unit:'℃',explain:`${HL(HRS[i])}の A町は ${vals[i]}℃、B町は ${b[i]}℃。${vals[i]}－${b[i]}＝${df[i]}。`};}
+    if(type==='pick'){const [sc,t]=PICK[RN(0,PICK.length-1)],o=['折れ線グラフ','ぼうグラフ'];
+      return {kind:'choice',key:`pk.${PICK.findIndex(x=>x[0]===sc)}`,prompt:`「${sc}」を あらわすのに よい グラフは どれですか。`,media:null,options:o,answer:t,ansText:o[t],explain:t===0?'時間が たつと 数が どう 変わるかを 見る ときは、折れ線グラフ。':'ものの 種類ごとの 数の 大きさを くらべる ときは、ぼうグラフ。'};}
+    const i=RN(0,6);return {key:`ln.${s}.${vals.join('_')}.r${i}`,prompt:`${HL(HRS[i])}の 気温は 何℃ですか。`,media,answer:vals[i],unit:'℃',explain:`${why}${HL(HRS[i])}の 点は ${vals[i]/s}目もりの ところなので ${vals[i]}℃。`};}
   /* ---- 数直線（1〜4年） ---- */
   const NLV={1:[[10,10]],2:[[100,10],[1000,10]],3:[[10000,10],[1,10]],4:[[0.1,10],[1,10]]};
   const decOf=x=>{const s=String(+x.toFixed(6));return s.includes('.')?s.split('.')[1].length:0;};
@@ -5506,14 +5792,14 @@ const FIGQ=(()=>{
 const FIG_MAP={
   count:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},count2:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},
   g19_2_1:{gen:'bar',g:2,t:{'kd.c4':'diff'},d:'read'},g19_3_5:{gen:'bar',g:3,t:{'kd.c3':'diff','kd.c5':'scale'},d:'read'},g19_3_18:{gen:'bar',g:3,t:{},d:'diff'},
-  g19_4_2:{gen:'line',g:4,t:{'kd.c2':'rise','kd.c3':'rise','kd.c4':'rise','kd.c6':'scale'},d:'read'},
+  g19_4_2:{gen:'line',g:4,t:{'kd.c2':'updown','kd.c3':'maxchg','kd.c4':'two','kd.c5':'pick','kd.c6':'scale'},d:'read'},
   clock:{gen:'clock',g:1,d:'read'},clock2:{gen:'clock',g:1,d:'read'},
   g19_2_2:{gen:'clock',g:2,t:{'kd.c2':'elapsed','kd.c3':'elapsed'},d:'read'},g19_2_16:{gen:'clock',g:2,t:{'kd.c1':'after','kd.c2':'before'},d:'elapsed'},
   g19_3_2:{gen:'clock',g:3,t:{'kd.c1':'after','kd.c3':'before'},d:'elapsed'},
   g19_4_14:{gen:'area',g:4,t:{'kd.c3':'sq'},d:'rect'},g19_5_14:{gen:'area',g:5,t:{'kd.c1':'para','kd.c4':'trap'},d:'tri'},g19_6_9:{gen:'area',g:6,t:{'kd.c3':'half'},d:'circle'},
   num100:{gen:'nl',g:1,only:'kd.nl',d:'10'},g2n:{gen:'nl',g:2,only:'kd.nl',d:'100'},g2m:{gen:'nl',g:2,only:'kd.nl',d:'1000'},g3b:{gen:'nl',g:3,only:'kd.nl',d:'10000'},g3dc:{gen:'nl',g:3,only:'kd.nl',d:'1'},g4sd:{gen:'nl',g:4,only:'kd.nl',d:'0.1'}};
 /* 図の 類題 → quiz-kit の 形（ことばは その 学年の 漢字に） */
-function figToQK(q,skill){const T=t=>qkT(t,GRADE),o={id:`${skill}/${q.key}`,no:`${skillNo(skill)}（${noTag(q.key)}）`,kind:q.kind||'number',prompt:T(q.prompt),media:q.media,explain:T(q.explain)};
+function figToQK(q,skill){const T=t=>qkT(t,GRADE),o={id:`${skill}/${q.key}`,no:`${skillNo(skill)}（${noTag(q.key)}）`,kind:q.kind||'number',prompt:T(q.prompt),media:q.media,explain:T(q.explain)};if(q.kind==='choice'){o.options=q.options.map(T);o.answer=[+q.answer];if(!o.media)delete o.media;return o;}
   if(o.kind==='fill'){o.text=T(q.text);o.blanks=q.blanks;}else{o.answer=[String(q.answer)];if(q.unit)o.unit=q.unit==='人'?'人':T(q.unit);}
   if(q.paperSpace)o.paperSpace=q.paperSpace;return o;}
 /* ===== 文章題・図形の 類題（14-12 の 3段階め。v0.32.0） =====
@@ -5841,11 +6127,16 @@ const paperMedia=m=>m&&m.img?{html:`<img src="${m.img}" alt="${m.alt||''}" style
 /* quiz-kit の 1つ選ぶ 問題（写真・図つき）を そのまま 紙に（v0.35.0） */
 function qkPaper(p){const k=p&&p.qk;if(!k||k.kind!=='choice'||!Array.isArray(k.options))return null;
   return {id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:k.prompt,media:paperMedia(k.media)||undefined,kind:'choice',options:k.options.slice(),answer:[Number(k.answer)],explain:p.exp?qkT(String(p.exp),GRADE):''};}
+/* 図で 問う コースか（その コースの 問題の 半分 いじょうに 図）。プリントも 図の ある 問題から 作る（v0.45.0） */
+function figCourse(skill,tg){if(!/^g19_/.test(skill)||!/^kd\.c/.test(tg))return false;const kind=tg.slice(3),a=(SKILLS[skill].all()||[]).filter(p=>p.kind===kind&&!/^w\./.test(p.key));return a.length>0&&a.filter(p=>p.fig).length/a.length>=.5;}
+const skelT=h=>String(h).split('<span class="box"')[0].replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]+>/g,'').replace(/\{([^|}]*)\|[^}]*\}/g,'$1').replace(/[\d.]+/g,'#').replace(/\s/g,'').replace(/なん|何/g,'N');
+function figSkel(skill,tg){if(!/^g19_/.test(skill)||!/^kd\.c/.test(tg))return new Set();const kind=tg.slice(3);return new Set((SKILLS[skill].all()||[]).filter(p=>p.kind===kind&&p.fig&&!/^w\./.test(p.key)).map(p=>skelT(p.html)));}
 function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
   if(!SKILLS[skill])return [];const used=new Set(),out=[];
+  {const R=(SKILLS[skill].retired||[]).filter(p=>/^kd\.c/.test(tg)&&p.kind===tg.slice(3)).sort(()=>Math.random()-.5).slice(0,Math.ceil(n/2));for(const p of R){const q=genericPaper({...p,skill});if(q){out.push(q);used.add(p.key);}}}   // コースから はずした 問題は 復習プリントに
   const fm=FIG_MAP[skill];if(fm&&(!fm.only||fm.only===tg)){const type=(fm.t&&fm.t[tg])||fm.d;
     for(let t=0;out.length<n&&t<n*6;t++){const q=FIGQ.make(fm.gen,fm.g,type);if(!q||used.has(q.key))continue;used.add(q.key);out.push(figToQK(q,skill));}return out;}
-  if(WORDQ.W[`${skill}:${tg.replace(/^kd\./,'')}`]){const k=`${skill}:${tg.replace(/^kd\./,'')}`;for(let t=0;out.length<n&&t<n*6;t++){const o=WORDQ.make(k);if(!o||used.has(o.key))continue;used.add(o.key);out.push(wordToQK(o,skill));}return out;}
+  if(WORDQ.W[`${skill}:${tg.replace(/^kd\./,'')}`]&&!figCourse(skill,tg)){const k=`${skill}:${tg.replace(/^kd\./,'')}`;const fs=figSkel(skill,tg);for(let t=0;out.length<n&&t<n*6;t++){const o=WORDQ.make(k);if(!o||used.has(o.key))continue;used.add(o.key);if(!o.media&&fs.has(skelT(o.prompt)))continue;out.push(wordToQK(o,skill));}if(out.length>=n||!fs.size)return out;}
   const gen=[];for(let t=0;out.length<n&&t<n*8;t++){const p=pickForTag(skill,tg,used);if(!p)break;used.add(p.key);const q=toPaper({...p,skill});if(q)out.push(q);else gen.push({...p,skill});}
   for(const p of gen){if(out.length>=n)break;const q=genericPaper(p)||qkPaper(p);if(q)out.push(q);} // ひな形の ない 問題は そのまま
   return out;}
@@ -5859,7 +6150,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.43.5');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.45.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
