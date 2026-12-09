@@ -137,6 +137,19 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 .ucard .nm{flex:1;min-width:0;font-size:clamp(15px,calc(2.4vw / var(--pz,1)),22px);line-height:1.3;word-break:keep-all}
 @media (max-width:900px){.ucard{flex-wrap:wrap}.ucard .nm{flex-basis:calc(100% - 80px)}.ucard .acts{width:100%}}
 .ucard .nm .ds{display:block;font-size:15px;color:var(--ink2);font-family:var(--en)}
+/* 教科書の 単元（v0.9.20）：📘 教科書の 名前を 大きく、島の 名前を 小さく。📍⭐ は 名前の 上の 小さな ふきだし */
+.ucard.hastb{flex-wrap:wrap;align-content:flex-start;row-gap:4px;padding-top:6px}
+.ucard .nm.tbsub{font-size:clamp(13px,calc(1.6vw / var(--pz,1)),17px);color:var(--ink2)}
+.ucard .tbh{flex:0 0 100%;display:block;min-width:0}
+.ucard .tbh .umark{display:table}
+.umark.ph{visibility:hidden}
+.ucard .tbn{display:block;font-size:clamp(15px,calc(2.1vw / var(--pz,1)),21px);font-weight:700;color:#2f5f8f;line-height:1.3;overflow-wrap:anywhere}
+.ucard .tbn b{display:inline-block;background:#e4eefa;border-radius:8px;padding:0 6px;margin-right:2px}
+.ucard.lock .tbn{color:#a39a88}
+.umark{display:inline-block;position:relative;margin:0 0 6px;padding:1px 9px;border-radius:12px;font-size:clamp(12px,calc(1.5vw / var(--pz,1)),15px);font-weight:700;line-height:1.5;white-space:nowrap;border:2px solid}
+.umark::after{content:'';position:absolute;left:14px;bottom:-7px;border:6px solid transparent;border-bottom:0;border-top-color:inherit}
+.umark.now{background:#fff0ee;border-color:#d9534a;color:#a2362f}
+.umark.rec{background:#fff7d6;border-color:#e0a400;color:#7a5800}
 .ucard .acts{display:flex;flex-direction:column;gap:8px}
 .ucard .acts .btn{min-height:46px;font-size:17px;padding:0 16px;box-shadow:0 4px 0 #d9a93a}
 .ucard .acts .btn.ac{box-shadow:0 4px 0 var(--acd)}
@@ -533,7 +546,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.19</div>
+  <div id="ver">えいごの しま v0.9.20</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -624,7 +637,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.54.0', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.67.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -652,7 +665,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.19',APP_ID='eigo-island';
+const APP_VERSION='0.9.20',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -873,7 +886,7 @@ async function saveNow(){const data=JSON.parse(JSON.stringify(S));try{if(Island.
 function award(id,name,area,ok){const r=S.stars[id]||(S.stars[id]={star:0});const t=dayKey();let got=0;
   if(ok){if(r.star<1){r.star=1;r.day=t;got=1;}else if(r.star<2&&r.day!==t){r.star=2;got=2;}}
   if(got)try{Island.progress({id,name,star:r.star,area});}catch(e){}
-  return got;}
+  if(got)calcMarks();return got;}
 /* v0.9.16：ばしょの 名前を 変えた（はまべ→ABCの はまべ、ともだちの むら→かいわの むら）。
    前に ホームの「まなびの きろく」へ 送った ☆★の 場所の 名前も、新しい 名前で 送り直す（1回だけ。☆★は へらない） */
 function migrateAreas(){if(S.areaV>=2)return;const list=[],g0=GRADE;
@@ -952,7 +965,7 @@ const MAPIMG=new Image();MAPIMG.src='assets/map.webp?v='+APP_VERSION;
 let HERO=null,heroLook={gender:'boy'};
 async function loadHero(look){heroLook=look||heroLook;
   if(!/^https?:$/.test(location.protocol))return;
-  try{const m=await import(new URL('../common/hero/hero.js?v=0.54.0',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
+  try{const m=await import(new URL('../common/hero/hero.js?v=0.67.0',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
 
 const P={node:'A',x:NODES.A[0],y:NODES.A[1],seg:null,path:[],dir:'down',goal:null,want:null};
 let started=false,busy=false,held=null,time=0,marker=null;
@@ -1009,6 +1022,12 @@ function pillLabel(c,s,x,y,size,lock){c.font=`700 ${size}px "Zen Maru Gothic","H
   c.fillStyle=lock?'rgba(120,140,145,.55)':'rgba(18,110,124,.55)';rr(c,x-w/2,y-hh/2+d,w,hh,hh/2);c.fill();
   c.fillStyle=lock?'rgba(236,236,230,.95)':'rgba(255,246,230,.97)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
   c.fillStyle=lock?'#8A9699':'#126E7C';c.textAlign='center';c.textBaseline='middle';c.fillText(s,x,y+1);}
+/** ちずの 印：名前の 上の 小さな ふきだし（下向きの しっぽ）。名前を かくさない */
+function markBubble(c,s,x,y,size,now){c.font=`700 ${size}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;const w=c.measureText(s).width+size*1.2,hh=size*1.7;
+  const L=Math.min(Math.max(x-w/2,6),VW-w-6),T=y-hh;
+  c.fillStyle=now?'#fff0ee':'#fff7d6';c.strokeStyle=now?'#d9534a':'#e0a400';c.lineWidth=2;rr(c,L,T,w,hh,hh/2);c.fill();c.stroke();
+  c.beginPath();c.moveTo(x-6,T+hh-1);c.lineTo(x,T+hh+7);c.lineTo(x+6,T+hh-1);c.closePath();c.fill();c.beginPath();c.moveTo(x-6,T+hh);c.lineTo(x,T+hh+7);c.lineTo(x+6,T+hh);c.stroke();
+  c.fillStyle=now?'#a2362f':'#7a5800';c.textAlign='center';c.textBaseline='middle';c.fillText(s,L+w/2,T+hh/2+1);}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function drawHero(c,x,y){const w=96*K;c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x,y,w*0.28,w*0.09,0,0,7);c.fill();
   const fr=P.seg?(Math.floor(time*7)%2):0;
@@ -1026,7 +1045,8 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);c.fillStyle='#46c3
     drawHero(c,X(P.x),Y(P.y));
     const fs=Math.max(13,Math.round(23*K)),fs2=Math.max(11,Math.round(16*K));/* 名前は 小さめ・下に まなぶ ことを そえる（ほかの 島に そろえて きゅうくつに しない） */
     for(const p of PLACES){const lock=p.id==='oka'&&!okaOpen(),x=X(p.lab[0]),y=Y(p.lab[1]);pillLabel(c,p.name,x,y,fs,lock);
-      subLabel(c,lock?'5・6ねんせい':p.sub,x,y+fs*1.65,fs2,lock);}
+      subLabel(c,lock?'5・6ねんせい':p.sub,x,y+fs*1.65,fs2,lock);
+      const mk=(p.id==='mori'||p.id==='mura')&&placeMark(p.id);if(mk)markBubble(c,mk.t,x,y-fs*1.75,fs2,mk.now);}
     const here=!P.seg&&placeAt(P.node);$('#act').classList.toggle('off',!here||busy);
     if(here&&!busy){const bx=X(P.x),by=Y(P.y)-110*K+Math.sin(time*5)*3;c.fillStyle='#FFC93C';rr(c,bx-20,by-14,40,28,14);c.fill();
       c.fillStyle='#27424A';for(let i=-1;i<=1;i++){c.beginPath();c.arc(bx+i*8,by-1,2.6,0,7);c.fill();}}
@@ -1050,8 +1070,10 @@ const HOST={annai:'sam',mori:'leo',mura:'mia',hamabe:'nadia',stadium:'ravi',oka:
 const NAME={sam:'Sam',leo:'Leo',mia:'Mia',nadia:'Nadia',ravi:'Ravi',kate:'Kate'};
 const face=(w,ex)=>`assets/c_${w}_${ex||'smile'}.webp`;
 const stampEl=n=>h('div',{class:'stamp'+(n?' s'+n:''),'aria-label':n===2?'★':n===1?'☆':'まだ'},n===2?'★':'☆');
-function ucard({icon,iconText,name,ds,star,lock,acts,adv}){return h('div',{class:'ucard'+(lock?' lock':'')+(adv?' adv':'')},h('div',{class:'ico'},icon?h('img',{src:icon,alt:''}):iconText||''),
-  h('div',{class:'nm','data-fit':''},name,ds?h('span',{class:'ds'},ds):null),star!=null?stampEl(star):null,h('div',{class:'acts'},acts));}
+function ucard({icon,iconText,name,ds,star,lock,acts,adv,mark,tb}){return h('div',{class:'ucard'+(lock?' lock':'')+(adv?' adv':'')+(mark||tb?' hastb':'')},
+  mark||tb?h('div',{class:'tbh'},mark||null,tb?h('span',{class:'tbn'},h('b',null,'📘'+tb.no),' ',h('span',{class:'en'},tb.name)):null):null,
+  h('div',{class:'ico'},icon?h('img',{src:icon,alt:''}):iconText||''),
+  h('div',{class:'nm'+(tb?' tbsub':''),'data-fit':''},name,ds?h('span',{class:'ds'},ds):null),star!=null?stampEl(star):null,h('div',{class:'acts'},acts));}
 /** ばしょの シート：上に 名札と ✕、左に ぬしと ふきだし、右に カード */
 function sheetPanel(area,title,say,ex,fill){openPanel(p=>{$('#panel').dataset.area=area;const main=h('div',{class:'amain paper'}),aside=h('div',{class:'aside'},h('div',{class:'bubble'},say,GRADE<=2&&EIGO2.ja&&EIGO2.ja[say]?h('button',{class:'xbtn bsay',type:'button','aria-label':'にほんごで きく',onclick:()=>sayJa(say)},'🔈'):null),h('img',{class:'nushi',src:face(HOST[area],ex),alt:''}));
   p.append(h('div',{class:'sbar'},h('span',{class:'ntag big','data-fit':''},title),h('span',{class:'sp'}),h('button',{class:'xbtn',type:'button',onclick:closePanel},'✕ とじる')),h('div',{class:'abody'},aside,main));
@@ -1079,7 +1101,7 @@ function panelAnnai(){const pl=reviewPlan(),nn=pl.notes.length,nd=pl.due.length;
 /* ---------- えいごの ちず（共通部品 learn-map 0.2.0。共通仕様 14-8）：みちのり と 6年間の ちず ---------- */
 function learnMapData(){const path=[],cells=[],P={};
   const add=(g,id,name,area)=>{P[g]=(P[g]||0)+1;path.push({id,name,area,grade:g,order:P[g]});};
-  const unitsOfGrade=g=>units(ugOf(g));
+  const unitsOfGrade=g=>g===GRADE?tbSort(units(ugOf(g))):units(ugOf(g));
   for(let g=1;g<=6;g++){const us=unitsOfGrade(g);
     us.forEach(u=>add(g,u.id+'#words',u.name,'mori'));
     us.filter(u=>u.courses.includes('talk')).forEach(u=>add(g,u.id+'#talk',u.name,'mura'));
@@ -1102,7 +1124,7 @@ function learnMapData(){const path=[],cells=[],P={};
     strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
       {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'},...(tobiraOpen()?[{id:'chu',name:'中学への とびら',note:'はってん（中1で よく ならう 形）'}]:[])],
     cells};}
-async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.54.0',location.href).href);}catch(e){}
+async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.67.0',location.href).href);}catch(e){}
   if(!mod||!mod.openLearnMap)return toast('ちずを ひらけなかったよ。インターネットに つながって いるか たしかめてね');
   const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};for(const [k,t] of Object.entries(S.tobira||{}))if(t.clear)prog[tobiraId(k)]={star:1};
   busy=true;mod.openLearnMap(learnMapData(),prog,{grade:GRADE,ac:'#b99a62',acd:'#8f7340',acl:'#f4ecd9',
@@ -1118,14 +1140,37 @@ function panelSettings(){sheetPanel('annai','せってい','がくねんと し�
 function ugTabs(again){const own=ugOf(GRADE);if(own<4)return null;const cur=viewUg();
   return h('div',{class:'row ugtabs'},range(3,own).reverse().map(g=>h('button',{class:'btn'+(cur===g?' ac':' sub2'),type:'button','aria-pressed':cur===g,onclick:()=>{VIEW_UG=g===own?0:g;again();}},`${g}ねんの たんげん`)));}
 const uIcon=u=>u.icon&&W[u.icon]&&W[u.icon].img?{icon:W[u.icon].img}:{iconText:u.iconText||(u.icon&&W[u.icon]?wLab(W[u.icon]):'?')};
+/* ---------- 教科書の 単元（ホーム 0.67.0・共通 0.4.13・共通仕様 14-21） ----------
+   先生が 教科書と いまの 単元を えらんだ クラスだけ：看板に「📘番号 教科書の 単元名」、教科書の じゅんに ならべる、📍⭐ の 印。
+   えらんで いない とき・ひとりで あそぶ ときは 今の まま */
+const tbOf=id=>{try{return Island.textbook&&Island.tbOf?Island.tbOf(id):null;}catch(e){return null;}};
+function tbSort(us){if(!us.some(u=>tbOf(u.id)))return us;const pos=u=>{const t=tbOf(u.id);return t?t.index:1e6;};
+  return us.map((u,k)=>[u,k]).sort((a,b)=>(pos(a[0])-pos(b[0]))||(a[1]-b[1])).map(x=>x[0]);}
+/** 単元の コースが ぜんぶ ☆（ことば・インタビュー・はっぴょう。ビンゴは ☆が ない） */
+const uDone=u=>starOf(u.id+'#words')>0&&(!u.courses.includes('talk')||starOf(u.id+'#talk')>0)&&(!(u.def&&u.def.kid)||starOf(u.id+'#speak')>0);
+/** 印：{now:Set（📍の 単元）, star:{id,text}（⭐。'now' の ときは 📍だけ）}。じぶんの 学年の 単元だけで きめる */
+let MARKS={now:new Set(),star:null};
+function calcMarks(){MARKS={now:new Set(),star:null};
+  try{if(!Island.nowUnit||!Island.unitMarks)return MARKS;const us=tbSort(units(ugOf(GRADE)));
+    const m=Island.unitMarks(us.map(u=>({id:u.id,done:uDone(u)})));if(!m||!m.now)return MARKS;
+    MARKS.now=new Set(m.nowAll||[m.now]);if(m.rec&&m.rec.why!=='now')MARKS.star={id:m.rec.id,text:m.text[m.rec.why]};MARKS.text=m.text;}catch(e){}
+  return MARKS;}
+function markText(id){return MARKS.now.has(id)?['now',MARKS.text.now]:MARKS.star&&MARKS.star.id===id?['rec',MARKS.star.text]:null;}
+/** ph：この 一覧に 印が 1つでも ある ときは、印の ない カードにも 見えない 同じ 高さの 行を とって、見出しの 高さを そろえる */
+function markEl(id,ph){const m=markText(id);if(m)return h('span',{class:'umark '+m[0]},m[1]);return ph?h('span',{class:'umark ph','aria-hidden':'true'},'📍'):null;}
+const listHasMark=us=>us.some(u=>markText(u.id));
+/** ちずの ばしょに 出す 印（1つの ばしょに 1つ。📍が さき） */
+function placeMark(pid){const us=units(ugOf(GRADE)).filter(u=>pid==='mori'||(pid==='mura'&&u.courses.includes('talk')));
+  if(us.some(u=>MARKS.now.has(u.id)))return {t:MARKS.text.now,now:1};
+  if(MARKS.star&&us.some(u=>u.id===MARKS.star.id))return {t:MARKS.star.text,now:0};return null;}
 function panelMori(){sheetPanel('mori','ことばの もり',gradeNote()||'えいごの ことばを きいて、えを えらぼう。ビンゴでも あそべるよ！','smile',async main=>{
   const tabs=ugTabs(panelMori);if(tabs)main.append(tabs);
   const list=h('div',{class:'ulist'});main.append(list);
-  for(const u of units()){const open=await isOpen(u.id);
+  calcMarks();const us=tbSort(units()),ph=listHasMark(us);for(const u of us){const open=await isOpen(u.id);
     const acts=[h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();wordsSession(u);}},u.k==='abc'||u.k==='abc2'?'👂 もじ':'👂 ことば')];
     acts.unshift(h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();cardsPanel(u);}},'📖 カード'));
     if(u.courses.includes('game'))acts.push(h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();bingoSession(u);}},'🎯 ビンゴ'));
-    list.append(ucard({...uIcon(u),name:u.name,star:starOf(u.id+'#words'),lock:!open,acts}));}});}
+    list.append(ucard({...uIcon(u),name:u.name,tb:tbOf(u.id),mark:markEl(u.id,ph),star:starOf(u.id+'#words'),lock:!open,acts}));}});}
 /** ことばカード：まず じっくり きく（解説：まず聞く活動を十分に）。3年からは つづりを 小さく そえて、つづりに なれる（読ませる 課題には しない） */
 function cardsPanel(u){const sp=GRADE>=2;
   sheetPanel('mori',u.name+'の カード',GRADE>=3?'カードに タッチすると きこえるよ。えいごの つづりも ながめてみよう。':'カードに タッチすると きこえるよ。なんども きいてみよう。','smile',main=>{
@@ -1140,8 +1185,8 @@ function panelMura(){
   sheetPanel('mura','かいわの むら',gradeNote()||'ともだちに インタビュー したり、じぶんの ことを えいごで はっぴょう したり しよう！','smile',async main=>{
   const tabs=ugTabs(panelMura);if(tabs)main.append(tabs);
   const list=h('div',{class:'ulist'});main.append(list);
-  for(const u of units().filter(x=>x.courses.includes('talk'))){const open=await isOpen(u.id);const who=u.k==='world'?u.hosts:GRADE>=3?u.hosts.slice(0,2):u.hosts.slice(0,1);
-    list.append(ucard({...uIcon(u),name:u.name,ds:h('span',{class:'faces'},who.map(w=>h('img',{src:face(w),alt:NAME[w]}))),star:starOf(u.id+'#talk'),lock:!open,acts:[
+  calcMarks();const us=tbSort(units()).filter(x=>x.courses.includes('talk')),ph=listHasMark(us);for(const u of us){const open=await isOpen(u.id);const who=u.k==='world'?u.hosts:GRADE>=3?u.hosts.slice(0,2):u.hosts.slice(0,1);
+    list.append(ucard({...uIcon(u),name:u.name,tb:tbOf(u.id),mark:markEl(u.id,ph),ds:h('span',{class:'faces'},who.map(w=>h('img',{src:face(w),alt:NAME[w]}))),star:starOf(u.id+'#talk'),lock:!open,acts:[
       h('button',{class:'btn ac',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();talkSession(u);}},'🏠 インタビュー'),
       u.def&&u.def.kid?h('button',{class:'btn sub2',type:'button',onclick:()=>{if(!open)return lockedMsg();closePanel();speakSession(u);}},'🎤 はっぴょう'):null]}));}});}
 function panelHamabe(){sheetPanel('hamabe','ABCの はまべ',GRADE>=3?'ABCの なまえと、えいごの おとを まなぶよ。⭐ はってんは すこし むずかしい ちょうせんだよ。':'ABCの なまえを まなぶよ。まいにち すこしずつ！','smile',async main=>{
@@ -2514,20 +2559,20 @@ function startCourse(id,hw){const [base,course]=id.split('#');const m=base.match
     if(+m[1]>=3&&+m[1]<ugOf(GRADE))VIEW_UG=+m[1];
     if(c==='words')wordsSession(u,hw);else if(c==='game')bingoSession(u,hw);else if(c==='talk')talkSession(u,hw);else if(c==='speak'&&u.def&&u.def.kid)speakSession(u,hw);else return false;return true;}
   const all=[...phonicsUnits()];const pu=all.find(x=>x.k===m[3]);if(!pu)return false;phonicsSession({...pu,id:base},hw);return true;}
-function start(){if(started)return;started=true;updGradePill();$('#sTitle').classList.remove('on');$('#hud').classList.add('on');tone([392,523,659],0.2);updHint(placeAt(P.node));
+function start(){if(started)return;started=true;updGradePill();calcMarks();$('#sTitle').classList.remove('on');$('#hud').classList.add('on');tone([392,523,659],0.2);updHint(placeAt(P.node));
   if(HW){noteSession(HW.n,HW.hw);return;}
   if(START&&startCourse(START,QS.get('hw')||null))return;
   if(!S.howtoSeen)openHowto();else if(document.body.classList.contains('kb'))$('#act').focus({preventScroll:true});}
 $('#tGo').addEventListener('click',start);
-if(QS.has('debug'))window.__eigo={migrateAreas,S,talkRounds2,wordProblem,unitFor,kidTurn2,qnoOf,dumpAllW:()=>Object.values(W).map(w=>({id:w.id,en:w.en,img:w.img&&String(w.img).startsWith('assets/')?String(w.img).split('?')[0]:null})),dumpWords:()=>{const out={},g0=GRADE;for(let g=1;g<=6;g++){GRADE=g;for(const u of units(g))for(const id of u.words){if(!W[id])continue;if(!out[id])out[id]={id,en:W[id].en,img:W[id].img,label:W[id].label||null,tint:W[id].tint||null,ja:W[id].ja||null,g,unit:u.k,uname:u.name||'',units:[]};out[id].units.push(g+':'+u.k);}}GRADE=g0;return Object.values(out);},tugSession,hasImg:k=>!!(W[k]&&W[k].img),spellPool:()=>spellPool(),tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
+if(QS.has('debug'))window.__eigo={migrateAreas,calcMarks,placeMark,getMarks:()=>MARKS,panelMori,panelMura,closePanel,S,talkRounds2,wordProblem,unitFor,kidTurn2,qnoOf,dumpAllW:()=>Object.values(W).map(w=>({id:w.id,en:w.en,img:w.img&&String(w.img).startsWith('assets/')?String(w.img).split('?')[0]:null})),dumpWords:()=>{const out={},g0=GRADE;for(let g=1;g<=6;g++){GRADE=g;for(const u of units(g))for(const id of u.words){if(!W[id])continue;if(!out[id])out[id]={id,en:W[id].en,img:W[id].img,label:W[id].label||null,tint:W[id].tint||null,ja:W[id].ja||null,g,unit:u.k,uname:u.name||'',units:[]};out[id].units.push(g+':'+u.k);}}GRADE=g0;return Object.values(out);},tugSession,hasImg:k=>!!(W[k]&&W[k].img),spellPool:()=>spellPool(),tobiraSession,TOBIRA,setTobira:v=>{CLS_TOBIRA=!!v;},sess:()=>SESS,wsSession,wsBuild,wsWords,wsBand,openPlace,PLACES,okaRun,minePool,wordCanvas,glyphCanvas,judgeInk,readPool,orderPool,infoProblem,panelOka,ASR,spRecord,speakSession,speakRounds,spJudge,spWords,panelHamabe,openEigoMap,learnMapData,units,wordsSession,talkSession,bingoSession,phonicsSession,phonicsUnits,noteSession,setGrade:g=>{GRADE=g;S.soloGrade=g;VIEW_UG=0;},W,talkRounds,kidTurn,problemForTag,TAGS};
 function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.querySelectorAll('.gbtn')].forEach(b=>b.remove());
   range(1,6).forEach(n=>g.append(h('button',{class:'gbtn'+(n===GRADE?' sel':''),type:'button',onclick:()=>{GRADE=n;S.soloGrade=n;saveSoon();drawGradePick();}},n)));}
 (async()=>{
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'eigo'});
   await loadImgList();
-  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.54.0',location.href).href);}catch(e){KIT=null;}
-    try{const m=await import(new URL('../common/review.js?v=0.54.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
+  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.67.0',location.href).href);}catch(e){KIT=null;}
+    try{const m=await import(new URL('../common/review.js?v=0.67.0',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));loadClassFlags();
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
     migrateAreas();
