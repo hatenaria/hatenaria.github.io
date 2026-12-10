@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.70.0';
-import { nearest } from './keynav.js?v=0.70.0';
+import { installFitText } from './fit-text.js?v=0.70.1';
+import { nearest } from './keynav.js?v=0.70.1';
 
-export const QUIZ_KIT_VERSION = '0.7.6'; // 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.7'; // 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -220,6 +220,9 @@ const CSS = `
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b{flex:0 1 auto;min-width:180px;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b>.qk-t{white-space:nowrap}
 .qk-island .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b{font-size:26px}
+.qk-opts.qk-ch.qk-glyph>.qk-b,.qk-island .qk-opts.qk-ch.qk-glyph>.qk-b{font-size:44px;min-height:92px}
+.qk-opts.qk-glyph>.qk-b .num,.qk-island .qk-opts.qk-glyph>.qk-b .num{font-size:22.5px}
+.qk-opts.qk-glyph>.qk-b>.qk-t{font-family:var(--qk-kyokasho,"UD デジタル 教科書体 N-B","UD Digi Kyokasho N-B","UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","Klee One",serif);font-weight:600}
 .qk-island .qk-opts:not(.qk-tf)>.qk-b:has(>.num):has(>.qk-t){align-items:first baseline;align-content:center}
 .qk-island .qk-opts.qk-wrap{--qk-t-align:start}
 .qk-island .qk-opts.qk-wrap>.qk-b>.qk-t{text-align:left}
@@ -269,7 +272,12 @@ const optT = (o) => (o && typeof o === 'object' && o.img ? optHtml(o) : `<span c
 // 文の 答え（0.7.4）：絵が なく、いちばん 長い ことばが 10字 以上なら 1列・左よせ。短い ことばは 中央に ならべる
 const optLen = (o) => plain(o && typeof o === 'object' ? (o.label ?? '') : o).replace(/<[^>]*>/g, '').replace(/[\s　]/g, '').length;
 const isShort = (os) => os.length <= 4 && !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) <= 6; // 0.7.6：6字までが 4つ以下 → 横 1行・大きい 字
-const chCls = (os) => 'qk-opts qk-ch' + (isLong(os) ? ' qk-long' : isShort(os) ? ' qk-short' : '');
+// 0.7.7：漢字 1字だけの 選択肢（4つ以下）は、字の 形が 見分けやすい ように 44px・教科書体（先生の 決定 2026-12-09。国語の 島の 報告から）
+const KANJI1 = /^[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF々]$/u;
+const isGlyph = (os) => os.length <= 4 && os.every((o) => !(o && typeof o === 'object' && o.img) && KANJI1.test(plain(o && typeof o === 'object' ? (o.label ?? '') : o).replace(/<[^>]*>/g, '').replace(/[\s　]/g, '')));
+const chCls = (os) => 'qk-opts qk-ch' + (isLong(os) ? ' qk-long' : isShort(os) ? ' qk-short' + (isGlyph(os) ? ' qk-glyph' : '') : '');
+// 教科書体：Windows は UD デジタル 教科書体、ない 端末（Chromebook・iPad）は Klee One（print-kit 0.4.1 と 同じ きまり）。Klee One は 使う ときだけ 読みこむ
+function needKlee() { if (typeof document === 'undefined' || document.getElementById('pk-klee') || document.getElementById('qk-klee')) return; const l = document.createElement('link'); l.id = 'qk-klee'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap'; document.head.appendChild(l); }
 const isLong = (os) => !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) >= 10;
 const optKey = (o) => (o && typeof o === 'object' ? String(o.label ?? o.img) : String(o));
 function btn(cls, html, onTap) {
@@ -307,6 +315,7 @@ function mediaEl(m) {
 const EMPTY = '<span style="font-size:16px;color:#a89c86">▼ えらぶ</span>';
 const BUILD = {
   choice(q, done) {
+    if (isGlyph(q.options)) needKlee();
     const wrap = h('div', chCls(q.options)), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     let pick = -1; const bs = [];
     opts.forEach((oi, n) => {
@@ -344,6 +353,7 @@ const BUILD = {
     const wrap = h('div'), need = asList(q.answer).length;
     if (q.showCount !== false) wrap.appendChild(h('p', 'qk-note', `${need}つ えらぼう`));
     else wrap.appendChild(h('p', 'qk-note', 'あてはまる ものを ぜんぶ えらぼう'));
+    if (isGlyph(q.options)) needKlee();
     const opts = h('div', chCls(q.options)), on = new Set(), bs = [];
     const order = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     order.forEach((oi) => {
