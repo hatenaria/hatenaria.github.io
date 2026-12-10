@@ -140,7 +140,7 @@ export async function openLab(ctx) {
 
   // ---------------------------------------------------------------- ひかりの ミラー めいろ
   async function mirror() {
-    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.70.2', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
+    if (!MIRRORS) { try { MIRRORS = await (await fetch(new URL('../assets/lab/mirror.json?v=0.70.3', import.meta.url))).json(); } catch { MIRRORS = MIRROR_COURSES.concat(MIRROR_COURSES, MIRROR_COURSES); } }
     const stages = MIRRORS.map((lv) => lv[rnd(lv.length)]);
     let st = 0, moves = 0;
     const play = () => openModal((m) => {

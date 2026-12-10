@@ -66,18 +66,18 @@ export const OUTFITS = {
   'rq-halloween': { name: 'まほうつかいの ふく', src: 'outfit_rq_halloween.webp' },
 };
 
-/** アクセサリー（上段の4コマだけ。歩くときは胸の動きに合わせて動く。at:'head' は 頭に合わせて動き、髪の 上に かさねる） */
+/** アクセサリー（hat:true は ぼうし。かぶると、ぼうしの いちばん 広い ところ〔つば・ふちの 帯〕より 上で ぼうしの 外に 出る 髪を けす。2026-12-10）（上段の4コマだけ。歩くときは胸の動きに合わせて動く。at:'head' は 頭に合わせて動き、髪の 上に かさねる） */
 export const ACCESSORIES = {
   'compass': { name: 'コンパスの ペンダント', src: 'accessory_compass.webp' }, // 第2便
   'scarf':   { name: 'マフラー', src: 'accessory_scarf.webp' },
-  'cap':     { name: 'キャップ', src: 'accessory_cap.webp', at: 'head' },
+  'cap':     { name: 'キャップ', src: 'accessory_cap.webp', at: 'head', hat: true },
   'glasses': { name: 'まるい めがね', src: 'accessory_glasses.webp', at: 'head' },
   'ribbon':  { name: 'リボン', src: 'accessory_ribbon.webp', at: 'head' },
-  'santa-hat': { name: 'サンタの ぼうし', src: 'accessory_santa_hat.webp', at: 'head' },
+  'santa-hat': { name: 'サンタの ぼうし', src: 'accessory_santa_hat.webp', at: 'head', hat: true },
   'kanzashi':  { name: 'かんざし', src: 'accessory_kanzashi.webp', at: 'head' },
-  'halloween-hat': { name: 'まほうつかいの ぼうし', src: 'accessory_halloween_hat.webp', at: 'head' },
-  'kabuto':     { name: 'しんぶんしの かぶと', src: 'accessory_kabuto.webp', at: 'head' },
-  'strawhat':   { name: 'むぎわらぼうし', src: 'accessory_strawhat.webp', at: 'head' },
+  'halloween-hat': { name: 'まほうつかいの ぼうし', src: 'accessory_halloween_hat.webp', at: 'head', hat: true },
+  'kabuto':     { name: 'しんぶんしの かぶと', src: 'accessory_kabuto.webp', at: 'head', hat: true },
+  'strawhat':   { name: 'むぎわらぼうし', src: 'accessory_strawhat.webp', at: 'head', hat: true },
   'usamimi':    { name: 'うさみみ', src: 'accessory_usamimi.webp', at: 'head' },
   'oni':        { name: 'おにの つの', src: 'accessory_oni.webp', at: 'head' },
   'sakura-pin': { name: 'さくらの ヘアピン', src: 'accessory_sakura_pin.webp', at: 'head' },

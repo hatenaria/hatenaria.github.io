@@ -3,8 +3,8 @@
 // showPicker({ mode: 'manage' })  … ホーム用。作る・消す・選ぶ
 // 戻り値：選ばれた冒険の書 {id, name, createdAt}（ホームへ移るときは null）
 
-import * as books from './books.js?v=0.70.2';
-import { installFitText } from './fit-text.js?v=0.70.2';
+import * as books from './books.js?v=0.70.3';
+import { installFitText } from './fit-text.js?v=0.70.3';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 const CSS = `

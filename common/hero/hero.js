@@ -14,7 +14,7 @@
 // 重ねる順（共通仕様書 2-4）：奥の髪 → 体 → 服 → アクセサリー → 手前の髪
 // 画像が読めないときは createHero が例外を投げる。呼ぶ側で仮の絵に切り替える
 // =====================================================================
-import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, FACES, DEFAULTS } from './parts.js?v=0.70.2';
+import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, FACES, DEFAULTS } from './parts.js?v=0.70.3';
 
 export const HERO_VERSION = '1.3.0'; // 1.3.0：かお（FACES）
 const { cellW: CW, cellH: CH, footX: FX, footY: FY, dirs: DIRS } = SHEET;
@@ -83,6 +83,39 @@ function measureOutfit(img) {
 }
 
 /** 髪の色を変えた画像を作る（明るさの濃淡に4色を当てる） */
+/** ぼうしを かぶった ときの 髪（2026-12-10：ぼうしから 髪が はみ出す・ぼうしの ふちから 髪が すける）。
+ *  向きごとに、ぼうしの 本体の いちばん 下の 行（横はばが いちばん 広い 行の 6わり 以上の はばが ある いちばん 下の 行）を さがし、
+ *  それより 上で、ぼうしの こい ところの 左右の はしより 外の 髪を けす（ぼうしの あきから 見える 髪は のこす。ぼうしの ふちから すけない）。前の髪（上の 行）と 奥の髪（下の 行）の 両方。 */
+const underHat = new Map();
+function hairUnderHat(hair, acc, key) {
+  if (underHat.has(key)) return underHat.get(key);
+  const CWp = SHEET.cellW, CHp = SHEET.cellH;
+  const c = document.createElement('canvas'); c.width = hair.width; c.height = hair.height;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(hair, 0, 0);
+  const a = document.createElement('canvas'); a.width = acc.width; a.height = acc.height;
+  const ax = a.getContext('2d', { willReadFrequently: true }); ax.drawImage(acc, 0, 0);
+  const ad = ax.getImageData(0, 0, a.width, a.height).data;
+  const width = (x0, y) => { let n = 0; for (let xx = x0; xx < x0 + CWp; xx++) if (ad[(y * a.width + xx) * 4 + 3] > 40) n++; return n; };
+  for (let col = 0; col * CWp < acc.width && col < 4; col++) {
+    const x0 = col * CWp; let best = 0, cut = -1;
+    for (let y = 0; y < CHp; y++) { const n = width(x0, y); if (n > best) { best = n; cut = y; } }
+    if (best <= 0) continue;
+    for (let y = CHp - 1; y > cut; y--) if (width(x0, y) >= best * 0.6) { cut = y; break; } // ぽんぽん など 細い ところは ふくめない
+    // 行ごとに、ぼうしの こい ところの 左はし〜右はしの 内側（うしろの あき など ぼうしの すき間も ふくむ）の 髪は のこし、外側だけ けす
+    const span = [];
+    for (let y = 0; y <= cut; y++) { let l = -1, r = -1; for (let xx = 0; xx < CWp; xx++) if (ad[(y * a.width + x0 + xx) * 4 + 3] > 200) { if (l < 0) l = xx; r = xx; } span.push([l, r]); }
+    for (const row of [0, 1]) {
+      if ((row + 1) * CHp > hair.height) continue;
+      const img = x.getImageData(x0, row * CHp, CWp, cut + 1), p = img.data;
+      const F = 14; // 切れ目を まっすぐに しない：ぼうしの 下の はしから 上へ F ドットで だんだん うすく する
+      for (let y = 0; y <= cut; y++) { const [l, r] = span[y], k = Math.max(0, Math.min(1, (y - (cut - F)) / F)); for (let xx = 0; xx < CWp; xx++) if (l < 0 || xx < l || xx > r) { const i = (y * CWp + xx) * 4 + 3; p[i] = Math.round(p[i] * k * k); } }
+      x.putImageData(img, x0, row * CHp);
+    }
+  }
+  underHat.set(key, c);
+  return c;
+}
+
 function tintHair(img, colorId) {
   const key = img.src + '|' + colorId;
   if (tinted.has(key)) return tinted.get(key);
@@ -135,7 +168,8 @@ export async function createHero(hero = {}, basePath) {
   const bm = measures.get(BODY.src);
   let om = null;
   if (img.outfit) { if (!measures.has(list.outfit)) measures.set(list.outfit, measureOutfit(img.outfit)); om = measures.get(list.outfit); }
-  const hairImg = tintHair(img.hair, h.hairColor);
+  let hairImg = tintHair(img.hair, h.hairColor);
+  if (img.accessory && ACCESSORIES[h.accessory]?.hat) hairImg = hairUnderHat(hairImg, img.accessory, h.hair + '|' + h.hairColor + '|' + h.accessory);
   const id = [h.hair, h.hairColor, h.outfit, h.accessory, h.face].join('|');
 
   function frameCanvas(dir, fr) {

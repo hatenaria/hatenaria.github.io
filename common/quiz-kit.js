@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.70.2';
-import { nearest } from './keynav.js?v=0.70.2';
+import { installFitText } from './fit-text.js?v=0.70.3';
+import { nearest } from './keynav.js?v=0.70.3';
 
-export const QUIZ_KIT_VERSION = '0.7.8'; // 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.9'; // 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -891,7 +891,7 @@ export function mountQuestion(root, question, opts = {}) {
   document.addEventListener('keydown', onKey);
   // 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（いちばん 広い ものに。grid の 1fr）。1行に 入らない ときは 2×2。ふりがなの ある 選択肢と ない 選択肢で 字の 高さを そろえる（ふりがなの 場所の 分だけ 下がらない。先生の きまり 2026-12-10・国語の 島 こ3-925）
   const fitShort = (o) => {
-    if (o.classList.contains('qk-short')) { o.classList.remove('qk-2x2'); let a = o.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; const lim = Math.min(document.documentElement.clientWidth, a && a !== document.body ? a.clientWidth : 1e9) - 16; if (o.scrollWidth > o.clientWidth + 1 || o.offsetWidth > lim + 1) o.classList.add('qk-2x2'); }
+    if (o.classList.contains('qk-short')) { o.classList.remove('qk-2x2'); let a = o.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; const lim = Math.min(document.documentElement.clientWidth, a && a !== document.body ? a.clientWidth : 1e9) - 16; if (o.scrollWidth > o.clientWidth + 1 || o.offsetWidth > lim + 1 || [...o.children].some((b) => b.scrollWidth > b.clientWidth + 1 || [...b.children].some((t) => t.scrollWidth > t.clientWidth + 1))) o.classList.add('qk-2x2'); } // 0.7.9：ボタンの 中身が はみ出す ときも 2×2（英語の 島の 報告）
     const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; ts.forEach((t) => t.classList.toggle('qk-hasrb', !!t.querySelector('ruby')));
     const rb = ts.filter((t) => t.classList.contains('qk-hasrb')), nr = ts.filter((t) => !t.classList.contains('qk-hasrb'));
     o.classList.remove('qk-rb'); o.style.removeProperty('--qk-rt');
