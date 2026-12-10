@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.70.1';
-import { nearest } from './keynav.js?v=0.70.1';
+import { installFitText } from './fit-text.js?v=0.70.2';
+import { nearest } from './keynav.js?v=0.70.2';
 
-export const QUIZ_KIT_VERSION = '0.7.7'; // 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.8'; // 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -216,8 +216,10 @@ const CSS = `
 .qk-island .qk-opts.qk-left{--qk-t-align:start}
 .qk-island .qk-opts.qk-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .qk-island .qk-opts.qk-ch>.qk-b{flex:1 1 180px;max-width:280px}
-.qk-island .qk-opts.qk-ch.qk-short{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.qk-island .qk-opts.qk-ch.qk-short>.qk-b{flex:0 1 auto;min-width:180px;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
+.qk-island .qk-opts.qk-ch.qk-short{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;gap:14px}
+.qk-island .qk-opts.qk-ch.qk-short.qk-2x2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(180px,1fr))}
+.qk-opts.qk-rb>.qk-b>.qk-t{padding-top:var(--qk-rt,0px)}.qk-opts.qk-rb>.qk-b>.qk-t.qk-hasrb{padding-top:0}
+.qk-island .qk-opts.qk-ch.qk-short>.qk-b{min-width:0;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b>.qk-t{white-space:nowrap}
 .qk-island .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b{font-size:26px}
 .qk-opts.qk-ch.qk-glyph>.qk-b,.qk-island .qk-opts.qk-ch.qk-glyph>.qk-b{font-size:44px;min-height:92px}
@@ -887,7 +889,15 @@ export function mountQuestion(root, question, opts = {}) {
     if (e.key === 'Enter' && kit.goBtn && !kit.goBtn.disabled && document.activeElement === document.body) { e.preventDefault(); submit(); }
   };
   document.addEventListener('keydown', onKey);
-  const markWrap = () => box.querySelectorAll('.qk-opts.qk-ch').forEach((o) => { const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; o.classList.toggle('qk-wrap', ts.some((t) => t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight || '0') * 1.5)); }); // 0.7.6：2行に なる 選択肢が あれば 文を 番号の すぐ 右から 左そろえ（国語の 島の 案）
+  // 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（いちばん 広い ものに。grid の 1fr）。1行に 入らない ときは 2×2。ふりがなの ある 選択肢と ない 選択肢で 字の 高さを そろえる（ふりがなの 場所の 分だけ 下がらない。先生の きまり 2026-12-10・国語の 島 こ3-925）
+  const fitShort = (o) => {
+    if (o.classList.contains('qk-short')) { o.classList.remove('qk-2x2'); let a = o.parentElement; while (a && a !== document.body && getComputedStyle(a).overflowX === 'visible') a = a.parentElement; const lim = Math.min(document.documentElement.clientWidth, a && a !== document.body ? a.clientWidth : 1e9) - 16; if (o.scrollWidth > o.clientWidth + 1 || o.offsetWidth > lim + 1) o.classList.add('qk-2x2'); }
+    const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; ts.forEach((t) => t.classList.toggle('qk-hasrb', !!t.querySelector('ruby')));
+    const rb = ts.filter((t) => t.classList.contains('qk-hasrb')), nr = ts.filter((t) => !t.classList.contains('qk-hasrb'));
+    o.classList.remove('qk-rb'); o.style.removeProperty('--qk-rt');
+    if (rb.length && nr.length) { const d = Math.round(Math.max(...rb.map((t) => t.offsetHeight)) - Math.max(...nr.map((t) => t.offsetHeight))); if (d > 0 && !o.classList.contains('qk-wrap')) { o.style.setProperty('--qk-rt', d + 'px'); o.classList.add('qk-rb'); } }
+  };
+  const markWrap = () => box.querySelectorAll('.qk-opts.qk-ch').forEach((o) => { const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; o.classList.remove('qk-rb'); o.classList.toggle('qk-wrap', ts.some((t) => t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight || '0') * (t.querySelector('ruby') ? 2 : 1.5))); fitShort(o); }); // 0.7.6：2行に なる 選択肢が あれば 文を 番号の すぐ 右から 左そろえ（国語の 島の 案）
   requestAnimationFrame(markWrap); if (window.ResizeObserver) { const ro = new ResizeObserver(() => markWrap()); ro.observe(box); }
   box.classList.add('qk-quiet'); // 0.7.5：はじめの 答えに わくを 出さない（えらんだ ように 見える ため。英語の 島の 指摘）
   setTimeout(() => (part.focus ? part.focus() : null), 0);

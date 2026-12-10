@@ -68,7 +68,7 @@ export async function openPlanetarium(ctx) {
     const nameBtn = h('button', { class: 'btn small on', 'data-act': 'skynames', type: 'button', 'aria-pressed': 'true' }, '🔤 なまえ');
     const findBtn = h('button', { class: 'btn small go', 'data-act': 'skyfind', type: 'button' }, '🔍 みつけよう');
     const bookBtn = h('button', { class: 'btn small', 'data-act': 'skybook', type: 'button' }, '📖 せいざ ずかん');
-    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.70.1').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
+    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.70.2').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
     const findBar = h('div', { class: 'skyfindbar', hidden: '' });
     const wrap = h('div', { class: 'skywrap' }, cv,
       h('button', { class: 'skyturn l', 'data-act': 'left', type: 'button', 'aria-label': 'ひだりを むく' }, '◀'),
