@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.32.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.33.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="mobile-web-app-capable" content="yes">
 <title>しゃかいの しま｜ハテナリア</title>
 <style>
@@ -210,13 +211,11 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 #lesson .qk.two .qk-prompt{text-align:left}
 /* 問題文の 左よせ・選択肢の 番号の そろえ方は 共通の quiz-kit 0.7.4 に まかせる（先生の 決定 2026-12-07） */
 #lesson .qk:not(.two) .qk-prompt{margin-left:auto;margin-right:auto} /* 上の margin で 左に よって いた。かたまりは 中央 */
-#lesson .qk-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
-#lesson .qk.two .qk-opts,#lesson .qk-opts.long{grid-template-columns:1fr}
-#lesson .qk-b{min-height:66px;font-size:22px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
-#lesson .qk-opts.long .qk-b,#lesson .qk.two .qk-b{text-align:left}
+/* 選択肢の 字の 大きさ・ならべ方・○×は quiz-kit 0.7.6 に まかせる（ホーム 2026-12-09）。島は 色と 形だけ */
+#lesson .qk-b{min-height:66px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
 #lesson .qk-b:hover{border-color:var(--ac)}
 #lesson .qk-b:active,#lesson .qk-b.press{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
-#lesson .qk-b .num{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin-right:10px;border-radius:50%;background:var(--ac);color:#fff;font-size:.75em;font-weight:900;vertical-align:.12em}
+#lesson .qk-b .num{background:var(--ac);color:#fff}
 #lesson .qk-b.ok{background:#dff5d6;border-color:#7cc46a;box-shadow:0 5px 0 #a8d898}
 #lesson .qk-b.ng{background:#fde3dc;border-color:#ea9b8a;box-shadow:0 5px 0 #f0c2b6}
 #lesson .qk-b.ans{outline:none;border:3px dashed #5aae48;background:#f0fbeb}
@@ -360,6 +359,17 @@ ruby{white-space:nowrap}
 .mk.mnow{background:#e3f3ff;border:2px solid #4aa3d8;color:#1f5f86}
 .mk.mrec{background:#fff3c4;border:2px solid #e8b84a;color:#7a5610}
 .ubtn .nm .mk{display:table;margin-top:3px}
+/* 校閲（2026-12-09）S5：むすぶ問題・絵の ならべかえで 画面から はみ出して いた（し5-437・443・452・161）。
+   むすぶ：右の 説明の 列を 広く、ボタンを 少し 低く。絵の ならべかえ：下の 絵の 大きさを おさえる */
+#lesson .qk-match{grid-template-columns:minmax(180px,1fr) minmax(0,2fr);width:920px;max-width:100%;margin-left:auto;margin-right:auto}
+#lesson .qk-match .qk-b{min-height:52px;font-size:19px;padding:6px 14px;line-height:1.35}
+#lesson .qk:has(.qk-row.pic) .qk-opts.pic .qk-b img{max-width:104px}
+#lesson .qk:has(.qk-row.pic) .qk-opts.pic .qk-b{padding:8px 8px 10px}
+#lesson .qk-row.pic{min-height:clamp(90px,14vh,150px)}
+
+/* 国旗を むすぶ 問題（校閲 2026-12-09）：旗は 横に 小さく */
+#lesson .qk-match .qk-b img{width:auto;height:46px;border-radius:2px;background:none;box-shadow:0 0 0 1px #d8d2c2;vertical-align:middle}
+#lesson .qk-match .qk-b:has(img){display:flex;align-items:center;gap:16px;min-height:60px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -380,7 +390,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.32.0</div>
+  <div id="ver">しゃかいの しま v0.33.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -572,7 +582,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.32.0',APP_ID='shakai-island';
+const APP_VERSION='0.33.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
