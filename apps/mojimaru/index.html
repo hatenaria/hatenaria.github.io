@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 0.70.0 セキュリティ F3：外の サイトの スクリプトは 読まない（ページの 中の スクリプトは 多いので そのまま。CSP） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>もじまる ことばクエスト</title>
 <meta name="description" content="小学1・2年向け。かなづかい（づ・ず、のばす音、は・へ・を）とカタカナを、文の中で選んで覚える無料の学習アプリ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -568,7 +570,7 @@ renderHome();
 </script>
 
 <!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる -->
-<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.69.0"; installFitText();</script>
-<script src="../../common/app-back.js?v=0.69.0" defer></script>
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.70.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.70.0" defer></script>
 </body>
 </html>

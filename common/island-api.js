@@ -2,11 +2,11 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.69.0';
-import * as classroom from './classroom.js?v=0.69.0';
-import * as books from './books.js?v=0.69.0';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.69.0';
-import { installFitText } from './fit-text.js?v=0.69.0';
+import * as store from './store.js?v=0.70.0';
+import * as classroom from './classroom.js?v=0.70.0';
+import * as books from './books.js?v=0.70.0';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.70.0';
+import { installFitText } from './fit-text.js?v=0.70.0';
 
 export const COMMON_VERSION = '0.4.13'; // 0.4.13：nowUnit・unitMarks・textbook・tbOf（先生が えらんだ いまの 単元と おすすめ、教科書の 単元の じゅんと 名前。ホーム 0.67.0・GAS 2.38.0）。0.4.12： // 0.4.12：1日に つかえる 時間（playtime.js。ホーム 0.66.0）
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
@@ -79,7 +79,7 @@ export async function connect({ appId, subject, version = '' }) {
   const cls = await store.get(`${p}/class`);
   const settings = await store.get(`${p}/settings`, {});
   // 0.4.12：1日に つかえる 時間（先生の 設定。島でも ホームと 合わせて 数える）
-  import('./playtime.js?v=0.69.0').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
+  import('./playtime.js?v=0.70.0').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
   // 学校モード：クラスに入っている（先生の設定で単元が開く）／家庭モード：自習（全単元が開く）
   const mode = cls && cls.code ? 'school' : 'home';
   // 学年：クラスに入っていれば先生のクラス設定の学年、なければ冒険の書を作るときに選んだ学年
@@ -110,9 +110,9 @@ export async function connect({ appId, subject, version = '' }) {
     /** 0.4.9：ききゅうはまから ホームや ほかの 島へ じかに とぶ 行き先の 画面を 出す（島の ききゅうはまを しらべた ときに よぶ）。
      *  行き先を えらぶと ページが かわる。「やめる」なら そのまま もどる（Promise が おわる） */
     /** 0.4.9：小窓の 中を ↑↓←→ で えらび、Esc・Backspace で もどる（common/keynav.js）。かえす 関数で とめる */
-    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.69.0'); return installKeyNav(root, opts); },
+    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.70.0'); return installKeyNav(root, opts); },
     async openBalloon() {
-      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.69.0');
+      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.70.0');
       const c = await store.get(`${p}/class`);
       return openBalloonMenu({ subject, cls: c && c.code ? c : null, grade, homeUrl: HOME_URL,
         refresh: c && c.code && !c.invalid ? () => classroom.refresh(p, { force: true }) : null });
@@ -227,7 +227,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.69.0');
+      const { openBugReport } = await import('./bug-report.js?v=0.70.0');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });

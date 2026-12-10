@@ -1,0 +1,3 @@
+// 0.61.0：たて向きの ときは うらの 画面を inert に する（算数アイランド v0.39.4 と 同じ）。0.70.0 で index.html から うつした（CSP）
+(()=>{try{const mq=matchMedia('(orientation:portrait)');const f=()=>{for(const el of document.body.children){if(el.id==='rotate'||el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;if(mq.matches){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.rotInert='1';}}else if(el.dataset.rotInert){el.removeAttribute('inert');delete el.dataset.rotInert;}}};
+mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);new MutationObserver(f).observe(document.body,{childList:true});f();}catch(e){}})();

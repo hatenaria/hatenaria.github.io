@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 0.70.0 セキュリティ F3：読みこめる 先を 自分の サイト・Google Fonts・GAS だけに しぼる（CSP） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>ハテナリア 先行体験のご案内</title>
 <style>
@@ -93,11 +95,6 @@
 
 </main>
 <footer>ハテナリア 先行体験 ／ このページは 体験に 参加する 方だけに お知らせして います</footer>
-<script>
-  // アンケートの URL（フォームを 作ったら ここに 入れる）
-  const SURVEY = '';
-  const a = document.getElementById('survey');
-  if (SURVEY) a.href = SURVEY; else { a.classList.add('off'); a.textContent = '📝 アンケート（じゅんびちゅう）'; }
-</script>
+<script src="beta.js?v=0.70.0"></script>
 </body>
 </html>

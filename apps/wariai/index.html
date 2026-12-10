@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 0.70.0 セキュリティ F3：外の サイトの スクリプトは 読まない（ページの 中の スクリプトは 多いので そのまま。CSP） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>わりあいナビ｜二重数直線で考える割合</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -725,8 +727,8 @@ openPattern('ratio');
 
 <style data-hatenaria>mark{white-space:nowrap}</style>
 <!-- ハテナリア（apps/）：へんな 改行を なくす・しまに もどる・学年の 漢字 -->
-<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.69.0"; installFitText();</script>
-<script src="../../common/app-back.js?v=0.69.0" defer></script>
-<script src="../../common/app-ruby.js?v=0.69.0" data-svgwords='{"割合":"わりあい"}' data-words='{"割合": "わり|あい", "割": "わり", "段": "だん", "厘": "りん", "探究": "たん|きゅう", "収穫": "しゅう|かく"}' defer></script>
+<script type="module">import { installFitText } from "../../common/fit-text.js?v=0.70.0"; installFitText();</script>
+<script src="../../common/app-back.js?v=0.70.0" defer></script>
+<script src="../../common/app-ruby.js?v=0.70.0" data-svgwords='{"割合":"わりあい"}' data-words='{"割合": "わり|あい", "割": "わり", "段": "だん", "厘": "りん", "探究": "たん|きゅう", "収穫": "しゅう|かく"}' defer></script>
 </body>
 </html>
