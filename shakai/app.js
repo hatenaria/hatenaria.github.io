@@ -1,10 +1,10 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
-import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.67.0';
-const ISLAND_VERSION = '0.33.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
-import { learnedUpTo } from '../common/kanji-grade.js?v=0.67.0';
-import * as Rv from '../common/review.js?v=0.67.0'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
-import { openLearnMap } from '../common/learn-map.js?v=0.67.0'; // 14-8：みちのりと 6年間の ちず
+import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.0';
+const ISLAND_VERSION = '0.33.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.0';
+import * as Rv from '../common/review.js?v=0.70.0'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
+import { openLearnMap } from '../common/learn-map.js?v=0.70.0'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
 import { QNO } from './data/qno.js'; // 14-11：問題番号の 台帳
 import { KIGO_BY } from './data/kigo.js';
@@ -241,7 +241,7 @@ export async function openPlace(place) {
 }
 // ---------- とっくんの やかた・なるほど こや（共通 apps.js 0.4.5〜） ----------
 let APPS_MOD = null;
-const appsLoad = import('../common/apps.js?v=0.67.0').then((m) => { APPS_MOD = m; }).catch(() => {});
+const appsLoad = import('../common/apps.js?v=0.70.0').then((m) => { APPS_MOD = m; }).catch(() => {});
 function appsHere(o = {}) { try { return APPS_MOD ? APPS_MOD.appsFor({ subject: 'shakai', ...o }) : []; } catch { return []; } }
 const apic = (f, e) => `<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;
 let apFrom = null; // こやから 来た ときは もとの エリアに もどる
