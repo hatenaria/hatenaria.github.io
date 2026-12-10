@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.68.0';
-import { nearest } from './keynav.js?v=0.68.0';
+import { installFitText } from './fit-text.js?v=0.69.0';
+import { nearest } from './keynav.js?v=0.69.0';
 
-export const QUIZ_KIT_VERSION = '0.7.5'; // 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.6'; // 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -129,7 +129,8 @@ const CSS = `
 .qk-b.ans{outline:4px dashed #2f9e44;outline-offset:3px}
 .qk-b.used{visibility:hidden}
 .qk-b .num{display:inline-block;min-width:1.5em;margin-right:6px;border-radius:999px;background:#fff8;font-size:.8em}
-.qk-tf .qk-b{min-width:140px;min-height:110px;font-size:64px}
+.qk-tf .qk-b{min-width:180px;min-height:110px;font-size:64px;display:inline-flex;align-items:center;justify-content:center}
+.qk-tf .qk-b>.qk-tfi{width:56px;height:56px;display:block;flex:none}
 .qk-go{display:block;margin:18px auto 0;min-height:64px;min-width:200px;padding:0 28px;font-size:24px;border-radius:18px;background:#9be3a8;box-shadow:0 4px 0 #5fb06d}
 .qk-go:disabled{background:#e7e0d2;box-shadow:0 4px 0 #c9bda6;color:#a89c86;cursor:default}
 .qk-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:84px;padding:10px;border:3px dashed #d9cdb5;border-radius:16px;background:#fffdf7;margin-bottom:14px}
@@ -215,6 +216,13 @@ const CSS = `
 .qk-island .qk-opts.qk-left{--qk-t-align:start}
 .qk-island .qk-opts.qk-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .qk-island .qk-opts.qk-ch>.qk-b{flex:1 1 180px;max-width:280px}
+.qk-island .qk-opts.qk-ch.qk-short{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.qk-island .qk-opts.qk-ch.qk-short>.qk-b{flex:0 1 auto;min-width:180px;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
+.qk-island .qk-opts.qk-ch.qk-short>.qk-b>.qk-t{white-space:nowrap}
+.qk-island .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b{font-size:26px}
+.qk-island .qk-opts:not(.qk-tf)>.qk-b:has(>.num):has(>.qk-t){align-items:first baseline;align-content:center}
+.qk-island .qk-opts.qk-wrap{--qk-t-align:start}
+.qk-island .qk-opts.qk-wrap>.qk-b>.qk-t{text-align:left}
 .qk-island .qk-opts.qk-ch.qk-long{display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;min-width:min(100%,480px);max-width:100%;margin-left:auto;margin-right:auto;--qk-t-align:start}
 .qk-island .qk-opts.qk-ch.qk-long>.qk-b{max-width:none;padding-left:22px;padding-right:72px;column-gap:14px}
 .qk-island .qk-go{border-radius:999px;background:var(--_ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--_acd)}
@@ -260,6 +268,8 @@ function optHtml(o) {
 const optT = (o) => (o && typeof o === 'object' && o.img ? optHtml(o) : `<span class="qk-t">${optHtml(o)}</span>`);
 // 文の 答え（0.7.4）：絵が なく、いちばん 長い ことばが 10字 以上なら 1列・左よせ。短い ことばは 中央に ならべる
 const optLen = (o) => plain(o && typeof o === 'object' ? (o.label ?? '') : o).replace(/<[^>]*>/g, '').replace(/[\s　]/g, '').length;
+const isShort = (os) => os.length <= 4 && !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) <= 6; // 0.7.6：6字までが 4つ以下 → 横 1行・大きい 字
+const chCls = (os) => 'qk-opts qk-ch' + (isLong(os) ? ' qk-long' : isShort(os) ? ' qk-short' : '');
 const isLong = (os) => !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) >= 10;
 const optKey = (o) => (o && typeof o === 'object' ? String(o.label ?? o.img) : String(o));
 function btn(cls, html, onTap) {
@@ -297,7 +307,7 @@ function mediaEl(m) {
 const EMPTY = '<span style="font-size:16px;color:#a89c86">▼ えらぶ</span>';
 const BUILD = {
   choice(q, done) {
-    const wrap = h('div', 'qk-opts qk-ch' + (isLong(q.options) ? ' qk-long' : '')), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
+    const wrap = h('div', chCls(q.options)), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     let pick = -1; const bs = [];
     opts.forEach((oi, n) => {
       const b = btn('', (q.options.length <= 9 && !q.noNumbers ? `<span class="num">${n + 1}</span>` : '') + optT(q.options[oi]), () => { pick = oi; done(); });
@@ -317,7 +327,8 @@ const BUILD = {
   tf(q, done) {
     const wrap = h('div', 'qk-opts qk-tf'); let pick = null;
     const mk = (v, label) => { const b = btn('', label, () => { pick = v; done(); }); b.dataset.v = v ? '1' : '0'; b.setAttribute('aria-label', v ? 'まる' : 'ばつ'); wrap.appendChild(b); return b; };
-    const bo = mk(true, '○'), bx = mk(false, '×');
+    const TF_SVG = { o: '<svg class="qk-tfi" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="8"/></svg>', x: '<svg class="qk-tfi" viewBox="0 0 64 64" aria-hidden="true"><path d="M13 13L51 51M51 13L13 51" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>' }; // 0.7.6：○×は 図の 記号（字の 大きさ・フォントで かわらない）
+    const bo = mk(true, TF_SVG.o), bx = mk(false, TF_SVG.x);
     return {
       el: wrap, auto: true, value: () => pick, ready: () => pick !== null,
       judge: (v) => ({ correct: v === !!q.answer, score: v === !!q.answer ? 1 : 0 }),
@@ -333,7 +344,7 @@ const BUILD = {
     const wrap = h('div'), need = asList(q.answer).length;
     if (q.showCount !== false) wrap.appendChild(h('p', 'qk-note', `${need}つ えらぼう`));
     else wrap.appendChild(h('p', 'qk-note', 'あてはまる ものを ぜんぶ えらぼう'));
-    const opts = h('div', 'qk-opts qk-ch' + (isLong(q.options) ? ' qk-long' : '')), on = new Set(), bs = [];
+    const opts = h('div', chCls(q.options)), on = new Set(), bs = [];
     const order = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     order.forEach((oi) => {
       const b = btn('', '<span class="num">　</span>' + optT(q.options[oi]), () => {
@@ -866,6 +877,8 @@ export function mountQuestion(root, question, opts = {}) {
     if (e.key === 'Enter' && kit.goBtn && !kit.goBtn.disabled && document.activeElement === document.body) { e.preventDefault(); submit(); }
   };
   document.addEventListener('keydown', onKey);
+  const markWrap = () => box.querySelectorAll('.qk-opts.qk-ch').forEach((o) => { const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; o.classList.toggle('qk-wrap', ts.some((t) => t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight || '0') * 1.5)); }); // 0.7.6：2行に なる 選択肢が あれば 文を 番号の すぐ 右から 左そろえ（国語の 島の 案）
+  requestAnimationFrame(markWrap); if (window.ResizeObserver) { const ro = new ResizeObserver(() => markWrap()); ro.observe(box); }
   box.classList.add('qk-quiet'); // 0.7.5：はじめの 答えに わくを 出さない（えらんだ ように 見える ため。英語の 島の 指摘）
   setTimeout(() => (part.focus ? part.focus() : null), 0);
 
