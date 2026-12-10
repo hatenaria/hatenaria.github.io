@@ -262,6 +262,9 @@ textarea.memo:focus{outline:none;border-color:#3b82f6}
 .memo-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:#fff;border-radius:24px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px;align-items:center;width:min(720px,calc(92*var(--vw)))}
 #quiz .qk-text.tate{max-height:none;height:clamp(220px,calc(calc(100*var(--vh)) - 330px),440px);font-size:24px;line-height:2}
 p.stem{font-size:28px;line-height:2.2;margin:4px 0 6px;text-align:center;font-family:var(--book)}
+#quiz .qk-island .qk-opts.qk-wrap{--qk-t-align:start}
+#quiz .qk-island .qk-opts.qk-wrap>.qk-b:has(>.num):has(>.qk-t){align-items:first baseline;align-content:start;justify-content:stretch}
+#quiz .qk-island .qk-opts.qk-wrap>.qk-b>.qk-t{text-align:left}
 #quiz p.stem.one{font-size:clamp(72px,calc(16*var(--vh)),120px)!important;line-height:1.25;margin:0 0 6px}   /* 画数・部首を 見る 1字は 大きく（校閲 2026-12） */
 b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:3px}
 .kb{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 3px}
@@ -609,7 +612,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.53.2', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.67.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -1352,7 +1355,12 @@ function showQ(){const mp=$('#memoPanel');if(mp)mp.remove();const q=S.list[S.i];
   if(S.listen){const mb=document.createElement('button');mb.type='button';mb.className='qk-rubybtn';mb.textContent='📝 メモ';mb.addEventListener('click',memoToggle);$('#qTools').prepend(mb);}
   else if(sayOf(q)){const tb=document.createElement('button');tb.type='button';tb.className='qk-rubybtn';tb.textContent='🔈 おとの たしかめ';tb.title='おとが でるか たしかめる（かいすうに かぞえない）';tb.addEventListener('click',soundCheck);$('#qTools').prepend(tb);if(!Q.done)$('#qTools').prepend(muteBtn());}
   limitPlays(q);
-  $('#qScroll').scrollTop=0;requestAnimationFrame(()=>{fitPsg();fitOvs();});}
+  $('#qScroll').scrollTop=0;requestAnimationFrame(()=>{fitPsg();markWrap();fitOvs();});}
+/* 選択肢が 2行に なる ときは、どの 選択肢も 番号を 1行目の いちばん 左に、文は 番号の すぐ 右から 左そろえ（2行目は 番号の 下を あける）。全教科 共通の きまり（先生 2026-12-09）。quiz-kit に 入るまで 島で する */
+function markWrap(){const o=$('#qBody .qk-opts.qk-ch');if(!o)return;o.classList.remove('qk-wrap');
+  const w=[...o.querySelectorAll('.qk-b>.qk-t')].some(t=>{const cs=getComputedStyle(t),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4;return t.getBoundingClientRect().height>lh*1.5;});
+  o.classList.toggle('qk-wrap',w);}
+addEventListener('resize',()=>requestAnimationFrame(markWrap));
 /* 文章が 入りきらない ときは、字を 小さく → 絵を かくして さらに 小さく（よこの スクロールを 出さない） */
 function fitPsg(){const ps=$('#qLeft .psg')||$('#books.on #bBody .psg');if(!ps)return;const vt=ps.querySelector('.vt');if(!vt)return;
   const g=ps.closest('#qLeft')?$('#qGrid'):null,qb=$('#qBody');if(g)g.classList.remove('wide');
