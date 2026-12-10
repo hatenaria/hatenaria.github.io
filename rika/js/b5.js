@@ -1,0 +1,3 @@
+/* たて向きで「よこむきに してね」が 出て いる ときは、うらの 画面を inert に する（算数の しまと 同じ） */
+(()=>{try{const mq=matchMedia('(orientation:portrait)');const f=()=>{for(const el of document.body.children){if(el.id==='rotate'||el.tagName==='SCRIPT'||el.tagName==='STYLE')continue;if(mq.matches){if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.dataset.rotInert='1';}}else if(el.dataset.rotInert){el.removeAttribute('inert');delete el.dataset.rotInert;}}};
+mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);new MutationObserver(f).observe(document.body,{childList:true});f();}catch(e){}})();

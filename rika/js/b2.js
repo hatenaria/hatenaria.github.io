@@ -1,0 +1,1 @@
+try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}

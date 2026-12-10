@@ -1,0 +1,2 @@
+/* 大きい 画面では、問題パネル・エリアの 画面を まとめて 大きく する（1920×1080 で 約1.05倍、1024×768 は 1倍） */
+(()=>{const f=()=>document.documentElement.style.setProperty('--qz',Math.max(1,Math.min(1.6,innerWidth/1820,innerHeight/1024)).toFixed(3));f();addEventListener('resize',f);})();
