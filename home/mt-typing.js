@@ -8,7 +8,7 @@
 //   ・3年から（1・2年は 先生の せってい typingLow が ある とき だけ。3年の ことばで）
 //   ・きろくは ホームだけ（えいごの しまの ☆とは まぜない）
 //   ・「かいて みよう」プリント：その しゅうの 40ごを 4せんに なぞる・かきうつす
-import { learnedUpTo } from '../common/kanji-grade.js?v=0.71.0';
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.72.0';
 
 export const TYPING_VERSION = '0.62.0';
 export const TYPE_FORM = 'eitype';

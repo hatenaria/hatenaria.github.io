@@ -95,6 +95,8 @@ export const FACES = {
   f04:  { name: 'おっとり',   src: 'face_04.webp' },
   f05:  { name: 'げんき',     src: 'face_05.webp' },
   f06:  { name: 'そばかす',   src: 'face_06.webp' },
+  f07:  { name: 'ウインク',   src: 'face_07.webp' }, // 画像依頼セット24（目・まゆ・口の 下に いつもの かおを けした はだの 絵を 重ねて ある）
+  f08:  { name: 'てれてれ',   src: 'face_08.webp' },
 };
 
 /** profile.hero で null（まだ決めていない）のときに使う値 */
