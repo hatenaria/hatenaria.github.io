@@ -3,7 +3,7 @@
 // 数えない もの：平日の がっこうの じかん（settings.schoolHours）、画面が 見えて いない とき、1分 さわって いない とき。
 // 5分前に お知らせ → 時間に なったら「いまの もんだいを おえたら おしまい」（3分）→ 「きょうは ここまで」。
 // 先生の 冒険の書・クラスに 入って いない 子には かからない。時間は 端末（冒険の書）ごと。
-import * as store from './store.js?v=0.70.10';
+import * as store from './store.js?v=0.71.0';
 
 export const PLAYTIME_VERSION = '1.0.0';
 const TICK = 15000, IDLE = 60000, WARN = 5 * 60000, GRACE = 3 * 60000;
