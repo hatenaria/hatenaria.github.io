@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.35.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.35.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -395,6 +395,12 @@ ruby{white-space:nowrap}
 #lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-prompt{text-align:center}
 /* 図が 高すぎて はみ出さない ように（4年 県の 地図 2026-12-10） */
 #lesson .qk.two .qk-media .sh-map svg{max-height:74vh;width:auto;max-width:100%;margin:0 auto;display:block}
+/* 分ける 問題の 箱を ひくく（はみ出しよけ 2026-12-11） */
+#lesson .qk-group{min-height:92px}#lesson .qk-group>.qk-gname{min-height:44px}
+/* 5つ 以上の 選択肢（長くない もの）が 1列で はみ出す ときは 2列に（ホームに 報告ずみ 2026-12-11） */
+#lesson .qk:not(.two) .qk-opts.qk-ch:not(.qk-long):not(.qk-short):has(>.qk-b:nth-child(5)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,820px);margin-left:auto;margin-right:auto}
+#lesson .qk:not(.two) .qk-opts.qk-ch:not(.qk-long):not(.qk-short):has(>.qk-b:nth-child(5))>.qk-b{max-width:none}
+#lesson .qk.nen-done .qk-row,#lesson .qk.nen-done .qk-opts,#lesson .qk.nen-done .qk-note{display:none}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -415,7 +421,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.35.0</div>
+  <div id="ver">しゃかいの しま v0.35.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -579,7 +585,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.2', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.7', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -607,7 +613,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.35.0',APP_ID='shakai-island';
+const APP_VERSION='0.35.1',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
