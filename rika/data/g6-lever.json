@@ -97,7 +97,8 @@
    "skill": "rika.g6.A.lever.u1#points",
    "text": "棒を​支える​ところを[[0]]、力を​加える​ところを[[1]]、物に​力が​はたらく​ところを[[2]]という。",
    "kan": "chi",
-   "no": "り6-001"
+   "no": "り6-001",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -168,7 +169,8 @@
    "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
    "kan": "chi",
-   "no": "り6-004"
+   "no": "り6-004",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -265,7 +267,7 @@
    "id": "rika.g6.lever.q09",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り6-009"
   },
   {
@@ -290,7 +292,8 @@
    "skill": "rika.g6.A.lever.u2#balance",
    "text": "てこが​水平に​つり合うのは、左右の​うでで「力の​大きさ×支点からの​きょり」が[[0]]とき。",
    "kan": "chi",
-   "no": "り6-010"
+   "no": "り6-010",
+   "hold": "retired"
   },
   {
    "kind": "number",
@@ -341,7 +344,8 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "kan": "chi",
-   "no": "り6-013"
+   "no": "り6-013",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -395,7 +399,8 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "kan": "chi",
-   "no": "り6-016"
+   "no": "り6-016",
+   "hold": "retired"
   },
   {
    "kind": "number",
@@ -418,18 +423,25 @@
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g6.lever.calc",
-   "prompt": "60gの​おもりを、支点から​左に​20cmの​ところに​つるしました。重さの​分からない​おもりⓐを​右に​10cmの​ところに​つるすと​左が​下がり、右に​20cmの​ところに​つるすと​右が​下がりました。ⓐの​重さに​ついて​言える​ことは​どれですか。",
+   "prompt": "図の​実験用て​この​左の​うでの​目もり2に、60gの​おもりを​つるしました。重さの​分からない​おもりを​右の​目もり2に​つるすと​左が​下がり、目もり4に​つるすと​右が​下がりました。この​おもりの​重さに​ついて​言える​ことは​どれですか。",
    "hints": [
-    "左は​60×20＝1200。右10cmの​ときと​20cmの​ときで、ⓐ×きょりは​1200より​大きいか​小さいか​考えよう。"
+    "左が​下がるのは、右の​重さ×目もりが 左より 小さい ときだね。"
    ],
-   "explain": "右10cmで​左が​下がるので、ⓐ×10は​1200より​小さく、ⓐは​120gより​軽いです。右20cmで​右が​下がるので、ⓐ×20は​1200より​大きく、ⓐは​60gより​重いです。",
+   "explain": "左は​60×2＝120です。目もり2で​左が​下がったので、□×2は​120より​小さく、おもりは​60gより​軽いです。目もり4で​右が​下がったので、□×4は​120より​大きく、おもりは​30gより​重いです。",
    "options": [
-    "60gより​重く、120gより​軽い",
     "30gより​重く、60gより​軽い",
-    "120gより​重く、180gより​軽い",
-    "20gより​重く、30gより​軽い"
+    "30gより​軽い",
+    "60gより​重い",
+    "60gと​同じ​重さ"
    ],
    "answer": 0,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_range.webp",
+     "alt": "左の​うでの​目もり2に​60gの​おもりを​つるした​実験用てこ"
+    }
+   ],
+   "hold": "figure",
    "id": "rika.g6.lever.q18",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
@@ -634,7 +646,8 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",
    "kan": "chi",
-   "no": "り6-026"
+   "no": "り6-026",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -660,27 +673,22 @@
    "no": "り6-027"
   },
   {
-   "kind": "fill",
+   "kind": "choice",
    "set": "u4",
    "tag": "rika.g6.lever.scale",
-   "prompt": "あなに​あてはまる​ことばを​えらぼう。",
+   "prompt": "うでの​長さが​左右​同じで、皿に​物を​のせて​重さを​くらべる​道具は​どれですか。",
    "hints": [],
-   "explain": "支点から​左右​同じ​きょりに​のせた​物が​つり合う​ことを​利用した​道具を、てんびんと​いいます。",
-   "blanks": [
-    {
-     "answer": "てんびん",
-     "options": [
-      "てんびん",
-      "ばね",
-      "温度計",
-      "電流計"
-     ]
-    }
+   "explain": "てんびんは、支点から​左右​同じ​きょりに​皿が​あり、のせた​物の​重さが​等しい​ときに​水平に​つり合います。さおばかりは​左右の​うでの​長さが​ちがい、ばねは​かりは​ばねの​のびで​重さを​はかります。",
+   "options": [
+    "てんびん",
+    "ばねはかり",
+    "さおばかり"
    ],
+   "answer": 0,
    "id": "rika.g6.lever.q28",
    "level": "basic",
    "skill": "rika.g6.A.lever.u4#measure",
-   "text": "支点から​左右​同じ​きょりに​物を​のせると、重さが​等しい​ときに​つり合う。この​きまりを​利用して、重さを​くらべたり​はかったり​する​道具を[[0]]という。",
+   "shuffle": true,
    "kan": "chi",
    "no": "り6-028"
   },
@@ -726,7 +734,7 @@
   },
   {
    "kind": "choice",
-   "set": "u4",
+   "set": "u1",
    "tag": "rika.g6.lever.inquiry",
    "prompt": "「力点の​位置を​変えると、手ごたえは​どう​変わるか」を​調べます。正しい​調べ方は​どれですか。",
    "hints": [
@@ -742,7 +750,7 @@
    "answer": 0,
    "id": "rika.g6.lever.q31",
    "level": "basic",
-   "skill": "rika.g6.A.lever.u4#measure",
+   "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
    "kan": "shi",
    "no": "り6-031"
@@ -783,7 +791,8 @@
    "set": "adv",
    "skill": "rika.g6.A.lever.u2#balance",
    "kan": "shi",
-   "no": "り6-033"
+   "no": "り6-033",
+   "hold": "retired"
   },
   {
    "kind": "number",
@@ -863,28 +872,49 @@
    "no": "り6-037"
   },
   {
-   "kind": "choice",
+   "kind": "fill",
    "set": "u1",
    "tag": "rika.g6.lever.points",
-   "prompt": "図の​てこで、支点はア⁠〜⁠ウの​どれですか。",
+   "prompt": "図の​てこのア⁠〜⁠ウは、それぞれ​何と​いう​点ですか。",
    "hints": [],
-   "explain": "台で​支えて​いるイが​支点です。手で​おして​いるアが​力点、すなぶくろを​つるして​いる​ウが​作用点です。",
-   "options": [
-    "ア",
-    "イ",
-    "ウ"
-   ],
-   "answer": 1,
-   "shuffle": false,
-   "media": [
+   "explain": "手で​力を​加えて​いるアが​力点、台で​棒を​支えて​いるイが​支点、箱を​つるして​箱に​力が​はたらいて​いる​ウが​作用点です。",
+   "blanks": [
     {
-     "img": "assets/fig/fig_g6_lever.webp",
-     "alt": "てこの図"
+     "answer": "力点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
+    },
+    {
+     "answer": "支点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
+    },
+    {
+     "answer": "作用点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
     }
    ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_box.webp",
+     "alt": "台で​支えた​棒の​左はしを​手で​おし、右はしに​箱を​つるした​てこ"
+    }
+   ],
+   "hold": "figure",
    "id": "rika.g6.lever.q33",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
+   "text": "ア[[0]]　イ[[1]]　ウ[[2]]",
    "kan": "chi",
    "no": "り6-100"
   },
@@ -912,7 +942,8 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
    "kan": "chi",
-   "no": "り6-101"
+   "no": "り6-101",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -987,7 +1018,8 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "kan": "chi",
-   "no": "り6-107"
+   "no": "り6-107",
+   "hold": "retired"
   },
   {
    "kind": "number",
@@ -1000,10 +1032,11 @@
    "unit": "こ",
    "media": [
     {
-     "img": "assets/fig/fig_g6_lever_balance.webp",
-     "alt": "目もりの​ついた​実験用てこ"
+     "img": "assets/fig/fig_g6_lever_balance_wide.webp",
+     "alt": "左の​うでの​目もり2に​おもりを​3こ​つるした​実験用てこ"
     }
    ],
+   "hold": "figure",
    "id": "rika.g6.lever.q38",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
@@ -1035,11 +1068,12 @@
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
    "kan": "chi",
-   "no": "り6-109"
+   "no": "り6-109",
+   "hold": "retired"
   },
   {
    "kind": "choice",
-   "set": "u2",
+   "set": "u1",
    "tag": "rika.g6.lever.easy",
    "prompt": "図の​てこで、手で​おす​位置（ア）を​支点から​遠く​すると、手ごたえは​どう​なりますか。",
    "hints": [],
@@ -1058,7 +1092,7 @@
    ],
    "id": "rika.g6.lever.q40",
    "level": "basic",
-   "skill": "rika.g6.A.lever.u2#balance",
+   "skill": "rika.g6.A.lever.u1#points",
    "shuffle": true,
    "kan": "chi",
    "no": "り6-358"
@@ -1083,6 +1117,205 @@
    "shuffle": true,
    "kan": "chi",
    "no": "り6-359"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.lever.balance",
+   "prompt": "図の​てこは、左の​うでが​下がりました。水平に​つり合わせるには、右の​おもりを​ア・イの​どちらへ​動かすと​よいですか。",
+   "hints": [
+    "右の「重さ×目もり」を​大きく​するには、どう​すれば​いいかな。"
+   ],
+   "explain": "左は 2×3＝6、右は 2×2＝4 で、左の​方が​大きいので​左が​下がって​います。右の​おもりを​支点から​遠ざけて​目もり3に​すると、2×3＝6 で​左右が​等しく​なり、つり合います。",
+   "options": [
+    "ア（支点に​近づける）",
+    "イ（支点から​遠ざける）",
+    "どちらへ​動かしても​変わらない"
+   ],
+   "answer": 1,
+   "shuffle": false,
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_lever_tilt.webp",
+     "alt": "左が​下がった​実験用て​こと、右の​おもりを​動かす​向きア・イ"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g6.lever.q42",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "kan": "chi",
+   "no": "り6-397"
+  },
+  {
+   "kind": "multi",
+   "set": "u2",
+   "tag": "rika.g6.lever.calc",
+   "prompt": "棒の​まん中を​台で​支え、支点から​左に​20cmの​ところに、重さの​分からない​箱を​つるしました。右に​50gの​おもりを​つるすと、支点から​10cmでは​左が​下がり、30cmでは​右が​下がりました。箱の​重さに​ついて​言える​ことを、すべて​えらぼう。",
+   "hints": [
+    "おもりが​10cmの​ときと​30cmの​ときで、左と​右の「重さ×きょり」の​どちらが​大きいかを​考えよう。"
+   ],
+   "explain": "10cmで​左が​下がったので、箱×20は 50×10＝500 より​大きく、箱は​25gより​重いです。30cmで​右が​下がったので、箱×20は 50×30＝1500 より​小さく、箱は​75gより​軽いです。50gより​重いか​どうかは、この​結果だけでは​分かりません。",
+   "options": [
+    "箱は​25gより​重い",
+    "箱は​75gより​軽い",
+    "箱は​50gより​重い",
+    "箱は​20gより​軽い"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "id": "rika.g6.lever.q43",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "shuffle": true,
+   "showCount": false,
+   "kan": "shi",
+   "no": "り6-398"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g6.lever.tools",
+   "prompt": "図の​せんぬきのア⁠〜⁠ウは、それぞれ​何と​いう​点ですか。",
+   "hints": [
+    "せんぬきを​動かした​とき、動かない​ところは​どこかな。"
+   ],
+   "explain": "王かんの​上に​かかって​動かない​ウが​支点、手で​持つイが​力点、王かんの​ふちを​持ち上げる​アが​作用点です。せんぬきは、作用点が​支点と​力点の​間に​あります。",
+   "blanks": [
+    {
+     "answer": "作用点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
+    },
+    {
+     "answer": "力点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
+    },
+    {
+     "answer": "支点",
+     "options": [
+      "支点",
+      "力点",
+      "作用点"
+     ]
+    }
+   ],
+   "media": [
+    {
+     "img": "assets/fig/fig_g6_opener_points.webp",
+     "alt": "せんぬきで​王かんを​開ける​ところ（ア⁠〜⁠ウの​記号つき）"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g6.lever.q44",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "text": "ア[[0]]　イ[[1]]　ウ[[2]]",
+   "kan": "chi",
+   "no": "り6-399"
+  },
+  {
+   "kind": "choice",
+   "set": "u2",
+   "tag": "rika.g6.lever.balance",
+   "prompt": "表は、実験用て​この​左の​目もり2に​30gの​おもりを​つるし、右の​おもりの​重さを​変えて、水平に​つり合った​目もりを​調べた​結果です。言える​ことは​どれですか。",
+   "hints": [
+    "どの​行でも​同じに​なる​計算は​ないかな。"
+   ],
+   "explain": "右は 10×6、20×3、30×2、60×1 で、どれも​60です。左も 30×2＝60 なので、「おもりの​重さ×目もりの​数」が​左右で​等しい​ときに、つり合う​ことが​分かります。",
+   "options": [
+    "おもりの​重さ×目もりの​数が、左右で​等しい",
+    "右の​おもりが​重いほど、支点から​遠くで​つり合う",
+    "右の​おもりの​重さが​2倍に​なると、目もりの​数も​2倍に​なる",
+    "おもりの​重さと​目もりの​数を​たした​数が、左右で​等しい"
+   ],
+   "answer": 0,
+   "media": {
+    "table": {
+     "head": [
+      "右の​おもりの​重さ",
+      "つり合った​目もり"
+     ],
+     "rows": [
+      [
+       "10g",
+       "6"
+      ],
+      [
+       "20g",
+       "3"
+      ],
+      [
+       "30g",
+       "2"
+      ],
+      [
+       "60g",
+       "1"
+      ]
+     ]
+    }
+   },
+   "id": "rika.g6.lever.q45",
+   "level": "basic",
+   "skill": "rika.g6.A.lever.u2#balance",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-400"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.lever.easy",
+   "prompt": "重い​ドアを​おして​開ける​とき、いちばん​小さな​力で​開けられるのは、どこを​おした​ときですか。",
+   "hints": [
+    "ドアが​回る​とき、動かない​ところは​どこかな。"
+   ],
+   "explain": "ドアは​ちょうつがいを​支点に​して​回ります。おす​ところ（力点）が​支点から​遠いほど、小さな​力で​開ける​ことが​できます。",
+   "options": [
+    "ちょうつがいから​遠い​ところ",
+    "ちょうつがいに​近い​ところ",
+    "ドアの​まん中",
+    "どこを​おしても​同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.lever.a6",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-401"
+  },
+  {
+   "kind": "choice",
+   "tag": "rika.g6.lever.easy",
+   "prompt": "荷物を​運ぶ​一輪車で、持ち手を​楽に​持ち上げるには、荷物を​どこに​のせると​よいですか。",
+   "hints": [
+    "一輪車を​持ち上げる​とき、支点に​なるのは​どこかな。"
+   ],
+   "explain": "一輪車は、タイヤの​じくが​支点、荷物を​のせた​ところが​作用点、持ち手が​力点の​てこです。作用点が​支点に​近いほど、小さな​力で​持ち上げられます。",
+   "options": [
+    "タイヤに​近い​ところ",
+    "持ち手に​近い​ところ",
+    "どこに​のせても​同じ"
+   ],
+   "answer": 0,
+   "id": "rika.g6.lever.a7",
+   "level": "adv",
+   "set": "adv",
+   "skill": "rika.g6.A.lever.u3#tools",
+   "shuffle": true,
+   "kan": "shi",
+   "no": "り6-402"
   }
  ],
  "numbers": [
@@ -1269,7 +1502,7 @@
   {
    "no": "り6-031",
    "id": "rika.g6.lever.q31",
-   "world": "かざぐるまの みさき／重さをくらべる・はかる",
+   "world": "かざぐるまの みさき／てこの3つの点",
    "level": "basic"
   },
   {
@@ -1353,7 +1586,7 @@
   {
    "no": "り6-358",
    "id": "rika.g6.lever.q40",
-   "world": "かざぐるまの みさき／てこのつり合い",
+   "world": "かざぐるまの みさき／てこの3つの点",
    "level": "basic"
   },
   {
@@ -1361,6 +1594,42 @@
    "id": "rika.g6.lever.q41",
    "world": "かざぐるまの みさき／てこを利用した道具",
    "level": "basic"
+  },
+  {
+   "no": "り6-397",
+   "id": "rika.g6.lever.q42",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-398",
+   "id": "rika.g6.lever.q43",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-399",
+   "id": "rika.g6.lever.q44",
+   "world": "かざぐるまの みさき／てこを利用した道具",
+   "level": "basic"
+  },
+  {
+   "no": "り6-400",
+   "id": "rika.g6.lever.q45",
+   "world": "かざぐるまの みさき／てこのつり合い",
+   "level": "basic"
+  },
+  {
+   "no": "り6-401",
+   "id": "rika.g6.lever.a6",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り6-402",
+   "id": "rika.g6.lever.a7",
+   "world": "かざぐるまの みさき／はってん",
+   "level": "adv"
   }
  ]
 }
