@@ -14,7 +14,7 @@
 // 重ねる順（共通仕様書 2-4）：奥の髪 → 体 → 服 → アクセサリー → 手前の髪
 // 画像が読めないときは createHero が例外を投げる。呼ぶ側で仮の絵に切り替える
 // =====================================================================
-import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, FACES, DEFAULTS } from './parts.js?v=0.70.3';
+import { SHEET, BODY, HAIRS, HAIR_COLORS, HAIR_COLOR_STOPS, OUTFITS, ACCESSORIES, FACES, DEFAULTS } from './parts.js?v=0.70.4';
 
 export const HERO_VERSION = '1.3.0'; // 1.3.0：かお（FACES）
 const { cellW: CW, cellH: CH, footX: FX, footY: FY, dirs: DIRS } = SHEET;

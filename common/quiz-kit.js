@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.70.3';
-import { nearest } from './keynav.js?v=0.70.3';
+import { installFitText } from './fit-text.js?v=0.70.4';
+import { nearest } from './keynav.js?v=0.70.4';
 
-export const QUIZ_KIT_VERSION = '0.7.9'; // 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.10'; // 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -228,6 +228,7 @@ const CSS = `
 .qk-island .qk-opts:not(.qk-tf)>.qk-b:has(>.num):has(>.qk-t){align-items:first baseline;align-content:center}
 .qk-island .qk-opts.qk-wrap{--qk-t-align:start}
 .qk-island .qk-opts.qk-wrap>.qk-b>.qk-t{text-align:left}
+.qk-opts.qk-long.qk-wrap>.qk-b,.qk-island .qk-opts.qk-long.qk-wrap>.qk-b{line-height:1.35;padding-top:6px;padding-bottom:6px} /* 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを 少し つめる（字の 大きさは そのまま。理科の 図つき 4問が 25px はみ出した） */
 .qk-island .qk-opts.qk-ch.qk-long{display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;min-width:min(100%,480px);max-width:100%;margin-left:auto;margin-right:auto;--qk-t-align:start}
 .qk-island .qk-opts.qk-ch.qk-long>.qk-b{max-width:none;padding-left:22px;padding-right:72px;column-gap:14px}
 .qk-island .qk-go{border-radius:999px;background:var(--_ac);color:#fff;font-weight:900;box-shadow:0 6px 0 var(--_acd)}
