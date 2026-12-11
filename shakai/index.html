@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.33.1（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.34.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -212,7 +212,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 /* 問題文の 左よせ・選択肢の 番号の そろえ方は 共通の quiz-kit 0.7.4 に まかせる（先生の 決定 2026-12-07） */
 #lesson .qk:not(.two) .qk-prompt{margin-left:auto;margin-right:auto} /* 上の margin で 左に よって いた。かたまりは 中央 */
 /* 選択肢の 字の 大きさ・ならべ方・○×は quiz-kit 0.7.6 に まかせる（ホーム 2026-12-09）。島は 色と 形だけ */
-#lesson .qk-b{min-height:66px;font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
+#lesson .qk-b{font-weight:700;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--shadow);border:3px solid transparent;padding:8px 16px;line-height:1.45}
 #lesson .qk-b:hover{border-color:var(--ac)}
 #lesson .qk-b:active,#lesson .qk-b.press{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow)}
 #lesson .qk-b .num{background:var(--ac);color:#fff}
@@ -235,6 +235,21 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 .sh-map.sm{width:min(360px,100%)}
 .sh-map.wide{width:min(760px,100%)}
 .qk.two .sh-map,.qk.two .sh-map.wide{width:100%}
+/* 📅 年表（6年 歴史）：ルビつきの 表。横長の 画面では 左の 列いっぱい。字は 問題文に 近い 大きさ */
+#lesson .sh-nen{width:min(640px,100%)}
+#lesson .sh-nen table{width:100%;margin:0;border-collapse:separate;border-spacing:0;background:#fffdf6;border-radius:18px;box-shadow:0 5px 0 var(--line);overflow:hidden;font-size:21px;line-height:1.3;text-align:left}
+#lesson .sh-nen caption{font-weight:900;font-size:20px;padding:0 0 4px;color:#3d3328}
+#lesson .sh-nen th,#lesson .sh-nen td{border:none;padding:5px 12px;vertical-align:middle;background:none}
+#lesson .sh-nen th{width:4.6em;white-space:nowrap;text-align:right;font-weight:900;color:#3d3328;border-right:3px solid #c8b98f}
+#lesson .sh-nen td{font-weight:700;color:#3d3328}
+#lesson .sh-nen tr:nth-child(odd){background:#f3ecda}
+#lesson .sh-nen tr.hi{background:#ffe08a}
+#lesson .sh-nen tr.hi th::before{content:'▶ ';color:#d9622b}
+#lesson .sh-nen rt{font-size:.5em;font-weight:700}
+#lesson .sh-nen.many table{font-size:19px}
+#lesson .sh-nen.many th,#lesson .sh-nen.many td{padding:3px 12px}
+#lesson .qk-after{grid-column:1/-1;margin:16px auto 150px;width:min(640px,100%)} /* 下の 150px：フクロウの ふきだしに かくれない */
+#lesson .qk:has(.qk-after) .qk-go,#lesson .qk:has(.qk-after) .qk-opts:not(:has(.qk-b:not(.used))){display:none} /* 答えた あとは 空の ところを つめる */
 .qk-media img.kigo{width:140px;height:140px;background:#fff;border:none;border-radius:24px;box-shadow:0 5px 0 var(--line)}
 .qk-b img{width:72px;height:72px;background:#fff;border-radius:14px}
 /* 絵カードの 選択肢（4まいを 横に。せまい 画面は 2まいずつ） */
@@ -279,7 +294,7 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
   .talk .face{width:64px;height:64px}
 }
 @media (max-height:700px){
-  #lesson .qk-b{min-height:58px;font-size:20px}#lesson .qk-prompt{font-size:21px;margin-bottom:10px}
+  #lesson .qk-prompt{font-size:21px;margin-bottom:10px}
   .talk .tx{font-size:18px}.ubtn{min-height:64px}.aside .nushi{width:110px}
 }
 
@@ -346,7 +361,7 @@ ruby{white-space:nowrap}
 @media (orientation:portrait){#rotate{display:flex}}
 /* 問題画面を 高さ（vh）に あわせて 大きく（ホーム 0.61.0：よこ画面では 高さが 先に 足りなく なる。ボタンは 指で 押せる 64px 以上） */
 #lesson .qk-prompt{font-size:clamp(20px,4vh,40px)}
-#lesson .qk-b{min-height:clamp(64px,10.5vh,116px);font-size:clamp(20px,3.5vh,34px)}
+/* 選択肢ボタンの 幅・高さ・字の 大きさは quiz-kit 0.7.8 に まかせる（ホーム 2026-12-10） */
 #lesson .qk-go{min-height:clamp(64px,9.5vh,100px);font-size:clamp(20px,3.4vh,32px)}
 #lesson .qk-text{font-size:clamp(22px,4vh,40px)}
 #lesson .qk-note{font-size:clamp(15px,2.4vh,22px)}
@@ -370,6 +385,11 @@ ruby{white-space:nowrap}
 /* 国旗を むすぶ 問題（校閲 2026-12-09）：旗は 横に 小さく */
 #lesson .qk-match .qk-b img{width:auto;height:46px;border-radius:2px;background:none;box-shadow:0 0 0 1px #d8d2c2;vertical-align:middle}
 #lesson .qk-match .qk-b:has(img){display:flex;align-items:center;gap:16px;min-height:60px}
+/* 絵の 選択肢で、図が なく 出典の 文だけの ときは 2列に しない（6年 校閲 2026-12-09） */
+#lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)){display:block}
+#lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-opts.pic{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-media{order:9;margin-top:8px}
+#lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-prompt{text-align:center}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -390,7 +410,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.33.1</div>
+  <div id="ver">しゃかいの しま v0.34.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -554,7 +574,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.0', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.2', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -582,7 +602,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.33.1',APP_ID='shakai-island';
+const APP_VERSION='0.34.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;

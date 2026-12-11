@@ -1,10 +1,10 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
-import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.0';
-const ISLAND_VERSION = '0.33.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
-import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.0';
-import * as Rv from '../common/review.js?v=0.70.0'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
-import { openLearnMap } from '../common/learn-map.js?v=0.70.0'; // 14-8：みちのりと 6年間の ちず
+import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.2';
+const ISLAND_VERSION = '0.34.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.2';
+import * as Rv from '../common/review.js?v=0.70.2'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
+import { openLearnMap } from '../common/learn-map.js?v=0.70.2'; // 14-8：みちのりと 6年間の ちず
 import { UNITS, PLACES_INFO } from './data/units.js';
 import { QNO } from './data/qno.js'; // 14-11：問題番号の 台帳
 import { KIGO_BY } from './data/kigo.js';
@@ -80,9 +80,11 @@ function qNo(q) {
   const g = (TAGS[q.tag] || {}).grade || '';
   return `し${g}-${String(q.id).slice(-12)}`.slice(0, 16);
 }
+/** 図の HTML の 中の {漢字|よみ} を ふりがなの 設定どおりに ruby に する（年表：media.furi・after） */
+const furiHtml = (h) => F(h).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
 function prepQ(q) {
   const f = (o) => (o && typeof o === 'object' ? { ...o, label: F(o.label) } : F(o));
-  return { ...q, no: qNo(q), prompt: F(q.prompt), hints: (q.hints || []).map(F), ...(q.options ? { options: q.options.map(f) } : {}), ...(q.items ? { items: q.items.map(f) } : {}), ...(q.pairs ? { pairs: q.pairs.map((x) => x.map(f)) } : {}), ...(q.groups ? { groups: q.groups.map(F) } : {}) };
+  return { ...q, no: qNo(q), prompt: F(q.prompt), ...(q.media && q.media.furi ? { media: { html: furiHtml(q.media.html) } } : {}), hints: (q.hints || []).map(F), ...(q.options ? { options: q.options.map(f) } : {}), ...(q.items ? { items: q.items.map(f) } : {}), ...(q.pairs ? { pairs: q.pairs.map((x) => x.map(f)) } : {}), ...(q.groups ? { groups: q.groups.map(F) } : {}) };
 }
 
 // ---------- 単元と コース ----------
@@ -201,12 +203,12 @@ export async function openPlace(place) {
     const row = document.createElement('div'); row.className = 'ulist';
     let no = 0;
     for (const u of g.units) for (const c of u.courses) {
-      no++;
+      if (c.extra !== 'nen') no++; // 📅 年表で たしかめ は 番号を ふやさない（前からの 番号を かえない）
       const open = await courseOpen(c), st = starOf(c.id);
       const nm = g.floor && (u.courses.length === 1 || c === u.courses[0]) ? u.ruby : c.ruby; // れきしの とう：単元の さいしょの ボタンは 単元名（「れんしゅう」だけでは どの 時代か 分からない）
       const tf = g.floor && u.courses[0] === c ? tbOf(u.id) : null; // れきしの とう：教科書の 番号と 印は 単元の さいしょの ボタンに
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${tf ? `<span class="tbno">📘${tf.no}</span>` : ''}${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}${g.floor && u.courses[0] === c ? markH(u.id) : ''}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : c.extra === 'nen' ? '📅' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${tf ? `<span class="tbno">📘${tf.no}</span>` : ''}${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}${g.floor && u.courses[0] === c ? markH(u.id) : ''}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
@@ -241,7 +243,7 @@ export async function openPlace(place) {
 }
 // ---------- とっくんの やかた・なるほど こや（共通 apps.js 0.4.5〜） ----------
 let APPS_MOD = null;
-const appsLoad = import('../common/apps.js?v=0.70.0').then((m) => { APPS_MOD = m; }).catch(() => {});
+const appsLoad = import('../common/apps.js?v=0.70.2').then((m) => { APPS_MOD = m; }).catch(() => {});
 function appsHere(o = {}) { try { return APPS_MOD ? APPS_MOD.appsFor({ subject: 'shakai', ...o }) : []; } catch { return []; } }
 const apic = (f, e) => `<img class="apic" src="../assets/apps/${f}.webp" alt="" onerror="this.replaceWith('${e}')">`;
 let apFrom = null; // こやから 来た ときは もとの エリアに もどる
@@ -382,6 +384,8 @@ function onAnswer(r) {
 }
 function finishQ(q, status) {
   L.res.push({ q, status });
+  // 年表の ならべかえ：答えた あとに 年表で たしかめる（q.after）
+  if (q.after && !$('#lQ .qk-after')) { const at = $('#lQ .qk-go') || $('#lQ .qk-no'), hh = `<div class="qk-after">${furiHtml(q.after.html)}</div>`; if (at) at.insertAdjacentHTML('beforebegin', hh); else $('#lQ .qk')?.insertAdjacentHTML('beforeend', hh); setTimeout(() => $('#lQ .qk-after')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400); }
   noteAfter(q.tag, status);
   // 13-6 その場で やり直し：まちがえた タグは、セットの おわりに 同じ タグの ちがう 問題を もう1問（最大2問。☆には 数えない）
   if (L.i === L.qs.length - 1 && !L.redoAdded && L.mode !== 'test') {
@@ -494,6 +498,13 @@ function testSet(u) {
   let shi = spread(pool.shi, Math.min(TEST_N - TEST_CHI, pool.shi.length));
   let chi = spread(pool.chi, Math.min(TEST_N - shi.length, pool.chi.length));
   if (chi.length + shi.length < TEST_N) shi = shi.concat(spread(pool.shi.filter((q) => !shi.includes(q)), TEST_N - chi.length - shi.length));
+  // 📅 年表の ある 単元（時代の さいご）：知識の 問題の うち 2問を「古い 順に ならべる」に する（先生 2026-12-10）
+  const nen = u.courses.filter((c) => c.extra === 'nen').flatMap((c) => c.tags);
+  if (nen.length && chi.length >= 2) {
+    const g = genOf(nen[0]), avoid = new Set(), add = [];
+    for (let k = 0; k < 2 && g; k++) { try { const q = g.makeQuestion(nen[0], { R: R(), rnd, avoid, units: null, only: 'o' }); q.kan = 'chi'; add.push(q); } catch (e) { break; } }
+    if (add.length) chi = chi.slice(0, chi.length - add.length).concat(add);
+  }
   return [...chi, ...shi];
 }
 function startTest(u) {

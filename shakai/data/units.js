@@ -1,7 +1,7 @@
 // しゃかいの しま：単元と コース（東京書籍『新編 新しい社会』令和6年度版の 順）
 // 単元ID：shakai.g（学年）.u（番号）（共通仕様書2-6）。コース：単元ID#番号（宿題・先生の 開け閉めに 使う）
 // tags：そのコースで 出す つまずきの 種類（data/q-*.js の TAGS）。n：1回の 問題数
-import { UNIT_NAMES, tagsOfUnit } from './q-hist6.js';
+import { UNIT_NAMES, tagsOfUnit, nenTagsOfUnit, TAGS as TAGSH } from './q-hist6.js';
 import { UNIT_NAMES6, UNIT_TAGS6, TAGS as TAGS6 } from './q-seiji6.js';
 import { UNIT_NAMES5, UNIT_TAGS5, TAGS as TAGS5 } from './q-5ge.js';
 import { UNIT_NAMES5J, UNIT_TAGS5J, TAGS as TAGS5J } from './q-5jou.js';
@@ -95,7 +95,9 @@ export const UNITS = [
   ...Object.keys(UNIT_NAMES).map(Number).map((u) => {
     const id = 'shakai.g6.u' + String(u).padStart(2, '0'), floor = u <= 7 ? 1 : u <= 12 ? 2 : 3;
     return { id, grade: 6, place: 'tou', floor, name: UNIT_NAMES[u][0], ruby: UNIT_NAMES[u][1], book: '東京書籍 6年 歴史編',
-      courses: [{ id: id + '#1', name: 'れんしゅう', ruby: 'れんしゅう', tags: tagsOfUnit(u) }] };
+      courses: [{ id: id + '#1', name: 'れんしゅう', ruby: 'れんしゅう', tags: tagsOfUnit(u) },
+        // 📅 年表で たしかめ：時代ごとの 年表の コース（extra：単元の ☆・まとめテストには 入れない。番号も ふやさない）
+        ...nenTagsOfUnit(u).map((t) => ({ id: id + '#nen', name: TAGSH[t].label, ruby: TAGSH[t].ruby, tags: [t], extra: 'nen' }))] };
   }),
   {
     id: 'shakai.g6.ok', grade: 6, place: 'tou', floor: 4, name: '屋上（総まとめ）', ruby: '{屋上|おくじょう}（{総|そう}まとめ）', book: '東京書籍 6年 歴史編',
