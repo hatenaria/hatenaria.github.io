@@ -8,7 +8,7 @@
 // 紙に できない 問題（読み上げを 聞く など）は 入れない（入って いたら はぶいて、skipped に 数を 返す）。
 // 子どもが 見る 画面の ことばは、ひらがな・カタカナだけ。
 
-import { rich, answerText } from './quiz-kit.js?v=0.70.8';
+import { rich, answerText } from './quiz-kit.js?v=0.70.9';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
 export const PRINT_KIT_VERSION = '0.4.1'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右

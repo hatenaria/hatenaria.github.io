@@ -88,7 +88,7 @@ export const ACCESSORIES = {
 /** かお（画像依頼セット18）。体の 上段（立ち）の 4コマに 合わせた 768×256。上むきの コマは からっぽ。
  *  base は 体に 描いて ある いつもの かお。いちど えらんだら かえられない（ホームで faceSet） */
 export const FACES = {
-  base: { name: 'いつもの かお', src: null },
+  base: { name: 'いつもの', src: null },
   f01:  { name: 'にっこり',   src: 'face_01.webp' },
   f02:  { name: 'まんまる',   src: 'face_02.webp' },
   f03:  { name: 'きりっ',     src: 'face_03.webp' },

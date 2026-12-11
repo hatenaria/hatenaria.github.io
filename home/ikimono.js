@@ -1,7 +1,7 @@
 // ハテナリア ホーム：🦋 いきものかん（0.41.0）
 // 「むしとりの はら」で いきものを つかまえて、こん虫か どうかを 見わける（3年 理科「こん虫の 体の つくり」）
 // あそびけん 1まいで 30びょう。え：画像依頼セット12（いきもの は 写実的）
-import { playAllowed } from './lab.js?v=0.70.8';
+import { playAllowed } from './lab.js?v=0.70.9';
 export const IKIMONO_VERSION = '0.41.0';
 const A = 'assets/mushi/';
 const ROUND = 30;
@@ -38,7 +38,7 @@ export const OTHERS = [
 ];
 const INSECT_TIP = 'あたま・むね・はらの 3つに わかれて、あし 6ぽんが むねから でて いるね。';
 const GROW = { pupa: 'たまご → ようちゅう → さなぎ → せいちゅう', none: 'たまご → ようちゅう → せいちゅう（さなぎに ならない）' };
-const imgOf = (c) => `${A}${c.img || 'mushi_' + c.id}.webp?v=0.70.8`;
+const imgOf = (c) => `${A}${c.img || 'mushi_' + c.id}.webp?v=0.70.9`;
 function pick() {
   const all = [...MUSHI.map((c) => [c, c.rare ? 1 : 8, true]), ...OTHERS.map((c) => [c, 12, false])];
   const tot = all.reduce((a, x) => a + x[1], 0); let r = Math.random() * tot;
@@ -105,7 +105,7 @@ export async function openIkimono(ctx) {
       const info = h('div', { class: 'tinfo' }), msg = h('p', { class: 'tmsg' }, 'うごいて いる いきものを タップして あみで つかまえよう！');
       const quit = h('button', { class: 'btn', 'data-act': 'quit', type: 'button' }, 'おわる');
       m.append(h('div', { class: 'thead' }, h('b', {}, '🌼 むしとりの はら'), info, quit), wrap, msg);
-      const bg = new Image(); bg.src = `${A}mushi_hara.webp?v=0.70.8`;
+      const bg = new Image(); bg.src = `${A}mushi_hara.webp?v=0.70.9`;
       const imgs = {}; const im = (c) => imgs[c.id] || (imgs[c.id] = Object.assign(new Image(), { src: imgOf(c) }));
       const g = cv.getContext('2d');
       let W = 0, H = 0, raf = 0, last = performance.now(), left = ROUND, spawnIn = 0.4, paused = false, over = false, net = null;
@@ -183,7 +183,7 @@ export async function openIkimono(ctx) {
         const why = b.insect ? `${c.n}は こん虫。${INSECT_TIP}` : `${c.n}は こん虫では ないよ。${c.legs}、${c.body}。`;
         card.replaceChildren(h('img', { src: imgOf(c), alt: c.n }), h('b', { class: 'mname' }, c.n + (c.rare ? ' ✨' : '')),
           h('p', { class: 'mq ' + (right ? 'ok' : 'ng') }, (right ? '⭕ せいかい！ ' : '❌ ざんねん。') + why),
-          h('small', {}, (first ? '🆕 ずかんに のったよ！ ' : '') + (coin ? `🪙${coin}` : '')),
+          h('small', {}, (first ? '✨ ずかんに のったよ！ ' : '') + (coin ? `🪙${coin}` : '')),
           h('div', { class: 'row' }, h('button', { class: 'btn', 'data-act': 'next', type: 'button', onclick: () => { card.remove(); paused = false; last = performance.now(); } }, 'つづける')));
         card.querySelector('[data-act=next]').focus();
       }
@@ -204,7 +204,7 @@ export async function openIkimono(ctx) {
     const right = got.filter((x) => x.right).length;
     m.append(h('h2', {}, got.length ? `🦋 ${got.length}ひき つかまえたよ！` : '🦋 きょうは つかまらなかった…'),
       got.length ? h('p', { class: 'body' }, `こん虫か どうか ${right} / ${got.length} もん せいかい。`) : h('p', { class: 'body' }, 'いきものの うえを ねらって タップしよう。'),
-      got.length ? h('div', { class: 'tres' }, ...got.map((x) => h('div', { class: 'tresc' }, h('img', { src: imgOf(x.c), alt: '' }), h('b', {}, x.c.n), h('small', {}, (x.insect ? 'こん虫' : 'こん虫じゃない') + (x.right ? '・⭕' : '・❌') + (x.first ? '・🆕' : ''))))) : '',
+      got.length ? h('div', { class: 'tres' }, ...got.map((x) => h('div', { class: 'tresc' }, h('img', { src: imgOf(x.c), alt: '' }), h('b', {}, x.c.n), h('small', {}, (x.insect ? 'こん虫' : 'こん虫じゃない') + (x.right ? '・⭕' : '・❌') + (x.first ? '・✨' : ''))))) : '',
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'book', onclick: () => book() }, '📖 こん虫 ずかん'), h('button', { class: 'btn go', 'data-act': 'menu', 'data-default': '', onclick: menu }, '🦋 いきものかんへ')));
   });
   menu();
