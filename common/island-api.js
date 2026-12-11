@@ -2,13 +2,13 @@
 // 各アプリは直接これを読み込まず、つなぎ口（island-link.js の中身）から読み込む。
 // つなぎ口がこのファイルを読み込めたら「連携モード」になる。
 
-import * as store from './store.js?v=0.70.5';
-import * as classroom from './classroom.js?v=0.70.5';
-import * as books from './books.js?v=0.70.5';
-import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.70.5';
-import { installFitText } from './fit-text.js?v=0.70.5';
+import * as store from './store.js?v=0.70.7';
+import * as classroom from './classroom.js?v=0.70.7';
+import * as books from './books.js?v=0.70.7';
+import { readHatenariaCode, dayIndex } from './hatenaria-code.js?v=0.70.7';
+import { installFitText } from './fit-text.js?v=0.70.7';
 
-export const COMMON_VERSION = '0.4.13'; // 0.4.13：nowUnit・unitMarks・textbook・tbOf（先生が えらんだ いまの 単元と おすすめ、教科書の 単元の じゅんと 名前。ホーム 0.67.0・GAS 2.38.0）。0.4.12： // 0.4.12：1日に つかえる 時間（playtime.js。ホーム 0.66.0）
+export const COMMON_VERSION = '0.4.14'; // 0.4.14：saveState は 古い 画面から 新しい 記録を 上書きしない（gameRev。ホーム 0.70.6）。0.4.13： 0.4.13：nowUnit・unitMarks・textbook・tbOf（先生が えらんだ いまの 単元と おすすめ、教科書の 単元の じゅんと 名前。ホーム 0.67.0・GAS 2.38.0）。0.4.12： // 0.4.12：1日に つかえる 時間（playtime.js。ホーム 0.66.0）
 /** 島から ふやせる めずらしい 素材（ホームの こうかんじょで つかう） */
 export const RARE_MATERIALS = { 'fushigi-kakera': 'ふしぎの かけら', 'gacha-ticket': 'ガチャけん' };
 const RARE_DAILY = { 'gacha-ticket': 3 }; // 1日の 上限が ちがう もの（ガチャけんは 島の たからばこから 1日 3まい）
@@ -75,11 +75,12 @@ export async function connect({ appId, subject, version = '' }) {
   if (!book) { guideToHome(); return null; }
 
   const p = book.id;
+  staleKey = `${p}/gameRev/${appId}`; // 0.4.14
   const profile = await store.get(`${p}/profile`, {});
   const cls = await store.get(`${p}/class`);
   const settings = await store.get(`${p}/settings`, {});
   // 0.4.12：1日に つかえる 時間（先生の 設定。島でも ホームと 合わせて 数える）
-  import('./playtime.js?v=0.70.5').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
+  import('./playtime.js?v=0.70.7').then((m) => m.startGuard({ bookId: p, cls })).catch(() => {});
   // 学校モード：クラスに入っている（先生の設定で単元が開く）／家庭モード：自習（全単元が開く）
   const mode = cls && cls.code ? 'school' : 'home';
   // 学年：クラスに入っていれば先生のクラス設定の学年、なければ冒険の書を作るときに選んだ学年
@@ -110,9 +111,9 @@ export async function connect({ appId, subject, version = '' }) {
     /** 0.4.9：ききゅうはまから ホームや ほかの 島へ じかに とぶ 行き先の 画面を 出す（島の ききゅうはまを しらべた ときに よぶ）。
      *  行き先を えらぶと ページが かわる。「やめる」なら そのまま もどる（Promise が おわる） */
     /** 0.4.9：小窓の 中を ↑↓←→ で えらび、Esc・Backspace で もどる（common/keynav.js）。かえす 関数で とめる */
-    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.70.5'); return installKeyNav(root, opts); },
+    async keyNav(root, opts) { const { installKeyNav } = await import('./keynav.js?v=0.70.7'); return installKeyNav(root, opts); },
     async openBalloon() {
-      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.70.5');
+      const { openBalloonMenu } = await import('./balloon-menu.js?v=0.70.7');
       const c = await store.get(`${p}/class`);
       return openBalloonMenu({ subject, cls: c && c.code ? c : null, grade, homeUrl: HOME_URL,
         refresh: c && c.code && !c.invalid ? () => classroom.refresh(p, { force: true }) : null });
@@ -227,7 +228,7 @@ export async function connect({ appId, subject, version = '' }) {
     /** 🐞 の 画面（どこが おかしいか えらぶ）を 出して、えらんだら report する。送ったら true（0.4.0）。島は quiz-kit の opts.report に わたす */
     async askReport(info = {}) {
       if (!features.report) return false;
-      const { openBugReport } = await import('./bug-report.js?v=0.70.5');
+      const { openBugReport } = await import('./bug-report.js?v=0.70.7');
       const r = await openBugReport(info, { teacher: cls.teacher === true });
       if (!r) return false;
       await report({ ...info, ...r });
@@ -363,9 +364,32 @@ export async function connect({ appId, subject, version = '' }) {
     },
 
     /** このアプリ独自の状態（シール帳など）を冒険の書ごとに読み書きする */
-    async loadState() { return store.get(`${p}/game/${appId}`, undefined); },
-    async saveState(data) { await store.set(`${p}/game/${appId}`, data); return true; },
+    async loadState() { const d = await store.get(`${p}/game/${appId}`, undefined); stateRev = (await store.get(`${p}/gameRev/${appId}`, 0)) || 0; stateLoaded = true; return d; },
+    /** 0.4.14：古い 画面（ほかの タブ・ブラウザの もどる）が 新しい 記録を 上書きしない。
+     *  loadState の ときの 版（gameRev）より 新しい 版が しまって あれば 保存せずに 画面を 読みなおし、false を かえす */
+    async saveState(data) {
+      if (staleReloading) return false;
+      let stale = false;
+      await store.update(`${p}/gameRev/${appId}`, (cur) => {
+        cur = Number(cur) || 0;
+        if (!stateLoaded) { stateLoaded = true; stateRev = cur; } // loadState の 前の 保存は くらべない
+        if (cur > stateRev) { stale = true; return cur; }
+        stateRev = cur + 1; return stateRev;
+      }, { fallback: 0 });
+      if (stale) { reloadStale(); return false; }
+      await store.set(`${p}/game/${appId}`, data); return true;
+    },
   };
+}
+
+// 0.4.14：島の 記録の 版（saveState の 上書き よけ）。古い 画面が 出たら 読みなおす
+let stateRev = 0, stateLoaded = false, staleReloading = false, staleKey = null;
+function reloadStale() { if (staleReloading) return; staleReloading = true; location.reload(); }
+if (typeof window !== 'undefined') {
+  window.addEventListener('pageshow', (e) => { if (e.persisted) reloadStale(); }); // 「もどる」で 前の 画面が そのまま 出た とき
+  const check = async () => { if (!staleKey || !stateLoaded || staleReloading) return; const cur = Number(await store.get(staleKey, 0)) || 0; if (cur > stateRev) reloadStale(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  window.addEventListener('focus', check);
 }
 
 installFitText(); // へんな 改行を なくす（共通 0.4.2）

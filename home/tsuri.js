@@ -2,7 +2,7 @@
 // 理科クエストの「釣り探検」の あそび方（つり場・つりレベル・さかな ずかん）を もとに、ハテナリアの 形で つくりなおした もの
 // あそびけん 1まいで 3かい なげられる。つれた さかなは「さかな ずかん」に のる（え：画像依頼セット11）
 export const TSURI_VERSION = '0.41.0';
-import { playAllowed } from './lab.js?v=0.70.5';
+import { playAllowed } from './lab.js?v=0.70.7';
 const A = 'assets/tsuri/';
 const CASTS = 3;
 
@@ -58,7 +58,7 @@ export async function openTsuri(ctx) {
       playAllowed(ctx.cls) ? '' : h('p', { class: 'perr' }, 'いまは がっこうの じかん。あそびは がっこうの あとで ね。'),
       h('div', { class: 'tspots' }, ...SPOTS.map((s) => {
         const open = L.lv >= s.lv;
-        return h('button', { class: 'tspot' + (open ? '' : ' locked'), 'data-spot': s.id, type: 'button', style: `background-image:url(${A}${s.bg}.webp?v=0.70.5)`, ...(open && tickets() > 0 && playAllowed(ctx.cls) ? {} : { disabled: '' }),
+        return h('button', { class: 'tspot' + (open ? '' : ' locked'), 'data-spot': s.id, type: 'button', style: `background-image:url(${A}${s.bg}.webp?v=0.70.7)`, ...(open && tickets() > 0 && playAllowed(ctx.cls) ? {} : { disabled: '' }),
           onclick: async () => { if (!(await ctx.spendTicket())) { note('あそびけんが たりないよ'); return; } fish(s); } },
           h('b', {}, open ? s.n : '🔒 ' + s.n), h('small', {}, open ? '🎫 1まい' : `つりレベル ${s.lv}から`));
       })),
@@ -71,7 +71,7 @@ export async function openTsuri(ctx) {
     m.append(h('h2', {}, `📖 さかな ずかん（${got} / ${FISH.length}）`));
     if (sel) {
       const f = FISH.find((x) => x.id === sel), b = rec.book[sel];
-      m.append(h('div', { class: 'fdetail' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.70.5`, alt: f.n }),
+      m.append(h('div', { class: 'fdetail' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.70.7`, alt: f.n }),
         h('div', {}, h('h3', {}, f.n), h('p', { class: 'fbest' }, `いちばん おおきい ${b.best}cm・つった かず ${b.count}`),
           f.gold ? h('p', {}, f.mark) : h('dl', {}, h('dt', {}, 'すむ ところ'), h('dd', {}, f.where), h('dt', {}, 'たべもの'), h('dd', {}, f.eat), h('dt', {}, 'からだの とくちょう'), h('dd', {}, f.mark)))),
         h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: () => book() }, 'もどる')));
@@ -80,7 +80,7 @@ export async function openTsuri(ctx) {
     m.append(h('div', { class: 'fgrid', 'data-scroll': '1' }, ...FISH.map((f) => {
       const b = rec.book[f.id];
       return h('button', { class: 'fcard' + (b ? ' got' : '') + (f.gold ? ' gold' : ''), type: 'button', 'data-fish': f.id, ...(b ? {} : { disabled: '' }), onclick: () => book(f.id) },
-        h('img', { src: `${A}fish_${f.id}.webp?v=0.70.5`, alt: '' }), h('b', {}, b ? f.n : '？？？'), b ? h('small', {}, `${b.best}cm`) : null);
+        h('img', { src: `${A}fish_${f.id}.webp?v=0.70.7`, alt: '' }), h('b', {}, b ? f.n : '？？？'), b ? h('small', {}, `${b.best}cm`) : null);
     })), h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: menu }, 'もどる')));
   });
 
@@ -96,7 +96,7 @@ export async function openTsuri(ctx) {
       const act = h('button', { class: 'btn go tact', 'data-act': 'tsuri', type: 'button' }, '🎣 なげる');
       const quit = h('button', { class: 'btn', 'data-act': 'quit', type: 'button' }, 'おわる');
       m.append(h('div', { class: 'thead' }, h('b', {}, spot.n), info, quit), wrap, msg, h('div', { class: 'tfoot' }, h('div', { class: 'tbars' }, tbar, dbar), act));
-      const bg = new Image(); bg.src = `${A}${spot.bg}.webp?v=0.70.5`;
+      const bg = new Image(); bg.src = `${A}${spot.bg}.webp?v=0.70.7`;
       const g = cv.getContext('2d');
       let W = 0, H = 0, raf = 0, last = performance.now();
       const S = { st: 'aim', bob: null, fish: null, t: 0, d: 100, ten: 20, hold: false, pull: 0, pullNext: 1.5, slack: 0, bite: 0, nib: 0, shadows: [] };
@@ -179,7 +179,7 @@ export async function openTsuri(ctx) {
         await save(); caught.push({ f, cm, first });
         if (ctx.addCoin) await ctx.addCoin(1 + (first ? 5 : 0));
         S.fish = null;
-        const card = h('div', { class: 'tcatch' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.70.5`, alt: f.n }), h('b', {}, `${f.n}　${cm}cm`), h('small', {}, (first ? '🆕 ずかんに のったよ！ ' : '') + (after > before ? `⬆ つりレベル ${after}！` : '')));
+        const card = h('div', { class: 'tcatch' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.70.7`, alt: f.n }), h('b', {}, `${f.n}　${cm}cm`), h('small', {}, (first ? '🆕 ずかんに のったよ！ ' : '') + (after > before ? `⬆ つりレベル ${after}！` : '')));
         wrap.append(card); say(`${f.n}が つれた！`);
         setTimeout(() => { card.remove(); next(); }, 2200);
       }
@@ -218,7 +218,7 @@ export async function openTsuri(ctx) {
   const result = (caught) => openModal((m) => {
     m.className = 'modal build tsuri';
     m.append(h('h2', {}, caught.length ? `🎣 ${caught.length}ひき つれたよ！` : '🎣 きょうは つれなかった…'),
-      caught.length ? h('div', { class: 'tres' }, ...caught.map((c) => h('div', { class: 'tresc' }, h('img', { src: `${A}fish_${c.f.id}.webp?v=0.70.5`, alt: '' }), h('b', {}, c.f.n), h('small', {}, `${c.cm}cm${c.first ? '・🆕' : ''}`)))) : h('p', { class: 'body' }, 'うきが ぐっと しずんだ ときに あわせるのが コツだよ。'),
+      caught.length ? h('div', { class: 'tres' }, ...caught.map((c) => h('div', { class: 'tresc' }, h('img', { src: `${A}fish_${c.f.id}.webp?v=0.70.7`, alt: '' }), h('b', {}, c.f.n), h('small', {}, `${c.cm}cm${c.first ? '・🆕' : ''}`)))) : h('p', { class: 'body' }, 'うきが ぐっと しずんだ ときに あわせるのが コツだよ。'),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'book', onclick: () => book() }, '📖 さかな ずかん'), h('button', { class: 'btn go', 'data-act': 'menu', 'data-default': '', onclick: menu }, '🎣 つりぼりへ')));
   });
   menu();
