@@ -2,7 +2,7 @@
 // ・四方位（P.11 方位じしんと 地図の 方位：地図は ふつう 北を 上に して 表す）
 // ・八方位（P.23）
 // ・地図記号と もとに なった もの（P.15・P.18〜19）
-import { KIGO, kigoUrl } from './kigo.js';
+import { KIGO, KIGO_PLUS, KIGO_BY, kigoUrl } from './kigo.js';
 
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -19,6 +19,7 @@ export const TAGS = {
   'sh.houi4': { label: '4つの 方位（東西南北）', ruby: '4つの {方位|ほうい}（{東西南北|とうざいなんぼく}）', grade: 3 },
   'sh.houi8': { label: '8つの 方位', ruby: '8つの {方位|ほうい}', grade: 3 },
   'sh.kigo.tatemono': { label: '地図記号（たて物）', ruby: '{地図記号|ちずきごう}（たて{物|もの}）', grade: 3 },
+  'sh.kigo.plus': { label: 'もっと 地図記号', ruby: 'もっと {地図記号|ちずきごう}', grade: 3 },
   'sh.kigo.tochi': { label: '地図記号（田・畑・鉄道など）', ruby: '{地図記号|ちずきごう}（{田|た}・{畑|はたけ}・{鉄道|てつどう}など）', grade: 3 },
   'sh.chizu.yomi': { label: '方位と 記号で 地図を 読む', ruby: '{方位|ほうい}と {記号|きごう}で {地図|ちず}を {読|よ}む', grade: 3 },
 };
@@ -69,6 +70,8 @@ const kR = (k) => (K3[k.id] && K3[k.id].ruby) || k.ruby;
 const kE = (k) => (K3[k.id] && K3[k.id].e) || k.expl;
 const kHs = (k) => (K3[k.id] && 'hs' in K3[k.id] ? K3[k.id].hs : kE(k));
 // まちがえやすい 組（まちがいの 選択肢の 1つは かならず これ。校閲 2026-12-10 C1）
+// ➕ もっと 地図記号の まちがえやすい 組
+const PAIR_PLUS = { kokou: 'gakko', kowan: 'gyoko', gyoko: 'kowan', kinenhi: 'denshohi', denshohi: 'kinenhi', koyoju: 'shinyoju', shinyoju: 'koyoju', chabatake: 'kaju', todai: 'hatsuden', onsen: 'shiroato', shiroato: 'onsen' };
 const PAIR = { koban: 'keisatsu', keisatsu: 'koban', jinja: 'tera', tera: 'jinja', ta: 'hatake', hatake: 'ta', toshokan: 'hakubutsu', hakubutsu: 'toshokan', byoin: 'rojin', rojin: 'byoin', shiyakusho: 'yubin', yubin: 'shiyakusho' };
 // 地図の 上の 場所 ↔ 方位（北が 上の とき。解説用）
 const UD = { 北: '{上|うえ}', 南: '{下|した}' }, LR = { 東: '{右|みぎ}', 西: '{左|ひだり}' };
@@ -99,11 +102,12 @@ export function makeQuestion(tag, o) {
       prompt: `{学校|がっこう}から 見て、${ask.name}は どの {方位|ほうい}に あるかな？`,
       media: { html: mapSvg(places, rot) }, options: dirs.map(dR), answer: dirs.indexOf(ask.d), hints, expl: houiExpl(ask.name, ask.d, rot) };
   }
-  if (tag === 'sh.kigo.tatemono' || tag === 'sh.kigo.tochi') {
-    const pool = tag === 'sh.kigo.tatemono' ? KIGO.filter((k) => k.kind === 'tatemono') : KIGO.filter((k) => k.kind !== 'tatemono');
+  if (tag === 'sh.kigo.tatemono' || tag === 'sh.kigo.tochi' || tag === 'sh.kigo.plus') {
+    const plus = tag === 'sh.kigo.plus';
+    const pool = plus ? KIGO_PLUS : tag === 'sh.kigo.tatemono' ? KIGO.filter((k) => k.kind === 'tatemono') : KIGO.filter((k) => k.kind !== 'tatemono');
     const avail = pool.filter((k) => !o.avoid?.has(k.id));
     const k = pick(avail.length ? avail : pool, rnd); o.avoid?.add(k.id);
-    const pr = pool.find((x) => x.id === PAIR[k.id]);
+    const pr = plus ? KIGO_BY[PAIR_PLUS[k.id]] : pool.find((x) => x.id === PAIR[k.id]);
     const others = [...(pr ? [pr] : []), ...shuffle(pool.filter((x) => x.id !== k.id && x !== pr), rnd)].slice(0, 3);
     if (others.length < 3) others.push(...shuffle(KIGO.filter((x) => x.id !== k.id && !others.includes(x)), rnd).slice(0, 3 - others.length));
     const opts = shuffle([k, ...others], rnd);

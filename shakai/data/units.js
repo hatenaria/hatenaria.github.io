@@ -28,6 +28,8 @@ export const UNITS = [
       { id: 'shakai.g3.u01#4', name: '地図記号（田・畑・鉄道など）', ruby: '{地図記号|ちずきごう}（{田|た}・{畑|はたけ}など）', tags: ['sh.kigo.tochi'] },
       { id: 'shakai.g3.u01#5', name: '地図を 読む', ruby: '{地図|ちず}を {読|よ}む', tags: ['sh.chizu.yomi'] },
       { id: 'shakai.g3.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.houi4', 'sh.houi8', 'sh.kigo.tatemono', 'sh.kigo.tochi', 'sh.chizu.yomi'], boss: true },
+      // ➕ もっと 地図記号（教科書の 3年に ない 記号。extra：単元の ☆・まとめテストには 入れない。2026-12-11）
+      { id: 'shakai.g3.u01#7', name: 'もっと 地図記号', ruby: 'もっと {地図記号|ちずきごう}', tags: ['sh.kigo.plus'], extra: 'plus' },
     ],
   },
   {

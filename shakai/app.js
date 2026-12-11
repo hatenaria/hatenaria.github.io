@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.7';
-const ISLAND_VERSION = '0.36.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.37.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.7';
 import * as Rv from '../common/review.js?v=0.70.7'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js?v=0.70.7'; // 14-8：みちのりと 6年間の ちず
@@ -211,7 +211,7 @@ export async function openPlace(place) {
       const nm = g.floor && (u.courses.length === 1 || c === u.courses[0]) ? u.ruby : c.ruby; // れきしの とう：単元の さいしょの ボタンは 単元名（「れんしゅう」だけでは どの 時代か 分からない）
       const tf = g.floor && u.courses[0] === c ? tbOf(u.id) : null; // れきしの とう：教科書の 番号と 印は 単元の さいしょの ボタンに
       const b = document.createElement('button'); b.type = 'button'; b.className = 'ubtn' + (c.boss ? ' boss' : '') + (open ? '' : ' shut');
-      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : c.extra === 'nen' ? '📅' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${tf ? `<span class="tbno">📘${tf.no}</span>` : ''}${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}${g.floor && u.courses[0] === c ? markH(u.id) : ''}</span>${stampH(st)}`;
+      b.innerHTML = `<span class="ico">${c.boss ? '🏁' : c.extra === 'rei' ? '📘' : c.extra === 'local' ? '📍' : c.extra === 'kt' ? '🧩' : c.extra === 'nen' ? '📅' : c.extra === 'plus' ? '➕' : g.floor ? no : c.id.split('#')[1]}</span><span class="nm">${tf ? `<span class="tbno">📘${tf.no}</span>` : ''}${wordsHtml(F(nm))}${open ? '' : '<span class="lk">🔒 まだ ひらいて いないよ</span>'}${g.floor && u.courses[0] === c ? markH(u.id) : ''}</span>${stampH(st)}`;
       b.addEventListener('click', () => { if (!open) { toast('せんせいが まだ ひらいて いないよ。'); return; } startCourse(u, c); });
       row.appendChild(b);
     }
