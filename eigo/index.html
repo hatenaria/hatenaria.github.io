@@ -1341,7 +1341,7 @@ function numDistract(n,max,k){const near=[n-1,n+1,n-2,n+2,n+10,n-10,n%10===0?n/1
   const out=[];for(const x of shuffle(near))if(out.length<k&&!out.includes(x))out.push(x);
   while(out.length<k){const x=1+Math.floor(Math.random()*max);if(x!==n&&!out.includes(x))out.push(x);}return out;}
 /* 絵だけでは 見分けにくい くみ（いっしょに えらばせない・おなじ ビンゴに 入れない）。絵を かき直したら へらす */
-const CONFUSE=[['hello','goodbye'],['hello','good_afternoon'],['fine','happy'],['cool','active'],['sing','funny'],['ga_sing','funny'],['tm_study','tm_do_homework'],['study','do_homework']];/* 校閲 4年：べんきょうと しゅくだいの 絵が にて いる（絵を かきなおす まで） *//* 校閲 2026-12-09：にた 絵（cool と active、うたう と おもしろい）を いっしょに 出さない */
+const CONFUSE=[['hello','goodbye'],['hello','good_afternoon'],['fine','happy'],['cool','active'],['sing','funny'],['ga_sing','funny']];/* 4年の study は 第8便で 教室の 絵に かきなおしたので、homework と いっしょに 出して よい *//* 校閲 2026-12-09：にた 絵（cool と active、うたう と おもしろい）を いっしょに 出さない */
 /* 校閲（C1）：聞きまちがえやすい 組は、まちがいに 1つ かならず 入れる */
 const NEAR=[['mon_jun','mon_jul'],['mon_sep','mon_nov'],['mon_nov','mon_dec'],['mon_sep','mon_dec'],['ord_13','ord_30'],['ord_14','ord_4'],['ord_3','ord_23'],['ord_2','ord_22'],['skate','ski'],['sing','can_swim'],['ride_bike','ride_unicycle'],['play_piano','play_recorder'],['shirt','skirt'],['socks','shoes'],['shorts','socks']]; // 2026-12-01 あいさつ・sleepy・tired を 場面の 絵に かき直したので へらした
 const confusable=(a,b)=>CONFUSE.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
