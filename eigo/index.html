@@ -569,7 +569,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.24</div>
+  <div id="ver">えいごの しま v0.9.25</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -660,7 +660,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.2', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.5', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -688,7 +688,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.24',APP_ID='eigo-island';
+const APP_VERSION='0.9.25',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -996,7 +996,7 @@ const MAPIMG=new Image();MAPIMG.src='assets/map.webp?v='+APP_VERSION;
 let HERO=null,heroLook={gender:'boy'};
 async function loadHero(look){heroLook=look||heroLook;
   if(!/^https?:$/.test(location.protocol))return;
-  try{const m=await import(new URL('../common/hero/hero.js?v=0.70.2',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
+  try{const m=await import(new URL('../common/hero/hero.js?v=0.70.5',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
 
 const P={node:'A',x:NODES.A[0],y:NODES.A[1],seg:null,path:[],dir:'down',goal:null,want:null};
 let started=false,busy=false,held=null,time=0,marker=null;
@@ -1155,7 +1155,7 @@ function learnMapData(){const path=[],cells=[],P={};
     strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
       {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'},...(tobiraOpen()?[{id:'chu',name:'中学への とびら',note:'はってん（中1で よく ならう 形）'}]:[])],
     cells};}
-async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.70.2',location.href).href);}catch(e){}
+async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.70.5',location.href).href);}catch(e){}
   if(!mod||!mod.openLearnMap)return toast('ちずを ひらけなかったよ。インターネットに つながって いるか たしかめてね');
   const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};for(const [k,t] of Object.entries(S.tobira||{}))if(t.clear)prog[tobiraId(k)]={star:1};
   busy=true;mod.openLearnMap(learnMapData(),prog,{grade:GRADE,ac:'#b99a62',acd:'#8f7340',acl:'#f4ecd9',
@@ -2576,8 +2576,8 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'eigo'});
   await loadImgList();
-  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.70.2',location.href).href);}catch(e){KIT=null;}
-    try{const m=await import(new URL('../common/review.js?v=0.70.2',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
+  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.70.5',location.href).href);}catch(e){KIT=null;}
+    try{const m=await import(new URL('../common/review.js?v=0.70.5',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));loadClassFlags();
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
     migrateAreas();
