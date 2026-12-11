@@ -51,7 +51,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.70.7', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.71.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -79,7 +79,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.28.2',APP_ID='rika-island';
+const APP_VERSION='0.28.3',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -244,7 +244,7 @@ $('#goto').addEventListener('click',()=>{if(!locked())openGo();});
 /* ↑↓←→ で 小窓の ボタンを えらぶ・Esc／Backspace で とじる（共通 keyNav、0.4.9） */
 const KN={};
 /* 冒険の書が なくても 動く ように、共通の keynav.js を じかに 読む（0.25.2） */
-let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.70.7',location.href).href));
+let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.71.0',location.href).href));
 const knOpen=(sel)=>sel==='#qRes'?!$('#qRes').hidden&&$('#quiz').classList.contains('on'):sel==='#qQ'?$('#qRes').hidden&&$('#quiz').classList.contains('on'):$(sel).classList.contains('on');
 function kn(sel,onBack,root){knOff(sel);knLoad().then(m=>{const off=m.installKeyNav($(root||sel),{onBack});if(knOpen(sel))KN[sel]=off;else off();}).catch(()=>{});}
 function knOff(sel){if(KN[sel]){try{KN[sel]();}catch(e){}delete KN[sel];}}
@@ -368,7 +368,7 @@ $('#aGo').addEventListener('click',redeem);
 $('#aClose').addEventListener('click',closeAnnai);
 /* りかの ちず（共通の learn-map。14-8）：行＝学習指導要領の 4つの 柱、列＝学年。単元を おすと その エリアへ */
 $('#aMap').addEventListener('click',async()=>{try{
-    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.70.7',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
+    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.71.0',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
     await loadData();if(!ST)await loadST();
     const prog={};for(const u of DATA.U){const st=u.courses.map(starOf);prog[u.id]={star:st.length?Math.min(...st):0};}
     closeAnnai();busy=true;
@@ -574,7 +574,7 @@ function pickNote(n,area,grade,advOnly){const inA=t=>!area||tagArea(t)===area,us
   return out;}
 
 /* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
-let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.70.7',location.href).href);return KIT;}
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.71.0',location.href).href);return KIT;}
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}
