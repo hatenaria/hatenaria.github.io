@@ -36,7 +36,7 @@ export const UNITS = [
       { id: 'shakai.g4.u01#1', name: '都道府県の 位置', ruby: '{都道府県|とどうふけん}の {位置|いち}', tags: ['sh.ken.ichi'] },
       { id: 'shakai.g4.u01#2', name: '都道府県の 名前', ruby: '{都道府県|とどうふけん}の {名前|なまえ}', tags: ['sh.ken.na'], form: 'choice' },
       { id: 'shakai.g4.u01#3', name: '都道府県の 名前を 書く', ruby: '{都道府県|とどうふけん}の {名前|なまえ}を {書|か}く', tags: ['sh.ken.na'], form: 'text' },
-      { id: 'shakai.g4.u01#4', name: '県庁所在地', ruby: '{県庁所在地|けんちょうしょざいち}', tags: ['sh.ken.chosho'] },
+      { id: 'shakai.g4.u01#4', name: '都道府県庁所在地', ruby: '{都道府県庁所在地|とどうふけんちょうしょざいち}', tags: ['sh.ken.chosho'] },
       { id: 'shakai.g4.u01#5', name: '7つの 地方', ruby: '7つの {地方|ちほう}', tags: ['sh.ken.chiho'] },
       { id: 'shakai.g4.u01#6', name: 'まとめ', ruby: 'まとめ', tags: ['sh.ken.ichi', 'sh.ken.na', 'sh.ken.chosho', 'sh.ken.chiho'], boss: true },
     ],

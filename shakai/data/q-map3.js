@@ -3,7 +3,6 @@
 // ・八方位（P.23）
 // ・地図記号と もとに なった もの（P.15・P.18〜19）
 import { KIGO, kigoUrl } from './kigo.js';
-import { learnedUpTo } from '../../common/kanji-grade.js';
 
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -42,7 +41,7 @@ function mapSvg(places, rot = 0, opt = {}) {
   g += `<g stroke="#e3d8bf" stroke-width="14" stroke-linecap="round"><path d="M150 16V284M16 150H284" transform="rotate(${rot} 150 150)"/></g>`;
   g += `<g stroke="#ece3cd" stroke-width="7"><path d="M60 16V284M240 16V284M16 60H284M16 240H284" transform="rotate(${rot} 150 150)"/></g>`;
   g += sym(KIGO.find((k) => k.id === 'gakko'), 150, 150, 50);
-  g += `<text x="150" y="${150 + 40}" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3a22" font-family="${FONT}" stroke="#f6f2e6" stroke-width="4" paint-order="stroke">学校</text>`;
+  g += `<text x="150" y="${150 + 40}" text-anchor="middle" font-size="13" font-weight="700" fill="#5a3a22" font-family="${FONT}" stroke="#f6f2e6" stroke-width="4" paint-order="stroke">がっこう</text>`;
   for (const p of places) {
     const [x, y] = rotPos(p.d);
     g += sym(p.k, x, y, 44);
@@ -52,9 +51,33 @@ function mapSvg(places, rot = 0, opt = {}) {
   return `<div class="sh-map sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="学校の まわりの 地図">${g}</svg></div>`;
 }
 const TATE = KIGO.filter((k) => k.kind === 'tatemono' && k.id !== 'gakko');
-// 地図の 中の 名前（3年で まだ 習って いない 字が あれば ひらがな）
-const L3 = learnedUpTo(3);
-const plainName = (k) => k.ruby.replace(/\{([^|{}]+)\|([^{}]+)\}/g, (m, w, y) => ([...w].every((c) => L3.has(c)) ? w : y));
+// 地図の 中の 名前は ひらがな（地図の 字には ルビが つけられない ため。問題文も 同じ かなに そろえる。校閲 2026-12-10 S1）
+const kanaName = (k) => k.ruby.replace(/\{([^|{}]+)\|([^{}]+)\}/g, '$2');
+// 3年の 問題だけで 使う 直し（kigo.js は ほかの 学年でも 使える ように そのまま。校閲 2026-12-10）
+// ruby：名前、e：記号の もとに なった もの（解説・地図を 読む の ヒント）、hs：「何を 表して いるかな」の ヒント（null＝ヒントなし）
+const K3 = {
+  koban: { e: 'けいぼうを 2{本|ほん} ×の {形|かたち}に {組|く}んだ {形|かたち}だよ。' },
+  keisatsu: { e: 'けいぼうを 2{本|ほん} ×の {形|かたち}に {組|く}んで、{丸|まる}で かこんだ {形|かたち}だよ。' },
+  shiyakusho: { e: '{二重丸|にじゅうまる}だよ。（{東京|とうきょう}の {区役所|くやくしょ}も {同|おな}じ {記号|きごう}）', hs: '{丸|まる}が 2つ かさなった {二重丸|にじゅうまる}だよ。' },
+  hakubutsu: { hs: 'はしらが ならぶ、{大|おお}きな たて{物|もの}の {形|かたち}だよ。' },
+  jinja: { hs: '{入|い}り{口|ぐち}に ある「とりい」の {形|かたち}だよ。' },
+  tera: { hs: '「まんじ」と いう しるしだよ。どこで {見|み}かけるかな？' },
+  hashi: { e: '{川|かわ}の {上|うえ}を わたる ところの {形|かたち}だよ。', hs: null },
+  tetsudo: { ruby: '{鉄道|てつどう}（JR{線|せん}）', e: '{白|しろ}と {黒|くろ}を くり{返|かえ}す {線|せん}だよ。', hs: '{白|しろ}と {黒|くろ}を くり{返|かえ}す {長|なが}い {線|せん}だよ。' },
+};
+const kR = (k) => (K3[k.id] && K3[k.id].ruby) || k.ruby;
+const kE = (k) => (K3[k.id] && K3[k.id].e) || k.expl;
+const kHs = (k) => (K3[k.id] && 'hs' in K3[k.id] ? K3[k.id].hs : kE(k));
+// まちがえやすい 組（まちがいの 選択肢の 1つは かならず これ。校閲 2026-12-10 C1）
+const PAIR = { koban: 'keisatsu', keisatsu: 'koban', jinja: 'tera', tera: 'jinja', ta: 'hatake', hatake: 'ta', toshokan: 'hakubutsu', hakubutsu: 'toshokan', byoin: 'rojin', rojin: 'byoin', shiyakusho: 'yubin', yubin: 'shiyakusho' };
+// 地図の 上の 場所 ↔ 方位（北が 上の とき。解説用）
+const UD = { 北: '{上|うえ}', 南: '{下|した}' }, LR = { 東: '{右|みぎ}', 西: '{左|ひだり}' };
+const posOf = (d) => (d.length === 2 ? `${LR[d[1]]}${UD[d[0]]}` : UD[d] || LR[d]);
+function houiExpl(name, d, rot) {
+  if (rot) return `{方位|ほうい}{記号|きごう}の {矢|や}じるしが さす ほうが {北|きた}だよ。そこから {考|かんが}えると、${name}は {学校|がっこう}の ${dR(d)}だね。`;
+  if (d.length === 1) return `${name}は {学校|がっこう}の ${posOf(d)}に あるね。{地図|ちず}は {上|うえ}が {北|きた}なので、${posOf(d)}は ${dR(d)}だよ。`;
+  return `${name}は {学校|がっこう}の ${posOf(d)}。${UD[d[0]]}が ${dR(d[0])}、${LR[d[1]]}が ${dR(d[1])}なので ${dR(d)}だね。`;
+}
 
 /** 問題を 1つ つくる（o：{ R, rnd, avoid, adv }） */
 export function makeQuestion(tag, o) {
@@ -62,34 +85,39 @@ export function makeQuestion(tag, o) {
   if (tag === 'sh.houi4' || tag === 'sh.houi8') {
     const dirs = tag === 'sh.houi4' ? D4 : D8;
     const ks = shuffle(TATE, rnd).slice(0, dirs.length);
-    const places = dirs.map((d, i) => ({ k: ks[i], d, name: plainName(ks[i]) }));
-    // 八方位は ななめの 方位を 中心に 聞く
-    const ask = tag === 'sh.houi8' ? pick(places.filter((p) => p.d.length === 2), rnd) : pick(places, rnd);
+    const places = dirs.map((d, i) => ({ k: ks[i], d, name: kanaName(ks[i]) }));
+    // 八方位も 8つの 方位から 同じ わりあいで 聞く（ななめ だけに しない。校閲 2026-12-10 形-01 C3）。
+    // 答えは、地図に おいた しせつの 位置（学校から 見た 方位 ask.d）で 決まる。id は sh3-houi8-<しせつ>-<方位>
+    const ask = pick(places, rnd);
     const rot = o.adv ? pick([90, 180, 270], rnd) : 0;
     const hints = rot
       ? ['{方位|ほうい}{記号|きごう}の 矢じるしが さして いる ほうが {北|きた}だよ。', `{北|きた}が わかったら、{右|みぎ}{回|まわ}りに {北|きた}→{東|ひがし}→{南|みなみ}→{西|にし}だよ。`]
       : tag === 'sh.houi4'
         ? ['{地図|ちず}は ふつう、{北|きた}を {上|うえ}に して かくよ。', '{上|うえ}が {北|きた}、{下|した}が {南|みなみ}、{右|みぎ}が {東|ひがし}、{左|ひだり}が {西|にし}だよ。']
-        : ['{北|きた}と {東|ひがし}の あいだは「{北東|ほくとう}」、{南|みなみ}と {西|にし}の あいだは「{南西|なんせい}」と いうよ。', 'まず {北|きた}か {南|みなみ}か を 見て、つぎに {東|ひがし}か {西|にし}か を 見よう。'];
+        : ['2つの {方位|ほうい}を {合|あ}わせて よぶ ときは、「{北|きた}」か「{南|みなみ}」を {先|さき}に いうよ。', 'まず {北|きた}か {南|みなみ}か を 見て、つぎに {東|ひがし}か {西|にし}か を 見よう。まっすぐ {上|うえ}・{下|した}・{右|みぎ}・{左|ひだり}に ある ときは、1つの {方位|ほうい}で いうよ。'];
     return { tag, id: `sh3-${tag.slice(3)}-${ask.k.id}-${ask.d}${rot ? '-r' + rot : ''}`, kind: 'choice', retry: true,
-      prompt: `{学校|がっこう}から 見て、${ask.k.ruby}は どの {方位|ほうい}に あるかな？`,
-      media: { html: mapSvg(places, rot) }, options: dirs.map(dR), answer: dirs.indexOf(ask.d), hints };
+      prompt: `{学校|がっこう}から 見て、${ask.name}は どの {方位|ほうい}に あるかな？`,
+      media: { html: mapSvg(places, rot) }, options: dirs.map(dR), answer: dirs.indexOf(ask.d), hints, expl: houiExpl(ask.name, ask.d, rot) };
   }
   if (tag === 'sh.kigo.tatemono' || tag === 'sh.kigo.tochi') {
     const pool = tag === 'sh.kigo.tatemono' ? KIGO.filter((k) => k.kind === 'tatemono') : KIGO.filter((k) => k.kind !== 'tatemono');
     const avail = pool.filter((k) => !o.avoid?.has(k.id));
     const k = pick(avail.length ? avail : pool, rnd); o.avoid?.add(k.id);
-    const others = shuffle(pool.filter((x) => x.id !== k.id), rnd).slice(0, 3);
+    const pr = pool.find((x) => x.id === PAIR[k.id]);
+    const others = [...(pr ? [pr] : []), ...shuffle(pool.filter((x) => x.id !== k.id && x !== pr), rnd)].slice(0, 3);
     if (others.length < 3) others.push(...shuffle(KIGO.filter((x) => x.id !== k.id && !others.includes(x)), rnd).slice(0, 3 - others.length));
     const opts = shuffle([k, ...others], rnd);
-    const expl = `${k.ruby}の {記号|きごう}は、${k.expl}`;
+    const expl = `${kR(k)}の {記号|きごう}は、${kE(k)}`;
     // 覚えて 答える 問題なので、まちがえたら すぐ 解説と 答え（13-1 の 例外）
     if (o.adv || rnd() < 0.5) {
-      return { tag, id: `sh3-kigo-${k.id}-n`, kind: 'choice', retry: false, prompt: `${k.ruby}の {地図記号|ちずきごう}は どれかな？`,
-        options: opts.map((x) => ({ img: kigoUrl(x), alt: '地図記号' })), answer: opts.indexOf(k), expl, hints: [k.expl.replace(/だよ。$/, 'だよ。')] };
+      // ヒントは なし（記号の 形を 言うと、絵から さがせば 答えに なる。由来は 解説に。校閲 2026-12-10 H1）
+      return { tag, id: `sh3-kigo-${k.id}-n`, kind: 'choice', retry: false, prompt: `${kR(k)}の {地図記号|ちずきごう}は どれかな？`,
+        options: opts.map((x) => ({ img: kigoUrl(x), alt: '地図記号' })), answer: opts.indexOf(k), expl, hints: [] };
     }
     return { tag, id: `sh3-kigo-${k.id}-s`, kind: 'choice', retry: false, prompt: 'この {地図記号|ちずきごう}は {何|なに}を 表して いるかな？',
-      media: { img: kigoUrl(k), alt: '地図記号' }, options: opts.map((x) => x.ruby), answer: opts.indexOf(k), expl, hints: [k.expl] };
+      // 記号の 絵は 大きく（よこ 250px ほど。校閲 2026-12-10 S5）
+      media: { html: `<div class="sh-map sm"><img src="${kigoUrl(k)}" alt="地図記号" style="display:block;width:min(100%,250px);height:auto;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 5px 0 var(--line)"></div>` },
+      options: opts.map(kR), answer: opts.indexOf(k), expl, hints: kHs(k) ? [kHs(k)] : [] };
   }
   if (tag === 'sh.chizu.yomi') {
     // 記号だけの 地図（名前は かかない）。方位と 記号を あわせて 読む
@@ -102,13 +130,13 @@ export function makeQuestion(tag, o) {
       return { tag, id: `sh3-yomi-${ask.d}-${ask.k.id}`, kind: 'choice', retry: true,
         prompt: `{学校|がっこう}の ${dR(ask.d)}に ある たて{物|もの}は {何|なに}かな？`, media: { html: mapSvg(places, rot) },
         options: opts.map((x) => x.ruby), answer: opts.indexOf(ask.k), expl: `${dR(ask.d)}に ある {記号|きごう}は、${ask.k.ruby}だね。`,
-        hints: [`まず {学校|がっこう}から ${dR(ask.d)}の ほうを 見よう。`, `その {記号|きごう}は、${ask.k.expl}`] };
+        hints: [`まず {学校|がっこう}から ${dR(ask.d)}の ほうを 見よう。`] }; // ヒント2（答えの 記号の 由来）は けした（校閲 2026-12-10 H1）
     }
     const ask = pick(places, rnd);
     return { tag, id: `sh3-yomi-${ask.k.id}-${ask.d}`, kind: 'choice', retry: true,
       prompt: `{地図|ちず}の 中の ${ask.k.ruby}は、{学校|がっこう}から 見て どの {方位|ほうい}かな？`, media: { html: mapSvg(places, rot) },
       options: D8.map(dR), answer: D8.indexOf(ask.d), expl: `${ask.k.ruby}は、{学校|がっこう}の ${dR(ask.d)}だね。`,
-      hints: [`${ask.k.ruby}の {記号|きごう}は、${ask.k.expl}`, rot ? '{方位|ほうい}{記号|きごう}の 矢じるしが {北|きた}だよ。' : '{上|うえ}が {北|きた}だよ。{北|きた}と {東|ひがし}の あいだは {北東|ほくとう}。'] };
+      hints: [`${ask.k.ruby}の {記号|きごう}は、${kE(ask.k)}`, rot ? '{方位|ほうい}{記号|きごう}の 矢じるしが {北|きた}だよ。' : '{上|うえ}が {北|きた}だよ。ななめの ときは「{北|きた}」か「{南|みなみ}」を {先|さき}に いうよ。'] };
   }
   throw new Error('しらない タグ ' + tag);
 }

@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.2';
-const ISLAND_VERSION = '0.34.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.35.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.2';
 import * as Rv from '../common/review.js?v=0.70.2'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js?v=0.70.2'; // 14-8：みちのりと 6年間の ちず
@@ -67,16 +67,19 @@ const KN = { keisatsu: '警察', hakubutsu: '博物館', yubin: '郵便局', roj
 const kn = (k) => KN[k] || (KIGO_BY[k] ? KIGO_BY[k].name : k);
 export const QNO_LIST = QNO; // 番号・内部ID・タグ（ワールド）の 一覧
 const GEN_NO = [
-  [/^sh3-houi4-(\w+)-(.+)$/, (m) => `し3-ほ4:${kn(m[1])}${m[2].replace('-r', 'r')}`],
-  [/^sh3-houi8-(\w+)-(.+)$/, (m) => `し3-ほ8:${kn(m[1])}${m[2].replace('-r', 'r')}`],
-  [/^sh3-yomi-(.+)$/, (m) => `し3-よ:${m[1].split('-').map(kn).join('')}`],
+  // 方位・地図を 読む：番号に 答えが 出ない ように、id から 作った 記号に する（3年 校閲 2026-12-10。id へ もどす ときは 校閲の 道具で 全部の id の 記号を 作って くらべる）
+  [/^sh3-houi4-/, (m, id) => `し3-ほ4:${hid(id)}`],
+  [/^sh3-houi8-/, (m, id) => `し3-ほ8:${hid(id)}`],
+  [/^sh3-yomi-/, (m, id) => `し3-よ:${hid(id)}`],
   [/^sh6-junban-(.+)$/, (m) => `し6-じ:${m[1]}`],
   [/^sh6-nen(\w)-(.+)$/, (m) => `し6-年${m[1]}:${m[2]}`],
 ];
+/** id から 5字の 記号（答えの ことばを ふくまない） */
+const hid = (id) => { let h = 5381; for (const c of String(id)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36).slice(-5).padStart(5, '0'); };
 function qNo(q) {
   if (q.local) return q.no; // 地域の問題は GAS が つけた 番号（ち4-012）
   if (NO.has(q.id)) return NO.get(q.id);
-  for (const [re, f] of GEN_NO) { const m = re.exec(q.id); if (m) return f(m).slice(0, 16); }
+  for (const [re, f] of GEN_NO) { const m = re.exec(q.id); if (m) return f(m, q.id).slice(0, 16); }
   const g = (TAGS[q.tag] || {}).grade || '';
   return `し${g}-${String(q.id).slice(-12)}`.slice(0, 16);
 }

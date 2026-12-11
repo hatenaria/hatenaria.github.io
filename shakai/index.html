@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.34.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.35.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -260,6 +260,9 @@ body:has(.modal.on) [data-island=home]{display:none!important}   /* まどを �
 #lesson .qk-opts.pic .qk-b img{width:100%;max-width:170px;height:auto;aspect-ratio:1;max-height:none;margin:0;object-fit:contain;background:#fff}
 #lesson .qk-opts.pic .qk-b span{font-size:19px;line-height:1.5}
 @media (max-width:720px){#lesson .qk-opts.pic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* し4-495（近畿地方の 地図・6つの 府県）だけ：選択肢を 同じ 大きさで 1行に 3つ ずつ（先生の メモ 2026-12-10）。ほかの 問題の ボタンの 幅・高さは quiz-kit に まかせる */
+#lesson .qk:has(.sh-kinki3) .qk-opts.qk-ch{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;width:min(100%,600px);margin-left:auto;margin-right:auto}
+#lesson .qk:has(.sh-kinki3) .qk-opts.qk-ch>.qk-b{width:100%;max-width:none;min-width:0;font-size:24px;padding-left:12px;padding-right:12px} /* 3つ ならべても「和歌山県」が 番号の 丸に かからない 字の 大きさ */
 /* フクロウの ふきだし（ヒント・せいかい・こたえ） */
 .talk{flex:0 0 auto;display:flex;align-items:flex-end;gap:12px;padding:6px 18px 14px;animation:rise .2s ease-out}
 .talk[hidden]{display:none}
@@ -390,6 +393,8 @@ ruby{white-space:nowrap}
 #lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-opts.pic{grid-template-columns:repeat(4,minmax(0,1fr))}
 #lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-media{order:9;margin-top:8px}
 #lesson .qk.two:has(.qk-opts.pic):not(:has(.qk-media img,.qk-media svg)) .qk-prompt{text-align:center}
+/* 図が 高すぎて はみ出さない ように（4年 県の 地図 2026-12-10） */
+#lesson .qk.two .qk-media .sh-map svg{max-height:74vh;width:auto;max-width:100%;margin:0 auto;display:block}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -410,7 +415,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.34.0</div>
+  <div id="ver">しゃかいの しま v0.35.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -602,7 +607,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.34.0',APP_ID='shakai-island';
+const APP_VERSION='0.35.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
