@@ -526,6 +526,11 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 .resitem{border:none;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--shadow)}
 #lHint[hidden]{display:none!important}
 #learn #qText.long{margin-top:clamp(34px,7vh,64px)}   /* 長い 文が ヒントの ボタンの 下に もぐらない */
+
+#learn:not(.qkm) #qText.long::before{content:'';float:right;width:156px;height:1.25em}   /* 長い 問題文の 1行目が 右上の「ヒント」ボタンに かくれない ように（校閲 6年 S5） */
+#qkBox .qk-prompt ruby{display:inline-flex;flex-direction:column-reverse;align-items:center;vertical-align:bottom;line-height:1.2}#qkBox .qk-prompt rt{display:flex;justify-content:center;width:0;white-space:nowrap;line-height:1;letter-spacing:-.04em}   /* quiz-kit の ルビが 親字より 長い ときも 字の 間を あけない（ルビを 前後に はみ出させる。校閲 6年 S5） */
+#qkBox .qk-opts:has(+.qk-groups):has(>.qk-b:nth-child(5)):not(:has(>.qk-b:nth-child(6)))>.qk-b{font-size:19px;padding:6px 10px;line-height:1.3;word-break:keep-all}#qkBox .qk-opts:has(>.qk-b:nth-child(5)):not(:has(>.qk-b:nth-child(6)))+.qk-groups>.qk-group{min-height:116px}   /* なかま分けの カード 5まい：字を すこし 小さく、ことばの とちゅうで おらない（「こたえる」が 画面に 入る。校閲 6年 S5） */
+.vx{font-family:"Times New Roman",Times,serif;font-style:italic;font-weight:normal;font-size:1.12em;margin:0 .08em;letter-spacing:0}   /* 文字の x・y は 教科書と 同じ 斜体（× と 見分ける。校閲 6年 S1） */
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start')||q.get('back')==='tokkun')document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}</style>
@@ -538,7 +543,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.47.0</div>
+  <div id="proto">さんすう アイランド v0.48.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1169,7 +1174,7 @@ function tapGen(g,type,i){const r=QR(5003+g*1000+i*29+type.length*7),W=360,H=260
       const cxx=(Math.min(...fp.map(q=>q[0]))+Math.max(...fp.map(q=>q[0])))/2;axis=`<line x1="${cxx.toFixed(1)}" y1="6" x2="${cxx.toFixed(1)}" y2="${H-6}" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>`;
       const cand=pts.map((q,j)=>j).filter(j=>pts[j][0]!==0);const a=pick2(r,cand),b=pts.findIndex(q=>Math.abs(q[0]+pts[a][0])<1e-9&&Math.abs(q[1]-pts[a][1])<1e-9);pair=[a,b];pts=fp;}
     else{const n=3,base=[];let t=r()*0.6;for(let j=0;j<n;j++){base.push([Math.cos(t)*qri(r,50,100),Math.sin(t)*qri(r,50,100)]);t+=0.6+r()*0.6;}pts=[...base,...base.map(([x,y])=>[-x,-y])];
-      const a=qri(r,0,2*n-1);pair=[a,(a+n)%(2*n)];pts=fitP(pts,W,H,34);}
+      const a=qri(r,0,2*n-1);pair=[a,(a+n)%(2*n)];pts=fitP(pts,W,H,34);for(let j=0;j<pts.length;j++)for(let k=j+1;k<pts.length;k++)if(Math.hypot(pts[j][0]-pts[k][0],pts[j][1]-pts[k][1])<48)return null;}   /* 近い 頂点を 作らない（タップの 円が 重ならない。校閲 6年 S5） */
     const ctr=pts.reduce((s,q)=>[s[0]+q[0]/pts.length,s[1]+q[1]/pts.length],[0,0]);const order=qshuf(r,pts.map((q,j)=>j));const lab={};order.forEach((j,k)=>lab[j]=KATA[k]);
     const A=pair[0];let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"><polygon points="${P2(pts)}" fill="#e9f3ff" stroke="#3a2a20" stroke-width="3" stroke-linejoin="round"/>${axis}`;
     if(type==='psym6'){const o=[(Math.min(...pts.map(q=>q[0]))+Math.max(...pts.map(q=>q[0])))/2,(Math.min(...pts.map(q=>q[1]))+Math.max(...pts.map(q=>q[1])))/2];svg+=`<circle cx="${o[0].toFixed(1)}" cy="${o[1].toFixed(1)}" r="5" fill="#c0392b"/>${labT(o[0]+14,o[1]-12,'O')}`;}
@@ -1247,8 +1252,8 @@ function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
     const o=mkOpts(r,T,F,qri(r,1,3),4);/* 4つ（校閲 5年 S5） */return qMulti(g,'th.prop5.'+o.map(x=>x.t.slice(0,4)).join('_'),'2つの 量が 比例して いるものを ぜんぶ えらぼう。',o,['一方が 2倍、3倍に なると、もう一方も 2倍、3倍に なるかな。','表を かいて たしかめよう。0の ときに 0に なるかも 見よう。'],'一方が 2倍、3倍…に なると、もう一方も 2倍、3倍…に なる とき、比例して いる という。');}
   if(type==='mul5'||type==='div5'){const a=qri(r,2,9)*10,xs=qshuf(r,[0.8,1.2,0.5,1.5,0.9,2.1,0.6,1.4,0.75,1.25]).slice(0,5),isM=type==='mul5';if(!xs.some(x=>isM?x>1:x<1))xs[0]=isM?1.3:0.7;if(xs.every(x=>isM?x>1:x<1))xs[1]=isM?0.4:1.6;
     const o=xs.map(x=>({t:`${a}${isM?'×':'÷'}${x}`,ok:isM?x>1:x<1}));return qMulti(g,`th.${type}.${a}.`+xs.join('_'),`答えが ${a}より 大きく なる 式を ぜんぶ えらぼう。`,o,[isM?'かける 数が 1より 大きいか 小さいかを 見よう。':'わる 数が 1より 大きいか 小さいかを 見よう。',isM?'1より 小さい 数を かけると、答えは かけられる 数より 小さく なるよ。':'1より 小さい 数で わると、答えは わられる 数より 大きく なるよ。'],isM?'1より 大きい 数を かけると 積は かけられる 数より 大きく、1より 小さい 数を かけると 小さく なる。':'1より 小さい 数で わると 商は わられる 数より 大きく、1より 大きい 数で わると 小さく なる。');}
-  if(type==='moji6'){const a=qri(r,2,9),b=qri(r,1,9)*10,ts=qshuf(r,['p','m','t','d']).slice(0,3);const P={p:[`x円の ノートと ${b}円の えんぴつを 買った ときの 代金`,`x＋${b}`],m:[`x円 もって いて、${b}円 つかった ときの のこり`,`x－${b}`],t:[`1こ x円の パンを ${a}こ 買った ときの 代金`,`x×${a}`],d:[`x mの テープを ${a}人で 同じ 長さずつ 分けた ときの 1人分`,`x÷${a}`]};
-    return qMatch(g,`th.moji6.${a}_${b}.`+ts.join(''),'式と 場面を 線で むすぼう。',ts.map(t=>[P[t][1],P[t][0]]),['xに 数を 入れて、場面と 合うか たしかめよう。','「あわせて」は ＋、「のこり」は －、「いくつ分」は ×、「同じに 分ける」は ÷。'],'式の 中の x が 場面の 何に あたるかを 考えると、式と 場面を 結びつけられる。');}
+  if(type==='moji6'){const a=qri(r,2,9),b=qri(r,1,9)*10,ts=qshuf(r,['p','m','t','d']).slice(0,3);const P={p:[`x円の ノートと ${b}円の えんぴつの 代金`,`x＋${b}`],m:[`x円 もって いて ${b}円 つかった のこり`,`x－${b}`],t:[`1こ x円の パン ${a}こ分の 代金`,`x×${a}`],d:[`x mの テープを ${a}人で 等分した 1人分`,`x÷${a}`]};   /* 場面の 札を 短く（ボタンが 画面に 入る。校閲 6年 S5） */
+    return qMatch(g,`th.moji6.${a}_${b}.`+ts.join(''),'式と 場面を 線で むすぼう。',ts.map(t=>[P[t][1],P[t][0]]),['式の 中の x が、場面の 何に あたるかを 考えよう。','x に 100 など かんたんな 数を 入れて、場面に 合うか たしかめよう。'],'式の 中の x が 場面の 何に あたるかを 考えると、式と 場面を 結びつけられる。');}
   if(type==='fmul6'||type==='fdiv6'){const a=qri(r,2,9)*6,isM=type==='fmul6',fr=qshuf(r,[[4,5],[5,4],[2,3],[3,2],[7,8],[9,8],[1,2],[5,3],[3,4],[7,6]]).slice(0,5);if(!fr.some(([n,d])=>isM?n>d:n<d))fr[0]=isM?[4,3]:[3,4];if(fr.every(([n,d])=>isM?n>d:n<d))fr[1]=isM?[2,5]:[5,2];
     const o=fr.map(([n,d])=>({t:{img:exprSVG(a,isM?'×':'÷',n,d),alt:`${a}${isM?'かける':'わる'}${d}ぶんの${n}`},ok:isM?n>d:n<d}));return qMulti(g,`th.${type}.${a}.`+fr.map(f=>f.join('/')).join('_'),`答えが ${a}より 大きく なる 式を ぜんぶ えらぼう。`,o,[isM?'かける 分数が 1より 大きいか 小さいかを 見よう。':'わる 分数が 1より 大きいか 小さいかを 見よう。','分子と 分母を くらべると、1より 大きいか わかるよ。'],isM?'1より 大きい 分数を かけると 積は かけられる 数より 大きく、1より 小さい 分数を かけると 小さく なる。':'1より 小さい 分数で わると 商は わられる 数より 大きく、1より 大きい 分数で わると 小さく なる。');}
 }
@@ -1407,8 +1412,8 @@ function moreGen2(g,type,i){const r=QR(19013+g*1000+i*47+type.length*17);
   if(type==='ratio6'){const a=qri(r,2,9),b=qri(r,2,9);if(a===b||gcdQ(a,b)>1)return null;const goods=[2,3,4,5,6].map(k=>`${a*k}：${b*k}`),bads=[2,3,4].map(k=>`${a*k}：${b+a*(k-1)}`).concat([2,3,4].map(k=>`${a*k}：${b*k+1}`),[2,3].map(k=>`${b*k}：${a*k}`),[`${a+1}：${b+1}`]).filter((t,m,A)=>A.indexOf(t)===m&&!goods.includes(t));
     const o=mkOpts(r,goods,bads,qri(r,2,3),5);return qMulti(g,`mo.ratio6.${a}_${b}.`+o.map(x=>x.t).join('_'),`${a}：${b} と 等しい 比を ぜんぶ えらぼう。`,o,['比の 前と 後ろに 同じ 数を かけたり わったり して いるかな。','同じ 数を たしても、等しい 比には ならないよ。比の 値で たしかめよう。'],`${a}：${b} の 前と 後ろに 同じ 数を かけると 等しい 比に なる。比の 値は ${a}/${b}。`);}
   if(type==='zoom6'){const B=pick2(r,[[3,4,5],[2,3,4],[4,5,6],[5,6,8]]),goods=[2,3,0.5,1.5].map(k=>B.map(x=>+(x*k).toFixed(1)).join('cm・')+'cm'),bads=[B.map(x=>x+B[0]),B.map(x=>x+2),[B[0]*2,B[1]*2,B[2]*2+1],[B[0]*3,B[1]*3+1,B[2]*3],[B[0]*1.5,B[1]*1.5,B[2]*1.5+1],[B[0]*2,B[1]*3,B[2]*2]].map(t=>t.join('cm・')+'cm');
-    const o=mkOpts(r,goods,bads,qri(r,2,3),5);return qMulti(g,`mo.zoom6.${B.join('')}.`+o.map(x=>x.t).join('_'),`辺の 長さが ${B.join('cm・')}cmの 三角形が あります。この 三角形の 拡大図や 縮図に なって いる 三角形の 辺の 長さを ぜんぶ えらぼう。`,o,['3つの 辺が、どれも 同じ 何倍に なって いるかな。','どの 辺にも 同じ 数を たしても、拡大図には ならないよ。'],'拡大図・縮図は、対応する 辺の 長さが どれも 同じ 倍に なって いる。');}
-  if(type==='pv6'){const P=['1本 60円の ペンの 本数と 代金','高さが 4cmの 三角形の 底辺と 面積','時速 40kmで 走る 時間と 道のり','正方形の 1辺の 長さと まわりの 長さ'],I=['面積が 24cm²の 長方形の たてと よこ','24kmの 道のりを 進む 速さと かかる 時間','面積が 12cm²の 三角形の 底辺と 高さ','120この あめを 同じ 数ずつ 分ける 人数と 1人分の 数'],N=['正方形の 1辺の 長さと 面積','年れいと 身長','20cmの ろうそくの もえた 長さと のこりの 長さ'];
+    const o=mkOpts(r,goods,bads,2,4);return qMulti(g,`mo.zoom6.${B.join('')}.`+o.map(x=>x.t).join('_'),`辺の 長さが ${B.join('cm・')}cmの 三角形が あります。この 三角形の 拡大図や 縮図に なって いる 三角形の 辺の 長さを ぜんぶ えらぼう。`,o,['3つの 辺が、どれも 同じ 何倍に なって いるかな。','どの 辺にも 同じ 数を たしても、拡大図には ならないよ。'],'拡大図・縮図は、対応する 辺の 長さが どれも 同じ 倍に なって いる。');}
+  if(type==='pv6'){const P=['1本 60円の ペンの 本数と 代金','高さ 4cmの 三角形の 底辺と 面積','時速 40kmで 進む 時間と 道のり','正方形の 1辺と まわりの 長さ'],I=['面積 24cm²の 長方形の たてと よこ','24kmを 進む 速さと 時間','面積 12cm²の 三角形の 底辺と 高さ','あめ 120こを 分ける 人数と 1人分'],N=['正方形の 1辺と 面積','年れいと 身長','20cmの ろうそくの もえた 長さと のこり'];   /* カードを 2行 いないに（校閲 6年 S5） */
     const items=qshuf(r,[...qshuf(r,P).slice(0,2).map(t=>({label:t,group:0})),...qshuf(r,I).slice(0,2).map(t=>({label:t,group:1})),...qshuf(r,N).slice(0,1).map(t=>({label:t,group:2}))]);
     return {kind:'group',key:'mo.pv6.'+items.map(x=>x.label.slice(0,5)).join('_'),ans:'qk',qk:{kind:'group',prompt:qkT('ともなって 変わる 2つの 量を、比例・反比例・どちらでもない に 分けよう。',g),groups:['比例','反比例','どちらでもない'].map(s=>qkT(s,g)),items:items.map(x=>({label:qkT(x.label,g),group:x.group}))},
       hints:['一方が 2倍、3倍に なると、もう一方は どう なるかな。','もう一方も 2倍、3倍なら 比例、2分の1、3分の1なら 反比例。'],exp:'xが 2倍、3倍…で yも 2倍、3倍…なら 比例。yが 2分の1、3分の1…なら 反比例。',html:'比例・反比例の なかま分け'};}
@@ -2860,11 +2865,15 @@ const drawDots=()=>{$('#dots').innerHTML=L.set.map((_,i)=>`<div class="dot ${i<L
 function setAreaColor(a){if(a&&AREAS[a])document.body.dataset.area=a;}
 function qkMount(p){if(L&&L.stone)setAreaColor(L.stone.area||(L.stone.world&&L.stone.world.area));const on=!!(p.qk&&QKIT);$('#learn').classList.toggle('qkm',on);if(L&&L.qctl){try{L.qctl.destroy();}catch(e){}L.qctl=null;}const box=$('#qkBox');if(!on){if(box)box.innerHTML='';return;}
   L.qctl=QKIT.mountQuestion(box,Object.assign({},p.qk,{no:probNo(p,L.skill)}),{furigana:'show',theme:'island',showHint:false,showNo:false,onAnswer:r=>{if(!L||L.set[L.i]!==p)return;L.qkVal=r.value;if(r.correct)answer(p.ans);else answer('__ng__');}});}
+/* 6年：文字の x・y を 斜体に（かけ算の × と 見分ける。校閲 6年 S1・S5）。図（svg）と ルビの 中は さわらない */
+function vx6(p){const S=p&&SKILLS[p.skill];if(!S||!/^math\.g6\./.test(S.id||''))return;const re=/(^|[^A-Za-z])([xy])(?![A-Za-z])/g;
+  for(const id of ['#qText','#pad','#qkBox']){const r=$(id);if(!r)continue;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode()){const n=w.currentNode,pe=n.parentElement;if(pe&&!pe.closest('svg,rt,.vx,script,style')){re.lastIndex=0;if(re.test(n.data))ns.push(n);}}
+    for(const n of ns){const t=n.data,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;while((m=re.exec(t))){const st=m.index+m[1].length;if(st>last)f.appendChild(document.createTextNode(t.slice(last,st)));const e=document.createElement('i');e.className='vx';e.textContent=m[2];f.appendChild(e);last=st+1;re.lastIndex=last;}if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(f);}}}
 function showProblem(){
   const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
   qkMount(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,p.skill||L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=boxUnit(kidHTML(p.html));$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
-  if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
+  if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);try{vx6(p);}catch(e){}$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
 function hintN(p){p=p||(L&&L.set&&L.set[L.i]);const S=p&&SKILLS[p.skill];return S&&S.hintN?S.hintN(p):3;}   // ヒントの 数は 問題ごとに 0〜3（v0.44.2）
 function updHintBtn(){const b=$('#lHint'),N=hintN();b.hidden=N===0;b.disabled=L.stage>=N||L.lock;b.textContent=L.stage?`💡 ヒント ${L.stage}/${N}`:'💡 ヒント';}
@@ -4405,7 +4414,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
 const lab=(n,d,mixed)=>{const g=gcd(n,d);n/=g;d/=g;if(d===1)return [`${n}`,`${n}`];if(mixed&&n>d){const w=Math.floor(n/d),r=n%d;return [`${w}_${r}/${d}`,FR(r,d,w)];}return [`${n}/${d}`,FR(n,d)];};
-const frCh=(n,d,mixed,wr)=>{const [k,h]=lab(n,d,mixed),seen=new Set([k]),o=[{v:k,label:h}];for(const [a,b] of wr){if(o.length>=4)break;if(a<=0||b<=0)continue;const g=gcd(a,b),[kk,hh]=g===1||true?((a,b)=>{if(mixed&&a>b&&b>1){const w=Math.floor(a/b),r=a%b;return r?[`${w}_${r}/${b}x`,FR(r,b,w)]:[`${w}x`,`${w}`];}return [`${a}/${b}x`,FR(a,b)];})(a,b):0;if(seen.has(kk.replace('x','')))continue;seen.add(kk.replace('x',''));/* 同じ 分数の 選択肢が 2つ 出ない ように（校閲 5年） */o.push({v:kk,label:hh});}
+const frCh=(n,d,mixed,wr)=>{const [k,h]=lab(n,d,mixed),seen=new Set([k]),o=[{v:k,label:h}];for(const [a,b] of wr){if(o.length>=4)break;if(a<=0||b<=0)continue;if(a*d===n*b)continue;/* 正解と 同じ 大きさの 分数（約分前）は まちがいに しない（校閲 6年 Q4） */const g=gcd(a,b),[kk,hh]=g===1||true?((a,b)=>{if(mixed&&a>b&&b>1){const w=Math.floor(a/b),r=a%b;return r?[`${w}_${r}/${b}x`,FR(r,b,w)]:[`${w}x`,`${w}`];}return [`${a}/${b}x`,FR(a,b)];})(a,b):0;if(seen.has(kk.replace('x','')))continue;seen.add(kk.replace('x',''));/* 同じ 分数の 選択肢が 2つ 出ない ように（校閲 5年） */o.push({v:kk,label:hh});}
   for(let t=1;o.length<4&&t<9;t++){const [k2,h2]=lab(n+t*gcd(n,d),d,mixed);if(!seen.has(k2)){seen.add(k2);o.push({v:k2,label:h2});}}for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {ans:k,choices:o};};
 const S5={
  g5si:{id:'math.g5.A.seisu',name:'小数と 整数',digits:true,dec:true,all:GN(i=>{const k=i%2,n=R(101,9999)/1000,m=[10,100,1000][R(0,2)];
@@ -4536,8 +4545,8 @@ const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
 const lab=(n,d,mixed)=>{const g=gcd(n,d);n/=g;d/=g;if(d===1)return [`${n}`,`${n}`];if(mixed&&n>d){const w=Math.floor(n/d),r=n%d;return [`${w}_${r}/${d}`,FR(r,d,w)];}return [`${n}/${d}`,FR(n,d)];};
-const frCh=(n,d,mixed,wr)=>{const [k,h]=lab(n,d,mixed),seen=new Set([k]),o=[{v:k,label:h}];for(const [a,b] of wr){if(o.length>=4)break;if(a<=0||b<=0)continue;const g=gcd(a,b),[kk,hh]=g===1||true?((a,b)=>{if(mixed&&a>b&&b>1){const w=Math.floor(a/b),r=a%b;return r?[`${w}_${r}/${b}x`,FR(r,b,w)]:[`${w}x`,`${w}`];}return [`${a}/${b}x`,FR(a,b)];})(a,b):0;if(seen.has(kk.replace('x','')))continue;seen.add(kk.replace('x',''));/* 同じ 分数の 選択肢が 2つ 出ない ように（校閲 5年） */o.push({v:kk,label:hh});}
-  for(let t=1;o.length<4&&t<9;t++){const [k2,h2]=lab(n+t*gcd(n,d),d,mixed);if(!seen.has(k2)){seen.add(k2);o.push({v:k2,label:h2});}}for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {ans:k,choices:o};};
+const frCh=(n,d,mixed,wr,noFill)=>{const [k,h]=lab(n,d,mixed),seen=new Set([k]),o=[{v:k,label:h}];for(let [a,b] of wr){if(o.length>=4)break;if(a<=0||b<=0||!Number.isInteger(a)||!Number.isInteger(b))continue;if(a*d===n*b)continue;{const g0=gcd(a,b);a/=g0;b/=g0;}/* まちがいも 約分した 形（約分前の 形で ×と 分からない ように。校閲 6年 C2） */if(b===1){if(seen.has(`${a}`))continue;seen.add(`${a}`);o.push({v:`${a}x`,label:`${a}`});continue;}/* 正解と 同じ 大きさの 分数（約分前）は まちがいに しない（校閲 6年 Q4） */const g=gcd(a,b),[kk,hh]=g===1||true?((a,b)=>{if(mixed&&a>b&&b>1){const w=Math.floor(a/b),r=a%b;return r?[`${w}_${r}/${b}x`,FR(r,b,w)]:[`${w}x`,`${w}`];}return [`${a}/${b}x`,FR(a,b)];})(a,b):0;if(seen.has(kk.replace('x','')))continue;seen.add(kk.replace('x',''));/* 同じ 分数の 選択肢が 2つ 出ない ように（校閲 5年） */o.push({v:kk,label:hh});}
+  for(let t=1;!noFill&&o.length<4&&t<9;t++){const [k2,h2]=lab(n+t*gcd(n,d),d,mixed);if(!seen.has(k2)){seen.add(k2);o.push({v:k2,label:h2});}}for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {ans:k,choices:o};};
 
 const lab2=(n,d,mixed)=>lab(n,d,mixed);
 const wrongs=(n,d,a,b)=>[[n+d,d],[Math.max(1,n-1),d],[n,d+1],[a||n+1,b||d*2]];
@@ -4554,62 +4563,102 @@ const S6={
    if(k===1){if(gcd(d,m)===1)return null;return T('mxy',`b${n}/${d}x${m}`,`${FR(n,d)} × ${m} ＝ ${BX}`,`${FRR(n,d)} かける ${m}`,null,d,frCh(n*m,d,true,[[n*m,d],[n*m,d*m],[n+m,d]]));}
    if(k===2){const w=R(1,3);if(gcd(d,m)>1)return null;return T('tm',`c${w}${n}/${d}x${m}`,`${FR(n,d,w)} × ${m} ＝ ${BX}`,`${FRR(n,d,w)} かける ${m}`,null,d+10,frCh((w*d+n)*m,d,true,[[w*m*d+n,d],[(w*d+n)*m,d*m]]));}
    if(k===3){if(gcd(n,m)>1)return null;return T('dv',`d${n}/${d}/${m}`,`${FR(n,d)} ÷ ${m} ＝ ${BX}`,`${FRR(n,d)} わる ${m}`,null,d,frCh(n,d*m,true,[[n*m,d],[n,d+m],[n*m,d*m]]));}
-   if(k===4){if(gcd(n,m)===1)return null;return T('dvy',`e${n}/${d}/${m}`,`${FR(n,d)} ÷ ${m} ＝ ${BX}`,`${FRR(n,d)} わる ${m}`,null,d,frCh(n,d*m,true,[[n,d*m*2],[n*m,d],[n,d+m]]));}
+   if(k===4){if(gcd(n,m)===1)return null;const g0=gcd(n,m);return T('dvy',`e${n}/${d}/${m}`,`${FR(n,d)} ÷ ${m} ＝ ${BX}`,`${FRR(n,d)} わる ${m}`,null,d,frCh(n,d*m,true,[[n*m,d],[n/g0,d*m],[n,d+m]]));}   /* まちがいは ×と まちがえる・約分を 分子だけ・分母に たす（校閲 6年 C1） */
    const w=R(1,3);return T('td',`f${w}${n}/${d}/${m}`,`${FR(n,d,w)} ÷ ${m} ＝ ${BX}`,`${FRR(n,d,w)} わる ${m}`,null,d+10,frCh(w*d+n,d*m,true,[[w*d+n,d],[(w*d+n)*m,d]]));},300),hint:HN('分数×整数は 分子に、分数÷整数は 分母に 整数を かけよう。','とちゅうで 約分すると かんたんに なるよ。'),reveal:()=>''},
  g6fm:{id:'math.g6.A.fracmul',name:'分数×分数',digits:true,all:GN(i=>{const k=i%5,a=R(1,8),b=R(2,9),c=R(1,8),d=R(2,9);
    if(k===0){if(a>=b||c>=d||gcd(a*c,b*d)>1)return null;return T('m',`a${a}/${b}x${c}/${d}`,`${FR(a,b)} × ${FR(c,d)} ＝ ${BX}`,`${FRR(a,b)} かける ${FRR(c,d)}`,null,b*d,frCh(a*c,b*d,true,[[a+c,b+d],[a*d,b*c],[a*c,b+d]]));}
    if(k===1){if(a>=b||c<=d||gcd(a,b)>1||gcd(c,d)>1)return null;return T('mk',`b${a}/${b}x${c}/${d}`,`${FR(a,b)} × ${FR(c,d)} ＝ ${BX}`,`${FRR(a,b)} かける ${FRR(c,d)}`,null,b*d,frCh(a*c,b*d,true,[[a+c,b+d],[a*d,b*c]]));}
    if(k===2){if(a>=b||c>=d||gcd(a*c,b*d)===1||gcd(a,b)>1||gcd(c,d)>1)return null;return T('my',`c${a}/${b}x${c}/${d}`,`${FR(a,b)} × ${FR(c,d)} ＝ ${BX}`,`${FRR(a,b)} かける ${FRR(c,d)}`,null,b*d,frCh(a*c,b*d,true,[[a*c,b*d],[a+c,b+d],[a*d,b*c]]));}
-   if(k===3){const e=R(1,4),f=R(2,5);if(a>=b||c>=d||e>=f)return null;return T('m3',`d${a}${b}${c}${d}${e}${f}`,`${FR(a,b)} × ${FR(c,d)} × ${FR(e,f)} ＝ ${BX}`,`${FRR(a,b)} かける ${FRR(c,d)} かける ${FRR(e,f)}`,null,b*d*f,frCh(a*c*e,b*d*f,true,[[a+c+e,b+d+f],[a*c*e,b+d+f]]));}
+   if(k===3){const e=R(1,4),f=R(2,5);if(a>=b||c>=d||e>=f||gcd(a,b)>1||gcd(c,d)>1||gcd(e,f)>1)return null;   /* 式の 分数は 約分した ものだけ（校閲 6年 Q3） */return T('m3',`d${a}${b}${c}${d}${e}${f}`,`${FR(a,b)} × ${FR(c,d)} × ${FR(e,f)} ＝ ${BX}`,`${FRR(a,b)} かける ${FRR(c,d)} かける ${FRR(e,f)}`,null,b*d*f,frCh(a*c*e,b*d*f,true,[[a+c+e,b+d+f],[a*c*e,b+d+f]]));}
    if(a>=b||gcd(a,b)>1)return null;const t=R(0,1);return t?T('gyaku',`g${a}/${b}`,`${FR(a,b)} の 逆数は？`,`${FRR(a,b)}の ぎゃくすうは`,null,b,frCh(b,a,true,[[a,b*2],[b,a+1],[a+1,b]])):T('gyaku',`h${b}`,`${b} の 逆数は？`,`${b}の ぎゃくすうは`,null,b,frCh(1,b,true,[[b,1],[1,b+1],[2,b]]));},400),hint:HN('分母どうし、分子どうしを かけよう。','とちゅうで 約分すると かんたんに なるよ。'),reveal:()=>''},
  g6fd:{id:'math.g6.A.fracdiv',name:'分数÷分数',digits:true,all:GN(i=>{const k=i%3,a=R(1,8),b=R(2,9),c=R(1,8),d=R(2,9);if(gcd(a,b)>1||gcd(c,d)>1)return null;
    if(k===0){if(a>=b||c>=d)return null;return T('d',`a${a}/${b}/${c}/${d}`,`${FR(a,b)} ÷ ${FR(c,d)} ＝ ${BX}`,`${FRR(a,b)} わる ${FRR(c,d)}`,null,b*c,frCh(a*d,b*c,true,[[a*c,b*d],[b*c,a*d],[a*d,b*d]]));}
    if(k===1){const m=R(2,6);if(c>=d)return null;return T('di',`b${m}/${c}/${d}`,`${m} ÷ ${FR(c,d)} ＝ ${BX}`,`${m} わる ${FRR(c,d)}`,null,c,frCh(m*d,c,true,[[m*c,d],[c,m*d],[m*d,c+1]]));}
    const w=R(1,2);if(a>=b||c>=d)return null;const C=w*d+c;return T('dt',`c${a}/${b}/${w}${c}/${d}`,`${FR(a,b)} ÷ ${FR(c,d,w)} ＝ ${BX}`,`${FRR(a,b)} わる ${FRR(c,d,w)}`,null,b*C,frCh(a*d,b*C,true,[[a*C,b*d],[a*d,b*c],[b*C,a*d]]));},300),hint:HN('わる数の 逆数を かけよう。','帯分数は 仮分数に なおしてから 計算しよう。'),reveal:()=>''},
  g6mx:{id:'math.g6.A.mixcalc',name:'小数と 分数の 計算',digits:true,all:GN(i=>{const k=i%2,d=[2,4,5][R(0,2)],n=R(1,d-1);
-   if(k===0){const xi=R(1,9),x=xi/10,t=R(0,1);const N=t?n*10+xi*d:xi*d-n*10,D=d*10;if(N<=0)return null;return T('as',`a${n}/${d}${t}${x}`,t?`${FR(n,d)} ＋ ${ds(x)} ＝ ${BX}`:`${ds(x)} － ${FR(n,d)} ＝ ${BX}`,t?`${FRR(n,d)} たす ${ds(x)}`:`${ds(x)} ひく ${FRR(n,d)}`,null,d,frCh(N,D,true,[[n+xi,d+10],[N,D*2],[n,d]]));}
-   const m=R(2,9),xi=R(2,9),x=xi/10;return T('md',`m${n}/${d}${m}${x}`,`${m} × ${FR(n,d)} ÷ ${ds(x)} ＝ ${BX}`,`${m} かける ${FRR(n,d)} わる ${ds(x)}`,null,m,frCh(m*n*10,d*xi,true,[[m*n,d],[m*n*xi,d*10]]));},200),hint:HN('小数を 分数に なおして 計算しよう。','0.1＝1/10 だよ。'),reveal:()=>''},
+   if(gcd(n,d)>1)return null;   /* 問題の 分数は 約分ずみ（校閲 6年 Q3） */
+   if(k===0){const xi=R(1,9),x=xi/10,t=R(0,1);const N=t?n*10+xi*d:xi*d-n*10,D=d*10;if(N<=0)return null;const wr=t?[[n+xi,d+10],[n*100+xi*d,d*100],[n,d]]:[[xi-n,10-d],[xi*d-n*100,d*100],[xi*d-n,d]];   /* まちがいは 分母どうし・分子どうし、0.○を ○/100、小数を なおさない（校閲 6年 C1） */
+     return T('as',`a${n}/${d}${t}${x}`,t?`${FR(n,d)} ＋ ${ds(x)} ＝ ${BX}`:`${ds(x)} － ${FR(n,d)} ＝ ${BX}`,t?`${FRR(n,d)} たす ${ds(x)}`:`${ds(x)} ひく ${FRR(n,d)}`,null,d,Object.assign(frCh(N,D,true,wr,true),{mx:[n,d,xi,t]}));}
+   const m=R(2,9),xi=R(2,9),x=xi/10;return T('md',`m${n}/${d}${m}${x}`,`${m} × ${FR(n,d)} ÷ ${ds(x)} ＝ ${BX}`,`${m} かける ${FRR(n,d)} わる ${ds(x)}`,null,m,Object.assign(frCh(m*n*10,d*xi,true,[[m*n,d],[m*n*xi,d*10]]),{mx:[n,d,xi,m]}));},200),hint:HN('小数を 分数に なおして 計算しよう。','0.1＝1/10 だよ。'),reveal:()=>''},
  g6hi:{id:'math.g6.A.hi',name:'比',digits:true,all:GN(i=>{const k=i%4,a=R(1,9),b=R(1,9);if(gcd(a,b)>1||a===b)return null;
-   if(k===0)return T('val',`v${a}:${b}`,`${a}：${b} の 比の 値は？`,`${a}たい${b}の ひのあたいは`,null,a+b,frCh(a,b,false,[[b,a],[a,a+b],[a+1,b]]));
+   if(k===0)return T('val',`v${a}:${b}`,`${a}：${b} の 比の 値は？`,`${a}たい${b}の ひのあたいは`,null,a+b,frCh(a,b,false,[[b,a],[a,a+b],[b,a+b]],true));   /* まちがいは 後÷前・前÷和・後÷和 だけ（校閲 6年 C1） */
    if(k===1){const m=R(2,9),t=R(0,1);return t?T('eq',`e${a}${b}${m}`,`${a}：${b} ＝ ${a*m}：x　x ＝ ${BX}`,`${a}たい${b}は ${a*m}たい エックス`,b*m,m):T('eq',`f${a}${b}${m}`,`${a}：${b} ＝ x：${b*m}　x ＝ ${BX}`,`${a}たい${b}は エックスたい${b*m}`,a*m,m);}
-   if(k===2){const m=R(2,9);const ch=[[a,b],[a*m/ (m%2?1:2),b*m/(m%2?1:2)],[b,a],[a+1,b]],seen=new Set(),o=[];for(const [x,y] of ch){const v=`${x}:${y}`;if(seen.has(v)||!Number.isInteger(x))continue;seen.add(v);o.push({v,label:`${x}：${y}`});}return T('simp',`s${a*m}:${b*m}`,`${a*m}：${b*m} を かんたんに すると？`,`${a*m}たい${b*m}を かんたんに すると`,`${a}:${b}`,m,{choices:o.sort(()=>Math.random()-.5)});}
-   const m=R(2,9)*(a+b),who=R(0,1);return T('hai',`h${a}${b}${m}${who}`,`${m}こを ${a}：${b}に 分けると、${who?'多い':'少ない'} ほうは ${BX}こ`,`${m}こを ${a}たい${b}に わけると ${who?'おおい':'すくない'}ほうは`,(who?Math.max(a,b):Math.min(a,b))*m/(a+b),m);},300),hint:HN('比の 両方に 同じ 数を かけても わっても、等しい 比に なるよ。','全体を 比の 和で わると、1つ分が わかるよ。'),reveal:()=>''}
+   if(k===2){const m=[4,6,8,9][R(0,3)],p=m%2?3:2;const ch=[[a,b],[a*p,b*p],[b,a]],seen=new Set(),o=[];   /* まちがいは「とちゅうまでしか わって いない 比」「前後 逆」の 3択（校閲 6年 C1） */for(const [x,y] of ch){const v=`${x}:${y}`;if(seen.has(v)||!Number.isInteger(x))continue;seen.add(v);o.push({v,label:`${x}：${y}`});}return T('simp',`s${a*m}:${b*m}`,`${a*m}：${b*m} を かんたんに すると？`,`${a*m}たい${b*m}を かんたんに すると`,`${a}:${b}`,m,{choices:o.sort(()=>Math.random()-.5)});}
+   const m=R(2,9)*(a+b),who=R(0,1);return T('hai',`h${a}${b}${m}${who}`,`おはじき ${m}こを ${a}：${b}に 分けると、${who?'多い':'少ない'} ほうは ${BX}こ`,`おはじき ${m}こを ${a}たい${b}に わけると ${who?'おおい':'すくない'}ほうは`,(who?Math.max(a,b):Math.min(a,b))*m/(a+b),m);},300),hint:HN('比の 両方に 同じ 数を かけても わっても、等しい 比に なるよ。','全体を 比の 和で わると、1つ分が わかるよ。'),reveal:()=>''}
 };
 const ADD=(sk,f,n)=>{const old=S6[sk].all;S6[sk].all=()=>old().concat(GN(f,n)());};
-const SC=(a,b)=>{const o=[[a,b],[b,a],[a+1,b],[a,b+1]],seen=new Set(),r=[];for(const [x,y] of o){const v=`${x}:${y}`;if(seen.has(v))continue;seen.add(v);r.push({v,label:`${x}：${y}`});}return r.sort(()=>Math.random()-.5);};
+const SC=(a,b,x,y)=>{const o=[[a,b],[b,a],...(x?[[x,y]]:[])],seen=new Set(),r=[];   /* まちがいは「前後 逆」「整数に した まま かんたんに しない」など 実際の もの（校閲 6年 C1） */for(const [x,y] of o){const v=`${x}:${y}`;if(seen.has(v))continue;seen.add(v);r.push({v,label:`${x}：${y}`});}return r.sort(()=>Math.random()-.5);};
 ADD('g6hi',i=>{const a=R(1,9),b=R(1,9);if(gcd(a,b)>1||a===b)return null;
-  if(i%2===0){const m=R(1,9);if(m%10===0)return null;const x=fx(a*m/10),y=fx(b*m/10);if(Number.isInteger(x)&&Number.isInteger(y))return null;return T('sdec',`d${x}:${y}`,`${x}：${y} を かんたんに すると？`,`${x}たい${y}を かんたんに すると`,`${a}:${b}`,2,{choices:SC(a,b)});}
-  const d1=R(2,9),d2=R(2,9),n1=R(1,d1-1),n2=R(1,d2-1);if(d1===d2||gcd(n1,d1)>1||gcd(n2,d2)>1)return null;let x=n1*d2,y=n2*d1;const g=gcd(x,y);x/=g;y/=g;if(x>20||y>20||x===y)return null;return T('sfr',`f${n1}/${d1}:${n2}/${d2}`,`${FR(n1,d1)}：${FR(n2,d2)} を かんたんに すると？`,`${d1}ぶんの${n1}たい${d2}ぶんの${n2}を かんたんに すると`,`${x}:${y}`,3,{choices:SC(x,y)});},120);
+  if(i%2===0){const m=R(1,9);if(m%10===0)return null;const x=fx(a*m/10),y=fx(b*m/10);if(Number.isInteger(x)&&Number.isInteger(y)||m===1)return null;return T('sdec',`d${x}:${y}`,`${x}：${y} を かんたんに すると？`,`${x}たい${y}を かんたんに すると`,`${a}:${b}`,2,{choices:SC(a,b,a*m,b*m)});}
+  const d1=R(2,9),d2=R(2,9),n1=R(1,d1-1),n2=R(1,d2-1);if(d1===d2||gcd(n1,d1)>1||gcd(n2,d2)>1)return null;let x=n1*d2,y=n2*d1;const g=gcd(x,y);x/=g;y/=g;if(x>20||y>20||x===y)return null;const wr=n1!==x||n2!==y?[n1,n2]:g>1?[x*g,y*g]:null;if(!wr)return null;return T('sfr',`f${n1}/${d1}:${n2}/${d2}`,`${FR(n1,d1)}：${FR(n2,d2)} を かんたんに すると？`,`${d1}ぶんの${n1}たい${d2}ぶんの${n2}を かんたんに すると`,`${x}:${y}`,3,{choices:SC(x,y,...wr)});},120);   /* まちがいは「分子どうしの 比」（なければ「かんたんに しない 比」）と「前後 逆」 */
 ADD('g6fm',i=>{const k=i%3,c=R(1,8),d=R(2,9);if(c>=d||gcd(c,d)>1)return null;
   if(k===0){const m=R(2,9);return T('tw',`i${m}x${c}/${d}`,`${m} × ${FR(c,d)} ＝ ${BX}`,`${m} かける ${FRR(c,d)}`,null,d,frCh(m*c,d,true,[[m*c,d*m],[m+c,d],[c,m*d]]));}
   const w=R(1,3),a=R(1,4),b=R(2,5);if(a>=b||gcd(a,b)>1)return null;const A=w*b+a;
   if(k===1)return T('tw',`j${w}${a}/${b}x${c}/${d}`,`${FR(a,b,w)} × ${FR(c,d)} ＝ ${BX}`,`${FRR(a,b,w)} かける ${FRR(c,d)}`,null,b*d+10,frCh(A*c,b*d,true,[[w*c+a*c,b*d],[a*c,b*d],[A*d,b*c]]));
   const w2=R(1,2),e=R(1,3),f=R(2,4);if(e>=f||gcd(e,f)>1)return null;const E=w2*f+e;return T('tw',`k${w}${a}/${b}x${w2}${e}/${f}`,`${FR(a,b,w)} × ${FR(e,f,w2)} ＝ ${BX}`,`${FRR(a,b,w)} かける ${FRR(e,f,w2)}`,null,b*f+20,frCh(A*E,b*f,true,[[w*w2*b*f+a*e,b*f],[A*E,b+f],[a*e,b*f]]));},150);
 ADD('g6fm',i=>{const n=R(1,9);if(n===5)return null;const t=i%2;if(t)return T('gyaku',`dec${n}`,`0.${n} の 逆数は？`,`れいてん${n}の ぎゃくすうは`,null,10,frCh(10,n,false,[[n,10],[1,n],[10,n+1]]));const m=R(11,19);if(m%10===0)return null;return T('gyaku',`dec1${m}`,`${fx(m/10)} の 逆数は？`,`${fx(m/10)}の ぎゃくすうは`,null,10,frCh(10,m,false,[[m,10],[1,m],[10,m+1]]));},40);
-ADD('g6hi',i=>{const a=R(1,9),b=R(1,9),m=R(2,30);if(gcd(a,b)>1||a===b)return null;const t=i%3;
-  if(t===0)return T('use',`u${a}${b}${m}`,`砂糖と 小麦粉の 重さの 比を ${a}：${b}に して まぜます。小麦粉を ${b*m}g 使う とき、砂糖は ${BX}g`,`さとうと こむぎこを ${a}たい${b}で まぜます。こむぎこが ${b*m}グラムの とき さとうは`,a*m,2);
-  if(t===1)return T('use',`v${a}${b}${m}`,`たてと 横の 長さの 比が ${a}：${b}の 長方形を かきます。横を ${b*m}cmに する とき、たては ${BX}cm`,`たてと よこの ひが ${a}たい${b}。よこが ${b*m}センチの とき たては`,a*m,2);
-  return T('use',`w${a}${b}${m}`,`牛乳と 紅茶を ${a}：${b}の 割合で まぜて ミルクティーを つくります。紅茶を ${b*m}mL 使う とき、牛乳は ${BX}mL`,`ぎゅうにゅうと こうちゃを ${a}たい${b}で まぜます。こうちゃが ${b*m}ミリリットルの とき ぎゅうにゅうは`,a*m,2);},90);
-ADD('g6fd',i=>{const a=R(1,9),b=R(2,9),c=R(1,9),d=R(2,9);if(gcd(a,b)>1||gcd(c,d)>1||a===b||c===d||(a===c&&b===d))return null;const t=i%4;
+ADD('g6hi',i=>{const a=R(1,9),b=R(1,9),m=R(2,30);if(gcd(a,b)>1||a===b)return null;const t=i%5,X=(k,txt,rd,ans,ex)=>T('use',k,txt,rd,ans,2,{ux:ex});   /* 場面を 5種類に。数を 場面に 合わせる（校閲 6年 Q7・C1・K1） */
+  if(t===0){if(a>=b)return null;return X(`u${a}${b}${m}`,`砂糖と 小麦粉の 重さの 比を ${a}：${b}に して まぜます。小麦粉を ${b*m}g 使う とき、砂糖は ${BX}g`,`さとうと こむぎこを ${a}たい${b}で まぜます。こむぎこが ${b*m}グラムの とき さとうは`,a*m,[b*m,b,m,a]);}
+  if(t===1){if(b*m>100||a*m>100)return null;return X(`v${a}${b}${m}`,`たてと 横の 長さの 比が ${a}：${b}の 長方形を かきます。横を ${b*m}cmに する とき、たては ${BX}cm`,`たてと よこの ひが ${a}たい${b}。よこが ${b*m}センチの とき たては`,a*m,[b*m,b,m,a]);}
+  if(t===2){if(m>12)return null;return X(`x${a}${b}${m}`,`酢と サラダ油を ${a}：${b}の 割合で まぜて ドレッシングを つくります。サラダ油を ${b*m}mL 使う とき、酢は ${BX}mL`,`すと サラダあぶらを ${a}たい${b}で まぜます。サラダあぶらが ${b*m}ミリリットルの とき すは`,a*m,[b*m,b,m,a]);}
+  if(t===3){if(a+b>12||m>15||a*m<10)return null;return X(`y${a}${b}${m}`,`ある クラスの 男子と 女子の 人数の 比は ${a}：${b}です。女子が ${b*m}人の とき、男子は ${BX}人`,`だんしと じょしの にんずうの ひは ${a}たい${b}。じょしが ${b*m}にんの とき だんしは`,a*m,[b*m,b,m,a]);}
+  if(m>10)return null;return X(`z${a}${b}${m}`,`たてと 横の 長さの 比が ${a}：${b}の 写真を、横が ${b*m}cmに なるように ひきのばします。たては ${BX}cm`,`たてと よこの ひが ${a}たい${b}の しゃしんを よこ ${b*m}センチに ひきのばすと たては`,a*m,[b*m,b,m,a]);},150);
+ADD('g6fd',i=>{const a=R(1,9),b=R(2,9),c=R(1,9),d=R(2,9);if(gcd(a,b)>1||gcd(c,d)>1||a===b||c===d||(a===c&&b===d))return null;const t=i%5;
   const M=`${FR(a,b)} × ${FR(c,d)}`,D1=`${FR(a,b)} ÷ ${FR(c,d)}`,D2=`${FR(c,d)} ÷ ${FR(a,b)}`;
-  const S=[[`1dLで ${FR(a,b)}m² ぬれる ペンキが あります。このペンキ ${FR(c,d)}dLでは、なんm² ぬれますか。`,`1デシリットルで ${b}ぶんの${a}へいほうメートル ぬれる ペンキ。${d}ぶんの${c}デシリットルでは`,M],
-    [`${FR(c,d)}dLで ${FR(a,b)}m² ぬれる ペンキが あります。このペンキ 1dLでは、なんm² ぬれますか。`,`${d}ぶんの${c}デシリットルで ${b}ぶんの${a}へいほうメートル ぬれる ペンキ。1デシリットルでは`,D1],
+  const S=[[`1mの 重さが ${FR(a,b)}kgの はり金が あります。この はり金 ${FR(c,d)}mの 重さは 何kgですか。`,`1メートルの おもさが ${b}ぶんの${a}キログラムの はりがね。${d}ぶんの${c}メートルの おもさは`,M],
+    [`${FR(c,d)}m²の 花だんに、${FR(a,b)}Lの 水を 同じように まきます。1m²あたり 何Lの 水を まきますか。`,`${d}ぶんの${c}へいほうメートルの かだんに ${b}ぶんの${a}リットルの みず。1へいほうメートルあたりは`,D1],
     [`${FR(a,b)}mの リボンは、${FR(c,d)}mの リボンの 何倍ですか。`,`${b}ぶんの${a}メートルの リボンは ${d}ぶんの${c}メートルの なんばい`,D1],
-    [`1kgの ねだんが ${FR(a,b)}万円の 品物が あります。${FR(c,d)}kgでは なん万円ですか。`,`1キロの ねだんが ${b}ぶんの${a}まんえん。${d}ぶんの${c}キロでは`,M]][t];
-  const ch=[{v:0,label:M},{v:1,label:D1},{v:2,label:D2}].sort(()=>Math.random()-.5);return T('op',`o${t}${a}${b}${c}${d}`,`${S[0]}<br><b>式は どれ？</b>`,S[1]+'。しきは どれ？',S[2]===M?0:1,2,{choices:ch});},80);
+    [`1分間に ${FR(a,b)}Lの 水が 入る 水そうに、${FR(c,d)}分間 水を 入れます。入った 水は 何Lですか。`,`1ぷんかんに ${b}ぶんの${a}リットル はいる すいそうに ${d}ぶんの${c}ふんかん。はいった みずは`,M],
+    [`${FR(a,b)}m²の 畑に、${FR(c,d)}kgの ひりょうを 同じように まきます。1m²あたり 何kgの ひりょうを まきますか。`,`${b}ぶんの${a}へいほうメートルの はたけに ${d}ぶんの${c}キログラムの ひりょう。1へいほうメートルあたりは`,D2]][t];   /* 場面を ちらし、ねだんの 分数の 場面は やめた（校閲 6年 Q7・Q3） */
+  const ch=[{v:0,label:M},{v:1,label:D1},{v:2,label:D2}].sort(()=>Math.random()-.5);return T('op',`o${t}${a}${b}${c}${d}`,`${S[0]}<br><b>式は どれ？</b>`,S[1]+'。しきは どれ？',S[2]===M?0:S[2]===D1?1:2,2,{choices:ch});},100);
 ADD('g6mj',i=>{const k=i%2,a=R(2,9),b=R(2,20);
-  if(k===0){const S=[[`1こ x円の パンを ${a}こ 買った ときの 代金`,'x × '+a,['x ＋ '+a,'x ÷ '+a]],[`x cmの テープから ${b}cm 切りとった 残りの 長さ`,'x － '+b,['x ＋ '+b,b+' － x']],[`x 人を ${a}つの はんに 同じ 人数ずつ 分けた ときの 1はんの 人数`,'x ÷ '+a,['x × '+a,a+' ÷ x']],[`x 円の ノートと ${b*10}円の えん筆を 買った ときの 代金`,'x ＋ '+b*10,['x × '+b*10,'x － '+b*10]]][R(0,3)];const ch=[S[1],...S[2]].map(v=>({v,label:v})).sort(()=>Math.random()-.5);return T('shiki',`s${S[0]}`,`${S[0]}を あらわす 式は？`,`${S[0]}を あらわす しきは`,S[1],1,{choices:ch});}
-  const x=R(2,12);return T('val',`v${a},${b},${x}`,`x × ${a} ＋ ${b} で、x が ${x} の とき、式の 値は ${BX}`,`エックスかける${a}たす${b}で エックスが${x}のときの あたいは`,x*a+b,2);},100);
+  if(k===0){const si=R(0,3),S=[[`1こ x円の パンを ${a}こ 買った ときの 代金`,'x × '+a,['x ＋ '+a,'x ÷ '+a]],[`x cmの テープから ${b}cm 切りとった 残りの 長さ`,'x － '+b,['x ＋ '+b,b+' － x']],[`x 人を ${a}つの はんに 同じ 人数ずつ 分けた ときの 1はんの 人数`,'x ÷ '+a,['x × '+a,a+' ÷ x']],[`x 円の ノートと ${b*10}円の えん筆を 買った ときの 代金`,'x ＋ '+b*10,['x × '+b*10,'x － '+b*10]]][si];const ch=[S[1],...S[2]].map(v=>({v,label:v})).sort(()=>Math.random()-.5);return T('shiki',`s${S[0]}`,`${S[0]}を あらわす 式は？`,`${S[0]}を あらわす しきは`,S[1],1,{choices:ch,si,sa:a,sb:b});}
+  const x=R(2,12);return T('val',`v${a},${b},${x}`,`y ＝ x × ${a} ＋ ${b} で、x の 値が ${x} の とき、対応する y の 値は ${BX}`,`ワイ イコール エックスかける${a}たす${b}で、エックスの あたいが ${x}の ときの ワイの あたいは`,x*a+b,2);},100);   /* 6年の ことば「x の 値・対応する y の 値」（校閲 6年 Q3） */
 {const h0=S6.g6fd.hint;S6.g6fd.hint=(p,st)=>p.kind==='op'?(st===1?'数直線や 図に かいて、1に あたる 大きさを 考えよう。':'1あたりの 量 × いくつ分 ＝ 全体。1あたりを もとめる ときや「何倍」は わり算。'):h0(p,st);
  const h1=S6.g6hi.hint;S6.g6hi.hint=(p,st)=>p.kind==='use'?(st===1?'わかって いる 量を、比の どちらの 数に あたるか 考えよう。':'わかって いる 量 ÷ 比の 数 で、比の 1に あたる 量が わかるよ。'):h1(p,st);}
+
+/* 6年 けいさん：コースごとの ヒント・解説（校閲 6年 H2・H3・K1。1段階の 計算は ヒント 1つ） */
+const hintFn6=(D,M)=>{const h0=D.hint,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:2;};};
+const revFn6=(D,M)=>{const r0=D.reveal;D.reveal=p=>{const f=M[p.kind];if(!f)return r0?r0(p):'';try{return f(p)||'';}catch(e){return '';}};};
+const K6=(p,re)=>String(p.key).match(re)||[];
+const FT=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?`${n}`:n>d?`${Math.floor(n/d)}と${d}分の${n%d}`:`${d}分の${n}`;},FS=(n,d)=>d===1?`${n}`:`${d}分の${n}`,FE=(n,d)=>FS(n,d)===FT(n,d)?FS(n,d):`${FS(n,d)} ＝ ${FT(n,d)}`;
+const dec2f=xi=>{const g=gcd(xi,10);return [xi/g,10/g];};
+hintFn6(S6.g6mj,{add:p=>{const [,a,x]=K6(p,/^a(\d+)\+(\d+)$/);return [`x ＋ ${a} が ${+a+ +x}。x は ${+a+ +x} より ${a} 小さい 数だよ。`];},
+  mul:p=>{const [,a,x]=K6(p,/^m(\d+)x(\d+)$/);return [`x の ${a}こ分が ${a*x}。x は ${a*x} を ${a} で わった 数だよ。`];},
+  mix:p=>{const k=String(p.key);let m;if(m=k.match(/^p(\d+)$/))return [`x の 3.14倍が ${fx(m[1]*3.14)}。x は ${fx(m[1]*3.14)} を 3.14 で わった 数だよ。`];if(m=k.match(/^q([\d.]+)-([\d.]+)$/))return [`${m[1]} から x を ひくと ${fx(m[1]-m[2])}。x は ${m[1]} と ${fx(m[1]-m[2])} の ちがいだよ。`];if(m=k.match(/^r(\d+)\/([\d.]+)$/))return [`x を ${m[1]} で わると ${m[2]}。x は ${m[2]} の ${m[1]}倍だよ。`];m=k.match(/^s(\d+?)(\d+)$/);return ['かけ算の 式の x は、わり算で もとめよう。'];},
+  shiki:p=>[['ことばの 式（1この ねだん × こ数 ＝ 代金）に あてはめよう。','ことばの 式（はじめの 長さ － 切りとった 長さ ＝ のこり）に あてはめよう。','ことばの 式（全部の 人数 ÷ はんの 数 ＝ 1はんの 人数）に あてはめよう。','ことばの 式（ノートの ねだん ＋ えん筆の ねだん ＝ 代金）に あてはめよう。'][p.si||0]],
+  val:p=>{const [,a,b,x]=K6(p,/^v(\d+),(\d+),(\d+)$/);return [`x の ところに ${x} を 入れて 計算しよう。`];}});
+revFn6(S6.g6mj,{add:p=>{const [,a,x]=K6(p,/^a(\d+)\+(\d+)$/);return `x ＝ ${+a+ +x} － ${a} ＝ ${x}。`;},mul:p=>{const [,a,x]=K6(p,/^m(\d+)x(\d+)$/);return `x ＝ ${a*x} ÷ ${a} ＝ ${x}。`;},
+  mix:p=>{const k=String(p.key);let m;if(m=k.match(/^p(\d+)$/))return `x ＝ ${fx(m[1]*3.14)} ÷ 3.14 ＝ ${m[1]}。`;if(m=k.match(/^q([\d.]+)-([\d.]+)$/))return `x ＝ ${m[1]} － ${fx(m[1]-m[2])} ＝ ${m[2]}。`;if(m=k.match(/^r(\d+)\/([\d.]+)$/))return `x ＝ ${m[2]} × ${m[1]} ＝ ${fx(m[1]*m[2])}。`;return `x ＝ ${p.ans}。`;},
+  shiki:p=>[`x 円の ${p.sa}こ分 だから x × ${p.sa}。`,`x cmから ${p.sb}cm 切りとった のこり だから x － ${p.sb}。`,`x 人を ${p.sa}つに 同じ 人数ずつ 分ける から x ÷ ${p.sa}。`,`x 円と ${p.sb*10}円を あわせた 代金 だから x ＋ ${p.sb*10}。`][p.si||0],
+  val:p=>{const [,a,b,x]=K6(p,/^v(\d+),(\d+),(\d+)$/);return `x に ${x} を 入れると、y ＝ ${x} × ${a} ＋ ${b} ＝ ${x*a} ＋ ${b} ＝ ${x*a+ +b}。`;}});
+hintFn6(S6.g6fi,{mx:['分数×整数は、分母は そのままで 分子に 整数を かけよう。'],mxy:['分数×整数は、分子に 整数を かけよう。','とちゅうで 約分すると かんたんに なるよ。'],
+  tm:['帯分数を 仮分数に なおそう。','とちゅうで 約分できるか 見よう。'],dv:['分数÷整数は、分子は そのままで 分母に 整数を かけよう。'],dvy:['分数÷整数は、分母に 整数を かけよう。','とちゅうで 約分すると かんたんに なるよ。'],
+  td:['帯分数を 仮分数に なおそう。','分母に わる数を かけよう。']});
+hintFn6(S6.g6fm,{m:['分母どうし、分子どうしを かけよう。'],tw:['整数は 分母が 1の 分数、帯分数は 仮分数に なおそう。','とちゅうで 約分できるか 見よう。']});
+hintFn6(S6.g6fd,{d:['わる数の 逆数を かけよう。'],di:['わる数の 逆数を かけよう。','整数は 分母が 1の 分数と 考えよう。']});
+revFn6(S6.g6fd,{d:p=>{const [,a,b,c,d]=K6(p,/^a(\d+)\/(\d+)\/(\d+)\/(\d+)$/).map(Number);return `わる数の 逆数を かける。${FS(a,b)} ÷ ${FS(c,d)} ＝ ${FS(a,b)} × ${FS(d,c)} ＝ ${FE(a*d,b*c)}。`;},
+  di:p=>{const [,m,c,d]=K6(p,/^b(\d+)\/(\d+)\/(\d+)$/).map(Number);return `わる数の 逆数を かける。${m} ÷ ${FS(c,d)} ＝ ${m} × ${FS(d,c)} ＝ ${FE(m*d,c)}。`;},
+  dt:p=>{const [,a,b,w,c,d]=K6(p,/^c(\d+)\/(\d+)\/(\d)(\d+)\/(\d+)$/).map(Number),C=w*d+c;return `${w}と${d}分の${c}は ${FS(C,d)}。${FS(a,b)} ÷ ${FS(C,d)} ＝ ${FS(a,b)} × ${FS(d,C)} ＝ ${FE(a*d,b*C)}。`;}});
+hintFn6(S6.g6mx,{as:p=>{const [n,d,xi]=p.mx,[a,b]=dec2f(xi);return ['小数を 分数に なおして 計算しよう。',`0.${xi}＝${xi}/10${a!==xi?`＝${a}/${b}`:''} だよ。`];},md:p=>{const [n,d,xi]=p.mx,[a,b]=dec2f(xi);return ['小数を 分数に なおして 計算しよう。',`0.${xi}＝${xi}/10${a!==xi?`＝${a}/${b}`:''} だよ。わる数は 逆数を かけよう。`];}});
+revFn6(S6.g6mx,{as:p=>{const [n,d,xi,t]=p.mx,[a,b]=dec2f(xi),L=lcm(d,b),N1=n*L/d,N2=a*L/b,R=t?N1+N2:N2-N1;const cv=L!==d||L!==b;return `0.${xi}＝${FS(a,b)}。${t?`${FS(n,d)} ＋ ${FS(a,b)}${cv?` ＝ ${FS(N1,L)} ＋ ${FS(N2,L)}`:''}`:`${FS(a,b)} － ${FS(n,d)}${cv?` ＝ ${FS(N2,L)} － ${FS(N1,L)}`:''}`} ＝ ${FE(R,L)}。`;},
+  md:p=>{const [n,d,xi,m]=p.mx,[a,b]=dec2f(xi);return `0.${xi}＝${FS(a,b)}。${m} × ${FS(n,d)} ÷ ${FS(a,b)} ＝ ${m} × ${FS(n,d)} × ${FS(b,a)} ＝ ${FT(m*n*b,d*a)}。`;}});
+hintFn6(S6.g6hi,{val:['比の 値は、前の 数を 後ろの 数で わった 商だよ。'],eq:p=>{const k=String(p.key),m=+k.slice(-1),[a,b]=[+k[1],+k[2]];return ['比の 両方に 同じ 数を かけても わっても、等しい 比に なるよ。',k[0]==='e'?`${a} が ${a*m} に なるのは 何倍かな。`:`${b} が ${b*m} に なるのは 何倍かな。`];},
+  simp:['比の 両方に 同じ 数を かけても わっても、等しい 比に なるよ。','両方を われる いちばん 大きい 数は いくつかな。'],hai:p=>{const [,a,b]=K6(p,/^h(\d)(\d)/);return [`全体は 比の 数で いくつ分かな。（${a}＋${b}）`];},
+  sdec:['10倍して 整数の 比に しよう。','両方を われる いちばん 大きい 数で わろう。'],sfr:['分母の 公倍数を かけて 整数の 比に しよう。','両方を われる いちばん 大きい 数で わろう。'],
+  use:['わかって いる 量を、比の どちらの 数に あたるか 考えよう。','わかって いる 量 ÷ 比の 数 で、比の 1に あたる 量が わかるよ。']});
+revFn6(S6.g6hi,{val:p=>{const [,a,b]=K6(p,/^v(\d+):(\d+)$/).map(Number);return `${a}：${b} の 比の 値は ${a}÷${b}＝${FT(a,b)}。`;},
+  simp:p=>{const [,x,y]=K6(p,/^s(\d+):(\d+)$/).map(Number),g=gcd(x,y);return `${x}と ${y}を どちらも ${g}で わると ${x/g}：${y/g}。`;},
+  hai:p=>{const [,a,b,m,w]=K6(p,/^h(\d)(\d)(\d+)(\d)$/).map(Number),u=m/(a+b);return `${a}＋${b}＝${a+b}。${m}÷${a+b}＝${u} が 1つ分。${w?'多い':'少ない'} ほうは ${u}×${w?Math.max(a,b):Math.min(a,b)}＝${p.ans}。`;},
+  use:p=>{const [k,b,m,a]=p.ux;return `${k}÷${b}＝${m} が 比の 1つ分。${a}×${m}＝${a*m}。`;}});
 Object.assign(SKILLS,S6);
 WORLDS[6]={keisan:[
- {id:'math.g6.A.moji',name:'文字と 式',st:[['たし算の 式の x','g6mj',p=>p.kind==='add'],['かけ算の 式の x','g6mj',p=>p.kind==='mul'],['x に あてはまる 数','g6mj',p=>p.kind==='mix'],['場面を 式に','g6mj',p=>p.kind==='shiki'],['式の 値','g6mj',p=>p.kind==='val']]},
+ {id:'math.g6.A.moji',name:'文字と 式',st:[['たし算の 式の x','g6mj',p=>p.kind==='add'],['かけ算の 式の x','g6mj',p=>p.kind==='mul'],['わり算・小数の 式の x','g6mj',p=>p.kind==='mix'],['場面を 式に','g6mj',p=>p.kind==='shiki'],['x の 値と y の 値','g6mj',p=>p.kind==='val']]},
  {id:'math.g6.A.fint',name:'分数と 整数の かけ算・わり算',st:[['分数×整数','g6fi',p=>p.kind==='mx'],['約分の ある 分数×整数','g6fi',p=>p.kind==='mxy'],['帯分数×整数','g6fi',p=>p.kind==='tm'],['分数÷整数','g6fi',p=>p.kind==='dv'],['約分の ある 分数÷整数','g6fi',p=>p.kind==='dvy'],['帯分数÷整数','g6fi',p=>p.kind==='td']]},
  {id:'math.g6.A.fracmul',name:'分数×分数',st:[['分数×分数','g6fm',p=>p.kind==='m'],['仮分数を かける','g6fm',p=>p.kind==='mk'],['とちゅうで 約分','g6fm',p=>p.kind==='my'],['3つの 分数の かけ算','g6fm',p=>p.kind==='m3'],['逆数','g6fm',p=>p.kind==='gyaku'],['整数・帯分数の かけ算','g6fm',p=>p.kind==='tw']]},
  {id:'math.g6.A.fracdiv',name:'分数÷分数',st:[['分数÷分数','g6fd',p=>p.kind==='d'],['整数÷分数','g6fd',p=>p.kind==='di'],['帯分数で わる','g6fd',p=>p.kind==='dt'],['どんな 計算に なるかな','g6fd',p=>p.kind==='op']]},
  {id:'math.g6.A.mixcalc',name:'小数と 分数の 計算',st:[['たし算・ひき算','g6mx',p=>p.kind==='as'],['かけ算・わり算','g6mx',p=>p.kind==='md']]},
- {id:'math.g6.A.hi',name:'比',st:[['比の 値','g6hi',p=>p.kind==='val'],['等しい 比','g6hi',p=>p.kind==='eq'],['比を かんたんに','g6hi',p=>p.kind==='simp'],['比例配分','g6hi',p=>p.kind==='hai'],['小数・分数の 比を かんたんに','g6hi',p=>p.kind==='sdec'||p.kind==='sfr'],['比の 利用','g6hi',p=>p.kind==='use']]}
+ {id:'math.g6.A.hi',name:'比',st:[['比の 値','g6hi',p=>p.kind==='val'],['等しい 比','g6hi',p=>p.kind==='eq'],['比を かんたんに','g6hi',p=>p.kind==='simp'],['全体を 比で 分ける','g6hi',p=>p.kind==='hai'],['小数・分数の 比を かんたんに','g6hi',p=>p.kind==='sdec'||p.kind==='sfr'],['比の 利用','g6hi',p=>p.kind==='use']]}
 ]};
 })();
 /* ===== 2〜6年 かたち山・くらべ谷・しらべの森（第19便の原案から） ===== */
@@ -4738,7 +4787,9 @@ R.polygon=function(f){
  for(const e of arr(f.diagonals)){const a=Q[num(e[0],-1)],b=Q[num(e[1],-1)];if(a&&b)g+=ln(...a,...b,{d:'5 4'});}
  if(f.diagonals_perpendicular&&arr(f.diagonals).length>=2){const [a,b]=f.diagonals,[A,B,C,D]=[Q[a[0]],Q[a[1]],Q[b[0]],Q[b[1]]];if(A&&B&&C&&D){const u=sub(B,A),v=sub(D,C),z=cross(u,v);if(Math.abs(z)>1e-8){const o=add(A,mul(u,cross(sub(C,A),v)/z));g+=rightMark(o,B,D);}}}
  const labels=arr(f.edge_labels).length?arr(f.edge_labels):f.show_edge_lengths?arr(f.edge_lengths):[];
- labels.forEach((v,i)=>{if(Q[i])g+=edgeText(Q[i],Q[(i+1)%Q.length],v,f.unit,center);});
+ if(f.label_out){const inP=p=>{let c=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++){const a=Q[i],b=Q[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+   labels.forEach((v,i)=>{if(!Q[i]||v==null)return;const a=Q[i],b=Q[(i+1)%Q.length],m=mid(a,b),u=norm(sub(b,a));let n=[-u[1],u[0]];if(inP(add(m,mul(n,6))))n=mul(n,-1);const t=textLabel(v,f.unit),hw=twid(t)/2,off=10+Math.abs(n[0])*hw+Math.abs(n[1])*11;g+=label(add(m,mul(n,off)),v,f.unit,{s:16});});}   /* 寸法は 辺の まん中、図の 外がわに（どの 辺か まよわない。校閲 6年 S5） */
+ else labels.forEach((v,i)=>{if(Q[i])g+=edgeText(Q[i],Q[(i+1)%Q.length],v,f.unit,center);});
  arr(f.vertex_labels).forEach((v,i)=>{if(Q[i]&&v!=null)g+=label(add(Q[i],mul(norm(sub(Q[i],center)),22)),v,'',{b:true});});
  if(f.show_right_angle_marks)Q.forEach((o,i)=>{const a=Q[(i+Q.length-1)%Q.length],b=Q[(i+1)%Q.length],u=sub(a,o),v=sub(b,o);if(Math.abs(u[0]*v[0]+u[1]*v[1])<.00001*Math.hypot(...u)*Math.hypot(...v))g+=rightMark(o,a,b);});
  if(pt(f.right_angle_at)){const idx=P.findIndex(p=>Math.hypot(...sub(p,f.right_angle_at))<1e-6);if(idx>=0)g+=rightMark(Q[idx],Q[(idx+P.length-1)%P.length],Q[(idx+1)%P.length]);}
@@ -4748,7 +4799,7 @@ R.polygon=function(f){
  parallels.forEach((group,gi)=>arr(group).forEach(e=>{const a=Q[num(e,-1)],b=Q[(num(e,-1)+1)%Q.length];if(!a||!b)return;let u=norm(sub(b,a));if(u[0]<0||(Math.abs(u[0])<1e-6&&u[1]<0))u=mul(u,-1);const v=[-u[1],u[0]];for(let j=0;j<=Math.min(gi,2);j++){const m=add(mid(a,b),mul(u,(j-gi/2)*8));g+=path(`M${pn(add(add(m,mul(u,-5)),mul(v,-4)))} L${pn(add(m,mul(u,2)))} L${pn(add(add(m,mul(u,-5)),mul(v,4)))}`);}}));
  arr(f.corresponding_angles).flatMap(i=>Array.isArray(i)?i:[i]).forEach(i=>{if(Q[i])g+=angleAt(Q,i,null);});
  arr(f.angle_labels).forEach((v,i)=>{if(v!=null&&Q[i])g+=angleAt(Q,i,v);});
- Object.entries(interior).forEach(([name,p])=>{if(pt(p)){const q=T(p);g+=dot(q)+label(add(q,[12,-13]),name);}});
+ {const sg=Q.map((p,j)=>[p,Q[(j+1)%Q.length]]).concat(arr(f.diagonals).map(e=>[Q[e[0]],Q[e[1]]]).filter(e=>e[0]&&e[1])),vb=arr(f.vertex_labels).map((v,i)=>Q[i]&&v!=null?[...add(Q[i],mul(norm(sub(Q[i],center)),22)),8,10]:null).filter(Boolean);Object.entries(interior).forEach(([name,p])=>{if(pt(p)){const q=T(p),c=pickSpot([[12,-13],[26,17],[-26,17],[-16,-14]].map(o=>add(q,o)),7,10,sg,vb,4);g+=dot(q)+label(c,name);}});}   /* 中の 点の 名前が 頂点の 名前や 線に 重ならない ように（校閲 6年 S5） */
  if(pt(f.rotation_center)){const o=T(f.rotation_center);g+=dot(o)+label(add(o,[12,-14]),f.center_label||'O');}
  if(Array.isArray(sym)&&sym.length>=2&&pt(sym[0])&&pt(sym[1]))g+=ln(...T(sym[0]),...T(sym[1]),{d:'7 4',c:'#49778a'});
  arr(f.dimension_segments).forEach(d=>g+=dimension(T,d.from,d.to,d.label,f.unit));
@@ -4967,7 +5018,14 @@ R.parallel_transversal=function(f){const T=(x,y,t,c)=>`<text x="${x}" y="${y}" t
 // 円・ボールを 一列に ならべた 図（v0.44.2）
 R.circle_row=function(f){const n=Math.max(1,Math.min(6,Math.round(num(f.count,2)))),r=Math.min(62,250/n),cy=150,x0=300-n*r,u=f.unit||'cm',T=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="${sz||22}" font-weight="bold" fill="${c||INK}">${t}</text>`,L=v=>v==null?'':(v==='?'?'?':v+u);let g='';if(f.box)g+=`<rect x="${x0}" y="${cy-r}" width="${2*n*r}" height="${2*r}" fill="#f3ead8" stroke="${INK}" stroke-width="3"/>`;for(let i=0;i<n;i++){const cx=x0+r+2*r*i;g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f.ball?'#fde9c8':'#fff'}" stroke="${INK}" stroke-width="2.5"/>`+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;}const c1=x0+r;if(f.radius_label!=null)g+=ln(c1,cy,c1,cy-r,{w:2.5,c:'#b96f36'})+T(c1+(String(L(f.radius_label)).length>3?30:22),cy-r/2,L(f.radius_label),'#b96f36');if(f.diameter_label!=null)g+=ln(c1-r,cy,c1+r,cy,{w:2.5,c:'#b96f36'})+T(c1,cy-18,L(f.diameter_label),'#b96f36');if(f.total_label!=null){const y=cy+r+34;g+=ln(x0,y,x0+2*n*r,y,{w:2})+ln(x0,y-8,x0,y+8,{w:2})+ln(x0+2*n*r,y-8,x0+2*n*r,y+8,{w:2})+T(300,y+26,L(f.total_label));}return svg(600,cy+r+90,g);};
 // ドーナツ形（大きい 円から 小さい 円を のぞいた 形）
-R.ring=function(f){const R0=positive(f.outer),r0=positive(f.inner),C=[230,180],Rp=150,rp=Rp*r0/R0,u=f.unit||'cm',T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;let g=`<circle cx="${C[0]}" cy="${C[1]}" r="${Rp}" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/><circle cx="${C[0]}" cy="${C[1]}" r="${rp}" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${C[0]}" cy="${C[1]}" r="3.5" fill="${INK}"/>`;const a=rad(-25),b=rad(155);const m1=(rp+Rp)/2;g+=ln(C[0],C[1],C[0]+Rp*Math.cos(a),C[1]-Rp*Math.sin(a),{w:2})+T(C[0]+m1*Math.cos(a)+8,C[1]-m1*Math.sin(a)+22,f.outer+u);g+=ln(C[0],C[1],C[0]+rp*Math.cos(b),C[1]-rp*Math.sin(b),{w:2})+T(C[0]+rp*.55*Math.cos(b),C[1]-rp*.55*Math.sin(b)-20,f.inner+u);return svg(460,360,g);};
+R.ring=function(f){const R0=positive(f.outer),r0=positive(f.inner),C=[230,180],Rp=150,rp=Rp*r0/R0,u=f.unit||'cm',T=(x,y,t)=>`<rect x="${x-34}" y="${y-15}" width="68" height="30" rx="6" fill="#fff" opacity=".9"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;
+ /* 半径の 線の 両はしに 矢印。字は 線の 中ほどの わき（帯の はばに 見えない ように。校閲 6年） */
+ const AR=(ang,len)=>{const ex=C[0]+len*Math.cos(ang),ey=C[1]-len*Math.sin(ang),hd=(x,y,dir)=>{const b=ang+(dir?0:Math.PI);const p1=[x-10*Math.cos(b-0.4),y+10*Math.sin(b-0.4)],p2=[x-10*Math.cos(b+0.4),y+10*Math.sin(b+0.4)];return `<path d="M${p1[0]} ${p1[1]} L${x} ${y} L${p2[0]} ${p2[1]}" fill="none" stroke="${INK}" stroke-width="2"/>`;};return ln(C[0],C[1],ex,ey,{w:2})+hd(ex,ey,1)+hd(C[0],C[1],0);};
+ let g=`<circle cx="${C[0]}" cy="${C[1]}" r="${Rp}" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/><circle cx="${C[0]}" cy="${C[1]}" r="${rp}" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+ const a=rad(-35),b=rad(150),pa=a-Math.PI/2,pb=b+Math.PI/2;
+ g+=AR(a,Rp)+T(C[0]+Rp*.62*Math.cos(a)+24*Math.cos(pa),C[1]-Rp*.62*Math.sin(a)-24*Math.sin(pa),f.outer+u);
+ g+=AR(b,rp)+T(C[0]+rp*.5*Math.cos(b)+22*Math.cos(pb),C[1]-rp*.5*Math.sin(b)-22*Math.sin(pb),f.inner+u);
+ g+=`<circle cx="${C[0]}" cy="${C[1]}" r="3.5" fill="${INK}"/>`;return svg(460,360,g);};
 // 半円（直径の 長さを 書く）
 R.semicircle=function(f){const C=[250,250],Rp=180,u=f.unit||'cm',T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="bold" fill="${INK}">${t}</text>`;let g=`<path d="M${C[0]-Rp} ${C[1]} A${Rp} ${Rp} 0 0 1 ${C[0]+Rp} ${C[1]} Z" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/>`;if(f.diameter_label!=null)g+=T(C[0],C[1]+28,f.diameter_label+u);return svg(500,300,g);};
 // 円柱を たてに 半分に 切った 立体
@@ -5050,13 +5108,20 @@ SUP.table=[...new Set([...(SUP.table||[]),'orientation','layout'])];SUP.tape=[..
  SUP.cylinder=[...new Set([...(SUP.cylinder||[]),'diameter_label'])];SUP.cylinder_net=[...new Set([...(SUP.cylinder_net||[]),'diameter_label'])];}
 /* 校閲 5年 採否（v0.47.0）：中心の 角だけの 図、直方体の 寸法を「?」に、組み合わせた 立体の 寸法を ぜんぶ、合同な 三角形の 向きを かえる */
 R.center_angle=function(f){const a=positive(f.degrees),O=[230,178],r=135,st=90-a/2,P=t=>[O[0]+r*Math.cos(rad(t)),O[1]-r*Math.sin(rad(t))];let g=`<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="white" stroke="${INK}" stroke-width="2"/>`+ln(...O,...P(st),{w:2.2})+ln(...O,...P(st+a),{w:2.2})+angleArc(O,st,a,34,INK,2)+dot(O,3.5);const rr=a<45?88:66,pp=[O[0]+rr*Math.cos(rad(90)),O[1]-rr*Math.sin(rad(90))];g+=label(pp,a,'°');return svg(460,360,g);};
-SUP.center_angle=['degrees'];SUP.cuboid=[...new Set([...(SUP.cuboid||[]),'dim_labels'])];SUP.cuboid_union=[...new Set([...(SUP.cuboid_union||[]),'label_all'])];SUP.congruent_triangles_by_angles=[...new Set([...(SUP.congruent_triangles_by_angles||[]),'second_rotation_degrees','second_flip'])];
+SUP.center_angle=['degrees'];/* 拡大図・縮図の 2つの 三角形（もとの 図に 角、拡大図に ?。見た目の 倍は 2倍まで。校閲 6年） */
+R.enlarged_triangles=function(f){const P=triangleFromAngles(f.angles_degrees,f.base_length||3);if(!P.length)return svg(400,160,'');const k=Math.max(1,Math.min(2,num(f.display_ratio,2))),w1=180,h1=130,T1=fit(P,w1,h1,30),T2=fit(P,w1*k,h1*k,30*k),H=h1*k,names=[['A','B','C'],['D','E','F']];let g='';
+ [[P.map(T1).map(p=>add(p,[10,H-h1+10])),0],[P.map(T2).map(p=>add(p,[w1+40,10])),1]].forEach(([qq,j])=>{const center=qq.reduce((s,p)=>add(s,mul(p,1/3)),[0,0]);g+=polygon(qq);names[j].forEach((n,i)=>{g+=label(add(qq[i],mul(norm(sub(qq[i],center)),22)),n);if(Object.hasOwn(f.known_labels||{},n))g+=angleAt(qq,i,f.known_labels[n]);});});
+ return svg(w1+w1*k+60,H+40,g);};
+SUP.enlarged_triangles=['angles_degrees','base_length','display_ratio','known_labels','scale_factor'];
+SUP.cuboid=[...new Set([...(SUP.cuboid||[]),'dim_labels'])];SUP.cuboid_union=[...new Set([...(SUP.cuboid_union||[]),'label_all'])];SUP.congruent_triangles_by_angles=[...new Set([...(SUP.congruent_triangles_by_angles||[]),'second_rotation_degrees','second_flip'])];
 SUP.pie=[...new Set([...(SUP.pie||[]),'reveal_values'])];SUP.polygon=[...new Set([...(SUP.polygon||[]),'heights','dashed_segments'])];SUP.regular_polygon_in_circle=[...new Set([...(SUP.regular_polygon_in_circle||[]),'radius_label'])];   /* 校閲 5年 */SUP.percent_band=[...new Set([...(SUP.percent_band||[]),'reveal_values'])];
+for(const [t,k] of [['dot_plot','title'],['histogram','title'],['coordinate_graph','title'],['sector','radius_on_edge'],['polygon','label_out']])SUP[t]=[...new Set([...(SUP[t]||[]),k])];   /* 校閲 6年：題・半径を まっすぐな 辺に・寸法を 辺の 外に */
 
 
 // 20.4: explicit radius, known original side and matching marks.
 R.sector=function(f){const r0=positive(f.radius),sweep=cap(f.central_angle_degrees,0,360),start=num(f.start_angle_degrees),P=[[0,0]];for(let j=0;j<=72;j++){const a=rad(start+sweep*j/72);P.push([r0*Math.cos(a),r0*Math.sin(a)]);}const T=fit(P,460,350,60),O=T([0,0]),A=T(P[1]),B=T(P[P.length-1]),r=Math.abs(T([r0,0])[0]-T([0,0])[0]);let g=sweep>=360?`<circle cx="${O[0]}" cy="${O[1]}" r="${r}" fill="${PALE}" stroke="${INK}" stroke-width="2"/>`:path(`M${pn(O)} L${pn(A)} A${r} ${r} 0 ${sweep>180?1:0} 0 ${pn(B)} Z`,PALE);
- if(f.radius_label!=null){const a=rad(start+sweep/2),E=T([r0*Math.cos(a),r0*Math.sin(a)]),v=norm(sub(E,O)),normal=[-v[1],v[0]],L=add(mid(O,E),mul(normal,28));g+=ln(...O,...E,{w:1.8})+dot(O,4)+label(L,f.radius_label,f.unit);}return svg(460,350,g);};
+ if(f.radius_label!=null&&f.radius_on_edge){g+=dot(O,3)+dimension(p=>p,O,A,f.radius_label,f.unit,18);}   /* まわりの 長さの 問題は、半径を まっすぐな 辺に（中の 線を かかない。校閲 6年 S2） */
+ else if(f.radius_label!=null){const a=rad(start+sweep/2),E=T([r0*Math.cos(a),r0*Math.sin(a)]),v=norm(sub(E,O)),normal=[-v[1],v[0]],L=add(mid(O,E),mul(normal,28));g+=ln(...O,...E,{w:1.8})+dot(O,4)+label(L,f.radius_label,f.unit);}return svg(460,350,g);};
 R.scaled_polygon=function(f){const P=pts(f.original_vertices||f.vertices);if(P.length<3)return svg(440,160,'');const factor=positive(f.scale_factor),xs=P.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...P.map(p=>p[1])),A=P.map(p=>[p[0]-x0,p[1]-y0]),gap=Math.max(1,(x1-x0)*.35,Math.max(...P.map(p=>p[1]-y0))*Math.max(1,factor)*.65),B=A.map(p=>[p[0]*factor+(x1-x0)+gap,p[1]*factor]),T=fit([...A,...B],600,380,65),QA=A.map(T),QB=B.map(T),edge=Math.floor(cap(f.original_edge_index,0,P.length-1)),next=(edge+1)%P.length;let g=polygon(QA)+polygon(QB,BLUE);
  const center=Q=>Q.reduce((s,p)=>add(s,mul(p,1/Q.length)),[0,0]),mark=Q=>{const a=Q[edge],b=Q[next],u=norm(sub(b,a)),n=[-u[1],u[0]],m=mid(a,b);return ln(...a,...b,{w:3,c:'#397ca3'})+ln(...add(m,mul(n,-7)),...add(m,mul(n,7)),{w:2.4,c:'#397ca3'});};g+=mark(QA)+mark(QB);
  const given=f.original_edge_label??f.original_edge_length??nice(Math.hypot(...sub(P[next],P[edge])));if(f.show_original_edge_label!==false)g+=edgeText(QA[edge],QA[next],given,f.unit,center(QA),28);
@@ -5443,7 +5508,13 @@ const G19HX={
  4:['平均値・中央値・最頻値の ちがいを 思い出そう。','いちばん 多い 値なら 最頻値、まん中なら 中央値。','目的に あわせて 代表値を えらぶ。']}
 };
 /* 前から ある コース別の ヒントで、問題に あわない ものを さしかえ（null＝その ヒントは 出さない） */
-const G19HF={'2-2':{3:['1時間は 60分、1日は 24時間 だよ。','午前と 午後は それぞれ 12時間。昼の 12時（正午）で 分けて 考えよう。','1時間＝60分、1日＝24時間。午前と 午後は 12時間ずつ。']},
+const G19HF={'6-1':{6:['おって 重なるか、180°回して 重なるかを 考えよう。','頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。','線対称な 図形は 対称の 軸で おると 重なる。点対称な 図形は 対称の 中心の まわりに 180°回すと 重なる。']},
+ '6-倍':{1:['どちらの リボンが もとに する 長さかな。',null,'何倍かに あたる 大きさ＝もとに する 大きさ×何倍。']},
+ '6-6':{4:['●が いちばん 多く つみあがって いる ところを さがそう。',null,'最頻値は、いちばん 多く 出て くる 値。']},
+ '6-12':{6:['たても よこも 同じ 倍に なって いるかを 見よう。','たてと よこが それぞれ 何倍に なったか 計算しよう。','すべての 辺が 同じ 倍に なり、角が 等しい とき、拡大図・縮図に なる。']},
+ '6-13':{7:['一方が 2倍、3倍に なると、もう一方は どう なるかな。','2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。','一方が 2倍、3倍に なると もう一方も 2倍、3倍に なるのが 比例。2分の1、3分の1に なるのが 反比例。']},
+ '6-14':{1:['知りたい ことは 何かを たしかめよう。',null,'目的に あった 調べ方を えらぶと、正しい しりょうが あつまる。'],4:['その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。',null,'目的に あわせて 代表値を えらぶ。']},   /* 校閲 6年 H1・H2・H3 */
+ '2-2':{3:['1時間は 60分、1日は 24時間 だよ。','午前と 午後は それぞれ 12時間。昼の 12時（正午）で 分けて 考えよう。','1時間＝60分、1日＝24時間。午前と 午後は 12時間ずつ。']},
  '3-7':{5:['ボールの 直けいが いくつ ならんで いるかを 見よう。',null,'球の 直けいは 半けいの 2つ分。ならんだ ボールの 直けいを たすと はこの 長さに なる。']},
  '4-9':{5:['辺の 長さを きかれて いるのか、角の 大きさを きかれて いるのかを たしかめよう。','平行四辺形や ひし形は、向かい合う 辺の 長さが 等しい。となり合う 角を たすと 180°。','平行四辺形は 向かい合う 辺・角が 等しく、となり合う 角の 和は 180°。ひし形は 4つの 辺が みんな 等しい。'],6:['2本の 対角線の 長さが 等しいか、すい直に 交わるかを それぞれ 考えよう。','長方形・正方形・ひし形・平行四辺形の 対角線を 頭の 中で かいて みよう。','長方形は 対角線が 等しい。ひし形は すい直に 交わる。正方形は 等しく、すい直に 交わる。平行四辺形は それぞれの まん中で 交わる。']},
  '5-9':{4:['1つの 頂点から 対角線を ひいて、三角形に 分けよう。',null,'□角形は、1つの 頂点から ひいた 対角線で（□－2）この 三角形に 分けられる。']},
@@ -5453,7 +5524,212 @@ for(const [K,C] of Object.entries(G19HF)){const E=G19H[K];if(!E)continue;if(!E[3
 const g19H=(G,u,k)=>{const E=G19H[G+'-'+u];if(!E)return null;const o=(E[3]&&E[3][k])||E;return [o[0],o[1],o[2]];};
 /* 問題ごとの ヒント・解説（校閲 4年 B の 直し。v0.47.1）。[ヒント1, ヒント2, 解説]。null は「なし」、書かない（undefined）ものは コースの ものを つかう。
    ひな形の 問題は p.hx（WORDQ の hx）で 同じ 形に する */
-const G19HQ={"5-16-5-03":["2つの 直方体に 分けて 考えよう。","大きな 直方体から、ない ところを ひいても もとめられるよ。","2つに 分けると 3×2×2＋3×2×2＝12＋12＝24。"],
+const G19HQ={"6-1-2-06":["対応する 点を むすぶ 直線と、対称の 軸が つくる 角を 見よう。",null,"点Bと 点Fは 対応する 点。対応する 2つの 点を むすぶ 直線は、対称の 軸と 垂直に 交わる。"],
+"6-1-2-07":["点Bに 対応する 点は どれかな。","BGと GFの 長さを くらべよう。","点Bと 点Fは 対応する 点なので、BGと GFの 長さは 等しい。2＋2＝4。"],
+"6-1-2-09":["辺EDに 対応する 辺を さがそう。","対応する 辺の 長さは 等しいよ。","辺EDに 対応するのは 辺CD。対応する 辺の 長さは 等しいので 8cm。"],
+"6-1-5-06":["180°回すと 角Fと 重なる 角を さがそう。","対応する 角の 大きさは 等しいよ。","180°回すと 角Fは 角Cと 重なる。点対称な 図形では、対応する 角の 大きさも 等しいので 135°。"],
+"6-1-5-09":["180°回すと 角Eと 重なる 角を さがそう。","対応する 角の 大きさは 等しいよ。","180°回すと 角Eは 角Bと 重なる。点対称な 図形では、対応する 角の 大きさも 等しいので 135°。"],
+"6-1-6-01":[undefined,"頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。","正三角形は、頂点と 向かい合う 辺の まん中を 通る 直線で おると 重なる。対称の 軸は 3本。"],
+"6-1-6-03":[undefined,"頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。","正五角形は、頂点と 向かい合う 辺の まん中を 通る 直線で おると 重なる。対称の 軸は 5本。"],
+"6-1-6-08":[undefined,"頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。","正方形は、2本の 対角線と、向かい合う 辺の まん中を むすぶ 2本の 直線で おると 重なる。対称の 軸は 4本。"],
+"6-1-6-04":[undefined,"おって 重なる 線を 1本ずつ さがそう。","平行四辺形は、どの 直線で おっても ぴったり 重ならない。対称の 軸は 0本（点対称では ある）。"],
+"6-1-6-06":[undefined,"おって 重なる 線を 1本ずつ さがそう。","二等辺三角形は、頂点と 底辺の まん中を 通る 直線で おると 重なる。対称の 軸は 1本。"],
+"6-1-6-12":[undefined,"おって 重なる 線を 1本ずつ さがそう。","ひし形は、2本の 対角線で おると 重なる。対称の 軸は 2本。"],
+"6-1-6-10":[undefined,"中心の まわりに 180°回して、もとの 形と 重なるか 考えよう。",undefined],
+"6-倍-1-01":[undefined,undefined,"白い リボンは、赤い リボン（12m）の 3分の2倍。12×3分の2＝12÷3×2＝8。"],
+"6-倍-1-02":[undefined,undefined,"白い リボンは、赤い リボン（64m）の 8分の5倍。64×8分の5＝64÷8×5＝40。"],
+"6-倍-1-03":[undefined,undefined,"白い リボンは、赤い リボン（14m）の 2分の1倍。14×2分の1＝14÷2×1＝7。"],
+"6-倍-1-04":[undefined,undefined,"白い リボンは、赤い リボン（6m）の 3分の2倍。6×3分の2＝6÷3×2＝4。"],
+"6-倍-1-05":[undefined,undefined,"白い リボンは、赤い リボン（12m）の 2分の3倍。12×2分の3＝12÷2×3＝18。"],
+"6-倍-1-06":[undefined,undefined,"白い リボンは、赤い リボン（16m）の 8分の7倍。16×8分の7＝16÷8×7＝14。"],
+"6-倍-1-08":[undefined,undefined,"白い リボンは、赤い リボン（40m）の 8分の1倍。40×8分の1＝40÷8×1＝5。"],
+"6-倍-1-09":[undefined,undefined,"白い リボンは、赤い リボン（12m）の 4分の7倍。12×4分の7＝12÷4×7＝21。"],
+"6-倍-1-11":[undefined,undefined,"白い リボンは、赤い リボン（56m）の 8分の1倍。56×8分の1＝56÷8×1＝7。"],
+"6-倍-1-12":[undefined,undefined,"白い リボンは、赤い リボン（12m）の 3分の1倍。12×3分の1＝12÷3×1＝4。"],
+"6-倍-2-01":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 3÷2＝2分の3。"],
+"6-倍-2-03":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 13÷7＝7分の13。"],
+"6-倍-2-04":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 8÷3＝3分の8。"],
+"6-倍-2-05":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 9÷8＝8分の9。"],
+"6-倍-2-06":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 9÷13＝13分の9。"],
+"6-倍-2-07":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 5÷10＝10分の5。約分して 2分の1。"],
+"6-倍-2-08":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 9÷15＝15分の9。約分して 5分の3。"],
+"6-倍-2-09":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 2÷15＝15分の2。"],
+"6-倍-2-10":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 5÷13＝13分の5。"],
+"6-倍-2-12":[undefined,undefined,"もとに する のは 赤い リボン。白い リボン÷赤い リボンで 7÷14＝14分の7。約分して 2分の1。"],
+"6-倍-3-01":[undefined,undefined,"赤い リボンを □mと すると、□×2分の1＝3。□＝3÷2分の1＝3×1分の2＝6。"],
+"6-倍-3-02":[undefined,undefined,"赤い リボンを □mと すると、□×4分の5＝45。□＝45÷4分の5＝45×5分の4＝36。"],
+"6-倍-3-04":[undefined,undefined,"赤い リボンを □mと すると、□×3分の1＝8。□＝8÷3分の1＝8×1分の3＝24。"],
+"6-倍-3-05":[undefined,undefined,"赤い リボンを □mと すると、□×4分の7＝14。□＝14÷4分の7＝14×7分の4＝8。"],
+"6-倍-3-07":[undefined,undefined,"赤い リボンを □mと すると、□×8分の5＝30。□＝30÷8分の5＝30×5分の8＝48。"],
+"6-倍-3-08":[undefined,undefined,"赤い リボンを □mと すると、□×7分の5＝25。□＝25÷7分の5＝25×5分の7＝35。"],
+"6-倍-3-09":[undefined,undefined,"赤い リボンを □mと すると、□×7分の4＝16。□＝16÷7分の4＝16×4分の7＝28。"],
+"6-倍-3-10":[undefined,undefined,"赤い リボンを □mと すると、□×3分の1＝5。□＝5÷3分の1＝5×1分の3＝15。"],
+"6-倍-3-11":[undefined,undefined,"赤い リボンを □mと すると、□×7分の2＝16。□＝16÷7分の2＝16×2分の7＝56。"],
+"6-倍-3-12":[undefined,undefined,"赤い リボンを □mと すると、□×7分の1＝6。□＝6÷7分の1＝6×1分の7＝42。"],
+"6-12-1-01":["何倍の 拡大図かを たしかめよう。",null,"拡大図では、どの 辺も 4倍。2×4＝8。"],
+"6-12-1-02":["何倍の 拡大図かを たしかめよう。",null,"拡大図では、どの 辺も 3倍。4×3＝12。"],
+"6-12-1-06":["何倍の 拡大図かを たしかめよう。",null,"拡大図では、どの 辺も 4倍。5×4＝20。"],
+"6-12-1-11":["何倍の 拡大図かを たしかめよう。",null,"拡大図では、どの 辺も 2倍。4×2＝8。"],
+"6-12-5-01":[undefined,"実際の 長さを cmに なおして、縮尺の 分母で わろう。","40mは 4000cm。地図の 長さ＝実際の 長さ÷2000。4000÷2000＝2。"],
+"6-12-5-08":[undefined,"実際の 長さを cmに なおして、縮尺の 分母で わろう。","4500mは 450000cm。地図の 長さ＝実際の 長さ÷50000。450000÷50000＝9。"],
+"6-12-5-03":[undefined,undefined,"実際の 長さ＝地図の 長さ×2000。7×2000＝14000cm。14000cm＝140m。"],
+"6-12-5-04":[undefined,undefined,"実際の 長さ＝地図の 長さ×25000。3×25000＝75000cm。75000cm＝750m。"],
+"6-12-5-07":[undefined,undefined,"実際の 長さ＝地図の 長さ×10000。8×10000＝80000cm。80000cm＝800m。"],
+"6-12-5-09":[undefined,undefined,"実際の 長さ＝地図の 長さ×5000。2×5000＝10000cm。10000cm＝100m。"],
+"6-12-5-11":[undefined,undefined,"実際の 長さ＝地図の 長さ×1000。3×1000＝3000cm。3000cm＝30m。"],
+"6-12-6-02":[undefined,"たてと よこが それぞれ 何倍に なったか 計算しよう。",undefined],
+"6-12-6-03":[undefined,"たてと よこが それぞれ 何倍に なったか 計算しよう。",undefined],
+"6-12-6-07":["角の 大きさも 等しいかな。","細長い 平行四辺形と、正方形に 近い 平行四辺形を 思いうかべよう。","辺の 長さの 比や 角の 大きさが ちがう 平行四辺形が ある。だから いつも 拡大図・縮図に なるとは かぎらない。"],
+"6-12-6-08":["角の 大きさも 等しいかな。","細長い 二等辺三角形と、正三角形に 近い 二等辺三角形を 思いうかべよう。","頂点の 角の 大きさが ちがう 二等辺三角形が ある。だから いつも 拡大図・縮図に なるとは かぎらない。"],
+"6-6-2-02":["25mと、それより 右に ある ●を 見よう。",undefined,"25m以上は 25mを ふくむ。25mと それより 右の ●を 数えると 9人。"],
+"6-6-2-03":["24mと、それより 右に ある ●を 見よう。",undefined,"24m以上は 24mを ふくむ。24mと それより 右の ●を 数えると 8人。"],
+"6-6-2-10":["22mと、それより 右に ある ●を 見よう。",undefined,"22m以上は 22mを ふくむ。22mと それより 右の ●を 数えると 6人。"],
+"6-6-3-06":[undefined,"まん中に 2つ ある ときは、その 2つの 平均だよ。","6人で 偶数なので、まん中は 3番目と 4番目の 26mと 26m。資料の 数が 偶数の ときは、まん中の 2つの 値の 平均。（26＋26）÷2＝26。"],
+"6-6-3-07":[undefined,"まん中に 2つ ある ときは、その 2つの 平均だよ。","6人で 偶数なので、まん中は 3番目と 4番目の 23mと 25m。資料の 数が 偶数の ときは、まん中の 2つの 値の 平均。（23＋25）÷2＝24。"],
+"6-6-3-10":[undefined,"まん中に 2つ ある ときは、その 2つの 平均だよ。","10人で 偶数なので、まん中は 5番目と 6番目の 22mと 23m。資料の 数が 偶数の ときは、まん中の 2つの 値の 平均。（22＋23）÷2＝22.5。"],
+"6-6-4-01":[undefined,null,undefined],
+"6-6-4-05":[undefined,null,undefined],
+"6-6-4-06":[undefined,null,undefined],
+"6-6-4-12":[undefined,null,undefined],
+"6-6-5-02":[undefined,undefined,"17mは 15m以上で 20m未満なので、15m以上 20m未満の 階級に 入る。"],
+"6-6-5-03":[undefined,undefined,"25m以上 30m未満の 行の 度数を 読むと 4人。"],
+"6-6-5-10":[undefined,undefined,"20m以上 25m未満の 行の 度数を 読むと 3人。"],
+"6-6-6-03":[undefined,"その 階級の 柱の 高さを 読もう。","柱の 高さが その 階級の 人数。15m以上 17m未満の 柱の 高さは 1人。"],
+"6-6-6-08":[undefined,"その 階級の 柱の 高さを 読もう。","柱の 高さが その 階級の 人数。35m以上 40m未満の 柱の 高さは 6人。"],
+"6-6-6-09":[undefined,"その 記録より 右に ある 柱の 人数を たそう。","35m以上は 35mより 右の 柱。3人。"],
+"6-6-6-12":[undefined,"その 記録より 右に ある 柱の 人数を たそう。","25m以上は 25mより 右の 柱。4＋5＋4＝13人。"],
+"6-9-1-03":[undefined,null,undefined],
+"6-9-4-01":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。14×14×3.14÷4＝153.86。"],
+"6-9-4-02":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。12×12×3.14÷4＝113.04。"],
+"6-9-4-03":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。4×4×3.14÷4＝12.56。"],
+"6-9-4-04":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。16×16×3.14÷4＝200.96。"],
+"6-9-4-05":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。8×8×3.14÷4＝50.24。"],
+"6-9-4-06":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。10×10×3.14÷4＝78.5。"],
+"6-9-4-07":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。18×18×3.14÷4＝254.34。"],
+"6-9-4-08":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。20×20×3.14÷4＝314。"],
+"6-9-4-09":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。6×6×3.14÷4＝28.26。"],
+"6-9-4-10":[null,undefined,"円の 4分の1の 面積＝半径×半径×3.14÷4。2×2×3.14÷4＝3.14。"],
+"6-9-5-04":["正方形と 円の 面積を それぞれ もとめよう。","正方形の 面積から 円の 面積を ひこう。","正方形の 面積－円の 面積。12×12－6×6×3.14＝144－113.04＝30.96。"],
+"6-9-5-09":["正方形と 円の 面積を それぞれ もとめよう。","正方形の 面積から 円の 面積を ひこう。","正方形の 面積－円の 面積。4×4－2×2×3.14＝16－12.56＝3.44。"],
+"6-9-7-02":["直径は 半径の 何倍かな。",null,"直径は 5×2。円周＝直径×3.14 なので 5×2×3.14。5×5×3.14 は 円の 面積の 式。"],
+"6-9-7-08":["直径は 半径の 何倍かな。",null,"直径は 9×2。円周＝直径×3.14 なので 9×2×3.14。9×9×3.14 は 円の 面積の 式。"],
+"6-10-1-02":["角柱の 体積は 何と 何で きまるかな。",null,undefined],
+"6-10-1-04":["角柱の 体積は 何と 何で きまるかな。",null,undefined],
+"6-10-1-07":["角柱の 体積は 何と 何で きまるかな。",null,undefined],
+"6-10-1-12":["角柱の 体積は 何と 何で きまるかな。",null,undefined],
+"6-10-3-03":["底面は 半円だよ。","半円の 面積を もとめてから 高さを かけよう。","底面が 半円の 立体も、体積＝底面積×高さ。底面積は 2×2×3.14÷2＝6.28。6.28×4＝25.12。"],
+"6-10-3-05":["底面は 半円だよ。","半円の 面積を もとめてから 高さを かけよう。","底面が 半円の 立体も、体積＝底面積×高さ。底面積は 5×5×3.14÷2＝39.25。39.25×7＝274.75。"],
+"6-10-3-07":["底面は 半円だよ。","半円の 面積を もとめてから 高さを かけよう。","底面が 半円の 立体も、体積＝底面積×高さ。底面積は 4×4×3.14÷2＝25.12。25.12×3＝75.36。"],
+"6-13-1-01":[undefined,undefined,"y÷x が いつも 4（x が 1の とき y は 4）。x が 2倍に なると y も 2倍 なので、4×2＝8。"],
+"6-13-1-02":[undefined,undefined,"y÷x が いつも 2.5（x が 1の とき y は 2.5）。x が 3倍に なると y も 3倍 なので、2.5×3＝7.5。"],
+"6-13-1-03":[undefined,undefined,"y÷x が いつも 8（x が 1の とき y は 8）。x が 4倍に なると y も 4倍 なので、8×4＝32。"],
+"6-13-1-05":[undefined,undefined,"y÷x が いつも 6（x が 1の とき y は 6）。x が 3倍に なると y も 3倍 なので、6×3＝18。"],
+"6-13-2-01":[undefined,null,"y÷x を 計算すると 28÷2＝14、42÷3＝14 と いつも 14。だから y＝14×x。"],
+"6-13-2-03":[undefined,null,"y÷x を 計算すると 16÷2＝8、24÷3＝8 と いつも 8。だから y＝8×x。"],
+"6-13-2-04":[undefined,null,"y÷x を 計算すると 8÷2＝4、12÷3＝4 と いつも 4。だから y＝4×x。"],
+"6-13-2-06":[undefined,null,"y÷x を 計算すると 4÷2＝2、6÷3＝2 と いつも 2。だから y＝2×x。"],
+"6-13-4-01":[undefined,undefined,"1まいの 重さは 40÷20＝2g。246まいでは 2×246＝492g。"],
+"6-13-4-03":["重さが 何倍に なったかを 考えよう。","1まいの 重さで わると まい数が わかるよ。","1まいの 重さは 40÷20＝2g。866gでは 866÷2＝433まい。"],
+"6-13-4-04":["重さが 何倍に なったかを 考えよう。","1まいの 重さで わると まい数が わかるよ。","1まいの 重さは 112÷14＝8g。2264gでは 2264÷8＝283まい。"],
+"6-13-4-07":["重さが 何倍に なったかを 考えよう。","1まいの 重さで わると まい数が わかるよ。","1まいの 重さは 145÷29＝5g。620gでは 620÷5＝124まい。"],
+"6-13-5-01":[undefined,undefined,"x×y が いつも 12（x が 1の とき y は 12）。だから y＝12÷x。x が 4の とき 12÷4＝3。"],
+"6-13-5-03":[undefined,undefined,"x×y が いつも 30（x が 1の とき y は 30）。だから y＝30÷x。x が 3の とき 30÷3＝10。"],
+"6-13-5-06":[undefined,undefined,"x×y が いつも 60（x が 1の とき y は 60）。だから y＝60÷x。x が 3の とき 60÷3＝20。"],
+"6-13-5-10":[undefined,undefined,"x×y が いつも 18（x が 1の とき y は 18）。だから y＝18÷x。x が 9の とき 18÷9＝2。"],
+"6-13-6-03":[undefined,"x が 1、2、3 の ときの y を 表に して みよう。",undefined],
+"6-13-6-04":[undefined,"x が 1、2、3 の ときの y を 表に して みよう。",undefined],
+"6-13-6-05":["時速×時間＝道のり だよ。",null,"時間＝道のり÷時速。24÷8＝3。（x×y＝24 の 反比例）"],
+"6-13-6-12":["時速×時間＝道のり だよ。",null,"時間＝道のり÷時速。60÷4＝15。（x×y＝60 の 反比例）"],
+"6-13-7-01":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-03":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-05":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-07":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-08":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-12":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-04":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-13-7-10":["一方が 2倍、3倍に なると、もう一方は どう なるかな。","2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。",undefined],
+"6-7-1-01":[undefined,undefined,"1番目は 3通り、2番目は のこりの 2通り、3番目は 1通り。3×2×1＝6。"],
+"6-7-1-02":[undefined,undefined,"1番目は 4通り、2番目は 3通り、3番目は 2通り、4番目は 1通り。4×3×2×1＝24。"],
+"6-7-1-03":[undefined,undefined,"1番めは 4人の だれかで 4通り。2番めは のこりの 3人で 3通り。4×3＝12。"],
+"6-7-1-04":[undefined,undefined,"Aさんが 先頭に きまって いるので、のこりの 3人の 並び方。3×2×1＝6。"],
+"6-7-1-05":[undefined,undefined,"1番めは 3通り、2番めは のこりの 2通り。3×2＝6。"],
+"6-7-1-06":[undefined,undefined,"Aさんが 先頭に きまって いるので、のこりの 2人の 並び方。2×1＝2。"],
+"6-7-2-03":["百の位に 何が 来るかで 分けて 考えよう。","百の位を 決めると、十の位は のこりの 3まいから えらぶよ。","百の位は 4通り、十の位は のこりの 3通り、一の位は のこりの 2通り。4×3×2＝24。"],
+"6-7-2-05":["百の位に 何が 来るかで 分けて 考えよう。","百の位を 決めると、十の位は のこりの 2まいから えらぶよ。","百の位は 3通り、十の位は のこりの 2通り、一の位は のこりの 1通り。3×2×1＝6。"],
+"6-7-2-06":[undefined,undefined,"十の位は 3通り、一の位は のこりの 2通り。3×2＝6。"],
+"6-7-3-01":[undefined,undefined,"1回目は おもて・うらの 2通り、2回目も 2通り。2×2＝4。"],
+"6-7-3-03":[undefined,undefined,"1回ごとに 2通りずつ。2×2×2×2＝16。"],
+"6-7-3-04":[undefined,undefined,"1回ごとに 2通りずつ。2×2×2＝8。"],
+"6-7-3-02":[undefined,undefined,"1回目は おもてに きまって いる。のこりの 3回は 2通りずつで 2×2×2＝8。"],
+"6-7-3-05":[undefined,undefined,"おもてが 1回だけ 出るのは「おもて・うら」「うら・おもて」の 2通り。"],
+"6-7-3-06":[undefined,undefined,"1回目は おもてに きまって いる。のこりの 2回は 2通りずつで 2×2＝4。"],
+"6-7-3-07":[undefined,undefined,"おもてが 1回目だけ、2回目だけ、3回目だけの 3通り。"],
+"6-7-3-08":[undefined,undefined,"1回目は おもてに きまって いる。2回目は 2通り。"],
+"6-7-4-07":[undefined,undefined,"Aは B・C・D・Eと 4試合、Bは のこりの C・D・Eと 3試合、Cは 2試合、Dは 1試合。4＋3＋2＋1＝10。"],
+"6-7-4-09":[undefined,undefined,"Aは B・Cと 2試合、Bは Cと 1試合。2＋1＝3。"],
+"6-7-4-11":[undefined,undefined,"Aは 3試合、Bは のこりの 2試合、Cは 1試合。3＋2＋1＝6。"],
+"6-7-4-12":[undefined,undefined,"Aは 5試合、Bは 4試合、Cは 3試合、Dは 2試合、Eは 1試合。5＋4＋3＋2＋1＝15。"],
+"6-7-5-01":["1つめを 決めて、ほかと 組み合わせよう。",undefined,"1つめを Aに すると のこり 5通り、Bに すると（Aを のぞいて）4通り…。5＋4＋3＋2＋1＝15。"],
+"6-7-5-05":["1つめを 決めて、ほかと 組み合わせよう。",undefined,"1つめを Aに すると のこり 4通り、Bに すると 3通り…。4＋3＋2＋1＝10。"],
+"6-7-5-08":["1つめを 決めて、ほかと 組み合わせよう。",undefined,"1つめを Aに すると のこり 3通り、Bに すると 2通り、Cに すると 1通り。3＋2＋1＝6。"],
+"6-7-5-09":["1つめを 決めて、ほかと 組み合わせよう。",undefined,"1つめを Aに すると のこり 6通り、Bに すると 5通り…。6＋5＋4＋3＋2＋1＝21。"],
+"6-7-6-01":[undefined,undefined,"サンドイッチ 2通り それぞれに、のみもの 3通り、デザート 3通り。2×3×3＝18。"],
+"6-7-6-05":[undefined,undefined,"サンドイッチ 4通り それぞれに、のみもの 3通り。4×3＝12。"],
+"6-7-6-07":[undefined,undefined,"サンドイッチ 2通り それぞれに、のみもの 2通り。2×2＝4。"],
+"6-7-6-06":[undefined,undefined,"サンドイッチ 3通り それぞれに、のみもの 3通り。3×3＝9。"],
+"6-7-6-08":[undefined,undefined,"サンドイッチ 3通り それぞれに、のみもの 3通り、デザート 2通り。3×3×2＝18。"],
+"6-7-4-01":[undefined,undefined,"1チームは ほかの 6チームと 試合を する。6＋5＋4＋3＋2＋1＝21。"],
+"6-7-4-02":[undefined,undefined,"1人目は 6人と、2人目は のこりの 5人と…。6＋5＋4＋3＋2＋1＝21。"],
+"6-7-4-03":[undefined,undefined,"2＋1＝3。"],
+"6-7-4-04":[undefined,undefined,"4＋3＋2＋1＝10。"],
+"6-7-4-05":[undefined,undefined,"3＋2＋1＝6。"],
+"6-7-4-06":[undefined,undefined,"5＋4＋3＋2＋1＝15。"],
+"6-7-4-08":[undefined,undefined,"7＋6＋5＋4＋3＋2＋1＝28。"],
+"6-7-4-10":[undefined,undefined,"7＋6＋5＋4＋3＋2＋1＝28。"],
+"6-7-5-02":[undefined,undefined,"3種類を 選ぶ ことは、選ばない 1種類を 決める ことと 同じ。4通り。"],
+"6-7-5-03":[undefined,undefined,"4種類を 選ぶ ことは、選ばない 1種類を 決める ことと 同じ。5通り。"],
+"6-7-5-04":[undefined,undefined,"6種類を 選ぶ ことは、選ばない 1種類を 決める ことと 同じ。7通り。"],
+"6-14-1-01":[undefined,null,"クラス 全員に 聞くと、クラスで 好きな 遊びが わかる。3人だけや、1回 数えるだけでは かたよって しまう。"],
+"6-14-1-02":[undefined,null,"日に よる ちがいを 見るには、何日も 記録する ひつようが ある。1日だけでは ちがいが わからない。"],
+"6-14-1-03":[undefined,null,"かかる 時間は、家を 出た 時こくと 学校に 着いた 時こくの ちがい。ほかの ことを 聞いても かかる 時間は わからない。"],
+"6-14-1-04":[undefined,null,"学年ごとに 数えると、何年生の けがが 多いか くらべられる。"],
+"6-14-2-03":["いちばん 高い 柱を さがそう。",null,undefined],
+"6-14-2-07":["いちばん 高い 柱を さがそう。",null,undefined],
+"6-14-3-01":["とびはなれた 値が あると、平均値は 大きく 動くよ。",null,undefined],
+"6-14-3-02":["記録を ぜんぶ たそう。","何人分かで わろう。","平均値＝合計÷人数。（18＋20＋21＋23＋26＋30＋30）÷7＝168÷7＝24。"],
+"6-14-3-09":["記録を ぜんぶ たそう。","何人分かで わろう。","平均値＝合計÷人数。（18＋19＋24＋26＋28）÷5＝115÷5＝23。"],
+"6-14-3-07":["記録を ぜんぶ たそう。","何人分かで わろう。","平均値＝合計÷人数。（19＋22＋23＋24＋25＋25）÷6＝138÷6＝23。"],
+"6-14-4-02":["その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。",null,undefined],
+"6-14-4-03":["その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。",null,undefined],
+"6-14-4-04":["その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。",null,undefined],
+"6-14-4-05":["その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。",null,undefined],
+"6-14-4-06":["その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。",null,undefined],
+"6-13-3-01":["よこの じくで、x＝3を さがそう。",undefined,undefined],
+"6-13-3-02":["よこの じくで、x＝3を さがそう。",undefined,undefined],
+"6-13-3-03":["よこの じくで、x＝4を さがそう。",undefined,undefined],
+"6-13-3-04":["よこの じくで、x＝5を さがそう。",undefined,undefined],
+"6-13-3-05":["よこの じくで、x＝1を さがそう。",undefined,undefined],
+"6-13-3-06":["よこの じくで、x＝1を さがそう。",undefined,undefined],
+"6-13-3-07":["よこの じくで、x＝4を さがそう。",undefined,undefined],
+"6-13-3-08":["よこの じくで、x＝5を さがそう。",undefined,undefined],
+"6-13-3-09":["よこの じくで、x＝2を さがそう。",undefined,undefined],
+"6-13-3-10":["よこの じくで、x＝1を さがそう。",undefined,undefined],
+"6-13-3-11":["よこの じくで、x＝3を さがそう。",undefined,undefined],
+"6-13-3-12":["よこの じくで、x＝3を さがそう。",undefined,undefined],
+"6-12-3-01":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－40°－25°＝115°。"],
+"6-12-3-02":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－50°－50°＝80°。"],
+"6-12-3-03":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－25°－25°＝130°。"],
+"6-12-3-04":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－15°－70°＝95°。"],
+"6-12-3-05":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－35°－60°＝85°。"],
+"6-12-3-06":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－15°－65°＝100°。"],
+"6-12-3-07":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－15°－60°＝105°。"],
+"6-12-3-08":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－30°－65°＝85°。"],
+"6-12-3-09":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－45°－70°＝65°。"],
+"6-12-3-10":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－30°－25°＝125°。"],
+"6-12-3-11":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－55°－40°＝85°。"],
+"6-12-3-12":["拡大図では、対応する 角の 大きさは 等しいよ。","角Fに 対応する 角は どれかな。","角Fは 角Cに 対応するので、角Cと 等しい。180°－30°－20°＝130°。"],
+"6-12-6-09":[null,null,"たても よこも 5cmの 正方形に なる。正方形は どれも 形が 同じなので、拡大図と いえる（辺は みんな 5/3倍）。ほかの 長方形では、同じ 長さを たすと 倍が そろわない ことが 多いので 気を つけよう。"],
+"5-16-5-03":["2つの 直方体に 分けて 考えよう。","大きな 直方体から、ない ところを ひいても もとめられるよ。","2つに 分けると 3×2×2＋3×2×2＝12＋12＝24。"],
 "5-16-5-07":["2つの 直方体に 分けて 考えよう。","大きな 直方体から、ない ところを ひいても もとめられるよ。","2つに 分けると 3×4×4＋2×4×4＝48＋32＝80。"],
 "5-9-5-01":["正多角形は 角の 大きさも みんな 等しいよ。","まず、角の 大きさの 和を もとめよう。","正十角形の 角の 和は 180°×8＝1440°。1440÷10＝144°。"],
 "5-9-5-02":["正多角形は 角の 大きさも みんな 等しいよ。","まず、角の 大きさの 和を もとめよう。","正五角形の 角の 和は 180°×3＝540°。540÷5＝108°。"],
@@ -5861,17 +6137,22 @@ const G19HQ={"5-16-5-03":["2つの 直方体に 分けて 考えよう。","大�
 const g19HP=(G,u,p)=>{const H=g19H(G,u,String(p.kind).slice(1)),X=p.hx||G19HQ[p.key];if(!X)return H;const b=H||['','',''];return [X[0]===undefined?b[0]:X[0],X[1]===undefined?b[1]:X[1],X[2]||b[2]];};
 const g19HL=(G,u,p)=>{const H=g19HP(G,u,p);return H?[H[0],H[1]].filter(Boolean):[];};
 /* 答えの 箱の あとに 出す 単位（手で 作った 問題。校閲 4年 B） */
+const g19Unit6=t=>{if(/(?:なん|何)\s?分の/.test(t))return '';const m=String(t).match(/(?:なん|何)\s?(通り|試合)/);return m?m[1]:g19Unit(t);};   /* 6年：手作りの 問題にも 答えらんの あとの 単位（校閲 6年 S4） */
 const g19Unit=t=>{const m=String(t).match(/(?:なん|何)\s?(cm³|cm²|m³|m²|km²|mL|dL|cm|mm|km|kg|m|g|L|a|ha|%|人|本|こ|まい|円|分|秒|時間|回|日|倍|度|さつ|ページ|点|台)(?![a-zA-Z²³角番])/);if(!m)return '';return m[1]==='度'?'°':m[1];};   /* 5年：文の「何cm」などから 単位を とる（「何度」は °。校閲 5年 S4） */
 const G19UNIT={"4-倍3-1-01": "倍", "4-倍3-1-02": "倍", "4-倍3-1-03": "倍", "4-倍3-1-04": "倍", "4-倍3-1-05": "倍", "4-倍3-1-06": "倍", "4-倍3-1-07": "倍", "4-倍3-1-08": "倍", "4-倍3-1-09": "倍", "4-倍3-1-10": "倍", "4-倍3-1-11": "倍", "4-倍3-1-12": "倍", "4-倍3-2-01": "倍", "4-倍3-2-02": "倍", "4-倍3-2-03": "倍", "4-倍3-2-04": "倍", "4-倍3-2-05": "倍", "4-倍3-2-06": "倍", "4-倍3-2-07": "倍", "4-倍3-2-08": "倍", "4-倍3-2-09": "倍", "4-倍3-2-10": "倍", "4-倍3-2-11": "倍", "4-倍3-2-12": "倍"};
 /* 図を 大きく 見せる コース（図の まわりの よはくを けずって 大きく する。校閲 4年 B の S5）。'学年-単元-コース' */
 /* 表を HTMLの 表で 出す コース（ひな形の 表と 同じ 形・字の 大きさ。校閲 4年 S5） */
-const G19HTBL=new Set(['4-7-1','4-7-2','4-7-3','4-7-4','5-4-1','5-4-4']);   /* 5年 平均（校閲 5年 S5） */
+const G19HTBL=new Set(['4-7-1','4-7-2','4-7-3','4-7-4','5-4-1','5-4-4','6-6-5']);   /* 6年 度数分布表（校閲 6年 S5） */   /* 5年 平均（校閲 5年 S5） */
+const g19FreqT=f=>{const e=f.class_edges||[],c=f.counts||[];return {headers:[`階級（${f.unit||''}）`,'度数（人）'],values:e.slice(0,-1).map((lo,i)=>[`${lo}以上 ${e[i+1]}未満`,c[i]])};};   /* 度数分布表も HTMLの 表で（字を 大きく。校閲 6年 S5） */
+/* 図の 上に 題（何の 記録か。校閲 6年 S2・S5） */
+const g19Ttl=(sv,t)=>{if(!sv||!t)return sv;const m=String(sv).match(/viewBox="([-\d.]+)[\s,]+([-\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)"/);if(!m)return sv;const [x,y,w,h]=m.slice(1).map(Number),e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  return sv.replace(m[0],`viewBox="${x} ${y-36} ${w} ${h+36}"`).replace(/<\/svg>\s*$/,`<text x="${x+w/2}" y="${y-12}" text-anchor="middle" font-size="20" font-weight="bold" fill="#3b2a1a">${e(t)}</text></svg>`);};
 function g19Tbl(f){const e=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const H=f.headers||f.column_labels||[],RL=f.row_labels||[],V=f.values||[];
   const th=(c,x)=>`<th style="border:1px solid #444;padding:3px 12px;text-align:center;background:#dbe9f6;font-weight:bold${x||''}">${e(c)}</th>`;
   const td=c=>c==null?`<td style="border:3px solid #c0392b;padding:3px 12px;text-align:center;font-weight:bold">□</td>`:`<td style="border:1px solid #444;padding:3px 12px;text-align:center">${e(c)}</td>`;
   const head=`<tr>${RL.length?th(f.corner||'',';font-size:15px'):''}${H.map(c=>th(c)).join('')}</tr>`,body=V.map((r,i)=>`<tr>${RL.length?th(RL[i]):''}${r.map(td).join('')}</tr>`).join('');
   return `<div style="margin:4px auto;text-align:center;font-size:18px;line-height:1.25">${f.title?`<div style="font-weight:bold;font-size:17px;margin-bottom:3px">${e(f.title)}</div>`:''}<table style="border-collapse:collapse;font-size:18px;margin:0 auto">${head}${body}</table></div>`;}
-const G19TIGHT=new Set(["4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1"]);   /* 5年（校閲 5年 S5） */
+const G19TIGHT=new Set(["4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1", "6-1-2", "6-1-3", "6-1-5", "6-12-1", "6-12-7", "6-9-2", "6-9-3", "6-9-4", "6-9-5", "6-9-6", "6-9-7", "6-10-2", "6-10-3", "6-7-3", "6-7-4", "6-13-3", "6-14-2", "6-14-3", "6-6-2", "6-6-3", "6-6-4", "6-6-6"]);   /* 6年（校閲 6年 S5） */   /* 5年（校閲 5年 S5） */
 /* 評価問題の 単元（g19_）：プリントの ひな形（WORDQ・FIGQ）で 数を かえた 問題を 足す（v0.39.0）。
    同じ 問題ばかり 出ないように。たねを きめて 作るので、何回 よんでも 同じ ならび（ノート・問題番号が かわらない） */
 const G19MORE={},G19MORE_N=24;
@@ -5902,14 +6183,14 @@ const G19_MOREKIND={'g19_5_18:c1':'c2'},G19_NOMORE=new Set(['g19_5_2:c4','g19_5_
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
     for(const U of units){const wid=`math.g${G}.${U.area==='katachi'?'B':U.area==='kurabe'?'C':'D'}.u${U.u}`,sk='g19_'+G+'_'+U.u;
-      const qs=[],ret=[];U.c.forEach(C=>C.q.forEach(([id,mode,text,fig,ch,ans])=>{if(!G19FIG.ok(fig))return;const fh=fig?(fig.type==='table'&&G19HTBL.has(`${G}-${U.u}-${C.k}`)?g19Tbl(fig):G19FIG.render(fig)):null;if(fig&&!fh)return;
+      const qs=[],ret=[];U.c.forEach(C=>C.q.forEach(([id,mode,text,fig,ch,ans])=>{if(!G19FIG.ok(fig))return;const fh=fig?((fig.type==='table'||fig.type==='frequency_table')&&G19HTBL.has(`${G}-${U.u}-${C.k}`)?g19Tbl(fig.type==='table'?fig:g19FreqT(fig)):g19Ttl(G19FIG.render(fig),fig.type==='coordinate_graph'?null:fig.title)):null;if(fig&&!fh)return;
         const tg=fh&&G19TIGHT.has(`${G}-${U.u}-${C.k}`)?fh.replace('<svg ','<svg data-tight="1" '):fh;
         const p={kind:'c'+C.k,key:id,html:text.replace(/□/g,'<span class="sq">□</span>'),read:text,lv:+id.split('-')[3]||0,fig:tg||undefined,g19:true};
-        if(mode==='A'){const fr=/^\d+\/\d+$/.test(ans);p.ans=fr?ans:+ans;if(fr)p.fin=true;if(/\./.test(ans))p.dec=true;if(G===4&&U.u==='4'&&C.k==='2'&&+ans%5)p.tol=1;/* 分度器の 1°きざみの 角は ±1°も 正解（校閲 4年 A1） */const un=G19UNIT[id]||(G===5?g19Unit(text):'');p.html+=` <span class="box"></span>${un?' '+un:''}`;}
+        if(mode==='A'){const fr=/^\d+\/\d+$/.test(ans);p.ans=fr?ans:+ans;if(fr)p.fin=true;if(/\./.test(ans))p.dec=true;if(G===4&&U.u==='4'&&C.k==='2'&&+ans%5)p.tol=1;/* 分度器の 1°きざみの 角は ±1°も 正解（校閲 4年 A1） */const un=G19UNIT[id]||(G===5?g19Unit(text):G===6?g19Unit6(text):'');p.html+=` <span class="box"></span>${un?' '+un:''}`;}
         else if(mode==='C'){const m={'＞':'>','＜':'<','＝':'='};p.ans=m[ans]||ans;p.choices=[{v:'>',label:'＞'},{v:'=',label:'＝'},{v:'<',label:'＜'}];}
         else{p.ans=ans;p.choices=(ch||[]).map(c=>({v:String(c),label:String(c)}));if(!p.choices.some(c=>c.v===ans))return;}
         if(G19_RETIRED.has(id)){if(!G19_NOPRINT.has(id))ret.push(p);}else qs.push(p);}));
-      const MP=p=>{const o=Object.assign({},p);if(G>=4&&typeof o.ans==='number'&&!o.fin&&!(o.choices&&o.choices.length))o.dec=true;/* 4年から「.」キーを いつも 出す（答えが 小数だと 分からない ように） */if(G>=3){const f=t=>typeof t==='string'?t.replace(/なん(?=\s?(?:[a-zA-Z%℃]|人|こ|本|まい|倍|ばい|円|分|回|時間|時|秒|点|角形|通り|試合|ページ|さつ|番|日|度))/g,'何'):t;o.html=f(o.html);o.read=f(o.read);}return o;};SKILLS[sk]={id:wid,name:U.name,digits:true,retired:ret.map(MP),all:()=>[...qs,...g19More(sk,G,qs)].map(MP)/* 3年から「何cm」「何人」（教科書と 同じ。v0.44.2） */,hintN:p=>g19HL(G,U.u,p).length,hint:(p,st)=>{const L=g19HL(G,U.u,p);return L[st-1]||L[0]||'';},reveal:p=>{const X=p.hx||G19HQ[p.key];if(X&&X[2])return X[2];if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
+      const MP=p=>{const o=Object.assign({},p);if(G===6&&U.u==='倍'&&typeof o.html==='string')o.html=o.html.replace(/(\d+)\/(\d+)(?=倍)/g,'<span class="fr"><span>$1</span><span>$2</span></span>');/* 問題文の 分数を たての 分数に（校閲 6年 S1・Q3） */if(G>=4&&typeof o.ans==='number'&&!o.fin&&!(o.choices&&o.choices.length))o.dec=true;/* 4年から「.」キーを いつも 出す（答えが 小数だと 分からない ように） */if(G>=3){const f=t=>typeof t==='string'?t.replace(/なん(?=\s?(?:[a-zA-Z%℃]|人|こ|本|まい|倍|ばい|円|分|回|時間|時|秒|点|角形|通り|試合|ページ|さつ|番|日|度))/g,'何'):t;o.html=f(o.html);o.read=f(o.read);}return o;};SKILLS[sk]={id:wid,name:U.name,digits:true,retired:ret.map(MP),all:()=>[...qs,...g19More(sk,G,qs)].map(MP)/* 3年から「何cm」「何人」（教科書と 同じ。v0.44.2） */,hintN:p=>g19HL(G,U.u,p).length,hint:(p,st)=>{const L=g19HL(G,U.u,p);return L[st-1]||L[0]||'';},reveal:p=>{const X=p.hx||G19HQ[p.key];if(X&&X[2])return X[2];if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
       const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=(G19_MIN3.has(sk)||G===5?3:5)).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
       if(st.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,g19u:U.u});}}
   const KN={2:{add:4,sub:5,num1000:8,kufu:8.5,add3d:9,kuku1:12,kuku2:13,kuku3:14,num10000:17},3:{kake:1,div:3,add4:4,rem:8,mul1:10,big:11,dec:12,mul2:14,frac:15},4:{big:1,div0:3,div:6,rem:8,round:10,rule:11,dec:12,decmd:16,frac:17},5:{seisu:1,multiple:5,decmul:7,decdiv:8,frac:11,fdec:12},6:{moji:2,fint:3,fracmul:4,fracdiv:5,mixcalc:8,hi:11}};
@@ -5951,7 +6232,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.47.0';
+const ISLAND_VERSION='0.48.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -6212,8 +6493,8 @@ function thinkX(g,type,i){const r=QR(i*7907+type.length*977+g*31),R=(a,b)=>qri(r
     return natC(`qx.frac5.${add?'a':'s'}.${a}.${d1}.${b}.${d2}`,add?`${A}Lの 水と ${B}Lの 水を あわせると、何Lに なりますか。式は どれ？`:`${A}Lの 水と ${B}Lの 水の ちがいは 何Lですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[add?'「あわせると」は どんな 計算かな？':'「ちがい」は どんな 計算かな？',add?'分母が ちがう ときは どうするかな。':'大きい ほうから 小さい ほうを ひくよ。'],add?'あわせるので たし算。':'ちがいなので、大きい ほうから 小さい ほうを ひく。');}
   if(type==='fint6'){const d=R(3,9),a=R(1,d-1),n=R(2,6),mul=i%2===0,A=frH(a,d);if(gcdQ(a,d)>1)return null;
     const L=mul?[`${A} × ${n}`,`${A} ÷ ${n}`,`${n} ÷ ${A}`]:[`${A} ÷ ${n}`,`${A} × ${n}`,`${n} ÷ ${A}`],o=SH([0,1,2]);
-    return natC(`qx.fint6.${mul?'m':'d'}.${a}.${d}.${n}`,mul?`1mの 重さが ${A}kgの ぼうが あります。この ぼう ${n}mの 重さは なんkgですか。式は どれ？`:`${A}Lの ジュースを ${n}人で 同じように 分けます。1人分は なんLですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[mul?'1mの 重さの いくつ分かな？':'同じように 分ける ときの 計算は？',mul?'1つ分 × いくつ分。':'全部の りょう ÷ 人数。'],mul?`1mの ${n}つ分なので かけ算。`:'同じように 分けるので わり算。');}
-  if(type==='mix6'){const d=SH([3,6,7,9,2,4,5,8])[0],a=R(1,d-1),dec=SH([0.5,0.2,0.4,0.25,0.75])[0];if(gcdQ(a,d)>1)return null;const fin=[2,4,5,8].includes(d),o=['分数に そろえる','小数に そろえる','どちらでも できる'];
+    return natC(`qx.fint6.${mul?'m':'d'}.${a}.${d}.${n}`,mul?`1mの 重さが ${A}kgの ぼうが あります。この ぼう ${n}mの 重さは 何kgですか。式は どれ？`:`${A}Lの ジュースを ${n}人で 同じように 分けます。1人分は 何Lですか。式は どれ？`,o.map(k=>L[k]),o.indexOf(0),[mul?'1mの 重さの いくつ分かな？':'同じように 分ける ときの 計算は？'],mul?`1mの ${n}つ分なので かけ算。`:'同じように 分けるので わり算。');}   /* ヒント2は 式の 形 そのものなので けした（校閲 6年 H1） */
+  if(type==='mix6'){const d=SH([3,6,7,9,2,4,5,8])[0],a=R(1,d-1),dec=SH([0.5,0.2,0.4,0.25,0.75])[0];if(gcdQ(a,d)>1)return null;const fin=[2,4,5,8].includes(d),o=['分数に そろえる ときだけ できる','小数に そろえる ときだけ できる','どちらに そろえても できる'];/* 両方 できる とき「分数に そろえる」も 正しく なって しまう ため（校閲 6年 Q4） */
     return natC(`qx.mix6.${a}.${d}.${dec}`,`${frH(a,d)} ＋ ${dec} を 計算します。正しく 計算できる そろえ方は どれですか。`,o,fin?2:0,['分数を 小数に なおすと、わり切れるかな？',`${a} ÷ ${d} を 計算して みよう。`],fin?`${a}/${d}は ${a/d}と 小数で あらわせるので、どちらでも できる。`:`${a}/${d}は 小数で ぴったり あらわせない（わり切れない）ので、分数に そろえる。`);}
   return null;}
 /* ===== 画像依頼セット04（v0.38.0）：1年の 絵・場面、ものさし・まきじゃく・三角じょうぎ・ひご ===== */
@@ -6275,6 +6556,10 @@ function gaiSvg(f,kind,d,w=380){const S='fill="none" stroke="#e8001c" stroke-wid
   if(kind==='en')b=`<circle cx="433" cy="305" r="246" ${S}/><line x1="187" y1="305" x2="679" y2="305" ${L}/><text x="433" y="285" text-anchor="middle" ${H}>直径 ${d.d}km</text>`;
   if(kind==='dai')b=`<polygon points="205,88 685,88 845,498 52,498" ${S}/><line x1="330" y1="88" x2="330" y2="498" ${L}/><text x="560" y="160" text-anchor="middle" ${H}>上底 ${d.a}m</text><text x="580" y="475" text-anchor="middle" ${H}>下底 ${d.b}m</text><text x="345" y="315" ${H}>高さ ${d.h}m</text>`;
   if(kind==='san')b=`<polygon points="460,45 135,515 745,520" ${S}/><line x1="460" y1="45" x2="460" y2="518" ${L}/><text x="440" y="588" text-anchor="middle" ${H}>底辺 ${d.b}km</text><text x="478" y="340" ${H}>高さ ${d.h}km</text>`;
+  if(kind==='biru'||kind==='tank'){const L2='stroke="#e8001c" stroke-width="3"',H2='paint-order="stroke" stroke="#fff" stroke-width="8" stroke-linejoin="round" font-size="34" font-weight="bold" fill="#c00010"',tk=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${L2}/>`;
+    if(kind==='biru')b=tk(96,478,350,478)+tk(96,468,96,488)+tk(350,468,350,488)+`<text x="223" y="506" text-anchor="middle" ${H2}>よこ ${d.b}m</text>`+tk(76,92,76,452)+tk(66,92,86,92)+tk(66,452,86,452)+`<text x="70" y="275" text-anchor="end" ${H2}>高さ</text><text x="70" y="312" text-anchor="end" ${H2}>${d.h}m</text>`+tk(366,462,418,428)+tk(360,454,372,470)+tk(412,420,424,436)+`<text x="428" y="474" ${H2}>たて</text><text x="428" y="508" ${H2}>${d.a}m</text>`;   /* 写真に 寸法（校閲 6年 S2） */
+    else b=`<circle cx="276" cy="78" r="4" fill="#e8001c"/>`+tk(276,78,392,78)+`<text x="334" y="62" text-anchor="middle" ${H2}>半径 ${d.rr}m</text>`+tk(430,82,430,456)+tk(420,82,440,82)+tk(420,456,440,456)+`<text x="440" y="262" ${H2}>高さ</text><text x="440" y="298" ${H2}>${d.h}m</text>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${w}" font-family="sans-serif" class="g19fig"><image href="${PIMG3(f)}" x="0" y="0" width="512" height="512"/>${b}</svg>`;}
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="${w}" font-family="sans-serif" class="g19fig"><image href="${PIMG3(f)}" x="0" y="0" width="900" height="600"/>${b}</svg>`;}
 const AREA4=[['a04_hagaki',1,'つくえの 上の 面の 広さ','2400','cm²','a06_tsukue','つくえの 上の 面は たて 40cm、よこ 60cmくらい。40×60＝2400。'],['a03_kyokasho',1,'教科書の 表紙の 広さ','500','cm²'],['f02_tatami',3,'たたみ 1まいの 広さ','1.6','m²'],['f01_kyoshitsu',3,'教室の 広さ','60','m²'],
   ['f03_tennis',3,'テニスコート 1面の 広さ','260','m²'],['f04_kotei',3,'校庭の 広さ','50','a'],['f06_tanbo',3,'田んぼ 1まいの 広さ','10','a'],['f05_soccer',3,'サッカー場 1面の 広さ','0.7','ha'],['f07_machi',3,'この 町の 広さ','20','km²']];
@@ -6301,11 +6586,11 @@ function imgGen3(g,type,i){const r=QR(i*7919+type.length*131+g);
     if(!calc){const o=qshuf(r,sol?T6:T3);return qChoiceM(g,`im3.gai6.${it}.k`,`${nm}の ${sol?'体積':'面積'}を、およその 形と みて もとめます。どんな 形と みると よいですか。`,sol?{img:PIMG3(f),alt:'しゃしん'}:{html:gaiSvg(f,'',{})},o,o.indexOf(ans),
       ['まわりの 形を、知って いる 図形に 近づけて 見て みよう。','でこぼこは ならして 考えるよ。'],`${nm}は ${ans}に 近い 形。${ans}と みると、${sol?'体積':'面積'}の 公式が 使える。`);}
     let pr,m,c,bad,u,e;
-    if(it==='en'){const d=qpick(r,[2,4,6]),rr=d/2;c=rr*rr*3.14;bad=[d*d*3.14,d*3.14,rr*rr];u='km²';m={html:gaiSvg(f,'en',{d})};pr=`${nm}を 円と みます。直径が ${d}kmの とき、およその 面積は どれですか。（円周率は 3.14）`;e=`半径は ${d}÷2＝${rr}km。${rr}×${rr}×3.14＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
+    if(it==='en'){const d=qpick(r,[2,4,6]),rr=d/2;c=rr*rr*3.14;bad=[d*d*3.14,d*3.14,rr*rr];u='km²';m={html:gaiSvg(f,'en',{d})};pr=`${nm}を 円と みます。およその 面積は どれですか。（円周率は 3.14）`;   /* 直径は 写真だけに（校閲 6年 S2） */e=`半径は ${d}÷2＝${rr}km。${rr}×${rr}×3.14＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
     if(it==='dai'){const [a,b,h]=qpick(r,[[30,50,25],[60,100,50],[24,40,20],[36,60,30]]);c=(a+b)*h/2;bad=[(a+b)*h,b*h,a*b];u='m²';m={html:gaiSvg(f,'dai',{a,b,h})};pr=`${nm}を 台形と みます。およその 面積は どれですか。`;e=`台形の 面積＝（上底＋下底）×高さ÷2。（${a}＋${b}）×${h}÷2＝${c}で、およそ ${c}m²。`;}
-    if(it==='san'){const [b,h]=qpick(r,[[4,3],[2,1.5],[6,4.5],[8,6]]);c=b*h/2;bad=[b*h,(b+h)*2,b*h*2];u='km²';m={html:gaiSvg(f,'san',{b,h})};pr=`${nm}を 三角形と みます。およその 面積は どれですか。`;e=`三角形の 面積＝底辺×高さ÷2。${b}×${h}÷2＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
-    if(it==='biru'){const [a,b,h]=qpick(r,[[10,15,20],[12,20,24],[15,20,18],[10,25,21]]);c=a*b*h;bad=[a*b,a*b*h/2,(a+b)*h];u='m³';m={img:PIMG3(f),alt:'しゃしん'};pr=`${nm}を、たて ${a}m、よこ ${b}m、高さ ${h}mの 直方体と みます。およその 体積は どれですか。`;e=`直方体の 体積＝たて×よこ×高さ。${a}×${b}×${h}＝${c}で、およそ ${c}m³。`;}
-    if(it==='tank'){const [rr,h]=qpick(r,[[2,5],[3,8],[4,6],[3,5]]);c=rr*rr*3.14*h;bad=[rr*2*rr*2*3.14*h,rr*rr*3.14,rr*2*3.14*h];u='m³';m={img:PIMG3(f),alt:'しゃしん'};pr=`${nm}を、底面の 半径 ${rr}m、高さ ${h}mの 円柱と みます。およその 体積は どれですか。（円周率は 3.14）`;e=`円柱の 体積＝底面積×高さ。${rr}×${rr}×3.14×${h}＝${fmtN(c)}で、およそ ${fmtN(c)}m³。`;}
+    if(it==='san'){const [b,h]=qpick(r,[[4,3],[2,1.5],[6,4.5],[8,6]]);c=b*h/2;bad=[b*h,(b+h)*2,b*h*2];u='km²';m={html:gaiSvg(f,'san',{b,h},300)};   /* 写真を すこし 小さく（2だんの 選択肢が 画面に 入る。校閲 6年 S5） */pr=`${nm}を 三角形と みます。およその 面積は どれですか。`;e=`三角形の 面積＝底辺×高さ÷2。${b}×${h}÷2＝${fmtN(c)}で、およそ ${fmtN(c)}km²。`;}
+    if(it==='biru'){const [a,b,h]=qpick(r,[[10,15,21],[12,16,24],[15,18,27],[10,14,20]]);c=a*b*h;bad=[a*b,a*b*h/2,(a+b)*h];u='m³';m={html:gaiSvg(f,'biru',{a,b,h},300)};pr=`${nm}を 直方体と みます。およその 体積は どれですか。`;   /* 寸法は 写真に。高さが よこより 長い 写真に 合う 数（校閲 6年 S2） */e=`直方体の 体積＝たて×よこ×高さ。${a}×${b}×${h}＝${c}で、およそ ${c}m³。`;}
+    if(it==='tank'){const [rr,h]=qpick(r,[[2,6],[3,9],[4,12],[3,8]]);c=rr*rr*3.14*h;bad=[rr*2*rr*2*3.14*h,rr*rr*3.14,rr*2*3.14*h];u='m³';m={html:gaiSvg(f,'tank',{rr,h},300)};pr=`${nm}を 円柱と みます。およその 体積は どれですか。（円周率は 3.14）`;   /* 寸法は 写真に。直径より 高さが 長い 写真に 合う 数（校閲 6年 S2） */e=`円柱の 体積＝底面積×高さ。${rr}×${rr}×3.14×${h}＝${fmtN(c)}で、およそ ${fmtN(c)}m³。`;}
     const vals=[...new Set([c,...bad].map(fmtN))].slice(0,4),o=qshuf(r,vals).map(v=>v+u);
     return qChoiceM(g,`im3.gai6.${it}.${fmtN(c)}`,pr,m,o,o.indexOf(fmtN(c)+u),['みた 形の 面積や 体積の 公式を 思い出そう。',{en:'円の 面積＝半径×半径×3.14。直径では ないよ。',dai:'台形の 面積＝（上底＋下底）×高さ÷2。',san:'三角形の 面積＝底辺×高さ÷2。',biru:'直方体の 体積＝たて×よこ×高さ。',tank:'円柱の 体積＝底面積×高さ。底面は 半径の 円。'}[it]],e);}
   return null;}
@@ -6429,9 +6714,9 @@ const FIGQ=(()=>{
     if(type==='trap'){let a=RN(3,8),b=a+RN(2,6),h=RN(3,8);if(((a+b)*h)%2)h++;const W=b*K,H=h*K,sx=30,sy=26,o=RN(0,(b-a)*K),x0=sx+o+a*K,rR=(sx+W-x0)/2,rL=x0-(sx+o/2),cv=(mx,y)=>`<path d="M${mx-4} ${y-4} L${mx+2} ${y} L${mx-4} ${y+4}" fill="none" stroke="${INK}" stroke-width="1.3"/>`;   /* 上底は 辺の 上、高さの 字は 辺から 遠い がわ、直角と 平行の 印（校閲 5年 S2・S5） */
       return {key:`ar.trap.${a}.${b}.${h}`,prompt:'台形の 面積は なんcm²ですか。',media:{html:svg(W+80,H+60,`<polygon points="${sx+o},${sy} ${x0},${sy} ${sx+W},${sy+H} ${sx},${sy+H}" fill="#eee" stroke="${INK}" stroke-width="1.6"/><line x1="${x0}" y1="${sy}" x2="${x0}" y2="${sy+H}" stroke="${INK}" stroke-dasharray="4 3"/><path d="M${x0-8} ${sy+H} v-8 h8" fill="none" stroke="${INK}"/>`+cv(sx+o+a*K/2,sy)+cv(sx+W/2,sy+H)+lab(sx+o+a*K/2,sy-8,`${a}cm`,'text-anchor="middle"')+(rR>=34||rR>=rL?lab(x0+7,sy+H/2+5,`${h}cm`):lab(x0-7,sy+H/2+5,`${h}cm`,'text-anchor="end"'))+lab(sx+W/2,sy+H+22,`${b}cm`,'text-anchor="middle"'))},
         answer:(a+b)*h/2,unit:'cm²',paperSpace:12,explain:`台形の 面積＝（上底＋下底）×高さ÷2。（${a}＋${b}）×${h}÷2＝${(a+b)*h/2}。`};}
-    if(type==='circle'||type==='half'){const r=RN(2,10),R=Math.min(84,r*12),c=R+20,full=r*r*3.14,A=+(type==='half'?full/2:full).toFixed(2);
+    if(type==='circle'||type==='half'){const r=RN(2,10),R=Math.min(84,36+r*5),c=R+20,full=r*r*3.14,A=+(type==='half'?full/2:full).toFixed(2);
       const shape=type==='half'?`<path d="M${c-R} ${c} A${R} ${R} 0 0 1 ${c+R} ${c} Z" fill="#eee" stroke="${INK}" stroke-width="1.6"/>`:`<circle cx="${c}" cy="${c}" r="${R}" fill="#eee" stroke="${INK}" stroke-width="1.6"/>`;
-      return {key:`ar.${type}.${r}`,prompt:`${type==='half'?'半円':'円'}の 面積は なんcm²ですか。（円周率は 3.14）`,media:{html:svg(2*c,type==='half'?c+10:2*c,shape+`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="2.5" fill="${INK}"/>`+lab(c+R/2,c-6,`${r}cm`,'text-anchor="middle"'))},
+      return {key:`ar.${type}.${r}`,prompt:`${type==='half'?'半円':'円'}の 面積は なんcm²ですか。（円周率は 3.14）`,media:{html:svg(2*c,type==='half'?c+10:2*c,shape+(type==='half'?`<line x1="${c}" y1="${c}" x2="${c+R*.5}" y2="${c-R*.866}" stroke="${INK}" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="2.5" fill="${INK}"/>`+lab(c+R*.25+16,c-R*.433+6,`${r}cm`,'text-anchor="start"'):`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="2.5" fill="${INK}"/>`+lab(c+R/2,c-8,`${r}cm`,'text-anchor="middle"')))},   /* 半円は 中心から ななめに 半径（直径と まちがえない）。小さい 円でも 字が 線に 重ならない（校閲 6年 S2・S5） */
         answer:String(A),unit:'cm²',paperSpace:15,explain:type==='half'?`半円の 面積＝半径×半径×3.14÷2。${r}×${r}×3.14÷2＝${A}。`:`円の 面積＝半径×半径×3.14。${r}×${r}×3.14＝${A}。`};}
     return null;}
   const GEN={bar,line,nl,clock,area};
@@ -6561,23 +6846,23 @@ const WORDQ=(()=>{
   W['g19_5_19:c2']=()=>{const n=R(3,10);return q(`${KN[n]}角柱の 頂点の 数は いくつですか。`,2*n,'',`上と 下の 底面に ${n}こずつ ある。${n}×2＝${2*n}。`);};
   W['g19_5_19:c3']=()=>{const n=R(3,10);return q(`${KN[n]}角柱の 辺の 数は いくつですか。`,3*n,'',`上の 底面に ${n}本、下の 底面に ${n}本、高さの 辺が ${n}本。${n}×3＝${3*n}。`);};
   /* ---- 6年 ---- */
-  W['g19_6_7:c1']=()=>{const n=R(3,4),f=n===3?6:24;return q(`${n}人が 1列に ならびます。ならび方は ぜんぶで なん通りですか。`,f,'通り',`1番目は ${n}通り、2番目は ${n-1}通り…と 考えて ${n===3?'3×2×1':'4×3×2×1'}＝${f}。`);};
+  W['g19_6_7:c1']=()=>{const n=R(3,4),f=n===3?6:24;return q(`${n}人が 1列に 並びます。並び方は ぜんぶで なん通りですか。`,f,'通り',`1番目は ${n}通り、2番目は ${n-1}通り…と 考えて ${n===3?'3×2×1':'4×3×2×1'}＝${f}。`);};
   W['g19_6_7:c3']=()=>{const n=R(2,4),a=2**(n-1);return q(`コインを ${n}回 なげます。1回目が 表に なる 出方は なん通りですか。`,a,'通り',`1回目は 表に きまって いる。のこりの ${n-1}回は 表か うらの 2通りずつで、${Array(n-1).fill(2).join('×')}＝${a}。`);};
   W['g19_6_7:c4']=()=>{const n=R(4,8),a=n*(n-1)/2;return q(`${n}人が 1回ずつ あく手を します。あく手は ぜんぶで なん回ですか。`,a,'回',`1人が ${n-1}人と あく手を する。${n}×${n-1}＝${n*(n-1)}だが、同じ 組み合わせを 2回 数えて いるので ÷2で ${a}。`);};
-  W['g19_6_7:c5']=()=>{const n=R(4,6);return q(`${n}しゅるいの アイスから ${n-1}しゅるいを えらびます。組み合わせは なん通りですか。`,n,'通り',`${n-1}しゅるいを えらぶ ことは、えらばない 1しゅるいを きめる ことと 同じ。だから ${n}通り。`);};
+  W['g19_6_7:c5']=()=>{const n=R(4,6);return q(`${n}種類の アイスから ${n-1}種類を 選びます。組み合わせは 何通りですか。`,n,'通り',`${n-1}種類を 選ぶ ことは、選ばない 1種類を 決める ことと 同じ。だから ${n}通り。`);};
   W['g19_6_倍:c1']=()=>{const d=P([3,4,5,8]),n=R(1,d-1),a=d*R(2,9);if(G(n,d)>1)return W['g19_6_倍:c1']();return q(`赤い リボンは ${a}mです。白い リボンは 赤い リボンの ${n}/${d}倍です。白い リボンは なんmですか。`,a*n/d,'m',`${a}×${d}分の${n}＝${a}÷${d}×${n}＝${N(a*n/d)}。`);};
   W['g19_6_倍:c3']=()=>{const d=P([2,3,4,5]),n=d+R(1,3),b=n*R(2,9);if(G(n,d)>1)return W['g19_6_倍:c3']();return q(`白い リボンは ${b}mで、赤い リボンの ${n}/${d}倍です。赤い リボンは なんmですか。`,b*d/n,'m',`赤い リボンを □mと すると、□×${d}分の${n}＝${b}。□＝${b}÷${d}分の${n}＝${b}×${n}分の${d}＝${N(b*d/n)}。`);};
   W['g19_6_9:c4']=()=>{const r=2*R(1,5);return q(`半径 ${r}cmの 円の 4分の1の 形の 面積は なんcm²ですか。（円周率は 3.14）`,r*r*3.14/4,'cm²',`${r}×${r}×3.14÷4＝${N(r*r*3.14/4)}。`);};
   W['g19_6_9:c5']=()=>{const r=R(2,8),R2=r*2;return q(`半径 ${R2}cmの 円から、半径 ${r}cmの 円を のぞいた ドーナツ形の 面積は なんcm²ですか。（円周率は 3.14）`,(R2*R2-r*r)*3.14,'cm²',`大きい 円は ${R2}×${R2}×3.14＝${N(R2*R2*3.14)}、小さい 円は ${r}×${r}×3.14＝${N(r*r*3.14)}。${N(R2*R2*3.14)}－${N(r*r*3.14)}＝${N((R2*R2-r*r)*3.14)}。`);};
-  W['g19_6_10:c1']=()=>{const s=R(6,30),h=R(2,9);return q(`底面積が ${s}cm²、高さが ${h}cmの 角柱の 体積は なんcm³ですか。`,s*h,'cm³',`角柱の 体積＝底面積×高さ。${s}×${h}＝${s*h}。`);};
+  W['g19_6_10:c1']=()=>{const s=R(6,30),h=R(2,9);return Object.assign(q(`底面積が ${s}cm²、高さが ${h}cmの 角柱の 体積は 何cm³ですか。`,s*h,'cm³',`角柱の 体積＝底面積×高さ。${s}×${h}＝${s*h}。`),{hx:['角柱の 体積は 何と 何で きまるかな。',null]});   /* 底面積が 文に ある ときの ヒント（校閲 6年 H2） */};
   W['g19_6_10:c2']=()=>{const r=R(1,5),h=R(2,10);return q(`底面の 半径 ${r}cm、高さ ${h}cmの 円柱の 体積は なんcm³ですか。（円周率は 3.14）`,r*r*3.14*h,'cm³',`底面積は ${r}×${r}×3.14＝${N(r*r*3.14)}。体積＝底面積×高さで ${N(r*r*3.14)}×${h}＝${N(r*r*3.14*h)}。`);};
   W['g19_6_10:c5']=()=>{const s=R(6,30),h=R(2,9);return q(`底面積が ${s}cm²の 角柱の 体積は ${s*h}cm³です。高さは なんcmですか。`,h,'cm',`高さ＝体積÷底面積。${s*h}÷${s}＝${h}。`);};
   W['g19_6_12:c1']=()=>{const a=R(2,6),b=R(2,8),k=R(2,5);return q(`長方形の ${k}倍の 拡大図を かきます。もとの たて ${a}cm、よこ ${b}cmです。拡大図の よこは なんcmですか。`,b*k,'cm',`拡大図では、どの 辺も ${k}倍。${b}×${k}＝${b*k}。`);};
   W['g19_6_12:c2']=()=>{const k=P([2,3,4,5]),a=k*R(3,12);return q(`1辺が ${a}cmの 正方形の 1/${k}の 縮図では、1辺は なんcmですか。`,a/k,'cm',`${k}分の1の 縮図では、どの 辺も ${k}分の1。${a}÷${k}＝${a/k}。`);};
-  W['g19_6_12:c5']=()=>{const s=P([1000,2000,5000,10000]),c=R(2,9),m=s*c/100;return q(`実際の きょりが ${m}mの 道は、縮尺 1/${s}の 地図では なんcmですか。`,c,'cm',`${m}mは ${m*100}cm。${m*100}÷${s}＝${c}。`);};
+  W['g19_6_12:c5']=()=>{const s=P([1000,2000,5000,10000]),c=R(2,9),m=s*c/100;return Object.assign(q(`実際の きょりが ${m}mの 道は、縮尺 1/${s}の 地図では 何cmですか。`,c,'cm',`${m}mは ${m*100}cm。地図の 長さ＝実際の 長さ÷${s}。${m*100}÷${s}＝${c}。`),{hx:[undefined,'実際の 長さを cmに なおして、縮尺の 分母で わろう。']});   /* 実際→地図の 向きの ヒント（校閲 6年 H2） */};
   W['g19_6_12:c7']=()=>{const s=P([100,200,500,1000]),c=R(2,9),m=s*c/100;return q(`直角三角形ABCの 1/${s}の 縮図で、辺ACの 長さを はかったら ${c}cmでした。辺ACの 実際の 長さは なんmですか。`,m,'m',`実際の 長さは ${c}×${s}＝${c*s}cm。${c*s}cmは ${N(m)}m。`);};
   W['g19_6_13:c4']=()=>{const n=R(5,20),g=R(2,9),m=R(30,200);return q(`紙 ${n}まいの 重さが ${n*g}gです。重さは まい数に 比例します。${m}まいでは なんgですか。`,m*g,'g',`1まいの 重さは ${n*g}÷${n}＝${g}g。${m}まいでは ${g}×${m}＝${m*g}。`);};
-  W['g19_6_13:c6']=()=>{const v=P([3,4,6,9,12]),t=R(2,6),d=v*t;return q(`${d}kmの 道のりを 時速 x kmで 進むと y 時間 かかります。時速 ${v}kmの とき、なん時間 かかりますか。`,t,'時間',`x×y＝${d}（反比例）。y＝${d}÷${v}＝${t}。`);};
+  W['g19_6_13:c6']=()=>{const v=P([3,4,6,9,12]),t=R(2,6),d=v*t;return Object.assign(q(`${d}kmの 道のりを 時速 x kmで 進むと y 時間 かかります。時速 ${v}kmの とき、何時間 かかりますか。`,t,'時間',`時間＝道のり÷時速。${d}÷${v}＝${t}。（x×y＝${d} の 反比例）`),{hx:['時速×時間＝道のり だよ。',null]});   /* 道のり・速さの ヒント（校閲 6年 H2） */};
   return {W,make:k=>{const f=W[k];if(!f)return null;const o=f();o.key=`${k.replace(/^g19_/,'')}.${o.answer}.${((o.kp||o.prompt).match(/[0-9.]+|[一-龥]角/g)||[]).join('_')}`;return o;}};   /* o.kp：文を 直した ひな形は、もとの 文で キーを 作る（キーを かえない。v0.47.1） */
 })();
 /* 文章題・図形の ひな形（2）：図・表・えらぶ 問題も 数を かえて 作る（v0.32.0） */
@@ -6664,13 +6949,13 @@ const WORDQ=(()=>{
   W['g19_6_6:c3']=()=>{const xs=REC(),s=xs.slice().sort((a,b)=>a-b),m=s[(s.length-1)/2];return q(`${xs.length}人の 記録は ${xs.map(x=>x+'m').join('、')}です。中央値は なんmですか。`,m,'m',`小さい じゅんに ならべると ${s.join('、')}。まん中（${(s.length+1)/2}番目）は ${m}。`);};
   W['g19_6_6:c4']=()=>{const v=R(18,30);let xs=[v,v,v];for(let i=0;i<R(5,7);i++){let x;do{x=R(15,35);}while(x===v||xs.filter(y=>y===x).length>=2);xs.push(x);}xs=SH(xs);return q(`記録は ${xs.map(x=>x+'m').join('、')}です。最頻値は なんmですか。`,v,'m',`いちばん 多く 出て くる 値が 最頻値。${v}mが 3回で いちばん 多い。`);};
   W['g19_6_6:c6']=()=>{const cs=[R(1,5),R(2,7),R(3,8),R(1,6),R(0,3)],t=cs.reduce((s,x)=>s+x,0);return q('ソフトボール投げの 記録を 度数分布表に しました。記録を とった 人は ぜんぶで なん人ですか。',t,'人',`それぞれの 階級の 人数を たす。${cs.join('＋')}＝${t}。`,tbl(['階級（m）','人数（人）'],[['15以上〜20未満',cs[0]],['20〜25',cs[1]],['25〜30',cs[2]],['30〜35',cs[3]],['35〜40',cs[4]]]));};
-  W['g19_6_7:c2']=()=>{const n=R(3,5),hasZ=R(0,1),cards=hasZ?[...Array(n).keys()]:[...Array(n).keys()].map(x=>x+1),a=hasZ?(n-1)*(n-1):n*(n-1);return q(`${cards.join('、')}の ${n}まいの カードから 2まいを ならべて 2けたの 整数を つくります。なん通り できますか。`,a,'通り',hasZ?`十の位に 0は おけないので ${n-1}通り。一の位は のこりの ${n-1}通り。${n-1}×${n-1}＝${a}。`:`十の位は ${n}通り、一の位は のこりの ${n-1}通り。${n}×${n-1}＝${a}。`);};
-  W['g19_6_7:c6']=()=>{const a=R(2,4),b=R(2,4),c=R(2,4);return q(`サンドイッチを ${a}しゅるい、のみものを ${b}しゅるい、デザートを ${c}しゅるいの 中から 1つずつ えらびます。組み合わせは なん通りですか。`,a*b*c,'通り',`${a}×${b}×${c}＝${a*b*c}。`);};
+  W['g19_6_7:c2']=()=>{const n=R(3,5),hasZ=R(0,1),cards=hasZ?[...Array(n).keys()]:[...Array(n).keys()].map(x=>x+1),a=hasZ?(n-1)*(n-1):n*(n-1);return Object.assign(q(`${cards.join('、')}の ${n}まいの カードから 2まいを 並べて 2けたの 整数を つくります。何通り できますか。`,a,'通り',hasZ?`十の位に 0は おけないので ${n-1}通り。一の位は のこりの ${n-1}通り。${n-1}×${n-1}＝${a}。`:`十の位は ${n}通り、一の位は のこりの ${n-1}通り。${n}×${n-1}＝${a}。`),{hx:[undefined,hasZ?'0は 十の位に 置けないよ。':'十の位で 使った カードは、一の位には 使えないよ。']});};   /* 0の カードが ある ときだけ「0は 十の位に 置けない」（校閲 6年 H2） */
+  W['g19_6_7:c6']=()=>{const a=R(2,4),b=R(2,4),c=R(2,4);return q(`サンドイッチを ${a}種類、のみものを ${b}種類、デザートを ${c}種類の 中から 1つずつ 選びます。セットは 全部で 何通り できますか。`,a*b*c,'通り',`サンドイッチ ${a}通り それぞれに、のみもの ${b}通り、デザート ${c}通り。${a}×${b}×${c}＝${a*b*c}。`);   /* 手作りの 問題と 同じ 言い方（校閲 6年 Q3） */};
   W['g19_6_倍:c2']=()=>{const a=R(2,9),b=R(2,9);if(a===b||G(a,b)>1)return W['g19_6_倍:c2']();return qf(`赤い リボンは ${a}m、白い リボンは ${b}mです。白い リボンは 赤い リボンの なん倍ですか。（分数で）`,b,a,'倍',`白い リボン÷赤い リボン。${b}÷${a}＝${a}分の${b}。`);};
   W['g19_6_10:c6']=()=>{const a=10*R(10,20),b=10*R(8,a/10-1),h=10*R(10,20);return q(`ある 公園を、上底 ${b}m、下底 ${a}m、高さ ${h}mの 台形と みます。およその 面積は なんm²ですか。`,(a+b)*h/2,'m²',`台形の 面積＝（上底＋下底）×高さ÷2。（${b}＋${a}）×${h}÷2＝${(a+b)*h/2}。`);};
   W['g19_6_12:c4']=()=>{const a=R(2,8),k=R(2,5);return q(`もとの 図の 辺が ${a}cmで、それに 対応する 辺が ${a*k}cmです。なん倍の 拡大図ですか。`,k,'倍',`${a*k}÷${a}＝${k}。`);};
   W['g19_6_12:c6']=()=>{const a=R(2,8),b=R(2,8),k1=R(2,4),k2=R(0,1)?k1:R(2,4);const ans=k1===k2?'いえる':'いえない';return qc(`たて ${a}cm、よこ ${b}cmの 長方形の、たてを ${k1}倍、よこを ${k2}倍に した 長方形は、もとの 長方形の 拡大図と いえますか。`,['いえる','いえない'],ans,k1===k2?`どの 辺も 同じ ${k1}倍なので 拡大図と いえる。`:`たてと よこの 倍が ちがうので、形が かわって しまう。拡大図とは いえない。`);};
-  const HH=[['分速 60mで 歩く ときの、歩く 時間と 進む 道のり','比例'],['面積 24cm²の 長方形の たてと よこ','反比例'],['24kmの 道のりを 進む ときの 速さと かかる 時間','反比例'],['1m 80円の リボンの 長さと 代金','比例'],['年れいと 身長','どちらでもない'],['1日の うち、昼の 長さと 夜の 長さ','どちらでもない']];
+  const HH=[['1本 50円の えんぴつの 本数と 代金','比例'],['面積 24cm²の 長方形の たてと よこ','反比例'],['24kmの 道のりを 進む ときの 速さと かかる 時間','反比例'],['毎分 3Lずつ 水を 入れる ときの 時間と 水の 量','比例'],['年れいと 身長','どちらでもない'],['1日の うち、昼の 長さと 夜の 長さ','どちらでもない']];
   W['g19_6_13:c7']=()=>{const [t,a]=P(HH);return qc(`「${t}」の 関係は どれですか。`,['比例','反比例','どちらでもない'],a,a==='比例'?'一方が 2倍に なると もう一方も 2倍に なる。':a==='反比例'?'一方が 2倍に なると もう一方は 2分の1に なる。':'2倍、3倍の 関係に ならない。');};
 })();
 /* 文章題・図形の ひな形（3）：図・表の コース（v0.32.0） */
@@ -6724,9 +7009,9 @@ const WORDQ=(()=>{
   W['g19_6_10:c4']=()=>{const a=R(2,9),b=R(2,9),c=R(2,9);return q(`ある 建物を 直方体と みて、たて ${a}m、よこ ${b}m、高さ ${c}mと します。およその 体積は なんm³ですか。`,a*b*c,'m³',`${a}×${b}×${c}＝${a*b*c}。`);};
   W['g19_6_12:c3']=()=>{const a=5*R(6,14),b=5*R(4,30-a/5-2),k=R(2,5);return q(`三角形の ${k}倍の 拡大図で、もとの 三角形の 角が ${a}°と ${b}°です。拡大図で、のこりの 角に 対応する 角は 何度ですか。`,180-a-b,'°',`拡大図でも 角の 大きさは かわらない。180－（${a}＋${b}）＝${180-a-b}。`);};
   const xs=[1,2,3,4,5,6];
-  W['g19_6_13:c1']=()=>{const k=P([2,3,4,5,1.5,2.5]),h=R(2,6);return q('y は x に 比例します。表の □に 入る 数は いくつですか。',k*h,'',`比例なので y＝${k}×x。x が ${h}の とき ${k}×${h}＝${N(k*h)}。`,tbl(['x',...xs],[['y',...xs.map(x=>x===h?'□':N(k*x))]]));};
-  W['g19_6_13:c5']=()=>{const c=P([12,24,36,60]),ok=xs.filter(x=>c%x===0&&x>1),h=P(ok);return q('y は x に 反比例します。表の □に 入る 数は いくつですか。',c/h,'',`反比例なので x×y＝${c}（x が 1の とき y は ${c}）。y＝${c}÷${h}＝${c/h}。`,tbl(['x',...xs],[['y',...xs.map(x=>x===h?'□':N(c/x))]]));};
-  W['g19_6_13:c2']=()=>{const t=R(0,1),k=R(2,6),c=k*12;const ans=t?`y＝${k}×x`:`y＝${c}÷x`,o=[`y＝${k}×x`,`y＝${c}÷x`,`y＝x＋${k}`];return qc('x と y の 関係を 式に 表すと どれですか。',o,ans,t?`x が 2倍に なると y も 2倍。y÷x が いつも ${k}なので ${ans}。`:`x×y が いつも ${c}なので ${ans}。`,tbl(['x',1,2,3,4],[['y',...[1,2,3,4].map(x=>N(t?k*x:c/x))]]));};
+  W['g19_6_13:c1']=()=>{const k=P([2,3,4,5,1.5,2.5]),h=R(2,6);return q('y は x に 比例します。表の □に 入る 数は いくつですか。',k*h,'',`比例なので y＝${k}×x。x が ${h}の とき ${k}×${h}＝${N(k*h)}。`,window.__g19r({type:'table',headers:['x',...xs.map(String)],values:[['y',...xs.map(x=>x===h?'□':N(k*x))]]}));};
+  W['g19_6_13:c5']=()=>{const c=P([12,24,36,60]),ok=xs.filter(x=>c%x===0&&x>1),h=P(ok);return q('y は x に 反比例します。表の □に 入る 数は いくつですか。',c/h,'',`反比例なので x×y＝${c}（x が 1の とき y は ${c}）。y＝${c}÷${h}＝${c/h}。`,window.__g19r({type:'table',headers:['x',...xs.map(String)],values:[['y',...xs.map(x=>x===h?'□':N(c/x))]]}));};
+  W['g19_6_13:c2']=()=>{const t=1,k=R(2,6),c=k*12;const ans=t?`y＝${k}×x`:`y＝${c}÷x`,o=[`y＝${k}×x`,`y＝${c}÷x`,`y＝x＋${k}`];return qc('x と y の 関係を 式に 表すと どれですか。',o,ans,t?`x が 2倍に なると y も 2倍。y÷x が いつも ${k}なので ${ans}。`:`x×y が いつも ${c}なので ${ans}。`,window.__g19r({type:'table',headers:['x','1','2','3','4'],values:[['y',...[1,2,3,4].map(x=>N(t?k*x:c/x))]]}));};
   W['g19_6_14:c2']=()=>{const n=R(9,14);let v=[];for(let i=0;i<n;i++)v.push(R(8,30));const th=P([15,20,25]),c=v.filter(x=>x<th).length;return q(`ソフトボール投げの 記録は ${v.map(x=>x+'m').join('、')}です。${th}m未満の 人は なん人ですか。`,c,'人',`${th}m未満は ${th}mより 小さい 記録（${th}mは 入らない）。数えると ${c}人。`);};
 })();
 /* 文章題・図形の ひな形（4）：写真の 道具・立体（v0.33.0） */
@@ -6801,7 +7086,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.47.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.48.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
