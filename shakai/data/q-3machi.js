@@ -4,6 +4,7 @@
 // 評価問題の 文や 図は 使わず、言い方は 自作。「市の 様子」は 市ごとに ちがうので、どの 市にも 通じる ことだけ 問う。
 // 絵カードは 画像依頼セット07 依頼01〜05（assets/card。noka_nae は 実の ない 絵に 描き直した もの）
 import { graphQ } from './shiryo.js';
+import { KIGO_BY } from './kigo.js';
 const pick = (a, rnd) => a[Math.floor(rnd() * a.length)];
 const shuffle = (a, rnd) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CARD_V = '0.7.0';
@@ -22,6 +23,7 @@ export const UNIT_NAMES3 = {
 };
 export const TAGS = {
   'sh.3s.shisetsu': { label: '市の 土地と 公共しせつ', ruby: '{市|し}の {土地|とち}と {公共|こうきょう}しせつ', grade: 3 },
+  'sh.3s.hatena': { label: '🗺️ ハテナ市の 地図を 読もう', ruby: '🗺️ ハテナ{市|し}の {地図|ちず}を {読|よ}もう', grade: 3 },
   'sh.3s.noka': { label: 'ハウスで 育てる くふう', ruby: 'ハウスで {育|そだ}てる くふう', grade: 3 },
   'sh.3s.kojo': { label: '工場の くふう', ruby: '{工場|こうじょう}の くふう', grade: 3 },
   'sh.3s.mise': { label: 'いろいろな 店', ruby: 'いろいろな {店|みせ}', grade: 3 },
@@ -32,7 +34,7 @@ export const TAGS = {
   'sh.3s.utsuri': { label: '市の うつりかわり', ruby: '{市|し}の うつりかわり', grade: 3 },
 };
 export const UNIT_TAGS3 = {
-  2: ['sh.3s.shisetsu'], 3: ['sh.3s.noka'], 4: ['sh.3s.kojo'], 5: ['sh.3s.mise', 'sh.3s.kufu'],
+  2: ['sh.3s.shisetsu', 'sh.3s.hatena'], 3: ['sh.3s.noka'], 4: ['sh.3s.kojo'], 5: ['sh.3s.mise', 'sh.3s.kufu'],
   6: ['sh.3s.kaji'], 7: ['sh.3s.jiko'], 8: ['sh.3s.dogu', 'sh.3s.utsuri'],
 };
 
@@ -134,8 +136,136 @@ const ORDERS = [
   { id: 'sh3s-noka-ichigo', tag: 'sh.3s.noka', prompt: 'ハウスで いちごを つくる {仕事|しごと}を、{順番|じゅんばん}に ならべよう。', items: ['なえを {育|そだ}てる', 'ハウスに なえを {植|う}える', '{花|はな}が さく', '{実|み}を とる'], hint: '{花|はな}が さいた あとに {実|み}が できるよ。', expl: 'なえを {育|そだ}てる（{夏|なつ}）→ハウスに {植|う}える（{秋|あき}）→{花|はな}が さく→{実|み}を とる（{冬|ふゆ}〜{春|はる}）だよ。' },
 ];
 
+// ---------- 🗺️ ハテナ市の 地図を 読もう（かくうの 市。学習指導要領 3年 (1) イ(ア)） ----------
+// 地域の 問題は 各学校で 足すので、ここでは かくうの「ハテナ市」の 土地利用図（自作）で、地形・土地の 使われ方・交通・公共しせつ・古い 建物の 分布を 読む。
+// 4年の ハテナ県の 地図（q-4kurashi.js kenSvg）と 色・線・字・はんれいの 書き方を そろえた。人や 建物の 絵は 描かず、色分けと 地図記号（kigo.js）だけ。
+// 答えは この 地図で 1つに 決まる ように 置いた：森林＝北の 山、田＝北の ハテナ川ぞい、畑＝西の おか、店＝ハテナ駅の まわり、住宅地＝にし駅の まわり、
+// 工場＝南東の 海ぞい（港・インターの そば）、寺・神社＝ハテナ駅の 北だけ、市役所＝ハテナ駅の 南の 大きな 道路ぞい、鉄道＝東西、港＝ハテナ駅の 南東
+const HFONT = "'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Noto Sans JP',sans-serif";
+const HC = { jutaku: '#f7cf9e', mise: '#ee8e86', kojo: '#b7a9e3', ta: '#cfe8a4', hatake: '#e6e07a', shinrin: '#79b85e', umi: '#cfe6f2', kawa: '#3a8fd0', kosoku: '#e8743b', minato: '#b9b4aa' };
+// ルビつきの 字（{漢字|よみ}）を SVG に 書く。字の はばは、かな・漢字＝size、数字・英字＝0.6×size、空白＝0.35×size で 見つもる
+function hRuby(x, y, s, o = {}) {
+  const size = o.size || 13, rs = o.rs || Math.round(size * 0.52 * 10) / 10, fill = o.fill || '#3d3328', anchor = o.anchor || 'start';
+  const segs = []; s.replace(/\{([^|{}]+)\|([^{}]+)\}|([^{]+)/g, (m, b, r, t) => { if (b) segs.push([b, r]); else for (const ch of t) segs.push([ch, '']); return m; });
+  const cw = (ch) => (ch === ' ' ? 0.35 : /[ -~]/.test(ch) ? 0.6 : 1) * size;
+  const W = segs.reduce((a, [b]) => a + [...b].reduce((c, ch) => c + cw(ch), 0), 0);
+  let cx = anchor === 'middle' ? x - W / 2 : anchor === 'end' ? x - W : x;
+  const halo = o.halo ? ` stroke="${o.halo}" stroke-width="${o.hw || 3.5}" stroke-linejoin="round" paint-order="stroke"` : '';
+  let base = '', ruby = '';
+  for (const [b, r] of segs) {
+    const w = [...b].reduce((c, ch) => c + cw(ch), 0);
+    if (b !== ' ') base += `<text x="${(cx + w / 2).toFixed(1)}" y="${y}" text-anchor="middle" textLength="${w.toFixed(1)}" lengthAdjust="spacingAndGlyphs">${b}</text>`;
+    if (r) ruby += `<text x="${(cx + w / 2).toFixed(1)}" y="${(y - size * 0.92).toFixed(1)}" text-anchor="middle" font-size="${rs}"${[...r].length * rs > w + rs * 0.6 ? ` textLength="${(w + rs * 0.6).toFixed(1)}" lengthAdjust="spacingAndGlyphs"` : ''}>${r}</text>`;
+    cx += w;
+  }
+  return `<g font-family="${HFONT}" font-weight="700" font-size="${size}" fill="${fill}"${halo}>${base}${ruby}</g>`;
+}
+// 地図記号（kigo.js の 形を そのまま 白い 四角に のせる）
+function hKigo(id, x, y, s = 19) {
+  const k = KIGO_BY[id], inner = k.svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  return `<g transform="translate(${x - s / 2} ${y - s / 2}) scale(${s / 100})"><rect x="3" y="3" width="94" height="94" rx="14" fill="#fff" stroke="#6b5b45" stroke-width="5"/><g transform="translate(9 9) scale(.82)" fill="none" stroke="#222" stroke-width="7">${inner}</g></g>`;
+}
+const H_RAIL = 'M-10,214 C40,216 70,226 98,228 C140,231 170,244 196,248 C230,252 270,246 310,238 C360,228 400,224 446,222';
+const H_KOSOKU = 'M350,-10 C350,60 352,120 358,180 C362,220 364,245 366,262 C372,280 400,292 446,296';
+const H_ROAD_A = 'M140,-10 C148,60 162,120 174,170 C184,212 192,232 196,248 C199,270 201,290 202,306 C204,322 206,334 208,348';
+const H_ROAD_B = 'M-10,314 C60,306 140,306 202,306 C262,304 320,292 366,262';
+const H_ROAD_C = 'M366,262 C374,284 380,304 382,326';
+const H_KAWA = 'M222,-10 C216,40 196,78 204,116 C212,156 248,178 258,214 C268,250 258,300 264,356';
+const H_COAST = 'M-10,352 C40,344 90,342 140,348 C190,354 230,356 264,354 C300,350 330,338 360,332 C392,326 420,322 446,320';
+function hatenaSvg() {
+  const T = (x, y, s, o = {}) => hRuby(x, y, s, o);
+  const pat = (id, d, sw, c) => `<pattern id="${id}" width="26" height="22" patternUnits="userSpaceOnUse"><g transform="translate(6 4) scale(.14)" fill="none" stroke="${c}" stroke-width="${sw}"><path d="${d}"/></g><g transform="translate(19 15) scale(.14)" fill="none" stroke="${c}" stroke-width="${sw}"><path d="${d}"/></g></pattern>`;
+  let g = `<defs><clipPath id="hcMap"><rect x="0" y="0" width="436" height="400" rx="14"/></clipPath>${pat('hpTa', 'M38 22V78M62 22V78', 10, '#7fa957')}${pat('hpHata', 'M24 30L50 72L76 30', 8, '#9b8f3a')}</defs>`;
+  g += `<rect width="600" height="400" rx="16" fill="#fffdf5"/>`;
+  g += `<g clip-path="url(#hcMap)">`;
+  g += `<rect width="436" height="400" fill="${HC.jutaku}"/>`; // 住宅地（町の 土台）
+  // 田：北の ハテナ川ぞいの 平らな 土地
+  g += `<path d="M112,118 C150,98 196,84 240,88 C290,84 340,74 446,78 L446,168 C400,172 340,176 300,180 C260,186 200,180 150,178 C126,168 112,146 112,118 Z" fill="${HC.ta}"/>`;
+  g += `<path d="M112,118 C150,98 196,84 240,88 C290,84 340,74 446,78 L446,168 C400,172 340,176 300,180 C260,186 200,180 150,178 C126,168 112,146 112,118 Z" fill="url(#hpTa)"/>`;
+  // 畑：西の おか
+  g += `<path d="M-10,96 C30,92 80,98 108,112 C134,128 140,162 128,184 C110,198 60,200 -10,196 Z" fill="${HC.hatake}"/>`;
+  g += `<path d="M-10,96 C30,92 80,98 108,112 C134,128 140,162 128,184 C110,198 60,200 -10,196 Z" fill="url(#hpHata)"/>`;
+  // 店の 多い 所：ハテナ駅の まわり
+  g += `<path d="M150,232 C160,218 232,216 246,230 C256,248 252,274 238,286 C216,294 172,292 156,280 C144,266 143,246 150,232 Z" fill="${HC.mise}"/>`;
+  // 工場の 多い 所：南東の 海ぞい（港と インターの そば）
+  g += `<path d="M282,330 L286,290 C300,266 330,252 380,250 L446,252 L446,330 C400,332 360,338 330,344 C304,348 288,344 282,330 Z" fill="${HC.kojo}"/>`;
+  // 森林：北の 山
+  g += `<path d="M-10,-10 L446,-10 L446,64 C400,74 350,60 300,72 C262,82 232,72 200,86 C160,102 128,96 108,112 C80,98 40,90 -10,96 Z" fill="${HC.shinrin}"/>`;
+  // 海と 港
+  g += `<path d="${H_COAST} L446,410 L-10,410 Z" fill="${HC.umi}"/>`;
+  g += `<path d="${H_COAST}" fill="none" stroke="#7fb3d1" stroke-width="1.5"/>`;
+  g += `<g fill="${HC.minato}" stroke="#7d776c" stroke-width="1.2"><path d="M346,330 L356,329 L357,364 L347,365 Z"/><path d="M372,326 L382,325 L383,360 L373,361 Z"/><path d="M398,323 L408,322 L409,356 L399,357 Z"/><path d="M346,364 L409,356 L409,363 L347,371 Z"/></g>`;
+  // 川
+  g += `<path d="${H_KAWA}" fill="none" stroke="${HC.kawa}" stroke-width="5" stroke-linecap="round"/>`;
+  // 大きな 道路（白い 道に 茶色の ふち）
+  const road = (d) => `<path d="${d}" fill="none" stroke="#8a7356" stroke-width="7.5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>`;
+  g += road(H_ROAD_A) + road(H_ROAD_B) + road(H_ROAD_C);
+  // 高速道路と インター
+  g += `<path d="${H_KOSOKU}" fill="none" stroke="#fff" stroke-width="8"/><path d="${H_KOSOKU}" fill="none" stroke="${HC.kosoku}" stroke-width="5"/>`;
+  g += `<circle cx="366" cy="262" r="7" fill="#fff" stroke="${HC.kosoku}" stroke-width="3.5"/>`;
+  // 鉄道（kigo.js の 鉄道（JR線）と 同じ 白黒の 線）と 駅
+  g += `<path d="${H_RAIL}" fill="none" stroke="#222" stroke-width="5"/><path d="${H_RAIL}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="8 8"/>`;
+  const eki = (x, y, r) => `<rect x="${x - 10}" y="${y - 5}" width="20" height="10" rx="2" fill="#fff" stroke="#222" stroke-width="2.4" transform="rotate(${r} ${x} ${y})"/>`;
+  g += eki(196, 248, 10) + eki(84, 226, 4);
+  // 地図記号：寺・神社は ハテナ駅の 北の 古い 町だけ。市役所は ハテナ駅の 南の 大きな 道路ぞい
+  g += hKigo('tera', 158, 198) + hKigo('jinja', 196, 190) + hKigo('tera', 230, 204) + hKigo('jinja', 172, 220);
+  g += hKigo('shiyakusho', 224, 300, 21) + hKigo('toshokan', 176, 322) + hKigo('byoin', 126, 278) + hKigo('gakko', 60, 258) + hKigo('gakko', 312, 206) + hKigo('gakko', 120, 334);
+  // 地名
+  g += `<path d="M64,40 l9,-15 l9,15 z" fill="#3f6b2c"/>` + T(88, 40, 'ハテナ{山|やま}', { size: 13, fill: '#fff', halo: '#3f6b2c', hw: 3 });
+  g += T(36, 152, 'おか', { size: 13, fill: '#6b4f1d', halo: '#f6ecc4' });
+  g += T(216, 140, 'ハテナ{川|がわ}', { size: 12.5, fill: '#1f6aa5', halo: '#eef7fb' });
+  g += T(170, 268, 'ハテナ{駅|えき}', { size: 12.5, anchor: 'end', halo: '#fff7f0' });
+  g += T(84, 246, 'にし{駅|えき}', { size: 12, anchor: 'middle', halo: '#fff8ea' });
+  g += T(392, 386, '{港|みなと}', { size: 13, fill: '#4c463d', halo: '#eef7fb', anchor: 'middle' });
+  g += T(100, 384, '{海|うみ}', { size: 16, fill: '#2f6fb0' });
+  g += T(12, 392, '（かくうの {市|し}）', { size: 9.5, fill: '#5f7d93' });
+  // 方位記号（4年の 地図と 同じ）
+  g += `<circle cx="412" cy="30" r="20" fill="#fffdf5" opacity=".85"/><g transform="translate(412,28)"><path d="M0,-16 L7,8 L0,3 L-7,8 Z" fill="#c0392b"/>${T(-6, 22, '{北|きた}', { size: 11 })}</g>`;
+  g += `</g><rect x="0" y="0" width="436" height="400" rx="14" fill="none" stroke="#8a7356" stroke-width="1.5"/>`;
+  // はんれい
+  const X = 448, sw = (y, f) => `<rect x="${X + 4}" y="${y - 10}" width="18" height="13" fill="${f}" stroke="#8a7356" stroke-width=".7"/>${f === HC.ta ? `<rect x="${X + 4}" y="${y - 10}" width="18" height="13" fill="url(#hpTa)"/>` : f === HC.hatake ? `<rect x="${X + 4}" y="${y - 10}" width="18" height="13" fill="url(#hpHata)"/>` : ''}`;
+  const head = (y, s) => `<rect x="${X}" y="${y - 12}" width="146" height="16" rx="4" fill="#efe6cf"/>` + T(X + 6, y, s, { size: 10.5, fill: '#6b5b45' });
+  g += `<rect x="${X - 6}" y="4" width="156" height="392" rx="10" fill="#fffdf5" stroke="#d8ccb0"/>`;
+  let y = 26; g += head(y - 4, '{土地|とち}の {使|つか}われ{方|かた}');
+  for (const [f, s] of [[HC.jutaku, '{住宅地|じゅうたくち}'], [HC.mise, '{店|みせ}の {多|おお}い {所|ところ}'], [HC.kojo, '{工場|こうじょう}の {多|おお}い {所|ところ}'], [HC.ta, '{田|た}'], [HC.hatake, '{畑|はたけ}'], [HC.shinrin, '{森林|しんりん}']]) { y += 21.5; g += sw(y, f) + T(X + 28, y + 1, s, { size: 11.5 }); }
+  y += 27; g += head(y - 4, '{交通|こうつう}');
+  y += 21.5; g += `<path d="M${X + 4},${y - 4} H${X + 24}" stroke="#222" stroke-width="5"/><path d="M${X + 4},${y - 4} H${X + 24}" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 5"/>` + T(X + 28, y + 1, '{鉄道|てつどう}', { size: 11.5 });
+  g += `<rect x="${X + 84}" y="${y - 9}" width="16" height="9" rx="2" fill="#fff" stroke="#222" stroke-width="2.2"/>` + T(X + 104, y + 1, '{駅|えき}', { size: 11.5 });
+  y += 21.5; g += `<path d="M${X + 4},${y - 4} H${X + 24}" stroke="#8a7356" stroke-width="7.5"/><path d="M${X + 4},${y - 4} H${X + 24}" stroke="#fff" stroke-width="4.5"/>` + T(X + 28, y + 1, '{大|おお}きな {道路|どうろ}', { size: 11.5 });
+  y += 21.5; g += `<path d="M${X + 4},${y - 4} H${X + 24}" stroke="${HC.kosoku}" stroke-width="5"/>` + T(X + 28, y + 1, '{高速道路|こうそくどうろ}', { size: 11.5 });
+  y += 21.5; g += `<path d="M${X + 4},${y - 4} H${X + 24}" stroke="${HC.kosoku}" stroke-width="5"/><circle cx="${X + 14}" cy="${y - 4}" r="6" fill="#fff" stroke="${HC.kosoku}" stroke-width="3"/>` + T(X + 28, y + 1, 'インター', { size: 11.5 });
+  y += 21.5; g += `<rect x="${X + 4}" y="${y - 10}" width="18" height="13" fill="${HC.umi}" stroke="#8a7356" stroke-width=".7"/><rect x="${X + 10}" y="${y - 10}" width="6" height="11" fill="${HC.minato}" stroke="#7d776c"/>` + T(X + 28, y + 1, '{港|みなと}', { size: 11.5 });
+  y += 27; g += head(y - 4, '{地図記号|ちずきごう}');
+  const KL = [['shiyakusho', '{市役所|しやくしょ}'], ['gakko', '{学校|がっこう}'], ['tera', '{寺|てら}'], ['jinja', '{神社|じんじゃ}'], ['toshokan', '{図書館|としょかん}'], ['byoin', '{病院|びょういん}']];
+  KL.forEach(([id, s], i) => { const cx = X + 13 + (i % 2) * 74, cy = y + 18 + Math.floor(i / 2) * 22.5; g += hKigo(id, cx, cy - 4, 18) + T(cx + 13, cy + 1, s, { size: 11 }); });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="ハテナ市の 地図（かくうの 市）">${g}</svg>`;
+}
+const HATENA = () => ({ html: `<div class="sh-map wide">${hatenaSvg()}</div>` });
+// k：id の 後ろ（sh3-hatenashi-<k>）、kan：観点（chi＝地図を 読む、shi＝わけを 考える）
+const HATENA_Q = [
+  { k: 'eki', kan: 'chi', q: 'ハテナ{駅|えき}の すぐ まわりに {広|ひろ}がって いるのは？', a: '{店|みせ}の {多|おお}い {所|ところ}', w: ['{工場|こうじょう}の {多|おお}い {所|ところ}', '{畑|はたけ}', '{田|た}'], h: 'ハテナ{駅|えき}の まわりの {色|いろ}を、はんれいの {色|いろ}と くらべよう。', e: 'ハテナ{駅|えき}の まわりは {赤|あか}い {色|いろ}で、{店|みせ}の {多|おお}い {所|ところ}だよ。{電車|でんしゃ}を {使|つか}う {人|ひと}が {集|あつ}まるので、お{店|みせ}が {多|おお}く なるよ。' },
+  { k: 'nishieki', kan: 'chi', q: 'にし{駅|えき}の まわりに {多|おお}いのは？', a: '{住宅地|じゅうたくち}', w: ['{店|みせ}の {多|おお}い {所|ところ}', '{畑|はたけ}', '{工場|こうじょう}の {多|おお}い {所|ところ}'], h: 'にし{駅|えき}の まわりの {色|いろ}を、はんれいの {色|いろ}と くらべよう。', e: 'にし{駅|えき}の まわりは うすい だいだい{色|いろ}で、{家|いえ}が {多|おお}い {住宅地|じゅうたくち}だよ。ハテナ{駅|えき}の まわりとは {様子|ようす}が ちがうね。' },
+  { k: 'yama', kan: 'chi', q: 'ハテナ{山|やま}の ある {市|し}の {北|きた}の はしに {広|ひろ}がって いるのは？', a: '{森林|しんりん}', w: ['{田|た}', '{畑|はたけ}', '{住宅地|じゅうたくち}'], h: '{地図|ちず}の いちばん {上|うえ}の {色|いろ}を {見|み}よう。', e: '{北|きた}の {山|やま}は こい {緑|みどり}で、{森林|しんりん}が {広|ひろ}がって いるよ。{山|やま}には {家|いえ}や {店|みせ}が ほとんど ないね。' },
+  { k: 'ta', kan: 'chi', q: '{山|やま}の {下|した}の、ハテナ{川|がわ}ぞいの {平|たい}らな {土地|とち}に {広|ひろ}がって いるのは？', a: '{田|た}', w: ['{畑|はたけ}', '{森林|しんりん}', '{住宅地|じゅうたくち}'], h: 'ハテナ{川|がわ}を {北|きた}の ほうへ たどって みよう。', e: '{山|やま}と {町|まち}の あいだの {川|かわ}ぞいは うすい {緑|みどり}で、{田|た}が {広|ひろ}がって いるよ。' },
+  { k: 'ta-wake', kan: 'shi', q: '{田|た}が ハテナ{川|がわ}ぞいの {平|たい}らな {土地|とち}に {多|おお}いのは なぜ？', a: '{水|みず}を {川|かわ}から {引|ひ}きやすいから', w: ['{川|かわ}ぞいは {家|いえ}を {建|た}てられないから', '{駅|えき}に {近|ちか}くて {運|はこ}びやすいから', '{川|かわ}の {近|ちか}くは {雨|あめ}が {多|おお}いから'], h: '{田|た}で {米|こめ}を つくるには、{何|なに}が たくさん いるかな。', e: '{田|た}には {水|みず}を はるので、{川|かわ}の {水|みず}を {引|ひ}きやすい {平|たい}らな {土地|とち}に {多|おお}いよ。' },
+  { k: 'oka', kan: 'chi', q: '{市|し}の {西|にし}の「おか」に {多|おお}いのは？', a: '{畑|はたけ}', w: ['{田|た}', '{森林|しんりん}', '{店|みせ}の {多|おお}い {所|ところ}'], h: '「おか」と {書|か}いて ある ところの {色|いろ}を {見|み}よう。', e: 'おかは {黄色|きいろ}で、{畑|はたけ}が {多|おお}いよ。{田|た}は {水|みず}を {引|ひ}きやすい {川|かわ}ぞいに あったね。' },
+  { k: 'kojo', kan: 'chi', q: '{工場|こうじょう}の {多|おお}い {所|ところ}は、どこに ある？', a: '{南東|なんとう}の {海|うみ}ぞいの、{港|みなと}の そば', w: ['{北|きた}の、ハテナ{川|がわ}ぞいの {田|た}の そば', '{西|にし}の、おかの {上|うえ}の {畑|はたけ}の そば', 'ハテナ{駅|えき}の すぐ まわり'], h: 'はんれいで {工場|こうじょう}の {多|おお}い {所|ところ}の {色|いろ}を たしかめよう。', e: 'むらさき{色|いろ}の {工場|こうじょう}の {多|おお}い {所|ところ}は、{南東|なんとう}の {海|うみ}ぞい。{港|みなと}や {高速道路|こうそくどうろ}の インターの そばだよ。' },
+  { k: 'kojo-wake', kan: 'shi', q: '{工場|こうじょう}が {港|みなと}や {高速道路|こうそくどうろ}の インターの {近|ちか}くに {多|おお}いのは なぜ？', a: '{船|ふね}や トラックで {運|はこ}びやすいから', w: ['はたらく {人|ひと}の {家|いえ}が {近|ちか}いから', '{海|うみ}の {水|みず}で {機械|きかい}を {動|うご}かすから', '{港|みなと}の まわりは {静|しず}かだから'], h: '{港|みなと}や インターは {何|なに}を する ところかな。', e: '{港|みなと}からは {船|ふね}で、インターからは {高速道路|こうそくどうろ}を {通|とお}って トラックで、{原料|げんりょう}や {製品|せいひん}を {遠|とお}くまで {運|はこ}べるよ。' },
+  { k: 'minato', kan: 'chi', q: '{港|みなと}は、ハテナ{駅|えき}から {見|み}て どの {方位|ほうい}に ある？', a: '{南東|なんとう}', w: ['{南西|なんせい}', '{北東|ほくとう}', '{北西|ほくせい}'], h: '{方位|ほうい}{記号|きごう}で {北|きた}を たしかめよう。', e: '{港|みなと}は ハテナ{駅|えき}の {右下|みぎした}。{地図|ちず}は {上|うえ}が {北|きた}なので、{右下|みぎした}は {南東|なんとう}だよ。' },
+  { k: 'tera', kan: 'chi', q: '{寺|てら}や {神社|じんじゃ}が {集|あつ}まって いるのは、ハテナ{駅|えき}から {見|み}て どちらがわ？', a: '{北|きた}がわ', w: ['{南|みなみ}がわ', '{東|ひがし}がわ', '{西|にし}がわ'], h: 'はんれいで {寺|てら}と {神社|じんじゃ}の {記号|きごう}を たしかめてから さがそう。', e: '{寺|てら}（まんじ）と {神社|じんじゃ}（とりい）の {記号|きごう}は、ハテナ{駅|えき}の {北|きた}がわに {集|あつ}まって いるよ。' },
+  { k: 'tera-furui', kan: 'shi', q: '{寺|てら}や {神社|じんじゃ}が {集|あつ}まる ハテナ{駅|えき}の {北|きた}がわの {町|まち}は、どんな {町|まち}だと {考|かんが}えられる？', a: '{古|ふる}くから {人|ひと}が {住|す}んで いた {町|まち}', w: ['さいきん {新|あたら}しく できた {町|まち}', '{工場|こうじょう}の ために できた {町|まち}', '{海|うみ}を うめ{立|た}てて つくった {町|まち}'], h: '{寺|てら}や {神社|じんじゃ}には、{長|なが}い あいだ {大切|たいせつ}に されて きた ものが {多|おお}いね。', e: '{寺|てら}や {神社|じんじゃ}は {古|ふる}くから ある {建物|たてもの}が {多|おお}いので、その まわりは {昔|むかし}から {人|ひと}が {住|す}んで いた {町|まち}だと {考|かんが}えられるよ。' },
+  { k: 'shiyakusho', kan: 'chi', q: '{市役所|しやくしょ}は、どんな {所|ところ}に ある？', a: 'ハテナ{駅|えき}の {近|ちか}くの {道路|どうろ}ぞい', w: ['{港|みなと}の {近|ちか}くの {工場|こうじょう}の {中|なか}', 'にし{駅|えき}の {近|ちか}くの {住宅地|じゅうたくち}', 'ハテナ{川|がわ}ぞいの {田|た}の {中|なか}'], h: 'はんれいで {市役所|しやくしょ}の {記号|きごう}を たしかめよう。', e: '{市役所|しやくしょ}（{二重丸|にじゅうまる}）は ハテナ{駅|えき}の {南|みなみ}、{大|おお}きな {道路|どうろ}ぞいに あるよ。{電車|でんしゃ}でも {車|くるま}でも {行|い}きやすい {所|ところ}だね。' },
+  { k: 'tetsudo', kan: 'chi', q: 'ハテナ{駅|えき}を {通|とお}る {鉄道|てつどう}は、{市|し}の どちらへ のびて いる？', a: '{東|ひがし}と {西|にし}', w: ['{北|きた}と {南|みなみ}', '{北|きた}と {西|にし}', '{東|ひがし}と {南|みなみ}'], h: '{白|しろ}と {黒|くろ}の {線|せん}を、ハテナ{駅|えき}から {両|りょう}がわへ たどろう。', e: '{鉄道|てつどう}は ハテナ{駅|えき}から {東|ひがし}と {西|にし}へ のびて いるよ。{北|きた}と {南|みなみ}へは {大|おお}きな {道路|どうろ}が のびて いるね。' },
+  { k: 'matome', kan: 'chi', q: 'ハテナ{駅|えき}の まわりと {港|みなと}の まわりの {土地|とち}の {使|つか}われ{方|かた}で、{正|ただ}しい {組|く}み{合|あ}わせは？', a: '{駅|えき}の まわりは {店|みせ}、{港|みなと}は {工場|こうじょう}', w: ['{駅|えき}の まわりは {工場|こうじょう}、{港|みなと}は {店|みせ}', '{駅|えき}の まわりは {店|みせ}、{港|みなと}は {田|た}', '{駅|えき}の まわりは {田|た}、{港|みなと}は {工場|こうじょう}'], h: '{駅|えき}の まわりと {港|みなと}の まわりを、1つずつ {地図|ちず}で たしかめよう。', e: 'ハテナ{駅|えき}の まわりは {店|みせ}の {多|おお}い {所|ところ}、{港|みなと}の まわりは {工場|こうじょう}の {多|おお}い {所|ところ}。{場所|ばしょ}に よって {土地|とち}の {使|つか}われ{方|かた}が ちがうね。' },
+];
+
 export function makeQuestion(tag, o) {
   const { rnd } = o;
+  if (tag === 'sh.3s.hatena') { // ハテナ市の 地図（かくう）を 読む
+    const av = HATENA_Q.filter((x) => !o.avoid?.has('sh3-hatenashi-' + x.k)); const it = pick(av.length ? av : HATENA_Q, rnd); o.avoid?.add('sh3-hatenashi-' + it.k);
+    const opts = shuffle([it.a, ...it.w], rnd);
+    return { tag, id: 'sh3-hatenashi-' + it.k, kind: 'choice', retry: true, kan: it.kan, prompt: it.q, media: HATENA(), options: opts, answer: opts.indexOf(it.a), hints: it.h ? [it.h] : [], expl: it.e };
+  }
   if (tag === 'sh.3s.utsuri' && rnd() < 0.3) return graphQ(tag, 'jinko', 'sh3s-jinko-graph', o); // グラフを 読む（かくうの ハテナ市）
   const ords = ORDERS.filter((x) => x.tag === tag && !o.avoid?.has(x.id));
   if (ords.length && rnd() < (tag === 'sh.3s.dogu' ? 0.5 : 0.3)) {
