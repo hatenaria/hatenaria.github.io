@@ -213,7 +213,7 @@ const B = {
     { k: 'jrei', m: [['運輸', 'バスの 今の 位置を スマートフォンで 知らせる'], ['観光', 'どこに 人が 多いかを 調べて、案内を 工夫する'], ['医療', 'ほかの 病院と しんりょうの 記録を 共有する'], ['販売', 'POSシステムで、売れた 商品を すぐに 記録する']], p: '情報を 生かす 産業と、その 例を むすぼう。', h: 'それぞれの 産業の 仕事を 思い出そう。', e: 'いろいろな 産業が、集めた 情報を 生かして、サービスを よく したり むだを へらしたり して いるよ。' },
   ],
   'sh.kt.g5.u18': [
-    { k: 'tsukiai', g: { gs: ['よい 使い方', '気を つけたい 使い方'], it: [['のせる 前に、うつった 人に きく', 0], ['ニュースを ほかの 資料で たしかめる', 0], ['友だちの 写真を だまって のせる', 1], ['知らない 人に 住所を 教える', 1]] }, p: '情報との つきあい方を、2つに 分けよう。', h: '自分や まわりの 人が こまらないかを 考えよう。', e: '情報を 発信する ときも 受け取る ときも、まわりの 人の 気持ちや 安全を 考える ことが 大切だよ。' },
+    { k: 'tsukiai', g: { gs: ['よい 使い方', '気を つけたい 使い方'], it: [['のせる 前に、うつった 人に きく', 0, 'joho_kiku'], ['ニュースを ほかの 資料で たしかめる', 0, 'joho_tashikameru'], ['友だちの 写真を だまって のせる', 1, 'joho_damatte'], ['知らない 人に 住所を 教える', 1, 'joho_jusho']] }, p: '情報との つきあい方を、2つに 分けよう。', h: '自分や まわりの 人が こまらないかを 考えよう。', e: '情報を 発信する ときも 受け取る ときも、まわりの 人の 気持ちや 安全を 考える ことが 大切だよ。' },
     { k: 'kenri', m: [['著作権', '作品を つくった 人の 権利'], ['肖像権', '顔や すがたを かってに 使われない 権利'], ['個人情報', '名前や 住所など、その 人が わかる 情報']], p: 'ことばと、その いみを むすぼう。', h: '作品か、すがたか、その 人が だれかか。何を 守るのかを 考えよう。', e: '情報を 発信する ときは、ほかの 人の 権利を 守ろう。' },
     { k: 'kojin', x: { ok: ['名前', '住所', '電話番号', '顔写真'], ng: ['天気予報', '県の 人口'] }, p: '個人情報に あたる ものを ぜんぶ えらぼう。', h: 'その 人が だれかが わかって しまう 情報だよ。', e: '名前・住所・電話番号・顔写真は 個人情報なので、インターネットに 出さないように しよう。' },
   ],
@@ -300,7 +300,7 @@ function build(tag, it, rnd) {
   // it.id：ほかの コースから うつした 問題の もとの ID（番号・記録を ずらさない）
   const base = { tag, id: `kt-${it.id || tag.replace('sh.kt.', '') + '-' + it.k}`, retry: true, prompt: rb(it.p), hints: it.h ? [rb(it.h)] : [], expl: rb(it.e), ...(it.md ? { media: MEDIA[it.md]() } : {}) };
   if (it.m) return { ...base, kind: 'match', pairs: it.m.map(([a, b]) => [typeof a === 'object' ? a : rb(a), typeof b === 'object' ? b : rb(b)]) };
-  if (it.g) return { ...base, kind: 'group', groups: it.g.gs.map(rb), items: shuffle(it.g.it, rnd).map(([l, g]) => ({ label: rb(l), group: g })) };
+  if (it.g) return { ...base, kind: 'group', groups: it.g.gs.map(rb), items: shuffle(it.g.it, rnd).map(([l, g, im]) => ({ label: rb(l), group: g, ...(im ? { img: `assets/card/${im}.webp`, alt: '' } : {}) })) };
   if (it.x) {
     const all = shuffle([...it.x.ok.map((s) => [s, 1]), ...it.x.ng.map((s) => [s, 0])], rnd);
     return { ...base, kind: 'multi', options: all.map(([s]) => rb(s)), answer: all.map(([, v], i) => (v ? i : -1)).filter((i) => i >= 0), showCount: true };

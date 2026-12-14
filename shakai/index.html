@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.38.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.39.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -401,6 +401,12 @@ ruby{white-space:nowrap}
 #lesson .qk:not(.two) .qk-opts.qk-ch:not(.qk-long):not(.qk-short):has(>.qk-b:nth-child(5)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,820px);margin-left:auto;margin-right:auto}
 #lesson .qk:not(.two) .qk-opts.qk-ch:not(.qk-long):not(.qk-short):has(>.qk-b:nth-child(5))>.qk-b{max-width:none}
 #lesson .qk.nen-done .qk-row,#lesson .qk.nen-done .qk-opts,#lesson .qk.nen-done .qk-note{display:none}
+
+/* なかま分けの 絵カード（し5-485 など、2026-12-14）：絵を 小さく して 画面に おさめる */
+#lesson .qk:has(.qk-groups) .qk-opts.pic .qk-b img,#lesson .qk:has(.qk-groups) .qk-b img{width:auto;max-width:none;height:min(12vh,80px);aspect-ratio:1}
+#lesson .qk-group .qk-b:has(img){flex:0 1 46%;font-size:16px}
+#lesson .qk-group:has(.qk-b img){flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start}
+#lesson .qk-group:has(.qk-b img)>.qk-gname{flex:1 1 100%}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -421,7 +427,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.38.0</div>
+  <div id="ver">しゃかいの しま v0.39.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -613,7 +619,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.38.0',APP_ID='shakai-island';
+const APP_VERSION='0.39.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
