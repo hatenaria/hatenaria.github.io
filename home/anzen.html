@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- セキュリティ F4（ホーム 0.74.1）：保護者・学校むけの 安全の 説明。CSP は sensei.html と 同じ（このページは スクリプトなし） -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>ハテナリアの安全について（保護者・学校のみなさまへ）</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png">
+<style>
+  :root{--ink:#3a3226;--paper:#fffaf0;--gold:#ffd66b;--gold-d:#d9a93a;--sky:#bfe6ff;--sky-d:#7fb6d9;--line:#eadfca}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#eef6f8;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:var(--ink);line-height:1.85;font-size:17px}
+  header{position:sticky;top:0;z-index:5;background:rgba(255,250,240,.97);box-shadow:0 2px 0 rgba(0,0,0,.07);padding:10px 16px}
+  .top{display:flex;align-items:center;gap:12px;max-width:1020px;margin:0 auto;flex-wrap:wrap}
+  .top h1{font-size:21px;margin:0;flex:1;min-width:16em}
+  .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:none;border-radius:14px;background:var(--gold);color:var(--ink);font:inherit;font-size:16px;font-weight:bold;box-shadow:0 4px 0 var(--gold-d);text-decoration:none}
+  .btn.sky{background:var(--sky);box-shadow:0 4px 0 var(--sky-d)}
+  nav{display:flex;gap:6px;overflow-x:auto;max-width:1020px;margin:8px auto 0;padding-bottom:6px}
+  nav a{flex:none;background:#fff;border-radius:12px;padding:4px 12px;font-size:14px;font-weight:bold;color:var(--ink);text-decoration:none;box-shadow:0 2px 0 #e2d6bf}
+  main{max-width:1020px;margin:0 auto;padding:14px 14px 60px}
+  section{background:var(--paper);border-radius:20px;padding:18px 24px;margin:16px 0;box-shadow:0 4px 0 rgba(0,0,0,.07);scroll-margin-top:120px}
+  h2{font-size:22px;margin:0 0 8px;border-bottom:3px solid var(--gold);display:inline-block;padding-bottom:2px}
+  p{margin:6px 0}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15.5px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#fbf1da}
+  ol.promise{padding-left:1.4em}
+  ol.promise li{margin:6px 0}
+  .note{background:#fff3d1;border-radius:12px;padding:8px 14px;margin:10px 0}
+  .ok{background:#e9f7ef;border-radius:12px;padding:8px 14px;margin:10px 0}
+  small.when{color:#7a6c55}
+  @media (max-width:700px){body{font-size:16px}section{padding:14px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>🔒 ハテナリアの安全について（保護者・学校のみなさまへ）</h1>
+    <a class="btn sky" href="sensei.html">📖 先生用ガイド</a>
+    <a class="btn" href="../index.html">🏝 ハテナリアへ</a>
+  </div>
+  <nav>
+    <a href="#about">ハテナリアとは</a>
+    <a href="#purpose">何のために</a>
+    <a href="#promise">3つの約束</a>
+    <a href="#data">情報と置き場所</a>
+    <a href="#outside">外から読みこむもの</a>
+    <a href="#time">使いすぎ</a>
+    <a href="#trouble">もしものとき</a>
+    <a href="#delete">消す・持つ期間</a>
+    <a href="#home">ご家庭へ</a>
+    <a href="#check">点検と参考資料</a>
+  </nav>
+</header>
+<main>
+  <p><small class="when">2026年12月（ハテナリア ホーム 0.74.1・先生用 2.44.1 の時点）</small></p>
+
+  <section id="about">
+    <h2>ハテナリアとは</h2>
+    <p>小学生が算数・国語・社会・理科・英語を、自分のペースで学ぶための学習アプリです。担任の教員が、学級の学習に合わせて使います。</p>
+    <p>広告はなく、お金をはらう場面もありません。アプリの中の「コイン」は学習のごほうびで、本当のお金とは関係ありません。</p>
+  </section>
+
+  <section id="purpose">
+    <h2>何のために使うか（利用目的）</h2>
+    <ul>
+      <li><b>子どもが</b>：問題を解いて学習内容を身につけ、苦手なところをくりかえし練習するため。</li>
+      <li><b>担任の教員が</b>：一人一人の学習のようす（どの単元をどれだけ学んだか、どこでつまずいたか）を知り、声かけや指導、宿題の出し方に生かすため。</li>
+    </ul>
+    <p>ハテナリアは、宿題や自主学習で使う、<b>授業をおぎなう練習・補充の教材</b>です。<b>成績（通知表の評価）には使いません。</b></p>
+    <p>集めた記録は、この目的のほかには使いません。ほかの人や会社に渡すこともありません。</p>
+  </section>
+
+  <section id="promise">
+    <h2>3つの約束</h2>
+    <ol class="promise">
+      <li><b>本名を使いません。</b>子どもは出席番号とハンドルネーム（自分で決める呼び名）で参加します。</li>
+      <li><b>学習の記録は、担任の教員だけが見られる場所に送ります。</b>会社や第三者が集めるしくみはありません。広告や利用の分析のための道具（アクセス解析など）も入れていません。</li>
+      <li><b>子どもどうしを速さや点数でくらべません。</b>ランキングはありません。</li>
+    </ol>
+  </section>
+
+  <section id="data">
+    <h2>どんな情報を、どこに、だれが持つか</h2>
+    <table>
+      <tr><th>情報</th><th>置き場所</th><th>見られる人</th></tr>
+      <tr><td>ハンドルネーム・アバター・コイン・集めたもの・島やへやのようす・学習のくわしい記録</td><td><b>子どもの端末の中</b>（ブラウザの保存場所）</td><td>その端末を使う人</td></tr>
+      <tr><td>学級への参加（出席番号・ハンドルネーム・あいことば）</td><td>担任の教員の、学校の Google アカウントのスプレッドシート</td><td>担任の教員</td></tr>
+      <tr><td>学習の記録（日・単元・学習した時間・正解の数・ヒントを使った数）、宿題のようす、まとめテスト・漢字テストの結果、くりかえし練習の結果、つまずいた問題の種類</td><td>同じスプレッドシート</td><td>担任の教員（成績の画面は、さらにパスコードで守ります）</td></tr>
+      <tr><td>学級の活動で子どもが送るもの：教室のはりがみ（絵・PDF）、ありがとうカードのことば、多数決の投票、思い出、係の名前、「なおしてほしい」の報告</td><td>同じスプレッドシート</td><td>担任の教員。はりがみは<b>教員が承認したものだけ</b>学級の画面に出ます</td></tr>
+      <tr><td>「ともだちの島」を使うときの、島・へや・集めたもののようす（ペットの名前は決まった中から選ぶ形で、自由に書いた文字は出ません）</td><td>同じスプレッドシート</td><td>担任の教員と、同じ学級の子ども（<b>担任が「使う」にしたときだけ</b>。見るだけで、チャットはありません）</td></tr>
+      <tr><td>英語の音読の録音</td><td><b>子どもの端末の中だけ</b>（外に送りません。発音の判定も端末の中で行います）</td><td>その端末を使う人</td></tr>
+    </table>
+    <ul>
+      <li>出席番号とハンドルネームには本名をふくみませんが、担任の教員は名簿と照らして本人が分かります。そのため、スプレッドシートの記録は<b>個人情報として扱い</b>、守ります。</li>
+      <li>スプレッドシートは、<b>担任の教員だけが使い、ほかの人とは共有しません</b>。学校の Google アカウントの中にあるため、学校の決まりにしたがって管理されます。担任が交代するときなどの引き継ぎも、学校の決まりにしたがいます。</li>
+      <li>Google と GitHub（ページを配るしくみ）は、どちらもアメリカの会社のサービスです。スプレッドシートの保管のされ方は、学校の Google アカウントの設定と契約によります。</li>
+      <li>端末の中の記録を別の端末にうつすときは「ひっこしコード」を使います。コードを知っている人だけがうつせます。</li>
+    </ul>
+  </section>
+
+  <section id="outside">
+    <h2>外から読みこむもの</h2>
+    <p>ハテナリアのページは GitHub Pages から配っています。そのほかに読みこむものは、次のものだけです。</p>
+    <table>
+      <tr><th>読みこむもの</th><th>どこから</th><th>何のため</th><th>相手に渡るもの</th></tr>
+      <tr><td>字の形（フォント）</td><td>Google Fonts</td><td>読みやすい字を出す</td><td>端末のインターネット上の住所（IP アドレス）など、ふつうの通信の情報</td></tr>
+      <tr><td>学級の記録のやりとり</td><td>Google Apps Script（担任の教員のスプレッドシート）</td><td>上の表の記録</td><td>上の表の情報</td></tr>
+      <tr><td>英語の音読の判定のしくみ（初めて使うときに約40MB）</td><td>jsDelivr・Hugging Face</td><td>発音を端末の中で判定する</td><td>ふつうの通信の情報（録音は送りません）</td></tr>
+    </table>
+    <ul>
+      <li>読みこめる先は、ページの設定（CSP）で<b>上の先だけにしぼって</b>います。ほかのサイトのプログラムは動きません。</li>
+      <li>ページを書きかえられるのは管理者 1人だけで、2段階認証で守っています。</li>
+    </ul>
+  </section>
+
+  <section id="time">
+    <h2>使いすぎをふせぐしくみ</h2>
+    <ul>
+      <li>担任の教員が、学級ごとに「1日に使える時間」を決められます。家で使う時間だけを数え、時間になるとその日はおしまいになります（端末ごと）。</li>
+      <li>学校の時間は、学習のほかのあそびを止める設定があります。</li>
+      <li>ペットなどの島の楽しみは、世話をしなくても何もへりません。毎日開かないと損をするしくみは作っていません。</li>
+    </ul>
+  </section>
+
+  <section id="trouble">
+    <h2>もしものとき</h2>
+    <table>
+      <tr><th>こんなとき</th><th>こうします</th></tr>
+      <tr><td>ページの書きかえや乗っ取りがうたがわれる</td><td>管理者が GitHub Pages を止めます（すべての端末でページが開かなくなります）。原因を調べて直してから再開します</td></tr>
+      <tr><td>学級への参加用リンクやあいことばが外に広まった</td><td>担任の教員がクラスコードを作り直します（前のリンクでは参加できなくなります）</td></tr>
+      <tr><td>学級の記録の受けつけを止めたい</td><td>担任の教員が Google Apps Script の受け口を止めます</td></tr>
+      <tr><td>記録が見られた・送られたおそれがある</td><td>担任の教員が、学校（教育委員会）の個人情報の決まりにしたがって管理職に報告し、保護者のみなさまにお知らせします</td></tr>
+      <tr><td>GitHub や Google が止まっている</td><td>ハテナリアはインターネットにつながっているときに使うしくみです。止まっている間は使えません（記録は端末とスプレッドシートに残っています）</td></tr>
+    </table>
+  </section>
+
+  <section id="delete">
+    <h2>記録を消す・持つ期間</h2>
+    <ul>
+      <li><b>端末の中の記録</b>：ハテナリアのはじめの画面（冒険の書の一覧）で「けす」を押し、たしかめの画面でもう一度「けす」を押すと、その冒険の書と学習の記録が消えます。ブラウザのサイトデータを消しても消えます。</li>
+      <li><b>スプレッドシートの記録</b>：<b>年度末に担任の教員が消します。</b></li>
+      <li>記録を消してほしいとき・質問があるときは、<b>担任の教員にメールで</b>ご連絡ください。</li>
+    </ul>
+  </section>
+
+  <section id="home">
+    <h2>保護者のみなさまへのお願い</h2>
+    <ul>
+      <li>ハンドルネームや、はりがみ・カードに、本名・住所・顔のわかる写真を書かない・のせないよう、ご家庭でも声をかけてください。</li>
+      <li>家庭の端末で使うときは、時間を決めて使うよう声をかけてください。</li>
+    </ul>
+  </section>
+
+  <section id="check">
+    <h2>点検と参考にした資料</h2>
+    <p>学期に 1回、点検表で見直しています。次の文部科学省の資料のポイントに照らして、このページを作りました。</p>
+    <table>
+      <tr><th>資料のポイント</th><th>ハテナリアでは</th></tr>
+      <tr><td>利用目的を具体的に決め、子どもと保護者に示す</td><td>「何のために使うか」に書きました</td></tr>
+      <tr><td>集める情報は必要最小限に</td><td>本名・住所・写真は集めません。出席番号・ハンドルネームと学習の記録だけです</td></tr>
+      <tr><td>保存期間を決め、過ぎたら消す</td><td>スプレッドシートは年度末に消します</td></tr>
+      <tr><td>目的外の利用・第三者への提供をしない</td><td>しません。成績にも使いません。業者への委託もありません（担任の Google アカウントの中だけ）</td></tr>
+      <tr><td>海外で扱われる情報があるときは示す</td><td>Google・GitHub（アメリカの会社）のサービスを使うことを書きました</td></tr>
+      <tr><td>アクセスできる人を限る・本人を確かめる</td><td>先生用ページは担任の Google ログインだけ。成績はパスコード。子どもはクラスコード・出席番号・あいことば（5回まちがえると 10分止まる）</td></tr>
+      <tr><td>漏えいなどのときの対応を決めておく</td><td>「もしものとき」に書きました</td></tr>
+      <tr><td>想定されるリスクを伝える</td><td>共用の端末ではほかの子の冒険の書が開けること、端末の記録はブラウザのデータを消すと消えることを、先生用ガイドに書いています</td></tr>
+    </table>
+    <ul>
+      <li>文部科学省「教育情報セキュリティポリシーに関するガイドライン」（令和7年3月）</li>
+      <li>文部科学省「教育データの利活用に係る留意事項」（第4版 令和8年4月）とパンフレット</li>
+    </ul>
+    <p class="note">学校としての導入の判断や手続きは、学校（教育委員会）の決まりにしたがってください。</p>
+  </section>
+  <p style="text-align:center;margin-top:24px"><a class="btn sky" href="sensei.html">📖 先生用ガイド</a> <a class="btn" href="../index.html">🏝 ハテナリアへ</a></p>
+</main>
+</body>
+</html>
