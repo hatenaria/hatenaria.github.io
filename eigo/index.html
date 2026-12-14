@@ -1280,7 +1280,7 @@ function cardEl(c){
   if(c.kind==='num'){const n=W[c.w].num;const d=h('div',{class:'card'},h('div',{class:'dg en'},n));if(n<=10&&c.dots!==false)d.append(h('div',{class:'dots'},range(1,n).map(()=>h('i'))));return d;}
   if(c.kind==='letter')return h('div',{class:'card letter'+(c.lower?' lower':'')},h('div',{class:'dg en'},c.t));
   if(c.kind==='numobj')return h('div',{class:'card obj'},h('img',{src:W[c.w].img,alt:''}),h('div',{class:'x en'},'× '+c.n));
-  if(c.kind==='yn')return h('div',{class:'card yn'},W[c.w].img?h('img',{src:W[c.w].img,alt:'',style:'width:52%;aspect-ratio:1'}):h('div',{class:'dg en'},wLab(W[c.w])),h('div',{class:'ic'},c.yes?'⭕':'❌'),h('div',{class:'t'},c.ja||(c.yes?'すき':'すきじゃない')));
+  if(c.kind==='yn')return h('div',{class:'card yn'},W[c.w].img?h('img',{src:W[c.w].img,alt:'',style:'width:52%;aspect-ratio:1'}):h('div',{class:'dg en'},wLab(W[c.w])),h('div',{class:'ic'},c.yes?'⭕':'❌'),h('div',{class:'t'},c.ja||(c.yes?'すき':'すきではない')));
   return h('div',{class:'card'},'?');}
 /* ---------- こたえる 部品：共通の quiz-kit（14章）の choice を つかう。よめない ときは おなじ 形の 小さな 部品で ---------- */
 const SPK='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h7l10-8v28l-10-8H8z" fill="currentColor"/><path class="w" d="M31 17c2.5 2 4 4.5 4 7s-1.5 5-4 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path class="w" d="M36 11c4.5 3.6 7 8 7 13s-2.5 9.4-7 13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" style="animation-delay:.15s"/></svg>';
@@ -1292,7 +1292,7 @@ function optOf(c){
   if(c.kind==='num')return {label:String(W[c.w].num)};
   if(c.kind==='letter')return {label:c.t};
   if(c.kind==='numobj')return {img:W[c.w].img,alt:'',label:'× '+c.n};
-  if(c.kind==='yn'){const w=W[c.w],lab=(c.yes?'⭕ ':'❌ ')+(c.ja||(c.yes?'すき':'すきじゃない'));return w.img?{img:w.img,alt:'',label:lab}:{label:wLab(w)+'　'+lab};}
+  if(c.kind==='yn'){const w=W[c.w],lab=(c.yes?'⭕ ':'❌ ')+(c.ja||(c.yes?'すき':'すきではない'));return w.img?{img:w.img,alt:'',label:lab}:{label:wLab(w)+'　'+lab};}
   return {label:'?'};}
 /** もんだい（島の 形）→ quiz-kit の question（kind:'choice'） */
 /* 問題番号（共通仕様 14-11）：え＋学年＋通し番号。一覧は qno.json（番号・内部の キー・ワールド）。一度 つけた 番号は 変えない */
@@ -1325,7 +1325,7 @@ const reportFn=()=>(Island.features&&Island.features.report&&Island.askReport)?(
 function mountChoice(root,q,opts){opts={theme:'island',showHint:false,report:reportFn(),...opts};if(KIT&&KIT.mountQuestion){try{return KIT.mountQuestion(root,q,opts);}catch(e){}}return localChoice(root,q,opts);}
 /**
  * 1もんを こたえさせる（共通仕様 13-1：まちがえたら ヒント（ゆっくり きく）→ もう いちど → それでも まちがえたら こたえ）
- * opt.retry:false … ○×（すき／すきじゃない）など、まちがえたら すぐ こたえを みせる もんだい（13-1 の 例外）
+ * opt.retry:false … ○×（すき／すきではない）など、まちがえたら すぐ こたえを みせる もんだい（13-1 の 例外）
  * cb.onHint(stage) … 島の ヒント（ゆっくり きく）
  * cb.onDone({status:'self'|'hint'|'miss', value, firstWrong}) … おわったとき
  */
@@ -1624,7 +1624,7 @@ function talkRounds2(u){const d=u.def,k=nChoices(),hs=hostsOf(u),who=i=>hs[Math.
     const qp=t.qpic?t.qpic:t.picFrom!=null?(lastReq||(pick(d.talk[t.picFrom].items.filter(x=>u.words.includes(x.w)))||{}).w):null;if(t.type==='req')lastReq=it.w;
     if(t.type==='ask'&&it.day){const a=dateW(it.w,it.day);R.push({who:w,q:t.q,qpic:qp,zoom:null,line:it.line,tag,reply:softReply,memoQ:t.memoQ,role:t.role,memo:{choices:dateChoices(it.w,it.day,k),ans:a}});}
     else if(t.type==='ask')R.push({who:w,q:t.q,qpic:t.zoom?it.w:qp,zoom:t.zoom?pickZoom():null,line:it.line,key:t.kq?tk(t,it):undefined,note:t.note,tag,reply:softReply,memoQ:t.memoQ,role:t.role,memo:{choices:wordChoices(it.w,mp,k),ans:it.w}});
-    else if(t.type==='yn'){const ry=isRet('t:'+it.q+'|'+(t.yes||'Yes, I do.')),rn=isRet('t:'+it.q+'|'+(t.no||"No, I don't.")),yes=ry?false:rn?true:Math.random()<0.5,ja=d.k==='have'?['もっている','もっていない']:d.k==='can'?['できる','できない']:d.k==='town'?['ある','ない']:d.k==='sports'?['みたい','みたくない']:['すき','すきじゃない'];/* 校閲 6年：sports は 見たいか を きく */
+    else if(t.type==='yn'){const ry=isRet('t:'+it.q+'|'+(t.yes||'Yes, I do.')),rn=isRet('t:'+it.q+'|'+(t.no||"No, I don't.")),yes=ry?false:rn?true:Math.random()<0.5,ja=d.k==='have'?['もっている','もっていない']:d.k==='can'?['できる','できない']:d.k==='town'?['ある','ない']:d.k==='sports'?['みたい','みたくない']:['すき','すきではない'];/* 校閲 6年：sports は 見たいか を きく */
       R.push({who:w,q:it.q,qpic:it.w,line:yes?(t.yes||'Yes, I do.'):(t.no||"No, I don't."),tag,reply:softReply,
         memo:{choices:[{id:'yes',kind:'yn',w:it.w,yes:true,ja:ja[0]},{id:'no',kind:'yn',w:it.w,yes:false,ja:ja[1]}],ans:yes?'yes':'no',yn:true}});}
     else if(t.type==='req'&&!W[it.w].tint)R.push({who:w,kind:'req',line:it.line,tag,memoQ:t.memoQ,role:t.role,memo:{choices:wordChoices(it.w,mp,k),ans:it.w}});
@@ -2129,7 +2129,7 @@ const TOBIRA=[
   rule:['<b class="en">am</b> の あとは、じぶんが どんな 人か・どんな ようすか（hungry・happy・11さい など）',
         '<b class="en">play・like・have</b> の あとは、する こと・すきな もの・もって いる もの',
         '<b class="en">am</b> と <b class="en">play</b> は、いっしょに つかわない'],
-  choose:[{"q": "I ( ) soccer every day.", "a": "play", "o": ["am", "am play"], "pic": "soccer", "h": "サッカーを どう する？ する ことの ことばを さがそう", "x": "サッカーを「する」は play。am は いらない"}, {"q": "I ( ) hungry.", "a": "am", "o": ["play", "have"], "pic": "hungry", "h": "hungry は「ようす」の ことば", "x": "ようすを いう ときは I am 〜"}, {"q": "I ( ) two dogs.", "a": "have", "o": ["am", "am have"], "pic": "dog", "h": "いぬを どう して いる？", "x": "いぬを「かって いる」は have"}, {"q": "I ( ) Mika.", "a": "am", "o": ["play", "like"], "h": "Mika は じぶんの なまえ", "x": "なまえを いう ときは I am 〜"}, {"q": "I ( ) ice cream.", "a": "like", "o": ["am", "am like"], "pic": "ice_cream", "h": "アイスクリームを どう おもって いる？", "x": "「すき」は like。am は いらない"}, {"q": "I ( ) the piano.", "a": "play", "o": ["am", "am play"], "pic": "play_piano", "h": "ピアノを どう する？", "x": "ピアノを「ひく」も play"}, {"q": "I ( ) eleven years old.", "a": "am", "o": ["have", "play"], "h": "years old は「とし」の こと", "x": "としを いう ときは I am 〜 years old."}, {"q": "I ( ) tired.", "a": "am", "o": ["play", "have"], "pic": "tired", "h": "tired は「ようす」の ことば", "x": "ようすを いう ときは I am 〜"}, {"q": "I ( ) like tomatoes.", "a": "don't", "o": ["am not", "not"], "pic": "tomato", "h": "like を「すきじゃない」に する ことばは？", "x": "like や play の まえで「〜ない」は don't"}, {"q": "I ( ) play baseball.", "a": "don't", "o": ["am not", "not"], "pic": "baseball", "h": "play を「しない」に する ことばは？", "x": "like や play の まえで「〜ない」は don't"}, {"pair": ["I play tennis.", "I am play tennis."], "pic": "tennis", "x": "play の まえに am は いらない"}, {"pair": ["I am tired.", "I tired."], "pic": "tired", "x": "ようすの まえには am が いる"}, {"pair": ["I like dogs.", "I am like dogs."], "pic": "dog", "x": "like の まえに am は いらない"}, {"pair": ["I don't like snakes.", "I am not like snakes."], "pic": "snake", "x": "「すきじゃない」は I don't like 〜."}],
+  choose:[{"q": "I ( ) soccer every day.", "a": "play", "o": ["am", "am play"], "pic": "soccer", "h": "サッカーを どう する？ する ことの ことばを さがそう", "x": "サッカーを「する」は play。am は いらない"}, {"q": "I ( ) hungry.", "a": "am", "o": ["play", "have"], "pic": "hungry", "h": "hungry は「ようす」の ことば", "x": "ようすを いう ときは I am 〜"}, {"q": "I ( ) two dogs.", "a": "have", "o": ["am", "am have"], "pic": "dog", "h": "いぬを どう して いる？", "x": "いぬを「かって いる」は have"}, {"q": "I ( ) Mika.", "a": "am", "o": ["play", "like"], "h": "Mika は じぶんの なまえ", "x": "なまえを いう ときは I am 〜"}, {"q": "I ( ) ice cream.", "a": "like", "o": ["am", "am like"], "pic": "ice_cream", "h": "アイスクリームを どう おもって いる？", "x": "「すき」は like。am は いらない"}, {"q": "I ( ) the piano.", "a": "play", "o": ["am", "am play"], "pic": "play_piano", "h": "ピアノを どう する？", "x": "ピアノを「ひく」も play"}, {"q": "I ( ) eleven years old.", "a": "am", "o": ["have", "play"], "h": "years old は「とし」の こと", "x": "としを いう ときは I am 〜 years old."}, {"q": "I ( ) tired.", "a": "am", "o": ["play", "have"], "pic": "tired", "h": "tired は「ようす」の ことば", "x": "ようすを いう ときは I am 〜"}, {"q": "I ( ) like tomatoes.", "a": "don't", "o": ["am not", "not"], "pic": "tomato", "h": "like を「すきではない」に する ことばは？", "x": "like や play の まえで「〜ない」は don't"}, {"q": "I ( ) play baseball.", "a": "don't", "o": ["am not", "not"], "pic": "baseball", "h": "play を「しない」に する ことばは？", "x": "like や play の まえで「〜ない」は don't"}, {"pair": ["I play tennis.", "I am play tennis."], "pic": "tennis", "x": "play の まえに am は いらない"}, {"pair": ["I am tired.", "I tired."], "pic": "tired", "x": "ようすの まえには am が いる"}, {"pair": ["I like dogs.", "I am like dogs."], "pic": "dog", "x": "like の まえに am は いらない"}, {"pair": ["I don't like snakes.", "I am not like snakes."], "pic": "snake", "x": "「すきではない」は I don't like 〜."}],
   order:[['I play basketball.','basketball'],['I am hungry.','hungry'],['I have a cat.','cat'],['I like pizza.','pizza'],["I don't like onions.",'onion'],["I don't play soccer.",'soccer']],
   write:[['I ＿ soccer.','play','s','soccer'],['I ＿ cats.','like','s','cat'],['I ＿ a dog.','have','s','dog'],['I ＿ like tomatoes.',"don't",'e','tomato']],
   use:[{pre:'I am',post:'years old.',opts:[['eight'],['nine'],['ten'],['eleven'],['twelve']]},
