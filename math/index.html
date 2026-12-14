@@ -543,7 +543,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.49.0</div>
+  <div id="proto">さんすう アイランド v0.50.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1421,13 +1421,14 @@ function moreGen2(g,type,i){const r=QR(19013+g*1000+i*47+type.length*17);
 /* ===== ここまで あたらしい 答え方 ===== */
 
 function worldsOf(area){const ws=(WORLDS[GRADE]||{})[area];if(!ws)return null;const ck=GRADE+':'+area;if(_wcache[ck])return _wcache[ck];
-  const out=ws.filter(w=>w.st.length).map(w0=>{const w={id:w0.id,name:kidText(w0.name),raw:w0.name,area,skill:w0.st[0][1],stages:[]};
+  const out=ws.filter(w=>w.st.length||(w.late&&w.late.length)).map(w0=>{const w={id:w0.id,name:kidText(w0.name),raw:w0.name,area,skill:(w0.st[0]||w0.late[0])[1],stages:[]};
     let st0=w0.st.map(x=>x.slice());const themed=st0.filter(x=>x[2]);if(themed.length>=3)st0=st0.filter(x=>x[0]!=='まぜて');
     st0.forEach((x,k)=>{if(x[0]==='まぜて'&&themed.length){const last=themed[themed.length-1];x[0]=last[0]+'（2）';x[2]=last[2];x[3]={i:1,n:2};last[3]={i:0,n:2};}});
     const nulls=st0.filter(x=>!x[2]);nulls.forEach((x,i)=>{x[3]={i,n:nulls.length};});
     if(QKIT)for(const x of QK_ADD[w0.id]||[])st0.push(x.slice()); // あたらしい 答え方の ステージは さいごに
+    for(const x of w0.late||[])st0.push(x.slice());   // 足した コースは その あと（番号を ずらさない）
     st0.forEach(([nm0,play,pred,band],k)=>{const nm=kidText(nm0);w.stages.push({id:`${w.id}#${k+1}`,name:`${MARU[k]} ${nm}`,short:nm,rawName:`${MARU[k]} ${nm0}`,play,pred,band,world:w,k:k+1,area});});
-    const preds=w0.st.map(x=>x[2]);
+    const preds=[...w0.st,...(w0.late||[])].map(x=>x[2]);
     w.boss={id:`${w.id}#boss`,name:'まとめ',play:w.skill,pred:p=>preds.some(f=>!f||f(p)),world:w,k:0,boss:true,area};
     w.all=[...w.stages,w.boss];return w;});
   return _wcache[ck]=out;}
@@ -5194,9 +5195,188 @@ R.scaled_polygon=function(f){const P=pts(f.original_vertices||f.vertices);if(P.l
 SUP.parallel_transversal=['known_degrees','target'];
 SUP.scaled_polygon=[...new Set([...(SUP.scaled_polygon||[]),'original_edge_index','original_edge_label','original_edge_length','show_original_edge_label'])];
 
+/* 班2（n2_）：6年 円の面積・角柱と円柱の体積 の 足す 問題の 図（校閲 6年 足す候補 41〜48） */
+const n2WL=(p,t,o={})=>{const s=String(t),w=twid(s)+8;return `<g data-area="1"><rect x="${p[0]-w/2}" y="${p[1]-13}" width="${w}" height="26" rx="5" fill="#fff" fill-opacity="${o.op??.92}"/>`+txt(p[0],p[1],s,{s:17,...o})+'</g>';};   /* data-area：字を 線から よける 直し（figUnclutter）で 下じきから はなれない ように */   /* 白い 下じきの ある 字 */
+const n2Lab=(v,u)=>textLabel(v,u);
+const n2Q=(p,v,u,o={})=>String(v)==='?'?txt(p[0],p[1],'?',{s:18,b:1,c:'#b96f36',...o}):txt(p[0],p[1],n2Lab(v,u),{s:17,...o});
+const n2Dim=(A,B,v,u,off,o={})=>{const d=norm(sub(B,A)),n=[-d[1],d[0]],AA=add(A,mul(n,off)),BB=add(B,mul(n,off));let g=ln(...AA,...BB,{w:1.3});for(const p of [AA,BB])g+=ln(...add(p,mul(n,-6)),...add(p,mul(n,6)),{w:1.3});if(o.ext)g+=ln(...A,...AA,{w:1,d:'3 3'})+ln(...B,...BB,{w:1,d:'3 3'});const tw=twid(n2Lab(v,u));const sg=off>=0?1:-1;return g+n2Q(add(mid(AA,BB),mul(n,sg*(16+Math.abs(n[0])*(tw*.62+6)))),v,u);};   /* 寸法線（はしに 短い 線） */
+const n2Arrow=(a,b)=>{const d=norm(sub(b,a)),n=[-d[1],d[0]],h=add(b,mul(d,-11));return ln(...a,...h,{w:3})+`<polygon points="${pn(b)} ${pn(add(h,mul(n,7)))} ${pn(add(h,mul(n,-7)))}" fill="${INK}"/>`;};
+/* 41：円を 等分して 並べかえる（左に 円、右に 並べかえた 形。同じ 縮尺。上の 半分は だいだい、下の 半分は 青） */
+R.n2_circle_rearrange=function(f){const n=Math.max(4,Math.round(num(f.n,16)/2)*2),u=f.unit||'cm',W=600,H=250,Rp=86,cx=108,cy=122,th=2*PI/n;let g='';
+ for(let i=0;i<n;i++){const a0=i*th,a1=(i+1)*th,P0=[cx+Rp*Math.cos(a0),cy-Rp*Math.sin(a0)],P1=[cx+Rp*Math.cos(a1),cy-Rp*Math.sin(a1)];g+=`<path d="M${cx},${cy} L${pn(P0)} A${Rp} ${Rp} 0 0 0 ${pn(P1)} Z" fill="${i<n/2?ORANGE:BLUE}" stroke="${INK}" stroke-width="1"/>`;}
+ g+=`<circle cx="${cx}" cy="${cy}" r="${Rp}" fill="none" stroke="${INK}" stroke-width="2.2"/>`+dot([cx,cy],3.5);
+ if(f.r_label!=null)g+=ln(cx,cy,cx+Rp,cy,{w:3.2})+n2WL([cx+Rp/2,cy-16],n2Lab(f.r_label,u),{b:1});
+ g+=n2Arrow([cx+Rp+14,cy],[cx+Rp+52,cy]);
+ const s=Rp*Math.sin(th/2),c=Rp*Math.cos(th/2),x0=cx+Rp+66,yb=cy+Rp/2,S=p=>[x0+p[0],yb-p[1]],A=(r,p)=>`A${Rp} ${Rp} 0 0 ${r} ${pn(S(p))}`,P=(pp,arc,sw,fill)=>`<path d="M${pn(S(pp[0]))} L${pn(S(pp[1]))} ${A(sw,arc)} Z" fill="${fill}" stroke="${INK}" stroke-width="1"/>`;
+ g+=P([[0,0],[0,Rp]],[s,c],1,ORANGE);   /* 左の はし：半分の 形（たての 辺が まっすぐ） */
+ for(let k=0;k<n/2;k++)g+=P([[(2*k+1)*s,c],[2*k*s,0]],[(2*k+2)*s,0],0,BLUE);
+ for(let k=1;k<n/2;k++)g+=P([[2*k*s,0],[(2*k-1)*s,c]],[(2*k+1)*s,c],1,ORANGE);
+ g+=P([[n*s,0],[(n-1)*s,c]],[n*s,Rp],1,ORANGE);
+ if(f.h_label!=null)g+=n2Dim(S([n*s,0]),S([n*s,Rp]),f.h_label,u,16);
+ if(f.w_label!=null)g+=n2Dim(S([0,0]),S([n*s,0]),f.w_label,u,18);
+ return svg(W,H,g);};
+SUP.n2_circle_rearrange=['n','r_label','h_label','w_label','unit'];
+/* 42：大きさの ちがう 2つの 円（半径の 比の とおりに かく。数は 図に） */
+R.n2_two_circles=function(f){const u=f.unit||'cm',C=arr(f.circles).slice(0,2),mx=Math.max(...C.map(c=>positive(c.r))),k=92/mx,W=560,H=270,tot=C.reduce((t,c)=>t+2*positive(c.r)*k,0)+60;let g='',x=(W-tot)/2-20;
+ C.forEach((c,i)=>{const r=positive(c.r)*k,cx=x+r+(i?40:20),cy=140;x=cx+r;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${PALE}" stroke="${INK}" stroke-width="2.5"/>`+dot([cx,cy],3.5)+txt(cx,cy-r-22,c.name||'',{s:20,b:1});
+  if(c.show==='d'){g+=ln(cx-r,cy,cx+r,cy,{w:2})+n2Dim([cx-r,cy+r],[cx+r,cy+r],c.label??c.r*2,u,16,{});}
+  else{const t=n2Lab(c.label??c.r,u),tw=twid(t)+8;g+=ln(cx,cy,cx+r,cy,{w:2.5});
+   if(tw<r*.55)g+=n2WL([cx+r/2,cy-15],t,{op:.85});   /* 円の 中に 入る ときだけ 半径の 線の 上に */
+   else{const T=[cx+r+12,cy-r*.7];g+=`<g data-area="1">`+ln(cx+r*.5,cy-3,T[0]-3,T[1]+7,{w:1.2})+txt(T[0],T[1],t,{s:17,a:'start'})+'</g>';x+=tw;}}});   /* 小さい 円は 字を 円の 外に 出して 引き出し線で（円の 線を 切らない） */
+ return svg(W,H,g);};
+SUP.n2_two_circles=['circles','unit'];
+/* 43：直径で 示す 半円（寸法線は 直径の はしから はしまで） */
+R.n2_semicircle_d=function(f){const u=f.unit||'cm',fill=f.shade?ORANGE:PALE;let g='';
+ if(f.orient==='right'){const W=440,H=330,Rp=140,cx=170,cy=160;g+=`<path d="M${cx},${cy-Rp} A${Rp} ${Rp} 0 0 1 ${cx},${cy+Rp} Z" fill="${fill}" stroke="${INK}" stroke-width="2.5"/>`+dot([cx,cy],3.5)+n2Dim([cx,cy+Rp],[cx,cy-Rp],f.d_label,u,-24);return svg(W,H,g);}
+ const W=440,H=260,Rp=160,cx=220,cy=190;g+=`<path d="M${cx-Rp},${cy} A${Rp} ${Rp} 0 0 1 ${cx+Rp},${cy} Z" fill="${fill}" stroke="${INK}" stroke-width="2.5"/>`+dot([cx,cy],3.5)+n2Dim([cx-Rp,cy],[cx+Rp,cy],f.d_label,u,22);return svg(W,H,g);};
+SUP.n2_semicircle_d=['d_label','unit','orient','shade'];
+/* 43：円を 4等分した 1つ（円と 直径は 点線、直径の 寸法） */
+R.n2_quarter_d=function(f){const u=f.unit||'cm',W=440,H=330,Rp=118,cx=220,cy=150,q=Math.round(num(f.q,0))%4,a0=q*90,P=a=>[cx+Rp*Math.cos(rad(a)),cy-Rp*Math.sin(rad(a))];let g='';
+ g+=`<circle cx="${cx}" cy="${cy}" r="${Rp}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="6 5"/>`+ln(cx-Rp,cy,cx+Rp,cy,{w:1.4,d:'6 5'})+ln(cx,cy-Rp,cx,cy+Rp,{w:1.4,d:'6 5'});
+ g+=`<path d="M${cx},${cy} L${pn(P(a0))} A${Rp} ${Rp} 0 0 0 ${pn(P(a0+90))} Z" fill="${ORANGE}" stroke="${INK}" stroke-width="2.6"/>`+rightMark([cx,cy],P(a0),P(a0+90),14)+dot([cx,cy],3.5);
+ g+=n2Dim([cx-Rp,cy+Rp+18],[cx+Rp,cy+Rp+18],f.d_label,u,0)+ln(cx-Rp,cy,cx-Rp,cy+Rp+24,{w:1,d:'3 3'})+ln(cx+Rp,cy,cx+Rp,cy+Rp+24,{w:1,d:'3 3'});
+ return svg(W,H,g);};
+SUP.n2_quarter_d=['d_label','unit','q'];
+/* 44：半円・円を 組み合わせた 形（track：長方形の 両はしに 半円、scurve：大きい 半円と 小さい 半円 2つ、clover：正方形の 4つの 辺に 半円） */
+R.n2_arc_shape=function(f){const u=f.unit||'cm',k=f.kind,fill=f.shade?ORANGE:PALE,W=480,H=310,ST=`fill="${fill}" stroke="${INK}" stroke-width="2.6"`;let g='',T,r;
+ const A=(p,rr,sw,lg=0)=>`A${rr} ${rr} 0 ${lg} ${sw} ${pn(p)}`;
+ if(k==='track'){const L=num(f.L),w=num(f.w);T=fit([[-w/2,0],[L+w/2,w]],W,H,62);r=T([w/2,0])[0]-T([0,0])[0];const a=T([0,0]),b=T([L,0]),c=T([L,w]),d=T([0,w]);
+  g+=`<path d="M${pn(a)} L${pn(b)} ${A(c,r,0)} L${pn(d)} ${A(a,r,0)} Z" ${ST}/>`+ln(...a,...d,{w:1.3,d:'5 4'})+ln(...b,...c,{w:1.3,d:'5 4'});
+  g+=n2Dim(d,c,f.L_label??L,u,-24,{})+n2Dim(T([-w/2,0]),T([-w/2,w]),f.w_label??w,u,-14,{});return svg(W,H,g);}
+ if(k==='scurve'){const D=num(f.D);T=fit([[0,-D/4],[D,D/2]],W,H,58);r=T([D/2,0])[0]-T([0,0])[0];const a=T([0,0]),m=T([D/2,0]),b=T([D,0]);
+  g+=`<path d="M${pn(a)} ${A(b,r,1)} ${A(m,r/2,0)} ${A(a,r/2,1)} Z" ${ST}/>`+ln(...a,...b,{w:1.2,d:'5 4'})+dot(T([D/2,0]),3)+dot(T([D/4,0]),2.5)+dot(T([3*D/4,0]),2.5);
+  const y=T([0,-D/4])[1]+20;g+=n2Dim([a[0],y],[m[0],y],f.half_label??D/2,u,0)+n2Dim([m[0],y],[b[0],y],f.half_label??D/2,u,0)+ln(...a,a[0],y+6,{w:1,d:'3 3'})+ln(...b,b[0],y+6,{w:1,d:'3 3'})+ln(...m,m[0],y+6,{w:1,d:'3 3'});return svg(W,H+10,g);}
+ if(k==='clover'){const s=num(f.a);T=fit([[-s/2,-s/2],[s*1.5,s*1.5]],360,360,24);r=(T([s,0])[0]-T([0,0])[0])/2;const p=[T([0,0]),T([s,0]),T([s,s]),T([0,s])];
+  g+=`<path d="M${pn(p[0])} ${A(p[1],r,0)} ${A(p[2],r,0)} ${A(p[3],r,0)} ${A(p[0],r,0)} Z" ${ST}/>`+`<polygon points="${p.map(pn).join(' ')}" fill="none" stroke="${INK}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
+  g+=rightMark(p[0],p[1],p[3],12);g+=n2Q(add(mid(p[0],p[1]),[0,-16]),f.a_label??s,u);return svg(360,360,g);}
+ return svg(440,120,'');};
+SUP.n2_arc_shape=['kind','L','w','D','a','L_label','w_label','half_label','a_label','unit','shade'];
+/* 45〜48：角柱の 見取図（底面の 多角形を 前・上・右の どれかに。見えない 辺は 点線を 自動で 決める） */
+R.n2_prism=function(f){const ax=f.axis||'z',D=positive(f.depth),u=f.unit||'cm',kx=num(f.kx,ax==='z'?.45:ax==='y'?.5:.62),ky=num(f.ky,ax==='z'?.3:ax==='y'?.42:.4),W=num(f.W,520),H=num(f.H,330);
+ let B=pts(f.base);if(B.length<3)return svg(440,120,'');const ar=B.reduce((s,p,i)=>s+cross(p,B[(i+1)%B.length]),0)/2,sg=ar>0?1:-1;
+ const M=ax==='z'?(p,t)=>[p[0],p[1],t]:ax==='y'?(p,t)=>[p[0],t,p[1]]:(p,t)=>[t,p[1],p[0]];   /* z：前に 底面、y：上に 底面（底面の 座標は x・おく）、x：右に 底面（底面の 座標は おく・高さ） */
+ const N2=ax==='z'?v=>[v[0],v[1],0]:ax==='y'?v=>[v[0],0,v[1]]:v=>[0,v[1],v[0]];
+ const n0=ax==='z'?[0,0,-1]:ax==='y'?[0,-1,0]:[-1,0,0],n1=n0.map(x=>-x),t0=ax==='z'?0:0,t1=D;
+ const P0=B.map(p=>M(p,t0)),P1=B.map(p=>M(p,t1)),V=[-kx,-ky,1],pr=p=>[p[0]+kx*p[2],p[1]+ky*p[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const faces=[{id:'b0',v:P0,n:n0},{id:'b1',v:P1,n:n1}];
+ B.forEach((p,i)=>{const q=B[(i+1)%B.length],e=sub(q,p),n2=norm([sg*e[1],-sg*e[0]]);faces.push({id:'l'+i,v:[P0[i],P0[(i+1)%B.length],P1[(i+1)%B.length],P1[i]],n:N2(n2)});});
+ faces.forEach(F=>{F.c=dot3(F.n,F.v[0]);F.s=F.v.map(pr);F.nv=dot3(F.n,V);});
+ const all=[...P0,...P1].map(pr),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),sz=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)),T=fit(all,W,H,num(f.pad,60));
+ const inPoly=(p,q)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}if(!c)return false;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length],ab=sub(b,a),l2=ab[0]**2+ab[1]**2||1e-9,t=Math.max(0,Math.min(1,((p[0]-a[0])*ab[0]+(p[1]-a[1])*ab[1])/l2));if(Math.hypot(p[0]-a[0]-ab[0]*t,p[1]-a[1]-ab[1]*t)<sz*.004)return false;}return true;};
+ const hid=P=>{const s=pr(P);for(const F of faces){if(Math.abs(F.nv)<1e-9)continue;const t=(F.c-dot3(F.n,P))/F.nv;if(t<-sz*1e-4&&inPoly(s,F.s))return true;}return false;};
+ const edges=[];B.forEach((_,i)=>{const j=(i+1)%B.length;edges.push([P0[i],P0[j]],[P1[i],P1[j]],[P0[i],P1[i]]);});
+ const col=F=>{if(f.base_fill&&F.id[0]==='b')return ORANGE;const n=F.n;return n[1]>.7?'#fbe8c0':n[0]>.7?'#f3dca8':n[2]<-.7?PALE:n[1]>.2?'#f8e3b8':n[0]>.2?'#f3dca8':'#f6e4c2';};
+ let g='';faces.filter(F=>F.nv<-1e-9).map(F=>[F,F.v.reduce((s,p)=>s+dot3(p,V),0)/F.v.length]).sort((a,b)=>b[1]-a[1]).forEach(([F])=>{g+=`<polygon points="${F.s.map(T).map(pn).join(' ')}" fill="${col(F)}" stroke="none"/>`;});
+ let hd='',vs='';const NS=48;edges.forEach(([a,b])=>{let run=null,st=0;const seg=(i0,i1,h)=>{const A=T(pr(a.map((x,k)=>x+(b[k]-x)*i0/NS))),Bq=T(pr(a.map((x,k)=>x+(b[k]-x)*i1/NS)));if(h)hd+=ln(...A,...Bq,{w:1.4,d:'6 4'});else vs+=ln(...A,...Bq,{w:2.4});};
+  for(let i=0;i<NS;i++){const h=hid(a.map((x,k)=>x+(b[k]-x)*(i+.5)/NS));if(run===null){run=h;st=i;}else if(h!==run){seg(st,i,run);run=h;st=i;}}seg(st,NS,run);});
+ g+=hd+vs;const S3=p=>T(pr(p)),cen=(()=>{const q=all.map(T);return [q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length];})();
+ const BV=ax==='z'?P0:P1;   /* 寸法を 書く 底面（見える 方） */
+ arr(f.edge_labels).forEach(e=>{if(!e||e.t==null)return;const i=num(e.i),P=e.top?P1:e.b0?P0:BV,a=S3(P[i]),b=S3(P[(i+1)%B.length]),d=norm(sub(b,a));let n=[-d[1],d[0]];const m=mid(a,b);if(n[0]*(m[0]-cen[0])+n[1]*(m[1]-cen[1])<0)n=mul(n,-1);if(num(e.side,1)<0)n=mul(n,-1);const tw=twid(n2Lab(e.t,u));g+=n2Q(add(add(m,mul(n,num(e.off,15)+Math.abs(n[0])*tw/2)),mul(d,num(e.sh,0))),e.t,u);});
+ if(f.depth_label!=null){const i=num(f.depth_at,0),a=S3(P0[i]),b=S3(P1[i]),d=norm(sub(b,a));let n=[-d[1],d[0]];const m=mid(a,b);if(n[0]*(m[0]-cen[0])+n[1]*(m[1]-cen[1])<0)n=mul(n,-1);if(num(f.depth_side,1)<0)n=mul(n,-1);const tw=twid(n2Lab(f.depth_label,u));g+=n2Q(add(m,mul(n,14+Math.abs(n[0])*tw/2)),f.depth_label,u);}
+ arr(f.heights).forEach(h=>{const m3=p=>S3(M(pts([p])[0],ax==='z'?t0:t1)),A=m3(h.from),F=m3(h.to);g+=ln(...A,...F,{w:1.8,d:'5 4',c:'#b0442a'});if(h.ext)g+=ln(...m3(h.ext[0]),...m3(h.ext[1]),{w:1.4,d:'5 4'});if(h.along)g+=rightMark(F,A,m3(h.along),11);if(h.t!=null){const tw=twid(n2Lab(h.t,u)),sd=num(h.side,1);const at=num(h.at,.5);g+=n2Q([F[0]+(A[0]-F[0])*at+sd*(10+tw/2),F[1]+(A[1]-F[1])*at],h.t,u);}});
+ arr(f.face_labels).forEach(e=>{const F=faces.find(F=>F.id===e.f);if(!F)return;let p;if(pt(e.at)){p=S3(M(pts([e.at])[0],F.id==='b0'?t0:t1));}else{const q=F.s.map(T);p=[q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length];}g+=`<g data-area="1"><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`+txt(p[0],p[1]+1,e.t,{s:18,b:1})+'</g>';});
+ return svg(W,H,g);};
+SUP.n2_prism=['axis','base','depth','unit','kx','ky','W','H','pad','edge_labels','depth_label','depth_at','depth_side','heights','face_labels','base_fill'];
+/* 46：円柱（上の 底面を 色で。高さの 寸法） */
+R.n2_cylinder=function(f){const u=f.unit||'cm',r0=positive(f.r),h0=positive(f.h),W=440,H=320,k=Math.min(150/r0,200/(h0+r0*.6)),rx=r0*k,ry=rx*.3,hp=h0*k,cx=200,yt=(H-hp)/2;let g='';
+ g+=`<path d="M${cx-rx},${yt} L${cx-rx},${yt+hp} A${rx} ${ry} 0 0 0 ${cx+rx},${yt+hp} L${cx+rx},${yt} Z" fill="#f6e4c2" stroke="none"/>`+ln(cx-rx,yt,cx-rx,yt+hp,{w:2.4})+ln(cx+rx,yt,cx+rx,yt+hp,{w:2.4});
+ g+=`<path d="M${cx-rx},${yt+hp} A${rx} ${ry} 0 0 0 ${cx+rx},${yt+hp}" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M${cx-rx},${yt+hp} A${rx} ${ry} 0 0 1 ${cx+rx},${yt+hp}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="6 4"/>`;
+ g+=`<ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" fill="${f.base_fill?ORANGE:PALE}" stroke="${INK}" stroke-width="2.4"/>`;
+ if(f.h_label!=null)g+=n2Dim([cx+rx,yt+hp],[cx+rx,yt],f.h_label,u,22);return svg(W,H,g);};
+SUP.n2_cylinder=['r','h','h_label','unit','base_fill'];
+
+
+/* 班3（n3_）6年 新しい 問題：比例・反比例の グラフ（n3_pgraph）、グラフを ならべて 選ぶ（n3_graph_pick）、ヒストグラム（n3_hist）、度数分布表を うめる（n3_freq_fill）、樹形図（n3_tree）、対戦表（n3_league）、場面の カード（n3_scenes）
+   大きさは カードに 合わせて（たて 200〜250）。表・樹形図の 字は data-area で 自動で ずらさない（ずれて 重なる ため） */
+const n3T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" dominant-baseline="middle" font-size="${o.s||18}"${o.b?' font-weight="bold"':''} fill="${o.c||INK}">${esc(t)}</text>`;
+const n3Tight=s=>s.replace('<svg ','<svg data-tight="1" ');
+const n3On=(v,st)=>Math.abs(v/st-Math.round(v/st))<1e-6;
+const n3Fn=(c,x)=>c.inv?num(c.k)/x:num(c.k)*x+num(c.b);
+/* 線を かく x の はんい：直線は わくの 中だけ、反比例は from〜to（なめらかな 曲線。軸に つけない） */
+const n3Rng=(c,x1,y1)=>{if(c.inv){const k=num(c.k);return [Math.max(num(c.from,k/y1),k/y1),Math.min(num(c.to,x1),x1)];}const k=num(c.k),b=num(c.b);let lo=0,hi=x1;if(k>0){lo=Math.max(lo,-b/k);hi=Math.min(hi,(y1-b)/k);}else if(k<0){lo=Math.max(lo,(y1-b)/k);hi=Math.min(hi,-b/k);}return [lo,hi];};
+const n3Path=(c,X,Y,a,b)=>{const p=[];if(c.inv){for(let j=0;j<=300;j++){const x=a*Math.pow(b/a,j/300);p.push([X(x),Y(n3Fn(c,x))]);}}else p.push([X(a),Y(n3Fn(c,a))],[X(b),Y(n3Fn(c,b))]);return 'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L');};
+R.n3_pgraph=function(f){const x1=positive(f.x_max,10),y1=positive(f.y_max,10),sx=positive(f.x_tick,1),sy=positive(f.y_tick,1),lx=positive(f.x_lab,sx),ly=positive(f.y_lab,sy),nx=x1/sx,ny=y1/sy,xn=f.x_unit?`x（${f.x_unit}）`:'x',L=64,B=36,Rr=24+[...xn].length*16,T=40,PH=200,cy=PH/ny,cx=Math.min(500/nx,cy*num(f.cell_ratio,1.6)),PW=cx*nx,W=L+PW+Rr,H=T+PH+B,X=v=>L+PW*v/x1,Y=v=>H-B-PH*v/y1,MJ='#c4b398';let g='';
+ for(const v of ticks(0,x1,sx)){const m=n3On(v,lx);g+=ln(X(v),Y(0),X(v),Y(y1),{c:m?MJ:GRID,w:1});if(m&&v>0)g+=n3T(X(v),Y(0)+20,nice(v),{s:20});}
+ for(const v of ticks(0,y1,sy)){const m=n3On(v,ly);g+=ln(X(0),Y(v),X(x1),Y(v),{c:m?MJ:GRID,w:1});if(m&&v>0)g+=n3T(X(0)-9,Y(v),nice(v),{s:20,a:'end'});}
+ g+=n3T(X(0)-9,Y(0)+18,'0',{s:20,a:'end'})+ln(X(0),Y(0),X(x1)+14,Y(0),{w:2.4})+ln(X(0),Y(0),X(0),Y(y1)-14,{w:2.4});
+ g+=n3T(X(x1)+20,Y(0),xn,{s:20,a:'start',b:1})+n3T(X(0),Y(y1)-26,f.y_unit?`y（${f.y_unit}）`:'y',{s:20,b:1});
+ const C=['#b0602e','#2f6f9a'];arr(f.lines).forEach((c,i)=>{const [a,b]=n3Rng(c,x1,y1);if(!(b>a))return;g+=path(n3Path(c,X,Y,a,b),'none',C[i%2],3.4,i===1?'11 6':'');if(c.name!=null){const ye=n3Fn(c,b),top=ye>=y1-1e-9;g+=n3T(X(b)+(top?0:14),Y(ye)+(top?-16:0),c.name,{s:22,b:1,c:C[i%2],a:top?'middle':'start'});}});
+ for(const p of pts(f.points))g+=dot([X(p[0]),Y(p[1])],5,C[0]);
+ return n3Tight(svg(W,H,g));};
+R.n3_graph_pick=function(f){const P=arr(f.panels),n=Math.max(1,P.length),m=positive(f.max,12),lab=positive(f.lab,5),S=156,pw=S+76,gap=18,top=62,W=n*pw+(n-1)*gap+8,H=top+S+40,MJ='#c4b398';let g='';
+ P.forEach((c,i)=>{const ox=8+i*(pw+gap)+46,oy=top+S,X=v=>ox+S*v/m,Y=v=>oy-S*v/m;
+  g+=`<rect x="${ox-44}" y="4" width="34" height="34" rx="7" fill="#fff" stroke="${INK}" stroke-width="2"/><g data-area="1">`+n3T(ox-27,22,c.mark||'アイウエ'[i],{s:24,b:1})+'</g>';
+  for(const v of ticks(0,m,1)){const M=n3On(v,lab);g+=ln(X(v),Y(0),X(v),Y(m),{c:M?MJ:GRID,w:1})+ln(X(0),Y(v),X(m),Y(v),{c:M?MJ:GRID,w:1});if(M&&v>0)g+=n3T(X(v),oy+18,nice(v),{s:17})+n3T(ox-7,Y(v),nice(v),{s:17,a:'end'});}
+  g+=n3T(ox-7,oy+16,'0',{s:17,a:'end'})+ln(X(0),Y(0),X(m)+10,Y(0),{w:2})+ln(X(0),Y(0),X(0),Y(m)-10,{w:2})+n3T(X(m)+13,Y(0),'x',{s:19,a:'start',b:1})+n3T(X(0),Y(m)-22,'y',{s:19,b:1});
+  const [a,b]=n3Rng(c,m,m);if(b>a)g+=path(n3Path(c,X,Y,a,b),'none','#2f6f9a',3.2);
+  if(c.inv)for(let x=1;x<=m;x++){const y=num(c.k)/x;if(Number.isInteger(y)&&y<=m&&x>=a-1e-9&&x<=b+1e-9)g+=dot([X(x),Y(y)],3.8,'#2f6f9a');}});
+ return n3Tight(svg(W,H,g));};
+/* ヒストグラム（柱の 間を あけない）。たての 目もりは 1人ずつ、数字は 2人ごと（6人まで なら 1人ごと） */
+R.n3_hist=function(f){const E=arr(f.class_edges).map(v=>num(v)),ct=arr(f.counts).map(v=>num(v)),mx=Math.max(...ct,1),st=mx>6?2:1,top=Math.ceil(mx/st)*st,W=520,H=256,L=58,B=52,T=34,Rr=40,x0=E[0],x1=E[E.length-1],X=v=>L+(W-L-Rr)*(v-x0)/(x1-x0),Y=v=>H-B-(H-B-T)*v/top;let g='';
+ for(let v=0;v<=top;v++){g+=ln(L,Y(v),W-Rr,Y(v),{c:GRID,w:1});if(n3On(v,st))g+=n3T(L-10,Y(v),v,{s:19,a:'end'});}
+ E.slice(0,-1).forEach((lo,i)=>g+=rect(X(lo),Y(ct[i]),X(E[i+1])-X(lo),Y(0)-Y(ct[i]),BLUE));
+ E.forEach(v=>g+=n3T(X(v),Y(0)+20,nice(v),{s:19}));g+=ln(L,T-6,L,Y(0),{w:2})+ln(L,Y(0),W-Rr+8,Y(0),{w:2})+n3T(L-4,T-20,'（人）',{s:18,a:'middle'})+n3T(W-Rr+8,Y(0)+42,`（${f.unit||''}）`,{s:18,a:'end'});
+ return n3Tight(svg(W,H,g));};
+R.n3_freq_fill=function(f){const E=arr(f.class_edges).map(v=>num(v)),Dt=arr(f.data).map(v=>num(v)),u=f.unit||'',ct=E.slice(0,-1).map((lo,i)=>Dt.filter(v=>v>=lo&&v<E[i+1]).length),bl=num(f.blank,-1),rh=32,c1=188,c2=116,nr=E.length-1,TH=(nr+1)*rh;let g='<g data-area="1">',lw,hh;
+ if(f.mode==='dot'){const x0=E[0],x1=E[E.length-1],PW=300,L0=16,X=v=>L0+PW*(v-x0)/(x1-x0),cnt={},by=TH-30;g+=ln(L0-8,by,L0+PW+8,by,{w:2});
+   for(let v=x0;v<=x1+1e-9;v+=1){const M=E.some(e=>Math.abs(e-v)<1e-9);g+=ln(X(v),by,X(v),by+(M?10:6),{w:M?2:1.2});if(M)g+=n3T(X(v),by+24,nice(v),{s:18});}
+   Dt.forEach(v=>{cnt[v]=(cnt[v]||0)+1;g+=`<circle cx="${X(v)}" cy="${by-10-(cnt[v]-1)*16}" r="7" fill="#e0663f"/>`;});g+=n3T(L0+PW+8,by+24,`（${u}）`,{s:17,a:'start'});lw=L0+PW+64;hh=by+36;}
+ else{const cols=num(f.cols,5),cw=52,ox=4,oy=0,nrw=Math.ceil(Dt.length/cols);Dt.forEach((v,i)=>{const x=ox+(i%cols)*cw,y=oy+Math.floor(i/cols)*rh;g+=rect(x,y,cw,rh,'#fff')+n3T(x+cw/2,y+rh/2+1,nice(v),{s:18});});g+=n3T(ox+cols*cw,oy+nrw*rh+16,`（${u}）`,{s:17,a:'end'});lw=ox+cols*cw+30;hh=oy+nrw*rh+28;}
+ const tx=lw;g+=rect(tx,0,c1,rh,BLUE)+rect(tx+c1,0,c2,rh,BLUE)+n3T(tx+c1/2,rh/2+1,`階級（${u}）`,{s:18,b:1})+n3T(tx+c1+c2/2,rh/2+1,'度数（人）',{s:18,b:1});
+ for(let i=0;i<nr;i++){const y=(i+1)*rh;g+=rect(tx,y,c1,rh,'#fff')+rect(tx+c1,y,c2,rh,'#fff')+n3T(tx+c1/2,y+rh/2+1,`${nice(E[i])}以上 ${nice(E[i+1])}未満`,{s:18});
+   g+=i===bl?`<rect x="${tx+c1+3}" y="${y+3}" width="${c2-6}" height="${rh-6}" fill="#fff" stroke="#c0392b" stroke-width="4"/>`+n3T(tx+c1+c2/2,y+rh/2+1,'□',{s:20,b:1}):n3T(tx+c1+c2/2,y+rh/2+1,ct[i],{s:18});}
+ return n3Tight(svg(tx+c1+c2+4,Math.max(TH,hh)+2,g+'</g>'));};
+R.n3_tree=function(f){const cols=arr(f.cols),dw=num(f.dw,124),rh=num(f.rh,33),bl=f.blank;let nL=0,dep=0;
+ const lay=(nd,d)=>{dep=Math.max(dep,d);const lab=nd[0],ch=arr(nd[1]);if(!ch.length)return {lab,d,y:nL++,ch:[]};const c=ch.map(x=>lay(x,d+1));return {lab,d,y:(c[0].y+c[c.length-1].y)/2,ch:c};};
+ const roots=arr(f.tree).map(nd=>lay(nd,0)),nd=Math.max(cols.length,dep+1),top=cols.length?36:6,ox=40,X=d=>ox+d*dw,Y=y=>top+rh/2+y*rh;let g='',t='<g data-area="1">';
+ cols.forEach((c,d)=>t+=n3T(X(d),16,c,{s:18,b:1,c:'#7a5a3a'}));
+ const line=n=>{for(const c of n.ch){g+=ln(X(n.d)+16,Y(n.y),X(c.d)-16,Y(c.y),{w:1.8});line(c);}};roots.forEach(line);
+ const lbl=n=>{const B=bl!=null&&String(n.lab)===String(bl);if(B)g+=`<rect x="${X(n.d)-14}" y="${Y(n.y)-13}" width="28" height="26" fill="#fff" stroke="#c0392b" stroke-width="3"/>`;t+=n3T(X(n.d),Y(n.y)+1,n.lab,{s:20,b:1,c:B?'#c0392b':INK});n.ch.forEach(lbl);};roots.forEach(lbl);
+ return n3Tight(svg(X(nd-1)+ox,top+nL*rh+4,g+t+'</g>'));};
+R.n3_league=function(f){const Tm=arr(f.teams),n=Tm.length,c=num(f.cell,n>4?36:42),o=3,W=o*2+(n+1)*c,M=f.marks||{};let g='',t='<g data-area="1">';
+ for(let r=0;r<=n;r++)for(let k=0;k<=n;k++){const x=o+k*c,y=o+r*c,hd=r===0||k===0;g+=rect(x,y,c,c,hd?BLUE:'#fff');if(r===0&&k>0)t+=n3T(x+c/2,y+c/2+1,Tm[k-1],{s:20,b:1});if(k===0&&r>0)t+=n3T(x+c/2,y+c/2+1,Tm[r-1],{s:20,b:1});}
+ g+=ln(o,o,o+c,o+c,{w:1.2});for(const [m,rc] of Object.entries(M)){const [r,k]=arr(rc).map(v=>num(v));t+=n3T(o+(k+1)*c+c/2,o+(r+1)*c+c/2+1,m,{s:22,b:1,c:'#c0392b'});}
+ return n3Tight(svg(W,W,g+t+'</g>'));};
+R.n3_scenes=function(f){const it=arr(f.items),W=580,bh=52,gp=10;let g='<g data-area="1">';it.forEach((x,i)=>{const m=arr(x)[0],t=arr(x)[1],y=4+i*(bh+gp);g+=`<rect x="4" y="${y}" width="${W-8}" height="${bh}" rx="10" fill="${PALE}" stroke="${INK}" stroke-width="1.6"/>`+n3T(36,y+bh/2+1,m,{s:24,b:1,c:'#c0392b'})+n3T(66,y+bh/2+1,t,{s:22,a:'start'});});return svg(W,it.length*(bh+gp)-gp+8,g+'</g>');};
+SUP.n3_pgraph=['x_max','y_max','x_tick','y_tick','x_lab','y_lab','x_unit','y_unit','lines','points','cell_ratio','title'];SUP.n3_graph_pick=['panels','max','lab','title'];SUP.n3_hist=['class_edges','counts','unit','title'];SUP.n3_freq_fill=['mode','data','class_edges','unit','blank','cols','title'];
+SUP.n3_tree=['cols','tree','blank','dw','rh','title'];SUP.n3_league=['teams','marks','cell','title'];SUP.n3_scenes=['items','title'];
 // SUP is descriptive; keys never authorize evaluation or hidden-value labels.
 const ADD_KEYS={"square_arcs":["side","kind","unit"],"polygon":["angle_labels","area_label","base_label","base_labels","center_label","closed","coordinate_grid","corresponding_angles","diagonal_labels","diagonals","diagonals_perpendicular","dimension_segments","edge_labels","equal_edge_marks","grid_step","height","height_label","interior_points","parallel_edge_marks","parallel_edges","right_angle_at","rotation_center","segment_labels","show_degree_labels","symmetry_axis","unit","vertex_labels","vertices"],"cuboid":["dimensions","show_hidden_edges","unit","vertex_coordinates"],"stacked_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"angle":["complementary_angle_label","marked_arc","protractor","ray1_angle_degrees","ray2_angle_degrees","ray_length","show_angle_label","vertex"],"lines":["lines","perpendicular_segments","right_angle_marks","unit"],"coordinate_graph":["axis_labels","connect_points","function","points","show_origin","x_max","x_min","x_tick","y_max","y_min","y_tick"],"survey_plan":["sample_size","topic"],"table":["headers","relationship","values"],"regular_prism":["base_circumradius","base_sides","height","show_hidden_edges","unit"],"labeled_cards":["constraint","distinct","labels","take"],"cube_net":["cell_side_cm","faces","fold_to_cube"],"grouped_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"coordinate_grid":["axis_labels","hide_target_point","points","symmetry_axis","tick","x_max","x_min","y_max","y_min"],"regular_polygon_in_circle":["central_angle_label","radius","show_radii","sides","unit"],"cuboid_union":["shared_face_no_overlap","solids","unit"],"pie":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"percent_band":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"cylinder":["height","height_label","radius","radius_label","unit"],"frequency_table":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"histogram":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"sector":["central_angle_degrees","radius","radius_label","start_angle_degrees","unit"],"scaled_polygon":["original_vertices","scale_factor","target_edge_label","unit"],"unit_strip":["segment","show_partition","unit_count","unit_width"],"container_pair":["arbitrary_unit_mL","containers","display_unit_label","identical_container_geometry","show_common_unit_ticks","show_mL_labels"],"graduated_container":["capacity_dL","labels_every","tick_dL","water_dL"],"rectangle_tiling":["columns","rows","show_internal_edges","tile_height","tile_width"],"fraction_pair":["origin_aligned","rectangles","shared_scale"],"bar":["axis_max","axis_min","categories","orientation","tick_step","unlabeled_intermediate_ticks","value_unit","values"],"measurement_task":["description","estimated_value","unit"],"route":["direct_distance_label","edge_lengths","labels","points","unit"],"sphere":["cut_plane","radius","show_cross_section"],"scale":["major_tick_every","max","min","tick","unit","value"],"shape_change":["after_dimensions_cm","before_dimensions_cm","mass_g","no_material_added_or_removed"],"line":["axis_break","axis_max","axis_min","series","tick_step","value_unit","x_labels"],"angle_pair":["angles_degrees","ray_lengths","show_degree_labels"],"rotation":["direction","quarter_turns","radius","show_degree_label"],"adjacent_angles":["known_labels_degrees","ray_angles_degrees","ray_lengths","target_arc","vertex"],"grid_rectangle":["cell_side_cm","columns","rows","shaded_cells"],"coordinate_space":["axis_max","axis_names","dashed_projection_lines","origin","points","projection","projection_axes_degrees","tick"],"unit_square_union":["cell_side_cm","dimension_labels","occupied_cells","show_internal_edges"],"congruent_polygons":["correspondence","edge_labels","polygons","unit","vertex_labels"],"congruent_triangles_by_angles":["angles_degrees","base_length","correspondence","known_labels","unit"],"triangle_choices":["all_right_triangles","triangles","unit"],"triangle_sides":["side_lengths","unit"],"triangle_angles":["angle_labels","angles_degrees","base_length"],"circle":["circumference_label","diameter_label","radius","unit"],"unit_cube_array":["cell_side_cm","counts","show_hidden_edges"],"cube":["side_length","unit"],"open_box":["inner_dimensions","label_dimensions","unit","wall_thickness_cm"],"price_comparison":["offer_A","offer_B","original_price_yen"],"cylinder_net":["height","radius","rectangle_height_label","rectangle_width_expression","rectangle_width_label","unit"],"point_symmetry":["center","known_distance_label","point_A","target_distance_label","target_point","unit"],"regular_polygon":["circumradius","show_axes","sides"],"binary_tree_spec":["branch_labels","constraint","depth","render_all_leaves"],"complete_graph":["already_done_edges","excluded_vertices","show_edges","vertex_count","vertex_labels"],"grid_circle_estimate":["boundary_cell_weight","boundary_cells","cell_side_cm","circle_center","circle_radius","full_cells","show_cell_counts","show_counts_as_numbers","unit"],"square_minus_circle":["circle_center","circle_radius","shading","square_side","unit"],"triangular_prism":["base_area_label","base_vertices","height","height_label","unit"],"cuboid_approximation":["approximation_rule","bounding_dimensions","irregular_outline","unit"],"scaled_triangle":["angles_degrees","base_length","scale_factor","unit"],"scaled_grid_polygon":["grid_step","scale_factor","vertices"],"map_segment":["end_labels","length_cm","scale_denominator","unit"]};
 for(const [key,values] of Object.entries(ADD_KEYS))SUP[key]=[...new Set([...(SUP[key]||[]),...values])];
+/* 班1（6年 新しく 作る 問題：対称な図形・拡大図と縮図）。方眼の 図（候補の 点 ア・イ・ウ・エ、対称の 軸・中心、とちゅうまで かいた 図）と、ならべた 拡大図・縮図（辺・角・頂点の 名前） */
+const n1_D8=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]].map(norm);
+const n1_T=(x,y,t,sz,c)=>`<text x="${num(x)}" y="${num(y)}" text-anchor="middle" dominant-baseline="middle" font-size="${sz}" font-weight="bold" fill="${c||INK}" paint-order="stroke" stroke="#fff" stroke-width="${(sz*.2).toFixed(1)}" stroke-linejoin="round">${esc(t)}</text>`;
+R.n1_grid=function(f){const w=integer(f.w,8,40),h=integer(f.h,6,30),cs=Math.min(num(f.cs,34),470/w,300/h),FS=num(f.fs,22),pd=num(f.pad,30),W=w*cs+2*pd,H=h*cs+2*pd,T=p=>[pd+num(p[0])*cs,pd+(h-num(p[1]))*cs];let g='',top='';
+ if(!f.nogrid){for(let x=0;x<=w;x++)g+=ln(...T([x,0]),...T([x,h]),{c:GRID,w:1.2});for(let y=0;y<=h;y++)g+=ln(...T([0,y]),...T([w,y]),{c:GRID,w:1.2});}
+ const segs=[],boxes=[],put=(p,t,sz,c,dirs,r)=>{const hw=twid(t)/2*sz/16+2,hh=sz*.55,bx=boxes.filter(b=>Math.hypot(b[0]-p[0],b[1]-p[1])>1),q=pickSpot(dirs.map(d=>add(p,mul(d,r+Math.abs(d[0])*Math.max(0,hw-sz*.5)))),hw,hh,segs,bx,3);boxes.push([q[0],q[1],hw,hh]);return n1_T(q[0],q[1],t,sz,c);};
+ const PL=arr(f.polys).map(P=>{const Q=pts(P.p).map(T),cl=P.closed!==false;Q.forEach((q,i)=>{if(i<Q.length-1||cl)segs.push([q,Q[(i+1)%Q.length]]);});return [P,Q,cl];});
+ const LN=arr(f.lines).filter(s=>pts(s).length===2).map(s=>pts(s).map(T));LN.forEach(s=>segs.push(s));
+ const AX=pts(f.axis).length===2?pts(f.axis).map(T):null;if(AX)segs.push(AX);
+ PL.forEach(([P,Q,cl])=>{const fill=P.fill==='blue'?BLUE:P.fill==='none'?'none':PALE;g+=cl?`<polygon points="${Q.map(pn).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`:path('M'+Q.map(pn).join(' L'),'none',INK,3.2);});
+ LN.forEach(s=>g+=ln(...s[0],...s[1],{d:'8 5',w:2}));
+ if(AX)g+=ln(...AX[0],...AX[1],{d:'11 6',c:'#2f6f8f',w:3});
+ const dots=[];PL.forEach(([P,Q])=>arr(P.labels).forEach((v,i)=>{if(v!=null&&Q[i])dots.push(Q[i]);}));Object.values(f.points||{}).forEach(p=>pt(p)&&dots.push(T(p)));Object.values(f.cands||{}).forEach(p=>pt(p)&&dots.push(T(p)));if(pt(f.center))dots.push(T(f.center));dots.forEach(q=>boxes.push([q[0],q[1],8,8]));
+ PL.forEach(([P])=>{if(P.name!=null&&pt(P.name_at)){const q=T(P.name_at);top+=n1_T(q[0],q[1],P.name,FS,INK);boxes.push([q[0],q[1],twid(P.name)/2*FS/16+2,FS*.55]);}});
+ PL.forEach(([P,Q])=>{const c=Q.reduce((a,q)=>add(a,mul(q,1/Q.length)),[0,0]);arr(P.labels).forEach((v,i)=>{if(v==null||!Q[i])return;const o=norm(sub(Q[i],c)),ds=n1_D8.slice().sort((a,b)=>(b[0]*o[0]+b[1]*o[1])-(a[0]*o[0]+a[1]*o[1]));top+=dot(Q[i],4.5)+put(Q[i],v,FS,INK,ds,FS*.95);});});
+ if(pt(f.center)){const q=T(f.center);top+=dot(q,5.5)+put(q,f.center_label||'O',FS,INK,n1_D8,FS*.95);}
+ Object.entries(f.points||{}).forEach(([n,p])=>{if(!pt(p))return;const q=T(p);top+=dot(q,5)+put(q,n,FS,INK,n1_D8,FS*.95);});
+ Object.entries(f.cands||{}).forEach(([n,p])=>{if(!pt(p))return;const q=T(p);top+=`<circle cx="${num(q[0])}" cy="${num(q[1])}" r="8" fill="#fff" stroke="#c0392b" stroke-width="3.5"/>`+put(q,n,FS+2,'#c0392b',n1_D8,FS*1.1);});
+ return svg(W,H,g+top);};
+SUP.n1_grid=['w','h','cs','fs','pad','nogrid','polys','lines','axis','center','center_label','points','cands'];
+R.n1_sim=function(f){const P=pts(f.v),k=positive(f.k,2),n=P.length;if(n<3)return svg(440,160,'');
+ const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),wA=Math.max(...xs)-x0,hA=Math.max(...ys)-y0,W=520,gap=num(f.gap,100),pd=44,tt=(f.t1||f.t2)?30:0,s=Math.min((W-2*pd-gap)/(wA*(1+k)),num(f.hmax,230)/(hA*Math.max(1,k))),H=hA*Math.max(1,k)*s+2*pd+tt,base=H-pd-tt,left=(W-wA*(1+k)*s-gap)/2;
+ const QA=P.map(p=>[left+(p[0]-x0)*s,base-(p[1]-y0)*s]),QB=P.map(p=>[left+wA*s+gap+(p[0]-x0)*k*s,base-(p[1]-y0)*k*s]);let g='';
+ const inP=(Q,p)=>{let c=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++){const a=Q[i],b=Q[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+ const one=(Q,names,el,al,ra,tl)=>{let s2=polygon(Q);const c=Q.reduce((a,q)=>add(a,mul(q,1/Q.length)),[0,0]);
+   arr(ra).forEach(i=>{if(Q[i])s2+=rightMark(Q[i],Q[(i+n-1)%n],Q[(i+1)%n],11);});
+   arr(al).forEach((v,i)=>{if(v!=null&&Q[i])s2+=angleAt(Q,i,v);});
+   arr(el).forEach((v,i)=>{if(v==null||!Q[i])return;const a=Q[i],b=Q[(i+1)%n],m=mid(a,b),u=norm(sub(b,a));let nn=[-u[1],u[0]];if(inP(Q,add(m,mul(nn,6))))nn=mul(nn,-1);const t=textLabel(v,f.unit||'cm'),hw=twid(t)/2,off=10+Math.abs(nn[0])*hw+Math.abs(nn[1])*11;s2+=label(add(m,mul(nn,off)),v,f.unit||'cm',{s:16});});
+   arr(names).forEach((v,i)=>{if(v!=null&&Q[i])s2+=label(add(Q[i],mul(norm(sub(Q[i],c)),20)),v,'',{b:true});});
+   if(tl!=null){const xs2=Q.map(q=>q[0]);s2+=txt((Math.min(...xs2)+Math.max(...xs2))/2,base+pd-4+tt/2,tl,{s:17,b:1});}
+   return s2;};
+ g+=one(QA,f.n1,f.e1,f.a1,f.r1,f.t1)+one(QB,f.n2,f.e2,f.a2,f.r2,f.t2);return svg(W,H,g);};
+SUP.n1_sim=['v','k','n1','n2','e1','e2','a1','a2','r1','r2','t1','t2','unit','hmax','gap'];
 const RAW={...R};
 const invalidGeometry=s=>/\b(?:x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height)="(?:NaN|Infinity|-Infinity|undefined)"/.test(s)||/(?:NaN|Infinity|undefined)(?:[ ,]|$)/.test((s.match(/(?:points|d|transform)="[^"]*"/g)||[]).join(' '));
 function protect(fn){return function(f,...args){try{const out=fn(f&&typeof f==='object'&&!Array.isArray(f)?f:{},...args);return typeof out==='string'&&!invalidGeometry(out)?out:svg(440,120,'');}catch(_error){return svg(440,120,'');}};}
@@ -5571,11 +5751,13 @@ const G19HX={
  4:['平均値・中央値・最頻値の ちがいを 思い出そう。','いちばん 多い 値なら 最頻値、まん中なら 中央値。','目的に あわせて 代表値を えらぶ。']}
 };
 /* 前から ある コース別の ヒントで、問題に あわない ものを さしかえ（null＝その ヒントは 出さない） */
-const G19HF={'6-1':{6:['おって 重なるか、180°回して 重なるかを 考えよう。','頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。','線対称な 図形は 対称の 軸で おると 重なる。点対称な 図形は 対称の 中心の まわりに 180°回すと 重なる。']},
+const G19HF={'6-7':{7:["「Aと B」と「Bと A」を ちがう ものと みるかを 考えよう。", null, "役わりが ちがう ときは 順番を 考えて 数える（並べ方）。同じ 役わりの ときは 順番を 考えない（組み合わせ方）。"]},'6-9':{8:["並べかえた 形の たてと よこを、もとの 円と くらべよう。", "色の ちがう 部分が、もとの 円の どこから 来たかを 見よう。", "円を 細かく 等分して 並べかえると、長方形に 近づく。たて＝半径、よこ＝円周の 半分 なので、円の 面積＝半径×半径×3.14。"],9:["それぞれの 円周や 面積を 計算して くらべよう。", "何倍か＝イの 長さ（面積）÷アの 長さ（面積）だよ。", "半径が 2倍に なると 円周は 2倍、面積は 2×2＝4倍に なる。"]},
+ '6-10':{7:["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。", "その 面を 底面と みると、体積＝底面積×高さ で もとめられるよ。", "角柱の 底面は、向かい合う 合同な 2つの 面。立体が どう おかれて いても、底面を 見つければ 体積＝底面積×高さ。"]},
+ '6-1':{9:['対応する 点を 見つけよう。','対応する 点を むすぶ 直線は、対称の 中心を 通るよ。','点対称な 図形では、対応する 2つの 点を むすぶ 直線は 対称の 中心を 通り、中心から 2つの 点までの 長さは 等しい。'],6:['おって 重なるか、180°回して 重なるかを 考えよう。','頂点や 辺の まん中を 通る おり目を 図に かいて 数えよう。','線対称な 図形は 対称の 軸で おると 重なる。点対称な 図形は 対称の 中心の まわりに 180°回すと 重なる。']},
  '6-倍':{1:['どちらが もとに する 量かな。',null,'何倍かに あたる 大きさ＝もとに する 大きさ×何倍。'],2:['どちらを もとに するかを 見よう。','くらべる 量÷もとに する 量 を 分数で あらわそう。','何倍か＝くらべる 量÷もとに する 量。'],3:['わからないのは、もとに する 量かな、くらべる 量かな。','もとに する 量を □と して、□×分数＝わかって いる 量 の 式に しよう。','もとに する 量を □と して かけ算の 式に すると、□は わり算で もとめられる。']},   /* 校閲 6年 採否：役目と 量の 種類を かえた */
- '6-6':{4:['●が いちばん 多く つみあがって いる ところを さがそう。',null,'最頻値は、いちばん 多く 出て くる 値。']},
- '6-12':{2:['何分の一の 縮図かを たしかめよう。',null,'縮図では、対応する 辺の 長さが すべて 同じ 分数倍に なる。'],4:['対応する 辺の 長さを くらべよう。',null,'何倍か＝写した 図の 辺の 長さ÷もとの 辺の 長さ。'],6:['たても よこも 同じ 倍に なって いるかを 見よう。','たてと よこが それぞれ 何倍に なったか 計算しよう。','すべての 辺が 同じ 倍に なり、角が 等しい とき、拡大図・縮図に なる。']},
- '6-13':{7:['一方が 2倍、3倍に なると、もう一方は どう なるかな。','2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。','一方が 2倍、3倍に なると もう一方も 2倍、3倍に なるのが 比例。2分の1、3分の1に なるのが 反比例。']},
+ '6-6':{7:["ヒストグラムで 分かるのは、それぞれの 階級に 何人 いるか だよ。", "1人1人の 記録の 値は、ヒストグラムからは 分からないよ。", "ヒストグラムからは、階級ごとの 人数（度数）や、その 合計・割合が 分かる。1人1人の 記録や 平均値は 分からない。"],4:['●が いちばん 多く つみあがって いる ところを さがそう。',null,'最頻値は、いちばん 多く 出て くる 値。']},
+ '6-12':{9:['もとの 図の 辺が、方眼の 何ます 分かを 見よう。','よこも たても、同じ 倍の ますを 進もう。','拡大図・縮図は、対応する 辺の 長さを すべて 同じ 倍に し、対応する 角の 大きさを 等しく して かく。'],2:['何分の一の 縮図かを たしかめよう。',null,'縮図では、対応する 辺の 長さが すべて 同じ 分数倍に なる。'],4:['対応する 辺の 長さを くらべよう。',null,'何倍か＝写した 図の 辺の 長さ÷もとの 辺の 長さ。'],6:['たても よこも 同じ 倍に なって いるかを 見よう。','たてと よこが それぞれ 何倍に なったか 計算しよう。','すべての 辺が 同じ 倍に なり、角が 等しい とき、拡大図・縮図に なる。']},
+ '6-13':{8:["x が 0の とき、y は いくつかな。グラフの 形も 見よう。", "グラフの 上の 点を 読んで、y÷x や x×y を 計算して みよう。", "比例の グラフは 0の 点を 通る 直線。反比例の グラフは なめらかな 曲線。0の 点を 通らない 直線は、比例でも 反比例でも ない。"],7:['一方が 2倍、3倍に なると、もう一方は どう なるかな。','2倍、3倍なら 比例、2分の1、3分の1なら 反比例だよ。','一方が 2倍、3倍に なると もう一方も 2倍、3倍に なるのが 比例。2分の1、3分の1に なるのが 反比例。']},
  '6-14':{1:['知りたい ことは 何かを たしかめよう。',null,'目的に あった 調べ方を えらぶと、正しい しりょうが あつまる。'],4:['その 場面で 知りたいのは、ならした 値・まん中の 値・いちばん 多い 値の どれかな。',null,'目的に あわせて 代表値を えらぶ。']},   /* 校閲 6年 H1・H2・H3 */
  '2-2':{3:['1時間は 60分、1日は 24時間 だよ。','午前と 午後は それぞれ 12時間。昼の 12時（正午）で 分けて 考えよう。','1時間＝60分、1日＝24時間。午前と 午後は 12時間ずつ。']},
  '3-7':{5:['ボールの 直けいが いくつ ならんで いるかを 見よう。',null,'球の 直けいは 半けいの 2つ分。ならんだ ボールの 直けいを たすと はこの 長さに なる。']},
@@ -5587,7 +5769,118 @@ for(const [K,C] of Object.entries(G19HF)){const E=G19H[K];if(!E)continue;if(!E[3
 const g19H=(G,u,k)=>{const E=G19H[G+'-'+u];if(!E)return null;const o=(E[3]&&E[3][k])||E;return [o[0],o[1],o[2]];};
 /* 問題ごとの ヒント・解説（校閲 4年 B の 直し。v0.47.1）。[ヒント1, ヒント2, 解説]。null は「なし」、書かない（undefined）ものは コースの ものを つかう。
    ひな形の 問題は p.hx（WORDQ の hx）で 同じ 形に する */
-const G19HQ={"6-1-2-06":["対応する 点を むすぶ 直線と、対称の 軸が つくる 角を 見よう。",null,"点Bと 点Fは 対応する 点。対応する 2つの 点を むすぶ 直線は、対称の 軸と 垂直に 交わる。"],
+const G19HQ={"6-13-3-13":["たての じくで、60gの ところを さがそう。","そこから よこに 進んで グラフと 交わる 点を 見つけ、まっすぐ 下に たどろう。","y が 60の ところから よこに 進むと、x が 4の ところで グラフと 交わる。だから 4m。（1mで 15gなので、60÷15＝4 でも もとめられる）"],
+"6-13-3-14":["たての じくで、15cmの ところを さがそう。","そこから よこに 進んで グラフと 交わる 点を 見つけ、まっすぐ 下に たどろう。","y が 15の ところから よこに 進むと、x が 6の ところで グラフと 交わる。だから 6分後。（1分で 2.5cm ふえるので、15÷2.5＝6 でも もとめられる）"],
+"6-13-3-15":["x が 4の ところで、Aと Bの 深さを それぞれ 読もう。",null,"x が 4の とき、Aは 8cm、Bは 4cm。8－4＝4。"],
+"6-13-3-16":["y が 6の ところから よこに 進んで、Aと Bの グラフと 交わる 点を さがそう。",null,"深さが 6cmに なるのは、Aは 3分後、Bは 6分後。6－3＝3。"],
+"6-13-8-01":["x が 2倍、3倍に なると、y が 2分の1、3分の1に なるのは どれかな。","グラフの 上の 点を えらんで、x×y を 計算して みよう。","ウは 1×12、2×6、3×4…と x×y が いつも 12なので 反比例。反比例の グラフは なめらかな 曲線に なる。イは x が ふえると y が へるが、x×y が 同じに ならないので 反比例 では ない。"],
+"6-13-8-02":["x が 2倍、3倍に なると、y が 2分の1、3分の1に なるのは どれかな。","グラフの 上の 点を えらんで、x×y を 計算して みよう。","アは 1×8、2×4、4×2、8×1と x×y が いつも 8なので 反比例。反比例の グラフは なめらかな 曲線に なる。ウは 右下がりの 直線で、x×y が 同じに ならないので 反比例 では ない。"],
+"6-13-8-03":["比例の グラフは、どんな 点を 通る 直線かな。","x が 0の とき、y が いくつに なって いるかを 見よう。","イは 0の 点を 通る 直線なので 比例（y＝1.5×x）。アも 直線だが、x が 0の とき y が 4で、0の 点を 通らないので 比例 では ない。ウは 反比例。"],
+"6-13-8-04":["x が 0の とき、y は いくつかな。","比例の グラフは 0の 点を 通る 直線、反比例の グラフは 曲線だよ。","x が 0の とき y が 2で、0の 点を 通らない（y＝x＋2）。直線でも 0の 点を 通らないので 比例 では なく、反比例でも ない。"],
+"6-13-8-05":["グラフの 上の 点の x と y を 読んで、x×y を 計算して みよう。",null,"1×6、2×3、3×2、6×1と、x×y が いつも 6。だから 反比例。反比例の グラフは なめらかな 曲線に なる。"],
+"6-13-2-13":["y÷x は いつも 同じ 数に なるよ。","6本で 540円なら、1本では いくらかな。","540÷6＝90。1本 90円なので、y＝90×x。"],
+"6-13-2-14":["y÷x を 計算して みよう。",null,"5÷2＝2.5、10÷4＝2.5…と y÷x は いつも 2.5。だから y＝2.5×x。"],
+"6-13-6-13":["x×y は いつも 同じ 数に なるよ。","人数×1人分の まい数は、何まいに なるかな。","人数×1人分＝全部の まい数 なので、x×y＝24。だから y＝24÷x。"],
+"6-13-6-14":["x×y は いつも 同じ 数に なるよ。","速さ×時間は、何に なるかな。","道のりは 60×15＝900m。速さ×時間＝道のり なので x×y＝900。だから y＝900÷x。"],
+"6-13-6-15":["x×y を 計算して みよう。",null,"2×12＝24、3×8＝24…と x×y は いつも 24。だから y＝24÷x。"],
+"6-13-6-16":["x×y を 計算して みよう。",null,"1×40＝40、2×20＝40…と x×y は いつも 40。だから y＝40÷x。"],
+"6-13-6-17":["x×y を 計算して みよう。",null,"2×15＝30、3×10＝30…と x×y は いつも 30。だから y＝30÷x。"],
+"6-6-1-13":[undefined,undefined,"合計は 42＋38＋45＋41＋47＋42＝255。255÷6＝42.5。"],
+"6-6-1-14":[undefined,undefined,"合計は 8.4＋9.1＋8.8＋9.5＋8.7＝44.5。44.5÷5＝8.9。"],
+"6-6-1-15":[undefined,undefined,"合計は 45＋30＋60＋50＋40＋35＋55＝315。315÷7＝45。"],
+"6-6-5-13":["□は どの 階級の 度数かな。","「40以上」は 40を ふくみ、「45未満」は 45を ふくまないよ。","40回以上 45回未満に 入るのは 40、40、41、42、43、44、44の 7人。45回は つぎの 階級に 入る。"],
+"6-6-5-14":["□は どの 階級の 度数かな。","「10以上」は 10を ふくみ、「15未満」は 15を ふくまないよ。","10分以上 15分未満に 入るのは 10、10、12、13、14の 5人。15分は つぎの 階級に 入る。"],
+"6-6-5-15":["□は どの 階級の 度数かな。","「25以上」は 25を ふくみ、「30未満」は 30を ふくまないよ。","25回以上 30回未満に 入るのは 25、25、26、27、29の 5人。"],
+"6-6-5-16":["いちばん 多い 度数と、全体の 人数を 調べよう。","割合＝くらべる 量÷もとに する 量。百分率は それを 100倍 しよう。","全体は 3＋8＋14＋11＋4＝40人。いちばん 多いのは 20分以上 30分未満の 14人。14÷40＝0.35 で 35%。"],
+"6-6-6-13":["いちばん 高い 柱を さがそう。",null,"いちばん 高い 柱は 40回以上 45回未満で、9人。度数が いちばん 多い 階級は 40回以上 45回未満。"],
+"6-6-6-14":["いちばん 高い 柱の 人数と、全体の 人数を 調べよう。","割合＝くらべる 量÷もとに する 量。百分率は それを 100倍 しよう。","全体は 2＋4＋8＋5＋1＝20人。いちばん 多いのは 20回以上 25回未満の 8人。8÷20＝0.4 で 40%。"],
+"6-6-6-15":["いちばん 高い 柱の 人数と、全体の 人数を 調べよう。","割合＝くらべる 量÷もとに する 量。百分率は それを 100倍 しよう。","全体は 2＋4＋9＋6＋4＝25人。いちばん 多いのは 20分以上 30分未満の 9人。9÷25＝0.36 で 36%。"],
+"6-6-7-01":["ヒストグラムで 分かるのは、それぞれの 階級に 何人 いるか だよ。","1人1人の 記録の 値は、ヒストグラムからは 分からないよ。","45回以上は 45〜50回の 6人と 50〜55回の 4人で 10人。ヒストグラムからは、1人1人の 記録（いちばん よい 記録や 40回の 人数）や 平均値は 分からない。"],
+"6-6-7-02":["ヒストグラムで 分かるのは、それぞれの 階級に 何人 いるか だよ。","1人1人の 記録の 値は、ヒストグラムからは 分からないよ。","全体の 人数（25人）、10分以上 15分未満の 人数（6人）、15分以上の 人数（5＋2＝7人）は 柱から 分かる。いちばん 長い 人が 20分以上 25分未満に いる ことは 分かるが、何分かは 分からない。"],
+"6-6-7-03":["180cm以上の 人数と、全体の 人数を 調べよう。","割合＝くらべる 量÷もとに する 量 だよ。","180cm以上は 4＋1＝5人、全体は 2＋5＋8＋4＋1＝20人。5÷20＝0.25 で 25%。だから 正しい。"],
+"6-6-7-04":["20回は どの 階級に 入るかな。","その 階級の 人の 1人1人の 記録まで 分かるかな。","20回は 20回以上 25回未満の 階級に 入る。この 階級には 8人 いるが、1人1人が 何回かは ヒストグラムからは 分からない。だから「20回の 人が いる」かは 分からない。"],
+"6-6-7-05":["全体は 何人かな。中央値は 小さい ほうから 何番めの 記録かな。","小さい 階級から 順に、人数を たして いこう。","全体は 25人なので、中央値は 小さい ほうから 13番めの 記録。40分未満が 2＋4＝6人、60分未満が 6＋6＝12人、80分未満が 12＋5＝17人。13番めは 60分以上 80分未満に 入る。"],
+"6-7-1-07":["2番めが Cの とき、3番めと 4番めには だれが 来るかな。","同じ 人は 2回 出て こないよ。","Aが 先頭、Cが 2番めの とき、のこりは Bと D。上の 枝が B→D なので、下の 枝は D→B。アは D。"],
+"6-7-2-07":["百の位が 2の とき、のこりの カードは 何かな。",null,"百の位が 2の とき、のこりは 1と 3。上の 枝が 1→3 なので、下の 枝は 3→1。アは 3。"],
+"6-7-4-13":["アの ますは、どの チームと どの チームの 試合かな。","「Aと C」と「Cと A」は 同じ 試合だよ。","アは Aと Cの 試合。イは Cと Aの 試合で、アと 同じ 試合。ウは Bと D、エは Dと Cの 試合。"],
+"6-7-4-14":["それぞれの ますが、どの チームと どの チームかを 読もう。",null,"イは Bと Bの ます。同じ チームどうしは 試合を しないので、イの ますは 試合を 表さない。アは Dと C、ウは Aと Eの 試合。"],
+"6-7-1-08":["Aが 先頭の ときは 何通りかな。","先頭が B、C、Dの ときも、同じ 数だけ 並び方が あるよ。","Aが 先頭の ときは 図の 6通り。先頭が B、C、Dの ときも 6通りずつ なので、6×4＝24通り。"],
+"6-7-2-08":["十の位が 1の ときは 何通りかな。","十の位が 2、3、4、5の ときも、同じ 数だけ あるよ。","十の位が 1の ときは 12・13・14・15の 4通り。十の位は 1〜5の 5通り あるので、4×5＝20通り。"],
+"6-7-1-09":["上が 赤の ときは 何通りかな。","上の 色は 何通り あるかな。","上が 赤の ときは 図の 6通り。上が 青・黄・緑の ときも 6通りずつ。上の 色は 4通り あるので、6×4＝24通り。"],
+"6-7-5-10":["3人を 選ぶと、選ばれない 人は 何人かな。",null,"5人から 3人を 選ぶと、選ばれない 2人が 決まる。だから 5人から 2人を 選ぶ 選び方と 同じ 数（10通り）に なる。"],
+"6-7-5-11":["選ぶ 3色を 決めると、選ばない 色も 決まるよ。","選ばない 2色の 選び方を 数えよう。","3色を 選ぶ ことは、選ばない 2色を 選ぶ ことと 同じ。5色から 2色を 選ぶ 選び方は、赤青・赤黄・赤緑・赤白・青黄・青緑・青白・黄緑・黄白・緑白の 10通り。"],
+"6-7-5-12":["選ぶ 4種類を 決めると、選ばない 花も 決まるよ。","選ばない 2種類の 選び方を 数えよう。","4種類を 選ぶ ことは、選ばない 2種類を 選ぶ ことと 同じ。6種類から 2種類を 選ぶ 選び方は 5＋4＋3＋2＋1＝15通り。"],
+"6-7-7-01":["2人の 役わりが ちがうか、同じかを 考えよう。",null,"アは 役わりが ちがうので、「Aが 委員長・Bが 副委員長」と「Bが 委員長・Aが 副委員長」は ちがう 決め方。イは 2人とも 図書係なので、「Aと B」と「Bと A」は 同じ 決め方。"],
+"6-7-7-02":["アの 12通りの 中に、同じ 2人の 組は 何回ずつ 出て くるかな。",null,"アの 12通りには、「Aと B」「Bと A」の ように 同じ 2人の 組が 2回ずつ 入って いる。イは 順番を 考えないので、12÷2＝6通り。"],
+"6-7-7-03":["2つの 役わりが ちがうか、同じかを 考えよう。",null,"班長と 副班長は 役わりが ちがうので、順番を 考えて 数える（並べ方）。図書係 2人や 果物 2種類は 順番を 考えない（組み合わせ方）。"],
+"6-7-7-04":["班長と 副班長の 20通りの 中に、同じ 2人の 組は 何回ずつ 出て くるかな。",null,"班長と 副班長の 20通りには、同じ 2人の 組が 2回ずつ 入って いる（Aが 班長・Bが 副班長 と、Bが 班長・Aが 副班長）。図書係 2人は 順番を 考えないので、20÷2＝10通り。"],
+"6-9-8-01":["並べかえた 形の たての 辺は、もとの 円では どこに あった 線かな。","1つ1つの 形は、円の 中心から 円周まで の 2本の 線で かこまれて いるよ。","たての 辺は、等分した 1つの 形の まっすぐな 辺。これは 円の 中心から 円周までの 線だから 半径。"],
+"6-9-8-02":["イの ところには、どの 色の 曲線が 並んで いるかな。","上の だいだい色の 曲線は、もとの 円の 上 半分の 円周だよ。","よこには、円周の うち だいだい色の 部分（上 半分）が 並ぶ。だから イは 円周の 半分。円周 ぜんぶは、上と 下に 半分ずつ 分かれて いる。"],
+"6-9-8-03":["?の ところは、もとの 円の どこに あたるかな。","?は 円周の 半分。円周＝直径×3.14 だよ。","?は 円周の 半分。直径は 5×2＝10cm、円周は 10×3.14＝31.4cm。その 半分で 31.4÷2＝15.7。"],
+"6-9-8-04":["長方形の たてと よこは、もとの 円の どこに あたるかな。","たて＝半径、よこ＝円周の 半分。長方形の 面積＝たて×よこ だよ。","たては 半径で 4cm。よこは 円周の 半分で 4×2×3.14÷2＝12.56cm。面積は 4×12.56＝50.24。これは 半径×半径×3.14 と 同じ。"],
+"6-9-9-01":["それぞれの 円周の 長さを 計算して くらべよう。","何倍か＝イの 円周÷アの 円周 だよ。","アの 円周は 3×2×3.14＝18.84cm、イは 6×2×3.14＝37.68cm。37.68÷18.84＝2。半径が 2倍なら 円周も 2倍。"],
+"6-9-9-02":["それぞれの 面積を 計算して くらべよう。","半径×半径 の ところが、それぞれ いくつに なるかな。","アの 面積は 3×3×3.14＝28.26cm²、イは 6×6×3.14＝113.04cm²。113.04÷28.26＝4。半径が 2倍なら、面積は 2×2＝4倍。"],
+"6-9-9-03":["アは 直径、イは 半径が かいて あるよ。","アの 半径に なおして から くらべよう。","アの 半径は 4÷2＝2cm。円周は アが 4×3.14＝12.56cm、イが 6×2×3.14＝37.68cm。37.68÷12.56＝3。半径が 3倍なので 円周も 3倍。"],
+"6-9-9-04":["アの 半径を 先に もとめよう。","それぞれの 面積を 計算して、イ÷ア を しよう。","アの 半径は 4÷2＝2cm。面積は アが 2×2×3.14＝12.56cm²、イが 6×6×3.14＝113.04cm²。113.04÷12.56＝9。半径が 3倍なら、面積は 3×3＝9倍。"],
+"6-9-3-11":["図の 長さは 半径かな、直径かな。","直径の 半分が 半径。半円の 面積＝半径×半径×3.14÷2 だよ。","図の 16cm は 直径なので、半径は 16÷2＝8cm。8×8×3.14÷2＝100.48。"],
+"6-9-3-12":["図の 長さは 半径かな、直径かな。","直径の 半分が 半径。半円の 面積＝半径×半径×3.14÷2 だよ。","図の 28cm は 直径なので、半径は 28÷2＝14cm。14×14×3.14÷2＝307.72。"],
+"6-9-4-11":["図の 長さは、もとの 円の 直径だよ。","半径を もとめて、半径×半径×3.14÷4 を 計算しよう。","直径が 44cmなので、半径は 44÷2＝22cm。22×22×3.14÷4＝379.94。"],
+"6-9-7-13":["まわりは、曲線の 部分と まっすぐな 部分で できて いるよ。","曲線は 円周の 半分（直径×3.14÷2）。まっすぐな 部分は 直径だよ。","曲線の 部分は 18×3.14÷2＝28.26cm。まっすぐな 部分は 直径で 18cm。28.26＋18＝46.26。"],
+"6-9-7-14":["まわりは、曲線 1つと まっすぐな 線 2本で できて いるよ。","まっすぐな 線は 2本とも 半径。曲線は 円周の 4分の1 だよ。","曲線の 部分は 24×3.14÷4＝18.84cm。まっすぐな 線は 半径 12cmが 2本で 24cm。18.84＋24＝42.84。"],
+"6-9-5-13":["長方形と、両はしの 半円に 分けて 考えよう。","両はしの 半円 2つを 合わせると、円 1つ分に なるよ。","長方形は 10×6＝60cm²。両はしの 半円 2つで 直径 6cmの 円 1つ分、3×3×3.14＝28.26cm²。60＋28.26＝88.26。"],
+"6-9-5-14":["下に 出た 小さい 半円と、へこんだ 小さい 半円を 見くらべよう。","小さい 半円を 1つ うつすと、大きい 半円に なるよ。","下に 出た 小さい 半円を、へこんだ ところに うつすと、直径 12cmの 大きい 半円に なる。半径は 6cmで、6×6×3.14÷2＝56.52。"],
+"6-9-5-15":["正方形と、4つの 半円に 分けて 考えよう。","半円 4つで、直径 8cmの 円 2つ分だよ。","正方形は 8×8＝64cm²。半円 4つは 直径 8cmの 円 2つ分で、4×4×3.14×2＝100.48cm²。64＋100.48＝164.48。"],
+"6-9-7-15":["まわりは、まっすぐな 線と 曲線で できて いるよ。点線は まわりに 入らないよ。","両はしの 曲線 2つを 合わせると、直径 8cmの 円周 1つ分。","まっすぐな 線は 12cmが 2本で 24cm。曲線 2つで 直径 8cmの 円周 1つ分、8×3.14＝25.12cm。24＋25.12＝49.12。"],
+"6-9-7-16":["まわりは 曲線 3つで できて いるよ。点線は 入らないよ。","大きい 半円の 曲線と、小さい 半円の 曲線 2つを たそう。","大きい 半円の 曲線は 16×3.14÷2＝25.12cm。小さい 半円の 曲線は 8×3.14÷2＝12.56cmが 2つで 25.12cm。25.12＋25.12＝50.24。"],
+"6-9-7-17":["まわりは 曲線 4つで できて いるよ。点線の 正方形は 入らないよ。","半円の 曲線 2つで、直径 6cmの 円周 1つ分 だよ。","半円の 曲線は 6×3.14÷2＝9.42cm。それが 4つで 9.42×4＝37.68。（直径 6cmの 円周 2つ分 と 同じ）"],
+"6-10-1-13":["底面は どの 面かな。底面の 三角形の 底辺と 高さを 見つけよう。","三角形の 高さは、底辺に 垂直な 点線だよ。5cmは 高さでは ないよ。","底面積は 8×4÷2＝16cm²。体積＝底面積×高さ で 16×7＝112。"],
+"6-10-1-14":["底面の 三角形の 底辺と 高さを 見つけよう。","高さは 三角形の 外に ある 点線。底辺を のばした 線に 垂直だよ。","底面は 底辺 6cm、高さ 5cmの 三角形で、6×5÷2＝15cm²。体積は 15×7＝105。"],
+"6-10-1-15":["底面は 台形だよ。上底・下底・高さを 見つけよう。","台形の 面積＝（上底＋下底）×高さ÷2。5cmは 高さでは ないよ。","底面の 台形の 面積は （3＋9）×4÷2＝24cm²。体積は 24×6＝144。"],
+"6-10-1-16":["底面は 台形だよ。上底・下底・高さを 見つけよう。","まず 底面積を もとめて、角柱の 高さを かけよう。台形の 高さと 角柱の 高さは ちがうよ。","底面の 台形の 面積は （4＋9）×6÷2＝39cm²。角柱の 高さは 5cmで、39×5＝195。"],
+"6-10-5-13":["体積＝底面積×高さ だよ。","底面積を □と して、□×5＝120 の 式に しよう。","□×5＝120 だから、□＝120÷5＝24。底面積は 24cm²。"],
+"6-10-5-14":["体積＝底面積×高さ だよ。","底面積を □と して、□×6＝132 の 式に しよう。","□×6＝132 だから、□＝132÷6＝22。底面積は 22cm²。"],
+"6-10-5-15":["体積＝底面積×高さ だよ。","底面積を □と して、□×7＝197.82 の 式に しよう。","□×7＝197.82 だから、□＝197.82÷7＝28.26。底面積は 28.26cm²。"],
+"6-10-7-01":["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。","前の L字形の 面を 底面と みると、高さは おくゆきの 5cmだよ。","前の L字形の 面が 底面。底面積は 9×3＋4×4＝43cm²（たての 7cmから 3cmを ひいて 4cm）。高さは 5cmで、43×5＝215。"],
+"6-10-7-02":["上の 面の 形を 見よう。","上の L字形の 面を 底面と みると、高さは 4cmだよ。","上の L字形の 面が 底面。底面積は 8×3＋3×3＝33cm²（6cmから 3cmを ひいた 3cm）。高さは 4cmで、33×4＝132。"],
+"6-10-7-03":["前の 面の 形を 見よう。","前の 面を 底面と みると、高さは おくゆきの 5cm。底面積は 大きい 長方形から へこみを ひこう。","前の 面が 底面。底面積は 10×6－4×3＝48cm²。高さは 5cmで、48×5＝240。"],
+"6-10-7-04":["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。","右の 台形の 面を 底面と みると、高さは 10cmだよ。","右の 台形の 面が 底面。底面積は （2＋5）×6÷2＝21cm²。高さは 10cmで、21×10＝210。"],
+"6-10-7-05":["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。","下に ついて いる 面が 底面とは かぎらないよ。","アの L字形の 面と、その 反対がわの 面は、形も 大きさも 同じで 平行。この 2つが 底面。ほかの 面は どれも 底面に 垂直な 長方形。"],
+"6-10-7-06":["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。","ねかせて ある 角柱だよ。五角形の 面は どこかな。","ウの 五角形の 面と、その 反対がわの 面は、形も 大きさも 同じで 平行。この 2つが 底面。アや イは 長方形の 側面。"],
+"6-10-7-07":["向かい合って いて、形も 大きさも 同じ 2つの 面を さがそう。","前の 面と 右の 面は 長方形。上の 面の 形は どうかな。","イの 面と、下の 面は、形も 大きさも 同じで 平行。この 2つが 底面。アや ウは 底面に 垂直な 長方形。"],
+   /* ↓ 6年 新しい 問題（班1：対称な図形・拡大図と縮図） */
+"6-1-1-13":["点線で 2つに 分けた 両がわを くらべよう。","頂点から 点線に 垂直な 線を ひき、反対がわの 同じ きょりに 頂点が あるか 見よう。","長方形を 対角線で 折ると、角が はみ出して ぴったり 重ならない。長方形の 対称の 軸は、向かい合う 辺の まん中を むすぶ 2本だけ。"],
+"6-1-1-14":["点線で 2つに 分けた 両がわを くらべよう。","頂点から 点線に 垂直な 線を ひき、反対がわの 同じ きょりに 頂点が あるか 見よう。","点線（よこの 直線）で 折ると、上と 下が ぴったり 重なる。対称の 軸は、よこや ななめの ことも ある。"],
+"6-1-1-15":["点線で 2つに 分けた 両がわを くらべよう。","頂点から 点線に 垂直な 線を ひき、反対がわの 同じ きょりに 頂点が あるか 見よう。","この 図形は ひし形（4つの 辺が 5ずつ 等しい）。ひし形は 対角線で 折ると ぴったり 重なるので、ななめの 点線は 対称の 軸。"],
+"6-1-1-16":["点線で 2つに 分けた 両がわを くらべよう。","頂点から 点線に 垂直な 線を ひき、反対がわの 同じ きょりに 頂点が あるか 見よう。","平行四辺形を よこの 点線で 折ると、上の 辺と 下の 辺が ずれて ぴったり 重ならない。平行四辺形には 対称の 軸が ない。"],
+"6-1-2-13":["よこの 点線で 折ると、?の 角と 重なる 角は どれかな。","対応する 角の 大きさは 等しいよ。","点線で 折ると、?の 角は 135°の 角と ぴったり 重なる。対応する 角の 大きさは 等しいので 135°。"],
+"6-1-2-14":["直線ACで 折ると、辺CDと 重なる 辺は どれかな。","対応する 辺の 長さは 等しいよ。","直線ACで 折ると、辺CDは 辺CBと 重なる。対応する 辺の 長さは 等しいので 3cm。"],
+"6-1-2-15":["直線ADで 折ると、点Cと 点Dは どの 点と 重なるかな。","点Dは 対称の 軸の 上に あるよ。","直線ADで 折ると、点Cは 点Eと 重なり、軸の 上の 点Dは 動かない。だから 辺CDに 対応する 辺は 辺ED。"],
+"6-1-2-16":["直線ADで 折ると、点Cは どの 点と 重なるかな。","軸が よこの ときは、上と 下が 重なるよ。","直線AD（よこの 軸）で 折ると、点Cは 点Eと 重なる。だから 角Cに 対応する 角は 角E。"],
+"6-1-2-17":["直線ADで 折ると、点Bと 点Cは どの 点と 重なるかな。","辺の はしの 点が どちらも 重なる 辺を さがそう。","ななめの 直線ADで 折ると、点Bは 点Fと、点Cは 点Eと 重なる。だから 辺BCに 対応する 辺は 辺FE。"],
+"6-1-3-13":["点Bから 対称の 軸まで、何ます あるかな。","軸の 反対がわに、同じ ますの 数だけ 進んだ ところだよ。","点Bは 対称の 軸から 左へ 3ます。対応する 点は 同じ 高さで 軸から 右へ 3ますの ウ。アは 形を そのまま 右に うつした 位置、イは 点Cに 対応する 点。"],
+"6-1-3-14":["点Cから 対称の 軸まで、何ます あるかな。","軸が よこの ときは、軸の 下に 同じ ますの 数だけ 進むよ。","点Cは 対称の 軸から 上へ 2ます。対応する 点は 軸から 下へ 2ますの ア。イは 点Bに 対応する 点、ウは 形を そのまま 下に うつした 位置。"],
+"6-1-9-01":["対応する 点を むすぶ 直線は、どれも 対称の 中心を 通るよ。","2本の 点線の 両方の 上に ある 点を さがそう。","点Aと 点D、点Bと 点Eは 対応する 点。対応する 点を むすぶ 直線は、どれも 対称の 中心を 通るので、2本の 直線が 交わる イが 対称の 中心。アは 直線ADの 上だけ、ウは 直線BEの 上だけ。"],
+"6-1-9-02":["対応する 2つの 点を 直線で むすんで みよう。","点Aと 点C、点Bと 点Dを むすぶ 2本の 直線が 交わる 点を さがそう。","点Aと 点C、点Bと 点Dが 対応する 点。直線ACも 直線BDも エを 通るので、エが 対称の 中心（点Aから 右へ 4ます、上へ 2ます で、点Cまでの ちょうど まん中）。アは 直線ACの 上だけ、イは 直線BDの 上だけ。"],
+"6-1-9-03":["点Aに 対応する 点は どれかな。点Bに 対応する 点は どれかな。","対応する 点を むすぶ 直線は、対称の 中心を 通るよ。","180°回すと、点Aは 点Dに、点Bは 点Eに 重なる。対応する 点を むすぶ 直線 ADと BEは どちらも 対称の 中心を 通るので、交わる 点が 中心。ACや BDは 対応する 点を むすんで いない。"],
+"6-1-9-04":["点Bと 点Oを むすぶ 直線を、Oの 先へ のばそう。","点Bから 点Oまでと 同じ ますの 数だけ、同じ 向きに 進もう。","点Bから 点Oへは 右へ 3ます、下へ 3ます。点Oから さらに 右へ 3ます、下へ 3ます 進んだ ウが 対応する 点。アは 左右だけ、イは 上下だけ 反対に した 位置。"],
+"6-1-9-05":["点Cと 点Oを むすぶ 直線を、Oの 先へ のばそう。","点Cから 点Oまでと 同じ ますの 数だけ、同じ 向きに 進もう。","点Cから 点Oへは 右へ 1ます、下へ 2ます。点Oから さらに 右へ 1ます、下へ 2ます 進んだ アが 対応する 点。イは 上下だけ、ウは 左右だけ 反対に した 位置。"],
+"6-12-1-13":["辺ABと 辺EFの 長さから、何倍の 拡大図かを 見よう。","?の 辺は、辺BCに 対応する 辺だよ。","辺ABが 3cm、対応する 辺EFが 9cmなので 3倍の 拡大図。?の 辺FGは 辺BCに 対応するので 2×3＝6。"],
+"6-12-2-13":["辺ABと 辺EFの 長さから、何分の一の 縮図かを 見よう。","?の 辺は、辺CDに 対応する 辺だよ。","辺ABが 9cm、対応する 辺EFが 3cmなので 3分の1の 縮図。?の 辺GHは 辺CDに 対応するので 6÷3＝2。"],
+"6-12-3-13":["?の 角に 対応する 角は どれかな。","拡大図では、対応する 角の 大きさは 変わらないよ。","角Bに 対応する 角は 角F。拡大図でも 対応する 角の 大きさは 等しいので 70°。"],
+"6-12-3-14":["?の 角に 対応する 角は どれかな。","四角形の 4つの 角の 和は 360°だよ。","角Hに 対応する 角は 角D。角Dは 360°－95°－60°－125°＝80°。縮図でも 対応する 角の 大きさは 等しいので 80°。"],
+"6-12-4-13":["長さが わかって いる 辺の うち、対応する 2つの 辺を さがそう。","辺FGに 対応する 辺は 辺BCだよ。","辺FGに 対応する 辺は 辺BC。2÷6＝3分の1なので、3分の1の 縮図。辺AB（9cm）と くらべると まちがえる。"],
+"6-12-6-11":["もとの 図の たてと よこは 何ますかな。","たても よこも 同じ 倍に なって いるかを 見よう。","もとの 図は よこ 2ます、たて 3ます。イは よこ 4ます、たて 6ますで、どちらも 2倍なので 拡大図。アは どちらにも 2ます たした 形、ウは たてが 3ますの まま。"],
+"6-12-6-12":["もとの 図の 下の 辺、上の 辺、高さは 何ますかな。","どの 長さも 同じ 分数倍に なって いるかを 見よう。","もとの 図は 下の 辺 6ます、上の 辺 4ます、高さ 4ます。アは 3ます、2ます、2ますで、どれも 2分の1なので 縮図。イは どれも 3ます ひいた 形、ウは 高さが 4ますの まま。"],
+"6-12-6-13":["もとの 図の たてと よこは 何ますかな。","たても よこも 同じ 倍に なって いるかを 見よう。","もとの 図は よこ 2ます、たて 1ます。ウは よこ 6ます、たて 3ますで、どちらも 3倍なので 拡大図。アは どちらにも 2ます たした 形、イは よこが 3倍、たてが 2倍。"],
+"6-12-6-14":["正三角形の 角の 大きさは どう なって いるかな。","3つの 辺の 長さの 関係は、どの 正三角形でも 同じかな。","正三角形は どれも 3つの 角が 60°で、3つの 辺の 長さが 等しい。だから 辺の 長さの 比が いつも 同じに なり、拡大図・縮図の 関係に なる。"],
+"6-12-6-15":["円の 形は、大きさが ちがうと 変わるかな。","半径を 何倍か すると、もう一方の 円に なるかな。","円は どれも 同じ 形で、半径を 何倍か すると もう一方の 円に なる。だから いつも 拡大図・縮図の 関係に なる。"],
+"6-12-6-16":["角の 大きさが いつも 同じに なるか 考えよう。","ひし形の 角の 大きさは、いつも 同じかな。","正三角形・円・正方形は、どれも 形が 同じで、いつも 拡大図・縮図の 関係に なる。ひし形は 4つの 辺の 長さが 等しくても、角の 大きさが ちがう ことが あるので、いつも なるとは かぎらない。"],
+"6-12-9-01":["点Aから 点Cへ、よこに 何ます、たてに 何ます 進むかな。","点Dから、よこも たても 2倍の ますを 進もう。","点Aから 点Cへは 右へ 2ます、上へ 2ます。2倍の 拡大図では、点Dから 右へ 4ます、上へ 4ます 進んだ エが 頂点F。ウは 2倍に して いない、アは たてだけ、イは よこだけ 2倍。"],
+"6-12-9-02":["点Aから 点Dへ、よこに 何ます、たてに 何ます 進むかな。","点Eから、よこも たても 2分の1の ますを 進もう。","点Aから 点Dへは 右へ 4ます、上へ 6ます。2分の1の 縮図では、点Eから 右へ 2ます、上へ 3ます 進んだ ウが 頂点H。アは よこだけ、イは たてだけ 2分の1に した 位置。"],
+"6-12-9-03":["点Bから 点Dまで、よこに 何ます、たてに 何ます 進むかな。","点Bから、その 2倍の ますを 進もう。","点Bから 点Dへは 右へ 3ます、上へ 2ます。2倍の 拡大図では、点Bから 右へ 6ます、上へ 4ます 進んだ イ（BDの 長さの 2倍）。アは 1.5倍、ウは 3倍の ところ。"],
+"6-12-9-04":["点Aから 点Cまで、よこに 何ます、たてに 何ます 進むかな。","点Aから、その 2分の1の ますを 進もう。","点Aから 点Cへは 右へ 8ます、上へ 4ます。2分の1の 縮図では、点Aから 右へ 4ます、上へ 2ます 進んだ ア（ACの まん中）。イは 4分の1、ウは 4分の3の ところ。"],
+"6-12-9-05":["辺の 長さを 3倍に すると、角の 大きさは どう なるかな。","角Eは 角Bに、角Fは 角Cに 対応するよ。","拡大図では、対応する 角の 大きさは 等しい。辺EFを 辺BCの 3倍に かき、角Eは 角Bと 同じ 45°、角Fは 角Cと 同じ 65°に して、2本の 辺が 交わる 点を 頂点Dに する。角を 3倍に すると 135°＋195°で 180°を こえて しまう。"],
+"6-1-2-06":["対応する 点を むすぶ 直線と、対称の 軸が つくる 角を 見よう。",null,"点Bと 点Fは 対応する 点。対応する 2つの 点を むすぶ 直線は、対称の 軸と 垂直に 交わる。"],
 "6-1-2-07":["点Bに 対応する 点は どれかな。","BGと GFの 長さを くらべよう。","点Bと 点Fは 対応する 点なので、BGと GFの 長さは 等しい。2＋2＝4。"],
 "6-1-2-09":["辺EDに 対応する 辺を さがそう。","対応する 辺の 長さは 等しいよ。","辺EDに 対応するのは 辺CD。対応する 辺の 長さは 等しいので 8cm。"],
 "6-1-5-06":["180°回すと 角Fと 重なる 角を さがそう。","対応する 角の 大きさは 等しいよ。","180°回すと 角Fは 角Cと 重なる。点対称な 図形では、対応する 角の 大きさも 等しいので 135°。"],
@@ -6254,7 +6547,7 @@ const g19Unit=t=>{const m=String(t).match(/(?:なん|何)\s?(cm³|cm²|m³|m²|k
 const G19UNIT={"4-倍3-1-01": "倍", "4-倍3-1-02": "倍", "4-倍3-1-03": "倍", "4-倍3-1-04": "倍", "4-倍3-1-05": "倍", "4-倍3-1-06": "倍", "4-倍3-1-07": "倍", "4-倍3-1-08": "倍", "4-倍3-1-09": "倍", "4-倍3-1-10": "倍", "4-倍3-1-11": "倍", "4-倍3-1-12": "倍", "4-倍3-2-01": "倍", "4-倍3-2-02": "倍", "4-倍3-2-03": "倍", "4-倍3-2-04": "倍", "4-倍3-2-05": "倍", "4-倍3-2-06": "倍", "4-倍3-2-07": "倍", "4-倍3-2-08": "倍", "4-倍3-2-09": "倍", "4-倍3-2-10": "倍", "4-倍3-2-11": "倍", "4-倍3-2-12": "倍"};
 /* 図を 大きく 見せる コース（図の まわりの よはくを けずって 大きく する。校閲 4年 B の S5）。'学年-単元-コース' */
 /* 表を HTMLの 表で 出す コース（ひな形の 表と 同じ 形・字の 大きさ。校閲 4年 S5） */
-const G19HTBL=new Set(['4-7-1','4-7-2','4-7-3','4-7-4','5-4-1','5-4-4','6-6-5']);   /* 6年 度数分布表（校閲 6年 S5） */   /* 5年 平均（校閲 5年 S5） */
+const G19HTBL=new Set(['6-6-1','4-7-1','4-7-2','4-7-3','4-7-4','5-4-1','5-4-4','6-6-5']);   /* 6年 度数分布表（校閲 6年 S5） */   /* 5年 平均（校閲 5年 S5） */
 const g19FreqT=f=>{const e=f.class_edges||[],c=f.counts||[];return {headers:[`階級（${f.unit||''}）`,'度数（人）'],values:e.slice(0,-1).map((lo,i)=>[`${lo}以上 ${e[i+1]}未満`,c[i]])};};   /* 度数分布表も HTMLの 表で（字を 大きく。校閲 6年 S5） */
 /* 図の 上に 題（何の 記録か。校閲 6年 S2・S5） */
 const g19Ttl=(sv,t)=>{if(!sv||!t)return sv;const m=String(sv).match(/viewBox="([-\d.]+)[\s,]+([-\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)"/);if(!m)return sv;const [x,y,w,h]=m.slice(1).map(Number),e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -6265,7 +6558,7 @@ function g19Tbl(f){const e=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<
   const head=`<tr>${RL.length?th(f.corner||'',';font-size:15px'):''}${H.map(c=>th(c)).join('')}</tr>`,body=V.map((r,i)=>`<tr>${RL.length?th(RL[i]):''}${r.map(td).join('')}</tr>`).join('');
   return `<div style="margin:4px auto;text-align:center;font-size:18px;line-height:1.25">${f.title?`<div style="font-weight:bold;font-size:17px;margin-bottom:3px">${e(f.title)}</div>`:''}<table style="border-collapse:collapse;font-size:18px;margin:0 auto">${head}${body}</table></div>`;}
 window.__g19Tbl=g19Tbl;   /* 文章題の ひな形（WORDQ）から 同じ 形の 表を 使う（校閲 6年 採否） */
-const G19TIGHT=new Set(["6-12-2", "6-12-3", "6-12-4", "6-10-1", "6-10-5", "4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1", "6-1-2", "6-1-3", "6-1-5", "6-12-1", "6-12-7", "6-9-2", "6-9-3", "6-9-4", "6-9-5", "6-9-6", "6-9-7", "6-10-2", "6-10-3", "6-7-3", "6-7-4", "6-13-3", "6-14-2", "6-14-3", "6-6-2", "6-6-3", "6-6-4", "6-6-6"]);   /* 6年（校閲 6年 S5） */   /* 5年（校閲 5年 S5） */
+const G19TIGHT=new Set(["6-6-7", "6-9-8", "6-9-9", "6-10-7", "6-1-9", "6-12-9", "6-12-2", "6-12-3", "6-12-4", "6-10-1", "6-10-5", "4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1", "6-1-2", "6-1-3", "6-1-5", "6-12-1", "6-12-7", "6-9-2", "6-9-3", "6-9-4", "6-9-5", "6-9-6", "6-9-7", "6-10-2", "6-10-3", "6-7-3", "6-7-4", "6-13-3", "6-14-2", "6-14-3", "6-6-2", "6-6-3", "6-6-4", "6-6-6"]);   /* 6年（校閲 6年 S5） */   /* 5年（校閲 5年 S5） */
 /* 評価問題の 単元（g19_）：プリントの ひな形（WORDQ・FIGQ）で 数を かえた 問題を 足す（v0.39.0）。
    同じ 問題ばかり 出ないように。たねを きめて 作るので、何回 よんでも 同じ ならび（ノート・問題番号が かわらない） */
 const G19MORE={},G19MORE_N=24;
@@ -6292,7 +6585,8 @@ function g19FromW(o,kind){const h=String(o.prompt).replace(/□/g,'<span class="
 function g19FromF(q,kind){if(q.kind==='fill')return g19FromFill(q,kind);if(q.kind==='choice'){const p=g19FromW(q,kind);if(p)p.key='f.'+q.key;return p;}const A=g19Ans(q.answer);if(!A)return null;
   return Object.assign({kind,key:'f.'+q.key,lv:0,g19:true,gen:true,read:q.prompt,html:String(q.prompt)+` <span class="box"></span>${q.unit?' '+q.unit:''}`,fig:g19Fig(q.media),wexp:q.explain},A);}
 /* 校閲（先生の 採否）で コースから はずした 問題。番号は 欠番に して、データには のこす。アプリの コースには 出さず、苦手の 復習プリント（類題）に だけ 使う */
-const G19_MOREKIND={'g19_5_18:c1':'c2','g19_6_6:c6':'c5'},G19_NOMORE=new Set(['g19_5_2:c4','g19_5_20:c2','g19_6_9:c1','g19_6_9:c6','g19_6_9:c7']),G19_MIN3=new Set(['g19_4_2']),G19_RETIRED=new Set(["4-2-6-02", "4-2-6-03", "4-2-6-04", "4-2-6-06", "4-2-6-08", "4-2-6-09", "4-2-6-10", "4-2-1-01", "4-2-1-02", "4-2-1-04", "4-2-1-06", "4-2-1-07", "4-2-1-08", "4-2-1-11", "4-2-1-12", "4-2-2-02", "4-2-2-04", "4-2-2-05", "4-2-2-06", "4-2-2-07", "4-2-2-09", "4-2-2-10", "4-2-2-11", "4-2-3-02", "4-2-3-03", "4-2-3-05", "4-2-3-06", "4-2-3-07", "4-2-3-09", "4-2-3-10", "4-2-3-11", "4-2-4-01", "4-2-4-02", "4-2-4-04", "4-2-4-05", "4-2-4-06", "4-2-4-07", "4-2-4-08", "4-2-4-10", "4-2-5-01", "4-2-5-05", "4-2-5-06", "4-2-5-08", "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "5-13-1-01", "5-13-1-02", "5-13-1-08", "5-13-1-09", "5-13-1-10", "5-13-1-11", "5-13-1-12", "5-13-2-01", "5-13-2-03", "5-13-2-05", "5-13-2-06", "5-13-2-07", "5-13-2-08", "5-13-2-09", "5-13-2-10", "5-14-3-03", "5-14-3-04", "5-14-3-08", "5-14-3-10", "5-14-3-12", "5-14-6-06", "5-14-6-08", "5-14-6-10", "5-14-6-12", "5-15-1-03", "5-15-1-04", "5-15-1-06", "5-15-1-07", "5-15-1-08", "5-15-1-09", "5-15-1-10", "5-15-1-12", "5-15-2-04", "5-15-2-05", "5-15-2-08", "5-15-2-09", "5-15-2-10", "5-15-2-11", "5-15-2-12", "5-15-3-02", "5-15-3-04", "5-15-3-06", "5-15-3-07", "5-15-3-08", "5-15-3-09", "5-15-3-10", "5-15-5-02", "5-15-5-04", "5-15-5-07", "5-15-5-08", "5-15-5-09", "5-15-5-10", "5-15-5-11", "5-16-1-06", "5-16-1-07", "5-16-1-09", "5-16-1-12", "5-16-4-10", "5-16-4-11", "5-16-4-12", "5-16-5-03", "5-16-5-07", "5-17-1-02", "5-17-1-03", "5-17-1-04", "5-17-1-05", "5-17-1-08", "5-17-1-10", "5-17-1-11", "5-17-1-12", "5-17-3-03", "5-17-3-04", "5-17-3-05", "5-17-3-07", "5-17-3-09", "5-17-3-10", "5-17-3-11", "5-17-3-12", "5-17-4-02", "5-17-4-03", "5-17-4-05", "5-17-4-07", "5-17-4-08", "5-17-4-09", "5-17-4-10", "5-17-5-02", "5-17-5-06", "5-17-5-07", "5-17-5-09", "5-17-5-10", "5-17-5-11", "5-17-5-12", "5-18-1-03", "5-18-1-04", "5-18-1-05", "5-18-1-07", "5-18-1-08", "5-18-1-09", "5-18-1-10", "5-18-1-12", "5-18-2-02", "5-18-2-04", "5-18-2-06", "5-18-2-07", "5-18-2-08", "5-18-2-09", "5-18-2-11", "5-18-2-12", "5-18-3-02", "5-18-3-06", "5-18-3-07", "5-18-3-08", "5-18-3-09", "5-18-3-10", "5-18-3-11", "5-18-3-12", "5-18-4-04", "5-18-4-06", "5-18-4-07", "5-18-4-09", "5-18-4-10", "5-18-4-11", "5-18-4-12", "5-19-1-02", "5-19-1-03", "5-19-1-05", "5-19-1-06", "5-19-1-09", "5-19-1-11", "5-19-2-04", "5-19-2-05", "5-19-2-06", "5-19-2-08", "5-19-3-01", "5-19-3-04", "5-19-3-07", "5-19-3-08", "5-19-4-03", "5-19-4-04", "5-19-4-05", "5-19-5-04", "5-19-5-05", "5-19-5-07", "5-19-5-08", "5-19-5-09", "5-19-5-10", "5-19-5-11", "5-19-5-12", "5-20-1-05", "5-20-1-06", "5-20-1-07", "5-20-1-08", "5-20-3-02", "5-20-3-03", "5-20-3-05", "5-20-3-06", "5-20-3-07", "5-20-3-08", "5-20-3-09", "5-20-3-10", "5-20-3-12", "5-2-1-02", "5-2-1-03", "5-2-1-05", "5-2-1-06", "5-2-1-07", "5-2-1-09", "5-2-1-10", "5-2-1-12", "5-2-3-02", "5-2-3-03", "5-2-3-04", "5-2-3-06", "5-2-3-07", "5-2-3-08", "5-2-3-11", "5-2-3-12", "5-9-1-02", "5-9-1-03", "5-9-1-05", "5-9-1-06", "5-9-1-09", "5-9-1-12", "5-9-2-02", "5-9-2-04", "5-9-2-05", "5-9-2-07", "5-9-2-09", "5-9-2-11", "5-9-2-12", "5-9-3-02", "5-9-3-03", "5-9-3-05", "5-9-3-08", "5-9-3-09", "5-9-3-11", "5-9-3-12", "5-9-4-04", "5-9-4-05", "5-9-4-06", "5-9-4-08", "5-9-4-09", "5-倍-1-03", "5-倍-1-06", "5-倍-1-08", "5-倍-1-09", "5-倍-1-10", "5-倍-1-12", "5-倍-2-02", "5-倍-2-03", "5-倍-2-05", "5-倍-2-07", "5-倍-2-08", "5-倍-2-10", "5-倍-2-11", "5-倍-2-12", "5-倍-3-05", "5-倍-3-06", "5-倍-3-07", "5-倍-3-08", "5-倍-3-09", "5-倍-3-10", "5-倍-3-11", "5-9-5-06", "5-9-5-09", "5-9-5-12", "5-2-2-02", "5-2-2-03", "5-2-2-05", "5-2-2-06", "5-2-2-08", "5-2-2-09", "5-2-2-10", "5-2-2-12", "6-1-1-05", "6-1-1-08", "6-1-1-09", "6-1-1-10", "6-1-1-11", "6-1-2-03", "6-1-2-04", "6-1-2-05", "6-1-2-08", "6-1-2-10", "6-1-2-11", "6-1-2-12", "6-1-3-02", "6-1-3-04", "6-1-3-05", "6-1-3-07", "6-1-3-08", "6-1-3-09", "6-1-3-10", "6-1-3-12", "6-1-5-04", "6-1-5-05", "6-1-5-07", "6-1-5-08", "6-1-5-11", "6-1-6-02", "6-1-6-05", "6-1-6-07", "6-1-6-09", "6-1-6-11", "6-10-3-02", "6-10-3-08", "6-10-3-09", "6-10-3-10", "6-10-3-11", "6-10-4-02", "6-10-4-05", "6-10-4-06", "6-10-4-07", "6-10-4-08", "6-10-4-09", "6-10-4-10", "6-10-4-11", "6-10-6-04", "6-10-6-05", "6-10-6-06", "6-10-6-08", "6-10-6-09", "6-10-6-10", "6-10-6-11", "6-10-6-12", "6-12-1-03", "6-12-1-04", "6-12-1-05", "6-12-1-07", "6-12-1-08", "6-12-1-09", "6-12-1-10", "6-12-1-12", "6-12-2-04", "6-12-2-05", "6-12-2-06", "6-12-2-07", "6-12-2-08", "6-12-2-10", "6-12-2-11", "6-12-2-12", "6-12-3-03", "6-12-3-04", "6-12-3-06", "6-12-3-07", "6-12-3-08", "6-12-3-10", "6-12-3-11", "6-12-3-12", "6-12-4-03", "6-12-4-05", "6-12-4-07", "6-12-4-08", "6-12-4-09", "6-12-4-10", "6-12-4-11", "6-12-4-12", "6-12-5-02", "6-12-5-05", "6-12-5-06", "6-12-5-10", "6-12-5-12", "6-12-6-04", "6-12-6-05", "6-12-6-06", "6-12-6-09", "6-12-6-10", "6-12-7-03", "6-12-7-06", "6-12-7-07", "6-12-7-08", "6-12-7-09", "6-13-1-04", "6-13-1-06", "6-13-1-07", "6-13-1-08", "6-13-1-09", "6-13-1-10", "6-13-1-11", "6-13-1-12", "6-13-2-02", "6-13-2-05", "6-13-2-07", "6-13-2-08", "6-13-2-09", "6-13-2-10", "6-13-2-11", "6-13-2-12", "6-13-3-03", "6-13-3-04", "6-13-3-05", "6-13-3-06", "6-13-3-07", "6-13-3-08", "6-13-3-09", "6-13-3-10", "6-13-4-02", "6-13-4-05", "6-13-4-06", "6-13-4-08", "6-13-4-09", "6-13-4-10", "6-13-4-11", "6-13-4-12", "6-13-5-02", "6-13-5-04", "6-13-5-05", "6-13-5-07", "6-13-5-08", "6-13-5-09", "6-13-5-11", "6-13-5-12", "6-13-6-01", "6-13-6-02", "6-13-6-06", "6-13-6-07", "6-13-6-08", "6-13-6-09", "6-13-6-10", "6-13-6-11", "6-13-7-11", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-2-02", "6-14-2-04", "6-14-2-06", "6-14-2-08", "6-14-2-09", "6-14-2-11", "6-14-2-12", "6-14-3-04", "6-14-3-05", "6-14-3-06", "6-14-3-07", "6-14-3-08", "6-14-3-10", "6-14-3-11", "6-14-3-12", "6-14-4-01", "6-6-1-04", "6-6-1-05", "6-6-1-06", "6-6-1-07", "6-6-1-08", "6-6-1-10", "6-6-1-11", "6-6-1-12", "6-6-2-04", "6-6-2-05", "6-6-2-06", "6-6-2-07", "6-6-2-08", "6-6-2-09", "6-6-2-11", "6-6-3-02", "6-6-3-03", "6-6-3-05", "6-6-3-09", "6-6-3-11", "6-6-3-12", "6-6-4-02", "6-6-4-03", "6-6-4-04", "6-6-4-07", "6-6-4-08", "6-6-4-09", "6-6-4-10", "6-6-4-11", "6-6-5-04", "6-6-5-05", "6-6-5-07", "6-6-5-08", "6-6-5-09", "6-6-5-11", "6-6-5-12", "6-6-6-04", "6-6-6-05", "6-6-6-06", "6-6-6-07", "6-6-6-10", "6-6-6-11", "6-7-2-01", "6-7-2-06", "6-7-3-02", "6-7-3-05", "6-7-3-08", "6-7-4-01", "6-7-4-02", "6-7-4-03", "6-7-4-04", "6-7-4-05", "6-7-4-06", "6-7-4-08", "6-7-4-10", "6-7-5-02", "6-7-5-03", "6-7-5-04", "6-7-5-06", "6-7-5-07", "6-7-5-09", "6-7-6-06", "6-7-6-08", "6-9-1-05", "6-9-5-02", "6-9-5-05", "6-9-5-06", "6-9-5-07", "6-9-5-08", "6-9-5-10", "6-9-5-12", "6-9-6-05", "6-9-6-06", "6-9-6-07", "6-9-6-09", "6-9-6-10", "6-9-6-11", "6-9-6-12", "6-9-7-03", "6-9-7-05", "6-9-7-06", "6-9-7-09", "6-9-7-12", "6-倍-1-01", "6-倍-1-03", "6-倍-1-04", "6-倍-1-06", "6-倍-1-08", "6-倍-1-09", "6-倍-1-11", "6-倍-1-12", "6-倍-2-03", "6-倍-2-04", "6-倍-2-05", "6-倍-2-06", "6-倍-2-07", "6-倍-2-09", "6-倍-2-10", "6-倍-2-12", "6-倍-3-01", "6-倍-3-04", "6-倍-3-05", "6-倍-3-08", "6-倍-3-09", "6-倍-3-10", "6-倍-3-11", "6-倍-3-12"]),G19_NOPRINT=new Set(['4-2-6-04', "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "6-7-5-06", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-3-04", "6-14-3-05", "6-14-3-08", "6-14-3-10", "6-14-3-12", "6-14-4-01"]);
+const G19_MOREKIND={'g19_5_18:c1':'c2','g19_6_6:c6':'c5'},G19_NOMORE=new Set(['g19_6_9:c8','g19_6_9:c9','g19_6_1:c9','g19_6_12:c9','g19_5_2:c4','g19_5_20:c2','g19_6_9:c1','g19_6_9:c6','g19_6_9:c7']),G19_MIN3=new Set(['g19_4_2']),G19_RETIRED=new Set(["4-2-6-02", "4-2-6-03", "4-2-6-04", "4-2-6-06", "4-2-6-08", "4-2-6-09", "4-2-6-10", "4-2-1-01", "4-2-1-02", "4-2-1-04", "4-2-1-06", "4-2-1-07", "4-2-1-08", "4-2-1-11", "4-2-1-12", "4-2-2-02", "4-2-2-04", "4-2-2-05", "4-2-2-06", "4-2-2-07", "4-2-2-09", "4-2-2-10", "4-2-2-11", "4-2-3-02", "4-2-3-03", "4-2-3-05", "4-2-3-06", "4-2-3-07", "4-2-3-09", "4-2-3-10", "4-2-3-11", "4-2-4-01", "4-2-4-02", "4-2-4-04", "4-2-4-05", "4-2-4-06", "4-2-4-07", "4-2-4-08", "4-2-4-10", "4-2-5-01", "4-2-5-05", "4-2-5-06", "4-2-5-08", "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "5-13-1-01", "5-13-1-02", "5-13-1-08", "5-13-1-09", "5-13-1-10", "5-13-1-11", "5-13-1-12", "5-13-2-01", "5-13-2-03", "5-13-2-05", "5-13-2-06", "5-13-2-07", "5-13-2-08", "5-13-2-09", "5-13-2-10", "5-14-3-03", "5-14-3-04", "5-14-3-08", "5-14-3-10", "5-14-3-12", "5-14-6-06", "5-14-6-08", "5-14-6-10", "5-14-6-12", "5-15-1-03", "5-15-1-04", "5-15-1-06", "5-15-1-07", "5-15-1-08", "5-15-1-09", "5-15-1-10", "5-15-1-12", "5-15-2-04", "5-15-2-05", "5-15-2-08", "5-15-2-09", "5-15-2-10", "5-15-2-11", "5-15-2-12", "5-15-3-02", "5-15-3-04", "5-15-3-06", "5-15-3-07", "5-15-3-08", "5-15-3-09", "5-15-3-10", "5-15-5-02", "5-15-5-04", "5-15-5-07", "5-15-5-08", "5-15-5-09", "5-15-5-10", "5-15-5-11", "5-16-1-06", "5-16-1-07", "5-16-1-09", "5-16-1-12", "5-16-4-10", "5-16-4-11", "5-16-4-12", "5-16-5-03", "5-16-5-07", "5-17-1-02", "5-17-1-03", "5-17-1-04", "5-17-1-05", "5-17-1-08", "5-17-1-10", "5-17-1-11", "5-17-1-12", "5-17-3-03", "5-17-3-04", "5-17-3-05", "5-17-3-07", "5-17-3-09", "5-17-3-10", "5-17-3-11", "5-17-3-12", "5-17-4-02", "5-17-4-03", "5-17-4-05", "5-17-4-07", "5-17-4-08", "5-17-4-09", "5-17-4-10", "5-17-5-02", "5-17-5-06", "5-17-5-07", "5-17-5-09", "5-17-5-10", "5-17-5-11", "5-17-5-12", "5-18-1-03", "5-18-1-04", "5-18-1-05", "5-18-1-07", "5-18-1-08", "5-18-1-09", "5-18-1-10", "5-18-1-12", "5-18-2-02", "5-18-2-04", "5-18-2-06", "5-18-2-07", "5-18-2-08", "5-18-2-09", "5-18-2-11", "5-18-2-12", "5-18-3-02", "5-18-3-06", "5-18-3-07", "5-18-3-08", "5-18-3-09", "5-18-3-10", "5-18-3-11", "5-18-3-12", "5-18-4-04", "5-18-4-06", "5-18-4-07", "5-18-4-09", "5-18-4-10", "5-18-4-11", "5-18-4-12", "5-19-1-02", "5-19-1-03", "5-19-1-05", "5-19-1-06", "5-19-1-09", "5-19-1-11", "5-19-2-04", "5-19-2-05", "5-19-2-06", "5-19-2-08", "5-19-3-01", "5-19-3-04", "5-19-3-07", "5-19-3-08", "5-19-4-03", "5-19-4-04", "5-19-4-05", "5-19-5-04", "5-19-5-05", "5-19-5-07", "5-19-5-08", "5-19-5-09", "5-19-5-10", "5-19-5-11", "5-19-5-12", "5-20-1-05", "5-20-1-06", "5-20-1-07", "5-20-1-08", "5-20-3-02", "5-20-3-03", "5-20-3-05", "5-20-3-06", "5-20-3-07", "5-20-3-08", "5-20-3-09", "5-20-3-10", "5-20-3-12", "5-2-1-02", "5-2-1-03", "5-2-1-05", "5-2-1-06", "5-2-1-07", "5-2-1-09", "5-2-1-10", "5-2-1-12", "5-2-3-02", "5-2-3-03", "5-2-3-04", "5-2-3-06", "5-2-3-07", "5-2-3-08", "5-2-3-11", "5-2-3-12", "5-9-1-02", "5-9-1-03", "5-9-1-05", "5-9-1-06", "5-9-1-09", "5-9-1-12", "5-9-2-02", "5-9-2-04", "5-9-2-05", "5-9-2-07", "5-9-2-09", "5-9-2-11", "5-9-2-12", "5-9-3-02", "5-9-3-03", "5-9-3-05", "5-9-3-08", "5-9-3-09", "5-9-3-11", "5-9-3-12", "5-9-4-04", "5-9-4-05", "5-9-4-06", "5-9-4-08", "5-9-4-09", "5-倍-1-03", "5-倍-1-06", "5-倍-1-08", "5-倍-1-09", "5-倍-1-10", "5-倍-1-12", "5-倍-2-02", "5-倍-2-03", "5-倍-2-05", "5-倍-2-07", "5-倍-2-08", "5-倍-2-10", "5-倍-2-11", "5-倍-2-12", "5-倍-3-05", "5-倍-3-06", "5-倍-3-07", "5-倍-3-08", "5-倍-3-09", "5-倍-3-10", "5-倍-3-11", "5-9-5-06", "5-9-5-09", "5-9-5-12", "5-2-2-02", "5-2-2-03", "5-2-2-05", "5-2-2-06", "5-2-2-08", "5-2-2-09", "5-2-2-10", "5-2-2-12", "6-1-1-05", "6-1-1-08", "6-1-1-09", "6-1-1-10", "6-1-1-11", "6-1-2-03", "6-1-2-04", "6-1-2-05", "6-1-2-08", "6-1-2-10", "6-1-2-11", "6-1-2-12", "6-1-3-02", "6-1-3-04", "6-1-3-05", "6-1-3-07", "6-1-3-08", "6-1-3-09", "6-1-3-10", "6-1-3-12", "6-1-5-04", "6-1-5-05", "6-1-5-07", "6-1-5-08", "6-1-5-11", "6-1-6-02", "6-1-6-05", "6-1-6-07", "6-1-6-09", "6-1-6-11", "6-10-3-02", "6-10-3-08", "6-10-3-09", "6-10-3-10", "6-10-3-11", "6-10-4-02", "6-10-4-05", "6-10-4-06", "6-10-4-07", "6-10-4-08", "6-10-4-09", "6-10-4-10", "6-10-4-11", "6-10-6-04", "6-10-6-05", "6-10-6-06", "6-10-6-08", "6-10-6-09", "6-10-6-10", "6-10-6-11", "6-10-6-12", "6-12-1-03", "6-12-1-04", "6-12-1-05", "6-12-1-07", "6-12-1-08", "6-12-1-09", "6-12-1-10", "6-12-1-12", "6-12-2-04", "6-12-2-05", "6-12-2-06", "6-12-2-07", "6-12-2-08", "6-12-2-10", "6-12-2-11", "6-12-2-12", "6-12-3-03", "6-12-3-04", "6-12-3-06", "6-12-3-07", "6-12-3-08", "6-12-3-10", "6-12-3-11", "6-12-3-12", "6-12-4-03", "6-12-4-05", "6-12-4-07", "6-12-4-08", "6-12-4-09", "6-12-4-10", "6-12-4-11", "6-12-4-12", "6-12-5-02", "6-12-5-05", "6-12-5-06", "6-12-5-10", "6-12-5-12", "6-12-6-04", "6-12-6-05", "6-12-6-06", "6-12-6-09", "6-12-6-10", "6-12-7-03", "6-12-7-06", "6-12-7-07", "6-12-7-08", "6-12-7-09", "6-13-1-04", "6-13-1-06", "6-13-1-07", "6-13-1-08", "6-13-1-09", "6-13-1-10", "6-13-1-11", "6-13-1-12", "6-13-2-02", "6-13-2-05", "6-13-2-07", "6-13-2-08", "6-13-2-09", "6-13-2-10", "6-13-2-11", "6-13-2-12", "6-13-3-03", "6-13-3-04", "6-13-3-05", "6-13-3-06", "6-13-3-07", "6-13-3-08", "6-13-3-09", "6-13-3-10", "6-13-4-02", "6-13-4-05", "6-13-4-06", "6-13-4-08", "6-13-4-09", "6-13-4-10", "6-13-4-11", "6-13-4-12", "6-13-5-02", "6-13-5-04", "6-13-5-05", "6-13-5-07", "6-13-5-08", "6-13-5-09", "6-13-5-11", "6-13-5-12", "6-13-6-01", "6-13-6-02", "6-13-6-06", "6-13-6-07", "6-13-6-08", "6-13-6-09", "6-13-6-10", "6-13-6-11", "6-13-7-11", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-2-02", "6-14-2-04", "6-14-2-06", "6-14-2-08", "6-14-2-09", "6-14-2-11", "6-14-2-12", "6-14-3-04", "6-14-3-05", "6-14-3-06", "6-14-3-07", "6-14-3-08", "6-14-3-10", "6-14-3-11", "6-14-3-12", "6-14-4-01", "6-6-1-04", "6-6-1-05", "6-6-1-06", "6-6-1-07", "6-6-1-08", "6-6-1-10", "6-6-1-11", "6-6-1-12", "6-6-2-04", "6-6-2-05", "6-6-2-06", "6-6-2-07", "6-6-2-08", "6-6-2-09", "6-6-2-11", "6-6-3-02", "6-6-3-03", "6-6-3-05", "6-6-3-09", "6-6-3-11", "6-6-3-12", "6-6-4-02", "6-6-4-03", "6-6-4-04", "6-6-4-07", "6-6-4-08", "6-6-4-09", "6-6-4-10", "6-6-4-11", "6-6-5-04", "6-6-5-05", "6-6-5-07", "6-6-5-08", "6-6-5-09", "6-6-5-11", "6-6-5-12", "6-6-6-04", "6-6-6-05", "6-6-6-06", "6-6-6-07", "6-6-6-10", "6-6-6-11", "6-7-2-01", "6-7-2-06", "6-7-3-02", "6-7-3-05", "6-7-3-08", "6-7-4-01", "6-7-4-02", "6-7-4-03", "6-7-4-04", "6-7-4-05", "6-7-4-06", "6-7-4-08", "6-7-4-10", "6-7-5-02", "6-7-5-03", "6-7-5-04", "6-7-5-06", "6-7-5-07", "6-7-5-09", "6-7-6-06", "6-7-6-08", "6-9-1-05", "6-9-5-02", "6-9-5-05", "6-9-5-06", "6-9-5-07", "6-9-5-08", "6-9-5-10", "6-9-5-12", "6-9-6-05", "6-9-6-06", "6-9-6-07", "6-9-6-09", "6-9-6-10", "6-9-6-11", "6-9-6-12", "6-9-7-03", "6-9-7-05", "6-9-7-06", "6-9-7-09", "6-9-7-12", "6-倍-1-01", "6-倍-1-03", "6-倍-1-04", "6-倍-1-06", "6-倍-1-08", "6-倍-1-09", "6-倍-1-11", "6-倍-1-12", "6-倍-2-03", "6-倍-2-04", "6-倍-2-05", "6-倍-2-06", "6-倍-2-07", "6-倍-2-09", "6-倍-2-10", "6-倍-2-12", "6-倍-3-01", "6-倍-3-04", "6-倍-3-05", "6-倍-3-08", "6-倍-3-09", "6-倍-3-10", "6-倍-3-11", "6-倍-3-12"]),G19_NOPRINT=new Set(['4-2-6-04', "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "6-7-5-06", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-3-04", "6-14-3-05", "6-14-3-08", "6-14-3-10", "6-14-3-12", "6-14-4-01"]);
+const G19_LATE=new Set(['6-1-9','6-12-9','6-9-8','6-9-9','6-10-7','6-13-8','6-6-7','6-7-7']);   /* 足した コース（学年-単元-コース）。ステージの 番号を ずらさない ため、さいごに ならべる */
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
     for(const U of units){const wid=`math.g${G}.${U.area==='katachi'?'B':U.area==='kurabe'?'C':'D'}.u${U.u}`,sk='g19_'+G+'_'+U.u;
@@ -6304,8 +6598,9 @@ window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const 
         else{p.ans=ans;p.choices=(ch||[]).map(c=>({v:String(c),label:String(c)}));if(!p.choices.some(c=>c.v===ans))return;}
         if(G19_RETIRED.has(id)){if(!G19_NOPRINT.has(id))ret.push(p);}else qs.push(p);}));
       const MP=p=>{const o=Object.assign({},p);if(G===6&&U.u==='倍'&&typeof o.html==='string')o.html=o.html.replace(/(\d+)\/(\d+)(?=倍)/g,'<span class="fr"><span>$1</span><span>$2</span></span>');/* 問題文の 分数を たての 分数に（校閲 6年 S1・Q3） */if(G>=4&&typeof o.ans==='number'&&!o.fin&&!(o.choices&&o.choices.length))o.dec=true;/* 4年から「.」キーを いつも 出す（答えが 小数だと 分からない ように） */if(G>=3){const f=t=>typeof t==='string'?t.replace(/なん(?=\s?(?:[a-zA-Z%℃]|人|こ|本|まい|倍|ばい|円|分|回|時間|時|秒|点|角形|通り|試合|ページ|さつ|番|日|度))/g,'何'):t;o.html=f(o.html);o.read=f(o.read);}return o;};SKILLS[sk]={id:wid,name:U.name,digits:true,retired:ret.map(MP),all:()=>[...qs,...g19More(sk,G,qs)].map(MP)/* 3年から「何cm」「何人」（教科書と 同じ。v0.44.2） */,hintN:p=>g19HL(G,U.u,p).length,hint:(p,st)=>{const L=g19HL(G,U.u,p);return L[st-1]||L[0]||'';},reveal:p=>{const X=p.hx||G19HQ[p.key];if(X&&X[2])return X[2];if(p.wexp)return p.wexp;const H=g19H(G,U.u,String(p.kind).slice(1));return H?H[2]:'';}}; // 文は そのまま かえし、出す ときに 学年に あわせる（用語は 漢字＋ふりがな）
-      const st=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=(G19_MIN3.has(sk)||G>=5?3:5)).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k)]);
-      if(st.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,g19u:U.u});}}
+      const st0=U.c.filter(C=>qs.filter(p=>p.kind==='c'+C.k).length>=(G19_MIN3.has(sk)||G>=5?3:5)).map(C=>[C.n,sk,(k=>p=>p.kind===k)('c'+C.k),undefined,`${G}-${U.u}-${C.k}`]);
+      const st=st0.filter(x=>!G19_LATE.has(x[4])).map(x=>x.slice(0,4)),late=st0.filter(x=>G19_LATE.has(x[4])).map(x=>x.slice(0,4));   /* あとから 足した コースは、ほかの ステージ（あたらしい 答え方）の あとに ならべる。前から ある ステージの 番号（クリアの 記録）が ずれない ように（6年 足す 問題） */
+      if(st.length+late.length<1)continue;(WORLDS[G][U.area]=WORLDS[G][U.area]||[]).push({id:wid,name:U.name,st,late,g19u:U.u});}}
   const KN={2:{add:4,sub:5,num1000:8,kufu:8.5,add3d:9,kuku1:12,kuku2:13,kuku3:14,num10000:17},3:{kake:1,div:3,add4:4,rem:8,mul1:10,big:11,dec:12,mul2:14,frac:15},4:{big:1,div0:3,div:6,rem:8,round:10,rule:11,dec:12,decmd:16,frac:17},5:{seisu:1,multiple:5,decmul:7,decdiv:8,frac:11,fdec:12},6:{moji:2,fint:3,fracmul:4,fracdiv:5,mixcalc:8,hi:11}};
   /* 東京書籍の 単元の じゅんばん（教科書の 目次どおり。学図だけの 単元は さいごに） */
   const TOSHO={2:['D.u1','A.add','A.sub','C.u7','C.u6','A.num1000','C.u10','C.u2','C.u16','A.kufu','A.add3d','B.u11','A.kuku1','A.kuku2','A.kuku3','A.num10000','C.u18','C.u19','B.u15','B.u21','D.u20'],
@@ -6345,7 +6640,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.49.0';
+const ISLAND_VERSION='0.50.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -7222,7 +7517,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.49.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.50.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
