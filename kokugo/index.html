@@ -232,6 +232,17 @@ body:has(.sheet.on) #hud,body:has(.ov.on) #hud{display:none!important}   /* ま�
 .psg.story .ln{font-size:22px}
 .psg[style*="--pf"] .ln{font-size:var(--pf)!important}
 .psg.noimg .pimg{display:none}
+.psg .pwrap{display:flex;flex-direction:row-reverse;gap:12px;flex:1;min-height:0;align-items:stretch}
+.psg .pwrap .vt{flex:1 1 auto;min-width:0}
+.psg .pfig{flex:0 0 46%;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;gap:4px}
+.psg .pfig img{max-width:100%;min-height:0;flex:1 1 auto;object-fit:contain;border-radius:10px}
+.psg .pfig figcaption{word-break:keep-all;font-size:15px;font-weight:900;color:var(--ink2);font-family:var(--ui)}
+.psg .pfig table{border-collapse:collapse;font-family:var(--book);font-size:18px;background:#fff}
+.psg .pfig th,.psg .pfig td{border:2px solid #cbb98f;padding:4px 10px;text-align:center}
+.psg .pfig th{background:#fbf3df;font-family:var(--ui);font-weight:900}
+.psg .pfig td.l{text-align:left}
+.psg.figsm .pfig{flex-basis:38%}.psg.figsm .pfig table{font-size:14px}.psg.figsm .pfig th,.psg.figsm .pfig td{padding:2px 6px}.psg.figsm .pfig figcaption{font-size:13px}
+.psg.figxs .pfig{flex-basis:30%}.psg.figxs .pfig table{font-size:12px}.psg.figxs .pfig th,.psg.figxs .pfig td{padding:1px 4px}.psg.figxs .pfig figcaption{font-size:12px}
 :root{--vh:calc(1vh / var(--z,1));--vw:calc(1vw / var(--z,1))}   /* 大きく した 小窓の 中では vh・vw も 大きく なるので、もどして つかう */
 #go,#annai,#apps,#area,#books,#pre,#kt,#quiz{zoom:var(--z,1)}   /* 画面に 合わせて 大きく（engine の fitZoom） */
 #quiz .qk-opts .qk-b{min-height:64px}   /* 指で 押せる 大きさ */
@@ -1096,8 +1107,9 @@ const hasRb=s=>/\{[^|{}]+\|[^{}]+\}/.test(s);
 
 /* 文章（よみとき・むかしばなし）を 行ごとに */
 function passageHtml(p,opt={}){const lines=String(p.text).split('\n');
-  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+'<div class="vt" data-nowrapcheck>'+
-    lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span${/^[「『]/.test(l)?' class="kg"':''}>${richH(l)}</span></p>`).join('')+'</div></div>';}
+  return `<div class="psg${opt.story?' story':''}">`+(p.img?`<img class="pimg" src="${esc(p.img)}?v=${APP_VERSION}" alt="">`:'')+(p.title?`<p class="pt">${opt.story?'📖 ':''}${richH(p.title)}</p>`:'')+(opt.note?`<p class="pn">${esc(opt.note)}</p>`:'')+(p.fig?'<div class="pwrap">':'')+'<div class="vt" data-nowrapcheck>'+
+    lines.map((l,i)=>`<p class="ln" data-l="${i+1}"><b>${opt.story?'':i+1}</b><span${/^[「『]/.test(l)?' class="kg"':''}>${richH(l)}</span></p>`).join('')+'</div>'+
+    (p.fig?`<figure class="pfig">${p.fig.img?`<img src="${esc(p.fig.img)}?v=${APP_VERSION}" alt="${esc(p.fig.alt||p.fig.cap)}">`:ruby(p.fig.html)}<figcaption>${richH(p.fig.cap)}</figcaption></figure></div>`:'')+'</div>';}   // 図表（しりょう）は 文章の 左（たて書きの 文章の あと）
 
 /* 書きぬき（校閲 2026-12 先生の 決定）：①答えの ある 段落だけを 出す ②行の 頭に「、」「。」などが 来ない ように、前の 字と 1つに する */
 const KINSOKU=/^[、。，．」』）！？]$/;
@@ -1389,7 +1401,7 @@ function showQ(){const mp=$('#memoPanel');if(mp)mp.remove();const q=S.list[S.i];
 /* 文章が 入りきらない ときは、字を 小さく → 絵を かくして さらに 小さく（よこの スクロールを 出さない） */
 function fitPsg(){const ps=$('#qLeft .psg')||$('#books.on #bBody .psg');if(!ps)return;const vt=ps.querySelector('.vt');if(!vt)return;
   const g=ps.closest('#qLeft')?$('#qGrid'):null,qb=$('#qBody');if(g)g.classList.remove('wide');
-  ps.style.removeProperty('--pf');ps.classList.remove('noimg');const over=()=>vt.scrollWidth>vt.clientWidth+2;if(!over())return;
+  ps.style.removeProperty('--pf');ps.classList.remove('noimg','figsm','figxs');const over=()=>vt.scrollWidth>vt.clientWidth+2;if(!over())return;
   const tryF=fs=>{for(const f of fs){ps.style.setProperty('--pf',f+'px');if(!over())return true;}return false;};
   if(tryF([22,20]))return;
   if(g&&g.classList.contains('two')){g.classList.add('wide');ps.style.removeProperty('--pf');   // 文章の らんを 広げる（えらぶ らんが 入りきる ときだけ）
@@ -1397,7 +1409,9 @@ function fitPsg(){const ps=$('#qLeft .psg')||$('#books.on #bBody .psg');if(!ps)r
     g.classList.remove('wide');ps.style.removeProperty('--pf');}
   if(tryF([20,19,18]))return;
   if(ps.querySelector('.pimg'))ps.classList.add('noimg');
-  tryF([20,19,18,17]);}
+  if(ps.querySelector('.pfig')){ps.classList.add('figsm');ps.style.removeProperty('--pf');if(!over()||tryF([22,20,19,18]))return;}
+  if(ps.querySelector('.pfig')){ps.classList.add('figxs');ps.style.removeProperty('--pf');if(!over()||tryF([20,19,18,17]))return;}   // 図表を 小さく して 文章を 入れる
+  tryF([20,19,18,17,16]);}
 addEventListener('resize',()=>requestAnimationFrame(fitPsg));
 function syncRuby(){requestAnimationFrame(fitPsg);const box=$('#qBody .qk'),off=!!(box&&box.classList.contains('noruby'));$('#qLeft').classList.toggle('noruby',off);$('#qTalk').classList.toggle('noruby',off);}
 /* きく もんだい：音は 2かいまで */
