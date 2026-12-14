@@ -324,7 +324,6 @@
      "alt": "旗を​立てた​みぞに​水を​流す​前と後"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.river.q10",
    "level": "basic",
    "skill": "rika.g5.B.river.u2#speed",
@@ -975,7 +974,6 @@
      "alt": "土の​山の​みぞに​水を​流す​前と後"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.river.q32",
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",
@@ -1001,7 +999,6 @@
      "alt": "土の​山の​みぞに​水を​流す​前と後"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.river.q33",
    "level": "basic",
    "skill": "rika.g5.B.river.u1#works",

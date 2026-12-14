@@ -1131,7 +1131,6 @@
      "alt": "メスシリンダーの​液面を​大きく​した図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.dissolve.q37",
    "level": "basic",
    "skill": "rika.g5.A.dissolve.u4#tools",
@@ -1267,7 +1266,6 @@
      "alt": "水50mLに​とける​食塩と​ミョウバンの​量のぼう​グラフ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.dissolve.q41",
    "level": "basic",
    "skill": "rika.g5.A.dissolve.u2#amount",
@@ -1296,7 +1294,6 @@
      "alt": "水50mLに​とける​食塩と​ミョウバンの​量のぼう​グラフ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.dissolve.q42",
    "level": "basic",
    "skill": "rika.g5.A.dissolve.u2#amount",

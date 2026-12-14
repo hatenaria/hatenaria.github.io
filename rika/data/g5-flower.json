@@ -220,7 +220,6 @@
      "alt": "ヘチマと​アサガオの花"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.flower.q06",
    "level": "basic",
    "skill": "rika.g5.B.flower.u1#parts",
@@ -454,7 +453,6 @@
      "alt": "アサガオの​花の​たての​断面"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.flower.q16",
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",
@@ -905,7 +903,6 @@
      "alt": "ヘチマの​めばなを​使った​3つの​計画"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.flower.q30",
    "level": "basic",
    "skill": "rika.g5.B.flower.u3#fruit",

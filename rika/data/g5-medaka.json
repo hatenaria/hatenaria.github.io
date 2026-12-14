@@ -660,7 +660,6 @@
      "alt": "かいぼうけんび鏡"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.medaka.q25",
    "level": "basic",
    "skill": "rika.g5.B.medaka.u4#scope",
@@ -767,7 +766,13 @@
    "skill": "rika.g5.B.medaka.u3#baby",
    "shuffle": true,
    "kan": "shi",
-   "no": "り5-246"
+   "no": "り5-246",
+   "media": [
+    {
+     "img": "assets/fig/fig_g5_medaka_baby.webp",
+     "alt": "かえった​ばかりの​メダカ"
+    }
+   ]
   },
   {
    "kind": "choice",

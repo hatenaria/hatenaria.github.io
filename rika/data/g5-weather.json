@@ -124,7 +124,6 @@
      "alt": "雲が​空の​7わりほどを​おおって​いる​空と​町の​ようす"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.q03",
    "level": "basic",
    "skill": "rika.g5.B.weather.u1#cloud",
@@ -501,7 +500,6 @@
      "alt": "広島と​大阪に​印を​つけた​雲画像"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.q20",
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
@@ -742,7 +740,6 @@
      "alt": "1日目・2日目・3日目の​雲の​ようすの​地図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.q26",
    "level": "basic",
    "skill": "rika.g5.B.weather.u2#change",
@@ -798,7 +795,6 @@
      "alt": "1日目・2日目の​雲の​ようすの​地図（2日目に​ア⁠〜⁠ウ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.q28",
    "level": "basic",
    "skill": "rika.g5.B.weather.u3#forecast",
@@ -904,7 +900,6 @@
      "alt": "広島と​大阪に​印を​つけた​雲画像"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.q32",
    "level": "basic",
    "skill": "rika.g5.B.weather.u4#read",
@@ -1061,7 +1056,6 @@
      "alt": "名古屋に​印を​つけた​雲画像（名古屋から​東に雲）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.weather.a6",
    "level": "adv",
    "set": "adv",

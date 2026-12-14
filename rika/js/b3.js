@@ -79,7 +79,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.28.5',APP_ID='rika-island';
+const APP_VERSION='0.28.6',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;

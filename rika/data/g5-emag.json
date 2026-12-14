@@ -576,7 +576,6 @@
      "alt": "4つの電じしゃく"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.emag.q22",
    "level": "basic",
    "skill": "rika.g5.A.emag.u3#strength",
@@ -954,7 +953,6 @@
      "alt": "電じしゃくの​回路"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.emag.q35",
    "level": "basic",
    "skill": "rika.g5.A.emag.u1#basic",
@@ -1322,7 +1320,6 @@
      "alt": "かん電池の​向きを​変える​前と​後の電じしゃくと​方位じしん"
     }
    ],
-   "hold": "figure",
    "id": "rika.g5.emag.q47",
    "level": "basic",
    "skill": "rika.g5.A.emag.u2#pole",
