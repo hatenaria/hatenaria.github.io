@@ -360,7 +360,7 @@ b.kq{color:#c0392b;text-decoration:underline;text-underline-offset:7px;text-deco
 .pok[aria-disabled=true]{opacity:.5}
 /* 字形が 大切な 字：UDデジタル教科書体（Windows）→ 游教科書体（Mac）→ Klee One（無料。Chromebook）→ BIZ UDPゴシック。プリントは print-kit の font:'kyokasho'（14-12・0.4.1）*/
 /* 字形が 大切な ところ（漢字の 学習）も おなじ 字：かんじの 森の 問題文・こたえ、ワールドの 字の 一覧、プレテストの 字を えらぶ ボタン・単元の 字 */
-#quiz[data-area=kanji] .qk-media,#quiz[data-area=kanji] .qk-b,#area[data-area=kanji] .ubtn .ds,.pkc,.pu small,.punit small,
+#quiz .qk-b.kjf,#quiz[data-area=kanji] .qk-media,#quiz[data-area=kanji] .qk-b,#area[data-area=kanji] .ubtn .ds,.pkc,.pu small,.punit small,
 .ptx{font-family:var(--kyokasho)}
 .nprint{display:flex;gap:8px}.nprint .nbtn{flex:1;min-height:50px;font-size:17px}
 #pre .pchip:focus-visible,#pre .pm:focus-visible{outline:5px solid #3b82f6;outline-offset:3px}
@@ -1389,6 +1389,8 @@ function showQ(){const mp=$('#memoPanel');if(mp)mp.remove();const q=S.list[S.i];
   $('#qGrid').classList.toggle('two',!!ps&&wide());$('#qMain').classList.toggle('top',!!ps);
   const rb=$('#qBody .qk-rubybtn');if(rb){$('#qTools').appendChild(rb);rb.addEventListener('click',syncRuby);}
   const bug=$('#qBody .qk-bug');if(bug)$('#qTools').appendChild(bug);   // 🐞 ほうこくは 上の バーへ（番号は 右下の すみの まま。中身の 高さを ふやさない）
+  /* 漢字だけの 選択肢（同じ 読み方の 漢字・部首 など）は 字形が 大切：教科書体で 見せる（漢字の 森と 同じ 字） */
+  document.querySelectorAll('#qBody .qk-b').forEach(b=>{const c=b.cloneNode(true);c.querySelectorAll('rt,rp').forEach(x=>x.remove());const t=c.textContent.replace(/^\s*\d+\s*/,'').trim();if(/^[一-龥々〆]{1,4}$/.test(t))b.classList.add('kjf');});
   syncRuby();
   /* ながい 答えは 1れつに */
   /* 選択肢の そろえ方（番号は 左、2行は 左よせ）は 共通の 部品 quiz-kit 0.7.4 に まかせる（先生の 決定 2026-12-07） */
