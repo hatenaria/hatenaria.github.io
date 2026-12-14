@@ -253,7 +253,6 @@
      "alt": "3つの​水よう液で​リトマス紙の​色が​どう​変わったか"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.solution.q08",
    "level": "basic",
    "skill": "rika.g6.A.solution.u2#litmus",
@@ -828,7 +827,6 @@
      "alt": "水と​うすい​塩酸に​入れた​アルミニウムはく"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.solution.q28",
    "level": "basic",
    "skill": "rika.g6.A.solution.u3#metal",
@@ -949,7 +947,6 @@
      "alt": "水と​二酸化炭素を​入れた​ペットボトルを​ふる​前と​ふった​あと"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.solution.q33",
    "level": "basic",
    "skill": "rika.g6.A.solution.u1#solute",

@@ -374,7 +374,6 @@
      "alt": "オリオンざの​記録 3まい（ア⁠〜⁠ウ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.moon.q17",
    "level": "basic",
    "skill": "rika.g4.B.moon.u3#stars",
@@ -842,7 +841,6 @@
      "alt": "景色の​図と、午後9時・午後10時の​満月の​位置、ア⁠〜⁠エの​しるし"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.moon.q32",
    "level": "basic",
    "skill": "rika.g4.B.moon.u1#moonmove",
@@ -913,7 +911,6 @@
      "alt": "ゆいさんと​そうたさんの​記録カード（目じるしの​有無だけが​ちがう）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.moon.q35",
    "level": "basic",
    "skill": "rika.g4.B.moon.u4#observe",

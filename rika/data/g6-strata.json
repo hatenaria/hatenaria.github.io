@@ -689,7 +689,6 @@
      "alt": "がけの​地層と、ア⁠〜⁠ウの​層の​つぶを​大きく​して​見た図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.strata.q24",
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",
@@ -829,7 +828,6 @@
      "alt": "川を​はさんだ​左側の​がけの​地層と、右側の​がけの​候補ア⁠〜⁠エ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.strata.q29",
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
@@ -858,7 +856,6 @@
      "alt": "といから​水そうに​土を​流しこむ​実験"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.strata.q30",
    "level": "basic",
    "skill": "rika.g6.B.strata.u2#water",
@@ -888,7 +885,6 @@
      "alt": "火山灰と​川原の​砂を​大きく​して​見た図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.strata.q31",
    "level": "basic",
    "skill": "rika.g6.B.strata.u3#volcano",

@@ -163,7 +163,6 @@
      "alt": "人の​むねの​中（肺と​心臓）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.body.q04",
    "level": "basic",
    "skill": "rika.g6.B.body.u1#breath",
@@ -187,7 +186,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_lung_heart.webp",
+     "img": "assets/fig/fig_g6_lung_heart_v2.webp",
      "alt": "人の​むねの​中（肺と​心臓）"
     }
    ],
@@ -451,7 +450,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_lung_heart.webp",
+     "img": "assets/fig/fig_g6_lung_heart_v2.webp",
      "alt": "人の​むねの​中（肺と​心臓）"
     }
    ],
@@ -876,7 +875,6 @@
      "alt": "人の​からだの​中の​主な​部分（全身図）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.body.q29",
    "level": "basic",
    "skill": "rika.g6.B.body.u4#organs",

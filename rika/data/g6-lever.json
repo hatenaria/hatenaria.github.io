@@ -441,7 +441,6 @@
      "alt": "左の​うでの​目もり2に​60gの​おもりを​つるした​実験用てこ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.lever.q18",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
@@ -911,7 +910,6 @@
      "alt": "台で​支えた​棒の​左はしを​手で​おし、右はしに​箱を​つるした​てこ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.lever.q33",
    "level": "basic",
    "skill": "rika.g6.A.lever.u1#points",
@@ -1037,7 +1035,6 @@
      "alt": "左の​うでの​目もり2に​おもりを​3こ​つるした​実験用てこ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.lever.q38",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
@@ -1087,7 +1084,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_lever.webp",
+     "img": "assets/fig/fig_g6_lever_box.webp",
      "alt": "てこの図"
     }
    ],
@@ -1141,7 +1138,6 @@
      "alt": "左が​下がった​実験用て​こと、右の​おもりを​動かす​向きア・イ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.lever.q42",
    "level": "basic",
    "skill": "rika.g6.A.lever.u2#balance",
@@ -1217,7 +1213,6 @@
      "alt": "せんぬきで​王かんを​開ける​ところ（ア⁠〜⁠ウの​記号つき）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.lever.q44",
    "level": "basic",
    "skill": "rika.g6.A.lever.u3#tools",

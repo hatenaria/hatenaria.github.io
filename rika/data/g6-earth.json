@@ -455,7 +455,6 @@
      "alt": "東京の​1年間の​平均気温と、空気中の​二酸化炭素の​割合の​変わり方（1990⁠〜⁠2020年）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.earth.q18",
    "level": "basic",
    "skill": "rika.g6.B.earth.u4#data",
@@ -878,7 +877,6 @@
      "alt": "木の​なえを​土に​植えて​いる​ところ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.earth.q32",
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
@@ -935,7 +933,6 @@
      "alt": "使って​いない​部屋の​電灯の​スイッチを​切る​ところ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.earth.q34",
    "level": "basic",
    "skill": "rika.g6.B.earth.u2#air",
@@ -963,7 +960,6 @@
      "alt": "海辺の​プラスチックごみと​ウミガメ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.earth.q35",
    "level": "basic",
    "skill": "rika.g6.B.earth.u3#water",
@@ -987,7 +983,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_plastic_sea.webp",
+     "img": "assets/fig/fig_g6_sea_bag.webp",
      "alt": "海辺の​プラスチックごみと​ウミガメ"
     }
    ],
@@ -1019,7 +1015,6 @@
      "alt": "東京の​1年間の​平均気温と、空気中の​二酸化炭素の​割合の​変わり方（1990⁠〜⁠2020年）"
     }
    ],
-   "hold": "figure",
    "kan": "shi",
    "id": "rika.g6.earth.q37",
    "level": "basic",

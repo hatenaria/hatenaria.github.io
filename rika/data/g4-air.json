@@ -545,7 +545,6 @@
      "alt": "記号を​つけた​ちゅうしゃ器"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.air.q22",
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",
@@ -674,7 +673,6 @@
      "alt": "空気を​とじこめた​ちゅうしゃ器​3本（おしこみ​ぐあいが​ちがう）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.air.q24",
    "level": "basic",
    "skill": "rika.g4.A.air.u1#air",
@@ -893,7 +891,6 @@
      "alt": "目もりの​ついた​ちゅうしゃ器"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.air.q33",
    "level": "basic",
    "skill": "rika.g4.A.air.u4#life",

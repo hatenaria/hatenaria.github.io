@@ -82,7 +82,6 @@
      "alt": "地層が​ずれて​いる、がけの​断面"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.quake.q01",
    "level": "basic",
    "skill": "rika.g6.B.quake.u1#quake",
@@ -224,7 +223,6 @@
      "alt": "がけの​地層の​断面と、それぞれの​層の​つぶを​大きく​した​ようす"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.quake.q07",
    "level": "basic",
    "skill": "rika.g6.B.quake.u2#volcano",
@@ -392,7 +390,6 @@
      "alt": "日本の​火山と、地しんが​起きた​場所の​地図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.quake.q14",
    "level": "basic",
    "skill": "rika.g6.B.quake.u3#disaster",

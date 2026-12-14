@@ -429,7 +429,6 @@
      "alt": "人の​ほねの図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.body.q17",
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
@@ -644,7 +643,6 @@
      "alt": "人の​ほねの図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.body.q23",
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",
@@ -878,7 +876,6 @@
      "alt": "うでの​もけいの図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.body.q32",
    "level": "basic",
    "skill": "rika.g4.B.body.u2#muscle",
@@ -907,7 +904,6 @@
      "alt": "きん肉の​つき方の図"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.body.q33",
    "level": "basic",
    "skill": "rika.g4.B.body.u3#joint",

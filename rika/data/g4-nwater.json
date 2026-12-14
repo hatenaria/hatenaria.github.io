@@ -307,7 +307,6 @@
      "alt": "水の​量・印・おおいが​ちがう​4つの​ビーカー"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.nwater.q13",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u3#method",
@@ -722,7 +721,6 @@
      "alt": "冬の​まどガラス"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.nwater.q28",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",
@@ -802,7 +800,6 @@
      "alt": "教室・ろうか・校庭に​置いた​氷水の​コップ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.nwater.q31",
    "level": "basic",
    "skill": "rika.g4.B.nwater.u2#vapor",

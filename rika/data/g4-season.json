@@ -545,7 +545,6 @@
     }
    ],
    "answer": 2,
-   "hold": "figure",
    "id": "rika.g4.season.q24",
    "level": "basic",
    "skill": "rika.g4.B.season.u3#autumn",
@@ -862,7 +861,6 @@
      "alt": "温度計の​目もりの絵"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.season.q32",
    "level": "basic",
    "skill": "rika.g4.B.season.u1#spring",
@@ -891,7 +889,6 @@
      "alt": "1年間の​気温の​変わり方の​折れ線グラフ"
     }
    ],
-   "hold": "figure",
    "kan": "chi",
    "id": "rika.g4.season.q33",
    "level": "basic",

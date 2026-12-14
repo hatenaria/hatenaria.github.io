@@ -144,7 +144,6 @@
      "alt": "地面に​おいた​といの​上を​ビー玉が​転がる​ようす"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.rain.q04",
    "level": "basic",
    "skill": "rika.g4.B.rain.u1#flow",
@@ -352,7 +351,6 @@
      "alt": "土と​すなの​量が​ちがう​しみこみ方の​実験"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.rain.q14",
    "level": "basic",
    "skill": "rika.g4.B.rain.u3#method",
@@ -570,7 +568,6 @@
      "alt": "土と​すなに​水を​注ぎ​はじめた​ところ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.rain.q21",
    "level": "basic",
    "skill": "rika.g4.B.rain.u2#soak",
@@ -593,7 +590,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g4_soak.webp",
+     "img": "assets/fig/fig_g4_soak_result.webp",
      "alt": "土と​すなの​水の​しみこみ方の​実験"
     }
    ],
@@ -707,7 +704,6 @@
      "alt": "2つの​地面の​つぶを​大きく​した​ようす"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.rain.q26",
    "level": "basic",
    "skill": "rika.g4.B.rain.u2#soak",

@@ -81,7 +81,6 @@
      "alt": "5つの​生き物（植物と​動物）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.eco.q01",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
@@ -367,7 +366,6 @@
      "alt": "人と​植物の​間の​気体の​出入り（矢印ア・イ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.eco.q13",
    "level": "basic",
    "skill": "rika.g6.B.eco.u2#air",
@@ -821,7 +819,6 @@
      "alt": "池の​中の​4つの​生き物"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.eco.q29",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",
@@ -849,7 +846,6 @@
      "alt": "池の​中の​4つの​生き物"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.eco.q30",
    "level": "basic",
    "skill": "rika.g6.B.eco.u1#food",

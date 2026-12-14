@@ -113,7 +113,6 @@
      "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ（線こうの​位置だけ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.q02",
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
@@ -143,7 +142,6 @@
      "alt": "集気びんの​中で​ろうそくを​燃やす​実験3つ（線こうの​位置だけ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.q03",
    "level": "basic",
    "skill": "rika.g6.A.burn.u1#flow",
@@ -253,7 +251,6 @@
      "alt": "空気の​成分の​帯グラフ（ア⁠〜⁠ウ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.q08",
    "level": "basic",
    "skill": "rika.g6.A.burn.u2#gas",
@@ -524,7 +521,6 @@
      "alt": "石灰水を​入れて​ふる​集気びん2つ（燃やす​前と後）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.q20",
    "level": "basic",
    "skill": "rika.g6.A.burn.u4#tools",
@@ -693,7 +689,6 @@
      "alt": "燃やす​前と​火が​消えた​あとの​気体検知管4本"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.a2",
    "level": "basic",
    "set": "u4",
@@ -796,7 +791,6 @@
      "alt": "燃える​前と​後の​気体を​記号で​表した​図（ア⁠〜⁠エ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.burn.q27",
    "level": "basic",
    "skill": "rika.g6.A.burn.u3#change",

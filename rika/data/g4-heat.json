@@ -815,7 +815,6 @@
      "alt": "熱し​始めた​金ぞくのぼう"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.heat.q31",
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
@@ -926,7 +925,6 @@
      "alt": "ストーブを​つけた​教室の​2つの​温度計（目もりは​かく​して​ある）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.heat.q35",
    "level": "basic",
    "skill": "rika.g4.A.heat.u3#air",
@@ -1005,7 +1003,6 @@
      "alt": "金ぞくのぼうを​熱する​3つの​火の​強さ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.heat.q38",
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",
@@ -1058,7 +1055,6 @@
      "alt": "真ん中を​熱し​始めた​金ぞくの板"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.heat.q40",
    "level": "basic",
    "skill": "rika.g4.A.heat.u1#metal",

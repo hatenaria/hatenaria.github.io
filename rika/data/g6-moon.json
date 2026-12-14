@@ -221,7 +221,6 @@
      "alt": "日ぼつ​直後に​見える​3つの月"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.moon.q07",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
@@ -246,7 +245,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "img": "assets/fig/fig_g6_moon_three.webp",
      "alt": "日ぼつ​直後に​見える​3つの月"
     }
    ],
@@ -273,7 +272,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "img": "assets/fig/fig_g6_moon_three.webp",
      "alt": "日ぼつ​直後に​見える​3つの月"
     }
    ],
@@ -302,7 +301,6 @@
      "alt": "日ぼつ​直後に​見える​3つの月"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.moon.q10",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",
@@ -529,7 +527,6 @@
      "alt": "電灯と​ボールの​モデル実験"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.moon.q20",
    "level": "basic",
    "skill": "rika.g6.B.moon.u4#model",
@@ -749,7 +746,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g6_moon_sun.webp",
+     "img": "assets/fig/fig_g6_moon_three.webp",
      "alt": "日ぼつ​直後に​見える​3つの月"
     }
    ],
@@ -845,7 +842,6 @@
      "alt": "電灯と​ボールの​モデル実験"
     }
    ],
-   "hold": "figure",
    "kan": "shi",
    "id": "rika.g6.moon.q30",
    "level": "basic",
@@ -920,7 +916,6 @@
      "alt": "月の​4つの形"
     }
    ],
-   "hold": "figure",
    "id": "rika.g6.moon.q32",
    "level": "basic",
    "skill": "rika.g6.B.moon.u2#phase",

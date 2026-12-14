@@ -979,7 +979,6 @@
      "alt": "水を​熱する​実験そうち"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.water.q37",
    "level": "basic",
    "skill": "rika.g4.A.water.u4#method",
@@ -1202,7 +1201,6 @@
      "alt": "実験用​ガスこんろで​わかして​いるや​かんと、その​口から​出る​ようす"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.water.q45",
    "level": "basic",
    "skill": "rika.g4.A.water.u3#state",
@@ -1230,7 +1228,6 @@
      "alt": "温度計と、目の​位置ア・イ・ウ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.water.q46",
    "level": "basic",
    "skill": "rika.g4.A.water.u4#method",
@@ -1260,7 +1257,6 @@
      "alt": "水を​熱した​時間と​温度の​表と、ア・イ・ウの​3つの​グラフ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.water.q47",
    "level": "basic",
    "skill": "rika.g4.A.water.u4#method",

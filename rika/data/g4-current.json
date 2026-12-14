@@ -713,7 +713,6 @@
      "alt": "かんい​けん流計と​モーターの​回路"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.current.q26",
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",
@@ -737,7 +736,7 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g4_detector.webp",
+     "img": "assets/fig/fig_g4_detector_simple.webp",
      "alt": "かんい​けん流計と​モーターの​回路"
     }
    ],
@@ -769,7 +768,6 @@
      "alt": "電気用​図記号で​かいた​回路図2つ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.current.q28",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
@@ -801,7 +799,6 @@
      "alt": "かき方の​ちがう、かん電池2ことモーターの​回路3つ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.current.q29",
    "level": "basic",
    "skill": "rika.g4.A.current.u2#conn",
@@ -872,7 +869,6 @@
      "alt": "けん流計の​つなぎ方​3つ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.current.q31",
    "level": "basic",
    "skill": "rika.g4.A.current.u3#meter",

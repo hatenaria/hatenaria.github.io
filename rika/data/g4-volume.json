@@ -120,7 +120,6 @@
      "alt": "印の​水を​入れた​ガラス管を​つけた​試験管"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q03",
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",
@@ -212,7 +211,6 @@
      "alt": "水を​いっぱいに​入れた​試験管と​ガラス管"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q07",
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
@@ -299,7 +297,6 @@
      "alt": "空気だけ・水だけを​入れた​2本の​試験管"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q11",
    "level": "basic",
    "skill": "rika.g4.A.volume.u2#water",
@@ -496,7 +493,6 @@
      "alt": "夏と​冬の​橋の​つなぎ目"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q20",
    "level": "basic",
    "skill": "rika.g4.A.volume.u4#life",
@@ -658,7 +654,6 @@
      "alt": "金ぞくの​球と輪"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q24",
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
@@ -685,7 +680,6 @@
      "alt": "金ぞくの​球と輪"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q25",
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
@@ -714,7 +708,6 @@
      "alt": "金ぞくの​球と輪"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q26",
    "level": "basic",
    "skill": "rika.g4.A.volume.u3#metal",
@@ -796,7 +789,6 @@
      "alt": "向きを​変えた​3本の​試験管"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.volume.q29",
    "level": "basic",
    "skill": "rika.g4.A.volume.u1#air",

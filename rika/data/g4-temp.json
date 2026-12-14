@@ -485,7 +485,6 @@
      "alt": "晴れた​日の​気温の​折れ線グラフ"
     }
    ],
-   "hold": "figure",
    "kan": "chi",
    "id": "rika.g4.temp.q20",
    "level": "basic",
@@ -536,7 +535,6 @@
      "alt": "4つの​日の​気温の​折れ線グラフ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.temp.q22",
    "level": "basic",
    "skill": "rika.g4.B.temp.u4#graph",
@@ -725,7 +723,6 @@
      "alt": "百葉箱"
     }
    ],
-   "hold": "figure",
    "id": "rika.g4.temp.q26",
    "level": "basic",
    "skill": "rika.g4.B.temp.u1#measure",
@@ -862,7 +859,6 @@
      "alt": "3つの​日の​気温の​折れ線グラフ"
     }
    ],
-   "hold": "figure",
    "kan": "shi",
    "id": "rika.g4.temp.q31",
    "level": "basic",
