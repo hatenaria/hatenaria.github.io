@@ -289,7 +289,8 @@ body.pk-open #rotate{display:none!important}   /* プリントの 画面は た�
 #qkBox .qk-opts:has(+.qk-groups):has(>.qk-b:nth-child(6)):not(:has(>.qk-b:nth-child(7))){grid-template-columns:repeat(6,minmax(0,1fr))}
 /* 0〜9 の 10この 選択肢（□に 入る 数字）は 5こずつ 2だん、ボタンの 大きさを そろえる（5年 採否 先生の メモ） */
 #qkBox .qk-opts.qk-ch:has(>.qk-b:nth-child(10)):not(:has(>.qk-b:nth-child(11))){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px}
-#qkBox .qk-opts.qk-ch:has(>.qk-b:nth-child(10)):not(:has(>.qk-b:nth-child(11)))>.qk-b{width:100%;min-width:0;margin:0}   /* なかま分けの カードを 1行に（「こたえる」が 画面に 入る。校閲 5年 S5） */
+#qkBox .qk-opts.qk-ch:has(>.qk-b:nth-child(10)):not(:has(>.qk-b:nth-child(11)))>.qk-b{width:100%;min-width:0;margin:0}
+@media (max-height:700px){#qkBox .qk-opts.qk-ch.qk-mid2:has(>.qk-b:nth-child(4)):not(:has(>.qk-b:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}   /* quiz-kit 0.7.11 の 7〜9字 4つ（2×2）は、たての せまい 画面（1227×598）で「こたえる」が 下に はみ出すので、4つ 横 1行に（幅は そろえた まま） */   /* なかま分けの カードを 1行に（「こたえる」が 画面に 入る。校閲 5年 S5） */
 #qkBox:has(.qk-media svg,.qk-media img) .qk-opts.qk-ch.qk-long:has(>.qk-b:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));width:100%;column-gap:12px}   /* 図の ある 問題で 長い 選択肢が 4つ以上 ⇒ 2れつ（選択肢が 画面の 下に 切れない。校閲 5年 S5） */   /* 読み上げは つかわない */
 /* 大きい 画面（アプリの ウィンドウ・大きい モニター）では 図と あたらしい 答え方を 大きく（1024×768・1366×768 は 今の まま） */
 @media (min-width:1400px) and (min-height:860px){#qkBox{zoom:1.2}}
@@ -543,7 +544,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.53.1</div>
+  <div id="proto">さんすう アイランド v0.53.2</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1090,7 +1091,7 @@ let _wcache={};const G19_ATT={};   /* g19 の 単元を 計算などの 今の �
 /* ===== あたらしい 答え方（共通部品 quiz-kit：ならべかえ・なかま分け・図を タップ・線で むすぶ）=====
    quiz-kit が 読みこめない とき（ファイルで ひらいた ときなど）は、この ステージは 出さない */
 let QKIT=null;
-async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js',location.href).href);}catch(e){QKIT=null;}}
+async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js?v=0.74.4',location.href).href);}catch(e){QKIT=null;}}
 const QR=seed=>{let s=(Math.imul(seed>>>0||1,2654435761)>>>0)||1;const f=()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};for(let k=0;k<8;k++)f();return f;}; // たねを まぜて、はじめの 数が かたよらない ように
 const qri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const qshuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -7444,7 +7445,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.53.1';
+const ISLAND_VERSION='0.53.2';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -8322,7 +8323,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.53.1');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.53.2');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
