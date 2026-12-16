@@ -981,14 +981,14 @@ const NODES={A:[920,975],B:[1210,948],P1:[715,968],S2:[540,870],S:[430,748],L1:[
   St:[938,322],R1:[1090,556],V1:[1300,452],V:[1462,348],H1:[1300,666],H:[1545,684]};
 const EDGES=[['A','B'],['A','P1'],['P1','S2'],['S2','S'],['S','L1'],['L1','L2'],['L2','J'],['J','F1'],['F1','Fo'],['J','St'],['J','R1'],['R1','V1'],['V1','V'],['R1','H1'],['H1','H']];
 const ADJ={};for(const k in NODES)ADJ[k]=[];for(const [a,b] of EDGES){ADJ[a].push(b);ADJ[b].push(a);}
-const PLACES=[/* sub：なにを まなぶ ばしょか（ちずに 小さく 出す。v0.9.16） */
-  {id:'annai',  name:'あんないじょ',      sub:'ふくしゅう・あそびかた',        node:'A', lab:[920,770]},
-  {id:'hamabe', name:'ABCの はまべ',      sub:'もじの なまえと おと',          node:'S', lab:[300,640]},
-  {id:'mori',   name:'ことばの もり',     sub:'ことばを きく・ビンゴ',         node:'Fo',lab:[380,255]},
-  {id:'stadium',name:'ゲーム スタジアム', sub:'ABC・ことばさがし・つなひき',   node:'St',lab:[945,230]},
-  {id:'mura',   name:'かいわの むら',     sub:'インタビュー・はっぴょう',      node:'V', lab:[1420,400]},
-  {id:'oka',    name:'よみかきの おか',   sub:'よむ・かく・中学への とびら',   node:'H', lab:[1600,740]},
-  {id:'balloon',name:'ききゅう',          sub:'ホームアイランドへ',            node:'B', lab:[1212,790]},
+const PLACES=[/* sub：そこで 何が できるかを 文で（ちずに 小さく 出す。v0.9.16。ホームの 依頼で 文の 形に 2026-12-16。漢字は 1年までの 音・文・中・学 だけ） */
+  {id:'annai',  name:'あんないじょ',      sub:'まちがえた もんだいを ふくしゅうする',        node:'A', lab:[920,770]},
+  {id:'hamabe', name:'ABCの はまべ',      sub:'もじの なまえと 音を ききわける',          node:'S', lab:[300,640]},
+  {id:'mori',   name:'ことばの もり',     sub:'ことばを きいて おぼえ、ビンゴで あそぶ',         node:'Fo',lab:[380,255]},
+  {id:'stadium',name:'ゲーム スタジアム', sub:'ゲームで もじや ことばに なれる',   node:'St',lab:[945,230]},
+  {id:'mura',   name:'かいわの むら',     sub:'はなしを きいて こたえ、はっぴょうする',      node:'V', lab:[1420,400]},
+  {id:'oka',    name:'よみかきの おか',   sub:'文を よんで かき、中学に そなえる',   node:'H', lab:[1600,740]},
+  {id:'balloon',name:'ききゅう',          sub:'ホームへ もどる',            node:'B', lab:[1212,790]},
 ];
 const placeAt=n=>PLACES.find(p=>p.node===n)||null;
 const okaOpen=()=>GRADE>=5||tobiraOpen();
