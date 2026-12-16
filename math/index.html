@@ -287,10 +287,13 @@ body.pk-open #rotate{display:none!important}   /* プリントの 画面は た�
 #qText.long{text-align:left;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}   /* 2行以上の 文は 左よせ（かたまりは 中央）。理科クエストと そろえる */   /* どの 問題も 同じ 大きさ。長い 文は 改行の きまりで 折り返す */
 .bxu{white-space:nowrap;display:inline-block}.nwc{white-space:nowrap}   /* ことばの とちゅうで 行を おらない（校閲 5年 S5） */
 #qkBox .qk-opts:has(+.qk-groups):has(>.qk-b:nth-child(6)):not(:has(>.qk-b:nth-child(7))){grid-template-columns:repeat(6,minmax(0,1fr))}
+/* 班1（校閲 4年 採否）：qg_para4 の なかま分けは、図と なかまの 箱と「こたえる」が 1画面に 入る ように。箱に 入れた 図は 小さく よこに ならべる */
+#qkBox .qk:has(img[src*="r1para4"]) .qk-note{margin:0 0 4px}#qkBox .qk:has(img[src*="r1para4"]) .qk-opts .qk-b{padding:3px 4px 4px;min-height:0}#qkBox .qk:has(img[src*="r1para4"]) .qk-opts .qk-b img{width:126px;height:105px}#qkBox .qk:has(img[src*="r1para4"]) .qk-groups{margin-top:4px}#qkBox .qk:has(img[src*="r1para4"]) .qk-group{min-height:0;padding:6px;flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:5px}#qkBox .qk:has(img[src*="r1para4"]) .qk-group>.qk-gname{flex:1 1 100%;min-height:46px;font-size:20px}#qkBox .qk:has(img[src*="r1para4"]) .qk-group .qk-b{min-height:0;min-width:0;width:60px;padding:2px 1px 3px;display:flex;flex-direction:column;align-items:center;font-size:16px;line-height:1.05}#qkBox .qk:has(img[src*="r1para4"]) .qk-group .qk-b img{width:52px;height:43px}#qkBox .qk:has(img[src*="r1para4"])~.qk-go,#qkBox .qk:has(img[src*="r1para4"]) .qk-go{margin-top:6px}
+
 /* 0〜9 の 10この 選択肢（□に 入る 数字）は 5こずつ 2だん、ボタンの 大きさを そろえる（5年 採否 先生の メモ） */
 #qkBox .qk-opts.qk-ch:has(>.qk-b:nth-child(10)):not(:has(>.qk-b:nth-child(11))){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px}
 #qkBox .qk-opts.qk-ch:has(>.qk-b:nth-child(10)):not(:has(>.qk-b:nth-child(11)))>.qk-b{width:100%;min-width:0;margin:0}
-@media (max-height:700px){#qkBox .qk-opts.qk-ch.qk-mid2:has(>.qk-b:nth-child(4)):not(:has(>.qk-b:nth-child(5))){grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}   /* quiz-kit 0.7.11 の 7〜9字 4つ（2×2）は、たての せまい 画面（1227×598）で「こたえる」が 下に はみ出すので、4つ 横 1行に（幅は そろえた まま） */   /* なかま分けの カードを 1行に（「こたえる」が 画面に 入る。校閲 5年 S5） */
+   /* なかま分けの カードを 1行に（「こたえる」が 画面に 入る。校閲 5年 S5） */
 #qkBox:has(.qk-media svg,.qk-media img) .qk-opts.qk-ch.qk-long:has(>.qk-b:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));width:100%;column-gap:12px}   /* 図の ある 問題で 長い 選択肢が 4つ以上 ⇒ 2れつ（選択肢が 画面の 下に 切れない。校閲 5年 S5） */   /* 読み上げは つかわない */
 /* 大きい 画面（アプリの ウィンドウ・大きい モニター）では 図と あたらしい 答え方を 大きく（1024×768・1366×768 は 今の まま） */
 @media (min-width:1400px) and (min-height:860px){#qkBox{zoom:1.2}}
@@ -544,7 +547,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.53.2</div>
+  <div id="proto">さんすう アイランド v0.54.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1091,7 +1094,7 @@ let _wcache={};const G19_ATT={};   /* g19 の 単元を 計算などの 今の �
 /* ===== あたらしい 答え方（共通部品 quiz-kit：ならべかえ・なかま分け・図を タップ・線で むすぶ）=====
    quiz-kit が 読みこめない とき（ファイルで ひらいた ときなど）は、この ステージは 出さない */
 let QKIT=null;
-async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js?v=0.74.4',location.href).href);}catch(e){QKIT=null;}}
+async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js?v=0.74.6',location.href).href);}catch(e){QKIT=null;}}
 const QR=seed=>{let s=(Math.imul(seed>>>0||1,2654435761)>>>0)||1;const f=()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};for(let k=0;k<8;k++)f();return f;}; // たねを まぜて、はじめの 数が かたよらない ように
 const qri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const qshuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1144,25 +1147,28 @@ function g2Shape(r,kind){if(kind==='tri'){const p=fitP(triPts(r),120,100,8);retu
     return shapeSVG(`<polyline fill="none" points="${P2([m2,b,c,a,m1])}"/>`);}
   if(kind==='curve'){const p=fitP(triPts(r),120,100,10);return shapeSVG(`<path d="M${P2([p[0]])} L${P2([p[1]])} Q${(p[1][0]+p[2][0])/2+(r()<.5?18:-18)},${(p[1][1]+p[2][1])/2+18} ${P2([p[2]])} Z"/>`);}
   if(kind==='pent'){const p=fitP([0,1,2,3,4].map(i=>{const t=i*2*Math.PI/5+(r()-.5)*.5;return [Math.cos(t)*qri(r,38,50),Math.sin(t)*qri(r,38,50)];}),120,100,8);return shapeSVG(`<polygon points="${P2(p)}"/>`);}}
+/* 班1（校閲 4年 採否：qg_para4 を 作りかえ）：四角形の 頂点を 方眼の 格子点に おく。向きは 8とおり（90°回転・うら返し）で ななめも のこす。
+   形の 一覧は 平行な 辺の 組の 数を たしかめて ある（平行で ない 組は 向きが 14°以上 ちがう）。図の 中の id「r1para4」は 画面の ならべ方（CSS）の 目じるし */
+const R1_PARA_CAT={sq:[[[0,0],[3,0],[3,3],[0,3]],[[0,1],[2,0],[3,2],[1,3]],[[0,2],[2,0],[4,2],[2,4]]],rect:[[[0,0],[4,0],[4,2],[0,2]],[[0,0],[5,0],[5,3],[0,3]],[[1,0],[3,2],[2,3],[0,1]],[[0,1],[1,0],[4,3],[3,4]]],para:[[[0,0],[3,0],[4,2],[1,2]],[[0,0],[4,0],[5,3],[1,3]],[[1,0],[4,0],[3,3],[0,3]],[[0,0],[3,1],[4,3],[1,2]],[[0,0],[2,1],[2,4],[0,3]]],rhom:[[[0,1],[2,0],[4,1],[2,2]],[[0,0],[2,1],[3,3],[1,2]],[[1,0],[2,2],[1,4],[0,2]],[[0,0],[3,1],[4,4],[1,3]]],trap:[[[0,0],[5,0],[3,2],[1,2]],[[0,0],[4,0],[4,3],[1,3]],[[0,0],[5,0],[4,3],[2,3]],[[0,0],[4,2],[3,4],[1,3]],[[0,0],[3,3],[2,4],[0,2]],[[1,0],[3,0],[4,3],[0,3]]],none:[[[0,0],[4,0],[3,3],[1,2]],[[0,0],[5,1],[3,4],[1,3]],[[0,0],[4,0],[4,3],[1,2]],[[1,0],[4,0],[2,4],[1,3]],[[1,1],[4,0],[4,4],[0,3]]]};
+function r1_para4Img(r,k){const L=R1_PARA_CAT[k]||R1_PARA_CAT.none,base=L[Math.floor(r()*L.length)];
+  const TF=[p=>[p[0],p[1]],p=>[-p[1],p[0]],p=>[-p[0],-p[1]],p=>[p[1],-p[0]],p=>[-p[0],p[1]],p=>[p[1],p[0]],p=>[p[0],-p[1]],p=>[-p[1],-p[0]]];
+  const CW=6,CH=5;let P=null;for(let t=0;t<12&&!P;t++){const q=base.map(TF[Math.floor(r()*8)]),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);if(w<=CW-1&&h<=CH-1){const ox=Math.floor((CW-w)/2)+(CW-w>=2&&r()<.5?(r()<.5?-1:1):0)-Math.min(...xs),oy=Math.floor((CH-h)/2)+(CH-h>2&&r()<.5?1:0)-Math.min(...ys);P=q.map(p=>[p[0]+ox,p[1]+oy]);}}
+  if(!P)P=base.map(p=>[p[0]+1,p[1]]);
+  const c=16,x0=(120-CW*c)/2,y0=(100-CH*c)/2,X=p=>[x0+p[0]*c,y0+(CH-p[1])*c];let g='';
+  for(let i=0;i<=CW;i++)g+=`<line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+CH*c}"/>`;for(let j=0;j<=CH;j++)g+=`<line x1="${x0}" y1="${y0+j*c}" x2="${x0+CW*c}" y2="${y0+j*c}"/>`;
+  const pt2=P.map(X).map(q=>q.map(v=>+v.toFixed(1)).join(',')).join(' ');
+  return svgURI(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="120" height="100"><g id="r1para4" fill="none" stroke="#cdbfa6" stroke-width="1">${g}</g><polygon points="${pt2}" fill="#fff3c4" fill-opacity=".85" stroke="#3a2a20" stroke-width="2.6" stroke-linejoin="round"/></svg>`);}
 function grpGen(g,type,i){const r=QR(7001+g*1000+i*13+type.length*17);
   if(type==='shape2'){const kinds=qshuf(r,['tri','tri','quad','quad',pick2(r,['open','curve','pent']),pick2(r,['open','curve','pent'])]);
     const items=kinds.map((k,j)=>({label:KATA[j],img:g2Shape(r,k),alt:KATA[j],group:k==='tri'?0:k==='quad'?1:2}));
     return {kind:'group',key:`grp.shape2.${i}`,ans:'qk',qk:{kind:'group',prompt:qkT('三角形、四角形、どちらでもない に 分けよう。',g),groups:['三角形','四角形','どちらでもない'].map(s=>qkT(s,g)),items},
       hints:['まっすぐな 線で ぐるりと かこまれて いるかを 見よう。','3本の 直線で かこまれた 形が 三角形、4本の 直線で かこまれた 形が 四角形だよ。'],
       exp:('三角形は 3本、四角形は 4本の 直線で かこまれた 形。とぎれて いる ものや、まがった 線が ある ものは どちらでもない。'),html:'三角形・四角形 なかま分け'};}
-  if(type==='para4'){const mk=k=>{let p;const a=qri(r,0,179);
-      if(k==='sq'){const s=60;p=[[0,0],[s,0],[s,s],[0,s]];}
-      else if(k==='rect'){p=[[0,0],[qri(r,70,100),0],[0,0],[0,0]];const h=qri(r,35,55);p=[[0,0],[p[1][0],0],[p[1][0],h],[0,h]];}
-      else if(k==='para'){const w=qri(r,60,90),h=qri(r,35,55),o=qri(r,15,35)*(r()<.5?1:-1);p=[[0,0],[w,0],[w+o,h],[o,h]];}
-      else if(k==='rhom'){const s=55,t=qri(r,50,70)*Math.PI/180;p=[[0,0],[s,0],[s+s*Math.cos(t),s*Math.sin(t)],[s*Math.cos(t),s*Math.sin(t)]];}
-      else if(k==='trap'){const b=qri(r,85,105),t=qri(r,40,60),o=qri(r,5,b-t-5),h=qri(r,35,55);p=[[0,0],[b,0],[o+t,h],[o,h]];}
-      else{for(let u=0;u<200;u++){const q=quadPts(r);const dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;const par=(x,y)=>{let d=Math.abs((x-y)%180);d=Math.min(d,180-d);return d<12;};
-          if(!par(dir(q[0],q[1]),dir(q[3],q[2]))&&!par(dir(q[1],q[2]),dir(q[0],q[3]))){p=q;break;}}}
-      const pp=fitP(rotP(p,a,50,50),120,100,8);return shapeSVG(`<polygon points="${P2(pp)}"/>`);};
+  if(type==='para4'){const mk=k=>r1_para4Img(r,k);   /* 方眼の 上に かく（校閲 4年 採否 S2・S5。班1） */
     const ks=qshuf(r,[pick2(r,['sq','rect']),pick2(r,['para','rhom']),pick2(r,['para','rhom','rect']),'trap','trap','none']);
     const items=ks.map((k,j)=>({label:KATA[j],img:mk(k),alt:KATA[j],group:k==='trap'?1:k==='none'?2:0}));
     return {kind:'group',key:`grp.para4.${i}`,ans:'qk',qk:{kind:'group',prompt:qkT('平行な 辺の 組の 数で 分けよう。',g),groups:['平行な 辺が 2組','平行な 辺が 1組','平行な 辺は ない'].map(s=>qkT(s,g)),items},
-      hints:['向かい合った 辺が 平行か どうかを、1組ずつ たしかめよう。','三角じょうぎを 2まい つかって、平行か どうかを しらべられるよ。'],
+      hints:['向かい合った 辺が 平行か どうかを、1組ずつ たしかめよう。','方眼の ますを 数えよう。向かい合った 辺が、よこに 同じ ます、たてに 同じ ます 進んで いれば 平行だよ。'],
       exp:('平行四辺形・ひし形・長方形・正方形は、向かい合った 辺が 2組とも 平行。台形は 1組だけ 平行だよ。'),html:'平行な 辺の 組 なかま分け'};}
   if(type==='evenodd'){const s=new Set();while(s.size<6){const v=r()<.12?0:r()<.5?qri(r,1,99):qri(r,100,9999);s.add(v);}const nums=[...s];if(nums.every(v=>v%2)||nums.every(v=>!(v%2)))nums[0]=nums[0]+1;
     const items=nums.map(v=>({label:String(v),group:v%2?1:0}));
@@ -1226,7 +1232,7 @@ function matGen(g,type,i){const r=QR(3001+g*1000+i*31+type.length*3);
       hints:['「同じ 数ずつ 分ける」「何こずつ 分ける」は わり算だよ。','わる数が 何かを たしかめよう。1人分を もとめる ときも、何人に 分けられるかを もとめる ときも わり算。'],exp:('分ける お話は わり算、ぜんぶの 数を もとめる お話は かけ算、のこりを もとめる お話は ひき算。'),html:'お話と しき'};}}
 /* スキルと ステージ（ワールドの さいごに たす。ステージの 番号は かえない） */
 /* 校閲（先生の 採否）で コースから はずした quiz-kit の 問題（番号は 欠番。にがての れんしゅう・プリントに だけ 使う） */
-const QK_RETIRED=new Set(["qx.frac5.a.2.8.1.5", "qx.frac5.s.2.4.1.5", "qx.frac5.a.1.6.4.8", "qx.frac5.a.2.3.4.8", "qx.frac5.a.3.6.2.5", "qx.frac5.a.3.6.5.7", "qx.frac5.s.7.8.4.6", "qx.frac5.a.4.6.2.4", "qx.frac5.s.2.7.4.6", "qx.frac5.a.3.4.4.8", "qx.frac5.s.1.3.3.6", "qx.fdec5.4.0.5.1", "qx.fdec5.5.0.5.1", "im.rittai5.d07_tsumiki_cylinder", "im.rittai5.d02_tsumiki_cube.fn", "im.rittai5.d02_tsumiki_cube.vn", "im.rittai5.d02_tsumiki_cube.en", "qx.fint6.d.1.6.5", "qx.fint6.d.2.9.4", "qx.fint6.d.3.7.5", "qx.fint6.d.5.8.3", "qx.fint6.m.1.3.5", "qx.fint6.m.1.6.6", "qx.fint6.m.2.7.3", "qx.fint6.m.3.4.6", "qx.fint6.m.3.7.5", "qx.fint6.m.4.7.6", "qx.fint6.m.4.9.3", "qx.fint6.m.5.6.6", "qx.mix6.1.2.0.75", "qx.mix6.2.3.0.75", "qx.mix6.3.4.0.25", "qx.mix6.4.5.0.25", "qx.mix6.5.6.0.25"]);
+const QK_RETIRED=new Set(["qx.frac5.a.2.8.1.5", "qx.frac5.s.2.4.1.5", "qx.frac5.a.1.6.4.8", "qx.frac5.a.2.3.4.8", "qx.frac5.a.3.6.2.5", "qx.frac5.a.3.6.5.7", "qx.frac5.s.7.8.4.6", "qx.frac5.a.4.6.2.4", "qx.frac5.s.2.7.4.6", "qx.frac5.a.3.4.4.8", "qx.frac5.s.1.3.3.6", "qx.fdec5.4.0.5.1", "qx.fdec5.5.0.5.1", "im.rittai5.d07_tsumiki_cylinder", "im.rittai5.d02_tsumiki_cube.fn", "im.rittai5.d02_tsumiki_cube.vn", "im.rittai5.d02_tsumiki_cube.en", "qx.fint6.d.1.6.5", "qx.fint6.d.2.9.4", "qx.fint6.d.3.7.5", "qx.fint6.d.5.8.3", "qx.fint6.m.1.3.5", "qx.fint6.m.1.6.6", "qx.fint6.m.2.7.3", "qx.fint6.m.3.4.6", "qx.fint6.m.3.7.5", "qx.fint6.m.4.7.6", "qx.fint6.m.4.9.3", "qx.fint6.m.5.6.6", "qx.mix6.1.2.0.75", "qx.mix6.2.3.0.75", "qx.mix6.3.4.0.25", "qx.mix6.4.5.0.25", "qx.mix6.5.6.0.25", "im4.jougi.s.うえ", "mo.tri4.30", "mo.tri4.45", "mo.tri4.60", "qx.dec4.2.7.5.true", "qx.dec4.3.2.5.false", "qx.dec4.4.3.4.false", "qx.dec4.4.6.5.true", "qx.dec4.5.3.3.true", "qx.dec4.5.8.4.true", "qx.dec4.6.7.6.false", "qx.dec4.7.5.3.true", "qx.dec4.8.2.4.false", "qx.dec4.8.3.4.false", "qx.decmd4.d.11.5.5", "qx.decmd4.d.12.6", "qx.decmd4.d.14.4.6", "qx.decmd4.d.14.8.4", "qx.decmd4.d.27.3.7", "qx.decmd4.d.9.1.7", "qx.decmd4.m.1.8.3", "qx.decmd4.m.2.3", "qx.decmd4.m.3.3.3", "qx.decmd4.m.3.8.5", "qx.decmd4.m.3.8.6", "qx.decmd4.m.4.5.7", "qx.frac4.3", "qx.frac4.5", "qx.frac4.7", "th.round4.0"]);
 const QK_SK={};const qkSkill=(key,id,name,gen,n)=>{QK_SK[key]=1;SKILLS[key]={id,name,pad:null,qk:true,all(){const o=[],seen=new Set();for(let i=0;i<n*3&&o.length<n;i++){const p=gen(i);if(!p||seen.has(p.key))continue;seen.add(p.key);if(p.qk&&p.qk.kind==='multi'&&/ぜんぶ/.test(String(p.qk.prompt))&&p.qk.showCount==null)p.qk.showCount=false;o.push(p);}this.retired=o.filter(p=>QK_RETIRED.has(p.key));return o.filter(p=>!QK_RETIRED.has(p.key));},
   hint:(p,st)=>p.hints[Math.min(st,p.hints.length)-1]||p.hints[p.hints.length-1],hintN:p=>p.hintN!=null?p.hintN:Math.min(3,(p.hints||[]).length),reveal:p=>p.exp};};   /* p.hintN：ヒントの 数を 問題ごとに（校閲 4年）。ない ときは ヒントの 文の 数（3まで。同じ ヒントを くり返さない。校閲 4年 H3） */
 const QK_ADD={};const qkAdd=(wid,name,key)=>{(QK_ADD[wid]=QK_ADD[wid]||[]).push([name,key,()=>true]);};
@@ -1266,8 +1272,8 @@ function thinkGen(g,type,i){const r=QR(11003+g*1000+i*37+type.length*11);
     return qChoiceM(g,`th.km3.${i%L.length}`,`${it[0]}は、およそ ${it[1]}（　）。あう たんいは どれ？`,imgMedia('km3',i%L.length,it[0]),['cm','m','km'],['cm','m','km'].indexOf(it[2]),['1mは 100cm、1kmは 1000m だよ。','学校の まわりを 歩いた 道のりなど、知って いる 長さと くらべよう。'],`${it[0]}は およそ ${it[1]}${it[2]}。`);}
   if(type==='qpos4a'||type==='qpos4b'){const one=type==='qpos4a',goods=[],bads=[];for(let k=0;k<20;k++){if(one){const d=qri(r,2,9),a=qri(r,100,999),hi=Math.floor(a/100)<d;(hi?goods:bads).push(`${a}÷${d}`);}else{const d=qri(r,12,89),a=qri(r,100,999),hi=Math.floor(a/10)>=d;if(Math.floor(a/d)<1)continue;(hi?goods:bads).push(`${a}÷${d}`);}}
     const o=mkOpts(r,[...new Set(goods)],[...new Set(bads)],2,5),pl=one?'十の位':'十の位';return qMulti(g,`th.${type}.`+o.map(x=>x.t).join('_'),`商が ${pl}から たつ わり算を ぜんぶ えらぼう。`,o,one?['わられる 数の 百の位の 数字が、わる 数より 小さいか どうかを 見よう。','百の位に 商が たたない ときは、十の位から たつよ。']:['わられる 数の 上から 2けたが、わる 数より 大きいか 同じか を 見よう。','上から 2けたで われない ときは、一の位から たつよ。'],one?'わられる 数の 百の位が わる 数より 小さい とき、商は 十の位から たつ。':'わられる 数の 上から 2けたが わる 数 いじょうの とき、商は 十の位から たつ。');}
-  if(type==='round4'){const L=[['全員が のれるように、40人のりの バスが 何台 いるかを 考える','切り上げ','たりないと のれない 人が 出て こまる。だから 多めに みる 切り上げ。'],['1000円で 買えるかを、ねだんを がい数に して たしかめる','切り上げ','多めに 見積もっても 1000円より 少なければ、かならず 買える。だから 多めに みる 切り上げ。'],['クラス全員に くばるため、10まい入りの 画用紙を 何ふくろ 買うかを 考える','切り上げ','全員に くばるので、たりないと こまる。だから 多めに みる 切り上げ。'],['あめを 100こずつ ふくろに つめて、何ふくろ できるかを 考える','切り捨て','100こに たりない あめでは 1ふくろに ならない。だから はんぱを 数えない 切り捨て。'],['テープを 1mずつ 切って、1mの テープが 何本 とれるかを 考える','切り捨て','1mに たりない テープは 1本に ならない。だから はんぱを 数えない 切り捨て。'],['町の 人口を、およそ 何万人と 新聞で 知らせる','四捨五入','多めでも 少なめでも こまらず、およその 数を 知らせたい。だから 四捨五入。'],['記録を グラフに するために、およそ 何百mに する','四捨五入','およその 大きさが 分かれば よいので、ふつうの 四捨五入。'],['もって いる お金で 買えるか、おつりが いくら 以上か を 少なめに 見積もる','切り捨て']];const it=L[i%L.length],op=['四捨五入','切り上げ','切り捨て'];
-    return qChoice(g,`th.round4.${i%L.length}`,`「${it[0]}」とき、つかう がい数の しかたは どれ？`,op,op.indexOf(it[1]),['たりなく なると こまるのか、多すぎると こまるのか を 考えよう。','たりないと こまる ときは 切り上げ、はんぱを 数えない ときは 切り捨て、ふつうに およその 数に する ときは 四捨五入。'],it[2]?`この ばめんでは ${it[1]}が あう。${it[2]}`:`この ばめんでは ${it[1]}が あう。目的に 合わせて がい数の しかたを えらぶよ。`);}   /* なぜ その しかたかを 解説に（校閲 4年 K1） */
+  if(type==='round4'){const L=[['全員が のれるように、40人のりの バスが 何台 いるかを 考える','切り上げ','たりないと のれない 人が 出て こまる。だから 多めに みる 切り上げ。'],['1000円で 買えるかを、ねだんを がい数に して たしかめる','切り上げ','多めに 見積もっても 1000円より 少なければ、かならず 買える。だから 多めに みる 切り上げ。'],['クラス全員に くばるため、10まい入りの 画用紙を 何ふくろ 買うかを 考える','切り上げ','全員に くばるので、たりないと こまる。だから 多めに みる 切り上げ。'],['あめを 100こずつ ふくろに つめて、何ふくろ できるかを 考える','切り捨て','100こに たりない あめでは 1ふくろに ならない。だから はんぱを 数えない 切り捨て。'],['テープを 1mずつ 切って、1mの テープが 何本 とれるかを 考える','切り捨て','1mに たりない テープは 1本に ならない。だから はんぱを 数えない 切り捨て。'],['町の 人口を、およそ 何万人と 新聞で 知らせる','四捨五入','多めでも 少なめでも こまらず、およその 数を 知らせたい。だから 四捨五入。'],['記録を グラフに するために、およそ 何百mに する','四捨五入','およその 大きさが 分かれば よいので、ふつうの 四捨五入。'],['3000円 以上 買うと くじが ひける 店で、くじが ひけるかを、買う 物の ねだんを がい数に して たしかめる','切り捨て','少なく 見積もった 合計でも 3000円 以上 あれば、本当の 合計は かならず 3000円 以上。だから 少なめに みる 切り捨て。',['がい数に すると、合計が 本当より 大きく なる しかたと、小さく なる しかたが あるよ。','がい数の 合計が 3000円 以上の とき、本当の 合計も かならず 3000円 以上に なるのは どの しかたかな。']]];const it=L[i%L.length],op=['四捨五入','切り上げ','切り捨て'];
+    return qChoice(g,`th.round4.${i%L.length}`,`「${it[0]}」とき、つかう がい数の しかたは どれ？`,op,op.indexOf(it[1]),it[3]||['たりなく なると こまるのか、多すぎると こまるのか を 考えよう。','たりないと こまる ときは 切り上げ、はんぱを 数えない ときは 切り捨て、ふつうに およその 数に する ときは 四捨五入。'],it[2]?`この ばめんでは ${it[1]}が あう。${it[2]}`:`この ばめんでは ${it[1]}が あう。目的に 合わせて がい数の しかたを えらぶよ。`);}   /* なぜ その しかたかを 解説に（校閲 4年 K1） */
   if(type==='expr4'){const p=qri(r,6,15)*10,m=qri(r,4,9)*10,n=qri(r,2,5);const pairs=[[`パン 1こと 牛にゅう 1本を 1組に して、${n}組 買った ときの 代金`,`(${p}＋${m})×${n}`],[`パンを ${n}こと、牛にゅうを 1本 買った ときの 代金`,`${p}×${n}＋${m}`],[`1000円で パンを ${n}こ 買った ときの おつり`,`1000－${p}×${n}`]];
     return qMatch(g,`th.expr4.${p}_${m}_${n}`,`パンは 1こ ${p}円、牛にゅうは 1本 ${m}円です。お話と 1つの 式を 線で むすぼう。`,pairs,['（ ）の 中は 先に 計算するよ。何を ひとまとまりに して いるかを 考えよう。','× や ÷ は、＋ や － より 先に 計算するよ。'],'1組に まとめる ときは（ ）を つかう。×は ＋ や － より 先に 計算する。');}
   if(type==='prop5'){const T=['1本 60円の えんぴつを 買う 本数と 代金','正方形の 1辺の 長さと まわりの 長さ','空の 水そうに 毎分 3Lずつ 水を 入れる 時間と 水の 量','同じ 速さで 歩く 時間と 進む 道のり','1まい 5gの 紙の まい数と 重さ'],F=['正方形の 1辺の 長さと 面積','年れいと 身長','20cmの ろうそくの もえた 長さと のこりの 長さ','1000円で 買い物を した ときの 代金と おつり','1日の 昼の 長さと 夜の 長さ'];
@@ -4316,13 +4322,33 @@ const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
 const mixLab=(n,d)=>{const w=Math.floor(n/d),r=n%d;return r?(w?FR(r,d,w):FR(r,d)):`${w}`;},mixKey=(n,d)=>{const w=Math.floor(n/d),r=n%d;return r?`${w}_${r}/${d}`:`${w}`;};
 const mixCh=(n,d)=>{const c=[n,n+1,n-1,n+d,n-d].filter(x=>x>0),seen=new Set(),o=[];for(const x of c){const k=mixKey(x,d);if(seen.has(k))continue;seen.add(k);o.push({v:k,label:mixLab(x,d)});if(o.length>=4)break;}for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return {ans:mixKey(n,d),choices:o};};
+/* 班3（4年 採否 2026-12-16 作りかえ）：A.big ②・A.rule ④・A.frac ⑦ */
+const r3_bgT=j=>{const m=[10,100,1000][R(0,2)],t=j%4;   /* 10倍・100倍・1000倍：答えは 1つの 箱。「□万」は 1億 未満だけ、万→億・億→兆は ちょうどの 数（806000万 の ような 答えを 出さない。校閲 4年 Q2・Q3） */
+  if(t===0||t===2){const n=m===10?R(12,999):m===100?R(12,99):R(2,9),u=t?'億':'万',ur=t?'おく':'まん';return T('times',`${t?'xb':'x'}${n}_${m}`,`${n}${u}を ${m}倍した 数は ${BX}${u}`,`${n}${ur}を ${m}ばいした かずは なん${ur}`,n*m,m);}
+  const A=m===10?R(1,9):m===100?R(1,99):R(1,999),n=A*10000/m;
+  if(t===1)return T('times',`xo${n}_${m}`,`${n}万を ${m}倍した 数は ${BX}億`,`${n}まんを ${m}ばいした かずは なんおく`,A,m);
+  if(n===3000&&m===10)return null;   /* 評価テストと 同じ 数は 出さない（Q7） */
+  return T('times',`xc${n}_${m}`,`${n}億を ${m}倍した 数は ${BX}兆`,`${n}おくを ${m}ばいした かずは なんちょう`,A,m);};
+const r3_skD=()=>{const m=[97,98,99,101,102,103][R(0,5)],n=R(2,9),c=Math.abs(m-100),pl=m>100,sg=pl?'＋':'－',sr=pl?'たす':'ひく';   /* 計算の きまり：きまりの ところを □で 問う（校閲 4年 Q2・Q7） */
+  if(m===98&&n===7)return null;   /* 評価テストと 同じ 数は 出さない（Q7） */
+  if(R(0,2)<2)return T('dist',`d${m}x${n}`,`<span style="white-space:nowrap">${m} × ${n} ＝ 100 × ${n} ${sg} ${BX} × ${n}</span>`,`${m} かける ${n} は 100 かける ${n} ${sr} しかく かける ${n}`,c,n);
+  return T('dist',`d${m}x${n}n`,`<span style="white-space:nowrap">${m} × ${n} ＝ 100 × ${n} ${sg} ${c} × ${BX}</span>`,`${m} かける ${n} は 100 かける ${n} ${sr} ${c} かける しかく`,n,n);};
+const r3_EQP=[[3,6],[3,9],[3,12],[4,8],[4,12],[5,10],[6,12]];
+const r3_eqFig=(d,D)=>{const x0=36,L=380,X=(i,k)=>x0+L*i/k,y1=34,y2=104;let s='';   /* 0〜1の 数直線 2本（上は d等分、下は D等分）。上の めもりから 下へ 点線 */
+  for(let i=1;i<d;i++)s+=`<line x1="${X(i,d)}" y1="${y1}" x2="${X(i,d)}" y2="${y2}" stroke="#c9a27e" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  [[d,y1],[D,y2]].forEach(([k,y])=>{s+=`<line x1="${x0-12}" y1="${y}" x2="${x0+L+12}" y2="${y}" stroke="#8a5a3c" stroke-width="2.5"/>`;for(let i=0;i<=k;i++){const e=i===0||i===k;s+=`<line x1="${X(i,k)}" y1="${y-(e?16:11)}" x2="${X(i,k)}" y2="${y}" stroke="#8a5a3c" stroke-width="${e?2.5:2}"/>`;}
+    s+=`<text x="${x0}" y="${y+22}" text-anchor="middle" font-size="17" font-weight="bold" fill="#5a3a22">0</text><text x="${x0+L}" y="${y+22}" text-anchor="middle" font-size="17" font-weight="bold" fill="#5a3a22">1</text>`;});
+  return `<svg viewBox="0 0 452 134" width="452" style="width:min(452px,86vw);height:auto">${s}</svg>`;};
+const r3_bnEq=()=>{const [d,D]=r3_EQP[R(0,r3_EQP.length-1)],m=D/d,n=R(1,d-1);if(2*n===d)return null;   /* 等しい 分数：数直線の めもりで（校閲 4年 Q1・S2。2分の1は 評価テストと 同じなので 出さない Q7） */
+  if(R(0,1))return T('eq',`e${n}/${d}=${D}`,`${FR(n,d)} ＝ ${FR(BX,D)}`,`${d}ぶんの${n}は ${D}ぶんの しかく`,n*m,m,{fig:r3_eqFig(d,D),r3:[n,d,D,0]});
+  return T('eq',`f${n*m}/${D}=${d}`,`${FR(n*m,D)} ＝ ${FR(BX,d)}`,`${D}ぶんの${n*m}は ${d}ぶんの しかく`,n,m,{fig:r3_eqFig(d,D),r3:[n*m,D,d,1]});};
 const S4={
  g4bg:{id:'math.g4.A.big',name:'大きい 数',digits:true,all:GN(i=>{const k=i%4;
    if(k===0){const j=Math.floor(i/4)%3,UN=['1億','1000万','100万','10万','1万'],UR=['いちおく','せんまん','ひゃくまん','じゅうまん','いちまん'];let d;   /* とちゅうの 位が 0の 数・10万や 1万の 位まで ある 数も（校閲 4年 Q2） */
      if(j===0)d=[R(1,9),R(1,9),R(1,9)];else if(j===1){d=[R(1,9),R(1,9),R(1,9)];d[R(1,2)]=0;}else{const n=R(4,5);d=[R(1,9)];for(let t=1;t<n-1;t++)d.push(R(0,9));d.push(R(1,9));if(!d.slice(1,-1).includes(0))d[R(1,n-2)]=0;}
      const key=d.length===3?`o${d.join('')}`:`o${d.slice(0,3).join('')}_${d.slice(3).join('')}`,v=d.reduce((s,x,t)=>s+x*10**(8-t),0),use=d.map((x,t)=>[x,t]).filter(([x])=>x);
      return T('oku',key,`${use.map(([x,t])=>`${UN[t]}を ${x}こ`).join('、')} あわせた 数を 数字で 書きましょう。 ${BX}`,`${use.map(([x,t])=>`${UR[t]}を ${x}こ`).join('、')} あわせた かずを すうじで かきましょう`,v,d[0]);}
-   if(k===1){const n=R(12,980),m=[10,100,1000][R(0,2)];return T('times',`x${n}_${m}`,`${n}万を ${m}倍した 数は ${BX}万`,`${n}まんを ${m}ばいした かずは なんまん`,n*m,m);}
+   if(k===1)return r3_bgT(Math.floor(i/4));
    if(k===2){const n=R(2,99)*10;return T('tenth',`t${n}`,`${n}億を 10で わった 数は ${BX}億`,`${n}おくを じゅうで わった かずは なんおく`,n/10,n);}
    const u=['万','億'][R(0,1)],a=R(12,89),b=R(12,89),t=R(0,1);return t||a>b?T('calc',`c${a}${t?'+':'-'}${b}${u}`,`${a}${u} ${t?'＋':'－'} ${b}${u} ＝ ${BX}${u}`,`${a}${u} ${t?'たす':'ひく'} ${b}${u}`,t?a+b:a-b,a):null;},200),hint:HN('4けたごとに 区切って 読もう。','万や 億を 1つの まとまりと 考えよう。'),reveal:()=>''},
  g4dv:{id:'math.g4.A.div0',name:'わり算',digits:true,all:GN(i=>{const k=i%3,b=R(2,9),q=R(2,9);
@@ -4339,7 +4365,7 @@ const S4={
    if(k===0){const t=R(0,1);return t?T('p',`p${a}+${b}x${c}`,`( ${a} ＋ ${b} ) × ${c} ＝ ${BX}`,`かっこ ${a} たす ${b} かっこ とじ かける ${c}`,(a+b)*c,a):T('p2',`p${a*c+b*c}`,`( ${a*c} ＋ ${b*c} ) ÷ ${c} ＝ ${BX}`,`かっこ ${a*c} たす ${b*c} かっこ とじ わる ${c}`,a+b,a+10);}
    if(k===1){const t=R(0,1);return t?T('m',`m${a}+${b}x${c}`,`${a} ＋ ${b} × ${c} ＝ ${BX}`,`${a} たす ${b} かける ${c}`,a+b*c,a):(b*c>a+9?T('m2',`n${a}${b}${c}`,`${b*c+a*c} － ${a} × ${c} ＝ ${BX}`,`${b*c+a*c} ひく ${a} かける ${c}`,b*c,a):null);}
    if(k===2){const d=R(2,9);return T('mix',`x${a}${b}${c}${d}`,`${a*10} － ( ${b} ＋ ${c} ) × ${d} ＝ ${BX}`,`${a*10} ひく かっこ ${b} たす ${c} かっこ とじ かける ${d}`,a*10-(b+c)*d,a)&&(a*10-(b+c)*d>0?T('mix',`x${a}${b}${c}${d}`,`${a*10} － ( ${b} ＋ ${c} ) × ${d} ＝ ${BX}`,`${a*10} ひく かっこ ${b} たす ${c} かっこ とじ かける ${d}`,a*10-(b+c)*d,a):null);}
-   if(k===3){const n=R(2,9),m=[98,99,101,102][R(0,3)];return T('dist',`d${m}x${n}`,`${m} × ${n} ＝ ( ${m>100?'100 ＋ '+(m-100):'100 － '+(100-m)} ) × ${n} ＝ ${BX}`,`${m} かける ${n}`,m*n,n);}
+   if(k===3)return r3_skD();
    const x=R(2,9)*4;return T('kufu',`k25x${x}`,`25 × ${x} ＝ 25 × 4 × ${x/4} ＝ ${BX}`,`にじゅうご かける ${x}`,25*x,x);},200),hint:HN('( )の 中を 先に 計算しよう。','×と÷は、＋と－より 先に 計算するよ。'),reveal:()=>''},
  g4sd:{id:'math.g4.A.dec',name:'小数',digits:true,dec:true,all:GN(i=>{const k=i%5;
    if(k===0){const n=R(2,99);return T('cnt',`n${n}`,`0.01を ${n}こ あつめた 数は ${BX}`,`れいてんれいいちを ${n}こ あつめた かずは`,fx(n/100),n);}
@@ -4381,7 +4407,7 @@ ADD('g4xd',i=>{const k=i%2;
 ADD('g4gs',i=>{const t=R(2,99)*10,lo=i%2===0;return T('rng',`${lo?'l':'h'}${t}`,`一の位で 四捨五入して ${t}に なる 整数の うち、いちばん ${lo?'小さい':'大きい'} 数は ${BX}`,`いちのくらいで ししゃごにゅうして ${t}に なる せいすうで いちばん ${lo?'ちいさい':'おおきい'} かずは`,lo?t-5:t+4,t);},120);   /* 「一の位で」（教科書の 言い方。校閲 4年 Q3） */
 ADD('g4sk',i=>{const a=R(2,9),b=R(2,9),m=R(2,5);return T('prop',`p${a}x${b}x${m}`,`${a} × ${b} ＝ ${a*b} だから、${a} × ${b*m} ＝ ${BX}`,`${a}かける${b}は${a*b}だから ${a}かける${b*m}は`,a*b*m,m);},80);
 ADD('g4bn',i=>{const k=i%2;
-  if(k===0){const d=R(2,6),n=R(1,d-1),m=R(2,4);return T('eq',`e${n}/${d}x${m}`,`${FR(n,d)} ＝ ${FR(BX,d*m)}`,`${d}ぶんの${n}は ${d*m}ぶんの しかく`,n*m,m);}
+  if(k===0)return r3_bnEq();
   const n=R(1,4),d1=R(n+1,9),d2=R(n+1,9);if(d1===d2)return null;return T('cmpn',`n${n}/${d1},${d2}`,`${FR(n,d1)} ${BX} ${FR(n,d2)}`,`${d1}ぶんの${n}と ${d2}ぶんの${n}`,null,1,CM(n/d1,n/d2));},100);
 ADD('g4dv',i=>{const b=R(2,9)*100,q=R(12,90);if(q%10===0)return null;return Q('big0',b*q,'/',b,q,2);},40);
 ADD('g4sd',i=>{const n=20,e=10,x=nlPick(n,e),lo=R(0,39)/10;const v=Math.round((lo+x*0.01)*100)/100;
@@ -4395,7 +4421,7 @@ hintFn(S4.g4gs,{top:p=>{const f=+String(p.key).split('_')[1];return [`上から 
   est:['それぞれの 数を 百の位までの がい数に しよう。','がい数どうしで 計算しよう。'],
   estm:['かけられる数・かける数を それぞれ 上から 1けたの がい数に しよう。','0の 数に 気を つけて かけよう。'],
   rng:p=>{const t=+String(p.key).slice(1),lo=String(p.key)[0]==='l';return [`${t}に なる いちばん ${lo?'小さい':'大きい'} 数は、一の位が いくつの ときかな。`,'一の位が 5〜9なら 切り上げ、0〜4なら 切り捨て。'];}});
-hintFn(S4.g4sk,{p:['( )の 中を 先に 計算しよう。'],p2:['( )の 中を 先に 計算しよう。'],m:['×と÷は、＋と－より 先に 計算するよ。'],m2:['×と÷は、＋と－より 先に 計算するよ。'],
+hintFn(S4.g4sk,{dist:p=>{const k=String(p.key),m=+k.match(/^d(\d+)/)[1],pl=m>100,r=pl?'( ■ ＋ ● ) × ▲ ＝ ■ × ▲ ＋ ● × ▲ の きまりを 使おう。':'( ■ － ● ) × ▲ ＝ ■ × ▲ － ● × ▲ の きまりを 使おう。';return /n$/.test(k)?[r]:[r,`${m}を ( 100 ${pl?'＋':'－'} いくつ ) と みよう。`];},   /* 班3 */p:['( )の 中を 先に 計算しよう。'],p2:['( )の 中を 先に 計算しよう。'],m:['×と÷は、＋と－より 先に 計算するよ。'],m2:['×と÷は、＋と－より 先に 計算するよ。'],
   prop:p=>{const [a,b,m]=String(p.key).slice(1).split('x').map(Number);return [`${b*m}は ${b}の 何倍かな。`,'かける数が □倍に なると、答えも □倍に なるよ。'];}});
 hintFn(S4.g4sd,{cnt:['0.01が 10こで 0.1、100こで 1だよ。'],pl:['一の位、10分の1の位、100分の1の位に、それぞれ 数字を 書こう。'],
   x10:['10倍すると、どの 数字も 位が 1つ 上がるよ。'],d10:['10分の1に すると、どの 数字も 位が 1つ 下がるよ。'],ad:[],sb:[],
@@ -4406,14 +4432,14 @@ hintFn(S4.g4xd,{m1:['整数と 同じように 計算して、積の 小数点�
   d0:['商の 小数点は、わられる数の 小数点に そろえて うとう。','一の位に 商が たたない ときは、一の位に 0を 書こう。'],
   wari:p=>[`${p.a}を ${p.a}.0と みよう。商の 小数点は、わられる数の 小数点に そろえて うとう。`,'わる数で わりきれる まで、0を つけたして わり進もう。'],
   rm:['整数と 同じように、商を 一の位まで 出そう。','あまりの 小数点は、わられる数の 小数点に そろえて うとう。']});
-hintFn(S4.g4bn,{kar:p=>{const m=String(p.key).match(/^k(\d+)_(\d+)\/(\d+)$/);return ['帯分数は「整数と 真分数」を 合わせた 数だよ。',`${m[1]}は ${m[3]}分の いくつかな。（1は ${m[3]}分の${m[3]}）`];},
+hintFn(S4.g4bn,{eq:p=>{const [a,b,,dn]=p.r3;return [`${dn?'下':'上'}の 数直線で ${b}分の${a}の めもりを さがそう。`,`その めもりから 点線を たどって、${dn?'上':'下'}の 数直線の めもりを 0から 数えよう。`];},   /* 班3 */kar:p=>{const m=String(p.key).match(/^k(\d+)_(\d+)\/(\d+)$/);return ['帯分数は「整数と 真分数」を 合わせた 数だよ。',`${m[1]}は ${m[3]}分の いくつかな。（1は ${m[3]}分の${m[3]}）`];},
   tai:p=>{const m=String(p.key).match(/^t(\d+)\/(\d+)$/);return ['分母と 分子が 同じ 分数は 1だよ。',`${m[2]}分の${m[1]}の 中に、${m[2]}分の${m[2]}（＝1）は いくつ あるかな。`];},
   cmp:p=>{const d=String(p.key).split('/')[1];return [`${d}分の1が いくつ分かで くらべよう。`];},
   ad:p=>{const m=String(p.key).match(/^a(\d+)\+(\d+)\/(\d+)$/);return [`${m[3]}分の${m[1]}は、${m[3]}分の1が ${m[1]}こ分だよ。`,'分母が 同じなら、分子どうしを 計算しよう。'];},
   cmpn:p=>{const m=String(p.key).match(/^n(\d+)\/(\d+),(\d+)$/);return [`${m[2]}分の1と ${m[3]}分の1、1つ分が 大きいのは どちらかな。`,`数直線で ${m[2]}分の${m[1]}と ${m[3]}分の${m[1]}の 位置を 思いうかべよう。`];}});
 /* 大きい 数：コースごとの ヒント（校閲 4年 H2。1段階の 計算は ヒントなし） */
 hintFn(S4.g4bg,{oku:['億・千万・百万の 位に それぞれ いくつ 入るかな。','4けたずつ 区切って 0の 数を たしかめよう。'],
-  times:['10倍すると 位が 1つ 上がるよ（100倍は 2つ、1000倍は 3つ）。'],tenth:['10で わると 位が 1つ 下がるよ。'],calc:[],
+  times:p=>{const h='10倍すると 位が 1つ 上がるよ（100倍は 2つ、1000倍は 3つ）。',k=String(p.key);return k.startsWith('xo')?[h,'10000万は 1億だよ。']:k.startsWith('xc')?[h,'10000億は 1兆だよ。']:[h];},tenth:['10で わると 位が 1つ 下がるよ。'],calc:[],
   cho:['1兆は 1億を 10000こ あつめた 数だよ。'],m33:['かける数の 一の位・十の位・百の位の じゅんに かけ、位を ずらして 書こう。'],
   m33z:p=>p.b%10?[`かける数の 十の位は 0。0を かける 段は はぶけるよ。`]:['0を のぞいて 計算し、あとで のぞいた 0の 数だけ つけよう。']});
 /* わり算（A.div0）：①は 問題の 数で、②は まとまりで（校閲 4年 H2・H3） */
@@ -5779,6 +5805,93 @@ R.m6_line=f=>{const s=R.line(Object.assign({},f,{title:undefined,ttl:undefined})
 SUP.m6_line=['x_labels','series','value_unit','axis_min','axis_max','tick_step','label_step','ttl'];
 SUP.bar=[...new Set([...(SUP.bar||[]),'title'])];   /* ぼうグラフの 題（g19Ttl が かく。班6） */
 
+/* 班1（校閲 4年 採否：作りかえ）。三角じょうぎを 重ねた 図、すい直な 2本の 直線（のばした ところ・直角の 印）、平行な 直線の はば（すい直な 線と ななめの 線）、長さを かいた 長方形・正方形（面積） */
+const r1_T=(p,t,o={})=>`<text x="${num(p[0])}" y="${num(p[1])}" text-anchor="${o.a||'middle'}" dominant-baseline="middle" font-size="${o.s||22}" font-weight="bold" fill="${o.c||INK}" paint-order="stroke" stroke="#fff" stroke-width="${o.hw||5}" stroke-linejoin="round">${esc(t)}</text>`;
+const r1_Q=(p,o={})=>r1_T(p,'?',{s:o.s||30,c:'#b96f36',a:o.a});
+R.r1_jougi=function(f){const rs=arr(f.rulers).map(x=>({v:pts(x.v),c:x.c})).filter(x=>x.v.length===3);if(rs.length!==2)return svg(440,160,'');
+ const W=520,H=360,all=rs.flatMap(x=>x.v),T=fit(all,W,H,48),O=T([0,0]),big=num(f.big),small=num(f.small),col={b:['#cfe3f3','#3b6e95'],o:['#fbe2c6','#b9702e']};
+ const sc=Math.hypot(...sub(T([1,0]),O));let g='';
+ rs.forEach(x=>{const Q=x.v.map(T),[fl,st]=col[x.c]||col.b;g+=`<polygon points="${Q.map(pn).join(' ')}" fill="${fl}" fill-opacity="${x.c==='o'?.82:1}" stroke="${st}" stroke-width="3" stroke-linejoin="round"/>`;});
+ const P=(a,r)=>[O[0]+r*Math.cos(rad(a)),O[1]-r*Math.sin(rad(a))];
+ /* 上の じょうぎの 角（小さい 角）：いちばん 内がわの 弧と 数 */
+ const r1=sc*.13,rb=sc*.25,rq=sc*.37,G=t=>`<g data-area="1">${t}</g>`;   /* 字は 線に 重ならない 所に おいて あるので、うごかさない（data-area） */
+ g+=angleArc(O,0,small,r1,col.o[1],2.5)+G(r1_T(P(small/2,r1+24),`${small}°`,{s:21,c:'#8a4f1c'}));
+ /* 下の じょうぎの 角（大きい 角）：直角は 直角の 印、ほかは まん中の 弧と 数 */
+ if(f.big_mark==='right'){const k=24;g+=path(`M${pn(P(0,k))} L${pn(add(P(0,k),sub(P(90,k),O)))} L${pn(P(90,k))}`,'none',col.b[1],2.5);}
+ else{g+=angleArc(O,0,big,rb,col.b[1],2.5)+G(r1_T(P(big/2-4,rb+22),`${big}°`,{s:21,c:'#244e70'}));}
+ /* ?の 角（重なって いない ところ）：いちばん 外がわの 弧 */
+ g+=angleArc(O,small,big-small,rq,'#b96f36',3.5)+G(r1_Q(P((small+big)/2,rq+(big-small<20?30:24))));
+ return svg(W,H,g).replace('<svg ','<svg data-tight="1" ');};
+SUP.r1_jougi=['rulers','big','small','big_mark'];
+R.r1_perp=function(f){const S=arr(f.segs).filter(s=>pts(s).length===2).map(pts),D=arr(f.dash).filter(s=>pts(s).length===2).map(pts),P=S.flat().concat(D.flat());if(!P.length)return svg(440,160,'');
+ const W=460,H=330,T=fit(P,W,H,50);let g='';S.forEach(s=>g+=ln(...T(s[0]),...T(s[1]),{w:3.5}));D.forEach(s=>g+=ln(...T(s[0]),...T(s[1]),{w:2.2,d:'8 6',c:'#7a6a58'}));
+ const r=f.right;if(r&&pt(r.o)&&pt(r.a)&&pt(r.b))g+=path(`M${pn(add(T(r.o),mul(norm(sub(T(r.a),T(r.o))),24)))} L${pn(add(add(T(r.o),mul(norm(sub(T(r.a),T(r.o))),24)),mul(norm(sub(T(r.b),T(r.o))),24)))} L${pn(add(T(r.o),mul(norm(sub(T(r.b),T(r.o))),24)))}`,'none','#b96f36',2.8);
+ return svg(W,H,g);};
+SUP.r1_perp=['segs','dash','right'];
+R.r1_width=function(f){const w=positive(f.w),x0=num(f.x0),x1=num(f.x1),sg=arr(f.segs).filter(s=>pt(s.from)&&pt(s.to));const W=520,H=300,T=fit([[x0,0],[x1,w]],W,H,46);let g='';
+ g+=ln(...T([x0,0]),...T([x1,0]),{w:3.5})+ln(...T([x0,w]),...T([x1,w]),{w:3.5});
+ const cx=sg.reduce((a,s)=>a+num(s.from[0])+num(s.to[0]),0)/Math.max(1,2*sg.length);
+ sg.forEach(s=>{const A=T(s.from),B=T(s.to);g+=ln(...A,...B,{w:2.6,c:s.right?'#2f5f86':'#6b5440'});
+   if(s.right){const u=norm(sub(B,A)),k=14,R0=[1,0];g+=path(`M${pn(add(A,mul(u,k)))} L${pn(add(add(A,mul(u,k)),mul(R0,k)))} L${pn(add(A,mul(R0,k)))}`,'none','#2f5f86',2)+path(`M${pn(add(B,mul(u,-k)))} L${pn(add(add(B,mul(u,-k)),mul(R0,k)))} L${pn(add(B,mul(R0,k)))}`,'none','#2f5f86',2);}
+   const m=mid(A,B),side=(num(s.from[0])+num(s.to[0]))/2>=cx?1:-1,u=norm(sub(B,A));let n=[-u[1],u[0]];if(n[0]*side<0)n=mul(n,-1);const t=textLabel(s.label,f.unit||'cm'),hw=twid(t)*22/16/2;
+   g+=r1_T(add(m,mul(n,14+Math.abs(n[0])*hw+Math.abs(n[1])*12)),t,{s:22,c:s.right?'#244e70':INK});});
+ return svg(W,H,g);};
+SUP.r1_width=['w','x0','x1','segs','unit'];
+R.r1_rect=function(f){const w=positive(f.w),h=positive(f.h),u=f.unit||'cm',W=520,H=340,T=fit([[0,0],[w,h]],W,H,66),A=T([0,0]),C=T([w,h]);
+ const fl=f.fill==='field'?'#e3efd2':PALE,st=f.fill==='field'?'#5c7d3c':INK;let g=`<rect x="${A[0]}" y="${C[1]}" width="${C[0]-A[0]}" height="${A[1]-C[1]}" fill="${fl}" stroke="${st}" stroke-width="3"/>`;
+ const lab=(p,v,an)=>String(v)==='?'?r1_Q(p,{a:an}):r1_T(p,textLabel(v,u),{s:22,a:an});
+ if(f.wl!=null)g+=lab([(A[0]+C[0])/2,A[1]+26],f.wl,'middle');
+ if(f.hl!=null)g+=lab([C[0]+12,(A[1]+C[1])/2],f.hl,'start');
+ if(f.area!=null)g+=`<g data-area="1">${r1_T([(A[0]+C[0])/2,(A[1]+C[1])/2],textLabel(f.area,u+'²'),{s:22,c:'#5a4632'})}</g>`;
+ return svg(W,H,g);};
+SUP.r1_rect=['w','h','wl','hl','area','unit','fill'];
+R.r1_gridq=function(f){const P=pts(f.vertices);if(P.length<3)return svg(440,160,'');const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),gx0=Math.floor(Math.min(...xs))-1,gx1=Math.ceil(Math.max(...xs))+1,gy0=Math.floor(Math.min(...ys))-1,gy1=Math.ceil(Math.max(...ys))+1;
+ const W=520,H=340,T=fit([[gx0,gy0],[gx1,gy1]],W,H,30),Q=P.map(T),c=Q.reduce((a,p)=>add(a,mul(p,1/Q.length)),[0,0]);let g=grid2(T,gx0,gx1,gy0,gy1,1)+`<polygon points="${Q.map(pn).join(' ')}" fill="#fdf3d9" fill-opacity=".9" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+ arr(f.edge_labels).forEach((v,i)=>{if(v==null||!Q[i])return;const a=Q[i],b=Q[(i+1)%Q.length],m=mid(a,b),u=norm(sub(b,a));let n=[-u[1],u[0]];if((m[0]-c[0])*n[0]+(m[1]-c[1])*n[1]<0)n=mul(n,-1);const t=textLabel(v,f.unit||'cm'),hw=twid(t)*22/16/2;g+=`<g data-area="1">${r1_T(add(m,mul(n,12+Math.abs(n[0])*hw+Math.abs(n[1])*13)),t,{s:22})}</g>`;});
+ return svg(W,H,g).replace('<svg ','<svg data-tight="1" ');};
+SUP.r1_gridq=['vertices','edge_labels','unit'];
+
+/* 班2（r2_）：4年 直方体と立方体 ③④ の 作りかえ（2026-12-16 採否）。
+   r2_box：直方体の 見取図。頂点の 記号（vl：A B C D＝前の 面、E F G H＝うしろの 面）、色を ぬる 面（hf）、太く する 辺（he）、辺の 長さ（lens）。見えない 辺は 点線。
+   r2_boxnet：見取図（長さ つき）と 展開図を 同じ 縮尺で ならべる。q:'side'＝横の 面の 辺に ?、q:'strip'＝横に ならんだ 4つの 面の 長さに ? */
+const r2_K=[.45,.32];   /* おくの 辺は ななめ 35°・長さ 0.55倍（①の 見取図〔cuboid〕と 同じ かき方） */
+const r2_V=(a,b,c)=>[[0,0,c],[a,0,c],[a,0,0],[0,0,0],[0,b,c],[a,b,c],[a,b,0],[0,b,0]];   /* 7（うしろの 左下）だけが 見えない 頂点 */
+const r2_E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+const r2_FACES=[[[0,1,2,3],'#f5dfba'],[[0,1,5,4],PALE],[[1,2,6,5],'#f0d6a6']];   /* 見える 面：前・上・右 */
+const r2_pr=p=>[p[0]+r2_K[0]*p[1],p[2]+r2_K[1]*p[1]];
+const r2_T=(x,y,t,o={})=>`<text x="${num(x)}" y="${num(y)}" text-anchor="middle" dominant-baseline="middle" font-size="${o.s||18}" font-weight="bold" fill="${o.c||INK}">${String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`;
+const r2_poly=(q,fill)=>`<polygon points="${q.map(pn).join(' ')}" fill="${fill}" stroke="none"/>`;
+const r2_idx=(vl,x)=>typeof x==='number'?x:vl.indexOf(String(x));
+function r2_boxG(S,f){const vl=arr(f.vl).map(String),hf=arr(f.hf).map(x=>r2_idx(vl,x)),he=arr(f.he).map(x=>r2_idx(vl,x));let g='';
+ r2_FACES.forEach(([q,c])=>{const on=hf.length===4&&q.every(i=>hf.includes(i));g+=r2_poly(q.map(i=>S[i]),on?ORANGE:c);});
+ const segs=[];let hd='',vs='';
+ r2_E.forEach(([i,j])=>{segs.push([S[i],S[j]]);if(i===7||j===7)hd+=ln(...S[i],...S[j],{w:2,d:'7 5'});else vs+=ln(...S[i],...S[j],{w:2.6});});
+ g+=hd+vs;
+ if(he.length===2&&he.every(i=>i>=0)){const hid=he.includes(7);g+=ln(...S[he[0]],...S[he[1]],{w:5.5,c:'#c0392b',d:hid?'8 5':''});}
+ const C=[S.reduce((s,p)=>s+p[0],0)/8,S.reduce((s,p)=>s+p[1],0)/8],boxes=[];let lb='';
+ const D8=[[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1],[0,1],[1,1]].map(norm);
+ vl.forEach((t,i)=>{if(!t||!S[i])return;const s=19,hw=twid(t)/2*s/16+2,hh=s*.55,out=norm(sub(S[i],C)),ds=D8.slice().sort((a,b)=>(b[0]*out[0]+b[1]*out[1])-(a[0]*out[0]+a[1]*out[1]));
+  const cands=[];for(const r of [15,21,28])cands.push(...ds.map(d=>add(S[i],mul(d,r+Math.abs(d[0])*Math.max(0,hw-s*.5)))));const p=pickSpot(cands,hw,hh,segs,boxes,5);boxes.push([p[0],p[1],hw,hh]);lb+=r2_T(p[0],p[1],t,{s});});
+ arr(f.lens).forEach(L=>{const e=arr(L.e).map(x=>r2_idx(vl,x));if(e.length!==2||!S[e[0]]||!S[e[1]])return;
+  if(String(L.t)==='?'){const m=mid(S[e[0]],S[e[1]]),o=norm(sub(m,C));g+=ln(...S[e[0]],...S[e[1]],{w:8,c:'#b96f36'});lb+=r2_T(m[0]+o[0]*34,m[1]+o[1]*34,'?',{s:40,c:'#b96f36'});}   /* ?の 辺は 太く 色を かえる */
+  else g+=edgeText(S[e[0]],S[e[1]],L.t,f.unit||'cm',C,22);});
+ return g+`<g data-area="1">${lb}</g>`;}
+R.r2_box=function(f){const d=arr(f.dims).map(x=>positive(x));if(d.length!==3)return svg(400,160,'');const P=r2_V(...d).map(r2_pr),W=num(f.W,500),H=num(f.H,380),T=fit(P,W,H,num(f.pad,60)),S=P.map(T);return svg(W,H,r2_boxG(S,f));};
+SUP.r2_box=['dims','vl','hf','he','lens','unit','W','H','pad'];
+/* 展開図：横に 左の 面・前の 面・右の 面・うしろの 面（高さ c）、上の 面と 下の 面は 前の 面の 上下（a×b）。見取図は 左に 同じ 縮尺で */
+R.r2_boxnet=function(f){const d=arr(f.dims).map(x=>positive(x));if(d.length!==3)return svg(400,160,'');const [a,b,c]=d,u=f.unit||'cm',gap=Math.max(2.6,.42*(a+b)),x0=a+r2_K[0]*b+gap,y0=-r2_K[1]*b/2,dimY=-b-Math.max(1.1,.18*(c+2*b));
+ const N=(x,y)=>[x0+x,y],strip=[[0,b],[b,a],[a+b,b],[a+2*b,a]],faces=strip.map(([x,w])=>[N(x,0),N(x+w,0),N(x+w,c),N(x,c)]).concat([[N(b,c),N(a+b,c),N(a+b,c+b),N(b,c+b)],[N(b,-b),N(a+b,-b),N(a+b,0),N(b,0)]]);
+ const box=r2_V(a,b,c).map(p=>{const q=r2_pr(p);return [q[0],q[1]+y0];}),capY=Math.max(c+b,y0+c+r2_K[1]*b)+Math.max(.9,.12*(c+2*b));
+ const all=[...box,...faces.flat(),[x0-.2,capY],[x0+2*(a+b),capY]];if(f.q==='strip')all.push(N(0,dimY),N(2*(a+b),dimY));
+ const W=num(f.W,680),H=num(f.H,320),T=fit(all,W,H,num(f.pad,40)),S=box.map(T);let g=r2_boxG(S,{lens:[{e:[3,2],t:a},{e:[0,3],t:c},{e:[2,6],t:b}],unit:u});
+ faces.forEach(q=>g+=`<polygon points="${q.map(T).map(pn).join(' ')}" fill="${PALE}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`);
+ const QC='#b96f36';let lb='';
+ if(f.q==='side'){const A=T(N(a+b,c)),B=T(N(a+2*b,c));g+=ln(...A,...B,{w:5.5,c:QC});lb+=r2_T((A[0]+B[0])/2,A[1]-24,'?',{s:30,c:QC});}
+ if(f.q==='strip'){const A=T(N(0,0)),B=T(N(2*(a+b),0)),yd=T(N(0,dimY))[1];g+=ln(A[0],A[1],A[0],yd+7,{w:1.2,d:'4 3'})+ln(B[0],B[1],B[0],yd+7,{w:1.2,d:'4 3'})+ln(A[0],yd,B[0],yd,{w:2,c:QC});for(const x of [A[0],B[0]])g+=ln(x,yd-7,x,yd+7,{w:2,c:QC});lb+=`<rect x="${(A[0]+B[0])/2-20}" y="${yd-18}" width="40" height="36" fill="#fff"/>`+r2_T((A[0]+B[0])/2,yd,'?',{s:30,c:QC});}
+ const bc=T([(a+r2_K[0]*b)/2,capY]),nc=T(N(a+b,capY));lb+=r2_T(bc[0],bc[1],'見取図',{s:17,c:'#7a6a55'})+r2_T(nc[0],nc[1],'てん開図',{s:17,c:'#7a6a55'});
+ return svg(W,H,g+`<g data-area="1">${lb}</g>`);};
+SUP.r2_boxnet=['dims','q','unit','W','H','pad'];
+
 // SUP is descriptive; keys never authorize evaluation or hidden-value labels.
 const ADD_KEYS={"square_arcs":["side","kind","unit"],"polygon":["angle_labels","area_label","base_label","base_labels","center_label","closed","coordinate_grid","corresponding_angles","diagonal_labels","diagonals","diagonals_perpendicular","dimension_segments","edge_labels","equal_edge_marks","grid_step","height","height_label","interior_points","parallel_edge_marks","parallel_edges","right_angle_at","rotation_center","segment_labels","show_degree_labels","symmetry_axis","unit","vertex_labels","vertices"],"cuboid":["dimensions","show_hidden_edges","unit","vertex_coordinates"],"stacked_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"angle":["complementary_angle_label","marked_arc","protractor","ray1_angle_degrees","ray2_angle_degrees","ray_length","show_angle_label","vertex"],"lines":["lines","perpendicular_segments","right_angle_marks","unit"],"coordinate_graph":["axis_labels","connect_points","function","points","show_origin","x_max","x_min","x_tick","y_max","y_min","y_tick"],"survey_plan":["sample_size","topic"],"table":["headers","relationship","values"],"regular_prism":["base_circumradius","base_sides","height","show_hidden_edges","unit"],"labeled_cards":["constraint","distinct","labels","take"],"cube_net":["cell_side_cm","faces","fold_to_cube"],"grouped_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"coordinate_grid":["axis_labels","hide_target_point","points","symmetry_axis","tick","x_max","x_min","y_max","y_min"],"regular_polygon_in_circle":["central_angle_label","radius","show_radii","sides","unit"],"cuboid_union":["shared_face_no_overlap","solids","unit"],"pie":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"percent_band":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"cylinder":["height","height_label","radius","radius_label","unit"],"frequency_table":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"histogram":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"sector":["central_angle_degrees","radius","radius_label","start_angle_degrees","unit"],"scaled_polygon":["original_vertices","scale_factor","target_edge_label","unit"],"unit_strip":["segment","show_partition","unit_count","unit_width"],"container_pair":["arbitrary_unit_mL","containers","display_unit_label","identical_container_geometry","show_common_unit_ticks","show_mL_labels"],"graduated_container":["capacity_dL","labels_every","tick_dL","water_dL"],"rectangle_tiling":["columns","rows","show_internal_edges","tile_height","tile_width"],"fraction_pair":["origin_aligned","rectangles","shared_scale"],"bar":["axis_max","axis_min","categories","orientation","tick_step","unlabeled_intermediate_ticks","value_unit","values"],"measurement_task":["description","estimated_value","unit"],"route":["direct_distance_label","edge_lengths","labels","points","unit"],"sphere":["cut_plane","radius","show_cross_section"],"scale":["major_tick_every","max","min","tick","unit","value"],"shape_change":["after_dimensions_cm","before_dimensions_cm","mass_g","no_material_added_or_removed"],"line":["axis_break","axis_max","axis_min","series","tick_step","value_unit","x_labels"],"angle_pair":["angles_degrees","ray_lengths","show_degree_labels"],"rotation":["direction","quarter_turns","radius","show_degree_label"],"adjacent_angles":["known_labels_degrees","ray_angles_degrees","ray_lengths","target_arc","vertex"],"grid_rectangle":["cell_side_cm","columns","rows","shaded_cells"],"coordinate_space":["axis_max","axis_names","dashed_projection_lines","origin","points","projection","projection_axes_degrees","tick"],"unit_square_union":["cell_side_cm","dimension_labels","occupied_cells","show_internal_edges"],"congruent_polygons":["correspondence","edge_labels","polygons","unit","vertex_labels"],"congruent_triangles_by_angles":["angles_degrees","base_length","correspondence","known_labels","unit"],"triangle_choices":["all_right_triangles","triangles","unit"],"triangle_sides":["side_lengths","unit"],"triangle_angles":["angle_labels","angles_degrees","base_length"],"circle":["circumference_label","diameter_label","radius","unit"],"unit_cube_array":["cell_side_cm","counts","show_hidden_edges"],"cube":["side_length","unit"],"open_box":["inner_dimensions","label_dimensions","unit","wall_thickness_cm"],"price_comparison":["offer_A","offer_B","original_price_yen"],"cylinder_net":["height","radius","rectangle_height_label","rectangle_width_expression","rectangle_width_label","unit"],"point_symmetry":["center","known_distance_label","point_A","target_distance_label","target_point","unit"],"regular_polygon":["circumradius","show_axes","sides"],"binary_tree_spec":["branch_labels","constraint","depth","render_all_leaves"],"complete_graph":["already_done_edges","excluded_vertices","show_edges","vertex_count","vertex_labels"],"grid_circle_estimate":["boundary_cell_weight","boundary_cells","cell_side_cm","circle_center","circle_radius","full_cells","show_cell_counts","show_counts_as_numbers","unit"],"square_minus_circle":["circle_center","circle_radius","shading","square_side","unit"],"triangular_prism":["base_area_label","base_vertices","height","height_label","unit"],"cuboid_approximation":["approximation_rule","bounding_dimensions","irregular_outline","unit"],"scaled_triangle":["angles_degrees","base_length","scale_factor","unit"],"scaled_grid_polygon":["grid_step","scale_factor","vertices"],"map_segment":["end_labels","length_cm","scale_denominator","unit"]};
 for(const [key,values] of Object.entries(ADD_KEYS))SUP[key]=[...new Set([...(SUP[key]||[]),...values])];
@@ -5815,6 +5928,12 @@ R.n1_sim=function(f){const P=pts(f.v),k=positive(f.k,2),n=P.length;if(n<3)return
    return s2;};
  g+=one(QA,f.n1,f.e1,f.a1,f.r1,f.t1)+one(QB,f.n2,f.e2,f.a2,f.r2,f.t2);return svg(W,H,g);};
 SUP.n1_sim=['v','k','n1','n2','e1','e2','a1','a2','r1','r2','t1','t2','unit','hmax','gap'];
+/* 班4 r4_：かいだんの 形を だんの 数ごとに ならべる（4年 C.u19 ③ 4-19-3-02。1ますは みな 同じ 大きさ、中の 線も かく） */
+R.r4_stairs=function(f){const S=arr(f.steps).map(v=>Math.max(1,Math.min(6,Math.round(num(v,1))))),c=num(f.cell,34),gap=40,mx=Math.max(...S),tot=S.reduce((t,n)=>t+n*c,0)+gap*(S.length-1),W=tot+30,H=mx*c+50;let g='',x=(W-tot)/2;
+  S.forEach(n=>{const y0=10+mx*c;for(let i=0;i<n;i++)for(let j=0;j<n-i;j++)g+=`<rect x="${x+i*c}" y="${y0-(j+1)*c}" width="${c}" height="${c}" fill="#fdf3d9" stroke="#8a7560" stroke-width="1.2"/>`;
+    let d=`M${x} ${y0}`;for(let i=0;i<n;i++)d+=` L${x+i*c} ${y0-(n-i)*c} L${x+(i+1)*c} ${y0-(n-i)*c}`;d+=` L${x+n*c} ${y0} Z`;g+=`<path d="${d}" fill="none" stroke="#3b2a1a" stroke-width="2.6" stroke-linejoin="round"/>`+txt(x+n*c/2,y0+22,`${n}だん`,{s:18});x+=n*c+gap;});
+  return svg(W,H,g);};
+SUP.r4_stairs=['steps','cell'];
 const RAW={...R};
 const invalidGeometry=s=>/\b(?:x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height)="(?:NaN|Infinity|-Infinity|undefined)"/.test(s)||/(?:NaN|Infinity|undefined)(?:[ ,]|$)/.test((s.match(/(?:points|d|transform)="[^"]*"/g)||[]).join(' '));
 function protect(fn){return function(f,...args){try{const out=fn(f&&typeof f==='object'&&!Array.isArray(f)?f:{},...args);return typeof out==='string'&&!invalidGeometry(out)?out:svg(440,120,'');}catch(_error){return svg(440,120,'');}};}
@@ -6225,7 +6344,59 @@ for(const [K,C] of Object.entries(G19HF)){const E=G19H[K];if(!E)continue;if(!E[3
 const g19H=(G,u,k)=>{const E=G19H[G+'-'+u];if(!E)return null;const o=(E[3]&&E[3][k])||E;return [o[0],o[1],o[2]];};
 /* 問題ごとの ヒント・解説（校閲 4年 B の 直し。v0.47.1）。[ヒント1, ヒント2, 解説]。null は「なし」、書かない（undefined）ものは コースの ものを つかう。
    ひな形の 問題は p.hx（WORDQ の hx）で 同じ 形に する */
-const G19HQ={"5-17-6-01":[undefined,undefined,"割合の 1に あたる 120さつが もとに する 量。?は くらべられる 量なので、120×0.45＝54。"],
+const G19HQ={"4-倍3-3-12":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。90×0.5＝45。"],
+"4-倍3-3-11":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。90×0.4＝36。"],
+"4-倍3-3-10":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。70×2.5＝175。"],
+"4-倍3-3-09":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。30×0.6＝18。"],
+"4-倍3-3-08":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。70×0.5＝35。"],
+"4-倍3-3-07":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。20×0.4＝8。"],
+"4-倍3-3-06":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。30×0.4＝12。"],
+"4-倍3-3-05":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。80×0.6＝48。"],
+"4-倍3-3-04":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。80×0.8＝64。"],
+"4-倍3-3-03":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。90×0.6＝54。"],
+"4-倍3-3-02":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。50×0.6＝30。"],
+"4-倍3-3-01":[undefined,undefined,"くらべられる 量＝もとに する 量×何倍。60×1.2＝72。"],
+"4-20-2-07":[undefined,undefined,"時こくは 同じで、横の じくに ならぶのは 5つの へや（しゅるい）。へやごとの 温度の 大きさを くらべるので ぼうグラフ。"],
+"4-20-2-05":[undefined,undefined,"月の じゅんに ならべると、月ごとの ふえ方・へり方が 分かる。時間の じゅんに 変わる ものは 折れ線グラフ。"],
+"4-20-2-03":[undefined,undefined,"毎月 はかった 長さを 月の じゅんに ならべると、のび方が 分かる。時間の じゅんに 変わる ものは 折れ線グラフ。"],
+"4-19-3-02":[undefined,undefined,"まわりの 長さは、1だんで 4cm、2だんで 8cm、3だんで 12cm。だんの 数の 4倍に なって いる。16×4＝64。"],
+"4-18-3-01":["辺BFと 同じ むきの 辺を さがそう。","見取図では、平行な 辺は 同じ むきに かいて あるよ。見えない 辺も 見よう。","辺BFに 平行な 辺は 辺AE・辺CG・辺DHの 3本。辺BCと 辺FGは 辺BFと 直角に 交わるので すい直。辺EHは むきが ちがう。"],
+"4-18-3-02":["辺CGと 直角に 交わる 辺を さがそう。","頂点Cと 頂点Gに 集まって いる 辺を 見よう。","辺CGに すい直な 辺は、頂点C・Gで 直角に 交わる 辺BC・辺CD・辺FG・辺GHの 4本。辺BF・辺AE・辺DHは 辺CGと 平行。"],
+"4-18-3-03":["面ABFEと 向かい合う 面を さがそう。","見えない 面も あるよ。面ABFEと 1つも 頂点が 同じで ない 面は どれかな。","直方体で 向かい合う 面は 平行。面ABFE（上の 面）と 向かい合うのは 下の 面DCGH。面ABCD・面BCGF・面EFGHは 面ABFEと となりあうので すい直。"],
+"4-18-3-04":["面BCGFと 向かい合う 面は 平行、となりあう 面は すい直だよ。","面BCGFと 辺で つながって いる 面は どれかな。見えない 面も 考えよう。","面BCGFと となりあう 面ABCD・面ABFE・面EFGH・面DCGHの 4つが すい直。面AEHDは 面BCGFと 向かい合うので 平行。"],
+"4-18-3-05":["面ABFEと 直角に 交わる 辺を さがそう。","面ABFEの 4つの 頂点に 集まって いる 辺を 見よう。","面ABFEに すい直な 辺は、面ABFEの 頂点から のびる 辺AD・辺BC・辺FG・辺EHの 4本。辺GHと 辺CGは 面ABFEと 平行、辺EFは 面ABFEの 辺。"],
+"4-18-3-06":["面ABCDと 向かい合う 面を 見つけよう。","向かい合う 面の 辺は、面ABCDと 平行だよ。","面ABCDと 向かい合う 面EFGHの 辺EF・辺FG・辺GH・辺HEが 面ABCDに 平行。辺BF・辺DH・辺CGは 面ABCDに すい直。"],
+"4-18-4-01":["見取図の どの 辺が、展開図の ?の 辺に なるかな。","?の 辺が ある 面は、組み立てると 見取図の 右の 面に なるよ。","?の 辺が ある 面を 組み立てると、見取図の 右の 面（たて 4cm、横 2cm）に なる。?の 辺は その 面の 横の 辺なので 2cm。"],
+"4-18-4-02":["立方体の 辺は いくつ あるかな。","立方体の 辺は どれも 同じ 長さだよ。","立方体の 辺は 12本で、どれも 5cm。5×12＝60。"],
+"4-18-4-04":["?の 長さには、どの 面の 辺が ならんで いるかな。","横に ならんだ 4つの 面の 横の 長さは、見取図の どの 辺と 同じかな。","横に ならんだ 面の 横の 長さは 3cm・6cm・3cm・6cm。3＋6＋3＋6＝18。?は 18cm。"],
+"4-18-4-10":["立方体の 辺は いくつ あって、長さは どう なって いるかな。","同じ 長さの 辺が 12本 あって、ぜんぶ たすと 48cmだよ。","立方体の 辺は 12本で、どれも 同じ 長さ。48÷12＝4。?は 4cm。"],
+"4-4-6-11":["重なって いない ところの 角を 見よう。","60°の 角から 45°の 角を ひこう。","60°の 角に 45°の 角を 重ねたので、?の 角は 60－45＝15。15°。"],
+"4-4-6-12":["直角は 何度かな。","直角から 30°の 角を ひこう。","直角は 90°。90°の 角に 30°の 角を 重ねたので、?の 角は 90－30＝60。60°。"],
+"4-9-1-02":["2本の 直線が 交わって できる 角を 見よう。","直線の 向きが ななめでも、交わって できる 角で きまるよ。","2本の 直線は 直角に 交わって いる（直角の 印）。向きが ななめでも、直角に 交わる 2本の 直線は すい直。"],
+"4-9-1-06":["2本の 直線を のばした ところ（点線）を 見よう。","のばした 直線が 交わって できる 角は 何度かな。","2本の 直線は 交わって いないが、のばすと 直角に 交わる。のばして 直角に 交われば、2本の 直線は すい直。"],
+"4-9-3-03":["平行な 直線の はばは、2本の 直線に すい直な 線の 長さだよ。","どの 線が すい直かを 見よう（直角の 印）。","直角の 印が ある 3cmの 線が、2本の 直線に すい直。はばは 3cm。ななめの 5cmの 線は はばでは ない。"],
+"4-9-3-04":["平行な 直線の はばは、2本の 直線に すい直な 線の 長さだよ。","どの 線が すい直かを 見よう（直角の 印）。","直角の 印が ある 6cmの 線が、2本の 直線に すい直。はばは 6cm。ななめの 10cmの 線は はばでは ない。"],
+"4-9-4-12":[undefined,"平行な 辺の 組の 数の ほかに、辺の 長さも 見よう。","向かい合う 辺が 2組とも 平行で、4つの 辺の 長さが みんな 5cmで 等しい。だから ひし形。"],
+"4-14-2-09":["長方形の 面積＝たて×よこ だよ。","たて×よこ＝面積に あてはめると、?×11＝77。","?×11＝77 なので、?＝77÷11＝7。たては 7cm。"],
+"4-14-2-10":["長方形の 面積＝たて×よこ だよ。","たて×よこ＝面積に あてはめると、8×?＝88。","8×?＝88 なので、?＝88÷8＝11。よこは 11cm。"],
+"4-14-2-11":["長方形の 面積＝たて×よこ だよ。","たて×よこ＝面積に あてはめると、?×14＝28。","?×14＝28 なので、?＝28÷14＝2。たては 2cm。"],
+"4-14-2-12":["長方形の 面積＝たて×よこ だよ。","たて×よこ＝面積に あてはめると、3×?＝24。","3×?＝24 なので、?＝24÷3＝8。よこは 8cm。"],
+"4-14-3-10":[undefined,null,"正方形の 面積＝1辺×1辺。4×4＝16。面積は 16m²。"],
+"4-14-3-11":[undefined,null,"正方形の 面積＝1辺×1辺。11×11＝121。面積は 121m²。"],
+"4-14-3-12":[undefined,null,"正方形の 面積＝1辺×1辺。3×3＝9。面積は 9m²。"],
+"4-14-5-01":["1aは 1辺が 10mの 正方形の 面積。1a＝100m² だよ。","まず 面積を m²で もとめてから、100m²の いくつ分かを 考えよう。","60×60＝3600で 3600m²。1a＝100m²なので、3600÷100＝36。36a。"],
+"4-14-5-02":["1haは 1辺が 100mの 正方形の 面積。1ha＝10000m² だよ。","まず 面積を m²で もとめてから、10000m²の いくつ分かを 考えよう。","800×800＝640000で 640000m²。1ha＝10000m²なので、640000÷10000＝64。64ha。"],
+"4-14-5-04":["1aは 1辺が 10mの 正方形の 面積。1a＝100m² だよ。","まず 面積を m²で もとめてから、100m²の いくつ分かを 考えよう。","20×20＝400で 400m²。1a＝100m²なので、400÷100＝4。4a。"],
+"4-14-5-10":["1haは 1辺が 100mの 正方形の 面積。1ha＝10000m² だよ。","まず 面積を m²で もとめてから、10000m²の いくつ分かを 考えよう。","700×700＝490000で 490000m²。1ha＝10000m²なので、490000÷10000＝49。49ha。"],
+"4-14-5-03":[null,null,"長方形の 面積＝たて×よこ。70×80＝5600。面積は 5600m²。"],
+"4-14-5-05":[null,null,"長方形の 面積＝たて×よこ。40×50＝2000。面積は 2000m²。"],
+"4-14-5-06":[null,null,"長方形の 面積＝たて×よこ。90×100＝9000。面積は 9000m²。"],
+"4-14-5-07":["1km²は 1辺が 1kmの 正方形の 面積だよ。",null,"長方形の 面積＝たて×よこ。4×8＝32。面積は 32km²。"],
+"4-14-5-08":["1km²は 1辺が 1kmの 正方形の 面積だよ。",null,"長方形の 面積＝たて×よこ。4×5＝20。面積は 20km²。"],
+"4-14-5-09":["1km²は 1辺が 1kmの 正方形の 面積だよ。",null,"長方形の 面積＝たて×よこ。9×11＝99。面積は 99km²。"],
+"4-14-5-11":["1km²は 1辺が 1kmの 正方形の 面積だよ。",null,"長方形の 面積＝たて×よこ。4×6＝24。面積は 24km²。"],
+"4-14-5-12":["1km²は 1辺が 1kmの 正方形の 面積だよ。",null,"長方形の 面積＝たて×よこ。8×11＝88。面積は 88km²。"],
+"5-17-6-01":[undefined,undefined,"割合の 1に あたる 120さつが もとに する 量。?は くらべられる 量なので、120×0.45＝54。"],
 "5-17-6-02":[undefined,undefined,"?は 割合の 1に あたる 量なので、もとに する 量。もとに する 量＝くらべられる 量÷割合。72÷0.15＝480。"],
 "5-17-6-03":[undefined,undefined,"割合の 1に あたる 350人が もとに する 量。?は くらべられる 量なので、350×1.2＝420。"],
 "5-17-6-04":[undefined,undefined,"?は 割合の 1に あたる 量なので、もとに する 量。もとに する 量＝くらべられる 量÷割合。480÷1.2＝400。"],
@@ -7030,8 +7201,8 @@ const G19HQ={"5-17-6-01":[undefined,undefined,"割合の 1に あたる 120さ�
 "4-7-4-03":[undefined,undefined,"「犬 ○」の 行と「ねこ ×」の 列が 交わる ところを 読む。6人。"],
 "4-7-4-04":[undefined,undefined,"「犬 ○」の 行と「ねこ ○」の 列が 交わる ところを 読む。3人。"],
 "4-7-4-05":[undefined,undefined,"犬を かって いる 人は「犬 ○」の 行の 合計。10人。"],
-"4-7-4-06":[undefined,undefined,"「犬 ○」の 行と「ねこ ×」の 列が 交わる ところを 読む。1人。"],
-"4-7-4-07":[undefined,undefined,"「犬 ○」の 行と「ねこ ×」の 列が 交わる ところを 読む。3人。"],
+"4-7-4-06":[undefined,undefined,"「一りん車 ×」の 行と「竹馬 ×」の 列が 交わる ところを 読む。5人。"],
+"4-7-4-07":[undefined,undefined,"「犬 ×」の 行と「ねこ ○」の 列が 交わる ところを 読む。10人。"],
 "4-7-4-08":[undefined,undefined,"犬を かって いる 人は「犬 ○」の 行の 合計。9人。"],
 "4-7-4-09":[undefined,undefined,"「犬 ○」の 行と「ねこ ○」の 列が 交わる ところを 読む。1人。"],
 "4-7-4-10":[undefined,undefined,"「犬 ○」の 行と「ねこ ○」の 列が 交わる ところを 読む。12人。"],
@@ -7039,7 +7210,7 @@ const G19HQ={"5-17-6-01":[undefined,undefined,"割合の 1に あたる 120さ�
 "4-7-4-12":[undefined,undefined,"「犬 ○」の 行と「ねこ ×」の 列が 交わる ところを 読む。11人。"],
 "4-20-1-01":[undefined,undefined,"クラスの みんなの 好きな 遊びを 知るには、全員に 聞く。3人だけに 聞いたり、校庭で 遊んで いる 人を 1回 数えたり するだけでは、クラス全体の ことは 分からない。"],
 "4-20-1-05":[undefined,undefined,"クラスの みんなの 好きな 遊びを 知るには、全員に 聞く。3人だけに 聞いたり、校庭で 遊んで いる 人を 1回 数えたり するだけでは、クラス全体の ことは 分からない。"],
-"4-20-1-02":[undefined,undefined,"日ごとの 利用者数を くらべるには、毎日 同じ 時こくに 数える。1日だけでは くらべられず、時こくを かえると 時こくの ちがいか 日の ちがいか 分からない。"],
+"4-20-1-02":[undefined,undefined,"曜日ごとに くらべるには、1週間 毎日、来た 人を 数える。月曜日だけでは ほかの 曜日と くらべられない。数える 時間の 長さが 日に よって ちがうと、曜日の ちがいか 時間の ちがいか 分からない。"],
 "4-20-1-06":[undefined,undefined,"日ごとの 利用者数を くらべるには、毎日 同じ 時こくに 数える。1日だけでは くらべられず、時こくを かえると 時こくの ちがいか 日の ちがいか 分からない。"],
 "4-20-1-03":[undefined,undefined,"かかる 時間は、着いた 時こく－出た 時こく で もとめる。だから 2つの 時こくが いる。きょりや 着いた 時こくだけでは、かかった 時間は 分からない。"],
 "4-20-1-07":[undefined,undefined,"かかる 時間は、着いた 時こく－出た 時こく で もとめる。だから 2つの 時こくが いる。きょりや 着いた 時こくだけでは、かかった 時間は 分からない。"],
@@ -7348,7 +7519,7 @@ const g19HL=(G,u,p)=>{const H=g19HP(G,u,p);return H?[H[0],H[1]].filter(Boolean):
 /* 答えの 箱の あとに 出す 単位（手で 作った 問題。校閲 4年 B） */
 const g19Unit6=t=>{if(/(?:なん|何)\s?分の/.test(t))return '';const m=String(t).match(/(?:なん|何)\s?(通り|試合)/);return m?m[1]:g19Unit(t);};   /* 6年：手作りの 問題にも 答えらんの あとの 単位（校閲 6年 S4） */
 const g19Unit=t=>{const m=String(t).match(/(?:なん|何)\s?(cm³|cm²|m³|m²|km²|mL|dL|cm|mm|km|kg|m|g|L|a|ha|%|人|本|こ|まい|円|分|秒|時間|回|日|倍|度|さつ|ページ|点|台)(?![a-zA-Z²³角番])/);if(!m)return '';return m[1]==='度'?'°':m[1];};   /* 5年：文の「何cm」などから 単位を とる（「何度」は °。校閲 5年 S4） */
-const G19UNIT={"5-6-3-15": "人", "5-13-7-01": "回", "5-13-7-02": "人", "5-4-8-05": "つぶ", "6-倍-4-01": "m", "6-倍-4-02": "L", "6-倍-4-03": "m", "6-倍-4-04": "倍", "4-倍3-1-01": "倍", "4-倍3-1-02": "倍", "4-倍3-1-03": "倍", "4-倍3-1-04": "倍", "4-倍3-1-05": "倍", "4-倍3-1-06": "倍", "4-倍3-1-07": "倍", "4-倍3-1-08": "倍", "4-倍3-1-09": "倍", "4-倍3-1-10": "倍", "4-倍3-1-11": "倍", "4-倍3-1-12": "倍", "4-倍3-2-01": "倍", "4-倍3-2-02": "倍", "4-倍3-2-03": "倍", "4-倍3-2-04": "倍", "4-倍3-2-05": "倍", "4-倍3-2-06": "倍", "4-倍3-2-07": "倍", "4-倍3-2-08": "倍", "4-倍3-2-09": "倍", "4-倍3-2-10": "倍", "4-倍3-2-11": "倍", "4-倍3-2-12": "倍"};
+const G19UNIT={"4-7-4-06": "人", "4-7-4-07": "人", "4-19-3-02": "cm", "4-18-4-01": "cm", "4-18-4-02": "cm", "4-18-4-04": "cm", "4-18-4-10": "cm", "4-4-6-11": "°", "4-4-6-12": "°", "4-9-3-03": "cm", "4-9-3-04": "cm", "4-14-2-09": "cm", "4-14-2-10": "cm", "4-14-2-11": "cm", "4-14-2-12": "cm", "4-14-3-10": "m²", "4-14-3-11": "m²", "4-14-3-12": "m²", "4-14-5-01": "a", "4-14-5-02": "ha", "4-14-5-04": "a", "4-14-5-10": "ha", "4-14-5-03": "m²", "4-14-5-05": "m²", "4-14-5-06": "m²", "4-14-5-07": "km²", "4-14-5-08": "km²", "4-14-5-09": "km²", "4-14-5-11": "km²", "4-14-5-12": "km²", "5-6-3-15": "人", "5-13-7-01": "回", "5-13-7-02": "人", "5-4-8-05": "つぶ", "6-倍-4-01": "m", "6-倍-4-02": "L", "6-倍-4-03": "m", "6-倍-4-04": "倍", "4-倍3-1-01": "倍", "4-倍3-1-02": "倍", "4-倍3-1-03": "倍", "4-倍3-1-04": "倍", "4-倍3-1-05": "倍", "4-倍3-1-06": "倍", "4-倍3-1-07": "倍", "4-倍3-1-08": "倍", "4-倍3-1-09": "倍", "4-倍3-1-10": "倍", "4-倍3-1-11": "倍", "4-倍3-1-12": "倍", "4-倍3-2-01": "倍", "4-倍3-2-02": "倍", "4-倍3-2-03": "倍", "4-倍3-2-04": "倍", "4-倍3-2-05": "倍", "4-倍3-2-06": "倍", "4-倍3-2-07": "倍", "4-倍3-2-08": "倍", "4-倍3-2-09": "倍", "4-倍3-2-10": "倍", "4-倍3-2-11": "倍", "4-倍3-2-12": "倍"};
 /* 図を 大きく 見せる コース（図の まわりの よはくを けずって 大きく する。校閲 4年 B の S5）。'学年-単元-コース' */
 /* 表を HTMLの 表で 出す コース（ひな形の 表と 同じ 形・字の 大きさ。校閲 4年 S5） */
 const G19HTBL=new Set(['5-18-5','5-6-3','5-4-7','5-4-8','5-3-4','5-14-8','6-hi-8','6-6-1','4-7-1','4-7-2','4-7-3','4-7-4','5-4-1','5-4-4','6-6-5']);   /* 6年 度数分布表（校閲 6年 S5） */   /* 5年 平均（校閲 5年 S5） */
@@ -7362,7 +7533,7 @@ function g19Tbl(f){const e=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<
   const head=`<tr>${RL.length?th(f.corner||'',';font-size:15px'):''}${H.map(c=>th(c)).join('')}</tr>`,body=V.map((r,i)=>`<tr>${RL.length?th(RL[i]):''}${r.map(td).join('')}</tr>`).join('');
   return `<div style="margin:4px auto;text-align:center;font-size:18px;line-height:1.25">${f.title?`<div style="font-weight:bold;font-size:17px;margin-bottom:3px">${e(f.title)}</div>`:''}<table style="border-collapse:collapse;font-size:18px;margin:0 auto">${head}${body}</table></div>`;}
 window.__g19Tbl=g19Tbl;   /* 文章題の ひな形（WORDQ）から 同じ 形の 表を 使う（校閲 6年 採否） */
-const G19TIGHT=new Set(["5-17-6", "5-17-7", "5-20-4", "5-20-5", "5-13-7", "5-3-5", "5-4-6", "5-16-7", "5-19-6", "5-19-7", "5-19-8", "5-2-5", "5-9-6", "5-9-7", "5-9-8", "6-倍-4","6-moji-9", "6-hi-9", "6-hi-10", "6-hi-11", "6-6-7", "6-9-8", "6-9-9", "6-10-7", "6-1-9", "6-12-9", "6-12-2", "6-12-3", "6-12-4", "6-10-1", "6-10-5", "4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1", "6-1-2", "6-1-3", "6-1-5", "6-12-1", "6-12-7", "6-9-2", "6-9-3", "6-9-4", "6-9-5", "6-9-6", "6-9-7", "6-10-2", "6-10-3", "6-7-3", "6-7-4", "6-13-3", "6-14-2", "6-14-3", "6-6-2", "6-6-3", "6-6-4", "6-6-6"]);   /* 6年（校閲 6年 S5） */   /* 5年（校閲 5年 S5） */
+const G19TIGHT=new Set(["4-14-5", "5-17-6", "5-17-7", "5-20-4", "5-20-5", "5-13-7", "5-3-5", "5-4-6", "5-16-7", "5-19-6", "5-19-7", "5-19-8", "5-2-5", "5-9-6", "5-9-7", "5-9-8", "6-倍-4","6-moji-9", "6-hi-9", "6-hi-10", "6-hi-11", "6-6-7", "6-9-8", "6-9-9", "6-10-7", "6-1-9", "6-12-9", "6-12-2", "6-12-3", "6-12-4", "6-10-1", "6-10-5", "4-4-1", "4-4-3", "4-4-4", "4-9-3", "4-9-5", "4-9-6", "4-14-2", "4-14-3", "4-14-4", "4-18-1", "4-18-2", "4-18-3", "4-18-4", "4-18-5", "4-18-6", "4-倍1-1", "4-19-1", "4-19-4", "4-7-1", "4-7-2", "4-7-3", "4-7-4", "5-2-1", "5-2-2", "5-2-3", "5-9-1", "5-9-2", "5-9-3", "5-9-4", "5-9-5", "5-14-1", "5-14-2", "5-14-3", "5-14-4", "5-14-5", "5-14-6", "5-15-1", "5-15-2", "5-15-3", "5-15-4", "5-15-5", "5-16-1", "5-16-2", "5-16-3", "5-16-5", "5-16-6", "5-19-1", "5-19-2", "5-19-3", "5-19-5", "5-18-1", "5-18-2", "5-18-3", "5-18-4", "5-倍-1", "6-1-2", "6-1-3", "6-1-5", "6-12-1", "6-12-7", "6-9-2", "6-9-3", "6-9-4", "6-9-5", "6-9-6", "6-9-7", "6-10-2", "6-10-3", "6-7-3", "6-7-4", "6-13-3", "6-14-2", "6-14-3", "6-6-2", "6-6-3", "6-6-4", "6-6-6"]);   /* 6年（校閲 6年 S5） */   /* 5年（校閲 5年 S5） */
 /* 評価問題の 単元（g19_）：プリントの ひな形（WORDQ・FIGQ）で 数を かえた 問題を 足す（v0.39.0）。
    同じ 問題ばかり 出ないように。たねを きめて 作るので、何回 よんでも 同じ ならび（ノート・問題番号が かわらない） */
 const G19MORE={},G19MORE_N=24;
@@ -7389,7 +7560,7 @@ function g19FromW(o,kind){const h=String(o.prompt).replace(/□/g,'<span class="
 function g19FromF(q,kind){if(q.kind==='fill')return g19FromFill(q,kind);if(q.kind==='choice'){const p=g19FromW(q,kind);if(p)p.key='f.'+q.key;return p;}const A=g19Ans(q.answer);if(!A)return null;
   return Object.assign({kind,key:'f.'+q.key,lv:0,g19:true,gen:true,read:q.prompt,html:String(q.prompt)+` <span class="box"></span>${q.unit?' '+q.unit:''}`,fig:g19Fig(q.media),wexp:q.explain},A);}
 /* 校閲（先生の 採否）で コースから はずした 問題。番号は 欠番に して、データには のこす。アプリの コースには 出さず、苦手の 復習プリント（類題）に だけ 使う */
-const G19_MOREKIND={'g19_5_18:c1':'c2','g19_6_6:c6':'c5'},G19_NOMORE=new Set(['g19_5_14:c7','g19_5_14:c8','g19_6_9:c8','g19_6_9:c9','g19_6_1:c9','g19_6_12:c9','g19_5_2:c4','g19_5_20:c2','g19_6_9:c1','g19_6_9:c6','g19_6_9:c7']),G19_MIN3=new Set(['g19_4_2']),G19_RETIRED=new Set(["4-2-6-02", "4-2-6-03", "4-2-6-04", "4-2-6-06", "4-2-6-08", "4-2-6-09", "4-2-6-10", "4-2-1-01", "4-2-1-02", "4-2-1-04", "4-2-1-06", "4-2-1-07", "4-2-1-08", "4-2-1-11", "4-2-1-12", "4-2-2-02", "4-2-2-04", "4-2-2-05", "4-2-2-06", "4-2-2-07", "4-2-2-09", "4-2-2-10", "4-2-2-11", "4-2-3-02", "4-2-3-03", "4-2-3-05", "4-2-3-06", "4-2-3-07", "4-2-3-09", "4-2-3-10", "4-2-3-11", "4-2-4-01", "4-2-4-02", "4-2-4-04", "4-2-4-05", "4-2-4-06", "4-2-4-07", "4-2-4-08", "4-2-4-10", "4-2-5-01", "4-2-5-05", "4-2-5-06", "4-2-5-08", "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "5-13-1-01", "5-13-1-02", "5-13-1-08", "5-13-1-09", "5-13-1-10", "5-13-1-11", "5-13-1-12", "5-13-2-01", "5-13-2-03", "5-13-2-05", "5-13-2-06", "5-13-2-07", "5-13-2-08", "5-13-2-09", "5-13-2-10", "5-14-3-03", "5-14-3-04", "5-14-3-08", "5-14-3-10", "5-14-3-12", "5-14-6-06", "5-14-6-08", "5-14-6-10", "5-14-6-12", "5-15-1-03", "5-15-1-04", "5-15-1-06", "5-15-1-07", "5-15-1-08", "5-15-1-09", "5-15-1-10", "5-15-1-12", "5-15-2-04", "5-15-2-05", "5-15-2-08", "5-15-2-09", "5-15-2-10", "5-15-2-11", "5-15-2-12", "5-15-3-02", "5-15-3-04", "5-15-3-06", "5-15-3-07", "5-15-3-08", "5-15-3-09", "5-15-3-10", "5-15-5-02", "5-15-5-04", "5-15-5-07", "5-15-5-08", "5-15-5-09", "5-15-5-10", "5-15-5-11", "5-16-1-06", "5-16-1-07", "5-16-1-09", "5-16-1-12", "5-16-4-10", "5-16-4-11", "5-16-4-12", "5-16-5-03", "5-16-5-07", "5-17-1-02", "5-17-1-03", "5-17-1-04", "5-17-1-05", "5-17-1-08", "5-17-1-10", "5-17-1-11", "5-17-1-12", "5-17-3-03", "5-17-3-04", "5-17-3-05", "5-17-3-07", "5-17-3-09", "5-17-3-10", "5-17-3-11", "5-17-3-12", "5-17-4-02", "5-17-4-03", "5-17-4-05", "5-17-4-07", "5-17-4-08", "5-17-4-09", "5-17-4-10", "5-17-5-02", "5-17-5-06", "5-17-5-07", "5-17-5-09", "5-17-5-10", "5-17-5-11", "5-17-5-12", "5-18-1-03", "5-18-1-04", "5-18-1-05", "5-18-1-07", "5-18-1-08", "5-18-1-09", "5-18-1-10", "5-18-1-12", "5-18-2-02", "5-18-2-04", "5-18-2-06", "5-18-2-07", "5-18-2-08", "5-18-2-09", "5-18-2-11", "5-18-2-12", "5-18-3-02", "5-18-3-06", "5-18-3-07", "5-18-3-08", "5-18-3-09", "5-18-3-10", "5-18-3-11", "5-18-3-12", "5-18-4-04", "5-18-4-06", "5-18-4-07", "5-18-4-09", "5-18-4-10", "5-18-4-11", "5-18-4-12", "5-19-1-02", "5-19-1-03", "5-19-1-05", "5-19-1-06", "5-19-1-09", "5-19-1-11", "5-19-2-04", "5-19-2-05", "5-19-2-06", "5-19-2-08", "5-19-3-01", "5-19-3-04", "5-19-3-07", "5-19-3-08", "5-19-4-03", "5-19-4-04", "5-19-4-05", "5-19-5-04", "5-19-5-05", "5-19-5-07", "5-19-5-08", "5-19-5-09", "5-19-5-10", "5-19-5-11", "5-19-5-12", "5-20-1-05", "5-20-1-06", "5-20-1-07", "5-20-1-08", "5-20-3-02", "5-20-3-03", "5-20-3-05", "5-20-3-06", "5-20-3-07", "5-20-3-08", "5-20-3-09", "5-20-3-10", "5-20-3-12", "5-2-1-02", "5-2-1-03", "5-2-1-05", "5-2-1-06", "5-2-1-07", "5-2-1-09", "5-2-1-10", "5-2-1-12", "5-2-3-02", "5-2-3-03", "5-2-3-04", "5-2-3-06", "5-2-3-07", "5-2-3-08", "5-2-3-11", "5-2-3-12", "5-9-1-02", "5-9-1-03", "5-9-1-05", "5-9-1-06", "5-9-1-09", "5-9-1-12", "5-9-2-02", "5-9-2-04", "5-9-2-05", "5-9-2-07", "5-9-2-09", "5-9-2-11", "5-9-2-12", "5-9-3-02", "5-9-3-03", "5-9-3-05", "5-9-3-08", "5-9-3-09", "5-9-3-11", "5-9-3-12", "5-9-4-04", "5-9-4-05", "5-9-4-06", "5-9-4-08", "5-9-4-09", "5-倍-1-03", "5-倍-1-06", "5-倍-1-08", "5-倍-1-09", "5-倍-1-10", "5-倍-1-12", "5-倍-2-02", "5-倍-2-03", "5-倍-2-05", "5-倍-2-07", "5-倍-2-08", "5-倍-2-10", "5-倍-2-11", "5-倍-2-12", "5-倍-3-05", "5-倍-3-06", "5-倍-3-07", "5-倍-3-08", "5-倍-3-09", "5-倍-3-10", "5-倍-3-11", "5-9-5-06", "5-9-5-09", "5-9-5-12", "5-2-2-02", "5-2-2-03", "5-2-2-05", "5-2-2-06", "5-2-2-08", "5-2-2-09", "5-2-2-10", "5-2-2-12", "6-1-1-05", "6-1-1-08", "6-1-1-09", "6-1-1-10", "6-1-1-11", "6-1-2-03", "6-1-2-04", "6-1-2-05", "6-1-2-08", "6-1-2-10", "6-1-2-11", "6-1-2-12", "6-1-3-02", "6-1-3-04", "6-1-3-05", "6-1-3-07", "6-1-3-08", "6-1-3-09", "6-1-3-10", "6-1-3-12", "6-1-5-04", "6-1-5-05", "6-1-5-07", "6-1-5-08", "6-1-5-11", "6-1-6-02", "6-1-6-05", "6-1-6-07", "6-1-6-09", "6-1-6-11", "6-10-3-02", "6-10-3-08", "6-10-3-09", "6-10-3-10", "6-10-3-11", "6-10-4-02", "6-10-4-05", "6-10-4-06", "6-10-4-07", "6-10-4-08", "6-10-4-09", "6-10-4-10", "6-10-4-11", "6-10-6-04", "6-10-6-05", "6-10-6-06", "6-10-6-08", "6-10-6-09", "6-10-6-10", "6-10-6-11", "6-10-6-12", "6-12-1-03", "6-12-1-04", "6-12-1-05", "6-12-1-07", "6-12-1-08", "6-12-1-09", "6-12-1-10", "6-12-1-12", "6-12-2-04", "6-12-2-05", "6-12-2-06", "6-12-2-07", "6-12-2-08", "6-12-2-10", "6-12-2-11", "6-12-2-12", "6-12-3-03", "6-12-3-04", "6-12-3-06", "6-12-3-07", "6-12-3-08", "6-12-3-10", "6-12-3-11", "6-12-3-12", "6-12-4-03", "6-12-4-05", "6-12-4-07", "6-12-4-08", "6-12-4-09", "6-12-4-10", "6-12-4-11", "6-12-4-12", "6-12-5-02", "6-12-5-05", "6-12-5-06", "6-12-5-10", "6-12-5-12", "6-12-6-04", "6-12-6-05", "6-12-6-06", "6-12-6-09", "6-12-6-10", "6-12-7-03", "6-12-7-06", "6-12-7-07", "6-12-7-08", "6-12-7-09", "6-13-1-04", "6-13-1-06", "6-13-1-07", "6-13-1-08", "6-13-1-09", "6-13-1-10", "6-13-1-11", "6-13-1-12", "6-13-2-02", "6-13-2-05", "6-13-2-07", "6-13-2-08", "6-13-2-09", "6-13-2-10", "6-13-2-11", "6-13-2-12", "6-13-3-03", "6-13-3-04", "6-13-3-05", "6-13-3-06", "6-13-3-07", "6-13-3-08", "6-13-3-09", "6-13-3-10", "6-13-4-02", "6-13-4-05", "6-13-4-06", "6-13-4-08", "6-13-4-09", "6-13-4-10", "6-13-4-11", "6-13-4-12", "6-13-5-02", "6-13-5-04", "6-13-5-05", "6-13-5-07", "6-13-5-08", "6-13-5-09", "6-13-5-11", "6-13-5-12", "6-13-6-01", "6-13-6-02", "6-13-6-06", "6-13-6-07", "6-13-6-08", "6-13-6-09", "6-13-6-10", "6-13-6-11", "6-13-7-11", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-2-02", "6-14-2-04", "6-14-2-06", "6-14-2-08", "6-14-2-09", "6-14-2-11", "6-14-2-12", "6-14-3-04", "6-14-3-05", "6-14-3-06", "6-14-3-07", "6-14-3-08", "6-14-3-10", "6-14-3-11", "6-14-3-12", "6-14-4-01", "6-6-1-04", "6-6-1-05", "6-6-1-06", "6-6-1-07", "6-6-1-08", "6-6-1-10", "6-6-1-11", "6-6-1-12", "6-6-2-04", "6-6-2-05", "6-6-2-06", "6-6-2-07", "6-6-2-08", "6-6-2-09", "6-6-2-11", "6-6-3-02", "6-6-3-03", "6-6-3-05", "6-6-3-09", "6-6-3-11", "6-6-3-12", "6-6-4-02", "6-6-4-03", "6-6-4-04", "6-6-4-07", "6-6-4-08", "6-6-4-09", "6-6-4-10", "6-6-4-11", "6-6-5-04", "6-6-5-05", "6-6-5-07", "6-6-5-08", "6-6-5-09", "6-6-5-11", "6-6-5-12", "6-6-6-04", "6-6-6-05", "6-6-6-06", "6-6-6-07", "6-6-6-10", "6-6-6-11", "6-7-2-01", "6-7-2-06", "6-7-3-02", "6-7-3-05", "6-7-3-08", "6-7-4-01", "6-7-4-02", "6-7-4-03", "6-7-4-04", "6-7-4-05", "6-7-4-06", "6-7-4-08", "6-7-4-10", "6-7-5-02", "6-7-5-03", "6-7-5-04", "6-7-5-06", "6-7-5-07", "6-7-5-09", "6-7-6-06", "6-7-6-08", "6-9-1-05", "6-9-5-02", "6-9-5-05", "6-9-5-06", "6-9-5-07", "6-9-5-08", "6-9-5-10", "6-9-5-12", "6-9-6-05", "6-9-6-06", "6-9-6-07", "6-9-6-09", "6-9-6-10", "6-9-6-11", "6-9-6-12", "6-9-7-03", "6-9-7-05", "6-9-7-06", "6-9-7-09", "6-9-7-12", "6-倍-1-01", "6-倍-1-03", "6-倍-1-04", "6-倍-1-06", "6-倍-1-08", "6-倍-1-09", "6-倍-1-11", "6-倍-1-12", "6-倍-2-03", "6-倍-2-04", "6-倍-2-05", "6-倍-2-06", "6-倍-2-07", "6-倍-2-09", "6-倍-2-10", "6-倍-2-12", "6-倍-3-01", "6-倍-3-04", "6-倍-3-05", "6-倍-3-08", "6-倍-3-09", "6-倍-3-10", "6-倍-3-11", "6-倍-3-12"]),G19_NOPRINT=new Set(['4-2-6-04', "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "6-7-5-06", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-3-04", "6-14-3-05", "6-14-3-08", "6-14-3-10", "6-14-3-12", "6-14-4-01"]);
+const G19_MOREKIND={'g19_4_19:c4':'c2','g19_5_18:c1':'c2','g19_6_6:c6':'c5'},G19_NOMORE=new Set(['g19_5_14:c7','g19_5_14:c8','g19_6_9:c8','g19_6_9:c9','g19_6_1:c9','g19_6_12:c9','g19_5_2:c4','g19_5_20:c2','g19_6_9:c1','g19_6_9:c6','g19_6_9:c7', 'g19_4_14:c1', 'g19_4_14:c4', 'g19_4_9:c6']),G19_MIN3=new Set(['g19_4_2', 'g19_4_4', 'g19_4_7', 'g19_4_9', 'g19_4_14', 'g19_4_18', 'g19_4_19', 'g19_4_20', 'g19_4_倍1', 'g19_4_倍2', 'g19_4_倍3']),G19_RETIRED=new Set(["4-2-6-02", "4-2-6-03", "4-2-6-04", "4-2-6-06", "4-2-6-08", "4-2-6-09", "4-2-6-10", "4-2-1-01", "4-2-1-02", "4-2-1-04", "4-2-1-06", "4-2-1-07", "4-2-1-08", "4-2-1-11", "4-2-1-12", "4-2-2-02", "4-2-2-04", "4-2-2-05", "4-2-2-06", "4-2-2-07", "4-2-2-09", "4-2-2-10", "4-2-2-11", "4-2-3-02", "4-2-3-03", "4-2-3-05", "4-2-3-06", "4-2-3-07", "4-2-3-09", "4-2-3-10", "4-2-3-11", "4-2-4-01", "4-2-4-02", "4-2-4-04", "4-2-4-05", "4-2-4-06", "4-2-4-07", "4-2-4-08", "4-2-4-10", "4-2-5-01", "4-2-5-05", "4-2-5-06", "4-2-5-08", "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "5-13-1-01", "5-13-1-02", "5-13-1-08", "5-13-1-09", "5-13-1-10", "5-13-1-11", "5-13-1-12", "5-13-2-01", "5-13-2-03", "5-13-2-05", "5-13-2-06", "5-13-2-07", "5-13-2-08", "5-13-2-09", "5-13-2-10", "5-14-3-03", "5-14-3-04", "5-14-3-08", "5-14-3-10", "5-14-3-12", "5-14-6-06", "5-14-6-08", "5-14-6-10", "5-14-6-12", "5-15-1-03", "5-15-1-04", "5-15-1-06", "5-15-1-07", "5-15-1-08", "5-15-1-09", "5-15-1-10", "5-15-1-12", "5-15-2-04", "5-15-2-05", "5-15-2-08", "5-15-2-09", "5-15-2-10", "5-15-2-11", "5-15-2-12", "5-15-3-02", "5-15-3-04", "5-15-3-06", "5-15-3-07", "5-15-3-08", "5-15-3-09", "5-15-3-10", "5-15-5-02", "5-15-5-04", "5-15-5-07", "5-15-5-08", "5-15-5-09", "5-15-5-10", "5-15-5-11", "5-16-1-06", "5-16-1-07", "5-16-1-09", "5-16-1-12", "5-16-4-10", "5-16-4-11", "5-16-4-12", "5-16-5-03", "5-16-5-07", "5-17-1-02", "5-17-1-03", "5-17-1-04", "5-17-1-05", "5-17-1-08", "5-17-1-10", "5-17-1-11", "5-17-1-12", "5-17-3-03", "5-17-3-04", "5-17-3-05", "5-17-3-07", "5-17-3-09", "5-17-3-10", "5-17-3-11", "5-17-3-12", "5-17-4-02", "5-17-4-03", "5-17-4-05", "5-17-4-07", "5-17-4-08", "5-17-4-09", "5-17-4-10", "5-17-5-02", "5-17-5-06", "5-17-5-07", "5-17-5-09", "5-17-5-10", "5-17-5-11", "5-17-5-12", "5-18-1-03", "5-18-1-04", "5-18-1-05", "5-18-1-07", "5-18-1-08", "5-18-1-09", "5-18-1-10", "5-18-1-12", "5-18-2-02", "5-18-2-04", "5-18-2-06", "5-18-2-07", "5-18-2-08", "5-18-2-09", "5-18-2-11", "5-18-2-12", "5-18-3-02", "5-18-3-06", "5-18-3-07", "5-18-3-08", "5-18-3-09", "5-18-3-10", "5-18-3-11", "5-18-3-12", "5-18-4-04", "5-18-4-06", "5-18-4-07", "5-18-4-09", "5-18-4-10", "5-18-4-11", "5-18-4-12", "5-19-1-02", "5-19-1-03", "5-19-1-05", "5-19-1-06", "5-19-1-09", "5-19-1-11", "5-19-2-04", "5-19-2-05", "5-19-2-06", "5-19-2-08", "5-19-3-01", "5-19-3-04", "5-19-3-07", "5-19-3-08", "5-19-4-03", "5-19-4-04", "5-19-4-05", "5-19-5-04", "5-19-5-05", "5-19-5-07", "5-19-5-08", "5-19-5-09", "5-19-5-10", "5-19-5-11", "5-19-5-12", "5-20-1-05", "5-20-1-06", "5-20-1-07", "5-20-1-08", "5-20-3-02", "5-20-3-03", "5-20-3-05", "5-20-3-06", "5-20-3-07", "5-20-3-08", "5-20-3-09", "5-20-3-10", "5-20-3-12", "5-2-1-02", "5-2-1-03", "5-2-1-05", "5-2-1-06", "5-2-1-07", "5-2-1-09", "5-2-1-10", "5-2-1-12", "5-2-3-02", "5-2-3-03", "5-2-3-04", "5-2-3-06", "5-2-3-07", "5-2-3-08", "5-2-3-11", "5-2-3-12", "5-9-1-02", "5-9-1-03", "5-9-1-05", "5-9-1-06", "5-9-1-09", "5-9-1-12", "5-9-2-02", "5-9-2-04", "5-9-2-05", "5-9-2-07", "5-9-2-09", "5-9-2-11", "5-9-2-12", "5-9-3-02", "5-9-3-03", "5-9-3-05", "5-9-3-08", "5-9-3-09", "5-9-3-11", "5-9-3-12", "5-9-4-04", "5-9-4-05", "5-9-4-06", "5-9-4-08", "5-9-4-09", "5-倍-1-03", "5-倍-1-06", "5-倍-1-08", "5-倍-1-09", "5-倍-1-10", "5-倍-1-12", "5-倍-2-02", "5-倍-2-03", "5-倍-2-05", "5-倍-2-07", "5-倍-2-08", "5-倍-2-10", "5-倍-2-11", "5-倍-2-12", "5-倍-3-05", "5-倍-3-06", "5-倍-3-07", "5-倍-3-08", "5-倍-3-09", "5-倍-3-10", "5-倍-3-11", "5-9-5-06", "5-9-5-09", "5-9-5-12", "5-2-2-02", "5-2-2-03", "5-2-2-05", "5-2-2-06", "5-2-2-08", "5-2-2-09", "5-2-2-10", "5-2-2-12", "6-1-1-05", "6-1-1-08", "6-1-1-09", "6-1-1-10", "6-1-1-11", "6-1-2-03", "6-1-2-04", "6-1-2-05", "6-1-2-08", "6-1-2-10", "6-1-2-11", "6-1-2-12", "6-1-3-02", "6-1-3-04", "6-1-3-05", "6-1-3-07", "6-1-3-08", "6-1-3-09", "6-1-3-10", "6-1-3-12", "6-1-5-04", "6-1-5-05", "6-1-5-07", "6-1-5-08", "6-1-5-11", "6-1-6-02", "6-1-6-05", "6-1-6-07", "6-1-6-09", "6-1-6-11", "6-10-3-02", "6-10-3-08", "6-10-3-09", "6-10-3-10", "6-10-3-11", "6-10-4-02", "6-10-4-05", "6-10-4-06", "6-10-4-07", "6-10-4-08", "6-10-4-09", "6-10-4-10", "6-10-4-11", "6-10-6-04", "6-10-6-05", "6-10-6-06", "6-10-6-08", "6-10-6-09", "6-10-6-10", "6-10-6-11", "6-10-6-12", "6-12-1-03", "6-12-1-04", "6-12-1-05", "6-12-1-07", "6-12-1-08", "6-12-1-09", "6-12-1-10", "6-12-1-12", "6-12-2-04", "6-12-2-05", "6-12-2-06", "6-12-2-07", "6-12-2-08", "6-12-2-10", "6-12-2-11", "6-12-2-12", "6-12-3-03", "6-12-3-04", "6-12-3-06", "6-12-3-07", "6-12-3-08", "6-12-3-10", "6-12-3-11", "6-12-3-12", "6-12-4-03", "6-12-4-05", "6-12-4-07", "6-12-4-08", "6-12-4-09", "6-12-4-10", "6-12-4-11", "6-12-4-12", "6-12-5-02", "6-12-5-05", "6-12-5-06", "6-12-5-10", "6-12-5-12", "6-12-6-04", "6-12-6-05", "6-12-6-06", "6-12-6-09", "6-12-6-10", "6-12-7-03", "6-12-7-06", "6-12-7-07", "6-12-7-08", "6-12-7-09", "6-13-1-04", "6-13-1-06", "6-13-1-07", "6-13-1-08", "6-13-1-09", "6-13-1-10", "6-13-1-11", "6-13-1-12", "6-13-2-02", "6-13-2-05", "6-13-2-07", "6-13-2-08", "6-13-2-09", "6-13-2-10", "6-13-2-11", "6-13-2-12", "6-13-3-03", "6-13-3-04", "6-13-3-05", "6-13-3-06", "6-13-3-07", "6-13-3-08", "6-13-3-09", "6-13-3-10", "6-13-4-02", "6-13-4-05", "6-13-4-06", "6-13-4-08", "6-13-4-09", "6-13-4-10", "6-13-4-11", "6-13-4-12", "6-13-5-02", "6-13-5-04", "6-13-5-05", "6-13-5-07", "6-13-5-08", "6-13-5-09", "6-13-5-11", "6-13-5-12", "6-13-6-01", "6-13-6-02", "6-13-6-06", "6-13-6-07", "6-13-6-08", "6-13-6-09", "6-13-6-10", "6-13-6-11", "6-13-7-11", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-2-02", "6-14-2-04", "6-14-2-06", "6-14-2-08", "6-14-2-09", "6-14-2-11", "6-14-2-12", "6-14-3-04", "6-14-3-05", "6-14-3-06", "6-14-3-07", "6-14-3-08", "6-14-3-10", "6-14-3-11", "6-14-3-12", "6-14-4-01", "6-6-1-04", "6-6-1-05", "6-6-1-06", "6-6-1-07", "6-6-1-08", "6-6-1-10", "6-6-1-11", "6-6-1-12", "6-6-2-04", "6-6-2-05", "6-6-2-06", "6-6-2-07", "6-6-2-08", "6-6-2-09", "6-6-2-11", "6-6-3-02", "6-6-3-03", "6-6-3-05", "6-6-3-09", "6-6-3-11", "6-6-3-12", "6-6-4-02", "6-6-4-03", "6-6-4-04", "6-6-4-07", "6-6-4-08", "6-6-4-09", "6-6-4-10", "6-6-4-11", "6-6-5-04", "6-6-5-05", "6-6-5-07", "6-6-5-08", "6-6-5-09", "6-6-5-11", "6-6-5-12", "6-6-6-04", "6-6-6-05", "6-6-6-06", "6-6-6-07", "6-6-6-10", "6-6-6-11", "6-7-2-01", "6-7-2-06", "6-7-3-02", "6-7-3-05", "6-7-3-08", "6-7-4-01", "6-7-4-02", "6-7-4-03", "6-7-4-04", "6-7-4-05", "6-7-4-06", "6-7-4-08", "6-7-4-10", "6-7-5-02", "6-7-5-03", "6-7-5-04", "6-7-5-06", "6-7-5-07", "6-7-5-09", "6-7-6-06", "6-7-6-08", "6-9-1-05", "6-9-5-02", "6-9-5-05", "6-9-5-06", "6-9-5-07", "6-9-5-08", "6-9-5-10", "6-9-5-12", "6-9-6-05", "6-9-6-06", "6-9-6-07", "6-9-6-09", "6-9-6-10", "6-9-6-11", "6-9-6-12", "6-9-7-03", "6-9-7-05", "6-9-7-06", "6-9-7-09", "6-9-7-12", "6-倍-1-01", "6-倍-1-03", "6-倍-1-04", "6-倍-1-06", "6-倍-1-08", "6-倍-1-09", "6-倍-1-11", "6-倍-1-12", "6-倍-2-03", "6-倍-2-04", "6-倍-2-05", "6-倍-2-06", "6-倍-2-07", "6-倍-2-09", "6-倍-2-10", "6-倍-2-12", "6-倍-3-01", "6-倍-3-04", "6-倍-3-05", "6-倍-3-08", "6-倍-3-09", "6-倍-3-10", "6-倍-3-11", "6-倍-3-12", "4-14-1-03", "4-14-1-04", "4-14-1-06", "4-14-1-07", "4-14-1-08", "4-14-1-10", "4-14-1-11", "4-14-3-01", "4-14-3-02", "4-14-3-03", "4-14-3-04", "4-14-3-05", "4-14-3-06", "4-14-3-07", "4-14-3-08", "4-14-3-09", "4-18-1-04", "4-18-1-07", "4-18-1-08", "4-18-1-09", "4-18-1-11", "4-18-1-12", "4-18-2-02", "4-18-2-05", "4-18-2-06", "4-18-2-08", "4-18-2-09", "4-18-2-11", "4-18-2-12", "4-18-3-07", "4-18-3-08", "4-18-3-09", "4-18-3-10", "4-18-3-11", "4-18-3-12", "4-18-4-03", "4-18-4-05", "4-18-4-06", "4-18-4-07", "4-18-4-08", "4-18-4-09", "4-18-4-11", "4-18-4-12", "4-18-5-02", "4-18-5-04", "4-18-5-07", "4-18-5-08", "4-18-5-09", "4-18-5-11", "4-18-5-12", "4-18-6-04", "4-18-6-05", "4-18-6-06", "4-18-6-08", "4-18-6-09", "4-18-6-10", "4-18-6-11", "4-19-1-02", "4-19-1-03", "4-19-1-04", "4-19-1-06", "4-19-1-07", "4-19-1-09", "4-19-1-10", "4-19-1-12", "4-19-2-04", "4-19-2-07", "4-19-2-09", "4-19-2-10", "4-19-2-11", "4-19-2-12", "4-19-3-03", "4-19-3-04", "4-19-3-05", "4-19-3-06", "4-19-3-08", "4-19-3-10", "4-19-3-11", "4-19-3-12", "4-19-4-02", "4-19-4-03", "4-19-4-04", "4-19-4-07", "4-19-4-08", "4-19-4-09", "4-19-4-11", "4-19-4-12", "4-20-1-05", "4-20-1-06", "4-20-1-07", "4-20-1-08", "4-20-3-04", "4-20-3-06", "4-20-3-07", "4-20-3-08", "4-20-3-09", "4-20-3-10", "4-20-3-11", "4-4-4-10", "4-4-6-09", "4-4-6-10", "4-7-1-02", "4-7-1-04", "4-7-1-06", "4-7-1-07", "4-7-1-08", "4-7-1-10", "4-7-1-11", "4-7-1-12", "4-7-2-04", "4-7-2-08", "4-7-2-09", "4-7-2-10", "4-7-2-11", "4-7-2-12", "4-7-3-05", "4-7-3-06", "4-7-3-07", "4-7-3-08", "4-7-3-09", "4-7-3-10", "4-7-3-11", "4-7-3-12", "4-7-4-03", "4-7-4-05", "4-7-4-08", "4-7-4-09", "4-7-4-10", "4-7-4-11", "4-7-4-12", "4-9-1-05", "4-9-1-07", "4-9-1-08", "4-9-1-09", "4-9-1-10", "4-9-1-11", "4-9-1-12", "4-9-2-04", "4-9-2-06", "4-9-2-07", "4-9-2-08", "4-9-2-10", "4-9-2-11", "4-9-3-02", "4-9-3-05", "4-9-3-06", "4-9-3-07", "4-9-4-05", "4-9-4-09", "4-9-4-10", "4-9-5-03", "4-9-5-07", "4-9-5-09", "4-9-5-10", "4-9-5-11", "4-9-5-12", "4-9-6-07", "4-9-6-08", "4-9-6-09", "4-9-6-10", "4-9-6-11", "4-9-6-12", "4-倍1-1-03", "4-倍1-1-05", "4-倍1-1-07", "4-倍1-1-08", "4-倍1-1-09", "4-倍1-1-10", "4-倍1-1-11", "4-倍1-1-12", "4-倍1-2-01", "4-倍1-2-03", "4-倍1-2-04", "4-倍1-2-05", "4-倍1-2-08", "4-倍1-2-09", "4-倍1-2-10", "4-倍1-2-11", "4-倍1-2-12", "4-倍1-3-03", "4-倍1-3-04", "4-倍1-3-06", "4-倍1-3-08", "4-倍1-3-09", "4-倍1-3-10", "4-倍1-3-11", "4-倍1-3-12", "4-倍2-1-04", "4-倍2-1-05", "4-倍2-1-06", "4-倍2-1-07", "4-倍2-1-08", "4-倍2-1-09", "4-倍2-1-11", "4-倍2-1-12", "4-倍2-2-02", "4-倍2-2-04", "4-倍2-2-05", "4-倍2-2-06", "4-倍2-2-07", "4-倍2-2-08", "4-倍2-2-09", "4-倍2-2-11", "4-倍2-3-01", "4-倍2-3-02", "4-倍2-3-03", "4-倍2-3-05", "4-倍2-3-06", "4-倍2-3-08", "4-倍2-3-10", "4-倍2-3-11", "4-倍3-1-02", "4-倍3-1-04", "4-倍3-1-05", "4-倍3-1-07", "4-倍3-1-08", "4-倍3-1-09", "4-倍3-1-10", "4-倍3-1-11", "4-倍3-1-12", "4-倍3-2-03", "4-倍3-2-04", "4-倍3-2-06", "4-倍3-2-07", "4-倍3-2-08", "4-倍3-2-09", "4-倍3-2-10", "4-倍3-2-11", "4-倍3-2-12", "4-倍3-3-02", "4-倍3-3-05", "4-倍3-3-06", "4-倍3-3-07", "4-倍3-3-09", "4-倍3-3-10"]),G19_NOPRINT=new Set(['4-2-6-04', "5-倍-4-02", "5-倍-4-03", "5-2-4-07", "5-2-4-08", "5-2-4-09", "5-2-4-10", "5-2-4-11", "5-2-4-12", "5-倍-4-04", "5-倍-4-05", "5-倍-4-06", "5-倍-4-07", "5-倍-4-08", "5-倍-4-09", "5-倍-4-11", "5-倍-4-12", "6-7-5-06", "6-14-1-05", "6-14-1-06", "6-14-1-07", "6-14-1-08", "6-14-3-04", "6-14-3-05", "6-14-3-08", "6-14-3-10", "6-14-3-12", "6-14-4-01", "4-18-3-07", "4-18-3-08", "4-18-3-09", "4-18-3-10", "4-18-3-11", "4-18-3-12"]);
 const G19_LATE=new Set(['5-17-6','5-17-7','5-18-5','5-18-6','5-18-7','5-20-4','5-20-5','5-6-7','5-10-5','5-13-5','5-13-6','5-13-7','5-3-4','5-3-5','5-4-6','5-4-7','5-4-8','5-倍-5','5-16-7','5-19-6','5-19-7','5-19-8','5-14-7','5-14-8','5-15-6','5-15-7','5-2-5','5-9-6','5-9-7','5-9-8','6-倍-4','6-倍-5','6-1-9','6-12-9','6-9-8','6-9-9','6-10-7','6-13-8','6-6-7','6-7-7']);   /* 足した コース（学年-単元-コース）。ステージの 番号を ずらさない ため、さいごに ならべる */
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
@@ -7445,7 +7616,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.53.2';
+const ISLAND_VERSION='0.54.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -8009,7 +8180,7 @@ const WORDQ=(()=>{
   W['g19_4_9:c5']=()=>{if(R(0,1)){const a=R(3,12);return q(`ひし形の 1つの 辺が ${a}cmです。まわりの 長さは なんcmですか。`,4*a,'cm',`ひし形は 4つの 辺の 長さが 同じ。${a}×4＝${4*a}。`);}const a=R(4,12),b=R(3,a);return q(`平行四辺形の となり合う 辺が ${a}cmと ${b}cmです。まわりの 長さは なんcmですか。`,2*(a+b),'cm',`平行四辺形の 向かい合う 辺は 同じ 長さ。（${a}＋${b}）×2＝${2*(a+b)}。`);};
   W['g19_4_9:c6']=()=>{const a=R(2,12);return q(`平行四辺形ABCDの 対角線が 点Oで 交わっています。AOが ${a}cmの とき、ACは なんcmですか。`,2*a,'cm',`平行四辺形の 対角線は、それぞれの まん中の 点で 交わる。ACは AOの 2つ分で ${a}×2＝${2*a}。`);};
   W['g19_4_倍2:c3']=()=>{const a=50*R(2,10),k=R(2,5);return q(`ある ノートは ${a}円が ${a*k}円に なりました。ねだんは なん倍に なりましたか。`,k,'倍',`もとの ねだんを もとに して わり算。${a*k}÷${a}＝${k}。`);};
-  W['g19_4_14:c5']=()=>{if(R(0,1)){const a=10*R(1,9);return q(`1辺が ${a}mの 正方形の 面積は なんaですか。`,a*a/100,'a',`${a}×${a}＝${a*a}m²。1a＝100m²なので、${a*a}÷100＝${a*a/100}a。`);}const a=100*R(1,9);return q(`1辺が ${a}mの 正方形の 面積は なんhaですか。`,a*a/10000,'ha',`${a}×${a}＝${a*a}m²。1ha＝10000m²なので、${a*a}÷10000＝${a*a/10000}ha。`);};
+  W['g19_4_14:c5']=()=>{const F=s=>({html:window.__g19r?window.__g19r({type:'r1_rect',w:s,h:s,wl:String(s),unit:'m'}):''});   /* 1辺の 長さを かいた 正方形の 図（校閲 4年 採否 S2。班1） */if(R(0,1)){const a=10*R(1,9);return Object.assign(q(`正方形の 面積は 何aですか。`,a*a/100,'a',`${a}×${a}＝${a*a}で ${a*a}m²。1a＝100m²なので、${a*a}÷100＝${a*a/100}。${a*a/100}a。`),{kp:`1辺が ${a}mの 正方形の 面積は なんaですか。`,media:F(a),hx:['1aは 1辺が 10mの 正方形の 面積。1a＝100m² だよ。', 'まず 面積を m²で もとめてから、100m²の いくつ分かを 考えよう。']});}const a=100*R(1,9);return Object.assign(q(`正方形の 面積は 何haですか。`,a*a/10000,'ha',`${a}×${a}＝${a*a}で ${a*a}m²。1ha＝10000m²なので、${a*a}÷10000＝${a*a/10000}。${a*a/10000}ha。`),{kp:`1辺が ${a}mの 正方形の 面積は なんhaですか。`,media:F(a),hx:['1haは 1辺が 100mの 正方形の 面積。1ha＝10000m² だよ。', 'まず 面積を m²で もとめてから、10000m²の いくつ分かを 考えよう。']});};
   W['g19_4_14:c6']=()=>{const a=R(2,9);return R(0,1)?Object.assign(q(`${a}m²は なんcm²ですか。`,a*10000,'cm²',`1m²は 1辺 100cmの 正方形なので 100×100＝10000cm²。${a}m²は ${a*10000}cm²。`),{hx:[undefined,'1m＝100cm。1辺が 100倍なら、面積は 100×100＝10000倍だよ。']}):q(`${a}aは なんm²ですか。`,a*100,'m²',`1a＝100m²。${a}aは ${a*100}m²。`);};
   W['g19_4_倍3:c1']=()=>{const a=10*R(2,8),k=P([1.5,2.5,3.5,4.5,1.2,2.4]);return q(`赤い テープは ${a}cm、青い テープは ${N(a*k)}cmです。青い テープは 赤い テープの なん倍ですか。`,k,'倍',`赤い テープを もとに して わり算。${N(a*k)}÷${a}＝${k}。`);};
   W['g19_4_倍3:c2']=()=>{const a=10*R(2,9),k=P([0.2,0.3,0.4,0.5,0.6,0.8]);return q(`赤い テープは ${a}cm、青い テープは ${N(a*k)}cmです。青い テープは 赤い テープの なん倍ですか。`,k,'倍',`赤い テープを もとに して わり算。${N(a*k)}÷${a}＝${k}。1より 小さい 倍も ある。`);};
@@ -8251,6 +8422,51 @@ const WORDQ=(()=>{
   W['g19_6_13:c2']=()=>{const t=1,k=R(2,6),c=k*12;const ans=t?`y＝${k}×x`:`y＝${c}÷x`,o=[`y＝${k}×x`,`y＝${c}÷x`,`y＝x＋${k}`];return qc('x と y の 関係を 式に 表すと どれですか。',o,ans,t?`x が 2倍に なると y も 2倍。y÷x が いつも ${k}なので ${ans}。`:`x×y が いつも ${c}なので ${ans}。`,window.__g19r({type:'table',headers:['x','1','2','3','4'],values:[['y',...[1,2,3,4].map(x=>N(t?k*x:c/x))]]}));};
   W['g19_6_14:c2']=()=>{const n=R(9,14);let v=[];for(let i=0;i<n;i++)v.push(R(8,30));const th=P([15,20,25]),c=v.filter(x=>x<th).length;return q(`ソフトボール投げの 記録は ${v.map(x=>x+'m').join('、')}です。${th}m未満の 人は なん人ですか。`,c,'人',`${th}m未満は ${th}mより 小さい 記録（${th}mは 入らない）。数えると ${c}人。`);};
 })();
+/* 班4 r4_ *//* 4年 採否（2026-12-16）の ひな形の 作りかえ。前の ブロックの 同じ キーを 上がきする */
+(()=>{const W=WORDQ.W,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],N=x=>String(+(+x).toFixed(6)),SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const q=(p,a,u,e,m,hx,kp)=>Object.assign({prompt:p,answer:N(a),unit:u||'',explain:e,media:m?{html:m}:null},hx?{hx}:{},kp?{kp:p+' '+kp}:{});
+  const qc=(p,opts,ans,e,m,hx,kp)=>{const o=SH(opts);return Object.assign({prompt:p,kind:'choice',options:o,answer:String(o.indexOf(ans)),ansText:ans,explain:e,media:m?{html:m}:null},hx?{hx}:{},kp?{kp:p+' '+kp}:{});};
+  const r4_esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const r4_svg=(w,h,b)=>`<svg class="g19fig" viewBox="0 0 ${w} ${h}" style="width:440px;max-width:100%;height:auto;max-height:330px;display:block;margin:6px auto;flex:0 1 auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit">${b}</svg>`;
+  const r4_t=(x,y,t,o)=>`<text x="${x}" y="${y}" text-anchor="${(o&&o.a)||'middle'}" dominant-baseline="middle" font-size="${(o&&o.s)||18}" fill="#3b2a1a" ${o&&o.b?'font-weight="bold"':''}>${r4_esc(t)}</text>`;
+  /* 2本の ゴムの テープ図：ゴムごとに「もとの 長さ」「のびた あと」。4本 みな 同じ 尺度（長さの 比の とおり） */
+  const r4_tape2=(G,u)=>{const W=520,x0=196,mx=Math.max(...G.flatMap(g=>[g[1],g[2]])),sc=(W-x0-78)/mx,bh=30;let y=10,b='';
+    G.forEach(([nm,v0,v1])=>{b+=r4_t(10,y+bh+4,nm,{a:'start',b:1,s:19});
+      [[v0,'もとの 長さ','#f4b183'],[v1,'のびた あと','#9dc3e6']].forEach(([v,l,c],i)=>{const yy=y+i*(bh+8);b+=r4_t(x0-10,yy+bh/2,l,{a:'end',s:17})+`<rect x="${x0}" y="${yy}" width="${v*sc}" height="${bh}" fill="${c}" stroke="#3b2a1a" stroke-width="1.5"/>`+r4_t(x0+v*sc+8,yy+bh/2,`${v}${u}`,{a:'start',s:17});});
+      y+=2*bh+8+24;});
+    return r4_svg(W,y-14,b);};
+  /* C.u倍2 ② 倍で くらべる：テープ図つき。3問に 2問は 差で くらべると 答えが 逆に なる か 差が 同じ 組、3問に 1問は 倍の 大きい ほうの もとの 長さが 長い 組（「もとが 小さい ほう」の 近道を ふせぐ。主担当 2026-12-16）（校閲 4年 採否 Q2・S2・Q5） */
+  let r4_n2=0,r4_n3=0;
+  W['g19_4_倍2:c2']=()=>{const agree=r4_n2%3===2;for(let t=0;t<300;t++){let a=10*R(2,9),b=10*R(2,9),k1=R(2,5),k2=R(2,5);if(R(0,1))[a,b,k1,k2]=[b,a,k2,k1];if(k1===k2||a===b||a*k1>360||b*k2>360)continue;const dA=a*(k1-1),dB=b*(k2-1),big=k1>k2?'ゴムA':'ゴムB';
+      if(agree?(k1>k2?a<b:b<a):(k1>k2?dA>dB:dB>dA))continue;   /* agree：倍の 大きい ほうが もとも 長い（差でも 同じ 答え）／ほか：倍の 大きい ほうが、のびた 長さは 同じか 短い */
+      const same=dA===dB,dl=agree?`のびた 長さも ${big}の ほうが 長い。`:same?`のびた 長さは どちらも ${dA}cmで 同じだが、`:`のびた 長さは ${big==='ゴムA'?'ゴムB':'ゴムA'}の ほうが 長いが、`;r4_n2++;
+      return qc('ゴムAと ゴムBを のばしました。よく のびたと いえるのは どちらですか。',['ゴムA','ゴムB'],big,`ゴムAは ${a*k1}÷${a}＝${k1}倍、ゴムBは ${b*k2}÷${b}＝${k2}倍。${dl}倍で くらべると ${big}の ほうが よく のびたと いえる。`,
+        r4_tape2([['ゴムA',a,a*k1],['ゴムB',b,b*k2]],'cm'),['もとの 長さを 1と みると、のびた あとの 長さは いくつに あたるかな。',undefined],`${a} ${a*k1} ${b} ${b*k2}`);}
+    return null;};
+  /* C.u倍2 ③ ねだんの 上がり方を くらべる：2つの 品物。倍は 2倍か 3倍。② と 同じく 3問に 2問は 差で 逆 か 同じ、3問に 1問は 倍の 大きい ほうの もとの ねだんが 高い 組 */
+  const r4_items=[['ノート','ペン'],['ハンカチ','タオル'],['ボール','なわとび']];
+  W['g19_4_倍2:c3']=()=>{const agree=r4_n3%3===2;for(let t=0;t<300;t++){const [X,Y]=SH(P(r4_items)),a=50*R(2,8),b=50*R(2,8),k1=R(2,3),k2=5-k1;const dA=a*(k1-1),dB=b*(k2-1),ans=k1>k2?X:Y;
+      if(a===b||(agree?(k1>k2?a<b:b<a):(k1>k2?dA>dB:dB>dA)))continue;   /* agree：倍の 大きい ほうが もとの ねだんも 高い（差でも 同じ 答え） */
+      const same=dA===dB,dl=agree?`上がった 金がくも ${ans}の ほうが 大きい。`:same?`上がった 金がくは どちらも ${dA}円で 同じだが、`:`上がった 金がくは ${ans===X?Y:X}の ほうが 大きいが、`;
+      r4_n3++;return qc(`${X}は ${a}円から ${a*k1}円に、${Y}は ${b}円から ${b*k2}円に なりました。ねだんの 上がり方が 大きいと いえるのは どちらですか。`,[X,Y],ans,`${X}は ${a*k1}÷${a}＝${k1}倍、${Y}は ${b*k2}÷${b}＝${k2}倍。${dl}倍で くらべると ${ans}の ほうが 上がり方が 大きい。`);}
+    return null;};
+  /* C.u倍3 ①② 小数で あらわす 倍：もとに する 量が 文の 前にも あとにも 出る。量は 長さ・かさ・重さ・人数（校閲 4年 採否 Q2・E1） */
+  const r4_sc=[
+    {a:'赤い テープ',b:'青い テープ',u:'cm',lo:20,hi:80,st:10,s:(p,x,q,y)=>`${p}は ${x}cm、${q}は ${y}cmです。`,ask:(X,Y)=>`${X}は ${Y}の 何倍ですか。`},
+    {a:'牛にゅう',b:'ジュース',u:'L',lo:2,hi:12,st:1,s:(p,x,q,y)=>`${p}が ${x}L、${q}が ${y}L あります。`,ask:(X,Y)=>`${X}の かさは、${Y}の かさの 何倍ですか。`},
+    {a:'米',b:'さとう',u:'kg',lo:2,hi:10,st:1,s:(p,x,q,y)=>`${p}が ${x}kg、${q}が ${y}kg あります。`,ask:(X,Y)=>`${X}の 重さは、${Y}の 重さの 何倍ですか。`},
+    {a:'大人',b:'子ども',u:'人',lo:10,hi:30,st:1,s:(p,x,q,y)=>`公園に ${p}が ${x}人、${q}が ${y}人 います。`,ask:(X,Y)=>`${X}の 人数は、${Y}の 人数の 何倍ですか。`}];
+  const r4_dec=(K,hx)=>()=>{for(let t=0;t<300;t++){const S=P(r4_sc),sw=R(0,1),X=sw?S.a:S.b,Y=sw?S.b:S.a,k=P(K),y=S.lo+S.st*R(0,Math.floor((S.hi-S.lo)/S.st)),x=+(y*k).toFixed(6);
+      if(!Number.isInteger(x)||x<1||x===y||x>(S.u==='cm'?250:S.u==='人'?60:30))continue;
+      const first=R(0,1),head=first?S.s(Y,y,X,x):S.s(X,x,Y,y);   /* first：もとに する 量（Y）を 先に 書く */
+      return q(head+S.ask(X,Y),k,'倍',`もとに する 量は ${Y}の ${y}${S.u}。${X}の ${x}${S.u}が その 何倍かを、わり算で もとめる。${x}÷${y}＝${N(k)}。`,null,hx);}
+    return null;};
+  W['g19_4_倍3:c1']=r4_dec([1.2,1.4,1.5,1.6,1.8,2.4,2.5,3.5,4.5],['「○の 何倍」の ○が もとに する 量だよ。どちらかな。','くらべる 量÷もとに する 量 を、小数まで わり進もう。']);
+  W['g19_4_倍3:c2']=r4_dec([0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],['「○の 何倍」の ○が もとに する 量だよ。どちらかな。','くらべる 量が もとに する 量より 小さいので、何倍かは 1より 小さく なるよ。']);
+  /* C.u19 ④ の ひな形（表の □→△）は ② 表と式へ（G19_MOREKIND）。表を 大きく、ヒントを 表の 読み方に（校閲 4年 採否 Q2・H2・S5） */
+  W['g19_4_19:c4']=()=>{const k=R(2,4),c=R(0,5),x=R(5,9),xs=[1,2,3,4],ys=xs.map(v=>k*v+c);
+    return q(`□と △の 関係を 表に しました。□が ${x}の とき、△は いくつですか。`,k*x+c,'',`□が 1 ふえると △は ${k} ふえる。□が 4から ${x}まで ${x-4} ふえるので、△は ${ys[3]}より ${k}×${x-4}＝${k*(x-4)} ふえて ${k*x+c}。`,window.__g19r({type:'table',headers:['□','△'],values:xs.map((v,i)=>[v,ys[i]])}),['□が 1 ふえると、△は いくつ ふえるかな。','□が 4から いくつ ふえたかを 考えよう。'],`${ys.join(' ')}`);};
+})();
 /* 文章題・図形の ひな形（4）：写真の 道具・立体（v0.33.0） */
 (()=>{const W=WORDQ.W,R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
   const qc=(p,opts,ans,e,m)=>{const o=SH(opts);return {prompt:p,kind:'choice',options:o,answer:String(o.indexOf(ans)),ansText:ans,explain:e,media:m};};
@@ -8323,7 +8539,7 @@ async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャ�
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.53.2');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.54.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
