@@ -933,12 +933,13 @@ function award(id,name,area,ok){const r=S.stars[id]||(S.stars[id]={star:0});cons
   if(ok){if(r.star<1){r.star=1;r.day=t;got=1;}else if(r.star<2&&r.day!==t){r.star=2;got=2;}}
   if(got)try{Island.progress({id,name,star:r.star,area});}catch(e){}
   if(got)calcMarks();
-  if(got===2){const m=id.match(/^(.*)#(words|talk|speak)$/),u=m&&units().find(x=>x.id===m[1]);if(u&&uAll2(u))kakera('u:'+u.id,`★「${u.name}」が ぜんぶ そろった！`);}
+  /* コースを おえる たびに しらべる：その 単元の ★が ぜんぶ なら 1こ（前から そろって いた 単元も ここで 1回）。わたせて いない ぶんも ここで もう いちど */
+  {const m=id.match(/^(.*)#(words|talk|speak)$/),u=m&&units().find(x=>x.id===m[1]);if(u&&uAll2(u))kakera('u:'+u.id,`★「${u.name}」が ぜんぶ そろった！`);payKakera();}
   return got;}
-/* ふしぎの かけら（ホームの 依頼 2026-12-16・先生の 決定「ほかの 島でも レアアイテムと して」）
-   むずかしい ちょうせんを やりとげた とき 1こ。同じ ちょうせんでは 1回だけ（S.kakera に 記録）。速さ・正答率・くじでは きめない。
-   ① 単元の ことば・インタビュー・はっぴょうが ぜんぶ ★（べつの 日にも できた）に なった とき　② 中学への とびらを はじめて クリアした とき
-   ホームの 1日の 上限で わたせなかった ぶんは S.kakeraOwe に のこし、つぎに ひらいた ときに わたす */
+/* ふしぎの かけら（5島 共通の 決まり：ホーム 2026-12-16・先生の 決定）
+   「たんげんの ★を ぜんぶ そろえたら、かけら 1こ」だけ。えいごの 単元＝ことば・インタビュー・はっぴょうの ★（☆では 出さない）。
+   同じ 単元は 1回だけ（S.kakera）。前から そろって いた 単元は、つぎに その 単元の コースを おえた ときに 1回。
+   わたせなかった ぶん（1日の 上限・通信）は S.kakeraOwe に のこし、島を ひらいた とき・つぎに コースを おえた ときに わたす。速さ・正答率・くじでは きめない */
 const uAll2=u=>starOf(u.id+'#words')>=2&&(!u.courses.includes('talk')||starOf(u.id+'#talk')>=2)&&(!(u.def&&u.def.kid)||starOf(u.id+'#speak')>=2);
 let KNEW=[];
 function kakera(key,why){S.kakera=S.kakera||{};if(S.kakera[key])return;S.kakera[key]=dayKey();S.kakeraOwe=(S.kakeraOwe||0)+1;KNEW.push(why);saveSoon();payKakera();}
@@ -2286,7 +2287,7 @@ function spellSession(J,hw){const pool=spellPool(),st=(S.tobira=S.tobira||{}).sp
     setTimeout(()=>play(false),300);});}
   async function finish(){const n=R.res.length,selfN=R.res.filter(r=>r.status==='self').length;
     st.miss=[...new Set([...wrong,...(st.miss||[]).filter(x=>!R.res.some(r=>r.w===x&&r.status==='self'))])].slice(0,20);
-    const clear=selfN>=Math.min(5,n),first=clear&&!st.clear;if(clear)st.clear=dayKey();if(first)kakera('t:'+J.k,`🚪「${J.name}」を はじめて クリア！`);st.best=Math.max(st.best||0,selfN);saveSoon();
+    const clear=selfN>=Math.min(5,n),first=clear&&!st.clear;if(clear)st.clear=dayKey();st.best=Math.max(st.best||0,selfN);saveSoon();
     const lines=[first?`🚪 「${J.name}」 クリア！`:clear?'🚪 クリア！ ばっちり だね':'ヒントなしで 5つ できたら クリア だよ'];
     if(wrong.size)lines.push(`📒 まちがえた ことば（つぎの 回に また 出るよ）：${[...wrong].map(w=>W[w].en.replace(/\.$/,'')).join('・')}`);
     const cnt={self:0,hint:0,miss:0};R.res.forEach(r=>cnt[r.status]++);
@@ -2418,7 +2419,7 @@ function tobiraSession(J,hw){const up=GRADE>=5,id=tobiraId(J.k);
     if(alive())finish();})();
   async function finish(){stopSay();hideTalk();R.urls.forEach(x=>URL.revokeObjectURL(x));R.urls=[];
     const base=R.res.filter(r=>!r.use&&!r.skip),n=base.length,selfN=base.filter(r=>r.status==='self').length,need=up?16:9;
-    const clear=n>0&&selfN>=Math.min(need,n)&&!!R.made;S.tobira=S.tobira||{};const st=S.tobira[J.k]||(S.tobira[J.k]={});const first=clear&&!st.clear;if(first)kakera('t:'+J.k,`🚪「${J.name}」を はじめて クリア！`);if(clear)st.clear=dayKey();st.best=Math.max(st.best||0,selfN);saveSoon();
+    const clear=n>0&&selfN>=Math.min(need,n)&&!!R.made;S.tobira=S.tobira||{};const st=S.tobira[J.k]||(S.tobira[J.k]={});const first=clear&&!st.clear;if(clear)st.clear=dayKey();st.best=Math.max(st.best||0,selfN);saveSoon();
     const lines=[first?`🚪 「${J.name}」 クリア！`:clear?'🚪 クリア！ ばっちり だね':`ヒントなしで ⭕が ${need}こ できたら クリア だよ`];
     const cnt={self:0,hint:0,miss:0};base.forEach(r=>cnt[r.status]++);
     await report(R,[{id,correct:cnt.self,total:n,self:cnt.self,hint:cnt.hint,reveal:cnt.miss,review:0}],n,lines);
