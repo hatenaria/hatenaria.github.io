@@ -540,7 +540,13 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #play [data-look~=word] .qk-b{aspect-ratio:auto;min-height:min(calc(15vh / var(--pz,1)),120px);font-size:min(calc(3.6vh / var(--pz,1)),27px);overflow-wrap:normal;word-break:keep-all}
 #play [data-look~=word].memo .qk-b,#play .memo [data-look~=word] .qk-b{min-height:min(calc(10vh / var(--pz,1)),80px);font-size:min(calc(3.4vh / var(--pz,1)),24px)}
 #play [data-look~=word] .qk-opts.qk-ch>.qk-b,#play [data-look=sent] .qk-opts.qk-ch>.qk-b{min-height:76px;aspect-ratio:auto;color:var(--ink)}
-#play [data-look~=word] .qk-opts.qk-ch:not(.qk-short)>.qk-b,#play [data-look=sent] .qk-opts.qk-ch:not(.qk-short)>.qk-b{width:auto}
+#play [data-look~=word] .qk-opts.qk-ch:not(.qk-short):not(.qk-mid)>.qk-b,#play [data-look=sent] .qk-opts.qk-ch:not(.qk-short):not(.qk-mid)>.qk-b{width:auto}
+/* quiz-kit 0.7.11（共通 0.74.4）：7〜9字の 選択肢（.qk-mid）は キットの grid に まかせる。島の 幅（--cw）を はずして 1fr で そろえる */
+#play .qk-opts.qk-ch.qk-mid,#play .qwrap.side .qk-opts.qk-ch.qk-mid{display:grid;flex-direction:row;justify-content:stretch;justify-items:stretch;align-items:stretch;width:100%;margin-left:auto;margin-right:auto}
+#play .qk-opts.qk-ch.qk-mid2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
+#play .qk-opts.qk-ch.qk-mid3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
+#play .qk-opts.qk-ch.qk-mid.qk-mid1{grid-template-columns:minmax(0,1fr);max-width:520px}
+#play .qk-opts.qk-ch.qk-mid>.qk-b,#play [data-look~=word] .qk-opts.qk-ch.qk-mid>.qk-b{width:auto;min-width:0;max-width:none;font-size:clamp(17px,calc(2.2vh / var(--pz,1)),24px);padding-left:8px;padding-right:8px}/* もとの 字を 小さく → 島の ズームで 大きく（1fr の 列に 9字まで 1行で 入る） */
 /* quiz-kit 0.7.8：横 1行の 短い 文字の 選択肢は 共通の grid（幅そろえ・2×2）に まかせる。島の flex・中よせを ここでは 外す */
 #play .qk-opts.qk-ch.qk-short{display:grid;flex-wrap:nowrap;justify-items:stretch}
 /* よこ画面の 右の 列は せまい。3つ 以上の 文字の 選択肢は 共通の 2×2 の 形に（quiz-kit 0.7.8 の 2×2 の 判定が この 列では はたらかない ため。ホームに 知らせた） */
@@ -548,7 +554,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 /* 数・ABC の カード（島の 四角い カード）は いままでの ならべ方の まま */
 #play [data-look~=num] .qk-opts.qk-ch.qk-short,#play [data-look~=letter]:not([data-look~=word]) .qk-opts.qk-ch.qk-short{grid-auto-flow:row;grid-auto-columns:auto;width:auto;max-width:none}
 #play [data-look~=word] .qk-opts.qk-ch.qk-short>.qk-b,#play [data-look=sent] .qk-opts.qk-ch.qk-short>.qk-b{font-size:30px;width:auto;min-width:0;max-width:none}
-#play [data-look~=word] .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b,#play [data-look=sent] .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b{font-size:26px}
+#play [data-look~=word] .qk-opts.qk-ch:not(.qk-short):not(.qk-long):not(.qk-mid)>.qk-b,#play [data-look=sent] .qk-opts.qk-ch:not(.qk-short):not(.qk-long):not(.qk-mid)>.qk-b{font-size:26px}
 #play [data-look~=word] .qk-opts.qk-ch.qk-long>.qk-b,#play [data-look=sent] .qk-opts.qk-ch.qk-long>.qk-b{font-size:23px}
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start'))document.documentElement.classList.add('skipT');}catch(e){}</script>
@@ -575,7 +581,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.29</div>
+  <div id="ver">えいごの しま v0.9.30</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -666,7 +672,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.74.1', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.74.4', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -694,7 +700,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.29',APP_ID='eigo-island';
+const APP_VERSION='0.9.30',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -829,7 +835,10 @@ function colFits(c){return c.scrollHeight<=c.clientHeight+1&&c.scrollWidth<=c.cl
 function fitSide(el){const [L,R]=sideCols(el);if(!L||!R)return;
   const o=R.querySelector('.qk-opts');
   if(o){const n=o.children.length,look=R.getAttribute('data-look')||'';
-    o.style.gridTemplateColumns=/sent/.test(look)?'1fr':`repeat(${n<=2?n:n===4?2:n<=6?3:4},auto)`;}
+    /* quiz-kit 0.7.11：7〜9字の 選択肢（.qk-mid）は キットの 同じ 幅の 列に まかせる */
+    /* キットは 島の ズーム（--pz）より 先に はかるので、せまいと 見て 折り返す ことが ある。島は ズームで おさめるので 1行の まま */
+    if(o.classList.contains('qk-mid'))o.classList.remove('qk-midwrap');
+    o.style.gridTemplateColumns=o.classList.contains('qk-mid')?'':/sent/.test(look)?'1fr':`repeat(${n<=2?n:n===4?2:n<=6?3:4},auto)`;}
   for(const [c,kids] of [[L,[...L.children]],[R,[...R.children]]]){if(!kids.length)continue;
     const st=c.style;st.justifyContent='flex-start';st.alignItems='flex-start';
     fitZoomOf(kids,()=>colFits(c));st.justifyContent=st.alignItems='';}}
@@ -1002,7 +1011,7 @@ const MAPIMG=new Image();MAPIMG.src='assets/map.webp?v='+APP_VERSION;
 let HERO=null,heroLook={gender:'boy'};
 async function loadHero(look){heroLook=look||heroLook;
   if(!/^https?:$/.test(location.protocol))return;
-  try{const m=await import(new URL('../common/hero/hero.js?v=0.74.1',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
+  try{const m=await import(new URL('../common/hero/hero.js?v=0.74.4',location.href).href);HERO=await m.createHero(heroLook);}catch(e){HERO=null;}}
 
 const P={node:'A',x:NODES.A[0],y:NODES.A[1],seg:null,path:[],dir:'down',goal:null,want:null};
 let started=false,busy=false,held=null,time=0,marker=null;
@@ -1161,7 +1170,7 @@ function learnMapData(){const path=[],cells=[],P={};
     strands:[{id:'nare',name:'えいごに なれる',note:'1・2年：きいて えらぶ・まねして いう'},{id:'kiku',name:'きくこと'},{id:'yari',name:'はなすこと［やりとり］'},
       {id:'happyo',name:'はなすこと［はっぴょう］'},{id:'moji',name:'もじと おと',note:'ABC・フォニックス'},{id:'yomu',name:'よむこと',note:'5・6年'},{id:'kaku',name:'かくこと',note:'5・6年'},...(tobiraOpen()?[{id:'chu',name:'中学への とびら',note:'はってん（中1で よく ならう 形）'}]:[])],
     cells};}
-async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.74.1',location.href).href);}catch(e){}
+async function openEigoMap(){let mod=null;try{mod=await import(new URL('../common/learn-map.js?v=0.74.4',location.href).href);}catch(e){}
   if(!mod||!mod.openLearnMap)return toast('ちずを ひらけなかったよ。インターネットに つながって いるか たしかめてね');
   const prog={};for(const [id,r] of Object.entries(S.stars))prog[id]={star:r.star||0};for(const [k,t] of Object.entries(S.tobira||{}))if(t.clear)prog[tobiraId(k)]={star:1};
   busy=true;mod.openLearnMap(learnMapData(),prog,{grade:GRADE,ac:'#b99a62',acd:'#8f7340',acl:'#f4ecd9',
@@ -2626,8 +2635,8 @@ function drawGradePick(){const g=$('#tGrade');g.classList.add('on');[...g.queryS
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'eigo'});
   await loadImgList();
-  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.74.1',location.href).href);}catch(e){KIT=null;}
-    try{const m=await import(new URL('../common/review.js?v=0.74.1',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
+  if(/^https?:$/.test(location.protocol)){try{KIT=await import(new URL('../common/quiz-kit.js?v=0.74.4',location.href).href);}catch(e){KIT=null;}
+    try{const m=await import(new URL('../common/review.js?v=0.74.4',location.href).href);if(m&&m.update)Rv=m;}catch(e){}}
   if(Island.connected){GRADE=Math.min(6,Math.max(1,Number(Island.grade)||1));loadClassFlags();
     try{const st=await Island.loadState();if(st&&typeof st==='object')Object.assign(S,st);}catch(e){}
     migrateAreas();
