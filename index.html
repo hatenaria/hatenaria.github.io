@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.75.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.75.0">
-<link rel="manifest" href="manifest.json?v=0.75.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.75.1">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.75.1">
+<link rel="manifest" href="manifest.json?v=0.75.1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -473,6 +473,28 @@
   .kisekae .wlist{max-height:30vh;overflow-y:auto;margin:4px 0;padding-bottom:6px;scrollbar-gutter:stable}
   [data-scroll]{scrollbar-gutter:stable;padding-bottom:6px} /* おしたときに ボタンが 3px さがっても スクロールバーが でたり きえたり しない（ならびが ずれて おせなくなる）2026-11-19 */
   .kisekae .wtag{display:block;font-size:15px;color:#5c5140;margin-top:2px}
+  /* 0.75.1：きせかえやの ショーウインドウ */
+  .kisekae.show{width:min(1160px,97vw)}
+  .kz-body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+  .kz-left{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .kz-stage{background:linear-gradient(#dff1ff 0 70%,#f6e7cb 70%);border-radius:18px;border:4px solid #e8c98f;box-shadow:inset 0 0 0 3px #fff6e0;padding:4px}
+  .kz-pv{display:block;width:230px;height:auto}
+  .kz-left .tagcolors{display:grid;grid-template-columns:repeat(4,34px);gap:8px 12px;justify-content:center;margin:0}.kz-left .tclab{grid-column:1/-1;text-align:center;font-size:15px;margin:0}.kz-left .tc{width:34px;height:34px} /* 8色を 4つずつ 2行 */
+  .kz-right .tabs{margin:0 0 8px}
+  .kz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;height:calc(94vh - 236px);min-height:190px;align-content:start;overflow-y:auto;padding:10px;scrollbar-gutter:stable;border-radius:16px;
+    background:linear-gradient(#fdf3df,#f7e6c6);border:4px solid #d9b77c;box-shadow:inset 0 6px 10px rgba(120,80,20,.12)}
+  .kz-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border:3px solid transparent;border-radius:14px;cursor:pointer;font:inherit;color:inherit;
+    background:radial-gradient(circle at 50% 38%,#fff 0 55%,#fff6e4 80%);box-shadow:0 4px 0 #d8c39a}
+  .kz-card canvas{width:104px;height:104px}
+  .kz-card b{font-size:15px;line-height:1.25;min-height:2.5em;display:flex;align-items:center;text-align:center}
+  .kz-card small{font-size:15px;font-weight:bold}.kz-price{color:#7a5a10}.kz-own{color:#2f7a3c}
+  .kz-card.on{border-color:#f0a020;background:radial-gradient(circle at 50% 38%,#fffbe8 0 55%,#ffe6a6 90%)}
+  .kz-card:focus-visible{outline:4px solid #3b82f6;outline-offset:2px}
+  .kz-new{position:absolute;top:4px;left:4px;background:#ff8a65;color:#fff;font-size:12px;font-weight:bold;border-radius:8px;padding:1px 6px}
+  .kz-season{position:absolute;top:4px;right:4px;background:#5c8fd6;color:#fff;font-size:12px;font-weight:bold;border-radius:8px;padding:1px 6px}
+  .kz-none{font-size:56px;line-height:100px;height:100px}
+  .kz-bar{align-items:center}.kz-note{flex:1;margin:0;font-size:16px;line-height:1.4;text-align:left}
+  .kisekae.show>h2{margin-bottom:8px}
   /* クラスイベント */
   .ev-card{background:linear-gradient(#fff,#fff5e2);border-radius:16px;padding:10px 16px;margin:4px 0 12px;box-shadow:inset 0 -5px 0 #f1dcb4}
   .ev-card h3{margin:0 0 4px;font-size:20px}
@@ -598,8 +620,8 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.75.0"></script>
+<script type="module" src="home/main.js?v=0.75.1"></script>
 <div id="rotate"><div>📱↻</div>よこむきに してね</div>
-<script src="home/rotate.js?v=0.75.0"></script>
+<script src="home/rotate.js?v=0.75.1"></script>
 </body>
 </html>
