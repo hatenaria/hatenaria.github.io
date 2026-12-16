@@ -884,8 +884,8 @@
    "shuffle": true,
    "media": [
     {
-     "img": "assets/fig/fig_g3_circuit.webp",
-     "alt": "豆電球と かん電池の つなぎ方 4つ"
+     "img": "assets/fig/fig_g3_circuit2.webp",
+     "alt": "豆電球と かん電池の つなぎ方 4つ（ア・イは どう線つき ソケット）"
     }
    ],
    "id": "rika.g3.circuit.q32",
@@ -910,8 +910,8 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g3_circuit.webp",
-     "alt": "豆電球と かん電池の つなぎ方 4つ"
+     "img": "assets/fig/fig_g3_circuit2.webp",
+     "alt": "豆電球と かん電池の つなぎ方 4つ（ア・イは どう線つき ソケット）"
     }
    ],
    "id": "rika.g3.circuit.q33",

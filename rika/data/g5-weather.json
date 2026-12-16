@@ -1086,6 +1086,27 @@
    "shuffle": true,
    "kan": "shi",
    "no": "り5-400"
+  },
+  {
+   "kind": "choice",
+   "set": "u1",
+   "tag": "rika.g5.weather.cloudamt",
+   "prompt": "雨は​ふって​いません。空全体の​広さを​10と​して、雲が​しめる​量が​7の​とき、天気は​何ですか。",
+   "hints": [
+    "雲の​量が​いくつまでなら、晴れと​するのかな。"
+   ],
+   "explain": "雨が​ふって​いない​とき、空全体を​10と​して、雲の​量が​0⁠〜⁠8なら​晴れ、9⁠〜⁠10なら​くもりと​します。雲が​多く​見えても、7なら​晴れです。",
+   "options": [
+    "晴れ",
+    "くもり"
+   ],
+   "answer": 0,
+   "kan": "chi",
+   "id": "rika.g5.weather.q37",
+   "level": "basic",
+   "skill": "rika.g5.B.weather.u1#cloud",
+   "shuffle": true,
+   "no": "り5-444"
   }
  ],
  "numbers": [
@@ -1346,6 +1367,12 @@
    "id": "rika.g5.weather.a7",
    "world": "ほしぞらの おか／はってん",
    "level": "adv"
+  },
+  {
+   "no": "り5-444",
+   "id": "rika.g5.weather.q37",
+   "world": "ほしぞらの おか／雲と天気",
+   "level": "basic"
   }
  ]
 }

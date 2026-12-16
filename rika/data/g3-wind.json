@@ -703,8 +703,8 @@
    "answer": 0,
    "media": [
     {
-     "img": "assets/fig/fig_g3_wind_car.webp",
-     "alt": "送風きと {帆|ほ}を つけた 車"
+     "img": "assets/fig/fig_g3_fan_car.webp",
+     "alt": "送風きと、{帆|ほ}を つけた 車"
     }
    ],
    "id": "rika.g3.wind.q26",
