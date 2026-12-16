@@ -1,8 +1,8 @@
 // ハテナリア ホーム：🎣 つりぼり（0.41.0）
 // 理科クエストの「釣り探検」の あそび方（つり場・つりレベル・さかな ずかん）を もとに、ハテナリアの 形で つくりなおした もの
 // あそびけん 1まいで 3かい なげられる。つれた さかなは「さかな ずかん」に のる（え：画像依頼セット11）
-export const TSURI_VERSION = '0.41.0';
-import { playAllowed } from './lab.js?v=0.74.1';
+export const TSURI_VERSION = '0.74.2';
+import { playAllowed } from './lab.js?v=0.74.2';
 const A = 'assets/tsuri/';
 const CASTS = 3;
 
@@ -58,7 +58,7 @@ export async function openTsuri(ctx) {
       playAllowed(ctx.cls) ? '' : h('p', { class: 'perr' }, 'いまは がっこうの じかん。あそびは がっこうの あとで ね。'),
       h('div', { class: 'tspots' }, ...SPOTS.map((s) => {
         const open = L.lv >= s.lv;
-        return h('button', { class: 'tspot' + (open ? '' : ' locked'), 'data-spot': s.id, type: 'button', style: `background-image:url(${A}${s.bg}.webp?v=0.74.1)`, ...(open && tickets() > 0 && playAllowed(ctx.cls) ? {} : { disabled: '' }),
+        return h('button', { class: 'tspot' + (open ? '' : ' locked'), 'data-spot': s.id, type: 'button', style: `background-image:url(${A}${s.bg}.webp?v=0.74.2)`, ...(open && tickets() > 0 && playAllowed(ctx.cls) ? {} : { disabled: '' }),
           onclick: async () => { if (!(await ctx.spendTicket())) { note('あそびけんが たりないよ'); return; } fish(s); } },
           h('b', {}, open ? s.n : '🔒 ' + s.n), h('small', {}, open ? '🎫 1まい' : `つりレベル ${s.lv}から`));
       })),
@@ -71,7 +71,7 @@ export async function openTsuri(ctx) {
     m.append(h('h2', {}, `📖 さかな ずかん（${got} / ${FISH.length}）`));
     if (sel) {
       const f = FISH.find((x) => x.id === sel), b = rec.book[sel];
-      m.append(h('div', { class: 'fdetail' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.74.1`, alt: f.n }),
+      m.append(h('div', { class: 'fdetail' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.74.2`, alt: f.n }),
         h('div', {}, h('h3', {}, f.n), h('p', { class: 'fbest' }, `いちばん おおきい ${b.best}cm・つった かず ${b.count}`),
           f.gold ? h('p', {}, f.mark) : h('dl', {}, h('dt', {}, 'すむ ところ'), h('dd', {}, f.where), h('dt', {}, 'たべもの'), h('dd', {}, f.eat), h('dt', {}, 'からだの とくちょう'), h('dd', {}, f.mark)))),
         h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: () => book() }, 'もどる')));
@@ -80,7 +80,7 @@ export async function openTsuri(ctx) {
     m.append(h('div', { class: 'fgrid', 'data-scroll': '1' }, ...FISH.map((f) => {
       const b = rec.book[f.id];
       return h('button', { class: 'fcard' + (b ? ' got' : '') + (f.gold ? ' gold' : ''), type: 'button', 'data-fish': f.id, ...(b ? {} : { disabled: '' }), onclick: () => book(f.id) },
-        h('img', { src: `${A}fish_${f.id}.webp?v=0.74.1`, alt: '' }), h('b', {}, b ? f.n : '？？？'), b ? h('small', {}, `${b.best}cm`) : null);
+        h('img', { src: `${A}fish_${f.id}.webp?v=0.74.2`, alt: '' }), h('b', {}, b ? f.n : '？？？'), b ? h('small', {}, `${b.best}cm`) : null);
     })), h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: menu }, 'もどる')));
   });
 
@@ -96,7 +96,7 @@ export async function openTsuri(ctx) {
       const act = h('button', { class: 'btn go tact', 'data-act': 'tsuri', type: 'button' }, '🎣 なげる');
       const quit = h('button', { class: 'btn', 'data-act': 'quit', type: 'button' }, 'おわる');
       m.append(h('div', { class: 'thead' }, h('b', {}, spot.n), info, quit), wrap, msg, h('div', { class: 'tfoot' }, h('div', { class: 'tbars' }, tbar, dbar), act));
-      const bg = new Image(); bg.src = `${A}${spot.bg}.webp?v=0.74.1`;
+      const bg = new Image(); bg.src = `${A}${spot.bg}.webp?v=0.74.2`;
       const g = cv.getContext('2d');
       let W = 0, H = 0, raf = 0, last = performance.now();
       const S = { st: 'aim', bob: null, fish: null, t: 0, d: 100, ten: 20, hold: false, pull: 0, pullNext: 1.5, slack: 0, bite: 0, nib: 0, shadows: [] };
@@ -106,25 +106,47 @@ export async function openTsuri(ctx) {
       const setInfo = () => { info.textContent = `のこり ${CASTS - cast}かい・つれた ${caught.length}ひき`; };
       const say = (t) => { msg.textContent = t; };
       setInfo(); say('みずの ところを タップして うきを なげよう（スペースキーでも なげられるよ）。');
-      const shadow = (x, y, s, a) => { g.save(); g.globalAlpha = a; g.fillStyle = '#0d2a3a'; g.beginPath(); g.ellipse(x, y, 34 * s, 12 * s, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(x + 30 * s, y); g.lineTo(x + 46 * s, y - 9 * s); g.lineTo(x + 46 * s, y + 9 * s); g.fill(); g.restore(); };
+      // 0.74.2：dir＝-1 で 右むき（しっぽが 左）。col：かかった さかなは こい 色
+      const shadow = (x, y, s, a, dir = 1, col = '#0d2a3a') => { g.save(); g.globalAlpha = a; g.fillStyle = col; g.translate(x, y); g.scale(dir, 1); g.beginPath(); g.ellipse(0, 0, 34 * s, 12 * s, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(30 * s, 0); g.lineTo(46 * s, -9 * s); g.lineTo(46 * s, 9 * s); g.fill(); g.restore(); };
+      // 0.74.2：かかった さかなの まわりの 水の わ・しぶき（どの さかなが かかって いるか 分かる ように）
+      const ripples = (x, y, s, now, pulling) => {
+        g.save(); g.strokeStyle = 'rgba(255,255,255,.85)';
+        for (let i = 0; i < 3; i++) { const k = ((now / 900) + i / 3) % 1; g.globalAlpha = (1 - k) * 0.8; g.lineWidth = 2.5; g.beginPath(); g.ellipse(x, y, (30 + 50 * k) * s, (10 + 17 * k) * s, 0, 0, 7); g.stroke(); }
+        if (pulling) { g.globalAlpha = 0.9; g.fillStyle = '#fff'; for (let i = 0; i < 7; i++) { const a = (now / 90 + i * 0.9) % 6.28, r = (18 + (i * 7) % 20) * s; g.beginPath(); g.arc(x + Math.cos(a) * r * 1.6, y - Math.abs(Math.sin(a)) * r, 3 * s + 1, 0, 7); g.fill(); } }
+        g.restore();
+      };
+      const ROD = () => [W * 0.5, H * 0.97]; // さおの 先（さんばしの 先）
       function draw(dt) {
         if (!W) return;
         // はいけいは よこはばに あわせて 下ぞろえ（てまえの さんばしや ふねが みえるように）
         g.fillStyle = '#5cc3e6'; g.fillRect(0, 0, W, H);
         if (bg.complete && bg.naturalWidth) { const k = W / bg.naturalWidth; const nh = bg.naturalHeight * k; g.drawImage(bg, 0, H - nh, W, nh); }
+        const fighting = S.st === 'fight' && S.fish;
         for (const s of S.shadows) {
           if (S.fish && s === S.fish.sh) continue;
-          s.x += s.vx * dt; s.y += s.vy * dt; if (s.x < 0.05 || s.x > 0.95) s.vx *= -1; if (s.y < 0.12 || s.y > 0.72) s.vy *= -1;
-          shadow(s.x * W, s.y * H, s.s, 0.32);
+          const sp = fighting ? 2.2 : 1; // かかって いる あいだ、ほかの さかなは にげて うすく なる
+          s.x += s.vx * dt * sp; s.y += s.vy * dt * sp; if (s.x < 0.05 || s.x > 0.95) s.vx *= -1; if (s.y < 0.12 || s.y > 0.72) s.vy *= -1;
+          shadow(s.x * W, s.y * H, s.s, fighting ? 0.12 : 0.32, s.vx > 0 ? -1 : 1);
         }
         if (S.bob) {
           const bx = S.bob.x * W, by = S.bob.y * H;
-          if (S.fish) { const f = S.fish; const fx = f.sh.x * W, fy = f.sh.y * H; shadow(fx, fy, f.sh.s * (S.st === 'fight' ? 1.25 : 1), S.st === 'fight' ? 0.55 : 0.4); }
-          g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(W * 0.5, H * 1.0); g.quadraticCurveTo((W * 0.5 + bx) / 2, by + (S.st === 'fight' ? 0 : 40), bx, by); g.stroke();
+          const now = performance.now(), [rx, ry] = ROD();
+          if (fighting) {
+            // 0.74.2：いとの 先は かかった さかな。きょりが へると てまえ（さおの ほう）へ 近づき、大きく 見える
+            const f = S.fish, fx = f.sh.x * W, fy = f.sh.y * H, sc = f.sh.s * (1.1 + 0.9 * (1 - S.d / 100));
+            ripples(fx, fy, sc, now, S.pull > 0);
+            shadow(fx, fy, sc, 0.78, f.dir || 1, '#0a2230');
+            const tight = S.ten / 100, sag = (1 - tight) * 70; // ゆるいと たるむ・はると まっすぐ
+            g.strokeStyle = tight > 0.8 ? '#ff6b5a' : 'rgba(255,255,255,.95)'; g.lineWidth = tight > 0.8 ? 2.5 : 2;
+            g.beginPath(); g.moveTo(rx, ry); g.quadraticCurveTo((rx + fx) / 2 + (S.pull > 0 ? Math.sin(now / 50) * 6 : 0), (ry + fy) / 2 + sag, fx, fy); g.stroke();
+          } else {
+            if (S.fish) { const f = S.fish; shadow(f.sh.x * W, f.sh.y * H, f.sh.s, 0.4, f.sh.x < S.bob.x + 0.05 ? -1 : 1); }
+            g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(rx, ry); g.quadraticCurveTo((rx + bx) / 2, by + 40, bx, by); g.stroke();
+          }
           const sink = S.st === 'bite' ? 10 : S.nib > 0 ? 4 * Math.sin(performance.now() / 40) : 0;
           if (S.st !== 'fight') { g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by + sink, 8, 0, 7); g.fill(); g.fillStyle = '#e8483b'; g.beginPath(); g.arc(bx, by + sink, 8, Math.PI, 0); g.fill();
             if (S.st === 'bite') { g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; for (let i = 1; i <= 2; i++) { g.beginPath(); g.ellipse(bx, by + 8, 16 * i, 6 * i, 0, 0, 7); g.stroke(); } } }
-          if (S.st === 'fight' && S.pull > 0) { g.fillStyle = '#fff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center'; g.fillText('！', S.fish.sh.x * W, S.fish.sh.y * H - 22); }
+          if (S.st === 'fight' && S.pull > 0) { g.fillStyle = '#fff'; g.strokeStyle = '#e8483b'; g.lineWidth = 4; g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; const tx = S.fish.sh.x * W, ty = S.fish.sh.y * H - 34; g.strokeText('！', tx, ty); g.fillText('！', tx, ty); }
         }
       }
       function step(now) {
@@ -146,7 +168,12 @@ export async function openTsuri(ctx) {
           if (S.hold) { S.ten += (pulling ? 50 * p : 20) * dt; S.d -= (pulling ? 3 : 15 / Math.sqrt(p)) * dt; }
           else { S.ten -= 38 * dt; S.d += (pulling ? 7 * p : 1.5) * dt; }
           S.ten = Math.max(0, Math.min(100, S.ten)); S.d = Math.min(100, S.d);
-          f.sh.x = S.bob.x + (S.d / 100) * 0.25 * Math.sin(S.t * 2.3); f.sh.y = Math.min(0.78, S.bob.y + (1 - S.d / 100) * 0.2);
+          // 0.74.2：かかった ところ（うき）から さおの 先へ、きょりに あわせて 近づく。左右に にげ まわる（ひく ときは 大きく）
+          const k = 1 - S.d / 100, ex = 0.5, ey = 0.84;
+          const bx0 = S.bob.x + (ex - S.bob.x) * k, by0 = S.bob.y + (ey - S.bob.y) * k;
+          const wig = (0.05 + 0.1 * (1 - k)) * (pulling ? 1.6 : 1);
+          const nx = bx0 + wig * Math.sin(S.t * (pulling ? 4.2 : 2.3)), ny = by0 + 0.02 * Math.sin(S.t * 3.1);
+          f.dir = nx > f.sh.x ? -1 : 1; f.sh.x = nx; f.sh.y = ny;
           S.slack = S.ten < 8 ? S.slack + dt : 0;
           tbar.querySelector('i').style.width = S.ten + '%'; tbar.querySelector('i').className = S.ten > 80 ? 'hot' : S.ten < 12 ? 'low' : '';
           dbar.querySelector('i').style.width = S.d + '%';
@@ -179,7 +206,7 @@ export async function openTsuri(ctx) {
         await save(); caught.push({ f, cm, first });
         if (ctx.addCoin) await ctx.addCoin(1 + (first ? 5 : 0));
         S.fish = null;
-        const card = h('div', { class: 'tcatch' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.74.1`, alt: f.n }), h('b', {}, `${f.n}　${cm}cm`), h('small', {}, (first ? '✨ ずかんに のったよ！ ' : '') + (after > before ? `⬆ つりレベル ${after}！` : '')));
+        const card = h('div', { class: 'tcatch' }, h('img', { src: `${A}fish_${f.id}.webp?v=0.74.2`, alt: f.n }), h('b', {}, `${f.n}　${cm}cm`), h('small', {}, (first ? '✨ ずかんに のったよ！ ' : '') + (after > before ? `⬆ つりレベル ${after}！` : '')));
         wrap.append(card); say(`${f.n}が つれた！`);
         setTimeout(() => { card.remove(); next(); }, 2200);
       }
@@ -218,7 +245,7 @@ export async function openTsuri(ctx) {
   const result = (caught) => openModal((m) => {
     m.className = 'modal build tsuri';
     m.append(h('h2', {}, caught.length ? `🎣 ${caught.length}ひき つれたよ！` : '🎣 きょうは つれなかった…'),
-      caught.length ? h('div', { class: 'tres' }, ...caught.map((c) => h('div', { class: 'tresc' }, h('img', { src: `${A}fish_${c.f.id}.webp?v=0.74.1`, alt: '' }), h('b', {}, c.f.n), h('small', {}, `${c.cm}cm${c.first ? '・✨' : ''}`)))) : h('p', { class: 'body' }, 'うきが ぐっと しずんだ ときに あわせるのが コツだよ。'),
+      caught.length ? h('div', { class: 'tres' }, ...caught.map((c) => h('div', { class: 'tresc' }, h('img', { src: `${A}fish_${c.f.id}.webp?v=0.74.2`, alt: '' }), h('b', {}, c.f.n), h('small', {}, `${c.cm}cm${c.first ? '・✨' : ''}`)))) : h('p', { class: 'body' }, 'うきが ぐっと しずんだ ときに あわせるのが コツだよ。'),
       h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'book', onclick: () => book() }, '📖 さかな ずかん'), h('button', { class: 'btn go', 'data-act': 'menu', 'data-default': '', onclick: menu }, '🎣 つりぼりへ')));
   });
   menu();

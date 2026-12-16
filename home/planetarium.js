@@ -68,7 +68,7 @@ export async function openPlanetarium(ctx) {
     const nameBtn = h('button', { class: 'btn small on', 'data-act': 'skynames', type: 'button', 'aria-pressed': 'true' }, '🔤 なまえ');
     const findBtn = h('button', { class: 'btn small go', 'data-act': 'skyfind', type: 'button' }, '🔍 みつけよう');
     const bookBtn = h('button', { class: 'btn small', 'data-act': 'skybook', type: 'button' }, '📖 せいざ ずかん');
-    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.74.1').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
+    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.74.2').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
     const findBar = h('div', { class: 'skyfindbar', hidden: '' });
     const wrap = h('div', { class: 'skywrap' }, cv,
       h('button', { class: 'skyturn l', 'data-act': 'left', type: 'button', 'aria-label': 'ひだりを むく' }, '◀'),
@@ -94,6 +94,8 @@ export async function openPlanetarium(ctx) {
       return { f, r, u };
     }
     let B = basis(), SC = 1;
+    const MW = { a: document.createElement('canvas'), b: document.createElement('canvas') }; // 天の川の 下書き（0.74.2）
+    let rq = 0; const redraw = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; draw(); }); }; // ドラッグ中は 1コマに 1回だけ かく
     // 高度・方位 → 画面の 点（見えなければ null）
     function toXY(alt, az) {
       const a = az * rad, b = alt * rad, v = [Math.sin(a) * Math.cos(b), Math.cos(a) * Math.cos(b), Math.sin(b)];
@@ -122,13 +124,18 @@ export async function openPlanetarium(ctx) {
       grd.addColorStop(0, '#060b22'); grd.addColorStop(0.7, sun ? '#1d2d5c' : '#0d1838'); grd.addColorStop(1, '#22325e');
       g.fillStyle = grd; g.fillRect(0, 0, W, H);
       // 天の川
-      g.save(); g.filter = `blur(${Math.round(SC * 0.035)}px)`;
-      for (const [ra, de, v] of sky.milky) {
-        const [al, az] = altaz(ra, de, L); if (al < -2) continue;
-        const p = toXY(al, az); if (!p) continue;
-        g.fillStyle = `rgba(185,200,255,${0.05 * v})`; g.fillRect(p[0] - SC * 0.03, p[1] - SC * 0.03, SC * 0.06, SC * 0.06);
-      }
-      g.restore();
+      // 0.74.2：天の川は 1/4 の 大きさの 下書きに かいて、そこだけ ぼかして から のばす（いままでは 大きい 画面で 点ごとに ぼかして いて 重かった）
+      { const q = 4, mw2 = Math.ceil(W / q), mh2 = Math.ceil(H / q);
+        if (MW.a.width !== mw2 || MW.a.height !== mh2) { MW.a.width = MW.b.width = mw2; MW.a.height = MW.b.height = mh2; }
+        const ga = MW.a.getContext('2d'), gb = MW.b.getContext('2d'), sz = SC * 0.06 / q;
+        ga.clearRect(0, 0, mw2, mh2);
+        for (const [ra, de, v] of sky.milky) {
+          const [al, az] = altaz(ra, de, L); if (al < -2) continue;
+          const p = toXY(al, az); if (!p) continue;
+          ga.fillStyle = `rgba(185,200,255,${0.05 * v})`; ga.fillRect(p[0] / q - sz / 2, p[1] / q - sz / 2, sz, sz);
+        }
+        gb.clearRect(0, 0, mw2, mh2); gb.filter = `blur(${Math.max(1, SC * 0.05 / q)}px)`; gb.drawImage(MW.a, 0, 0); gb.filter = 'none';
+        g.save(); g.imageSmoothingEnabled = true; g.drawImage(MW.b, 0, 0, W, H); g.restore(); }
       // せいざの せん
       proj = [];
       const showLines = st.lines && !st.find;
@@ -191,10 +198,10 @@ export async function openPlanetarium(ctx) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
       if (!drag.moved) return;
-      st.az = (drag.az - dx / SC * deg * 0.55 + 360) % 360; st.alt = Math.max(12, Math.min(80, drag.alt + dy / SC * deg * 0.55)); draw();
+      st.az = (drag.az - dx / SC * deg * 0.55 + 360) % 360; st.alt = Math.max(12, Math.min(80, drag.alt + dy / SC * deg * 0.55)); redraw();
     });
     cv.addEventListener('pointerup', (e) => { const d = drag; drag = null; if (d && !d.moved) tap(e); });
-    slider.oninput = () => { st.mins = Number(slider.value); stopPlay(); draw(); };
+    slider.oninput = () => { st.mins = Number(slider.value); stopPlay(); redraw(); };
     function stopPlay() { if (st.play) { clearInterval(st.play); st.play = null; playBtn.textContent = '▶ じかんを すすめる'; } }
     playBtn.onclick = () => {
       if (st.play) return stopPlay();

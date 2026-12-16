@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.74.1">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.74.1">
-<link rel="manifest" href="manifest.json?v=0.74.1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.74.2">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.74.2">
+<link rel="manifest" href="manifest.json?v=0.74.2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -317,7 +317,7 @@
   .pfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.pfilebtn{position:relative;display:inline-flex;margin:2px 0 8px;cursor:pointer}.pfilebtn:focus-within{outline:3px solid #3d8bfd;outline-offset:2px}
   .modal:not(.pview) .ppic img{max-height:190px}.poster .ppic img{max-height:340px}
   .modal.sky{width:min(1240px,97vw);max-width:none;height:min(860px,95vh);display:flex;flex-direction:column;gap:6px;background:#101a3a;color:#fff4d6}
-  .modal.sky h2{margin:0}.modal.sky .body{color:#dfe6ff}.skyfindbar[hidden]{display:none!important}.modal.sky.book{height:auto;max-height:95vh}
+  .modal.sky h2{margin:0}.modal.sky>.mclose{align-self:flex-end;flex:none;margin:-12px -14px -52px 0} /* 0.74.2：たての ならびでは float が きかず、とじるが 横いっぱいに なって いた */.modal.sky .body{color:#dfe6ff}.skyfindbar[hidden]{display:none!important}.modal.sky.book{height:auto;max-height:95vh}
   .skybar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
   .skyseg{display:flex;gap:6px;flex-wrap:wrap}.skyseg .btn.on{background:#ffd75e;color:#3b2a00;border-color:#e5b524}
   .skyclock{display:flex;align-items:center;gap:8px;flex:1;min-width:300px;justify-content:flex-end}.skytime{font-size:19px;font-weight:bold;min-width:7.5em;text-align:right}.skyrange{flex:1;max-width:360px;accent-color:#ffd75e}
@@ -372,7 +372,7 @@
   .tact{min-width:200px;user-select:none;-webkit-user-select:none;touch-action:none}
   .tcatch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:pop .3s}
   .tcatch img{width:min(300px,60vw)}.tcatch b{font-size:20px}
-  .tres{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}.tresc{display:flex;flex-direction:column;align-items:center;background:#f3f8ff;border-radius:12px;padding:8px;width:180px}.tresc img{width:100%}
+  .tres{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 12px}.tresc{display:flex;flex-direction:column;align-items:center;background:#f3f8ff;border-radius:12px;padding:8px;width:180px}.tresc img{width:100%;height:150px;object-fit:contain;flex:none}.tresc b{margin-top:6px;text-align:center;line-height:1.3}.tresc small{text-align:center} /* 0.74.2：絵の わくを そろえて、名前の 高さを 横で そろえる */
   @keyframes pop{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
   @media (max-width:640px){.tfoot{flex-direction:column;align-items:stretch}.tact{min-width:0}}
   /* 0.41.0：いきものかん */
@@ -597,8 +597,8 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.74.1"></script>
+<script type="module" src="home/main.js?v=0.74.2"></script>
 <div id="rotate"><div>📱↻</div>よこむきに してね</div>
-<script src="home/rotate.js?v=0.74.1"></script>
+<script src="home/rotate.js?v=0.74.2"></script>
 </body>
 </html>
