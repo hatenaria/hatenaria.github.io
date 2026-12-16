@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.40.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.41.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -427,7 +427,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.40.0</div>
+  <div id="ver">しゃかいの しま v0.41.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -619,7 +619,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.40.0',APP_ID='shakai-island';
+const APP_VERSION='0.41.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -634,6 +634,18 @@ function markBubble(c,lines,x,yb){const fs=Math.max(11,Math.round(T*0.22)),lh=fs
   const w=Math.max(...lines.map(t=>c.measureText(t).width))+pad*2,h=lh*lines.length+pad*0.6;let x0=Math.min(Math.max(4,x-w/2),W-w-4);const y0=Math.max(4,yb-h);
   c.fillStyle='rgba(255,255,255,.96)';c.strokeStyle='#e8a03a';c.lineWidth=2;rr(c,x0,y0,w,h,Math.min(12,h/2));c.fill();c.stroke();
   c.fillStyle='#5a3a22';c.textAlign='left';c.textBaseline='middle';lines.forEach((t,i)=>c.fillText(t,x0+pad,y0+pad*0.3+lh*(i+0.5)));}
+const PLACE_SUB={
+  annai:{0:'あそびかたと ふくしゅう'},
+  tokkun:{0:'ゲームで とっくん'},
+  oka:{3:'地図で ほういや 記号を 読む',4:'県の 地図で 土地や 交通を 読む',5:'世界地図で 日本の いちを 知る',0:'地図の 読みかたを 学ぶ'},
+  stadium:{3:'とどうふけんの 名前と いち',0:'都道府県の 名前と いちを 知る'},
+  minato:{3:'はたらく 人の 仕事を 調べる',4:'水や ごみの ゆくえを 調べる',5:'食料や 工業の くふうを 考える',6:'政治の しくみと 世界との つながり',0:'くらしを 支える 仕事を 調べる'},
+  nohara:{3:'火事や じこから 町を 守る',4:'地いきの くらしと れきし',5:'日本の 地形・気候と くらし',0:'地いきの くらしを 知る'},
+  tou:{6:'年表で むかしの 人と できごとを 知る',0:'むかしの 人と できごとを 知る'}};
+function placeSub(id){const t=PLACE_SUB[id];if(!t)return '';let g=0;try{g=window.SH&&SH.grade?SH.grade():0;}catch(e){}return t[g]||t[0]||'';}
+function subLabel(c,t,x,y,fs){c.save();c.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const w=c.measureText(t).width+fs*1.1,hh=fs*1.5,r=hh/2;c.fillStyle='rgba(60,46,32,.62)';c.beginPath();c.moveTo(x-w/2+r,y-hh/2);c.arcTo(x+w/2,y-hh/2,x+w/2,y+hh/2,r);c.arcTo(x+w/2,y+hh/2,x-w/2,y+hh/2,r);c.arcTo(x-w/2,y+hh/2,x-w/2,y-hh/2,r);c.arcTo(x-w/2,y-hh/2,x+w/2,y-hh/2,r);c.closePath();c.fill();
+  c.fillStyle='#fff';c.fillText(t,x,y+1);c.restore();}
 function label(c,s,x,y,size,col){c.font=`bold ${size}px "Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';
   c.lineWidth=Math.max(3,size*0.22);c.strokeStyle='rgba(255,255,255,.95)';c.lineJoin='round';c.strokeText(s,x,y);c.fillStyle=col||'#5a3a22';c.fillText(s,x,y);}
 
@@ -839,6 +851,7 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
   for(const p of PLACES){if(!p.open)drawFog(c,p);}
   for(const p of PLACES){const cx=sx(p.x)+p.w*T/2;
     label(c,p.name,cx,sy(p.y)+(p.open?T*0.05:T*0.35),p.open?Math.max(13,Math.round(T*0.28)):fs);
+    if(p.open){const sb=placeSub(p.id);if(sb)subLabel(c,sb,cx+(p.id==='tokkun'?-T*0.3:p.id==='nohara'?T*0.3:0),sy(p.y)+T*0.05+Math.max(13,Math.round(T*0.28))*0.95,Math.max(11,Math.round(T*0.2)));}
     if(!p.open)label(c,'じゅんびちゅう',cx,sy(p.y+p.h)-T*0.6,Math.max(11,Math.round(T*0.22)),'#7a7a8a');}
   label(c,'ききゅうのりば',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
   if(SH&&SH.mapMarks){let mk={};try{mk=SH.mapMarks();}catch(e){}for(const p of PLACES){const m=mk[p.id];if(m&&m.length)markBubble(c,m,sx(p.x)+p.w*T/2,sy(p.y)-T*0.28);}}

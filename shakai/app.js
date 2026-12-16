@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.70.7';
-const ISLAND_VERSION = '0.40.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.41.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js?v=0.70.7';
 import * as Rv from '../common/review.js?v=0.70.7'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js?v=0.70.7'; // 14-8：みちのりと 6年間の ちず
@@ -305,7 +305,8 @@ async function startCourse(u, c, o = {}) {
     if (!units.length) { toast('まだ ひらいて いる かいが ないよ。'); return; }
     if (!tags.length) tags = units.flatMap((n) => H6.tagsOfUnit(n));
   }
-  const qs = makeSet(tags, c.extra === 'kt' ? Math.min(PER, KT.KT_ITEMS[tags[0]].length) : PER, { form: c.form, units }); // 🧩 は 問題の 数だけ（同じ 問題を くりかえさない）
+  const nk = c.kt ? Math.min(2, KT.KT_ITEMS[c.kt].length) : 0; // 🧩 むすぶ・分けるを 2問 まぜる（2026-12-16）
+  const qs = makeSet(tags, PER - nk, { form: c.form, units }).concat(nk ? makeSet([c.kt], nk) : []).sort(() => rnd() - 0.5);
   run({ mode: 'course', unit: u, course: c, qs, units, hw: o.hw || null, title: `${u.grade}{年|ねん}　${u.ruby}　${c.ruby}` });
 }
 function run(o) {

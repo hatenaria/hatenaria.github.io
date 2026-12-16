@@ -110,4 +110,11 @@ export const UNITS = [
   },
 ];
 // 🧩 むすぶ・分ける（いろいろな 答え方）：単元の さいごに 足す（前からの コースの 番号は かえない）。コースIDは `単元ID#musubu`（#kt は 国語の かきとりテストの 目印なので つかわない。v0.27.1）
-for (const u of UNITS) { const t = KT_UNIT[u.id]; if (t) u.courses.push({ id: u.id + '#musubu', name: TAGSKT[t].label, ruby: TAGSKT[t].ruby, tags: [t], extra: 'kt' }); }
+// 2026-12-16 かえた：コースを 足すと 一覧が ごちゃごちゃ するので（先生）、単元の まとめ（なければ 最後の ふつうの コース）に 2問ずつ まぜる。
+// 前の コースID（単元ID#musubu）は もう ない
+for (const u of UNITS) {
+  const t = KT_UNIT[u.id]; if (!t) continue;
+  const reg = u.courses.filter((c) => !c.extra && !c.mix);
+  const c = reg.find((x) => x.boss) || reg[reg.length - 1];
+  if (c) c.kt = t;
+}
