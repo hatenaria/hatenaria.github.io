@@ -65,6 +65,7 @@ export const OUTFITS = {
   'rq-royal':     { name: 'おうさまの ぼうけんふく', src: 'outfit_rq_royal.webp' },
   'rq-legend':    { name: 'でんせつの ゆうしゃ', src: 'outfit_rq_legend.webp' },
   'rq-halloween': { name: 'まほうつかいの ふく', src: 'outfit_rq_halloween.webp' },
+  'fushigi-cape': { name: 'ふしぎの マント', src: 'outfit_fushigi_cape.webp' }, // 画像依頼セット28（ホームの かけらの こうかんじょ）
 };
 
 /** アクセサリー（hat:true は ぼうし。かぶると、ぼうしの いちばん 広い ところ〔つば・ふちの 帯〕より 上で ぼうしの 外に 出る 髪を けす。2026-12-10）（上段の4コマだけ。歩くときは胸の動きに合わせて動く。at:'head' は 頭に合わせて動き、髪の 上に かさねる） */
@@ -84,6 +85,7 @@ export const ACCESSORIES = {
   'sakura-pin': { name: 'さくらの ヘアピン', src: 'accessory_sakura_pin.webp', at: 'head' },
   'heart':      { name: 'ハートの ブローチ', src: 'accessory_heart.webp' },
   'corsage':    { name: 'おはなの コサージュ', src: 'accessory_corsage.webp' },
+  'crystal-crown': { name: 'クリスタルの かんむり', src: 'accessory_crystal_crown.webp', at: 'head' }, // 画像依頼セット28（ホームの かけらの こうかんじょ）
 };
 
 /** かお（画像依頼セット18）。体の 上段（立ち）の 4コマに 合わせた 768×256。上むきの コマは からっぽ。
