@@ -15,7 +15,7 @@ import { learnedUpTo } from './kanji-grade.js';
 import { installFitText } from './fit-text.js?v=0.74.5';
 import { nearest } from './keynav.js?v=0.74.5';
 
-export const QUIZ_KIT_VERSION = '0.7.11'; // 0.7.11：7〜9字の 選択肢も 幅を そろえる（4つは 2×2・1行に 入る ときは 改行しない）。 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.12'; // 0.7.12：7〜9字 4つは まず 横 1行、入らなければ 2×2。 0.7.11：7〜9字の 選択肢も 幅を そろえる（4つは 2×2・1行に 入る ときは 改行しない）。 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -225,6 +225,7 @@ const CSS = `
 .qk-island .qk-opts.qk-ch.qk-mid{display:grid;gap:12px;width:100%;margin-left:auto;margin-right:auto}
 .qk-island .qk-opts.qk-ch.qk-mid2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
 .qk-island .qk-opts.qk-ch.qk-mid3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
+.qk-island .qk-opts.qk-ch.qk-mid4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
 .qk-island .qk-opts.qk-ch.qk-mid.qk-mid1{grid-template-columns:minmax(0,1fr);max-width:520px}
 .qk-island .qk-opts.qk-ch.qk-mid>.qk-b{max-width:none;min-width:0;justify-content:start;--qk-t-align:start}
 .qk-island .qk-opts.qk-ch.qk-mid>.qk-b>.qk-t{white-space:nowrap}
@@ -912,7 +913,8 @@ export function mountQuestion(root, question, opts = {}) {
     if (!o.classList.contains('qk-mid')) return;
     if (!o.hasAttribute('data-nofit')) { o.setAttribute('data-nofit', ''); [...o.children].forEach((b) => { b.style.fontSize = b.style.overflowWrap = b.style.paddingLeft = b.style.paddingRight = ''; delete b.dataset.fitBase; delete b.dataset.fitPad; }); } // 字の 大きさを ボタンごとに かえない（fit-text を 止める）
     const n = o.children.length, over = () => [...o.querySelectorAll('.qk-b>.qk-t')].some((t) => t.scrollWidth > t.clientWidth + 1 || t.parentElement.scrollWidth > t.parentElement.clientWidth + 1);
-    o.classList.remove('qk-midwrap', 'qk-mid1', 'qk-mid2', 'qk-mid3'); o.classList.add(n === 3 ? 'qk-mid3' : 'qk-mid2');
+    o.classList.remove('qk-midwrap', 'qk-mid1', 'qk-mid2', 'qk-mid3', 'qk-mid4'); o.classList.add(n === 4 ? 'qk-mid4' : n === 3 ? 'qk-mid3' : 'qk-mid2');
+    if (n === 4 && over()) { o.classList.remove('qk-mid4'); o.classList.add('qk-mid2'); } // 0.7.12：4つは まず 横 1行（短い 選択肢と 同じ）。入らない ときに 2×2（たてが せまい 画面で「こたえる」が 下に はみ出した。算数の 島 v0.53.2）
     if (over() && n !== 4) { o.classList.remove('qk-mid2', 'qk-mid3'); o.classList.add('qk-mid1'); }
     if (over()) o.classList.add('qk-midwrap');
   };
