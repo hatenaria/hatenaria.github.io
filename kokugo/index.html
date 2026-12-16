@@ -1490,17 +1490,20 @@ function noSound(){if(!S)return;stopListen();const keep=S.list.slice(0,S.i),rest
 function closeQuiz(){if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
 
 async function endSet(partial){stopListen();const mp=$('#memoPanel');if(mp)mp.remove();const res=S.res,main=res.filter(x=>!x.q._again),selfN=main.filter(x=>x.r==='self').length,total=main.length;
-  let starMsg='',stamp=0;
+  let starMsg='',stamp=0,kakera=false;
   const sk=S.skipped||0,need=S.passage?S.list.length:5,ok=!sk&&(S.passage?selfN===total:selfN>=4);   // 音が 出なくて きく 問題を とばした ときは ☆に 入れない（×にも しない。先生 2026-12-09）
   if(!partial&&S.mode==='unit'&&(total>=need||sk)){const w=S.w,o=ST.worlds[w.id]||{star:0};
     if(ok){if(!o.star){o.star=1;o.starDay=ymd();stamp=1;starMsg='☆ クリア！';if(w.kanji)starMsg+=`\nこの かん字が 文の 中で かん字に なるよ`;}
-      else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();stamp=2;starMsg='★ ていちゃく！　すごい！';}
+      else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();stamp=2;starMsg='★ ていちゃく！　すごい！';
+        /* ふしぎの かけら（レア。ホーム 2026-12-16）：ワールドを はじめて ★に した とき 1こ。同じ ワールドでは 1回だけ。速さ・くじでは きめない */
+        if(Island.connected&&typeof Island.material==='function'&&!(ST.kk=ST.kk||{})[w.id]){ST.kk[w.id]=1;kakera=true;starMsg+='\n💎 ふしぎの かけらを 1こ 見つけた！';}}
       else if(o.star===1){stamp=1;starMsg='☆ クリア！（★は、べつの 日に もう いちど できたら もらえるよ）';}
       else{stamp=2;starMsg='★ ていちゃく ずみ！';}}
     else starMsg=sk?'きく もんだいを とばしたので、☆は つかないよ。おとが でる ときに また やろう':S.passage?'ぜんぶ ヒントなしで できたら ☆ だよ':'5もんの うち 4もん ヒントなしで できたら ☆ だよ';
     ST.worlds[w.id]=o;if(o.star&&Island.connected)Island.progress({id:w.id,name:w.name,star:o.star,area:AREA_OF[w.area].name}).catch(()=>{});}
   if(S.passage)ST.pseen[S.passage.id]=Date.now();
   calcLearned();calcMarks();if(!await saveST())return;
+  if(kakera){try{await Island.material({id:'fushigi-kakera',count:1});}catch(e){}}
   const by={};for(const x of res){const k=x.q._w,b=by[k]=by[k]||{id:k,self:0,hint:0,miss:0,review:0,correct:0,total:0};
     b[x.r]++;b.total++;if(x.r!=='miss')b.correct++;b.review+=x.review||0;}
   /* ほうび：もんだいの 数。よみときの 文章は 1つで 5もんぶん（おなじ 文章は 1日 1かい） */
