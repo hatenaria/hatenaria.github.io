@@ -1196,7 +1196,13 @@ const NUSHI_SAY={
   kiku:'こえの 草はらだよ。よく きいて、はなしかたも かんがえよう。',
 };
 const AREA_EMOJI={kanji:'🎋',kotoba:'💧',yomu:'🌸',kaku:'🍁',kiku:'🎵'};
-async function ready(){try{await loadData();await loadMods();if(!ST)await loadST();calcLearned();calcMarks();await refreshClosed();return true;}
+/* まだ わたせて いない ふしぎの かけら（'p'）を わたす。null（1日の 上限・通信）なら のこして つぎへ */
+let kkBusy=false;
+async function flushKakera(){if(kkBusy||!ST||!ST.kk||!Island.connected||typeof Island.material!=='function')return;kkBusy=true;let ch=false;
+  try{for(const id of Object.keys(ST.kk)){if(ST.kk[id]!=='p')continue;let r=null;try{r=await Island.material({id:'fushigi-kakera',count:1});}catch(e){r=null;}
+      if(!r)break;ST.kk[id]=1;ch=true;}}finally{kkBusy=false;}
+  if(ch)await saveST();}
+async function ready(){try{await loadData();await loadMods();if(!ST){await loadST();setTimeout(flushKakera,1500);}calcLearned();calcMarks();await refreshClosed();return true;}
   catch(e){console.error(e);toast('ひらけなかったよ。\nホームの しまから きてね。');busy=false;return false;}}
 function focusFirst(sel){setTimeout(()=>{const b=$(sel).querySelector('button:not([disabled])')||$('#area .ubtn:not([disabled])');if(b)b.focus({preventScroll:true});},60);}
 async function openArea(id){busy=true;held=null;path=[];arLast=document.activeElement;
@@ -1494,16 +1500,17 @@ async function endSet(partial){stopListen();const mp=$('#memoPanel');if(mp)mp.re
   const sk=S.skipped||0,need=S.passage?S.list.length:5,ok=!sk&&(S.passage?selfN===total:selfN>=4);   // 音が 出なくて きく 問題を とばした ときは ☆に 入れない（×にも しない。先生 2026-12-09）
   if(!partial&&S.mode==='unit'&&(total>=need||sk)){const w=S.w,o=ST.worlds[w.id]||{star:0};
     if(ok){if(!o.star){o.star=1;o.starDay=ymd();stamp=1;starMsg='☆ クリア！';if(w.kanji)starMsg+=`\nこの かん字が 文の 中で かん字に なるよ`;}
-      else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();stamp=2;starMsg='★ ていちゃく！　すごい！';
-        /* ふしぎの かけら（レア。ホーム 2026-12-16）：ワールドを はじめて ★に した とき 1こ。同じ ワールドでは 1回だけ。速さ・くじでは きめない */
-        if(Island.connected&&typeof Island.material==='function'&&!(ST.kk=ST.kk||{})[w.id]){ST.kk[w.id]=1;kakera=true;starMsg+='\n💎 ふしぎの かけらを 1こ 見つけた！';}}
+      else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();stamp=2;starMsg='★ ていちゃく！　すごい！';}
       else if(o.star===1){stamp=1;starMsg='☆ クリア！（★は、べつの 日に もう いちど できたら もらえるよ）';}
       else{stamp=2;starMsg='★ ていちゃく ずみ！';}}
     else starMsg=sk?'きく もんだいを とばしたので、☆は つかないよ。おとが でる ときに また やろう':S.passage?'ぜんぶ ヒントなしで できたら ☆ だよ':'5もんの うち 4もん ヒントなしで できたら ☆ だよ';
+    /* ふしぎの かけら（5島 共通の 決まり。ホーム 2026-12-16）：ワールド（単元）の ★を そろえたら 1こ。同じ ワールドは 1回だけ。
+       前から ★の ワールドは、つぎに コースを おえた ときに 1回。わたせなかった ときは「まだ」（'p'）の まま のこし、あとで もう いちど */
+    if(o.star>=2&&Island.connected&&typeof Island.material==='function'&&!(ST.kk=ST.kk||{})[w.id]){ST.kk[w.id]='p';kakera=true;starMsg+=(starMsg?'\n':'')+'🔮 ふしぎの かけらを 1こ 見つけた！ ホームの こうかんじょで つかえるよ';}
     ST.worlds[w.id]=o;if(o.star&&Island.connected)Island.progress({id:w.id,name:w.name,star:o.star,area:AREA_OF[w.area].name}).catch(()=>{});}
   if(S.passage)ST.pseen[S.passage.id]=Date.now();
   calcLearned();calcMarks();if(!await saveST())return;
-  if(kakera){try{await Island.material({id:'fushigi-kakera',count:1});}catch(e){}}
+  flushKakera();
   const by={};for(const x of res){const k=x.q._w,b=by[k]=by[k]||{id:k,self:0,hint:0,miss:0,review:0,correct:0,total:0};
     b[x.r]++;b.total++;if(x.r!=='miss')b.correct++;b.review+=x.review||0;}
   /* ほうび：もんだいの 数。よみときの 文章は 1つで 5もんぶん（おなじ 文章は 1日 1かい） */
@@ -1777,7 +1784,7 @@ $('#tGo').addEventListener('click',start);
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else await loadHero({gender:'boy'});
-  try{await loadData();await loadMods();await loadST();calcLearned();sendProgress();const d=dueTags().length;
+  try{await loadData();await loadMods();await loadST();calcLearned();sendProgress();setTimeout(flushKakera,1500);const d=dueTags().length;
     if(d){$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ（ことのはの とう）`;}}catch(e){console.warn(e);}
   window.__kokugo={showScript,P,PLACES,MAP,walkable,get busy(){return busy;},get started(){return started;},get ST(){return ST;},startWorld:id=>startSet({mode:'unit',w:WORLD[id]}),startSet,openTower,openArea,openChizu,learnMapData,openPre,passageHtml,fitPsg,pickWorld,get WORLD(){return WORLD;}};   // しらべる ための 入口（テスト用）
   const unskip=()=>{if($('#sTitle').classList.contains('on'))document.documentElement.classList.remove('skipT');};   // タイトルを とばさなかった ときは、かくした タイトルを もどす（14-10）
