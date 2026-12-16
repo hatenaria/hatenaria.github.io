@@ -51,7 +51,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.74.0', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.74.4', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -79,7 +79,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.28.6',APP_ID='rika-island';
+const APP_VERSION='0.28.7',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -98,6 +98,10 @@ function avoidHud(c,s,x,y,size){c.font=`900 ${size}px "Zen Maru Gothic","Hiragin
     if(y-size>r.bottom+2||y<r.top)continue;
     if(r.left>W/2){if(x+w/2>r.left-6)x=r.left-6-w/2;}else{if(x-w/2<r.right+6)x=r.right+6+w/2;}}
   return x;}
+/* 0.28.7：エリア名の 下に「どんな 学びが できるか」（えいごの しまに そろえる。名前より 小さく、うすめ） */
+function subLabel(c,t,x,y,fs){c.save();c.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const w=c.measureText(t).width+fs*1.1,hh=fs*1.5;c.fillStyle='rgba(39,66,74,.66)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
+  c.fillStyle='#fff';c.fillText(t,x,y+1);c.restore();}
 function label(c,s,x,y,size,col){c.font=`900 ${size}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';
   c.lineWidth=Math.max(3,size*0.22);c.strokeStyle='rgba(255,255,255,.95)';c.lineJoin='round';c.strokeText(s,x,y);c.fillStyle=col||'#5a3a22';c.fillText(s,x,y);}
 
@@ -110,12 +114,12 @@ function label(c,s,x,y,size,col){c.font=`900 ${size}px "Zen Maru Gothic","Hiragi
    g 草　r 道　s すなはま　w 川　b 橋
    ========================================================= */
 const PLACES=[
-  {id:'annai', name:'あんないじょ',        img:'bld_annai', x:7, y:8,w:3,h:3,door:[8,11],open:true},
-  {id:'mori',  name:'いきものの もり',     img:'lm_mori',   x:1, y:2,w:3,h:3,door:[2,5],open:true},
-  {id:'oka',   name:'ほしぞらの おか',     img:'lm_oka',    x:7, y:0,w:3,h:3,door:[8,3],open:true},
-  {id:'misaki',name:'かざぐるまの みさき', img:'lm_misaki', x:14,y:0,w:3,h:3,door:[15,3],open:true},
-  {id:'jikken',name:'ふしぎ じっけんじょ', img:'lm_jikken', x:12,y:4,w:3,h:3,door:[13,7],open:true},
-  {id:'gake',  name:'ちそうの がけ',       img:'lm_gake',   x:14,y:8,w:3,h:3,door:[15,11],open:true},
+  {id:'annai', name:'あんないじょ',        img:'bld_annai', x:7, y:8,w:3,h:3,door:[8,11],open:true,sub:'あそび方と ちずを 見る'},
+  {id:'mori',  name:'いきものの もり',     img:'lm_mori',   x:1, y:2,w:3,h:3,door:[2,5],open:true,sub:'生き物の 体や 育ち方を しらべる'},
+  {id:'oka',   name:'ほしぞらの おか',     img:'lm_oka',    x:7, y:0,w:3,h:3,door:[8,3],open:true,sub:'太陽や 月、天気の かわり方を 見る'},
+  {id:'misaki',name:'かざぐるまの みさき', img:'lm_misaki', x:14,y:0,w:3,h:3,door:[15,3],open:true,sub:'電気や じしゃく、光や 音を ためす'},
+  {id:'jikken',name:'ふしぎ じっけんじょ', img:'lm_jikken', x:12,y:4,w:3,h:3,door:[13,7],open:true,sub:'物の すがたや 重さを 実けんで しらべる'},
+  {id:'gake',  name:'ちそうの がけ',       img:'lm_gake',   x:14,y:8,w:3,h:3,door:[15,11],open:true,sub:'水の はたらきや 地そうを しらべる'},
 ];
 const MAP=(()=>{const w=18,h=13,g=[];
   for(let y=0;y<h;y++){g.push([]);for(let x=0;x<w;x++)g[y].push(y===h-1?'s':'g');}
@@ -233,7 +237,7 @@ let goLast=null;
 const asset=n=>`assets/island/${n}.webp?v=${APP_VERSION}`;
 function openGo(){busy=true;held=null;goLast=document.activeElement;const L=$('#gList');L.innerHTML='';
   for(const p of PLACES){const b=document.createElement('button');b.type='button';b.className='gbtn';
-    b.innerHTML=`<img src="${asset(p.img)}" alt=""><span>${esc(p.name)}${p.open?'':'<br><small>じゅんびちゅう</small>'}</span>`;
+    b.innerHTML=`<img src="${asset(p.img)}" alt=""><span>${esc(p.name)}${p.open?(p.sub?`<small class="gsub">${esc(p.sub)}</small>`:''):'<br><small>じゅんびちゅう</small>'}</span>`;
     b.addEventListener('click',()=>{$('#go').classList.remove('on');knOff('#go');busy=false;walkTo(p);$('#act').focus({preventScroll:true});});L.appendChild(b);}
   $('#go').classList.add('on');kn('#go',closeGo);setTimeout(()=>L.querySelector('button').focus(),40);}
 function closeGo(){$('#go').classList.remove('on');knOff('#go');busy=false;backFocus(goLast);}
@@ -244,7 +248,7 @@ $('#goto').addEventListener('click',()=>{if(!locked())openGo();});
 /* ↑↓←→ で 小窓の ボタンを えらぶ・Esc／Backspace で とじる（共通 keyNav、0.4.9） */
 const KN={};
 /* 冒険の書が なくても 動く ように、共通の keynav.js を じかに 読む（0.25.2） */
-let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.74.0',location.href).href));
+let KNmod=null;const knLoad=()=>KNmod||(KNmod=import(new URL('../common/keynav.js?v=0.74.4',location.href).href));
 const knOpen=(sel)=>sel==='#qRes'?!$('#qRes').hidden&&$('#quiz').classList.contains('on'):sel==='#qQ'?$('#qRes').hidden&&$('#quiz').classList.contains('on'):$(sel).classList.contains('on');
 function kn(sel,onBack,root){knOff(sel);knLoad().then(m=>{const off=m.installKeyNav($(root||sel),{onBack});if(knOpen(sel))KN[sel]=off;else off();}).catch(()=>{});}
 function knOff(sel){if(KN[sel]){try{KN[sel]();}catch(e){}delete KN[sel];}}
@@ -325,7 +329,7 @@ function render(){const c=ctx;c.setTransform(DPR,0,0,DPR,0,0);
   const fs=Math.max(13,Math.round(T*0.3));
   for(const p of PLACES){if(!p.open)drawFog(c,p);}
   for(const p of PLACES){const cx=sx(p.x)+p.w*T/2;
-    {const ly=sy(p.y)+(p.open?T*0.05:T*0.35),lz=p.open?Math.max(13,Math.round(T*0.28)):fs;label(c,p.name,avoidHud(c,p.name,cx,ly,lz),ly,lz);}
+    {const ly=sy(p.y)+(p.open?T*0.05:T*0.35),lz=p.open?Math.max(13,Math.round(T*0.28)):fs;const lx=avoidHud(c,p.name,cx,ly,lz);label(c,p.name,lx,ly,lz);if(p.open&&p.sub)subLabel(c,p.sub,lx,ly+lz*0.95,Math.max(11,Math.round(lz*0.72)));}
     if(!p.open)label(c,'じゅんびちゅう',cx,sy(p.y+p.h)-T*0.6,Math.max(11,Math.round(T*0.22)),'#7a7a8a');}
   label(c,'ききゅうはま',sx(4)+T,sy(12)+T*0.75,Math.max(12,Math.round(T*0.24)));
   /* 0.26.0：いまの 単元・おすすめの 印（小さな ふきだし。建物の 名前は かくさない ように、建物の 下の 方に 出す） */
@@ -368,7 +372,7 @@ $('#aGo').addEventListener('click',redeem);
 $('#aClose').addEventListener('click',closeAnnai);
 /* りかの ちず（共通の learn-map。14-8）：行＝学習指導要領の 4つの 柱、列＝学年。単元を おすと その エリアへ */
 $('#aMap').addEventListener('click',async()=>{try{
-    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.74.0',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
+    const [LM,map]=await Promise.all([import(new URL('../common/learn-map.js?v=0.74.4',location.href).href),fetch('data/map.json?v='+APP_VERSION).then(r=>r.json())]);
     await loadData();if(!ST)await loadST();
     const prog={};for(const u of DATA.U){const st=u.courses.map(starOf);prog[u.id]={star:st.length?Math.min(...st):0};}
     closeAnnai();busy=true;
@@ -574,7 +578,7 @@ function pickNote(n,area,grade,advOnly){const inA=t=>!area||tagArea(t)===area,us
   return out;}
 
 /* ---- 1セット（答え方の 部品は 共通の quiz-kit 0.2.0。14章） ---- */
-let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.74.0',location.href).href);return KIT;}
+let KIT=null;async function loadKit(){if(KIT)return KIT;KIT=await import(new URL('../common/quiz-kit.js?v=0.74.4',location.href).href);return KIT;}
 let S=null,Q=null,CTL=null;
 async function startSet(o){await loadData();if(!ST)await loadST();
   try{await loadKit();}catch(e){toast('もんだいを ひらけなかったよ。\nホームの しまから きてね。');busy=false;return;}

@@ -88,12 +88,12 @@
    "hints": [],
    "explain": "ホウセンカや ヒマワリの 子葉は 2まいです。",
    "options": [
-    "2まい",
     "1まい",
+    "2まい",
     "3まい",
     "4まい"
    ],
-   "answer": 0,
+   "answer": 1,
    "shuffle": false,
    "id": "rika.g3.plant.q02",
    "level": "basic",
@@ -105,10 +105,10 @@
    "kind": "tf",
    "set": "u1",
    "tag": "rika.g3.plant.seed",
-   "prompt": "子葉の あとに 出て くる 葉は、子葉と 形が ちがう。",
+   "prompt": "子葉の あとに 出て くる 葉は、子葉と 同じ 形を して いる。",
    "hints": [],
-   "explain": "子葉の あとに 出て くる 葉は、子葉とは 形が ちがいます。",
-   "answer": true,
+   "explain": "子葉の あとに 出る 葉は、子葉とは 形が ちがいます。",
+   "answer": false,
    "id": "rika.g3.plant.q03",
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
@@ -124,9 +124,7 @@
    "explain": "たねの 色・形・大きさは、植物の しゅるいに よって ちがいます。",
    "options": [
     "植物に よって ちがう",
-    "どの 植物も 同じ",
-    "どれも まん丸",
-    "どれも 1cmくらい"
+    "どの 植物も 同じ"
    ],
    "answer": 0,
    "id": "rika.g3.plant.q04",
@@ -163,7 +161,7 @@
    "tag": "rika.g3.plant.seed",
    "prompt": "図は、ホウセンカと ヒマワリの めが 出た ころの ようすです。ホウセンカの 子葉は ア⁠〜⁠エの どれですか。",
    "hints": [
-    "子葉は、はじめに 出る 葉だよ。下の 方に あるね。"
+    "子葉は、たねから はじめに 出て くる 葉だよ。"
    ],
    "explain": "アが ホウセンカの 子葉です。イは あとから 出た 葉です。ウは ヒマワリの 子葉、エは ヒマワリの 葉です。",
    "options": [
@@ -176,15 +174,16 @@
    "shuffle": false,
    "media": [
     {
-     "img": "assets/fig/fig_g3_seedlings.webp",
-     "alt": "ホウセンカと ヒマワリの め"
+     "img": "assets/fig/fig_g3_seedlings_named.webp",
+     "alt": "ホウセンカと ヒマワリの め（左が ホウセンカ、右が ヒマワリ）"
     }
    ],
    "id": "rika.g3.plant.q06",
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-341"
+   "no": "り3-341",
+   "hold": "figure"
   },
   {
    "kind": "fill",
@@ -216,7 +215,7 @@
    "tag": "rika.g3.plant.body",
    "prompt": "植物の 根は、どこに ありますか。",
    "hints": [],
-   "explain": "根は 土の 中に あり、体を ささえたり、水を すい上げたり します。",
+   "explain": "根は 土の 中に 広がって いて、植物の 体を ささえて います。",
    "options": [
     "土の 中",
     "くきの 先",
@@ -270,7 +269,7 @@
    "kind": "tf",
    "set": "u2",
    "tag": "rika.g3.plant.body",
-   "prompt": "植物の しゅるいが ちがえば、葉の 形や 大きさも かならず 同じで ある。",
+   "prompt": "植物の しゅるいが ちがっても、葉の 形や 大きさは 同じで ある。",
    "hints": [],
    "explain": "体の つくりは 同じでも、葉の 形や 大きさは 植物に よって ちがいます。",
    "answer": false,
@@ -563,23 +562,23 @@
    "id": "rika.g3.plant.q24",
    "level": "basic",
    "skill": "rika.g3.B.plant.u4#record",
-   "kan": "shi",
+   "kan": "chi",
    "no": "り3-359"
   },
   {
    "kind": "choice",
    "set": "u4",
    "tag": "rika.g3.plant.inquiry",
-   "prompt": "そうたさんは、ホウセンカも ヒマワリも 花が さいた あとに 実が できる ことに 気づきました。次に 調べる ぎもんと して よい ものは どれですか。",
+   "prompt": "みおさんは、ピーマンも オクラも、子葉の あとに 形の ちがう 葉が 出た ことに 気づきました。次に 調べる ぎもんと して よい ものは どれですか。",
    "hints": [
-    "2つの 植物の にて いる ところに 気づいたね。"
+    "2つの 植物に 同じ ことが おきたね。ほかの 植物では どうかな。"
    ],
-   "explain": "2つに にて いる ことに 気づいたので、「ほかの 植物も 同じか」を 調べると よいです。",
+   "explain": "ピーマンにも オクラにも 同じ ことが おきたので、「ほかの 植物でも 同じか」を 調べると、気づいた ことを たしかめられます。",
    "options": [
-    "ほかの 植物も、花が さいた あとに 実が できるのだろうか",
-    "ホウセンカの 花は、どうして 赤いのだろうか",
-    "ヒマワリの くきは、どうして 高いのだろうか",
-    "ほかの 植物の 葉の 形は どうだろうか"
+    "ほかの 植物も、子葉の あとに 形の ちがう 葉が 出るのだろうか",
+    "オクラの 子葉は、いつ かれるのだろうか",
+    "ピーマンの 子葉は、どうして 2まいなのだろうか",
+    "オクラの 葉は、何まいまで ふえるのだろうか"
    ],
    "answer": 0,
    "id": "rika.g3.plant.q25",
@@ -608,7 +607,8 @@
    "skill": "rika.g3.B.plant.u2#body",
    "shuffle": true,
    "kan": "chi",
-   "no": "り3-361"
+   "no": "り3-361",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -639,8 +639,8 @@
    "explain": "ヒマワリも ホウセンカも、育ち方の じゅんは 同じです。",
    "answer": true,
    "id": "rika.g3.plant.a3",
-   "level": "adv",
-   "set": "adv",
+   "level": "basic",
+   "set": "u4",
    "skill": "rika.g3.B.plant.u4#record",
    "kan": "chi",
    "no": "り3-363"
@@ -683,7 +683,7 @@
      "alt": "え"
     },
     {
-     "img": "assets/fig/card_g3_hou_3leaves.webp",
+     "img": "assets/fig/fig_g3_hou_card_leaves.webp",
      "alt": "え"
     },
     {
@@ -691,7 +691,7 @@
      "alt": "え"
     },
     {
-     "img": "assets/fig/card_g3_hou_5fruit.webp",
+     "img": "assets/fig/fig_g3_hou_card_fruit.webp",
      "alt": "え"
     },
     {
@@ -703,13 +703,14 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u4#record",
    "kan": "chi",
-   "no": "り3-369"
+   "no": "り3-369",
+   "hold": "figure"
   },
   {
    "kind": "choice",
    "set": "u3",
    "tag": "rika.g3.plant.flower",
-   "prompt": "花が さいた あと、実が できた ころの ホウセンカは どれですか。",
+   "prompt": "花が さいた あと、みどり色の 実が できた ころの ホウセンカは どれですか。",
    "hints": [],
    "explain": "花が さいた あと、細長く ふくらんだ 実が できます。",
    "options": [
@@ -795,7 +796,8 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u2#body",
    "kan": "chi",
-   "no": "り3-396"
+   "no": "り3-396",
+   "hold": "retired"
   },
   {
    "kind": "choice",
@@ -840,15 +842,16 @@
    "shuffle": false,
    "media": [
     {
-     "img": "assets/fig/fig_g3_seedlings.webp",
-     "alt": "ホウセンカと ヒマワリの め"
+     "img": "assets/fig/fig_g3_seedlings_named.webp",
+     "alt": "ホウセンカと ヒマワリの め（左が ホウセンカ、右が ヒマワリ）"
     }
    ],
    "id": "rika.g3.plant.q31",
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-398"
+   "no": "り3-398",
+   "hold": "figure"
   },
   {
    "kind": "choice",
@@ -865,15 +868,16 @@
    "shuffle": false,
    "media": [
     {
-     "img": "assets/fig/fig_g3_seedlings.webp",
-     "alt": "ホウセンカと ヒマワリの め"
+     "img": "assets/fig/fig_g3_seedlings_named.webp",
+     "alt": "ホウセンカと ヒマワリの め（左が ホウセンカ、右が ヒマワリ）"
     }
    ],
    "id": "rika.g3.plant.q32",
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-399"
+   "no": "り3-399",
+   "hold": "figure"
   },
   {
    "kind": "choice",
@@ -906,16 +910,16 @@
    "kind": "choice",
    "set": "u1",
    "tag": "rika.g3.plant.seed",
-   "prompt": "図の ア⁠〜⁠エの うち、細長い ぼうのような 形の たねは どれですか。",
+   "prompt": "図の ア⁠〜⁠エの うち、オクラの たねは どれですか。",
    "hints": [],
-   "explain": "エの マリーゴールドの たねは、細長い ぼうのような 形を して います。たねの 形や 色は、植物に よって ちがいます。",
+   "explain": "ウが オクラの たねです。たねの 色や 形、大きさは 植物に よって ちがいます。",
    "options": [
     "ア",
     "イ",
     "ウ",
     "エ"
    ],
-   "answer": 3,
+   "answer": 2,
    "shuffle": false,
    "media": [
     {
@@ -928,6 +932,206 @@
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
    "no": "り3-401"
+  },
+  {
+   "kind": "match",
+   "set": "u3",
+   "tag": "rika.g3.plant.flower",
+   "prompt": "図の ア⁠〜⁠エは、植物の 実です。どの 植物の 実か、むすぼう。",
+   "pairs": [
+    [
+     "ア",
+     "ピーマン"
+    ],
+    [
+     "イ",
+     "ホウセンカ"
+    ],
+    [
+     "ウ",
+     "オクラ"
+    ],
+    [
+     "エ",
+     "ヒマワリ"
+    ]
+   ],
+   "hints": [],
+   "explain": "アは ピーマン、イは ホウセンカ、ウは オクラ、エは ヒマワリの 実です。実の 色や 形、大きさは 植物に よって ちがいます。",
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_fruits.webp",
+     "alt": "4つの 植物の 実（ア⁠〜⁠エ）"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q35",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "kan": "chi",
+   "no": "り3-448"
+  },
+  {
+   "kind": "fill",
+   "set": "u3",
+   "tag": "rika.g3.plant.order",
+   "prompt": "あなに あてはまる ことばを えらぼう。",
+   "hints": [],
+   "explain": "葉が ふえて くきが のびると、つぼみが できます。つぼみが ひらいて 花が さき、花が さいた あとに 実が できます。",
+   "text": "葉が ふえて くきが のびると、[[0]]が できる。それが ひらいて 花が さき、花が さいた あとに 実が できる。",
+   "blanks": [
+    {
+     "answer": "つぼみ",
+     "options": [
+      "子葉",
+      "つぼみ",
+      "実",
+      "根"
+     ]
+    }
+   ],
+   "id": "rika.g3.plant.q36",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "kan": "chi",
+   "no": "り3-449"
+  },
+  {
+   "kind": "order",
+   "set": "u4",
+   "tag": "rika.g3.plant.order",
+   "prompt": "ヒマワリが 育つ じゅんに ならべよう。",
+   "hints": [],
+   "explain": "たね→子葉→葉が ふえる→つぼみ→花→実、の じゅんに 育ちます。ヒマワリも ホウセンカと 同じ じゅんです。",
+   "items": [
+    "たねを まく",
+    "子葉が 出る",
+    "葉が ふえ、くきが のびる",
+    "つぼみが できる",
+    "花が さく",
+    "実が できる"
+   ],
+   "id": "rika.g3.plant.q37",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "kan": "chi",
+   "no": "り3-450"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.plant.care",
+   "prompt": "図は、同じ ホウセンカの 2つの 日の 記ろくカードです。5月20日から 6月3日までに、どう かわりましたか。",
+   "hints": [
+    "草たけと 葉の 数を、1つずつ くらべて みよう。"
+   ],
+   "explain": "草たけは 6cmから 15cmに 高く なり、葉の 数も 8まいから 16まいに ふえて います。",
+   "options": [
+    "草たけが 高く なり、葉の 数も ふえた",
+    "草たけは 高く なったが、葉の 数は かわらない",
+    "葉の 数は ふえたが、草たけは かわらない",
+    "草たけが ひくく なり、葉の 数が へった"
+   ],
+   "answer": 0,
+   "shuffle": true,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_record2.webp",
+     "alt": "ホウセンカの 記ろくカード 2まい（5月20日・6月3日）"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q38",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "kan": "shi",
+   "no": "り3-451"
+  },
+  {
+   "kind": "choice",
+   "set": "u4",
+   "tag": "rika.g3.plant.order",
+   "prompt": "図は、同じ ヒマワリの 2つの 日の 記ろくカードです。6月10日と くらべて、6月24日の ヒマワリは どう かわりましたか。",
+   "hints": [
+    "草たけの 数と、くきの 先の ようすを、1つずつ くらべて みよう。"
+   ],
+   "explain": "草たけが 45cmから 80cmに 高く なり、くきの 先に つぼみが できました。つぼみは このあと ひらいて 花に なります。実は 花が さいた あとに できます。",
+   "options": [
+    "草たけが 高く なり、くきの 先に つぼみが できた",
+    "草たけが 高く なり、くきの 先に 実が できた",
+    "草たけは かわらず、くきの 先に つぼみが できた",
+    "草たけが 高く なり、子葉の 数が ふえた"
+   ],
+   "answer": 0,
+   "shuffle": true,
+   "media": [
+    {
+     "img": "assets/fig/fig_g3_plant_record_bud.webp",
+     "alt": "ヒマワリの 記ろくカード 2まい（6月10日・6月24日）"
+    }
+   ],
+   "hold": "figure",
+   "id": "rika.g3.plant.q39",
+   "level": "basic",
+   "skill": "rika.g3.B.plant.u4#record",
+   "kan": "shi",
+   "no": "り3-452"
+  },
+  {
+   "kind": "match",
+   "set": "adv",
+   "tag": "rika.g3.plant.body",
+   "prompt": "日常：わたしたちは、植物の いろいろな ところを 野さいと して 食べて います。野さいと、食べて いる ところを むすぼう。",
+   "pairs": [
+    [
+     "ブロッコリー",
+     "つぼみ"
+    ],
+    [
+     "ニンジン",
+     "根"
+    ],
+    [
+     "ホウレンソウ",
+     "葉"
+    ],
+    [
+     "ピーマン",
+     "実"
+    ]
+   ],
+   "hints": [
+    "ふだん 食べる とき、どんな 形を して いるか 思い出そう。"
+   ],
+   "explain": "ブロッコリーは つぼみ、ニンジンは 根、ホウレンソウは 葉、ピーマンは 実を 食べて います。",
+   "id": "rika.g3.plant.a5",
+   "level": "adv",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "kan": "chi",
+   "no": "り3-453"
+  },
+  {
+   "kind": "choice",
+   "set": "adv",
+   "tag": "rika.g3.plant.order",
+   "prompt": "日常：ブロッコリーは、つぼみの ところを 食べる 野さいです。つぼみを とらずに 畑に おいて おくと、どう なると 考えられますか。",
+   "hints": [
+    "ホウセンカや ヒマワリの つぼみは、そのあと どう なったかな。"
+   ],
+   "explain": "つぼみは、ひらくと 花に なります。ブロッコリーも、つぼみを とらずに おくと 花が さきます。",
+   "options": [
+    "つぼみが ひらいて、花が さく",
+    "つぼみが 土に もぐって、根に なる",
+    "つぼみから、子葉が 出て くる",
+    "つぼみが そのまま 実に なる"
+   ],
+   "answer": 0,
+   "shuffle": true,
+   "id": "rika.g3.plant.a6",
+   "level": "adv",
+   "skill": "rika.g3.B.plant.u3#flower",
+   "kan": "shi",
+   "no": "り3-454"
   }
  ],
  "numbers": [
@@ -1096,8 +1300,8 @@
   {
    "no": "り3-363",
    "id": "rika.g3.plant.a3",
-   "world": "いきものの もり／はってん",
-   "level": "adv"
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
   },
   {
    "no": "り3-364",
@@ -1158,6 +1362,48 @@
    "id": "rika.g3.plant.q34",
    "world": "いきものの もり／たねと め",
    "level": "basic"
+  },
+  {
+   "no": "り3-448",
+   "id": "rika.g3.plant.q35",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-449",
+   "id": "rika.g3.plant.q36",
+   "world": "いきものの もり／花と 実",
+   "level": "basic"
+  },
+  {
+   "no": "り3-450",
+   "id": "rika.g3.plant.q37",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-451",
+   "id": "rika.g3.plant.q38",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-452",
+   "id": "rika.g3.plant.q39",
+   "world": "いきものの もり／育ちの 記ろく",
+   "level": "basic"
+  },
+  {
+   "no": "り3-453",
+   "id": "rika.g3.plant.a5",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
+  },
+  {
+   "no": "り3-454",
+   "id": "rika.g3.plant.a6",
+   "world": "いきものの もり／はってん",
+   "level": "adv"
   }
  ]
 }
