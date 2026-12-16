@@ -1,7 +1,7 @@
 // しゃかいの しま：学習の しくみ（エリアの 画面・出題・☆★・チャレンジ ノート・宿題）
 // 地図を 歩く 部分は index.html。ここは window.SH から 呼ばれる。
 import { mountQuestion, QUIZ_KIT_VERSION } from '../common/quiz-kit.js?v=0.74.4';
-const ISLAND_VERSION = '0.41.1'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
+const ISLAND_VERSION = '0.42.0'; // 島の 版（tools/assemble.py と そろえる。🐞 ほうこくで いっしょに 送る）
 import { learnedUpTo } from '../common/kanji-grade.js?v=0.74.4';
 import * as Rv from '../common/review.js?v=0.74.4'; // 13-6：間を あけた ふくしゅう（タグごとの 安定度 S）
 import { openLearnMap } from '../common/learn-map.js?v=0.74.4'; // 14-8：みちのりと 6年間の ちず
@@ -47,6 +47,20 @@ async function load() {
   S.tests = S.tests || {};
 }
 let saveT = 0;
+const KAKERA_MSG = '🔮 ふしぎの かけらを 1こ 見つけた！ ホームの こうかんじょで つかえるよ';
+async function giveKakera(uid) {
+  S.kakera = S.kakera || {}; S.kakera[uid] = today(); save();
+  let r = null; try { r = await Island.material({ id: 'fushigi-kakera', count: 1 }); } catch (e) { r = null; }
+  if (!r) { delete S.kakera[uid]; (S.kakeraPend = S.kakeraPend || {})[uid] = 1; save(); return false; }
+  if (S.kakeraPend) delete S.kakeraPend[uid];
+  save(); return true;
+}
+// 島を ひらいた とき：わたせなかった かけらを もう いちど
+export async function retryKakera() {
+  const ids = Object.keys(S.kakeraPend || {}); let n = 0;
+  for (const id of ids) if (!(S.kakera || {})[id] && await giveKakera(id)) n++;
+  return n;
+}
 function save() { MK = null; clearTimeout(saveT); saveT = setTimeout(() => { try { Island.saveState(S); } catch (e) { /* なにも しない */ } }, 300); }
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -566,6 +580,9 @@ async function result() {
     } else if (!C.star) lines.push(`あと すこし！ ${n}もん{中|ちゅう} ${need}もん じぶんで できたら ☆だよ`);
     const u = L.unit;
     if (!u.local) try { await Island.progress({ id: u.id, name: u.name.replace(/ /g, ''), area: PLACES_INFO[u.place].name, star: unitStar(u) }); } catch (e) { /* なにも しない */ }
+    // 🔮 ふしぎの かけら（ホームの 決まり 2026-12-16、5島 共通）：単元の ★（star 2）を ぜんぶ そろえたら 1こ。単元ごとに 1回。
+    // 前から ★だった 単元は つぎに コースを おえた ときに 1回。わたせなかったら（null・通信）記録を もどし、島を ひらいた とき／つぎに おえた ときに もう いちど
+    if (!u.local && unitStar(u) >= 2 && !(S.kakera = S.kakera || {})[u.id]) { const ok = await giveKakera(u.id); if (ok) lines.push(KAKERA_MSG); }
   } else lines.push(L.mode === 'review' ? '🔁 きょうの ふくしゅう おわり！' : L.adv ? '🚀 むずかしい もんだいに ちょうせん できたね' : '📒 ノートの れんしゅう おわり！');
   if (redo.length) lines.push(`🔄 やり{直|なお}し ${redo.length}もん{中|ちゅう} ${redo.filter((r) => r.status === 'self').length}もん できたよ`);
   const nx = [...new Set(L.res.map((r) => r.q.tag))].map((t) => S.mem[t]).filter(Boolean).map((m) => Rv.daysBetween(Rv.ymd(), Rv.nextDue(m))).sort((a, b) => a - b)[0];
@@ -709,5 +726,6 @@ export async function boot() {
   const st = new URLSearchParams(location.search).get('start') || '';
   if (st.includes('#ち')) await lp; else await Promise.race([lp, new Promise((r) => setTimeout(r, 1500))]);
   if (!localDone) lp.then(() => { if ($('#area')?.classList.contains('on') && curPlace) openPlace(curPlace); });
+  retryKakera().then((n) => { if (n) toast(KAKERA_MSG); }).catch(() => {}); // 🔮 わたせなかった かけらを もう いちど
   window.__sh = { S, TAGS, UNITS, makeSet, grade, QUIZ_KIT_VERSION, run, genOf, kanAll, QNO }; // 確かめ用（校閲の 画面写真も これで 1問ずつ 出す）
 }
