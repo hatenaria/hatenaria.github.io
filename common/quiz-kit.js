@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.74.3';
-import { nearest } from './keynav.js?v=0.74.3';
+import { installFitText } from './fit-text.js?v=0.74.4';
+import { nearest } from './keynav.js?v=0.74.4';
 
-export const QUIZ_KIT_VERSION = '0.7.10'; // 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.11'; // 0.7.11：7〜9字の 選択肢も 幅を そろえる（4つは 2×2・1行に 入る ときは 改行しない）。 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -222,6 +222,13 @@ const CSS = `
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b{min-width:0;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b>.qk-t{white-space:nowrap}
 .qk-island .qk-opts.qk-ch:not(.qk-short):not(.qk-long)>.qk-b{font-size:26px}
+.qk-island .qk-opts.qk-ch.qk-mid{display:grid;gap:12px;width:100%;margin-left:auto;margin-right:auto}
+.qk-island .qk-opts.qk-ch.qk-mid2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
+.qk-island .qk-opts.qk-ch.qk-mid3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
+.qk-island .qk-opts.qk-ch.qk-mid.qk-mid1{grid-template-columns:minmax(0,1fr);max-width:520px}
+.qk-island .qk-opts.qk-ch.qk-mid>.qk-b{max-width:none;min-width:0;justify-content:start;--qk-t-align:start}
+.qk-island .qk-opts.qk-ch.qk-mid>.qk-b>.qk-t{white-space:nowrap}
+.qk-island .qk-opts.qk-ch.qk-mid.qk-midwrap>.qk-b>.qk-t{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .qk-opts.qk-ch.qk-glyph>.qk-b,.qk-island .qk-opts.qk-ch.qk-glyph>.qk-b{font-size:44px;min-height:92px}
 .qk-opts.qk-glyph>.qk-b .num,.qk-island .qk-opts.qk-glyph>.qk-b .num{font-size:22.5px}
 .qk-opts.qk-glyph>.qk-b>.qk-t{font-family:var(--qk-kyokasho,"UD デジタル 教科書体 N-B","UD Digi Kyokasho N-B","UD デジタル 教科書体 N-R","UD Digi Kyokasho N-R","UDDigiKyokashoN-R","Klee One",serif);font-weight:600}
@@ -278,7 +285,9 @@ const isShort = (os) => os.length <= 4 && !os.some((o) => o && typeof o === 'obj
 // 0.7.7：漢字 1字だけの 選択肢（4つ以下）は、字の 形が 見分けやすい ように 44px・教科書体（先生の 決定 2026-12-09。国語の 島の 報告から）
 const KANJI1 = /^[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF々]$/u;
 const isGlyph = (os) => os.length <= 4 && os.every((o) => !(o && typeof o === 'object' && o.img) && KANJI1.test(plain(o && typeof o === 'object' ? (o.label ?? '') : o).replace(/<[^>]*>/g, '').replace(/[\s　]/g, '')));
-const chCls = (os) => 'qk-opts qk-ch' + (isLong(os) ? ' qk-long' : isShort(os) ? ' qk-short' + (isGlyph(os) ? ' qk-glyph' : '') : '');
+// 0.7.11：中くらい（7〜9字・絵なし・2〜4つ）も ボタンの 幅を そろえる。4つは 2×2、2・3つは 横 1行（しゃかいの しま し4-404 の 指摘 2026-12-16）
+const isMid = (os) => os.length >= 2 && os.length <= 4 && !isLong(os) && !isShort(os) && !os.some((o) => o && typeof o === 'object' && o.img);
+const chCls = (os) => 'qk-opts qk-ch' + (isLong(os) ? ' qk-long' : isShort(os) ? ' qk-short' + (isGlyph(os) ? ' qk-glyph' : '') : isMid(os) ? ` qk-mid qk-mid${os.length === 4 ? 2 : os.length}` : '');
 // 教科書体：Windows は UD デジタル 教科書体、ない 端末（Chromebook・iPad）は Klee One（print-kit 0.4.1 と 同じ きまり）。Klee One は 使う ときだけ 読みこむ
 function needKlee() { if (typeof document === 'undefined' || document.getElementById('pk-klee') || document.getElementById('qk-klee')) return; const l = document.createElement('link'); l.id = 'qk-klee'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Klee+One:wght@600&display=swap'; document.head.appendChild(l); }
 const isLong = (os) => !os.some((o) => o && typeof o === 'object' && o.img) && Math.max(0, ...os.map(optLen)) >= 10;
@@ -898,7 +907,16 @@ export function mountQuestion(root, question, opts = {}) {
     o.classList.remove('qk-rb'); o.style.removeProperty('--qk-rt');
     if (rb.length && nr.length) { const d = Math.round(Math.max(...rb.map((t) => t.offsetHeight)) - Math.max(...nr.map((t) => t.offsetHeight))); if (d > 0 && !o.classList.contains('qk-wrap')) { o.style.setProperty('--qk-rt', d + 'px'); o.classList.add('qk-rb'); } }
   };
-  const markWrap = () => box.querySelectorAll('.qk-opts.qk-ch').forEach((o) => { const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; o.classList.remove('qk-rb'); o.classList.toggle('qk-wrap', ts.some((t) => t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight || '0') * (t.querySelector('ruby') ? 2 : 1.5))); fitShort(o); }); // 0.7.6：2行に なる 選択肢が あれば 文を 番号の すぐ 右から 左そろえ（国語の 島の 案）
+  // 0.7.11：中くらいの 選択肢。1行に 入らなければ、横 1行（2・3つ）は たて 1列に、それでも 入らなければ 折り返す
+  const fitMid = (o) => {
+    if (!o.classList.contains('qk-mid')) return;
+    if (!o.hasAttribute('data-nofit')) { o.setAttribute('data-nofit', ''); [...o.children].forEach((b) => { b.style.fontSize = b.style.overflowWrap = b.style.paddingLeft = b.style.paddingRight = ''; delete b.dataset.fitBase; delete b.dataset.fitPad; }); } // 字の 大きさを ボタンごとに かえない（fit-text を 止める）
+    const n = o.children.length, over = () => [...o.querySelectorAll('.qk-b>.qk-t')].some((t) => t.scrollWidth > t.clientWidth + 1 || t.parentElement.scrollWidth > t.parentElement.clientWidth + 1);
+    o.classList.remove('qk-midwrap', 'qk-mid1', 'qk-mid2', 'qk-mid3'); o.classList.add(n === 3 ? 'qk-mid3' : 'qk-mid2');
+    if (over() && n !== 4) { o.classList.remove('qk-mid2', 'qk-mid3'); o.classList.add('qk-mid1'); }
+    if (over()) o.classList.add('qk-midwrap');
+  };
+  const markWrap = () => box.querySelectorAll('.qk-opts.qk-ch').forEach((o) => { fitMid(o); const ts = [...o.querySelectorAll('.qk-b>.qk-t')]; o.classList.remove('qk-rb'); o.classList.toggle('qk-wrap', ts.some((t) => t.offsetHeight > parseFloat(getComputedStyle(t).lineHeight || '0') * (t.querySelector('ruby') ? 2 : 1.5))); fitShort(o); }); // 0.7.6：2行に なる 選択肢が あれば 文を 番号の すぐ 右から 左そろえ（国語の 島の 案）
   requestAnimationFrame(markWrap); if (window.ResizeObserver) { const ro = new ResizeObserver(() => markWrap()); ro.observe(box); }
   box.classList.add('qk-quiet'); // 0.7.5：はじめの 答えに わくを 出さない（えらんだ ように 見える ため。英語の 島の 指摘）
   setTimeout(() => (part.focus ? part.focus() : null), 0);

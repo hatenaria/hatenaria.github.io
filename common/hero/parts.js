@@ -49,6 +49,7 @@ export const OUTFITS = {
   'sports-h':     { name: 'スポーツ ウェア', src: 'outfit_sports_h.webp' },
   'yukata-g':     { name: 'ゆかた', src: 'outfit_yukata_g.webp' },
   'santa':        { name: 'サンタの ふく', src: 'outfit_santa.webp' },
+  'santa-skirt':  { name: 'サンタの ふく（スカート）', src: 'outfit_santa_skirt.webp' }, // 画像依頼セット27（2026-12-16 子どもの 声）
   'spring':       { name: 'さくらいろの カーディガン', src: 'outfit_spring.webp' },
   'rain':         { name: 'レインコート', src: 'outfit_rain.webp' },
   'summer':       { name: 'なつの Tシャツ', src: 'outfit_summer.webp' },
