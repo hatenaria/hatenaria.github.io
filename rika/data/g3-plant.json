@@ -182,8 +182,7 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-341",
-   "hold": "figure"
+   "no": "り3-341"
   },
   {
    "kind": "fill",
@@ -703,8 +702,7 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u4#record",
    "kan": "chi",
-   "no": "り3-369",
-   "hold": "figure"
+   "no": "り3-369"
   },
   {
    "kind": "choice",
@@ -850,8 +848,7 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-398",
-   "hold": "figure"
+   "no": "り3-398"
   },
   {
    "kind": "choice",
@@ -876,8 +873,7 @@
    "level": "basic",
    "skill": "rika.g3.B.plant.u1#seed",
    "kan": "chi",
-   "no": "り3-399",
-   "hold": "figure"
+   "no": "り3-399"
   },
   {
    "kind": "choice",
@@ -964,7 +960,6 @@
      "alt": "4つの 植物の 実（ア⁠〜⁠エ）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q35",
    "level": "basic",
    "skill": "rika.g3.B.plant.u3#flower",
@@ -1040,7 +1035,6 @@
      "alt": "ホウセンカの 記ろくカード 2まい（5月20日・6月3日）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q38",
    "level": "basic",
    "skill": "rika.g3.B.plant.u4#record",
@@ -1070,7 +1064,6 @@
      "alt": "ヒマワリの 記ろくカード 2まい（6月10日・6月24日）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.plant.q39",
    "level": "basic",
    "skill": "rika.g3.B.plant.u4#record",

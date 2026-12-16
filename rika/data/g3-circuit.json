@@ -863,8 +863,7 @@
    "level": "basic",
    "skill": "rika.g3.A.circuit.u1#circuit",
    "kan": "shi",
-   "no": "り3-372",
-   "hold": "figure"
+   "no": "り3-372"
   },
   {
    "kind": "choice",
@@ -1017,7 +1016,6 @@
      "alt": "ドライバーと かぎ。ア⁠〜⁠エの しるし"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.circuit.q36",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u2#conduct",
@@ -1047,7 +1045,6 @@
      "alt": "回路に はさんだ 鉄の くぎ、10円玉、アルミニウムはく"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.circuit.q37",
    "level": "basic",
    "skill": "rika.g3.A.circuit.u4#safety",

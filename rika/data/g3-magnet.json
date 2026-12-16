@@ -1015,8 +1015,7 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "kan": "chi",
-   "no": "り3-374",
-   "hold": "figure"
+   "no": "り3-374"
   },
   {
    "kind": "choice",
@@ -1044,14 +1043,13 @@
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "kan": "shi",
-   "no": "り3-375",
-   "hold": "figure"
+   "no": "り3-375"
   },
   {
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g3.magnet.north",
-   "prompt": "図の ように、ぼうじしゃくの まん中を 糸で つるすと、じしゃくは 止まりました。はなれた 所に 置いた 方{位|い}じしんで 方{位|い}を 調べました。アの はしが さして いる 方{位|い}は どれですか。",
+   "prompt": "図の ように、時計皿に のせた じしゃくが 止まりました。はなれた 所に おいた 方{位|い}じしんで 調べると、アの はしは どの 方{位|い}を さして いますか。",
    "hints": [
     "アの はしの 向きと、方{位|い}じしんの 文字の 向きを くらべよう。"
    ],
@@ -1067,15 +1065,14 @@
    "media": [
     {
      "img": "assets/fig/fig_g3_magnet_compass2.webp",
-     "alt": "つるした はいいろの ぼうじしゃくと、はなれた 所に 置いた 方{位|い}じしん"
+     "alt": "時計皿に のせた はいいろの ぼうじしゃくと、はなれた 所に おいた 方{位|い}じしん"
     }
    ],
    "id": "rika.g3.magnet.q39",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "kan": "chi",
-   "no": "り3-382",
-   "hold": "figure"
+   "no": "り3-382"
   },
   {
    "kind": "choice",
@@ -1093,21 +1090,20 @@
    "media": [
     {
      "img": "assets/fig/fig_g3_magnet_compass2.webp",
-     "alt": "つるした はいいろの ぼうじしゃくと、はなれた 所に 置いた 方{位|い}じしん"
+     "alt": "時計皿に のせた はいいろの ぼうじしゃくと、はなれた 所に おいた 方{位|い}じしん"
     }
    ],
    "id": "rika.g3.magnet.q40",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u2#pole",
    "kan": "chi",
-   "no": "り3-383",
-   "hold": "figure"
+   "no": "り3-383"
   },
   {
    "kind": "choice",
    "set": "u2",
    "tag": "rika.g3.magnet.north",
-   "prompt": "図の じしゃくを 手で 少し 回してから、はなしました。じしゃくは どう なりますか。",
+   "prompt": "図の じしゃくを 時計皿の 上で 手で 少し 回してから、はなしました。じしゃくは どう なりますか。",
    "hints": [],
    "explain": "自由に 動く じしゃくは、何度 回しても、N{極|きょく}が 北、S{極|きょく}が 南を さして 止まります。",
    "options": [
@@ -1120,7 +1116,7 @@
    "media": [
     {
      "img": "assets/fig/fig_g3_magnet_compass2.webp",
-     "alt": "つるした はいいろの ぼうじしゃくと、はなれた 所に 置いた 方{位|い}じしん"
+     "alt": "時計皿に のせた はいいろの ぼうじしゃくと、はなれた 所に おいた 方{位|い}じしん"
     }
    ],
    "id": "rika.g3.magnet.q41",
@@ -1128,8 +1124,7 @@
    "skill": "rika.g3.A.magnet.u2#pole",
    "shuffle": true,
    "kan": "chi",
-   "no": "り3-384",
-   "hold": "figure"
+   "no": "り3-384"
   },
   {
    "kind": "choice",
@@ -1184,7 +1179,6 @@
      "alt": "ア⁠〜⁠エの 4つの 物の 絵"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.magnet.q43",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",
@@ -1251,7 +1245,6 @@
      "alt": "ア⁠〜⁠エの 4つの 物の 絵"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.magnet.q45",
    "level": "basic",
    "skill": "rika.g3.A.magnet.u1#attract",

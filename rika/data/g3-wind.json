@@ -685,8 +685,7 @@
    "skill": "rika.g3.A.wind.u1#wind",
    "shuffle": true,
    "kan": "chi",
-   "no": "り3-376",
-   "hold": "figure"
+   "no": "り3-376"
   },
   {
    "kind": "choice",
@@ -837,7 +836,6 @@
      "alt": "送風きの つまみ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.wind.q30",
    "level": "basic",
    "skill": "rika.g3.A.wind.u1#wind",

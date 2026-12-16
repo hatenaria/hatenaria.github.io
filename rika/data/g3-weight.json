@@ -631,8 +631,7 @@
    "skill": "rika.g3.A.weight.u1#shape",
    "shuffle": true,
    "kan": "chi",
-   "no": "り3-411",
-   "hold": "figure"
+   "no": "り3-411"
   },
   {
    "kind": "choice",
@@ -833,7 +832,6 @@
    "skill": "rika.g3.A.weight.u3#scale",
    "kan": "chi",
    "no": "り3-519",
-   "hold": "figure",
    "level": "basic",
    "id": "rika.g3.weight.q31"
   },

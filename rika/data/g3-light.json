@@ -628,8 +628,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u2#overlap",
    "kan": "chi",
-   "no": "り3-378",
-   "hold": "figure"
+   "no": "り3-378"
   },
   {
    "kind": "choice",
@@ -682,8 +681,7 @@
    "skill": "rika.g3.A.light.u4#safety",
    "shuffle": true,
    "kan": "shi",
-   "no": "り3-390",
-   "hold": "figure"
+   "no": "り3-390"
   },
   {
    "kind": "choice",
@@ -711,8 +709,7 @@
    "level": "basic",
    "skill": "rika.g3.A.light.u3#lens",
    "kan": "chi",
-   "no": "り3-424",
-   "hold": "figure"
+   "no": "り3-424"
   },
   {
    "kind": "choice",
@@ -755,7 +752,6 @@
      "alt": "地面に はわせた 日光の 道すじ ア⁠〜⁠ウ"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.light.q29",
    "level": "basic",
    "skill": "rika.g3.A.light.u1#reflect",

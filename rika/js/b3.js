@@ -79,7 +79,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.28.7',APP_ID='rika-island';
+const APP_VERSION='0.28.8',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -98,7 +98,7 @@ function avoidHud(c,s,x,y,size){c.font=`900 ${size}px "Zen Maru Gothic","Hiragin
     if(y-size>r.bottom+2||y<r.top)continue;
     if(r.left>W/2){if(x+w/2>r.left-6)x=r.left-6-w/2;}else{if(x-w/2<r.right+6)x=r.right+6+w/2;}}
   return x;}
-/* 0.28.7：エリア名の 下に「どんな 学びが できるか」（えいごの しまに そろえる。名前より 小さく、うすめ） */
+/* 0.28.8：エリア名の 下に「どんな 学びが できるか」（えいごの しまに そろえる。名前より 小さく、うすめ） */
 function subLabel(c,t,x,y,fs){c.save();c.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
   const w=c.measureText(t).width+fs*1.1,hh=fs*1.5;c.fillStyle='rgba(39,66,74,.66)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
   c.fillStyle='#fff';c.fillText(t,x,y+1);c.restore();}
@@ -671,14 +671,23 @@ addEventListener('keydown',e=>{const c=$('#qConfirm');if(c.hidden||!$('#quiz').c
 $('#qQuit').addEventListener('click',()=>{if(!$('#qRes').hidden){const b=$('#rBtns .btn:last-child');if(b)b.click();return;}askQuit();});
 function closeQuiz(){knOff('#qRes');knOff('#qQ');$('#qConfirm').hidden=true;if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
 
+/* 0.28.8：ふしぎの かけら */
+const unitLive=c=>DATA.questions.filter(q=>q.set===c.key&&!q.hold&&q.level!=='adv').length;
+const unitAllStar=uu=>{const cs=(uu.courses||[]).filter(c=>DATA.questions.some(q=>q.set===c.key&&!q.hold&&q.level!=='adv'));return cs.length>0&&cs.every(c=>(ST.units[c.id]||{}).star===2);};
+async function giveKakera(k){ST.kakera=ST.kakera||{};ST.kakeraPend=ST.kakeraPend||{};if(ST.kakera[k])return 0;
+  let r=null;if(Island.connected&&typeof Island.material==='function'){try{r=await Island.material({id:'fushigi-kakera',count:1});}catch(e){r=null;}}
+  if(r){ST.kakera[k]=ymd();delete ST.kakeraPend[k];}else ST.kakeraPend[k]=1;
+  await saveST();return r?1:0;}
+async function retryKakera(){if(!ST||!ST.kakeraPend)return;let n=0;for(const k of Object.keys(ST.kakeraPend)){if(ST.kakera&&ST.kakera[k]){delete ST.kakeraPend[k];continue;}n+=await giveKakera(k);}
+  if(n)toast(`🔮 ふしぎの かけらを ${n}こ 見つけた！ ホームの こうかんじょで つかえるよ`);}
 async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),selfN=main.filter(x=>x.r==='self').length,total=main.length;
   let starMsg='',stamp=0;
-  if(!partial&&S.mode==='unit'&&total>=5){const u=S.unit,o=ST.units[u.id]||{star:0};
-    if(selfN>=4){if(!o.star){o.star=1;o.starDay=ymd();stamp=1;starMsg='☆ クリア！';const cs=u.unit.courses,i=cs.indexOf(u);if(cs[i+1])starMsg+=`\n「${cs[i+1].name}」が ひらいたよ`;}
+  if(!partial&&S.mode==='unit'&&total>=Math.min(5,unitLive(S.unit))&&total>0){const u=S.unit,o=ST.units[u.id]||{star:0};
+    if(total>=5?selfN>=4:selfN>=total){if(!o.star){o.star=1;o.starDay=ymd();stamp=1;starMsg='☆ クリア！';const cs=u.unit.courses,i=cs.indexOf(u);if(cs[i+1])starMsg+=`\n「${cs[i+1].name}」が ひらいたよ`;}
       else if(o.star===1&&o.starDay!==ymd()){o.star=2;o.starDayB=ymd();stamp=2;starMsg='★ ていちゃく！　すごい！';}
       else if(o.star===1){stamp=1;starMsg='☆ クリア！（★は、べつの 日に もう一ど できたら もらえるよ）';}
       else{stamp=2;starMsg='★ ていちゃく ずみ！';}}
-    else starMsg='5もんの うち 4もん ヒントなしで できたら ☆ だよ';
+    else starMsg=total>=5?'5もんの うち 4もん ヒントなしで できたら ☆ だよ':'ぜんぶ ヒントなしで できたら ☆ だよ';
     ST.units[u.id]=o;if(o.star&&typeof Island.progress==='function'&&Island.connected)Island.progress({id:u.id,name:plainTx(u.name),star:o.star,area:AREAS[u.area].name}).catch(()=>{});refreshMarks();}
   /* まとめテスト：観点ごとに じぶんで（ヒントなし）・ヒントで・もんだいの 数。☆★・クリアには かんけい しない */
   let TK=null;
@@ -694,6 +703,10 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
       unit:S.unit?S.unit.id:undefined,hw:S.hw||undefined,skills:Object.values(by),notes:notesPayload(),due:dueList(),
       ...(TK&&!partial?{test:{unit:S.unit.unit?S.unit.unit.id:S.unit.id,name:plainTx(S.unit.name).replace(/\u200b/g,'').trim().slice(0,40),chi:TK.chi,shi:TK.shi}}:{})});}catch(e){}
     refreshWallet();}
+  /* 0.28.8：ふしぎの かけら（ホームの 5島 共通の 決まり 2026-12-16）。単元の コースが ぜんぶ ★ に なったら 1こ。
+     前から ★が そろって いた 単元も、つぎに その 単元の コースを おえた ときに 1回。わたせなかった ときは 島を ひらいた とき・つぎに おえた ときに もう一度 */
+  let kakeraN=0;
+  if(!partial&&S.mode==='unit'&&S.unit&&S.unit.unit){const uu=S.unit.unit;if(unitAllStar(uu))kakeraN=await giveKakera('unit:'+uu.key);}
   const tags=[...new Set(res.map(x=>x.q.tag).filter(Boolean))],nd=tags.map(t=>ST.mem[t]&&nextDay(ST.mem[t])).filter(Boolean).sort()[0];
   const again=res.filter(x=>x.q._again).length;
   const ev=S.events.map(e=>e.add?`📒 ノートに「${labelOf(e.add)}」を かいたよ`:`🎉 ノートの「${labelOf(e.done)}」を クリア！`);
@@ -703,7 +716,7 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
   $('#rTitle').textContent=partial?'ここまで できたよ':'おわり！';
   $('#rBig').innerHTML=TK?['chi','shi'].filter(k=>TK[k].total).map(k=>{const b=TK[k];return `<span class="tline">${k==='chi'?'📘 しる・できる':'💡 かんがえる'}　${starsOf(b.self,b.total)}　${b.total}もん中 ${b.self}もん じぶんで できた${b.hint?`（ヒントで ${b.hint}もん）`:''}</span>`;}).join('')
     :rb(`${total}もん ちゅう ${selfN}もん ヒントなしで できたよ`+(starMsg?`\n${starMsg}`:''));
-  $('#rLine').innerHTML=rb([TK&&main.some(x=>x.r!=='self')?'まちがえた もんだいを れんしゅう してから、もう いちど テストしてみよう':'',again?`🔁 その場で もう一ど ちょうせん：${again}もん`:'',...ev,nd?`📅 つぎの ふくしゅう：${nd===ymd()?'きょう':daysBetween(ymd(),nd)===1?'あした':daysBetween(ymd(),nd)+'日ご'}`:'',g?`🪙 コイン ＋${g.coin}　💧 りかの そざい ＋${g.material}`:''].filter(Boolean).join('\n'));
+  $('#rLine').innerHTML=rb([TK&&main.some(x=>x.r!=='self')?'まちがえた もんだいを れんしゅう してから、もう いちど テストしてみよう':'',again?`🔁 その場で もう一ど ちょうせん：${again}もん`:'',...ev,nd?`📅 つぎの ふくしゅう：${nd===ymd()?'きょう':daysBetween(ymd(),nd)===1?'あした':daysBetween(ymd(),nd)+'日ご'}`:'',g?`🪙 コイン ＋${g.coin}　💧 りかの そざい ＋${g.material}`:'',kakeraN?'🔮 ふしぎの かけらを 1こ 見つけた！ ホームの こうかんじょで つかえるよ':''].filter(Boolean).join('\n'));
   if(!partial&&selfN===total)tone([523,659,784,1047],0.25);
   const R=$('#rBtns');R.innerHTML='';const mk=(t,cls,fn)=>{const b=document.createElement(fn?'button':'a');if(fn){b.type='button';b.addEventListener('click',fn);}b.className='btn '+cls;b.textContent=t;R.appendChild(b);return b;};
   let first;
@@ -749,7 +762,7 @@ if(ARRIVE)$('#sTitle').classList.remove('on');else $('#tGo').focus({preventScrol
     $('#tBook').textContent=`📖 ${nm||''}${gr?`（${gr}ねんせい）`:''}　キーボードでも できるよ`;
     await loadHero((Island.profile&&Island.profile.hero)||{gender:'boy'});refreshWallet();}
   else await loadHero({gender:'boy'});
-  try{await loadRV();await loadData();await loadST();sendProgress();refreshMarks();const D=dueTags(),d=D.length;if(d){const as=[...new Set(D.map(tagArea))].filter(Boolean);$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ`+(as.length===1?`（${AREAS[as[0]].name}）`:'');visitedAnnai=true;}}catch(e){}
+  try{await loadRV();await loadData();await loadST();sendProgress();refreshMarks();retryKakera();const D=dueTags(),d=D.length;if(d){const as=[...new Set(D.map(tagArea))].filter(Boolean);$('#hint').hidden=false;$('#hint').textContent=`🔁 きょうの ふくしゅうが ${d}こ あるよ`+(as.length===1?`（${AREAS[as[0]].name}）`:'');visitedAnnai=true;}}catch(e){}
   if(await startFromHomework())return;
   if(ARRIVE){start();return;}
   $('#tGo').focus({preventScroll:true});

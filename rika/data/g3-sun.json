@@ -859,8 +859,7 @@
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
    "kan": "shi",
-   "no": "り3-388",
-   "hold": "figure"
+   "no": "り3-388"
   },
   {
    "kind": "choice",
@@ -965,7 +964,6 @@
      "alt": "記ろく用紙の まん中に 立てた ぼうと、そばに おいた 方{位|い}じしん"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.sun.q36",
    "level": "basic",
    "skill": "rika.g3.B.sun.u2#move",
@@ -995,7 +993,6 @@
      "alt": "手に 持った 方{位|い}じしんと、木の 方を さす 矢印"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.sun.q37",
    "level": "basic",
    "skill": "rika.g3.B.sun.u4#tools",
@@ -1025,7 +1022,6 @@
      "alt": "日なたと 日かげの 地面の 温度の ぼうグラフ（午前9時・正午）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.sun.q38",
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
@@ -1055,7 +1051,6 @@
      "alt": "日なたと 日かげの 地面の 温度の ぼうグラフ（午前9時・正午）"
     }
    ],
-   "hold": "figure",
    "id": "rika.g3.sun.q39",
    "level": "basic",
    "skill": "rika.g3.B.sun.u3#temp",
