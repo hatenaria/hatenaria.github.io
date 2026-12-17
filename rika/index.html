@@ -53,7 +53,7 @@ body.kb button:focus-visible,body.kb button:focus,body.kb a:focus{outline:5px so
 #hud button,#hud .pill{pointer-events:auto}
 .pill{position:fixed;top:calc(12px + env(safe-area-inset-top));padding:6px 18px;border-radius:999px;min-height:46px;box-sizing:border-box;
   background:var(--paper);color:var(--ink);font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px;box-shadow:0 4px 0 var(--shadow)}
-#place{left:calc(14px + env(safe-area-inset-left));background:#4fb3d9;color:#fff;box-shadow:0 4px 0 #2f84a8;transform:rotate(-2deg)}
+#place{left:calc(14px + env(safe-area-inset-left));background:#4fb3d9;color:#fff;box-shadow:0 4px 0 #2f84a8}
 #wallet{left:calc(14px + env(safe-area-inset-left));top:calc(66px + env(safe-area-inset-top));color:#a8700a;display:none}
 #wallet.on{display:flex}
 #wallet .dr{color:#2f84a8}
@@ -79,7 +79,7 @@ body.kb button:focus-visible,body.kb button:focus,body.kb a:focus{outline:5px so
 #toast.on{display:block;animation:pop .3s ease-out}
 /* ---------- 共通の 部品 ---------- */
 .ntag{display:inline-flex;align-items:center;gap:6px;background:var(--ac);color:#fff;font-weight:900;font-size:20px;padding:6px 20px;border-radius:999px;
-  transform:rotate(-2deg);box-shadow:0 4px 0 var(--acd);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+  box-shadow:0 4px 0 var(--acd);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
 .ntag.big{font-size:28px;padding:8px 26px}
 .xbtn{flex:0 0 auto;min-height:56px;min-width:56px;padding:0 20px;border:none;border-radius:999px;background:#fff;color:var(--ink2);font-size:20px;font-weight:900;
   box-shadow:0 5px 0 var(--shadow)}
@@ -363,8 +363,8 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 .nbox li small{white-space:nowrap}
 
 </style>
-<script src="js/b1.js?v=0.29.0"></script>
-<script src="js/b2.js?v=0.29.0"></script>
+<script src="js/b1.js?v=0.29.1"></script>
+<script src="js/b2.js?v=0.29.1"></script>
 <style>.skipT #sTitle{display:none!important}
 [hidden]{display:none!important}</style>
 </head>
@@ -372,7 +372,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <canvas id="cv"></canvas>
 
 <div id="sTitle" class="screen on">
-  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.29.0" alt="">りか アイランド</div>
+  <div class="title"><img src="../assets/home/isle_rika.webp?v=0.29.1" alt="">りか アイランド</div>
   <div class="sub" id="tBook">キーボードでも できるよ</div>
   <div class="keys">⌨ やじるしで あるく　Enter・↑で はいる　M で いきさき</div>
   <button class="big" id="tGo" type="button">しまに おりる</button>
@@ -383,7 +383,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">💧 <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょを しらべてみよう</div>
   <button id="goto" type="button" aria-keyshortcuts="M">🗺 いきさき</button>
-  <div id="ver">りか アイランド v0.29.0</div>
+  <div id="ver">りか アイランド v0.29.1</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -404,7 +404,7 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
 <div id="annai" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
   <div class="card paper" id="aPanel">
     <div class="chead"><span class="ntag" id="aTitle">りかの あんないじょ</span><button class="xbtn" id="aClose" type="button">✕ とじる</button></div>
-    <img class="bld" src="assets/island/bld_annai.webp?v=0.29.0" alt="">
+    <img class="bld" src="assets/island/bld_annai.webp?v=0.29.1" alt="">
     <button class="mapbtn" id="aMap" type="button">🗺 りかの ちず（3〜6年の つながりと すすみぐあい）</button>
     <div id="aHelp">
       <h3>りかの しまの あそび方</h3>
@@ -450,9 +450,9 @@ button,a.btn,.ntag,h2,h3,.pill,.nm,.lk,.keys,.sub,.title{text-wrap:balance}
   </div>
 </div>
 
-<script src="js/b3.js?v=0.29.0"></script>
-<script src="js/b4.js?v=0.29.0"></script>
+<script src="js/b3.js?v=0.29.1"></script>
+<script src="js/b4.js?v=0.29.1"></script>
 <div id="rotate"><div>📱↻</div>よこむきに してね</div>
-<script src="js/b5.js?v=0.29.0"></script>
+<script src="js/b5.js?v=0.29.1"></script>
 </body>
 </html>
