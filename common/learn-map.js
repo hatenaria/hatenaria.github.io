@@ -16,7 +16,7 @@
 // cells の soon：まだ ない マスに 出す ことば（ふつう「じゅんびちゅう」。'' で 出さない。例：'せいかつかで まなぶよ'）。strands の note：行の 名前の 下の 小さい せつめい
 
 import { rich } from './quiz-kit.js';
-import { installFitText } from './fit-text.js?v=0.75.3';
+import { installFitText } from './fit-text.js?v=0.76.0';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 const plainText = (s) => String(s ?? '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
 
@@ -29,7 +29,7 @@ const CSS = `
 .lm-sheet{position:relative;width:min(1600px,100%);display:flex;flex-direction:column;border-radius:clamp(22px,4vh,34px);min-height:0;
   background:#fbf6e8 radial-gradient(#efe4c8 2px,transparent 2.5px) 0 0/22px 22px;box-shadow:0 6px 0 #e3d6bb,0 18px 40px rgba(0,0,0,.25);overflow:hidden}
 .lm-top{display:flex;align-items:center;gap:10px;padding:clamp(8px,1.6vh,16px) 16px clamp(4px,.8vh,8px);flex-wrap:wrap}
-.lm-tag{display:inline-block;padding:clamp(4px,.8vh,7px) 22px;border-radius:999px;background:var(--lm-ac);color:#fff;font-size:clamp(18px,3vh,23px);font-weight:900;transform:rotate(-2deg);box-shadow:0 4px 0 var(--lm-acd)}
+.lm-tag{display:inline-block;padding:clamp(4px,.8vh,7px) 22px;border-radius:999px;background:var(--lm-ac);color:#fff;font-size:clamp(18px,3vh,23px);font-weight:900;box-shadow:0 4px 0 var(--lm-acd)}
 .lm-tabs{display:flex;gap:8px;margin-left:auto;margin-right:auto}
 .lm button{font-family:inherit;color:inherit;border:none;cursor:pointer;touch-action:manipulation}
 .lm button:focus-visible{outline:4px solid #3b82f6;outline-offset:2px}

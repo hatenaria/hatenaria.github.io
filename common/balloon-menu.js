@@ -5,16 +5,16 @@
 //  ・↑↓ は 下の ボタン、Enter で けってい、Esc・Backspace で やめる
 //  ・島へ とぶ 前に クラスの 設定を 読みなおす（さいだい 3秒）。島へは ?arrive=balloon（14-10）
 // 島の CSS と まざらない ように、ぜんぶ .hb の 中に 書く
-import { ISLANDS, islandWhy } from './islands.js?v=0.75.3';
+import { ISLANDS, islandWhy } from './islands.js?v=0.76.0';
 
-const BG = 'assets/home/bg_islands.webp?v=0.75.3';
+const BG = 'assets/home/bg_islands.webp?v=0.76.0';
 const CSS = `
 .hb{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:rgba(20,40,60,.45);padding:10px;
   font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:#3a3226;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .hb *{box-sizing:border-box}
 .hb-m{position:relative;width:min(980px,96vw);max-height:94vh;overflow:auto;padding:26px 30px;border-radius:32px;
   background:linear-gradient(#cdefff,#fffaf0 55%);box-shadow:0 6px 0 #e3d6bb,0 16px 40px rgba(0,0,0,.22)}
-.hb-m h2{display:table;margin:0 auto 18px;padding:6px 26px;border-radius:999px;background:#4fb8cf;color:#fff;font-size:25px;font-weight:900;transform:rotate(-2deg);box-shadow:0 4px 0 #2f8ea5}
+.hb-m h2{display:table;margin:0 auto 18px;padding:6px 26px;border-radius:999px;background:#4fb8cf;color:#fff;font-size:25px;font-weight:900;box-shadow:0 4px 0 #2f8ea5}
 .hb-sea{position:relative;height:300px;border-radius:22px;overflow:hidden;margin-bottom:16px;background-size:cover;background-position:center 30%;background-repeat:no-repeat}
 .hb-track{position:absolute;left:0;top:0;height:100%;display:flex;gap:24px;align-items:center;transition:transform .55s cubic-bezier(.3,.9,.3,1)}
 .hb-isle{flex:0 0 180px;height:220px;border:none;background:none;position:relative;cursor:pointer;transform:scale(.72);transition:transform .45s;font:inherit;color:inherit;padding:0}
@@ -58,7 +58,7 @@ export function openBalloonMenu(o) {
   const root = new URL('./', o.homeUrl);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // ホームの 絵：isle_home（画像依頼セット17）。とどくまでは じぶんの いえの 絵を 島の 上に のせる
-  const dests = [{ id: 'home', name: 'ホーム', icon: '🏠', url: o.homeUrl, why: '', img: new URL('assets/home/isle_home.webp?v=0.75.3', root).href, alt: new URL('assets/home/bld_house.webp?v=0.75.3', root).href }];
+  const dests = [{ id: 'home', name: 'ホーム', icon: '🏠', url: o.homeUrl, why: '', img: new URL('assets/home/isle_home.webp?v=0.76.0', root).href, alt: new URL('assets/home/bld_house.webp?v=0.76.0', root).href }];
   for (const is of ISLANDS) {
     const here = is.subject === o.subject;
     const u = new URL(is.url, root); u.searchParams.set('arrive', 'balloon');
