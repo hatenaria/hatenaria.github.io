@@ -547,6 +547,22 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
 #play .qk-opts.qk-ch.qk-mid2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}
 #play .qk-opts.qk-ch.qk-mid3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px}
 #play .qk-opts.qk-ch.qk-mid.qk-mid1{grid-template-columns:minmax(0,1fr);max-width:520px}
+/* 足す 5年：まとめの 表・カレンダー */
+#pBody .sumafter{font-size:20px;font-weight:700;margin-top:6px;text-align:center;min-height:0}
+#pBody .calwrap{display:flex;gap:14px;width:100%;align-items:flex-start}
+#pBody .calrows{display:flex;flex-direction:column;gap:8px;flex:0 0 30%}
+#pBody .calrow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 3px 0 #e8dcc2;font-size:17px}
+#pBody .calrow img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 10%}
+#pBody .calrow.cur{outline:3px solid var(--ac)}#pBody .calrow .cald{margin-left:auto;font-weight:700}
+#pBody .calright{flex:1;min-width:0}
+#pBody .calms{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#pBody .calm,#pBody .calc{border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 #e8dcc2;font:inherit;font-weight:800;cursor:pointer;color:inherit}
+#pBody .calm{font-size:20px;padding:10px 0}
+#pBody .calhd{font-weight:900;font-size:18px;margin-bottom:4px}
+#pBody .calg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#pBody .calc{font-size:16px;padding:6px 0;position:relative;min-height:34px}
+#pBody .calc img{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 10%}
+#pBody .calm.ng,#pBody .calc.ng{opacity:.4}#pBody .calm.ans,#pBody .calc.ans{outline:3px solid #f2a33a}
 /* 足す 5年：道あんないを 言う（地図と 選択肢を ならべる） */
 #pBody .saywrap{display:flex;gap:12px;align-items:center;width:100%}
 #pBody .saywrap .tmap{flex:0 0 46%;max-width:46%}
@@ -592,7 +608,7 @@ body.lm-open #hud,body.lm-open [data-island=home]{visibility:hidden}
   <button class="pill" id="gradePill" type="button" hidden>🎒 <span id="gpN">1</span>ねんせい　かえる</button>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span>⭐ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">いきたい ばしょに タッチしてね</div>
-  <div id="ver">えいごの しま v0.9.34</div>
+  <div id="ver">えいごの しま v0.9.35</div>
   <button id="act" class="off" type="button">はいる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -711,7 +727,7 @@ const EIGO2={"words":{"pizza":{"en":"pizza","img":"pizza"},"pancakes":{"en":"pan
 
 (()=>{
 'use strict';
-const APP_VERSION='0.9.34',APP_ID='eigo-island';
+const APP_VERSION='0.9.35',APP_ID='eigo-island';
 const $=s=>document.querySelector(s);
 const QS=new URLSearchParams(location.search);
 function h(tag,attrs,...kids){const e=document.createElement(tag);
@@ -1656,9 +1672,12 @@ function talkRounds2(u){const d=u.def,k=nChoices(),hs=hostsOf(u),who=i=>hs[Math.
   /* 校閲（hero）：1人ずつ「あこがれの 人 → その 人の こと」の じゅんで。He／She を その 人に 合わせる */
   if(d.k==='hero'||d.k==='who'){/* who（5年 Unit 4）も 同じ しくみ */const [A,...T]=d.talk,ok=x=>u.words.includes(x.w),used=new Set();
     for(let j=0;j<2;j++){const w=hs[Math.min(hs.length-1,j)],t=T[j%T.length],it=pick(t.items.filter(x=>ok(x)&&!used.has(x.w)))||pick(t.items.filter(ok));if(!it)continue;used.add(it.w);
+      /* 足す 5年（あこがれの 人を 表に）：hero の 1人めは「どんな 人」と「とくいな こと」を 両方 聞く（さいごに 表に まとめる） */
+      const it2=d.k==='hero'&&j===0&&T.length>1?pick(T[1].items.filter(x=>ok(x)&&!used.has(x.w)&&/^She /.test(x.line)===/^She /.test(it.line))):null;if(it2)used.add(it2.w);
       const she=/^She /.test(it.line),hp=A.items.filter(x=>ok(x)&&!used.has(x.w)&&(/friend|teacher/.test(x.w)||(she?/mother|sister/.test(x.w):/father|brother/.test(x.w))));const hi=pick(hp)||pick(A.items.filter(ok));used.add(hi.w);
       R.push({who:w,q:A.q,qpic:null,zoom:null,line:hi.line,tag,reply:softReply,memo:{choices:wordChoices(hi.w,A.items.map(x=>x.w).filter(x=>u.words.includes(x)),k),ans:hi.w}});
-      R.push({who:w,kind:'tell',line:it.line,tag,memo:{choices:wordChoices(it.w,t.items.map(x=>x.w).filter(x=>u.words.includes(x)),k),ans:it.w},reply:t.reply||['I see.','Nice!']});}
+      R.push({who:w,kind:'tell',line:it.line,tag,memo:{choices:wordChoices(it.w,t.items.map(x=>x.w).filter(x=>u.words.includes(x)),k),ans:it.w},reply:t.reply||['I see.','Nice!'],hero:j===0?hi.w:null,trait:j===0?1:0});
+      if(it2)R.push({who:w,kind:'tell',line:it2.line,tag,memo:{choices:wordChoices(it2.w,T[1].items.map(x=>x.w).filter(x=>u.words.includes(x)),k),ans:it2.w},reply:T[1].reply||['I see.','Nice!'],trait:2});}
     return R;}
   const used=new Set();
   /* 足す 問題（3年）：ug の ある 話は その 学年だけ。kq：答えの 文が ほかの 話と 同じ ときは、番号の キーに 質問を 入れる */
@@ -1694,7 +1713,7 @@ function talkRounds2(u){const d=u.def,k=nChoices(),hs=hostsOf(u),who=i=>hs[Math.
     else if(t.type==='tell'&&t.preFrom!=null){/* 校閲（作りかえ・先生 2026-12-09）：「I like 〜. I'm good at 〜.」の 2文を 聞いて、とくいな ことを えらぶ。まちがいに すきな ことを 入れる */
       const pp=d.talk[t.preFrom].items.filter(x=>x.w!==it.w&&u.words.includes(x.w)&&deco(x)),pr=pick(pp);
       const two=pr?wordChoices(it.w,[pr.w],2):[],rest=wordChoices(it.w,mp.filter(x=>x!==(pr&&pr.w)),k).filter(c=>c.id!==it.w).slice(0,Math.max(0,k-2));
-      R.push({who:w,kind:'tell',pre:pr?pr.line:null,line:it.line,tag,memoQ:t.memoQ,memo:{choices:pr?shuffle([...two,...rest]):wordChoices(it.w,mp,k),ans:it.w},reply:t.reply||['I see.','Nice!']});}
+      R.push({who:w,kind:'tell',pre:pr?pr.line:null,preW:pr?pr.w:null,line:it.line,tag,memoQ:t.memoQ,memo:{choices:pr?shuffle([...two,...rest]):wordChoices(it.w,mp,k),ans:it.w},reply:t.reply||['I see.','Nice!']});}
     else if(t.type==='tell'){/* 足す 4年：ansW（答えの ことばを 絵と べつに）・ansPool（まちがいを えらぶ なかま）・opts（文字の 選択肢、さいしょが 答え）・pre（先に 言う 文）・mid（子どもが 間で たずねる） */
       let ch,ans=it.ansW||it.w;
       if(it.opts&&it.optsAns!=null){/* 足す 5年：⭕ できる／❌ できない は ならびを かえない */ch=it.opts.map((x,i)=>({id:'o'+i,kind:'text',t:x}));ans='o'+it.optsAns;}
@@ -1703,6 +1722,18 @@ function talkRounds2(u){const d=u.def,k=nChoices(),hs=hostsOf(u),who=i=>hs[Math.
       else ch=it.ansPool?shuffle([ans,...shuffle(it.ansPool.filter(x=>x!==ans&&W[x])).slice(0,k-1)]).map(x=>W[x].g==='num'?{id:x,kind:'num',w:x,lab:NUM_EN[W[x].num]}:{id:x,kind:'img',w:x,lab:W[x].en.replace(/([^A-Z])\.$/,'$1')}):wordChoices(it.w,mp,k);
       R.push({who:it.by||w,intro:!!it.by,kind:'tell',line:it.line,pre:it.pre||null,kidPre:t.pre,kidMid:t.mid,key:t.kp?tk(t,it):undefined,note:t.note,tag,memoQ:it.memoQ||t.memoQ,memo:{choices:ch,ans},reply:t.reply||['I see.','Nice!']});}}
   return R;}
+/* 足す 5年：まとめの 表・カレンダーの 中身（インタビューで 聞いた ことから 作る） */
+const SUM2={
+  hobby:(rs,u)=>{const tr=rs.filter(r=>r.preW&&r.memo&&r.memo.ans);if(!tr.length)return null;const pool=u.words;
+    return {key:'sum:hobby',tag:tr[0].tag,who:tr[0].who,title:'まとめよう：すきな こと と とくいな こと',heads:['すきな こと','とくいな こと'],
+      rows:tr.map(r=>({lab:PEOPLE[r.who].name,cells:[{ans:r.preW,pool},{ans:r.memo.ans,pool}]}))};},
+  hero:(rs,u)=>{const i=rs.findIndex(r=>r.hero);if(i<0)return null;const a=rs[i],b=rs.find(r=>r.trait===2&&r.who===a.who);const T=u.def.talk;
+    const cells=[{ans:a.hero,pool:T[0].items.map(x=>x.w).filter(x=>u.words.includes(x))},{ans:a.memo.ans,pool:T[1].items.map(x=>x.w).filter(x=>u.words.includes(x))}];
+    if(b)cells.push({ans:b.memo.ans,pool:T[2].items.map(x=>x.w).filter(x=>u.words.includes(x))});
+    return {key:'sum:hero',tag:a.tag,who:a.who,title:`まとめよう：${PEOPLE[a.who].name} の あこがれの 人`,heads:['だれ','どんな 人','とくいな こと'].slice(0,cells.length),
+      rows:[{lab:PEOPLE[a.who].name,cells}],say:[...(i>0&&rs[i-1].who===a.who?[rs[i-1].line]:[]),a.line,...(b?[b.line]:[])]};},
+  birthday:(rs,u)=>{const seen=new Set(),rows=[];for(const r of rs){if(!r.memo||!r.memo.ans||seen.has(r.who))continue;const m=/^dt_(mon_\w+)_(\d+)$/.exec(r.memo.ans);if(!m)continue;seen.add(r.who);rows.push({who:r.who,m:m[1],d:+m[2]});}
+    if(!rows.length)return null;return {cal:true,key:'sum:birthday',tag:rs[0].tag,who:rows[0].who,title:'カレンダーに 書きこもう',rows};}};
 function kidTurn2(u){const kt=u.def.kid;if(!kt)return null;let opts=kt.opts.filter(o=>u.words.includes(o.w)||(W[o.w]&&W[o.w].base&&u.words.includes(W[o.w].base)));if(!opts.length)return null;
   const host=hostsOf(u).slice(-1)[0];
   if(kt.today){const ans='day_'+['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()];const a=opts.find(x=>x.w===ans);
@@ -1752,7 +1783,9 @@ function townMap(m,onPick){const box=h('div',{class:'tmap'});const pct=(x,y)=>`l
 const ROLEQ=[['What would you like?','clerk'],["It's 300 yen.",'clerk'],['How much is it?','cust'],["I'd like a steak, please.",'cust']];
 function talkSession(u,hw){const rounds=window.__forceRounds||talkRounds(u),/* __forceRounds：確かめ用 */two=GRADE>=3;
   const ord=u.k==='order'&&!window.__forceRounds,roleQ=ord?[pick(ROLEQ.filter(x=>x[1]==='clerk')),pick(ROLEQ.filter(x=>x[1]==='cust'))]:[],sumOn=ord&&rounds.some(r=>r.kind==='req')&&rounds.some(r=>r.role==='てんいんさん');
-  openPlay(`🏠 ${u.name}の インタビュー`,rounds.length+roleQ.length+(sumOn?1:0),'mura');const R=SESS={t0:performance.now(),res:[],noteNew:[],noteDone:[],hw:hw||null,alive:true};
+  /* 足す 5年（先生「作る」2026-12-16）：インタビューの あとで まとめる（hobby：すき・とくいを 表に／hero：あこがれの 人を 表に／birthday：カレンダーに 書きこむ） */
+  const sum2=!window.__forceRounds&&SUM2[u.k]&&GRADE>=5?SUM2[u.k](rounds,u):null;
+  openPlay(`🏠 ${u.name}の インタビュー`,rounds.length+roleQ.length+(sumOn?1:0)+(sum2?1:0),'mura');const R=SESS={t0:performance.now(),res:[],noteNew:[],noteDone:[],hw:hw||null,alive:true};
   const face=h('img',{class:'face',alt:''}),house=h('img',{class:'house',alt:''}),nm=h('div',{class:'nm ntag big'});
   const scene=h('div',{class:'iscene'}),bsay=h('button',{class:'say sm',type:'button','aria-label':'もういちど きく',html:SPK}),btxt=h('div',{class:'txt en'});
   const ask=h('div',{class:'ask'}),mt=h('div',{class:'mt'},'📝 インタビュー メモ'),mch=h('div',{class:'qarea'}),hintB=h('button',{class:'btn sub2',type:'button'},'💡 ヒント'),fb=h('div',{class:'fb'}),nextB=h('button',{class:'btn go',type:'button',hidden:true},'つぎへ ▶'),muteT=muteBtn();
@@ -1817,6 +1850,40 @@ function talkSession(u,hw){const rounds=window.__forceRounds||talkRounds(u),/* _
         if(status!=='miss'){sOk();fb.className='fb ok';fb.textContent=`せいかい！ ${why}`;setTimeout(()=>res(status),1300);}
         else{fb.className='fb ng';fb.textContent=`こたえは これ。${why}`;nextB.hidden=false;nextB.onclick=()=>res(status);setTimeout(()=>nextB.focus({preventScroll:true}),80);}}},[],{retry:false});
     muteT.onclick=()=>{stopSay();if(MA)MA.destroy();MA=null;muteT.hidden=true;fb.className='fb';fb.innerHTML=MUTE_MSG;nextB.hidden=false;nextB.onclick=()=>res('skip');};});}
+  function sumHead(sp){const wk=sp.who||'nadia';mch.classList.remove('rolech');setFace(wk);house.src=`assets/${PEOPLE[wk].house}.webp`;nm.textContent=PEOPLE[wk].name;
+    memo.style.visibility='visible';fb.textContent='';fb.className='fb';nextB.hidden=true;hintB.hidden=true;muteT.hidden=true;btxt.textContent='';scene.textContent='';ask.innerHTML='';
+    if(MA){MA.destroy();MA=null;}mt.textContent='📝 '+sp.title;mch.innerHTML='';mch.removeAttribute('data-look');}
+  /* 表：「？」の ますを じゅんに うめる。まちがい 2回で こたえを 見せる（order の 表と 同じ） */
+  function sum2Step(sp){return new Promise(res=>{sumHead(sp);const cells=[];
+    const tb=h('div',{class:'sumtb',style:`grid-template-columns:auto repeat(${sp.heads.length},1fr)`},h('div',{class:'sh'},''),sp.heads.map(x=>h('div',{class:'sh'},x)));
+    sp.rows.forEach(r=>{tb.append(h('div',{class:'sh'},r.lab));for(const c of r.cells){const e=h('div',{class:'sc'},'？');tb.append(e);cells.push({c:e,ans:c.ans,pool:c.pool});}});
+    const opts=h('div',{class:'sumopts'}),after=h('div',{class:'sumafter en'});mch.append(tb,opts,after);const qn=qnoOf(sp.key);if(qn)mch.append(h('div',{class:'qk-no'},'もんだい '+qn));
+    let ci=0,wrong=0,miss=false,tries=0;
+    const show=()=>{cells.forEach((x,k)=>x.c.classList.toggle('cur',k===ci));opts.innerHTML='';const x=cells[ci];
+      for(const w of shuffle([x.ans,...shuffle(x.pool.filter(p=>p!==x.ans&&W[p])).slice(0,3)])){const b=h('button',{class:'qk-b',type:'button'},W[w].img?h('img',{src:W[w].img,alt:''}):null,h('span',{class:'lab'},W[w].ja||W[w].en.replace(/\.$/,'')));
+        b.onclick=async()=>{if(w===x.ans){sOk();x.c.innerHTML='';x.c.append(W[w].img?h('img',{src:W[w].img,alt:''}):'',h('span',null,W[w].ja||W[w].en.replace(/\.$/,'')));x.c.classList.add('ok');ci++;tries=0;
+            if(ci>=cells.length){fb.className='fb ok';fb.textContent=wrong?'できた！':'せいかい！ 表に まとめられたね';opts.innerHTML='';
+              if(sp.say){after.textContent=sp.say.join(' ');for(const l of sp.say){if(!alive())return;await speak(sp.who,l,false);}}
+              setTimeout(()=>res(miss?'miss':wrong?'hint':'self'),1200);}else show();}
+          else{wrong++;tries++;b.disabled=true;b.classList.add('ng');if(wrong===1){const k=noteErr(sp.tag,sp.key);if(k)R.noteNew.push(k);}if(tries>=2){miss=true;fb.className='fb ng';fb.textContent='こたえは これ';const ok=[...opts.children].find(e=>e.dataset.w===x.ans);if(ok)ok.classList.add('ans');}}};
+        b.dataset.w=w;opts.append(b);}};
+    if(!cells.length){res('skip');return;}show();});}
+  /* カレンダー：1人ずつ「なん月」→「なん日」を えらぶ。できたら その 日に 顔を はる */
+  function calStep(sp){return new Promise(res=>{sumHead(sp);let wrong=0,miss=false;
+    const list=h('div',{class:'calrows'},sp.rows.map(r=>h('div',{class:'calrow','data-w':r.who},h('img',{src:`assets/c_${r.who}_smile.webp`,alt:''}),h('b',null,PEOPLE[r.who].name),h('span',{class:'cald'},'？月 ？日'))));
+    const cal=h('div',{class:'calbox'}),opts=h('div',{class:'calopts'});mch.append(h('div',{class:'calwrap'},list,h('div',{class:'calright'},cal,opts)));const qn=qnoOf(sp.key);if(qn)mch.append(h('div',{class:'qk-no'},'もんだい '+qn));
+    let i=0;const MN=['mon_jan','mon_feb','mon_mar','mon_apr','mon_may','mon_jun','mon_jul','mon_aug','mon_sep','mon_oct','mon_nov','mon_dec'];
+    const drawCal=(m,mark)=>{const mi=MN.indexOf(m),days=[31,29,31,30,31,30,31,31,30,31,30,31][mi];cal.innerHTML='';cal.append(h('div',{class:'calhd'},`${mi+1}月`));const g=h('div',{class:'calg'});
+      for(let d=1;d<=days;d++){const c=h('button',{class:'calc',type:'button','data-d':d},String(d));if(mark&&mark.d===d)c.append(h('img',{src:`assets/c_${mark.who}_smile.webp`,alt:''}));g.append(c);}cal.append(g);return g;};
+    const step=()=>{if(i>=sp.rows.length){fb.className='fb ok';fb.textContent=wrong?'できた！':'せいかい！ カレンダーに 書けたね';setTimeout(()=>res(miss?'miss':wrong?'hint':'self'),1400);return;}
+      const r=sp.rows[i];list.querySelectorAll('.calrow').forEach((e,k)=>e.classList.toggle('cur',k===i));opts.innerHTML='';cal.innerHTML='';let tries=0;
+      mt.textContent=`📝 ${PEOPLE[r.who].name} の たんじょうびは なん月？`;
+      const mb=MN.map((m,k)=>{const b=h('button',{class:'calm',type:'button'},`${k+1}月`);b.onclick=()=>{if(m===r.m){sOk();tries=0;pickDay();}else{wrong++;tries++;b.disabled=true;b.classList.add('ng');sNg();if(wrong===1){const kk=noteErr(sp.tag,sp.key);if(kk)R.noteNew.push(kk);}if(tries>=2){miss=true;mb[MN.indexOf(r.m)].classList.add('ans');}}};return b;});
+      opts.append(h('div',{class:'calms'},mb));
+      const pickDay=()=>{opts.innerHTML='';mt.textContent=`📝 ${PEOPLE[r.who].name} の たんじょうびは ${MN.indexOf(r.m)+1}月 なん日？`;let t2=0;const g=drawCal(r.m);
+        g.querySelectorAll('.calc').forEach(c=>c.onclick=()=>{const d=+c.dataset.d;if(d===r.d){sOk();drawCal(r.m,{d,who:r.who});list.querySelectorAll('.calrow')[i].querySelector('.cald').textContent=`${MN.indexOf(r.m)+1}月 ${d}日`;i++;setTimeout(step,900);}
+          else{wrong++;t2++;c.disabled=true;c.classList.add('ng');sNg();if(wrong===1){const kk=noteErr(sp.tag,sp.key);if(kk)R.noteNew.push(kk);}if(t2>=2){miss=true;const a=g.querySelector(`.calc[data-d="${r.d}"]`);if(a)a.classList.add('ans');}}});};};
+    if(!sp.rows.length){res('skip');return;}step();});}
   function sumStep(){return new Promise(res=>{const rows=[];for(let i=0;i<rounds.length;i++){const r=rounds[i];if(r.kind==='req'){const nx=rounds[i+1];rows.push({food:r.memo.ans,yen:nx&&nx.role==='てんいんさん'?nx.memo.ans:null});}}
     const wk=(rounds.find(r=>r.kind==='req')||{}).who||'nadia',who=PEOPLE[wk].name;mch.classList.remove('rolech');setFace(wk);house.src=`assets/${PEOPLE[wk].house}.webp`;nm.textContent=who;
     memo.style.visibility='visible';fb.textContent='';fb.className='fb';nextB.hidden=true;hintB.hidden=true;muteT.hidden=true;btxt.textContent='';scene.textContent='';ask.innerHTML='';
@@ -1838,7 +1905,7 @@ function talkSession(u,hw){const rounds=window.__forceRounds||talkRounds(u),/* _
   (async()=>{
     for(const q of roleQ){if(!alive())return;dots(R.res.length,R.res);setFace((rounds[0]||{}).who||'nadia');const P0=PEOPLE[(rounds[0]||{}).who||'nadia'];house.src=`assets/${P0.house}.webp`;nm.textContent=P0.name;
       scene.textContent='💬 これは だれの ことば？';const st=await roleStep(q);if(!alive())return;R.res.push(st==='skip'?{status:st}:{status:st,pre:true});dots(R.res.length,R.res);memo.style.visibility='hidden';}
-    for(let i=0;i<rounds.length;i++){const r=rounds[i];if(!alive())return;dots(R.res.length,R.res);slots.forEach((s,k)=>s.classList.toggle('cur',k===i));
+    for(let i=0;i<(window.__sumOnly?0:rounds.length);i++){const r=rounds[i];if(!alive())return;dots(R.res.length,R.res);slots.forEach((s,k)=>s.classList.toggle('cur',k===i));
       memo.style.visibility='hidden';ask.innerHTML='';
       if(r.intro){/* 足す（3年 U1）：名前を 聞きとる 回は、名前を かくして 本人が 名のる */curWho=r.who;house.src=`assets/${PEOPLE[r.who].house}.webp`;nm.textContent='？';setFace(r.who);}
       else if(r.who!==curWho){curWho=r.who;const P2=PEOPLE[r.who];house.src=`assets/${P2.house}.webp`;nm.textContent=P2.name;setFace(r.who);scene.textContent='';
@@ -1859,6 +1926,7 @@ function talkSession(u,hw){const rounds=window.__forceRounds||talkRounds(u),/* _
       else{const o=await choose(shuffle((r.reply||['Nice!','Me, too!','I see.']).map(t=>({t}))));await kidSays(o.t);if(!alive())return;setFace(r.who,'smile');}
       const nx=rounds[i+1];if(!nx||nx.who!==r.who){await sleep(200);await speak(r.who,'Thank you. Bye!');if(!alive())return;await kidSays('Bye!');}}
     if(sumOn&&alive()){dots(R.res.length,R.res);const st=await sumStep();if(!alive())return;R.res.push({status:st});dots(R.res.length,R.res);memo.style.visibility='hidden';}
+    if(sum2&&alive()){dots(R.res.length,R.res);const st=await (sum2.cal?calStep(sum2):sum2Step(sum2));if(!alive())return;R.res.push({status:st});dots(R.res.length,R.res);memo.style.visibility='hidden';}
     const kt=two&&alive()?kidTurn(u):null;
     if(kt){const host=kt.host||'kate';curWho=host;house.src=`assets/house_${host}.webp`;nm.textContent=NAME[host];setFace(host);scene.textContent='💬 こんどは あなたが こたえる ばん';
       slots.forEach(s=>s.classList.remove('cur'));
