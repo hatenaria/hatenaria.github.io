@@ -64,9 +64,10 @@ export async function openTower(ctx) {
     m.append(h('h2', {}, '❓ ハテナの とう'),
       h('p', { class: 'body' }, 'まいにち 1かい、いろいろな 教科の ふくしゅうを 3もん。ぜんぶ せいかいで あそびけんが 1まい もらえるよ。'),
       h('p', { class: 'twstreak' }, `🔥 つづけた 日：${rec.day === today || rec.day === yest ? rec.streak || 0 : 0}日　／　これまで ${rec.total || 0}日`),
-      done ? h('p', { class: 'body' }, rec.lastOk ? '✅ きょうの ハテナは クリアしたよ。また あした！' : 'きょうの ハテナは おわったよ。また あした ちょうせん しよう！') : null,
+      done ? h('p', { class: 'body' }, rec.lastOk ? '✅ きょうの ハテナは クリアしたよ。また あした！' : 'きょうの ハテナは おわったよ。また あした ちょうせん しよう！') : '', // 0.77.1：m.append に null を わたすと「null」と 出て いた
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: ctx.closeModal }, 'とじる'),
         done ? null : h('button', { class: 'btn go', 'data-act': 'start', type: 'button', onclick: game }, 'きょうの ハテナに ちょうせん')));
+    ctx.lobby?.(m); // 0.78.0：入口を ロビーに（なかまが 出むかえる）
   });
 
   async function game() {

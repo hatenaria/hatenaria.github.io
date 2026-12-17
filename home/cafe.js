@@ -46,6 +46,7 @@ export async function openCafe(ctx) {
       h('p', { class: 'body' }, 'お客さんが 英語で ちゅうもんするよ。よく きいて、ちゅうもんされた りょうりを 出そう。'),
       h('p', { class: 'body small' }, rec.clears ? `★ クリア　いちばん よい きろく ${rec.best}/8` : '8もん ちゅう 6もん せいかいで クリア。🔊 で なんども きけるよ。'),
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: ctx.closeModal }, 'とじる'), h('button', { class: 'btn go', 'data-act': 'start', type: 'button', onclick: game }, 'おみせを あける')));
+    ctx.lobby?.(m); // 0.78.0：入口を ロビーに（なかまが 出むかえる）
   });
 
   function game() {

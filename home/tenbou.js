@@ -93,6 +93,7 @@ export async function openTenbou(ctx) {
         h('button', { class: 'btn go', 'data-game': 'hoi', type: 'button', onclick: () => quiz('hoi') }, '🧭 ほうい クイズ', h('small', {}, r1.clears ? `★ クリア　いちばん ${r1.best}/8` : '6もん せいかいで クリア')),
         h('button', { class: 'btn go', 'data-game': 'kigo', type: 'button', onclick: () => quiz('kigo') }, '🏫 ちずきごう クイズ', h('small', {}, r2.clears ? `★ クリア　いちばん ${r2.best}/8` : '6もん せいかいで クリア'))),
       h('div', { class: 'row' }, h('button', { class: 'btn', 'data-act': 'close', type: 'button', onclick: ctx.closeModal }, 'とじる')));
+    ctx.lobby?.(m); // 0.78.0：入口を ロビーに（なかまが 出むかえる）
   });
 
   const showMap = () => openModal((m) => {
