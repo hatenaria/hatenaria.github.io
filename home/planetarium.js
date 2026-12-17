@@ -2,6 +2,7 @@
 // 日本（東京の あたり）から 見た よぞらを、きせつ・じこくを えらんで 見る。4年 理科「月と星」：星の 色・ならび方・時間と 位置
 // 「みつけよう」：きょうの よる 見える せいざを、せんなしで さがして タップ → せいざ ずかんに スタンプ（きせつが めぐると ふえる）
 // 星の データ：assets/sky/sky.json（d3-celestial 0.7.35 の データから つくった。BSD-3-Clause）
+import { SKY_STORIES } from './sky-stories.js?v=0.77.0'; // 0.77.0：せいざの おはなし
 export const SKY_VERSION = '0.35.0';
 const LAT = 35.7, LON = 139.7;             // 東京
 const rad = Math.PI / 180, deg = 180 / Math.PI;
@@ -68,7 +69,7 @@ export async function openPlanetarium(ctx) {
     const nameBtn = h('button', { class: 'btn small on', 'data-act': 'skynames', type: 'button', 'aria-pressed': 'true' }, '🔤 なまえ');
     const findBtn = h('button', { class: 'btn small go', 'data-act': 'skyfind', type: 'button' }, '🔍 みつけよう');
     const bookBtn = h('button', { class: 'btn small', 'data-act': 'skybook', type: 'button' }, '📖 せいざ ずかん');
-    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.76.0').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
+    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.77.0').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
     const findBar = h('div', { class: 'skyfindbar', hidden: '' });
     const wrap = h('div', { class: 'skywrap' }, cv,
       h('button', { class: 'skyturn l', 'data-act': 'left', type: 'button', 'aria-label': 'ひだりを むく' }, '◀'),
@@ -111,7 +112,7 @@ export async function openPlanetarium(ctx) {
       const r = wrap.getBoundingClientRect(); W = Math.max(300, r.width); H = Math.max(200, r.height);
       cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      SC = (W / 2) / (2 * Math.tan(55 * rad / 2)); // よこに 110度
+      SC = (Math.max(Math.min(W, H * 2), W * 0.72) / 2) / (2 * Math.tan(55 * rad / 2)); // 0.77.0：ひくい 画面でも 広げすぎない（よこ 150度 くらいまで） // よこに 110度。0.77.0：よこ長の 画面では 大きく せず、見える はんいを ひろげる（高さの 2ばいまでを 110度に）
       draw();
     }
     function draw() {
@@ -271,6 +272,7 @@ export async function openPlanetarium(ctx) {
       if (first) { book.found[st.find.id] = new Date().toISOString().slice(0, 10); await store.set(key, book); }
       findBar.querySelector('b').textContent = `「${st.find.c.n}」を みつけた！`;
       findBar.querySelector('p').textContent = first ? 'せいざ ずかんに スタンプを おしたよ。' : 'まえにも みつけたね。';
+      if (SKY_STORIES[st.find.id] && !findBar.querySelector('[data-act=skystory]')) { const c0 = st.find.c; findBar.querySelector('[data-act=skyquit]')?.before(h('button', { class: 'btn small go', 'data-act': 'skystory', type: 'button', onclick: () => openStory(c0, () => openPlanetarium(ctx)) }, '📖 おはなし')); } // 0.77.0
       draw();
     }
     findBtn.onclick = () => startFind();
@@ -280,18 +282,34 @@ export async function openPlanetarium(ctx) {
       openModal((m2) => {
         m2.className = 'modal sky book';
         m2.append(h('h2', {}, `📖 せいざ ずかん（${got} / ${all.length}）`),
-          h('p', { class: 'body small' }, 'プラネタリウムの「みつけよう」で、きょうの よるの そらから さがすと スタンプが ふえるよ。きせつが かわると さがせる せいざも かわるよ。'),
+          h('p', { class: 'body small' }, 'プラネタリウムの「みつけよう」で、きょうの よるの そらから さがすと スタンプが ふえるよ。見つけた せいざを おすと、おはなしが よめるよ。'),
           h('div', { class: 'skybook', 'data-scroll': '1' }, ...['はる', 'なつ', 'あき', 'ふゆ', 'いつも'].flatMap((s) => {
             const its = all.filter((c) => c.season === s);
             return [h('h3', { class: 'sec' }, s === 'いつも' ? 'いちねんじゅう' : `${s}の そら`), h('div', { class: 'skycards' }, ...its.map((c) => {
               const f = book.found[c.id];
-              const card = h('div', { class: 'skycard' + (f ? ' got' : '') }, f ? shape(c) : h('div', { class: 'skyq' }, '？'), h('b', {}, f ? c.n : '？？？'), f ? h('small', {}, f.replace(/-/g, '/')) : null);
+              // 0.77.0：見つけた せいざは おすと おはなしが よめる
+              const card = f ? h('button', { class: 'skycard got', type: 'button', 'data-story': c.id, onclick: () => openStory(c, () => bookBtn.onclick()) }, shape(c), h('b', {}, c.n), h('small', {}, f.replace(/-/g, '/')), SKY_STORIES[c.id] ? h('span', { class: 'skyread' }, '📖 おはなし') : null)
+                : h('div', { class: 'skycard' }, h('div', { class: 'skyq' }, '？'), h('b', {}, '？？？'));
               return card;
             }))];
           })),
           h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: () => openPlanetarium(ctx) }, 'もどる')));
       });
     };
+    // 0.77.0：せいざの おはなし（むかしの 人が 考えた おはなしと、見つけかた）
+    function openStory(c, back) {
+      const t = SKY_STORIES[c.id]; if (!t) return;
+      const big = shape(c); big.classList.add('big');
+      openModal((m3) => {
+        m3.className = 'modal sky book story';
+        m3.append(h('h2', {}, `📖 ${c.n}`),
+          h('div', { class: 'skystory' }, big, h('div', {},
+            h('h3', { class: 'sec' }, '📜 おはなし'), h('p', { class: 'body' }, t.story),
+            h('h3', { class: 'sec' }, '🔭 見つけかた・まめちしき'), h('p', { class: 'body' }, t.tip),
+            h('p', { class: 'body small skynote' }, 'おはなしは、むかしの 人が ほしを 見て 考えた ものだよ。くにや 本に よって ちがう おはなしも あるよ。'))),
+          h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', onclick: back }, 'もどる')));
+      });
+    }
     const ro = new ResizeObserver(() => resize()); ro.observe(wrap);
     m._cleanup = () => { ro.disconnect(); stopPlay(); };
     requestAnimationFrame(resize);
