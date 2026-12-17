@@ -79,7 +79,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.29.2',APP_ID='rika-island';
+const APP_VERSION='0.29.3',APP_ID='rika-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
@@ -98,7 +98,7 @@ function avoidHud(c,s,x,y,size){c.font=`900 ${size}px "Zen Maru Gothic","Hiragin
     if(y-size>r.bottom+2||y<r.top)continue;
     if(r.left>W/2){if(x+w/2>r.left-6)x=r.left-6-w/2;}else{if(x-w/2<r.right+6)x=r.right+6+w/2;}}
   return x;}
-/* 0.29.2：エリア名の 下に「どんな 学びが できるか」（えいごの しまに そろえる。名前より 小さく、うすめ） */
+/* 0.29.3：エリア名の 下に「どんな 学びが できるか」（えいごの しまに そろえる。名前より 小さく、うすめ） */
 function subLabel(c,t,x,y,fs){c.save();c.font=`700 ${fs}px "Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
   const w=c.measureText(t).width+fs*1.1,hh=fs*1.5;c.fillStyle='rgba(39,66,74,.66)';rr(c,x-w/2,y-hh/2,w,hh,hh/2);c.fill();
   c.fillStyle='#fff';c.fillText(t,x,y+1);c.restore();}
@@ -613,7 +613,7 @@ function showQ(){const q=S.list[S.i];Q={q,done:false};$('#quiz').dataset.area=q.
   hideTalk();drawDots();
   if(CTL){CTL.destroy();CTL=null;}
   $('#qTools').innerHTML='';
-  /* 0.29.2：あなうめの 選択肢は 毎回 まぜる（正しい ことばが いつも 先頭に こない ように） */
+  /* 0.29.3：あなうめの 選択肢は 毎回 まぜる（正しい ことばが いつも 先頭に こない ように） */
   const vq=q.kind==='fill'&&Array.isArray(q.blanks)?{...q,blanks:q.blanks.map(b=>Array.isArray(b.options)?{...b,options:shuffle(b.options)}:b)}:q;
   CTL=KIT.mountQuestion($('#qBody'),vq,{onAnswer:onAns,theme:'island',showHint:false,
     report:Island.features?.report&&Island.askReport?(info)=>Island.askReport({...info,version:APP_VERSION}):undefined});   // 🐞 ほうこく（14-11）
@@ -673,7 +673,7 @@ addEventListener('keydown',e=>{const c=$('#qConfirm');if(c.hidden||!$('#quiz').c
 $('#qQuit').addEventListener('click',()=>{if(!$('#qRes').hidden){const b=$('#rBtns .btn:last-child');if(b)b.click();return;}askQuit();});
 function closeQuiz(){knOff('#qRes');knOff('#qQ');$('#qConfirm').hidden=true;if(CTL){CTL.destroy();CTL=null;}$('#quiz').classList.remove('on');hideTalk();busy=false;S=null;if(started){stepOffDoor();$('#act').focus({preventScroll:true});}}
 
-/* 0.29.2：ふしぎの かけら */
+/* 0.29.3：ふしぎの かけら */
 const unitLive=c=>DATA.questions.filter(q=>q.set===c.key&&!q.hold&&q.level!=='adv').length;
 const unitAllStar=uu=>{const cs=(uu.courses||[]).filter(c=>DATA.questions.some(q=>q.set===c.key&&!q.hold&&q.level!=='adv'));return cs.length>0&&cs.every(c=>(ST.units[c.id]||{}).star===2);};
 async function giveKakera(k){ST.kakera=ST.kakera||{};ST.kakeraPend=ST.kakeraPend||{};if(ST.kakera[k])return 0;
@@ -705,7 +705,7 @@ async function endSet(partial){const res=S.res,main=res.filter(x=>!x.q._again),s
       unit:S.unit?S.unit.id:undefined,hw:S.hw||undefined,skills:Object.values(by),notes:notesPayload(),due:dueList(),
       ...(TK&&!partial?{test:{unit:S.unit.unit?S.unit.unit.id:S.unit.id,name:plainTx(S.unit.name).replace(/\u200b/g,'').trim().slice(0,40),chi:TK.chi,shi:TK.shi}}:{})});}catch(e){}
     refreshWallet();}
-  /* 0.29.2：ふしぎの かけら（ホームの 5島 共通の 決まり 2026-12-16）。単元の コースが ぜんぶ ★ に なったら 1こ。
+  /* 0.29.3：ふしぎの かけら（ホームの 5島 共通の 決まり 2026-12-16）。単元の コースが ぜんぶ ★ に なったら 1こ。
      前から ★が そろって いた 単元も、つぎに その 単元の コースを おえた ときに 1回。わたせなかった ときは 島を ひらいた とき・つぎに おえた ときに もう一度 */
   let kakeraN=0;
   if(!partial&&S.mode==='unit'&&S.unit&&S.unit.unit){const uu=S.unit.unit;if(unitAllStar(uu))kakeraN=await giveKakera('unit:'+uu.key);}
