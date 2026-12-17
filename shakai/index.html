@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- しゃかいの しま v0.42.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
+<!-- しゃかいの しま v0.43.0（ハテナリア）。土台は りかの しま v0.1.1 の 地図。学習の しくみは app.js -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -106,7 +106,7 @@ button{font-family:inherit;color:inherit}
 .big{font-weight:900;border:none;border-radius:999px;background:#d9825a;color:#fff;box-shadow:0 7px 0 #b05f3a;letter-spacing:2px}
 .big:active{transform:translateY(5px);box-shadow:0 2px 0 #b05f3a}
 .pill{background:var(--paper);color:var(--ink);font-weight:900;border:none;border-radius:999px;box-shadow:0 4px 0 var(--shadow)}
-#place{background:#d9825a;color:#fff;box-shadow:0 4px 0 #b05f3a;transform:rotate(-2deg)}
+#place{background:#d9825a;color:#fff;box-shadow:0 4px 0 #b05f3a}
 #hint{background:#fff3d6}
 .dbtn{border:none;border-radius:22px;background:rgba(251,246,232,.95);color:var(--ink2);box-shadow:0 5px 0 var(--shadow)}
 #act{background:#d9825a;color:#fff;font-weight:900;border:6px solid #fff;box-shadow:0 6px 0 #b05f3a}
@@ -116,7 +116,7 @@ button{font-family:inherit;color:inherit}
 .grow select{font-size:22px;min-height:52px;border-radius:999px;padding:0 16px;border:none;box-shadow:0 4px 0 var(--shadow);background:#fff;font-family:inherit;color:var(--ink)}
 /* ---------- 共通の 部品 ---------- */
 .ntag{display:inline-flex;align-items:center;gap:6px;background:var(--ac);color:#fff;font-weight:900;font-size:20px;padding:6px 20px;border-radius:999px;
-  transform:rotate(-2deg);box-shadow:0 4px 0 var(--acd);max-width:100%;line-height:1.45;margin:0}
+  box-shadow:0 4px 0 var(--acd);max-width:100%;line-height:1.45;margin:0}
 .ntag.big{font-size:26px;padding:8px 26px}
 .ntag rt{color:#fff}
 .xbtn{flex:0 0 auto;min-height:56px;min-width:56px;padding:0 20px;border:none;border-radius:999px;background:#fff;color:var(--ink2);font-size:20px;font-weight:900;box-shadow:0 5px 0 var(--shadow)}
@@ -427,7 +427,7 @@ ruby{white-space:nowrap}
   <div class="pill" id="place">しゃかいの しま</div>
   <div class="pill" id="wallet"><span>🪙 <b id="wCoin">0</b></span><span class="dr">🗺️ <b id="wMat">0</b></span></div>
   <div class="pill" id="hint">あんないじょで あそびかたを みてみよう</div>
-  <div id="ver">しゃかいの しま v0.42.0</div>
+  <div id="ver">しゃかいの しま v0.43.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <div id="dpad">
     <span></span><button class="dbtn" data-d="up" type="button" aria-label="うえ">▲</button><span></span>
@@ -591,7 +591,7 @@ const Island = (() => {
   I.init = async ({ appId, subject, commonPath = '../common/', homeButton = true } = {}) => {
     if (!/^https?:$/.test(location.protocol)) { console.info('[学習アイランド] 単独モード'); return I; }
     try {
-      const api = await import(new URL(commonPath + 'island-api.js?v=0.74.4', location.href).href);
+      const api = await import(new URL(commonPath + 'island-api.js?v=0.76.0', location.href).href);
       const c = await api.connect({ appId, subject });
       if (!c) return I; // ホームへ移動中
       Object.assign(I, c, { connected: true });
@@ -619,7 +619,7 @@ const Island = (() => {
 
 (()=>{
 'use strict';
-const APP_VERSION='0.42.0',APP_ID='shakai-island';
+const APP_VERSION='0.43.0',APP_ID='shakai-island';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=0,H=0,DPR=1,T=56,OX=0,OY=0;
