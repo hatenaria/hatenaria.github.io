@@ -544,6 +544,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start')||q.get('back')==='tokkun')document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}</style>
+<style>/* y0_BEGIN 短い 選択肢の 列（v0.66.0） */.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(2):last-child){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(180px,max-content))}.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(3):last-child){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(180px,max-content))}.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(4):last-child){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(180px,max-content))}/* y0_END */</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -553,7 +554,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.65.0</div>
+  <div id="proto">さんすう アイランド v0.66.0</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3289,6 +3290,7 @@ function learnKey(e){
     if(n>hi){L.buf=e.key;n=+e.key;setBox(L.buf);}
     const canGrow=L.buf.length===1&&n*10<=hi;
     if(canGrow)L.kt=setTimeout(()=>answer(+L.buf),900);else answer(+L.buf);return;}
+  if(e.key==='Enter'&&L.buf&&!L.lock&&L.kt){e.preventDefault();clearTimeout(L.kt);L.kt=null;answer(+L.buf);return;} /* y0_：1けたで Enter */
   if(e.key==='Backspace'||e.key==='Escape'){e.preventDefault();L.buf='';clearTimeout(L.kt);setBox('');return;}
   if(KEYS[e.key]){e.preventDefault();moveFocus($('#learn'),e.key);return;}
 }
@@ -7713,6 +7715,90 @@ R.w6_bars=function(f){const C=arr(f.charts).slice(0,2),n=Math.max(1,C.length),TB
       g+=w6_T(bx+band/2,Bt+F*1.05,cat,F,{b:1});});});
   return svg(W,Bt+F*1.9,'<g data-area="1">'+g+'</g>');};
 SUP.w6_bars=['charts','cats','ser','max','step','lab','unit','title','table','ph'];}
+/* y3_BEGIN */
+/* 班3 y3_：3年 見分ける・数える 図を 大きく（先生の メモ「この手の問題も図形を大きく表示したい。どの学年の図形の問題でも」。1年 v0.65.0 と 同じ 考え）。
+   3年の 問題（data/g19.json の "3"）から だけ 使う。もとの 部品（R.*）は かえない。
+   R.y3_lab：もとの 図（of）を そのまま かいて、記号（ア・イ・ウ…、A〜Z）の 字だけ fs の 大きさに（円 ①・三角形 ④⑨・円 ⑪・道 ⑨⑩）。re で 字を えらぶ（時計の 数字）。cr は 道の 図の 記号の 丸の 半径。
+   R.y3_chords：円と 中の 直線（w5_chords と 同じ 線。記号を 大きく、円の 外に）。
+   R.y3_bars：w6_bars と 同じ ぼうグラフを ひくく（字・目もりを 大きく。しりょうの活用 ⑤⑦）。表は 左に。side＝題と はんれいを 右に たてに。fs＝字、ph＝グラフの 高さ、cw＝グラフ 1つの はば。
+   R.y3_tape：w6_tape と 同じ テープ図を ひくく（字と テープを 大きく。2本の ときの ア・イも 大きく）。
+   R.y3_hs：u7_hs（筆算を ならべる）を すきまを つめて 大きく（記号 ア・イ・ウ も 大きく。たし算と ひき算 ⑭）。
+   R.y3_hakari：w5_hakari の 記号を 大きく、目もりの 数字と 重ならない ところ（内がわ）に。「〜まで」の 字は 記号と 重ならない ところへ。 */
+{const y3_T=(x,y,t,s,o)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" text-anchor="${(o&&o.a)||'middle'}" dominant-baseline="middle" font-size="${s}"${o&&o.b?' font-weight="bold"':''} fill="${(o&&o.c)||'#3b2a1a'}"${o&&o.h?' paint-order="stroke" stroke="#fff" stroke-width="7"':''}>${esc(String(t))}</text>`;
+const y3_RED='#c0392b',y3_BLU='#2e6da4',y3_INK='#3b2a1a';
+R.y3_lab=function(f){const o=f&&f.of;if(!o||!o.type||o.type===f.type||!R[o.type])return svg(440,120,'');let s=R[o.type](o);const fs=+f.fs||24,re=new RegExp(f.re||'^[ア-ンA-Z]$');
+ if(f.cr)s=s.replace(/(<circle\b[^>]*?\br=")18("[^>]*fill="#fff")/g,`$1${+f.cr}$2`);   /* 道の 図（w5_roads）の 記号の 丸も 大きく */
+ return s.replace(/<text\b([^>]*?)\bfont-size="[\d.]+"([^>]*)>([^<]*)<\/text>/g,(m,a,b,t)=>re.test(t.trim())?`<text${a}font-size="${fs}"${b}>${t}</text>`:m);};
+SUP.y3_lab=['of','fs','re','cr'];
+R.y3_chords=function(f){const r=130,m=46,cx=r+m,cy=r+m,W=2*(r+m),H=W,P=d=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)];let g=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fdf3d9" stroke="${y3_INK}" stroke-width="3"/>`;
+ arr(f.ch).forEach(([d1,d2,n])=>{const a=P(+d1),b=P(+d2);g+=ln(a[0].toFixed(1),a[1].toFixed(1),b[0].toFixed(1),b[1].toFixed(1),{w:3.5,c:y3_BLU});const q=[cx+(r+24)*Math.cos(d1*Math.PI/180),cy-(r+24)*Math.sin(d1*Math.PI/180)];g+=y3_T(q[0],q[1],n,34,{b:1,c:y3_BLU});});
+ g+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${y3_INK}"/>`;
+ return svg(W,H,'<g data-area="1">'+g+'</g>');};
+SUP.y3_chords=['ch'];
+R.y3_bars=function(f){const C=arr(f.charts).slice(0,2),n=Math.max(1,C.length),TB=arr(f.table),cats=arr(f.cats),S0=arr(f.ser).slice(0,2),mx=Math.max(1,num(f.max,20)),st=Math.max(1,num(f.step,2)),lb=Math.max(st,num(f.lab,st)),un=String(f.unit||'人');
+ const F=Math.max(14,num(f.fs,28)),PH=Math.max(120,num(f.ph,200)),CW=Math.max(160,num(f.cw,250)),GAP=F*1.2,ORG='#f4b183',BLU='#9dc3e6',fill=k=>k?'url(#y3_hp)':ORG;
+ let g=`<defs><pattern id="y3_hp" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="${BLU}"/><line x1="2" y1="0" x2="2" y2="10" stroke="#3b6e95" stroke-width="3"/></pattern></defs>`;
+ const tcw=F*2.3,ttw=TB.length?tcw*4:0,gx0=TB.length?ttw+F*1.2:0,SD=!!f.side&&!TB.length,t=f.ttl?String(f.ttl):'',lw=F*4.2,lgw=S0.length*lw-F*0.6;
+ /* side：題と はんれいを 右に たてに（グラフの 上の 行を へらして、グラフを 高く） */
+ const tl=SD&&t?t.split(' ').reduce((a,w)=>{const L=a[a.length-1];if(L&&twid(L+' '+w)<=twid('あいうえおか'))a[a.length-1]=L+' '+w;else a.push(w);return a;},[]):[],sw=SD?Math.max(F*4.4,...tl.map(x=>twid(x)*F/16*1.06))+F*0.8:0;
+ const W=gx0+n*CW+(n-1)*GAP+sw,tw=t?twid(t)*F/16*1.06:0,one=!t||tw+F+lgw<=W-gx0,hy=F*0.7;let y=hy;
+ const leg=(x0,yy,v)=>{let lx=x0,ly=yy;S0.forEach((s,k)=>{g+=`<rect x="${lx.toFixed(1)}" y="${(ly-F*0.45).toFixed(1)}" width="${F*0.9}" height="${F*0.9}" fill="${fill(k)}" stroke="${y3_INK}" stroke-width="1.5"/>`+y3_T(lx+F*1.15,ly,s.name,F,{a:'start'});if(v)ly+=F*1.4;else lx+=lw;});};
+ if(SD){y=-F*0.75;const x0=W-sw+F*0.8;let yy=F*0.9;tl.forEach(L=>{g+=y3_T(x0,yy,L,F,{a:'start',b:1});yy+=F*1.3;});leg(x0,yy+F*0.4,1);}
+ else if(one){const tot=tw+(t?F:0)+lgw,x0=gx0+Math.max(0,(W-gx0-tot)/2);if(t)g+=y3_T(x0,y,t,F,{a:'start',b:1});leg(x0+tw+(t?F:0),y);}
+ else{g+=y3_T(gx0+(W-gx0)/2,y,t,F,{b:1});y+=F*1.35;leg(gx0+(W-gx0-lgw)/2,y);}
+ const T=y+F*0.7+F*1.45,Bt=T+PH;
+ /* 表（左）：[組, 男子, 女子, 合計] */
+ if(TB.length){const hd=['',S0[0]?S0[0].name:'男子',S0[1]?S0[1].name:'女子','合計'],rh=Math.min(F*1.5,(PH+F*0.5)/(TB.length+1)),ty=T-F*0.6;
+  [hd,...TB].forEach((row,ri)=>{arr(row).slice(0,4).forEach((v,ci)=>{const xx=ci*tcw,yy=ty+ri*rh;g+=`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="${tcw.toFixed(1)}" height="${rh.toFixed(1)}" fill="${ri===0||ci===0?'#fbe8c0':'#fff'}" stroke="#8a5a3c" stroke-width="2"/>`+y3_T(xx+tcw/2,yy+rh/2+1,v,F,{b:String(v)==='?'||ri===0||ci===0,c:String(v)==='?'?'#b96f36':y3_INK});});});
+  g+=y3_T(ttw,ty+(TB.length+1)*rh+F*0.75,`（${un}）`,F,{a:'end'});}
+ /* グラフ */
+ C.forEach((c,ci)=>{const S=c.ser?arr(c.ser):S0,ox=gx0+ci*(CW+GAP),pl=ox+F*(n>1?2.7:1.9),pr=ox+CW-4,Y=v=>Bt-PH*v/mx;
+  if(n>1&&c.tag)g+=y3_T(ox+F*0.5,T-F*0.85,c.tag,F+6,{b:1});
+  for(let v=0;v<=mx+1e-9;v+=st){const big=Math.abs(v/lb-Math.round(v/lb))<1e-9;g+=ln(pl,Y(v).toFixed(1),pr,Y(v).toFixed(1),{c:big?'#9a9a9a':'#cfcfcf',w:big?1.8:1.2});if(big)g+=y3_T(pl-6,Y(v),v,F,{a:'end'});}
+  g+=y3_T(pl+4,T-F*0.85,`（${un}）`,F,{a:'start'});
+  g+=ln(pl,T-4,pl,Bt)+ln(pl,Bt,pr,Bt);
+  const band=(pr-pl)/Math.max(1,cats.length),stk=c.mode==='stacked';
+  cats.forEach((cat,i)=>{const bx=pl+i*band;if(stk){const w=band*0.56,x=bx+band*0.22;let acc=0;S.forEach((s,k)=>{const v=Math.max(0,num(arr(s.values)[i],0));g+=`<rect x="${x.toFixed(1)}" y="${Y(acc+v).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(acc)-Y(acc+v)).toFixed(1)}" fill="${fill(k)}" stroke="${y3_INK}" stroke-width="1.5"/>`;acc+=v;});}
+   else{const w=band*0.34,x0=bx+band*0.16;S.forEach((s,k)=>{const v=Math.max(0,num(arr(s.values)[i],0)),x=x0+k*w;g+=`<rect x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(Bt-Y(v)).toFixed(1)}" fill="${fill(k)}" stroke="${y3_INK}" stroke-width="1.5"/>`;});}
+   g+=y3_T(bx+band/2,Bt+F*0.9,cat,F,{b:1});});});
+ return svg(W,Bt+F*1.55,'<g data-area="1">'+g+'</g>');};
+SUP.y3_bars=['charts','cats','ser','max','step','lab','unit','ttl','table','fs','ph','cw','side'];
+R.y3_tape=function(f){const rows=arr(f.rows).slice(0,2),two=rows.length>1,F=Math.max(16,num(f.fs,28)),W=num(f.w,560),x0=two?F*2.2:10,BW=W-x0-10,BH=two?F*1.4:F*1.7,BR=F*0.38;let g='',y=4;
+ rows.forEach((r,ri)=>{const P=arr(r.parts),tot=P.reduce((a,p)=>a+Math.max(0,num(p.v,1)),0)||1,sc=BW/tot,eq=!!r.eq,wp=r.wpos==='bottom'?'bottom':'top',up=wp==='top';
+  const yb=y+(up?F*1.15+BR+4:4);
+  if(two&&r.tag)g+=y3_T(F*0.8,yb+BH/2,r.tag,F+10,{b:1});
+  let x=x0;const xs=[];P.forEach((p,i)=>{const w=Math.max(0,num(p.v,1))*sc;xs.push([x,x+w]);g+=`<rect x="${x.toFixed(1)}" y="${yb.toFixed(1)}" width="${w.toFixed(1)}" height="${BH.toFixed(1)}" fill="${eq?'#fbe3c8':(i%2?'#cfe3f5':'#fbe3c8')}" stroke="${y3_INK}" stroke-width="2"/>`;x+=w;});
+  const xe=x,br=(a,b,yy,u)=>{const d=u?-BR:BR;return `<path d="M${(a+2).toFixed(1)} ${(yy+d).toFixed(1)} V${yy.toFixed(1)} H${(b-2).toFixed(1)} V${(yy+d).toFixed(1)}" fill="none" stroke="${y3_INK}" stroke-width="2"/>`;};
+  const above=(a,b,t)=>{const yy=yb-4;return br(a,b,yy,false)+y3_T((a+b)/2,yy-BR-F*0.55,t,F);},below=(a,b,t)=>{const yy=yb+BH+4;return br(a,b,yy,true)+y3_T((a+b)/2,yy+BR+F*0.6,t,F);};
+  g+=up?above(x0,xe,r.whole||''):below(x0,xe,r.whole||'');
+  P.forEach((p,i)=>{const lab=p.lab==null?'':String(p.lab);if(!lab)return;const [a,b]=xs[i];g+=up?below(a,b,lab):above(a,b,lab);});
+  y=yb+BH+(up?4+BR+F*1.2:F*0.2)+(ri<rows.length-1?F*0.7:0);
+  if(two&&ri===0)g+=ln(6,(y-F*0.35).toFixed(1),W-6,(y-F*0.35).toFixed(1),{c:'#c9b89a',w:1.5,d:'6 6'});});
+ return svg(W,Math.ceil(y+4),'<g data-area="1">'+g+'</g>');};
+SUP.y3_tape=['rows','fs','w'];
+R.y3_hs=function(f){const its=arr(f.items),gp=num(f.gap,30),ls=num(f.lfs,32);if(!its.length||!R.u7_hs)return svg(440,120,'');
+ const one=its.map(it=>{const s=R.u7_hs(Object.assign({},it,{label:undefined})),m=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),b=s.match(/<g data-area="1">([\s\S]*)<\/g><\/svg>$/);if(!m||!b)return null;
+   const inner=b[1],tm=inner.match(/^<g transform="translate\(([-\d.]+),0\)">([\s\S]*)<\/g>$/),W0=+m[1],x0=tm?+tm[1]:0,body=tm?tm[2]:inner,w=tm?W0-2*x0:W0;return {body,w,h:+m[2],lab:it.label};});
+ if(one.some(o=>!o))return svg(440,120,'');
+ const top=ls*1.25,H=top+Math.max(...one.map(o=>o.h)),W=one.reduce((a,o)=>a+o.w,0)+gp*(one.length-1);let x=0,g='';
+ one.forEach(o=>{g+=`<g transform="translate(${x.toFixed(1)},${top.toFixed(1)})">${o.body}</g>`;if(o.lab!=null)g+=y3_T(x+o.w/2,ls*0.6,o.lab,ls,{b:1,c:y3_RED});x+=o.w+gp;});
+ return svg(W,H,'<g data-area="1">'+g+'</g>');};
+SUP.y3_hs=['items','gap','lfs'];
+R.y3_hakari=function(f){const mxv=+f.max;let s=window.u4_hakari(+f.value||0,mxv,+f.step);if(f.nomax)s=s.replace(/<text[^>]*>[^<]*まで<\/text>/,'');
+ const R0=228,RL=num(f.rl,104),FS=num(f.fs,48),K=246/240,MK=arr(f.marks).map(([v,n])=>{const t=(+v)/mxv*2*Math.PI;return {n,sn:Math.sin(t),cs:-Math.cos(t),x:Math.sin(t)*RL,y:-Math.cos(t)*RL};});
+ for(let it=0;it<30;it++){let mv=false;MK.forEach((a,i)=>MK.forEach((b,j)=>{if(j<=i)return;const dx=b.x-a.x,dy=b.y-a.y,ox=FS*1.9-Math.abs(dx),oy=FS*1.4-Math.abs(dy);if(ox>0&&oy>0){mv=true;let ux=-a.cs-b.cs,uy=a.sn+b.sn;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;if(ux*dx+uy*dy<0){ux=-ux;uy=-uy;}const d=Math.min(ox,oy)/2+1;a.x-=ux*d;a.y-=uy*d;b.x+=ux*d;b.y+=uy*d;}}));if(!mv)break;}   /* 記号どうしが 重なる ときは 横に ずらす */
+ const box=[];let m='';
+ MK.forEach(o=>{const ex=o.sn*(R0-46),ey=o.cs*(R0-46),dx=ex-o.x,dy=ey-o.y,L=Math.hypot(dx,dy)||1,sx=o.x+dx/L*FS*0.62,sy=o.y+dy/L*FS*0.62;
+   m+=`<line x1="${(o.sn*(R0-44)).toFixed(1)}" y1="${(o.cs*(R0-44)).toFixed(1)}" x2="${(o.sn*(R0+4)).toFixed(1)}" y2="${(o.cs*(R0+4)).toFixed(1)}" stroke="#1f5fa8" stroke-width="7" stroke-linecap="round"/>`+
+   (L>FS*0.7?ln(sx.toFixed(1),sy.toFixed(1),ex.toFixed(1),ey.toFixed(1),{w:2,c:'#1f5fa8',d:'5 5'}):'')+
+   `<text x="${o.x.toFixed(1)}" y="${(o.y+FS*0.36).toFixed(1)}" font-size="${FS}" font-weight="bold" fill="#1f5fa8" text-anchor="middle" stroke="#fff" stroke-width="9" paint-order="stroke">${esc(String(o.n))}</text>`;box.push([o.x-FS*0.6,o.y*K-FS*0.6,o.x+FS*0.6,o.y*K+FS*0.6]);});
+ /* 「〜まで」：記号と 重なる ときは 中心の すぐ 下へ（はりは 0 の 上むき） */
+ const mt=s.match(/<text x="0\.0" y="(-?[\d.]+)"([^>]*)>([^<]*まで)<\/text>/);
+ if(mt&&box.length){const tw=twid(mt[3])*30/16,hit=(x,y)=>box.some(b=>x+tw/2>b[0]&&x-tw/2<b[2]&&(y-10)*K+17>b[1]&&(y-10)*K-17<b[3]),c0=[[0,+mt[1]],[0,64],[0,138]];
+  const c=c0.find(([x,y])=>!hit(x,y))||c0[0];if(c!==c0[0])s=s.replace(mt[0],`<text x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}"${mt[2]}>${mt[3]}</text>`);}
+ const j=s.lastIndexOf('</g></svg>');return j>0?s.slice(0,j)+m+s.slice(j):s;};
+SUP.y3_hakari=['value','max','step','nomax','marks','rl','fs'];}
+/* y3_END */
 
 // SUP is descriptive; keys never authorize evaluation or hidden-value labels.
 const ADD_KEYS={"square_arcs":["side","kind","unit"],"polygon":["angle_labels","area_label","base_label","base_labels","center_label","closed","coordinate_grid","corresponding_angles","diagonal_labels","diagonals","diagonals_perpendicular","dimension_segments","edge_labels","equal_edge_marks","grid_step","height","height_label","interior_points","parallel_edge_marks","parallel_edges","right_angle_at","rotation_center","segment_labels","show_degree_labels","symmetry_axis","unit","vertex_labels","vertices"],"cuboid":["dimensions","show_hidden_edges","unit","vertex_coordinates"],"stacked_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"angle":["complementary_angle_label","marked_arc","protractor","ray1_angle_degrees","ray2_angle_degrees","ray_length","show_angle_label","vertex"],"lines":["lines","perpendicular_segments","right_angle_marks","unit"],"coordinate_graph":["axis_labels","connect_points","function","points","show_origin","x_max","x_min","x_tick","y_max","y_min","y_tick"],"survey_plan":["sample_size","topic"],"table":["headers","relationship","values"],"regular_prism":["base_circumradius","base_sides","height","show_hidden_edges","unit"],"labeled_cards":["constraint","distinct","labels","take"],"cube_net":["cell_side_cm","faces","fold_to_cube"],"grouped_bar":["axis_max","axis_min","categories","series","tick_step","value_unit"],"coordinate_grid":["axis_labels","hide_target_point","points","symmetry_axis","tick","x_max","x_min","y_max","y_min"],"regular_polygon_in_circle":["central_angle_label","radius","show_radii","sides","unit"],"cuboid_union":["shared_face_no_overlap","solids","unit"],"pie":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"percent_band":["categories","clockwise","labels_show_percent","percentages","start_angle_degrees","tick_percent","total_count"],"cylinder":["height","height_label","radius","radius_label","unit"],"frequency_table":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"histogram":["class_edges","counts","data","frequency_tick","interval_rule","unit"],"sector":["central_angle_degrees","radius","radius_label","start_angle_degrees","unit"],"scaled_polygon":["original_vertices","scale_factor","target_edge_label","unit"],"unit_strip":["segment","show_partition","unit_count","unit_width"],"container_pair":["arbitrary_unit_mL","containers","display_unit_label","identical_container_geometry","show_common_unit_ticks","show_mL_labels"],"graduated_container":["capacity_dL","labels_every","tick_dL","water_dL"],"rectangle_tiling":["columns","rows","show_internal_edges","tile_height","tile_width"],"fraction_pair":["origin_aligned","rectangles","shared_scale"],"bar":["axis_max","axis_min","categories","orientation","tick_step","unlabeled_intermediate_ticks","value_unit","values"],"measurement_task":["description","estimated_value","unit"],"route":["direct_distance_label","edge_lengths","labels","points","unit"],"sphere":["cut_plane","radius","show_cross_section"],"scale":["major_tick_every","max","min","tick","unit","value"],"shape_change":["after_dimensions_cm","before_dimensions_cm","mass_g","no_material_added_or_removed"],"line":["axis_break","axis_max","axis_min","series","tick_step","value_unit","x_labels"],"angle_pair":["angles_degrees","ray_lengths","show_degree_labels"],"rotation":["direction","quarter_turns","radius","show_degree_label"],"adjacent_angles":["known_labels_degrees","ray_angles_degrees","ray_lengths","target_arc","vertex"],"grid_rectangle":["cell_side_cm","columns","rows","shaded_cells"],"coordinate_space":["axis_max","axis_names","dashed_projection_lines","origin","points","projection","projection_axes_degrees","tick"],"unit_square_union":["cell_side_cm","dimension_labels","occupied_cells","show_internal_edges"],"congruent_polygons":["correspondence","edge_labels","polygons","unit","vertex_labels"],"congruent_triangles_by_angles":["angles_degrees","base_length","correspondence","known_labels","unit"],"triangle_choices":["all_right_triangles","triangles","unit"],"triangle_sides":["side_lengths","unit"],"triangle_angles":["angle_labels","angles_degrees","base_length"],"circle":["circumference_label","diameter_label","radius","unit"],"unit_cube_array":["cell_side_cm","counts","show_hidden_edges"],"cube":["side_length","unit"],"open_box":["inner_dimensions","label_dimensions","unit","wall_thickness_cm"],"price_comparison":["offer_A","offer_B","original_price_yen"],"cylinder_net":["height","radius","rectangle_height_label","rectangle_width_expression","rectangle_width_label","unit"],"point_symmetry":["center","known_distance_label","point_A","target_distance_label","target_point","unit"],"regular_polygon":["circumradius","show_axes","sides"],"binary_tree_spec":["branch_labels","constraint","depth","render_all_leaves"],"complete_graph":["already_done_edges","excluded_vertices","show_edges","vertex_count","vertex_labels"],"grid_circle_estimate":["boundary_cell_weight","boundary_cells","cell_side_cm","circle_center","circle_radius","full_cells","show_cell_counts","show_counts_as_numbers","unit"],"square_minus_circle":["circle_center","circle_radius","shading","square_side","unit"],"triangular_prism":["base_area_label","base_vertices","height","height_label","unit"],"cuboid_approximation":["approximation_rule","bounding_dimensions","irregular_outline","unit"],"scaled_triangle":["angles_degrees","base_length","scale_factor","unit"],"scaled_grid_polygon":["grid_step","scale_factor","vertices"],"map_segment":["end_labels","length_cm","scale_denominator","unit"]};
@@ -7772,6 +7858,131 @@ R.v6_ruler=function(f){const len=Math.max(3,Math.min(10,Math.round(num(f.len,5))
  g+=`<rect x="${X(0).toFixed(1)}" y="${ty}" width="${(X(b)-X(0)).toFixed(1)}" height="${th}" fill="#f4b183" stroke="${INK}" stroke-width="2"/>`;
  return svg(W,ry+96,'<g data-area="1">'+g+'</g>');};
 SUP.v6_ruler=['len','b'];
+/* y4_BEGIN */
+/* 班4 y4_：4年 見分ける・数える 図を 大きく（先生の メモ「どの 学年の 図形の 問題でも 図を 大きく」2026-12-18）。
+   y4_w：もとの 図（of＝もとの type）を そのまま かき、まわりの よはくを けずる（data-tight）。ア・イ・あ・い などの 記号は 画面で 20px 以上に なる 大きさに。
+     lab＝記号の 字の 大きさ（図の 単位。なければ 図の 大きさから きめる）。ldbig＝筆算の ア・イの 箱を 大きく。
+   y4_nets：いくつかの てん開図を 2れつに ならべ、記号は 左に（よこ 1れつより ますが 大きく なる）。
+   y4_gpick：表と、ア・イ・ウの グラフ（s4_gpick と 同じ かき方。グラフを たてに 大きく、題は 表の 上） */
+const y4_K=/^(?:[ア-オ]|[あ-か])$/;
+R.y4_w=function(f){const of=String(f.of||'');if(!of||of.startsWith('y4_')||typeof R[of]!=='function')return svg(440,120,'');
+ const inner=Object.assign({},f,{type:of});delete inner.of;delete inner.lab;delete inner.ldbig;let s=R[of](inner);if(typeof s!=='string')return svg(440,120,'');
+ if(f.ldbig)s=s.replace(/<rect x="([\d.-]+)" y="([\d.-]+)" width="36" height="36" rx="6" fill="#fff" stroke="#c0392b" stroke-width="2.4"\/>(<text [^>]*?)font-size="24"/g,(m,x,y,t)=>`<rect x="${(+x-4).toFixed(1)}" y="${(+y-4).toFixed(1)}" width="44" height="44" rx="7" fill="#fff" stroke="#c0392b" stroke-width="2.6"/>${t}font-size="30"`);
+ const vb=(s.match(/viewBox="([^"]+)"/)||[])[1],v=vb?vb.split(/[\s,]+/).map(Number):[0,0,440,300],k=Math.min(560/v[2],180/v[3]),L=num(f.lab,21/k);
+ s=s.replace(/(<text\b[^>]*\bfont-size=")([\d.]+)("[^>]*>)([^<]*)(<\/text>)/g,(m,a,n,b,t,z)=>y4_K.test(t.trim())?a+Math.max(+n,L).toFixed(1)+b+t+z:m);
+ return /data-tight=/.test(s)?s:s.replace('<svg ','<svg data-tight="1" ');};
+R.y4_nets=function(f){const N=arr(f.nets).map(n=>{const F=arr(n.faces).map(r=>arr(r).map(Number)).filter(r=>r.length===4);if(!F.length)return null;
+  const x0=Math.min(...F.map(r=>r[0])),y0=Math.min(...F.map(r=>r[1])),x1=Math.max(...F.map(r=>r[0]+r[2])),y1=Math.max(...F.map(r=>r[1]+r[3]));return {F,x0,y0,w:x1-x0,h:y1-y0,t:n.t};}).filter(Boolean);
+ if(!N.length)return svg(400,160,'');
+ const C=integer(f.cols,2,4),c=60,lw=58,cg=46,rg=40,m=10,nr=Math.ceil(N.length/C),cw=[],rh=[];
+ N.forEach((n,i)=>{const j=i%C,r=Math.floor(i/C);cw[j]=Math.max(cw[j]||0,n.w*c);rh[r]=Math.max(rh[r]||0,n.h*c);});
+ const cx=j=>m+cw.slice(0,j).reduce((a,b)=>a+b+lw+cg,0),ry=r=>m+rh.slice(0,r).reduce((a,b)=>a+b+rg,0);
+ const W=cx(cw.length-1)+lw+cw[cw.length-1]+m,H=ry(nr-1)+rh[nr-1]+m;let g='',lb='';
+ N.forEach((n,i)=>{const j=i%C,r=Math.floor(i/C),X0=cx(j)+lw+(cw[j]-n.w*c)/2,Y0=ry(r)+(rh[r]-n.h*c)/2;
+  n.F.forEach(([x,y,w,h])=>{g+=`<rect x="${X0+(x-n.x0)*c}" y="${Y0+(n.y0+n.h-(y+h))*c}" width="${w*c}" height="${h*c}" fill="${PALE}" stroke="${INK}" stroke-width="2.6"/>`;});
+  if(n.t)lb+=r2_T(X0-30,Y0+n.h*c/2,n.t,{s:40,c:r8_BL});});
+ return svg(W,H,g+`<g data-area="1">${lb}</g>`);};
+R.y4_gpick=function(f){const Ls=arr(f.lines),xm=positive(f.xmax,5),ym=positive(f.ymax,12),lab=positive(f.lab,2),fs=24,S=num(f.S,420),SX=num(f.SX,300);let g='',x0=10;
+ const ttl=f.title||'□と △の 変わり方',tf=num(f.tf,30);let tw=0,th=0;
+ if(f.tab){const tb=s4_tab(f.tab,0,0,tf);tw=tb[1];th=tb[2];g+=s4_tab(f.tab,x0,48+S/2-th/2,tf)[0];x0+=tb[1]+40;}
+ const ox=x0+44,oy=48+S,X=v=>ox+SX*v/xm,Y=v=>oy-S*v/ym,W=X(xm)+80,H=oy+40;
+ for(let v=0;v<=xm;v++){g+=ln(X(v),Y(0),X(v),Y(ym),{c:GRID,w:1.2});g+=s4_T(X(v),oy+22,v,{s:fs});}
+ for(let v=0;v<=ym;v++){g+=ln(X(0),Y(v),X(xm),Y(v),{c:GRID,w:1.2});if(v%lab===0&&v>0)g+=s4_T(ox-10,Y(v),v,{s:fs,a:'end'});}
+ g+=ln(X(0),Y(0),X(xm),Y(0),{w:2.6})+ln(X(0),Y(0),X(0),Y(ym),{w:2.6})+s4_T(X(xm)+14,oy+22,'□',{s:fs,a:'start'})+s4_T(X(0),Y(ym)-30,'△',{s:fs});
+ g+=s4_T(f.tab?10+tw/2:(X(0)+X(xm))/2,f.tab?48+S/2-th/2-32:14,ttl,{s:tf,b:1});
+ Ls.forEach((c,i)=>{const Q=pts(c.pts).filter(p=>p[0]>=0&&p[0]<=xm&&p[1]>=0&&p[1]<=ym).map(p=>[X(p[0]),Y(p[1])]);if(Q.length<2)return;
+  g+=path('M'+Q.map(p=>p.join(' ')).join(' L'),'none','#49778a',3.4);Q.forEach(p=>g+=dot(p,5.5,'#49778a'));
+  const e=Q[Q.length-1];g+=`<rect x="${e[0]+12}" y="${e[1]-23}" width="46" height="46" rx="7" fill="#fff" stroke="${s4_INK}" stroke-width="2.2"/>`+s4_T(e[0]+35,e[1],c.mark||'アイウエ'[i],{s:34,b:1});});
+ return svg(W,H,g).replace('<svg ','<svg data-tight="1" ');};
+SUP.y4_w=[...new Set(['of','lab','ldbig',...['r8_net','r7_grid','s7_ldiv','line'].flatMap(t=>SUP[t]||[])])];
+SUP.y4_nets=['nets','cols'];SUP.y4_gpick=['tab','lines','xmax','ymax','lab','title','S','SX','tf'];
+try{if(typeof document!=='undefined'&&!document.getElementById('y4css'))document.head.insertAdjacentHTML('beforeend','<style id="y4css">#learn #qkBox .qk:has(img[src*="r1para4"]) .qk-opts .qk-b{padding:2px 4px 2px;line-height:1.05}#learn #qkBox .qk:has(img[src*="r1para4"]) .qk-groups{margin-top:2px}#learn #qkBox .qk:has(img[src*="r1para4"]) .qk-opts .qk-b img{width:168px;height:140px}#learn #qkBox .qk:has(img[src*="r1para4"]) .qk-group>.qk-gname{min-height:36px}#learn #qkBox .qk:has(img[src*="r1para4"]) .qk-group .qk-b img{width:44px;height:37px}</style>');}catch(e){}   /* 班4 y4_：4年 平行な 辺で なかま分け ⑦ の 図を 大きく（方眼の ます 約17px → 約22px。なかまの 箱の 見出しを 少し ひくく して「こたえる」を 画面に のこす） */
+/* y4_END */
+/* y6_BEGIN */
+/* 班6 y6_（6年：見分ける・数える 図を 大きく。先生 1年 かたちあそびの 採否「どの学年の 図形の 問題でも」）。
+   もとの 部品の 図の しくみは そのまま。字を 大きく（y6Big）・図の まわりの よはくを けずる（data-tight）。ますの 数・目もり・長さは かえない（全体を 同じ 倍率で 大きく）。6年の 問題から だけ 使う */
+const y6Big=(s,k)=>String(s).replace(/font-size="([\d.]+)"/g,(m,a)=>`font-size="${(+a*k).toFixed(1)}"`);
+const y6Tight=s=>/data-tight=/.test(s)?String(s):String(s).replace('<svg ','<svg data-tight="1" ');
+const y6Strip=(f,t,ks)=>{const o=Object.assign({},f,{type:t});ks.forEach(k=>delete o[k]);return o;};
+/* 対戦表（D.u7 ④）：字を 1.3倍 */
+R.y6_league=f=>y6Tight(y6Big(R.n3_league(y6Strip(f,'n3_league',['fs'])),num(f.fs,1.3)));
+SUP.y6_league=[...SUP.n3_league,'fs'];
+/* チームの 点（D.u7 ④）：丸と 字を 大きく */
+R.y6_cgraph=f=>y6Tight(y6Big(R.complete_graph(y6Strip(f,'complete_graph',['fs'])),num(f.fs,1.5)).replace(/ r="18" /g,' r="26" '));
+SUP.y6_cgraph=[...SUP.complete_graph,'fs'];
+/* ジュースの もとと 水（比 ⑨）：ますは そのまま、字を 大きく */
+R.y6_mix=f=>y6Tight(y6Big(R.n4_mix(y6Strip(f,'n4_mix',['fs'])),num(f.fs,1.3)));
+SUP.y6_mix=[...SUP.n4_mix,'fs'];
+/* 立体の 面（B.u10 ⑧）：ア・イ・ウの 丸と 字を 大きく */
+R.y6_prism=f=>y6Tight(R.n2_prism(y6Strip(f,'n2_prism',['fr','ffs'])).replace(/<g data-area="1"><circle cx="([-\d.]+)" cy="([-\d.]+)" r="15" fill="#fff" stroke="#3b2a1a" stroke-width="1.5"\/>(<text[^>]*?)font-size="[\d.]+"/g,(m,x,y,t)=>`<g data-area="1"><circle cx="${x}" cy="${y}" r="${num(f.fr,24)}" fill="#fff" stroke="#3b2a1a" stroke-width="2.4"/>${t}font-size="${num(f.ffs,30)}"`));
+SUP.y6_prism=[...SUP.n2_prism,'fr','ffs'];
+/* 方眼の 点（B.u1 ③）：coordinate_grid（対称の 軸・点A）と 同じ 中身を、よはくを 小さく、ますと 字を 大きく かく。「よこ」は x の 目もりの 右に */
+R.y6_cgrid=function(f){const x0=num(f.x_min),x1=Math.max(x0+1,num(f.x_max,5)),y0=num(f.y_min),y1=Math.max(y0+1,num(f.y_max,5)),sx=positive(f.x_tick??f.tick,1),sy=positive(f.y_tick??f.tick,1),C=40,FS=num(f.fs,26),L=FS*1.6,T=FS*1.5,B=FS*1.4,gw=(x1-x0)*C,gh=(y1-y0)*C,al=arr(f.axis_labels),xl=String(al[0]??'x'),Rr=FS*1.1+twid(xl)*FS/16,W=L+gw+Rr,H=T+gh+B,tr=p=>[L+(num(p[0])-x0)*C,T+(y1-num(p[1]))*C];let g='',t='';
+ for(const v of ticks(x0,x1,sx)){g+=ln(...tr([v,y0]),...tr([v,y1]),{c:GRID,w:1.2});const q=tr([v,y0]);t+=n3T(q[0],q[1]+FS*.75,nice(v),{s:FS});}
+ for(const v of ticks(y0,y1,sy)){g+=ln(...tr([x0,v]),...tr([x1,v]),{c:GRID,w:1.2});if(v!==y0){const q=tr([x0,v]);t+=n3T(q[0]-FS*.35,q[1],nice(v),{s:FS,a:'end'});}}
+ g+=ln(...tr([x0,y0]),...tr([x1,y0]),{w:2})+ln(...tr([x0,y0]),...tr([x0,y1]),{w:2});
+ {const q=tr([x1,y0]);t+=n3T(q[0]+FS*.9,q[1]+FS*.75,xl,{s:FS,a:'start',b:1});const r=tr([x0,y1]);t+=n3T(r[0]+FS*.3,r[1]-FS*.8,al[1]??'y',{s:FS,b:1,a:'start'});}
+ const s=f.symmetry_axis;let a,b;if(s&&s.x!=null){a=[num(s.x),y0];b=[num(s.x),y1];}else if(Array.isArray(s)&&pts(s).length>=2)[a,b]=s;if(a&&b)g+=ln(...tr(a),...tr(b),{d:'9 5',c:'#41779b',w:3});
+ Object.entries(f.points||{}).forEach(([n,p])=>{if(!pt(p))return;const q=tr(p);g+=dot(q,6);t+=n3T(q[0]+FS*.55,q[1]-FS*.6,n,{s:FS+4,b:1});});
+ if(f.hide_target_point!==true&&pt(f.target_point)){const q=tr(f.target_point);g+=dot(q,6);t+=n3T(q[0]+FS*.55,q[1]-FS*.6,f.target_label||'B',{s:FS+4,b:1});}
+ return svg(W,H,g+'<g data-area="1">'+t+'</g>');};
+SUP.y6_cgrid=[...SUP.coordinate_grid,'fs'];
+/* 樹形図（D.u7 ①②）：n3_tree と 同じ かき方で、字の 大きさ fs を えらべる */
+R.y6_tree=function(f){const cols=arr(f.cols),fs=num(f.fs,26),dw=num(f.dw,118),rh=num(f.rh,Math.round(fs*1.28)),bl=f.blank,hw=fs*.75;let nL=0,dep=0;
+ const lay=(nd,d)=>{dep=Math.max(dep,d);const lab=nd[0],ch=arr(nd[1]);if(!ch.length)return {lab,d,y:nL++,ch:[]};const c=ch.map(x=>lay(x,d+1));return {lab,d,y:(c[0].y+c[c.length-1].y)/2,ch:c};};
+ const roots=arr(f.tree).map(nd=>lay(nd,0)),nd=Math.max(cols.length,dep+1),top=cols.length?fs*1.6:6,ox=fs*2,X=d=>ox+d*dw,Y=y=>top+rh/2+y*rh;let g='',t='<g data-area="1">';
+ cols.forEach((c,d)=>t+=n3T(X(d),fs*.7,c,{s:fs*.85,b:1,c:'#7a5a3a'}));
+ const line=n=>{for(const c of n.ch){g+=ln(X(n.d)+hw,Y(n.y),X(c.d)-hw,Y(c.y),{w:2});line(c);}};roots.forEach(line);
+ const lbl=n=>{const B=bl!=null&&String(n.lab)===String(bl);if(B)g+=`<rect x="${X(n.d)-fs*.62}" y="${Y(n.y)-fs*.6}" width="${fs*1.24}" height="${fs*1.2}" fill="#fff" stroke="#c0392b" stroke-width="3"/>`;t+=n3T(X(n.d),Y(n.y)+1,n.lab,{s:fs,b:1,c:B?'#c0392b':INK});n.ch.forEach(lbl);};roots.forEach(lbl);
+ return n3Tight(svg(X(nd-1)+ox,top+nL*rh+4,g+t+'</g>'));};
+SUP.y6_tree=['cols','tree','blank','dw','rh','fs','title'];
+/* グラフを えらぶ（C.u13 ⑨）：n3_graph_pick と 同じ かき方で、グラフを たてに 長く（よこ sx・たて sy）。数・目もりは 同じ。記号は 左上、字は 大きく */
+R.y6_gpick=function(f){const P=arr(f.panels),n=Math.max(1,P.length),m=positive(f.max,12),lab=positive(f.lab,5),SX=num(f.sx,170),SY=num(f.sy,240),FS=24,pw=SX+86,gap=22,top=22,W=n*pw+(n-1)*gap+8,H=top+SY+FS*1.6,MJ='#c4b398';let g='';
+ P.forEach((c,i)=>{const ox=8+i*(pw+gap)+56,oy=top+SY,X=v=>ox+SX*v/m,Y=v=>oy-SY*v/m;
+  g+=`<rect x="${ox-56}" y="2" width="42" height="42" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.4"/><g data-area="1">`+n3T(ox-35,24,c.mark||'アイウエ'[i],{s:30,b:1})+'</g>';
+  for(const v of ticks(0,m,1)){const M=n3On(v,lab);g+=ln(X(v),Y(0),X(v),Y(m),{c:M?MJ:GRID,w:1})+ln(X(0),Y(v),X(m),Y(v),{c:M?MJ:GRID,w:1});if(M&&v>0)g+=n3T(X(v),oy+FS*.8,nice(v),{s:FS})+n3T(ox-8,Y(v),nice(v),{s:FS,a:'end'});}
+  g+=n3T(ox-8,oy+FS*.7,'0',{s:FS,a:'end'})+ln(X(0),Y(0),X(m)+10,Y(0),{w:2.2})+ln(X(0),Y(0),X(0),Y(m)-10,{w:2.2})+n3T(X(m)+12,Y(0)-FS*.55,'x',{s:FS,a:'start',b:1})+n3T(X(0)+16,Y(m)-6,'y',{s:FS,b:1});
+  const [a,b]=n3Rng(c,m,m);if(b>a)g+=path(n3Path(c,X,Y,a,b),'none','#2f6f9a',3.6);
+  if(c.inv)for(let x=1;x<=m;x++){const y=num(c.k)/x;if(Number.isInteger(y)&&y<=m&&x>=a-1e-9&&x<=b+1e-9)g+=dot([X(x),Y(y)],4.6,'#2f6f9a');}});
+ return svg(W,H,g);};
+SUP.y6_gpick=['panels','max','lab','sx','sy','title'];
+/* ドットプロット（D.u6 ①〜④）：dot_plot と 同じ 中身（数・目もり・ドット）を、よはくを 小さく、ドットと 字を 大きく。
+   目もりの 数字は dot_plot と 同じ きまり（1・2・5・10 きざみ）。キーは lo・hi・step（axis_min・axis_max・tick_step と 同じ。目もりの はしを かえない ため 名前を かえる） */
+R.y6_dots=function(f){const mn=num(f.lo),mx=num(f.hi),st=positive(f.step,1),D=arr(f.data).map(v=>num(v)),n=Math.round((mx-mn)/st);let LS=st;if(n>10){const nc=v=>{const e=Math.pow(10,Math.floor(Math.log10(v)+1e-9)),m=Math.round(v/e*1000)/1000;return m===1||m===2||m===5;};LS=null;for(const k of [5,2,10,20,50,100]){const L=k*st;if(nc(L)&&(mx-mn)/L<=10+1e-9){LS=L;break;}}if(!LS)LS=st*Math.ceil(n/10);}
+ const W=560,Lm=26,Rm=26,R0=num(f.r,11),gp=R0*2+3,FS=24,cnt={};D.forEach(v=>cnt[v]=(cnt[v]||0)+1);const top=Math.max(1,...Object.values(cnt)),Y0=8+top*gp+6,X=v=>Lm+(W-Lm-Rm)*(v-mn)/(mx-mn);let g=ln(Lm-6,Y0,W-Rm+6,Y0,{w:2.4}),t='';
+ for(let i=0;i<=n;i++){const v=mn+i*st,lb=Math.abs(v/LS-Math.round(v/LS))<1e-6;g+=ln(X(v),Y0,X(v),Y0+(lb?14:9),{w:lb?2.2:1.6});if(lb)t+=n3T(X(v),Y0+14+FS*.7,nice(v),{s:FS,b:1});}
+ const c2={};D.forEach(v=>{c2[v]=(c2[v]||0)+1;g+=`<circle cx="${X(v).toFixed(1)}" cy="${(Y0-R0-4-(c2[v]-1)*gp).toFixed(1)}" r="${R0}" fill="#e0663f"/>`;});
+ if(f.unit)t+=n3T(W-Rm+6,Y0+14+FS*1.9,`（${f.unit}）`,{s:FS-2,a:'end'});
+ return svg(W,Y0+14+FS*(f.unit?2.5:1.4),g+'<g data-area="1">'+t+'</g>');};
+SUP.y6_dots=['lo','hi','step','data','unit','title','r'];
+/* y6_END */
+/* y5_BEGIN 班5：5年 見分ける・数える 図を 大きく（先生の メモ「どの学年の図形の問題でも図形を大きく」） */
+/* y5_t：もとの 図を そのまま かいて、よはくを けずる（data-tight：fitFig が 図を 大きく し、字を 17px より 小さく しない） */
+R.y5_t=function(f){const g=f.f||{};if(!g.type||!R[g.type]||g.type==='y5_t')return svg(440,120,'');const s=R[g.type](g);return typeof s==='string'?s.replace('<svg ','<svg data-tight="1" '):s;};
+SUP.y5_t=['f'];
+/* y5_tri：合同な 三角形を えらぶ（直角三角形）。4つを 横 1列に、みんな 同じ 縮尺で（合同な ものは 同じ 大きさに 見える）。名前は 三角形の 下 */
+R.y5_tri=function(f){const ts=arr(f.triangles).slice(0,4).map(t=>{const [a,b]=arr(t.legs).map(x=>positive(x));const P=[[0,0],[a,0],[0,b]].map(p=>rotate(p,t.rotation_degrees));return {t,P};});
+ /* 横 1列。みんな 同じ 縮尺（合同な ものは 同じ 大きさに 見える）。辺の 長さの 字は 辺の すぐ 外に おいて、となりと かさならない はばを とる。
+    字の 大きさ F は 画面で 約19px に なる よう、図の はば（587px）から きめなおす（3回） */
+ const s=20,TW=587,TH=230;let F=19,out='';
+ for(let it=0;it<3;it++){const gp=F*1.1;let x=0,g='';const B=ts.map(({t,P})=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y1=Math.max(...ys),Q=P.map(p=>[(p[0]-x0)*s,(y1-p[1])*s]),c=Q.reduce((a,p)=>add(a,mul(p,1/3)),[0,0]);
+    const L=[[0,1,t.legs[0]],[0,2,t.legs[1]]].map(([i,j,v])=>{const m=mid(Q[i],Q[j]),e=norm(sub(Q[j],Q[i]));let u=[-e[1],e[0]];if((m[0]-c[0])*u[0]+(m[1]-c[1])*u[1]<0)u=mul(u,-1);const t=String(textLabel(v,f.unit)),hw=t.length*.3*F;return {p:add(m,[u[0]*(6+hw),u[1]*(6+F*.6)]),t,hw};});
+    const w=(Math.max(...xs)-x0)*s,h=(y1-Math.min(...ys))*s;return {t,Q,w,h,L,lo:Math.min(0,...L.map(l=>l.p[0]-l.hw)),hi:Math.max(w,...L.map(l=>l.p[0]+l.hw)),top:Math.min(0,...L.map(l=>l.p[1]-F*.6)),bot:Math.max(h,...L.map(l=>l.p[1]+F*.6))};});
+  const top=Math.min(...B.map(q=>q.top)),H0=Math.max(...B.map(q=>q.h));
+  B.forEach(q=>{const ox=x-q.lo,oy=H0-q.h-top,Q=q.Q.map(p=>[p[0]+ox,p[1]+oy]);g+=polygon(Q)+rightMark(Q[0],Q[1],Q[2],10);
+   q.L.forEach(l=>g+=`<text x="${num(l.p[0]+ox)}" y="${num(l.p[1]+oy)}" text-anchor="middle" dominant-baseline="middle" font-size="${F}" fill="${INK}">${esc(l.t)}</text>`);
+   g+=`<text x="${num(ox+q.w/2)}" y="${num(Math.max(...B.map(b=>H0-b.h+b.bot))-top+F*.95)}" text-anchor="middle" dominant-baseline="middle" font-size="${F}" font-weight="bold" fill="${INK}">${esc(q.t.name)}</text>`;x+=q.hi-q.lo+gp;});
+  const W=x-gp,H=Math.max(...B.map(b=>H0-b.h+b.bot))-top+F*1.6,k=Math.min(TW/W,TH/H);F=19/k;
+  out=`<svg class="g19fig" viewBox="-4 -4 ${num(W+8)} ${num(H+8)}" style="width:440px;max-width:100%;height:auto;display:block;margin:6px auto;flex:0 1 auto" xmlns="${NS}" font-family="inherit">${g}</svg>`;}
+ return out;};
+SUP.y5_tri=['triangles','all_right_triangles','unit','s','gap'];
+/* y5_prisms：見取図 4つ。わくの 中の よはくを へらして 見取図を 大きく（記号は わくの 左上） */
+R.y5_prisms=function(f){const it=arr(f.items),cols=integer(f.cols,4,4),cw=num(f.cw,150),ch=num(f.ch,200),gap=10,rows=Math.ceil(it.length/cols),W=cols*cw+(cols-1)*gap,H=rows*ch+(rows-1)*gap;let g='';
+ it.forEach((s,i)=>{const x=(i%cols)*(cw+gap),y=Math.floor(i/cols)*(ch+gap);g+=`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" rx="10" fill="#fff" stroke="${GRID}" stroke-width="2"/>`;
+  g+=m3_prismG(Object.assign({lw:2.6,dw:2.2},s),x+2,y+30,cw-4,ch-32,6);g+=`<g data-area="1"><circle cx="${x+20}" cy="${y+20}" r="16" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>`+m3_T(x+20,y+21,s.name||'',{s:20,c:'#c0392b'})+'</g>';});
+ return svg(W,H,g);};
+SUP.y5_prisms=['items','cols','cw','ch'];
+/* y5_END */
 const RAW={...R};
 const invalidGeometry=s=>/\b(?:x|y|x1|x2|y1|y2|cx|cy|r|rx|ry|width|height)="(?:NaN|Infinity|-Infinity|undefined)"/.test(s)||/(?:NaN|Infinity|undefined)(?:[ ,]|$)/.test((s.match(/(?:points|d|transform)="[^"]*"/g)||[]).join(' '));
 function protect(fn){return function(f,...args){try{const out=fn(f&&typeof f==='object'&&!Array.isArray(f)?f:{},...args);return typeof out==='string'&&!invalidGeometry(out)?out:svg(440,120,'');}catch(_error){return svg(440,120,'');}};}
@@ -10620,6 +10831,116 @@ const G19_MOREKIND={'g19_4_19:c4':'c2','g19_5_18:c1':'c2','g19_6_6:c6':'c5'},G19
 const G19_LATE=new Set(['3-17-6','3-17-7','3-18-5','3-18-6','3-18-7','3-18-8','3-6-5','3-6-6','3-6-7','3-6-8','3-7-6','3-7-7','3-7-8','3-7-9','3-13-5','3-13-6','3-13-7','3-13-8','3-16-7','3-16-8','3-16-9','3-16-10','2-20-4','2-20-5','3-2-6','3-2-7','3-5-7','3-5-8','2-11-10','2-11-11','2-11-12','2-11-13','2-15-7','2-15-8','2-15-9','2-15-10','2-16-4','2-16-5','2-16-6','2-18-6','2-18-7','2-18-8','2-18-9','2-1-5','2-1-6','2-1-7','2-2-4','2-2-5','2-2-6','2-2-7','2-6-9','2-6-10','2-6-11','2-10-8','2-19-4','2-19-5','2-19-6','2-19-7','2-7-4','2-7-5','2-7-6','2-7-7','3-倍-4','3-倍-5','3-倍-6','3-倍-7','4-20-4','4-20-5','4-19-5','4-19-6','4-19-7','4-倍3-4','4-倍2-4','4-倍1-4','4-倍1-5','4-18-7','4-18-8','4-18-9','4-14-9','4-9-7','5-17-6','5-17-7','5-18-5','5-18-6','5-18-7','5-20-4','5-20-5','5-6-7','5-10-5','5-13-5','5-13-6','5-13-7','5-3-4','5-3-5','5-4-6','5-4-7','5-4-8','5-倍-5','5-16-7','5-19-6','5-19-7','5-19-8','5-14-7','5-14-8','5-15-6','5-15-7','5-2-5','5-9-6','5-9-7','5-9-8','6-倍-4','6-倍-5','6-1-9','6-12-9','6-9-8','6-9-9','6-10-7','6-13-8','6-6-7','6-7-7']);   /* 足した コース（学年-単元-コース）。ステージの 番号を ずらさない ため、さいごに ならべる */
 const T5_FACEQ=new Set(["4-18-2-01", "4-18-2-02", "4-18-2-03", "4-18-2-04", "4-18-2-05", "4-18-2-06", "4-18-2-07", "4-18-2-08", "4-18-2-09", "4-18-2-10", "4-18-2-11", "4-18-2-12", "4-18-3-01", "4-18-3-02", "4-18-3-03", "4-18-3-04", "4-18-3-05", "4-18-3-06", "4-18-8-03", "4-18-8-04", "4-18-9-01", "4-18-9-02"]);   /* 班4：面を あ〜か で よぶ 問題（直方体と立方体） */
 /* 班 t9_ 3：3年 重さ ④ ひき算は「□に」の 前で 改行、時こくと時間 ② の 2つの 時計に「はじめ」「おわり」（校閲 B） */const t9_BR=new Set(['3-16-4-03','3-16-4-06','3-16-4-09','3-16-4-12']);function t9_fix(G,u,k,p){if(G!==3)return;if(t9_BR.has(p.key))p.html=p.html.replace('　<span class="sq">□</span>に','<br><span class="sq">□</span>に');if(u==='2'&&k==='2'&&typeof p.fig==='string'&&p.fig.indexOf('t9_lab')<0){const j=p.fig.lastIndexOf('</svg>');if(j>0)p.fig=p.fig.slice(0,j)+'<g class="t9_lab" font-size="24" font-weight="bold" fill="#3b2a1a" text-anchor="middle" dominant-baseline="middle"><text x="130" y="285">はじめ</text><text x="410" y="285">おわり</text></g>'+p.fig.slice(j);}}
+/* y2_BEGIN 班2（2年）：見分ける・数える 図を 大きく（先生の メモ「どの 学年の 図形の 問題でも こういう系の 問題は 図形を 大きく」。1年 v0.65.0 と 同じ 考え。2026-12-18）
+   ・g19 の 2年の 問題だけ：図の type を y2_* に かえた もの（data/g19.json）を ここで かく。G19FIG の ok・render を 上から つつむ（ほかの type は もとの まま）
+   ・ひな形：2年 図と しきを むすぼう（qm_kuku2）の さいころの 絵を 大きく
+   ・正解・選択肢・キー・ステージは かえない。方眼・目もり・辺の 長さは 正しい まま（全体を 同じ 倍率で）。長さは 図の 見た目では なく 方眼か 数で 読む */
+{const y2_NS='http://www.w3.org/2000/svg',y2_INK='#3b2a1a',y2_PALE='#fdf3d9',y2_GRID='#cdbb9c',y2_OR='#f4b183',y2_BL='#9dc3e6';
+ const y2_e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const y2_f=v=>+(+v).toFixed(1);
+ const y2_T=(x,y,t,s,o)=>`<text x="${y2_f(x)}" y="${y2_f(y)}" text-anchor="${(o&&o.a)||'middle'}" dominant-baseline="middle" font-size="${s}"${o&&o.b?' font-weight="bold"':''} fill="${(o&&o.c)||y2_INK}">${y2_e(t)}</text>`;
+ const y2_L=(x1,y1,x2,y2,w,c,d)=>`<line x1="${y2_f(x1)}" y1="${y2_f(y1)}" x2="${y2_f(x2)}" y2="${y2_f(y2)}" stroke="${c||y2_INK}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''}/>`;
+ const y2_R=(x,y,w,h,fill,sw,c)=>`<rect x="${y2_f(x)}" y="${y2_f(y)}" width="${y2_f(w)}" height="${y2_f(h)}" fill="${fill||'#fff'}" stroke="${c||y2_INK}" stroke-width="${sw||2}"/>`;
+ /* 図は 1まいの svg（ほかの g19 の 図と 同じ class）。px＝この 大きさの まま（quiz-kit の 図。カードに 合わせて 大きく する しくみが ない）。
+    カードの 図は 合わせる 大きさ（fitFig）で 大きく なる。よはくを けずる しくみ（data-tight）は、まわりに よはくを 4％＋8 たして 図が 小さく なるので
+    つかわない（g19Build の replace('<svg ', …) に かからない ように、svg の 後ろは タブ。y2_ の 図は はじめから よはく なしで かき、字は 20px より 大きく かく） */
+ const y2_svg=(W,H,g,px)=>`<svg${px?' ':'\t'}class="g19fig" xmlns="${y2_NS}" viewBox="0 0 ${y2_f(W)} ${y2_f(H)}" width="${Math.round(W)}" height="${Math.round(H)}"${px?` style="width:${Math.round(W)}px;max-width:100%;height:auto;display:block;margin:0 auto"`:''} font-family="inherit"><g data-area="1">${g}</g></svg>`;
+ const Y2R={};
+ /* ---------- 三角形と四角形 ⑪ なかま分け（ぜんぶ えらぶ）：形を 方眼の 上に よこ 1れつ。ますを 大きく（ますの 数は もとの まま）。記号は 形の 上 ----------
+    shapes：[{n:'あ', p:[[x,y],…]}]（ますの 単位。y は 上むき） */
+ Y2R.y2_row=f=>{const S=(f.shapes||[]).map(s=>{const xs=s.p.map(q=>q[0]),ys=s.p.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys);return {n:s.n,p:s.p.map(q=>[q[0]-x0,q[1]-y0]),w:Math.ceil(Math.max(...xs)-x0-1e-9),h:Math.ceil(Math.max(...ys)-y0-1e-9)};});
+  const cols=S.reduce((a,s)=>a+s.w,0)+S.length+1,rows=Math.max(...S.map(s=>s.h)),LB=38,cs=Math.min(52,1060/cols,(198-LB)/rows),W=cols*cs,H=LB+rows*cs;let g='',x=1;
+  for(let i=0;i<=cols;i++)g+=y2_L(i*cs,LB,i*cs,H,1.2,y2_GRID);for(let j=0;j<=rows;j++)g+=y2_L(0,LB+j*cs,W,LB+j*cs,1.2,y2_GRID);
+  S.forEach(s=>{const oy=Math.floor((rows-s.h)/2),X=q=>[(x+q[0])*cs,H-(q[1]+oy)*cs];   /* 形の 頂点は ますの 線の 上（もとの 図と 同じ 形・同じ ますの 数） */
+   g+=`<polygon points="${s.p.map(q=>X(q).map(y2_f).join(',')).join(' ')}" fill="#fff3c4" stroke="${y2_INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+   g+=y2_T((x+s.w/2)*cs,LB/2,s.n,32,{b:1});x+=s.w+1;});
+  return y2_svg(W,H+2,g,1);};
+ Y2R.y2_row.sup=['shapes'];
+ /* ---------- はこの形：はこの 見取図（辺の 長さ つき）と めん。めんは 見取図と 同じ 縮尺。記号は めんの 中 ----------
+    d：[よこ, おくゆき, たかさ]、fc：[[記号, よこ, たて]…]、lay：'q'＝2だん（カードの 図）・'r'＝1れつ（ぜんぶ えらぶ。quiz-kit の 図） */
+ const y2_box=(x,y,d,s)=>{const [a,b,c]=d,dx=b*s*.55,dy=b*s*.42,fy=y+dy,P=q=>q.map(p=>p.map(y2_f).join(',')).join(' '),F=[[x,fy],[x+a*s,fy],[x+a*s,fy+c*s],[x,fy+c*s]],sh=p=>[p[0]+dx,p[1]-dy],FS=24;
+  const pg=(q,fl)=>`<polygon points="${P(q)}" fill="${fl}" stroke="${y2_INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  return {g:pg([F[0],sh(F[0]),sh(F[1]),F[1]],'#fbe8c0')+pg([F[1],sh(F[1]),sh(F[2]),F[2]],'#f3dca8')+pg(F,'#fdf3d9')+y2_T(x+a*s/2,fy+c*s+FS*.85,a+'cm',FS,{b:1})+y2_T(x-8,fy+c*s/2,c+'cm',FS,{a:'end',b:1})+y2_T(x+a*s+dx/2+10,fy+c*s-dy/2+8,b+'cm',FS,{a:'start',b:1}),w:a*s+dx,h:c*s+dy};};
+ const y2_LW=58,y2_BH=34;   /* 左の「○cm」の はば・下の「○cm」の たかさ */
+ const y2_face=(x,y,fc,s)=>{const [n,w,h]=fc,W=w*s,H=h*s;return y2_R(x,y,W,H,'#fff',2.5)+y2_T(x+W/2,y+H/2+1,n,Math.min(34,H*.62,W*.62),{b:1,c:'#b0451f'})+y2_T(x+W/2,y+H+y2_BH*.55,w+'cm',22,{b:1})+y2_T(x-7,y+H/2,h+'cm',22,{a:'end',b:1});};
+ Y2R.y2_hako=f=>{const d=f.d.map(Number),fc=(f.fc||[]).map(r=>[r[0],+r[1],+r[2]]),row=f.lay==='r';
+  if(row){const n=fc.length,s=Math.min(40,(196-y2_BH-6)/Math.max(d[2]+d[1]*.42,...fc.map(r=>r[2])),(1080-(y2_LW+4)-70-n*(y2_LW+16))/(d[0]+d[1]*.55+fc.reduce((a,r)=>a+r[1],0)));
+   const bx=y2_box(y2_LW+4,0,d,s),fh=Math.max(...fc.map(r=>r[2]))*s,H=Math.max(bx.h+y2_BH,fh+y2_BH)+4,boy=(H-y2_BH-bx.h)/2;let g=y2_box(y2_LW+4,boy,d,s).g,x=y2_LW+4+bx.w+70;
+   g+=y2_L(x-36,6,x-36,H-6,2.5,'#d8c8b0','7 7');
+   fc.forEach(r=>{x+=y2_LW;g+=y2_face(x,(H-y2_BH-r[2]*s)/2,r,s);x+=r[1]*s+16;});return y2_svg(x,H,g,1);}
+  /* カードの 図：はこ（左）と めん（右に 2れつ） */
+  const n=fc.length,HT=206,lay=nc=>{const nr=Math.ceil(n/nc),cw=[...Array(nc).keys()].map(c=>Math.max(0,...fc.filter((_,i)=>i%nc===c).map(r=>r[1]))),rh=[...Array(nr).keys()].map(r=>Math.max(0,...fc.filter((_,i)=>Math.floor(i/nc)===r).map(r=>r[2])));
+    const sW=(590-y2_LW-8-64-nc*(y2_LW+12))/(d[0]+d[1]*.55+cw.reduce((a,v)=>a+v,0)),sH=(HT-nr*(y2_BH+8))/rh.reduce((a,v)=>a+v,0),sB=(HT-y2_BH-8)/(d[2]+d[1]*.42);return {nc,nr,cw,rh,s:Math.min(46,sW,sH,sB)};};
+  const L=[n,2].filter((v,i,a)=>v>=1&&v<=n&&a.indexOf(v)===i).map(lay).sort((p,q)=>q.s-p.s)[0],{nc,nr,cw,rh,s}=L;   /* めんは 1れつか 2れつ（大きく なる 方） */
+  const bx=y2_box(0,0,d,s),fH=nr*(y2_BH+8)+rh.reduce((a,v)=>a+v,0)*s,H=Math.max(fH,bx.h+y2_BH+8);let g=y2_box(y2_LW+4,(H-y2_BH-bx.h)/2,d,s).g,x0=y2_LW+4+bx.w+Math.max(10,64-d[1]*s*.55/2);
+  const cx0=[];{let x=x0;cw.forEach(w=>{cx0.push(x+y2_LW);x+=y2_LW+w*s+12;});}const ry0=[];{let y=0;rh.forEach(h=>{ry0.push(y);y+=h*s+y2_BH+8;});}
+  fc.forEach((r,i)=>{const c=i%nc,rr=Math.floor(i/nc);g+=y2_face(cx0[c],ry0[rr]+(rh[rr]-r[2])*s/2,r,s);});
+  return y2_svg(x0+nc*(y2_LW+12)+cw.reduce((a,v)=>a+v,0)*s,H,g);};
+ Y2R.y2_hako.sup=['d','fc','lay'];
+ /* ---------- はこの形 ③：ひらいた 形（方眼。1ますは 1cm）と 3つの はこ（あ・い・う）。ひらいた 形は 上、はこは 下に よこ 1れつ。方眼の ますは 22px より 大きく ---------- */
+ Y2R.y2_net=f=>{const [a,b,c]=f.d.map(Number),NW=2*(a+b),NH=c+2*b,bxs=f.bx.map(v=>v.map(Number)),W=590,HT=236,LW=46,RW=50,BH=30,FS=21,KS=['あ','い','う'],LG=36;
+  const bw=v=>v[0]+v[1]*.55,bh=v=>v[2]+v[1]*.42,nb=Math.max(...bxs.map(bh)),sw=bxs.reduce((m,v)=>m+bw(v),0);
+  /* A：ひらいた 形は 上（「1ますは 1cm」は 右）、はこは 下に よこ 1れつ。B：ひらいた 形は 左（「1ますは 1cm」は 下）、はこは 右に 2だん。はこが 大きく なる 方。
+     方眼の ますは 23（22px より 大きく）。記号（あ・い・う）は はこの 左上 */
+  const sn=Math.min(23,(HT-LG)/NH),sbA=Math.min(34,(HT-NH*sn-10-BH-26)/nb,(W-3*(LW+RW+12))/sw);
+  const cwB=(W-NW*sn-20)/2,sbB=Math.min(34,...bxs.map(v=>(cwB-LW-RW)/bw(v)),(HT/2-BH-26)/nb),A=sbA>=sbB,sb=A?sbA:sbB;let g='';
+  for(let i=0;i<=NW;i++)g+=y2_L(2+i*sn,2,2+i*sn,2+NH*sn,1,'#c9b99a','4 3');for(let j=0;j<=NH;j++)g+=y2_L(2,2+j*sn,2+NW*sn,2+j*sn,1,'#c9b99a','4 3');
+  [[0,b,b,c],[b,b,a,c],[b+a,b,b,c],[2*b+a,b,a,c],[b,0,a,b],[b,b+c,a,b]].forEach(([x,y,w,h])=>g+=y2_R(2+x*sn,2+y*sn,w*sn,h*sn,'#fdf3d9',3));
+  const lg=(x,y)=>y2_R(x,y,22,22,'none',2)+y2_T(x+30,y+11,'1ますは 1cm',20,{a:'start',b:1});
+  const box=(v,x,y,s,k)=>{const [p,q,r]=v,dx=q*s*.55,dy=q*s*.42,fy=y+dy,P=z=>z.map(t=>t.map(y2_f).join(',')).join(' '),F=[[x,fy],[x+p*s,fy],[x+p*s,fy+r*s],[x,fy+r*s]],sh=t=>[t[0]+dx,t[1]-dy];
+   const pg=(z,fl)=>`<polygon points="${P(z)}" fill="${fl}" stroke="${y2_INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+   return pg([F[0],sh(F[0]),sh(F[1]),F[1]],'#fbe8c0')+pg([F[1],sh(F[1]),sh(F[2]),F[2]],'#f3dca8')+pg(F,'#fdf3d9')+y2_T(x+p*s/2,fy+r*s+BH*.55,p+'cm',FS,{b:1})+y2_T(x-6,fy+r*s/2,r+'cm',FS,{a:'end',b:1})+y2_T(x+p*s+dx/2+8,fy+r*s-dy/2+7,q+'cm',FS,{a:'start',b:1})+y2_T(x-LW+4,Math.min(y-4,fy+r*s/2-29),k,28,{a:'start',b:1,c:'#b0451f'});};
+  let H;
+  if(A){g+=lg(2+NW*sn+24,2);const by=2+NH*sn+10+26;let x=0;const sp=(W-sw*sb)/3;bxs.forEach((v,i)=>{g+=box(v,x+LW+(sp-LW-RW)/2,by+(nb-bh(v))*sb,sb,KS[i]);x+=bw(v)*sb+sp;});H=by+nb*sb+BH;}
+  else{g+=lg(2,2+NH*sn+12);const x0=NW*sn+20;bxs.forEach((v,i)=>{const cx=x0+(i%2)*cwB,top=(i>1?HT/2:0)+26;g+=box(v,cx+LW+(cwB-LW-RW-bw(v)*sb)/2,top+(nb-bh(v))*sb,sb,KS[i]);});H=Math.max(2+NH*sn+12+26,HT/2+26+nb*sb+BH);}
+  return y2_svg(W,H,g);};
+ Y2R.y2_net.sup=['d','bx'];
+ /* ---------- かけ算（3）⑨⑫：九九の ひょう。ますを よこ長に して 数を 大きく。「かける数」は 上の 行の 右（ひょうの 上に 行を とらない） ---------- */
+ Y2R.y2_kk=f=>{const CW=56,CH=31,x0=36,y0=2,hd=new Map((f.hide||[]).map(h=>[h[0]+'x'+h[1],h[2]])),hl=new Set(f.hl||[]),hc=new Set(f.hc||[]);let g='';
+  g+=y2_T(x0+CW*10+10,y0+CH/2,'← かける数',24,{a:'start',b:1})+`<text x="15" y="${y0+CH*5.5}" text-anchor="middle" dominant-baseline="middle" font-size="24" font-weight="bold" fill="${y2_INK}" transform="rotate(-90 15 ${y0+CH*5.5})">かけられる数</text>`;
+  for(let r=0;r<=9;r++)for(let c=0;c<=9;c++){const x=x0+c*CW,y=y0+r*CH,head=r===0||c===0,lit=(r>0&&hl.has(r))||(c>0&&hc.has(c));
+   g+=`<rect x="${x}" y="${y}" width="${CW}" height="${CH}" fill="${head?(r===0&&c===0?'#e8dcc4':'#f6e7b4'):lit?'#fbc99a':'#fff'}" stroke="${y2_INK}" stroke-width="${head?1.6:1}"/>`;
+   if(r===0&&c===0)continue;let t=r===0?c:c===0?r:r*c,b=true;const hid=r>0&&c>0&&hd.has(r+'x'+c);if(hid)t=hd.get(r+'x'+c);
+   g+=y2_T(x+CW/2,y+CH/2+1.5,t,hid?30:27,{b,c:hid?'#c0392b':y2_INK});}
+  g+=`<rect x="${x0}" y="${y0}" width="${CW*10}" height="${CH*10}" fill="none" stroke="${y2_INK}" stroke-width="2.4"/>`;
+  return y2_svg(x0+CW*10+138,y0+CH*10+3,g);};
+ Y2R.y2_kk.sup=['hide','hl','hc'];
+ /* ---------- 水のかさ ⑧：1Lますを えらぶ。目もり 1dL を 22px くらいに。記号は ますの 左 ---------- */
+ Y2R.y2_masu3=f=>{const O=f.opts||[],s=21.5,mh=10*s,mw=58,gap=18,top=10,yb=top+mh+0.4*s,LW=40,og=34;let g='',x=0;
+  const one=(x,v)=>{let h='';if(v>0)h+=`<rect x="${x}" y="${y2_f(yb-s*v)}" width="${mw}" height="${y2_f(s*v)}" fill="${y2_BL}"/>`;for(let k=1;k<10;k++){const Lk=k===5?28:15;h+=y2_L(x+mw-Lk,yb-s*k,x+mw,yb-s*k,k===5?2.6:1.6);}h+=`<path d="M${x} ${y2_f(top)} V${y2_f(yb)} H${x+mw} V${y2_f(top)}" fill="none" stroke="${y2_INK}" stroke-width="3"/>`;return h;};
+  O.forEach((o,i)=>{g+=y2_T(x+LW/2-2,yb-mh/2,o.label,34,{b:1,c:'#b0451f'});x+=LW;for(let k=0;k<(o.full||0);k++){g+=one(x,10);x+=mw+gap;}g+=one(x,o.dL||0);x+=mw;if(i<O.length-1){g+=y2_L(x+og/2,top,x+og/2,yb,2,'#d8c8b0','6 6');x+=og;}});
+  return y2_svg(x+4,yb+4,g);};
+ Y2R.y2_masu3.sup=['opts'];
+ /* ---------- 水のかさ ②：1Lます（10dL）。1目もり 1dL を 22px くらいに。「1Lます」は ますの 左、（dL）は 数字の 右 ---------- */
+ Y2R.y2_masu=f=>{const n=Math.max(0,Math.min(10,Math.round(+f.water_dL||0))),s=22,x=110,w=120,y=8,h=10.5*s,yb=y+h,Y=v=>yb-s*v;let g='';
+  if(n>0)g+=`<rect x="${x}" y="${y2_f(Y(n))}" width="${w}" height="${y2_f(yb-Y(n))}" fill="${y2_BL}"/>`;
+  for(let v=1;v<=10;v++){const L=v%5===0?44:22;g+=y2_L(x+w-L,Y(v),x+w,Y(v),v%5===0?2.8:1.8)+y2_L(x,Y(v),x+L*.5,Y(v),v%5===0?2.8:1.8);if(v%5===0)g+=y2_T(x+w+12,Y(v),v,30,{a:'start',b:1});}
+  g+=`<path d="M${x} ${y} V${y2_f(yb)} H${x+w} V${y}" fill="none" stroke="${y2_INK}" stroke-width="3.5"/>`;
+  g+=y2_T(x+w+56,Y(10),'（dL）',22,{a:'start'})+y2_T(x-14,y+h*.42,'1L',28,{a:'end',b:1})+y2_T(x-14,y+h*.42+32,'ます',26,{a:'end',b:1});
+  return y2_svg(x+w+130,yb+6,g);};
+ Y2R.y2_masu.sup=['water_dL'];
+ /* ---------- 分数 ⑤：2つの 長方形（同じ 縮尺。左を そろえる）。A・B を 大きく ---------- */
+ Y2R.y2_frp=f=>{const it=(f.rectangles||[]).slice(0,4),mw=Math.max(...it.map(a=>+a.width)),mh=Math.max(...it.map(a=>+a.height)),LX=56,gap=22,u=Math.min(48,(600-LX-8)/mw,(214-gap*(it.length-1))/(mh*it.length));let g='',y=2;
+  it.forEach(a=>{const w=a.width*u,h=a.height*u,n=Math.max(1,Math.round(a.equal_parts));g+=y2_T(LX/2-4,y+h/2,a.name,34,{b:1});for(let i=0;i<n;i++)g+=y2_R(LX+i*w/n,y,w/n,h,i<a.shaded_parts?y2_OR:'#fff',2.5);y+=h+gap;});
+  return y2_svg(LX+mw*u+6,y-gap+4,g);};
+ Y2R.y2_frp.sup=['rectangles'];
+ {const o0=G19FIG.ok,r0=G19FIG.render;
+  G19FIG.ok=f=>{if(f&&typeof f==='object'&&Object.hasOwn(Y2R,f.type)){const s=Y2R[f.type].sup;return Object.keys(f).every(k=>k==='type'||s.includes(k));}return o0(f);};
+  G19FIG.render=f=>{if(f&&typeof f==='object'&&Object.hasOwn(Y2R,f.type)){try{return Y2R[f.type](f);}catch(e){return null;}}return r0(f);};}
+ /* はこの形 ⑤ ちょう点：見取図の 字（3cm など）が 9px と 小さい ⇒ ほかの はこの 形の コースと 同じに（よはくを けずり、字は 17px より 小さく しない） */
+ G19TIGHT.add('2-21-5');
+ /* かけ算（3）⑨⑫ の 九九の ひょう：よはくを けずる しくみ（data-tight）を つかわない。ひょうの 外の よはくの ぶん 数が 小さく なる ため（y2_kk は よはく なしで かく） */
+ G19TIGHT.delete('2-kuku3-9');G19TIGHT.delete('2-kuku3-12');
+ /* ---------- かけ算（1）⑤ 図と しきを むすぼう：さいころの 絵を 大きく（はこ 40px → 55px、● 8px → 12px。「こたえる」が カードに 入る 大きさ） ---------- */
+ const y2_dice=(k,m)=>{const B=55,P=5,pw=Math.min(5,m),rows=Math.ceil(m/pw),W=pw*(B+P)+P,H=rows*(B+P)+P;let s=`<svg xmlns="${y2_NS}" id="y2dice" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  for(let j=0;j<m;j++){const x=P+(j%pw)*(B+P),y=P+Math.floor(j/pw)*(B+P);s+=`<rect x="${x}" y="${y}" width="${B}" height="${B}" rx="12" fill="#fff" stroke="#8a5a3c" stroke-width="3"/>`;const cols=k<=3?k:Math.ceil(k/2),rw=Math.ceil(k/cols);
+   for(let d=0;d<k;d++){const cx=x+B/2+((d%cols)-(cols-1)/2)*16,cy=y+B/2+(Math.floor(d/cols)-(rw-1)/2)*17;s+=`<circle cx="${cx}" cy="${cy}" r="6" fill="#e0603a"/>`;}}
+  return svgURI(s+'</svg>');};
+ {const S=SKILLS.qm_kuku2;if(S&&S.all){const a0=S.all.bind(S);S.all=function(){const L=a0.apply(this,arguments);return L.map(p=>{try{const m=String(p.key).match(/^mat\.kuku\.(.+)$/);if(!m||!p.qk||!p.qk.pairs||p.y2)return p;const ps=m[1].split('_').map(t=>t.split('x').map(Number));
+     if(ps.length!==p.qk.pairs.length)return p;const q=Object.assign({},p,{y2:1,qk:Object.assign({},p.qk,{pairs:p.qk.pairs.map((pr,i)=>[Object.assign({},pr[0],{img:y2_dice(ps[i][0],ps[i][1])}),pr[1]])})});return q;}catch(e){return p;}});};}}
+ document.head.insertAdjacentHTML('beforeend','<style id="y2css">#qkBox .qk-match:has(img[src*="y2dice"]){max-width:940px;grid-template-columns:3fr 2fr}#qkBox .qk-b img[src*="y2dice"]{max-width:100%;max-height:none}</style>');   /* さいころの 絵（班2 y2_） */
+}
+/* y2_END */
 window.__g19build=function g19Build(){const G19=window.G19;if(!G19)return;const AREA={katachi:'C',kurabe:'D',shirabe:'E'};
   for(const [g,units] of Object.entries(G19)){const G=+g;WORLDS[G]=WORLDS[G]||{};
     for(const U of units){const wid=U.attach||`math.g${G}.${U.area==='katachi'?'B':U.area==='kurabe'?'C':'D'}.u${U.u}`,sk='g19_'+G+'_'+U.u;   /* U.attach：計算などの 今の ワールド（math.g6.A.moji など）に、手作りの コースを さいごに つける（6年 足す 問題 第2便） */
@@ -10751,7 +11072,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.65.0';
+const ISLAND_VERSION='0.66.0';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -11285,7 +11606,7 @@ const FIGQ=(()=>{
   let v7_pn=0;function v7_ckfix(q){try{const h=q&&q.media&&q.media.html;if(typeof h!=='string'||h.indexOf('<image ')<0)return q;
     const nh=h.replace(/<svg ([^>]*?)viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"([^>]*)>\s*<image href="([^"]+)" x="0" y="0" width="1024" height="1024"\/>/g,(m,a,x,y,w,hh,b,u)=>{const id='v7_pt'+(++v7_pn);return `<svg ${a}viewBox="${x} ${y} ${w} ${hh}"${b}><defs><pattern id="${id}" patternUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><image href="${u}" x="0" y="0" width="1024" height="1024"/></pattern></defs><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="url(#${id})"/>`;});
     if(nh!==h)q.media=Object.assign({},q.media,{html:nh});}catch(e){}return q;}
-  function clock(g,type){const J=g===1?'じ':'時',F=g===1?'ふん':'分';if(g===3&&type!=='read')return u4_ck(type);if(g===2)return v7_ckfix(type==='v7_ampm'?v7_ampm():v3_ck(type));/* 班4 v3_・v7_ */
+  function clock(g,type){const J=g===1?'じ':'時',F=g===1?'ふん':'分';if(type==='y0_han')return y0_han();if(g===3&&type!=='read')return u4_ck(type);if(g===2)return v7_ckfix(type==='v7_ampm'?v7_ampm():v3_ck(type));/* 班4 v3_・v7_ */
     if(type==='read'||g===1){const h=RN(1,12),m=g===1?5*RN(1,11):RN(1,59),k=Math.floor(m/5),r1=m%5;
       return {key:`ck.${h}.${m}`,kind:'fill',prompt:g===1?'とけいは なんじ なんぷんですか。':'時計は なん時 なん分ですか。',media:{html:clockSvg(h,m)},text:`[[0]]${J} [[1]]${g===1?funPun(m):F}`,blanks:[{answer:String(h),small:true},{answer:String(m),small:true}],
         explain:g===1?`みじかい はりは ${h}と ${h%12+1}の あいだなので ${h}じ。ながい はりは ${k===0?12:k}を さして いるので ${m}${funPun(m)}。`:`${g<=2?'みじかい':'短い'} はりは ${h}と ${h%12+1}の 間なので ${h}時。${g<=2?'ながい':'長い'} はりは ${r1?`${k===0?'12':k}から ${r1}目もり 先なので、${k*5}＋${r1}＝${m}分`:`${k===0?'12':k}を さして いるので ${m}分`}。`};}
@@ -11297,7 +11618,13 @@ const FIGQ=(()=>{
     return {key:`ck.${h}.${m}.${sg>0?'a':'b'}${d}`,kind:'fill',prompt:`${h}時${m}分の ${d}分${sg>0?'後':'前'}の 時こくは なん時 なん分ですか。`,media:{html:clockSvg(h,m)},text:`[[0]]時 [[1]]分`,blanks:[{answer:String(h2),small:true},{answer:String(m2),small:true}],
       explain:sg>0?(m+d>=60?`${h}時${m}分から ${60-m}分で ${h+1}時。のこりは ${d}－${60-m}＝${d-60+m}分なので、${h2}時${m2}分。`:`${m}＋${d}＝${m2}で、${h2}時${m2}分。`)
         :(m-d<0?`${h}時${m}分から ${m}分 前が ${h}時。のこりは ${d}－${m}＝${d-m}分 前なので、${h2}時${m2}分。`:`${m}－${d}＝${m2}で、${h2}時${m2}分。`)};}
-  /* ---- 面積（4〜6年）：図の 大きさは 長さに 合わせる ---- */
+  /* y0_：1年 なんじ なんじはん の 類題（なんぷんは 出さない） */
+function y0_han(){const h=RN(1,12),half=RN(0,1)===1,m=half?30:0,nx=h%12+1,pv=(h+10)%12+1;
+  const ok=half?`${h}じはん`:`${h}じ`;let ng=half?[`${nx}じはん`,`${pv}じはん`]:[`${h}じはん`,`${nx}じ`];
+  const ops=[ok,...ng];for(let i=ops.length-1;i>0;i--){const j=RN(0,i);[ops[i],ops[j]]=[ops[j],ops[i]];}
+  return {key:`ck.${h}.${m}`,kind:'choice',prompt:'とけいは なんじですか。',media:{html:clockSvg(h,m)},options:ops,answer:ops.indexOf(ok),
+    explain:half?`ながい はりが 6を さして いるので はん。みじかい はりは ${h}と ${nx}の あいだなので ${h}じはん。`:`ながい はりが 12を さして いるので ちょうど。みじかい はりが ${h}を さして いるので ${h}じ。`};}
+/* ---- 面積（4〜6年）：図の 大きさは 長さに 合わせる ---- */
   const lab=(x,y,s,o='')=>tx(x,y,s,o+' font-size="13" font-weight="bold"');
   function area(g,type){const K=14;
     if(type==='rect'||type==='sq'){const a=type==='sq'?RN(3,12):RN(3,11),b=type==='sq'?a:RN(3,15);if(type!=='sq'&&a===b)return area(g,type);const W=b*K,H=a*K;
@@ -11331,7 +11658,7 @@ const FIG_MAP={
   count:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},count2:{gen:'bar',g:1,t:{'kd.diff':'diff'},d:'read'},
   g19_2_1:{gen:'bar',g:2,t:{'kd.c1':'v7_cnt','kd.c2':'v7_tbl','kd.c4':'diff'},d:'read'},g19_3_5:{gen:'bar',g:3,t:{'kd.c3':'diff','kd.c5':'scale'},d:'read'},g19_3_18:{gen:'bar',g:3,t:{},d:'diff'},
   g19_4_2:{gen:'line',g:4,t:{'kd.c2':'updown','kd.c3':'maxchg','kd.c4':'two','kd.c5':'pick','kd.c6':'scale'},d:'read'},
-  clock:{gen:'clock',g:1,d:'read'},clock2:{gen:'clock',g:1,d:'read'},
+  clock:{gen:'clock',g:1,d:'y0_han'},clock2:{gen:'clock',g:1,d:'read'},
   g19_2_2:{gen:'clock',g:2,t:{'kd.c2':'elapsed','kd.c3':'v7_ampm'},d:'read'},g19_2_16:{gen:'clock',g:2,t:{'kd.c1':'after','kd.c2':'before'},d:'elapsed'},
   g19_3_2:{gen:'clock',g:3,t:{'kd.c1':'after','kd.c3':'before'},d:'elapsed'},
   g19_4_14:{gen:'area',g:4,t:{'kd.c3':'sq'},d:'rect'},g19_5_14:{gen:'area',g:5,t:{'kd.c1':'para','kd.c3':'trih','kd.c4':'trap','kd.c5':'rhom'},d:'tri'},g19_6_9:{gen:'area',g:6,t:{'kd.c3':'half'},d:'circle'},
@@ -11993,7 +12320,7 @@ qkAdd('math.g1.A.sub10','しきに あう おはなし','x2_ss');
 for(const k of ['x2_as','x2_ss','x2_ae','x2_se','x2_a0','x2_s0','x2_three','x2_pm','x2_kt'])if(!NO_IDX[k]){NO_TABLE[1]+=','+k;NO_IDX[k]=['1',NO_TABLE[1].split(',').length];}
 /* x2_END 班2 */
 window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.65.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.66.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
