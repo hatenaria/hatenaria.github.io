@@ -12,10 +12,10 @@
 // 子どもに 見せる 部品の ことばは ひらがなと カタカナだけ。問題文の 中の {漢字|かんじ} は ふりがなに なる。
 
 import { learnedUpTo } from './kanji-grade.js';
-import { installFitText } from './fit-text.js?v=0.79.0';
-import { nearest } from './keynav.js?v=0.79.0';
+import { installFitText } from './fit-text.js?v=0.79.1';
+import { nearest } from './keynav.js?v=0.79.1';
 
-export const QUIZ_KIT_VERSION = '0.7.12'; // 0.7.12：7〜9字 4つは まず 横 1行、入らなければ 2×2。 0.7.11：7〜9字の 選択肢も 幅を そろえる（4つは 2×2・1行に 入る ときは 改行しない）。 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
+export const QUIZ_KIT_VERSION = '0.7.13'; // 0.7.13：横 1行の 短い 選択肢の 列の 数を はっきり 決める（grid-auto-flow:column と grid-auto-columns の 組み合わせだと Chrome が はばを せまく 計算し、入るのに 2×2 に なって いた。算数の 島の 報告）。 0.7.12：7〜9字 4つは まず 横 1行、入らなければ 2×2。 0.7.11：7〜9字の 選択肢も 幅を そろえる（4つは 2×2・1行に 入る ときは 改行しない）。 0.7.10：2行に なる 長い 選択肢は 行の 間と 上下の あきを つめる。 0.7.9：ボタンの 中身が はみ出す ときも 2×2。 0.7.8：横 1行の 短い 選択肢は ボタンの 幅を そろえる（入らない ときは 2×2）、ふりがなの ある なしで 字の 高さを そろえる。 0.7.7：漢字 1字だけの 選択肢は 44px・教科書体（.qk-glyph。番号の 丸は 30px の ときと 同じ）。 0.7.6：○×を 図の 記号に（56px・線は 太字くらい）。6字までの 選択肢が 4つ以下なら 横 1行で 大きい 字（30px）、10字 未満は 26px。番号は 1行目の 高さに、2行に なる ときは 文を 左そろえ（qk-wrap）。 0.7.5：フォーカスの わくを 点線（えらんだ 印と 見分ける）。問題の はじめは わくを 出さず、矢印・Tab を 押すと 出す。 0.7.4：island テーマで、問題文は 2行以上なら 左よせ（かたまりは 中央）、番号つきの 答えは 番号を 左に 固定して ことばは のこりの 場所の 中央（2行以上は かたまりの 中で 左よせ）。短い ことばの 答えは はばを 広げすぎず 中央に ならべ、文の 答え（10字 以上）は 1列で 番号の 方に よせ、わくは いちばん 長い 文の はばまで（.qk-long。先生の 決定 2026-12-07）。 0.7.2：矢印キーで 答えの ボタンを えらぶ（島が 矢印を つかって いない ときだけ）。0.7.3：はしから 島の ヒント・✕ やめる・つぎへ へ（答えた あとも）
 
 // ふりがなを ボタンで 出す ときの いまの ようす（つぎの 問題にも 引きつぐ）
 let rubyOn = false;
@@ -216,7 +216,7 @@ const CSS = `
 .qk-island .qk-opts.qk-left{--qk-t-align:start}
 .qk-island .qk-opts.qk-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .qk-island .qk-opts.qk-ch>.qk-b{flex:1 1 180px;max-width:280px}
-.qk-island .qk-opts.qk-ch.qk-short{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;gap:14px}
+.qk-island .qk-opts.qk-ch.qk-short{display:grid;grid-auto-flow:row;grid-template-columns:repeat(var(--qk-n,4),minmax(180px,1fr));width:max-content;max-width:100%;margin-left:auto;margin-right:auto;justify-content:center;gap:14px}
 .qk-island .qk-opts.qk-ch.qk-short.qk-2x2{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(180px,1fr))}
 .qk-opts.qk-rb>.qk-b>.qk-t{padding-top:var(--qk-rt,0px)}.qk-opts.qk-rb>.qk-b>.qk-t.qk-hasrb{padding-top:0}
 .qk-island .qk-opts.qk-ch.qk-short>.qk-b{min-width:0;max-width:none;font-size:30px;min-height:76px;padding-left:18px;padding-right:26px}
@@ -329,7 +329,7 @@ const EMPTY = '<span style="font-size:16px;color:#a89c86">▼ えらぶ</span>';
 const BUILD = {
   choice(q, done) {
     if (isGlyph(q.options)) needKlee();
-    const wrap = h('div', chCls(q.options)), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
+    const wrap = h('div', chCls(q.options)), opts = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i); wrap.style.setProperty('--qk-n', q.options.length); // 0.7.13
     let pick = -1; const bs = [];
     opts.forEach((oi, n) => {
       const b = btn('', (q.options.length <= 9 && !q.noNumbers ? `<span class="num">${n + 1}</span>` : '') + optT(q.options[oi]), () => { pick = oi; done(); });
@@ -367,7 +367,7 @@ const BUILD = {
     if (q.showCount !== false) wrap.appendChild(h('p', 'qk-note', `${need}つ えらぼう`));
     else wrap.appendChild(h('p', 'qk-note', 'あてはまる ものを ぜんぶ えらぼう'));
     if (isGlyph(q.options)) needKlee();
-    const opts = h('div', chCls(q.options)), on = new Set(), bs = [];
+    const opts = h('div', chCls(q.options)), on = new Set(), bs = []; opts.style.setProperty('--qk-n', q.options.length); // 0.7.13
     const order = q.shuffle ? shuffle(q.options.map((o, i) => i)) : q.options.map((o, i) => i);
     order.forEach((oi) => {
       const b = btn('', '<span class="num">　</span>' + optT(q.options[oi]), () => {

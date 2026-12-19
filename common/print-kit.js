@@ -8,10 +8,10 @@
 // 紙に できない 問題（読み上げを 聞く など）は 入れない（入って いたら はぶいて、skipped に 数を 返す）。
 // 子どもが 見る 画面の ことばは、ひらがな・カタカナだけ。
 
-import { rich, answerText } from './quiz-kit.js?v=0.79.0';
+import { rich, answerText } from './quiz-kit.js?v=0.79.1';
 const isBack = (e) => e.key === 'Escape' || (e.key === 'Backspace' && !e.repeat && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName || '') && !e.target?.isContentEditable); // 0.4.9：Backspace でも もどる・とじる
 
-export const PRINT_KIT_VERSION = '0.4.1'; // 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
+export const PRINT_KIT_VERSION = '0.4.2'; // 0.4.2：図を 読みこんでから ページわり（算数の 島の 報告）。 0.4.0：読みの 紙に 10問・font:'kyokasho'。0.3.0：paperInline・paperCols・1cm 方眼・傍線は 右
 const KANA = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ', 'サ', 'シ'];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const list = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
@@ -103,6 +103,11 @@ export function printable(q) {
 }
 
 // ---------------------------------------------------------------- よこ書き：もんだい
+function imgSrcs(html) {
+  const t = document.createElement('textarea'), out = new Set();
+  for (const m of html.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)) { t.innerHTML = m[1]; out.add(t.value); }
+  return [...out];
+}
 function mediaHtml(q) {
   let s = '';
   for (const m of list(q.media)) {
@@ -290,10 +295,22 @@ export function openPrint(o = {}) {
       ${skipped ? `<span class="pk-note">きいて とく もんだい ${skipped}もんは かみに できないので はぶいたよ</span>` : ''}
     </div><div class="pk-pages">${qs.length ? '' : '<p style="color:#fff;text-align:center;font-size:20px">プリントに できる もんだいが ないよ</p>'}</div>`;
   document.body.appendChild(bg);
+  let ready = Promise.resolve();
   if (qs.length) {
     const box = bg.querySelector('.pk-pages');
-    secs.forEach((x) => x.qs.length && fill(box, x, x.qs.map((q, i) => qHtml(x, q, i + 1)), false, x.qs.length));
-    if (o.answers !== 'none') secs.forEach((x) => x.qs.length && fill(box, x, x.qs.map((q, i) => aHtml(x, q, i + 1)), true, x.qs.length));
+    const qB = secs.map((x) => x.qs.map((q, i) => qHtml(x, q, i + 1))), aB = o.answers !== 'none' ? secs.map((x) => x.qs.map((q, i) => aHtml(x, q, i + 1))) : null;
+    const build = () => {
+      if (!bg.isConnected) return;
+      secs.forEach((x, k) => x.qs.length && fill(box, x, qB[k], false, x.qs.length));
+      if (aB) secs.forEach((x, k) => x.qs.length && fill(box, x, aB[k], true, x.qs.length));
+    };
+    // 0.4.2：図（img）を 読みこんでから ページわり（読みこむ 前だと 高さ 0 で 数えて、ページの 下の 問題が 切れて いた。算数の 島の 報告）。読みこめない ときも 5秒で わる
+    const srcs = imgSrcs([...qB.flat(), ...(aB ? aB.flat() : [])].join(''));
+    if (srcs.length) {
+      box.innerHTML = '<p class="pk-wait" style="color:#fff;text-align:center;font-size:20px">じゅんびちゅう…</p>';
+      ready = Promise.race([Promise.all(srcs.map((u) => { const im = new Image(); im.src = u; return im.decode().catch(() => {}); })), new Promise((r) => setTimeout(r, 5000))])
+        .then(() => { box.innerHTML = ''; build(); });
+    } else build();
   } document.body.classList.add('pk-open'); // 島の キー操作は pk-open の あいだ 休む
   // ページの 向き（たて書きは A4 よこ）
   const pg = document.createElement('style'); pg.id = 'pk-page'; pg.textContent = `@page{size:A4 ${o.layout === 'tate' ? 'landscape' : 'portrait'};margin:0}`;
@@ -311,6 +328,7 @@ export function openPrint(o = {}) {
   go.addEventListener('click', async () => {
     bg.classList.toggle('pk-hideans', !(bg.querySelector('.pk-withans')?.checked ?? false));
     // 字が そろってから 刷る（読みこめない ときも 3秒で 刷る）
+    await ready;
     try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 3000))]); } catch { /* */ }
     window.print();
   });
