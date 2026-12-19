@@ -554,7 +554,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.66.0</div>
+  <div id="proto">さんすう アイランド v0.66.1</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -3010,7 +3010,7 @@ function nlFig(lo,step,n,every,mk,fmt){const W=330/n,X=i=>34+i*W,V=i=>Math.round
   for(const [i,l] of Object.entries(mk||{}))s+=`<path d="M${X(+i)} 11 l-5 -9 h10 z" fill="#e2704f"/><text x="${X(+i)}" y="-1" text-anchor="middle" font-size="12" font-weight="bold" fill="#e2704f">${l}</text>`;
   const w=X(n)+34;return `<svg viewBox="0 -14 ${w} 66" width="440" style="width:min(440px,86vw);height:auto"><line x1="8" y1="30" x2="${w-8}" y2="30" stroke="#8a5a3c" stroke-width="2.5"/>${s}</svg>`;}
 const NLH=['数字が 書いて ある めもりを さがして、1めもりが いくつに なるかを 考えよう。','数字と 数字の 間が 10こに 分かれて いるよ。そこから めもりを 数えよう。'];
-const hintKinds=(D,M)=>{const h0=D.hint;D.hint=(p,st)=>M[p.kind]?M[p.kind][Math.min(M[p.kind].length-1,st-1)]:h0(p,st);};
+const hintKinds=(D,M)=>{const h0=D.hint,hn0=D.hintN;D.hint=Object.assign((p,st)=>M[p.kind]?M[p.kind][Math.min(M[p.kind].length-1,st-1)]:h0(p,st),{hn:p=>M[p.kind]?M[p.kind].length:(h0.hn?h0.hn(p):3)});if(hn0)D.hintN=p=>M[p.kind]?M[p.kind].length:hn0(p);};
 const nlPick=(n,every)=>{let i;do{i=1+Math.floor(Math.random()*(n-1));}while(i%every===0);return i;};
 function numLine(n){let s='';const lo=Math.max(0,n-4),hi=Math.min(20,lo+8);for(let v=lo;v<=hi;v++){const x=20+(v-lo)*40;s+=`<line x1="${x}" y1="30" x2="${x}" y2="${v%5?40:44}" stroke="#8a5a3c" stroke-width="2"/><text x="${x}" y="62" text-anchor="middle" font-size="14" fill="${v===n?'#e2704f':'#5a3a22'}" font-weight="${v===n?'bold':'normal'}">${v===n?v:(Math.abs(v-n)===1?'？':v)}</text>`;}
   return `<svg viewBox="0 0 360 72" width="340"><line x1="10" y1="35" x2="350" y2="35" stroke="#8a5a3c" stroke-width="3"/>${s}</svg>`;}
@@ -3225,7 +3225,7 @@ function showProblem(){
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;t7_memoLbl(p);u9_memoLbl(p);requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);try{vx6(p);}catch(e){}$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
-function hintN(p){p=p||(L&&L.set&&L.set[L.i]);const S=p&&SKILLS[p.skill];return S&&S.hintN?S.hintN(p):3;}   // ヒントの 数は 問題ごとに 0〜3（v0.44.2）
+function hintN(p){p=p||(L&&L.set&&L.set[L.i]);const S=p&&SKILLS[p.skill];return S&&S.hintN?S.hintN(p):S&&S.hint&&S.hint.hn?Math.min(3,S.hint.hn(p)):3;}   // ヒントの 数は 問題ごとに 0〜3（v0.44.2）。数が 決まって いない ひな形は ヒントの 文の 数（同じ ヒントを くり返さない。v0.66.1）
 function updHintBtn(){const b=$('#lHint'),N=hintN();b.hidden=N===0;b.disabled=L.stage>=N||L.lock;b.textContent=L.stage?`💡 ヒント ${L.stage}/${N}`:'💡 ヒント';}
 function showHint(){
   const p=L.set[L.i];$('#hintBox').classList.add('on');$('#hintTitle').textContent=`ヒント ${L.stage}`;$('#hintFrame').innerHTML='';
@@ -4416,7 +4416,7 @@ function frChoices(n,d,mixed,wrongs){const right=frLabel(n,d,mixed),seen=new Set
   return {ans:right.k,choices:shuf(c)};}
 const Q=(kind,a,op,b,ans,ex)=>({kind,ans:R2(ans),key:`${a}${op}${b}`,html:`${a} ${op==='*'?'×':op==='/'?'÷':op==='+'?'＋':'－'} ${b} ＝ ${BOX}`,read:`${a} ${op==='*'?'かける':op==='/'?'わる':op==='+'?'たす':'ひく'} ${b}`,...(ex||{})});
 const GEN=(f,n)=>()=>{const o=[],seen=new Set();for(let i=0;i<(n||60)*4;i++){const q=f(i);if(q&&!seen.has(q.key)){seen.add(q.key);o.push(q);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const NOREV=()=> '';
 function remQ(kind,a,b){const q=Math.floor(a/b),r=a%b,lab=(x,y)=>y?`${x} あまり ${y}`:`${x}`,seen=new Set(),c=[];
   for(const [x,y] of [[q,r],[q-1,r+b],[q+1,Math.max(0,r-b)],[q,r+1],[q-1,r],[q,Math.max(0,r-1)]]){const l=lab(x,y);if(x<0||seen.has(l)||c.length>=4)continue;seen.add(l);c.push({v:l,label:l});}
@@ -4518,7 +4518,7 @@ function hint(p,st){const s=steps(p.a,p.b);
   if(st===1){hintShow(['商は どの 位から たつかな？'],0,fig(p.a,p.b,0,'box'));const k=s[0],pl=['一','十','百','千'][String(p.a).length-1-k.i]||'';return `${String(p.a).slice(0,k.i+1)}の 中に ${p.b}は いくつ？ 商は ${pl}の位から たつよ。`;}   /* 位の 名前を 入れる（校閲 4年 H3） */
   if(st===2){hintShow(['商は どの 位から たつかな？',`はじめの 商は ${s[0].q}`],1,fig(p.a,p.b,0,'first'));return p.kind==='zero'?`${s[0].cur}÷${p.b}で、はじめの 商は ${s[0].q}。\nおろした 数が わる数より 小さい ときは、その 位の 商に 0を たてよう。`:`${s[0].cur}÷${p.b}で、はじめの 商は ${s[0].q}。\nかけて、ひいて、おろそう。`;}   /* 商に 0が たつ：ねらいに ふれる（校閲 4年 H2） */
   hintShow(['商は どの 位から たつかな？',`はじめの 商は ${s[0].q}`,'たてる→かける→ひく→おろす'],2,fig(p.a,p.b,1,'first'));
-  return s.length>1?`のこりの ${s[1].cur}を ${p.b}で わろう。`:`あまりは ${s[0].rem}。わる数より 小さいか たしかめよう。`;}
+  return s.length>1?`つぎは、おろして できた ${s[1].cur}を ${p.b}で わろう。`:`あまりは ${s[0].rem}。わる数より 小さいか たしかめよう。`;}
 const REM='あまりは「あまり」ボタンで 入れよう。';
 /* 2けたで わる わり算の ヒント：商の 数は 言わず、見当の つけ方を 出す（校閲 4年 H1・H2。v0.47.1） */
 function hintD2(p,st){const s=steps(p.a,p.b),k=s[0],pl=['一','十','百','千'][String(p.a).length-1-k.i]||'',b10=Math.round(p.b/10)*10;
@@ -4554,7 +4554,7 @@ const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),BX='<span class="box"></span>
 const Q=(kind,a,op,b,ans,lv)=>({kind,a,b,ans,lv,key:`${a}${op}${b}`,html:`${a} ${op==='*'?'×':op==='+'?'＋':'－'} ${b} ＝ ${BX}`,read:`${a} ${op==='*'?'かける':op==='+'?'たす':'ひく'} ${b}`});
 const T=(kind,key,html,read,ans,lv,ex)=>Object.assign({kind,key,html,read,ans,lv},ex||{});
 const GN=(f,n)=>()=>{const o=[],s=new Set();for(let i=0;i<n*6&&o.length<n;i++){const p=f(i);if(p&&!s.has(p.key)){s.add(p.key);o.push(p);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const cmpCh=(x,y)=>({choices:[{v:'>',label:'＞'},{v:'<',label:'＜'}],ans:x>y?'>':'<'});
 const S2={
  g2a:{id:'math.g2.A.add',name:'たし算の ひっ算',digits:true,all:GN(i=>{const k=i%4;let a,b;
@@ -4632,7 +4632,7 @@ hintKinds(S2.g2n,{nl:NLH});hintKinds(S2.g2m,{nl:NLH});
 hintKinds(S2.g2s,{op:['ふえる？ へる？ くらべて いる？ 図に かいて 考えよう。','「より 少ない」「どちらが 多い」「のこり」は ひき算。「より 多い」「もらう」は たし算。']});
 hintKinds(S2.g2k3,{ba:['1つ分の 数は いくつ？ いくつ分 あるかな？','しきは 1つ分の 数 × いくつ分 の じゅんに かくよ。']});
 /* ===== 班1 u9_：コースごとの ヒント（校閲 2年 B。M[kind]＝ヒントの 配列 か 問題から 作る 関数。M に ない kind は 今までどおり） ===== */
-const u9_hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):3);};};
+const u9_hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):h0&&h0.hn?h0.hn(p):3);};};
 const u9_K=(p,re)=>String(p.key).match(re)||[];
 /* A.add ①② くりあがりの ない コースは くりあげの ヒントを 出さない（H2）、⑤ 同じ 文を 2回 出さない（H3） */
 u9_hintFn(S2.g2a,{n22:['くらいを そろえて 書き、一の位から たそう。'],n21:['1けたの 数は 一の位に そろえて 書こう。'],kou:['たされる数と たす数を 入れかえても 答えは 同じだよ。']});
@@ -5173,7 +5173,7 @@ const OPS={'+':['＋','たす'],'-':['－','ひく'],'*':['×','かける'],'/':
 const Q=(kind,a,op,b,ans,lv)=>({kind,a,b,ans,lv,key:`${a}${op}${b}`,html:`${a} ${OPS[op][0]} ${b} ＝ ${BX}`,read:`${a} ${OPS[op][1]} ${b}`});
 const T=(kind,key,html,read,ans,lv,ex)=>Object.assign({kind,key,html,read,ans,lv},ex||{});
 const GN=(f,n)=>()=>{const o=[],s=new Set();for(let i=0;i<n*40&&o.length<n;i++){const p=f(i);if(p&&!s.has(p.key)){s.add(p.key);o.push(p);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const cmpCh=(x,y)=>({choices:[{v:'>',label:'＞'},{v:'<',label:'＜'},{v:'=',label:'＝'}].filter(c=>c.v!=='='||x===y||true),ans:x>y?'>':x<y?'<':'='});
 const dig=n=>String(n).split('').map(Number);
@@ -5271,7 +5271,7 @@ ADD('g3d',i=>{const b=R(2,9),q=R(2,9),a=b*q,t=i%4;
 hintKinds(S3.g3b,{nl:NLH});hintKinds(S3.g3dc,{nl:['数字が 書いて ある めもりを さがそう。','1を 10こに 分けた 1つ分は 0.1だよ。']});hintKinds(S3.g3f,{nl:['0から 1までを いくつに 分けて いるかな？','1を その数に 分けた 1つ分が 分母の 分数だよ。']});
 hintKinds(S3.g3d,{w:['「同じ 数ずつ 分ける」「いくつずつ 分ける」は わり算だよ。','九九を つかって 答えを 見つけよう。']});
 /* ===== 班1 t7_：コースごとの ヒント（校閲 3年 B。M[kind]＝ヒントの 配列 か 問題から 作る 関数。[]＝ヒントなし。M に ない kind は 今までどおり） ===== */
-const t7_hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):3);};};
+const t7_hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):h0&&h0.hn?h0.hn(p):3);};};
 const t7_K=(p,re)=>String(p.key).match(re)||[];
 const t7_ADD2='くりあがった 1を 小さく 書いて、つぎの 位に たそう。',t7_SUB2='上の 位から 1 くりさげたら、上の 数を 1 へらして おこう。',t7_KURAI='くらいを そろえて、一の位から 計算しよう。';
 /* A.kake（③ three・⑥ split は C の ため さわらない） */
@@ -5337,7 +5337,7 @@ const Q=(kind,a,op,b,ans,lv)=>({kind,a,b,ans:typeof ans==='number'?fx(ans):ans,l
 const T=(kind,key,html,read,ans,lv,ex)=>Object.assign({kind,key,html,read,ans,lv},ex||{});
 const TZ=p=>{if(!p)return p;const z=s=>String(s).replace(/\b(\d+\.\d*?)0+\b/g,(m,x)=>x.replace(/\.$/,''));p.html=z(p.html);p.read=z(p.read);return p;};   /* 小数の 終わりの 0を 見せない（キーは そのまま。校閲 4年 Q3） */
 const GN=(f,n)=>()=>{const o=[],s=new Set();for(let i=0;i<n*40&&o.length<n;i++){const p=f(i);if(p&&!s.has(p.key)){s.add(p.key);o.push(p);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
 const mixLab=(n,d)=>{const w=Math.floor(n/d),r=n%d;return r?(w?FR(r,d,w):FR(r,d)):`${w}`;},mixKey=(n,d)=>{const w=Math.floor(n/d),r=n%d;return r?(w?`${w}_${r}/${d}`:`${r}/${d}`):`${w}`;};   /* 1より 小さい ときは 真分数（「0_7/8」に しない。班4） */
@@ -5435,7 +5435,7 @@ ADD('g4sd',i=>{const n=20,e=10,x=nlPick(n,e),lo=R(0,39)/10;const v=Math.round((l
 hintKinds(S4.g4sd,{nl:['0.1の めもりを さがそう。','0.1を 10こに 分けた 1つ分は 0.01だよ。']});
 hintKinds(S4.g4dv,{big0:['わられる数と わる数を 同じ 数（100）で わっても 商は かわらないよ。','24000÷500 は 240÷5 と 同じ 商に なるよ。']});
 /* コースごとの ヒント（校閲 4年 B。v0.47.1）。M[kind]＝ヒントの 配列（または 問題から 作る 関数）。[]＝ヒントなし。M に ない kind は 今までどおり */
-const hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):3);};};
+const hintFn=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):h0&&h0.hn?h0.hn(p):3);};};
 hintFn(S4.g4gs,{top:p=>{const f=+String(p.key).split('_')[1];return [`上から ${f}けたの がい数に するので、上から ${f+1}けための 数字を 見よう。`,'0〜4なら 切り捨て、5〜9なら 切り上げ。'];},
   cut:['切り捨ては、百の位より 下の 位の 数字を ぜんぶ 0に するよ。','切り上げは、百の位より 下が 0で なければ、百の位を 1 ふやして、下の 位を 0に するよ。'],
   est:['それぞれの 数を 百の位までの がい数に しよう。','がい数どうしで 計算しよう。'],
@@ -5488,7 +5488,7 @@ const fx=x=>+(+x).toFixed(4),ds=x=>String(fx(x));
 const Q=(kind,a,op,b,ans,lv)=>({kind,a,b,ans:typeof ans==='number'?fx(ans):ans,lv,key:`${a}${op}${b}`,html:`${a} ${OPS[op][0]} ${b} ＝ ${BX}`,read:`${a} ${OPS[op][1]} ${b}`});
 const T=(kind,key,html,read,ans,lv,ex)=>Object.assign({kind,key,html,read,ans,lv},ex||{});
 const GN=(f,n)=>()=>{const o=[],s=new Set();for(let i=0;i<n*40&&o.length<n;i++){const p=f(i);if(p&&!s.has(p.key)){s.add(p.key);o.push(p);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
@@ -5561,7 +5561,7 @@ ADD('g5bs',i=>{const g=(a,b)=>b?g(b,a%b):a,t=i%4;
   return T('w',`wc${a}${b}`,`えんぴつ ${a}本と ノート ${b}さつを、あまりが 出ないように 同じ 数ずつ 子どもに 分けます。いちばん 多くて 何人に 分けられますか。 ${BX}人`,`えんぴつ${a}ほんと ノート${b}さつを おなじ かずずつ。なんにんに`,G,2);},60);
 hintKinds(S5.g5bs,{w:['「いちばん 小さい」「次に 同時に」は 公倍数、「同じ 長さに 切り分ける」「同じ 数ずつ 分ける」は 公約数を 考えよう。','大きい ほうの 数の 倍数を 小さい じゅんに 調べたり、小さい ほうの 数の 約数を 調べたりしよう。']});
 /* コースごとの ヒント・解説（校閲 5年 H2・H3・K1。1段階の 計算は ヒント 1つ） */
-const hintFn5=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):3);};};
+const hintFn5=(D,M)=>{const h0=D.hint,hn0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(hn0?hn0(p):h0&&h0.hn?h0.hn(p):3);};};
 const revFn5=(D,M)=>{const r0=D.reveal;D.reveal=p=>{const f=M[p.kind];if(!f)return r0?r0(p):'';try{return f(p)||'';}catch(e){return '';}};};
 const KEYS=(p,re)=>String(p.key).match(re)||[];
 const KETA={10:1,100:2,1000:3};
@@ -5619,7 +5619,7 @@ const fx=x=>+(+x).toFixed(4),ds=x=>String(fx(x));
 const Q=(kind,a,op,b,ans,lv)=>({kind,a,b,ans:typeof ans==='number'?fx(ans):ans,lv,key:`${a}${op}${b}`,html:`${a} ${OPS[op][0]} ${b} ＝ ${BX}`,read:`${a} ${OPS[op][1]} ${b}`});
 const T=(kind,key,html,read,ans,lv,ex)=>Object.assign({kind,key,html,read,ans,lv},ex||{});
 const GN=(f,n)=>()=>{const o=[],s=new Set();for(let i=0;i<n*40&&o.length<n;i++){const p=f(i);if(p&&!s.has(p.key)){s.add(p.key);o.push(p);}}return o;};
-const HN=(...a)=>(p,st)=>a[Math.min(a.length-1,st-1)];
+const HN=(...a)=>Object.assign((p,st)=>a[Math.min(a.length-1,st-1)],{hn:()=>a.length});   /* hn：ヒントの 文の 数（v0.66.1） */
 const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 const FR=(n,d,w)=>`${w?`<span class="frw">${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span>`;
 const FRR=(n,d,w)=>`${w?w+'と ':''}${d}ぶんの${n}`;
@@ -10999,6 +10999,7 @@ function x3_num20Hint(p,st){
   if(p.kind==='see')return st===1?'10の まとまりと、ばらに わけて みよう。':'ばらは 5の まとまりと いくつかな。';
   if(p.kind==='hide')return st===1?`${p.t}は 10と ${p.t-10}だね。ばらは ぜんぶで ${p.t-10}こ。`:`みえて いる ばらは ${p.v}こ。あと いくつで ${p.t-10}こに なるかな。`;
   return null;}
+if(SKILLS.num20)SKILLS.num20.hintN=p=>['skip','cmp','mo','line','see','hide'].includes(p.kind)?2:3;   /* ヒントの 文が 2つの 形は 2つまで（3つめが くり返しだった。v0.66.1） */
 /* ⑨ かずが わかりやすい ならべかた：①②③の 3つの ならべかたを 大きく 出し、選択肢も 番号（先生の メモ：図に 番号を つけて 大きく） */
 function x3_arrPanel(kind,n,seed){const PW=200,PH=160,r=10,d=26;let c=[];
   if(kind==='ten'){const x0=(PW-5*d)/2+d/2,y0=22;for(let i=0;i<10;i++)c.push([x0+(i%5)*d,y0+Math.floor(i/5)*d]);for(let i=0;i<n-10;i++)c.push([x0+(i%5)*d,y0+2*d+14+Math.floor(i/5)*d]);
@@ -11072,7 +11073,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.66.0';
+const ISLAND_VERSION='0.66.1';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -12066,9 +12067,9 @@ function genericPaper(p){if(!p||p.qk||!p.html)return null;const T=t=>qkT(t,GRADE
 /* 紙の 写真は 高さを 先に きめる（読みこむ 前に ページわりを 計算するため） */
 const paperMedia=m=>m&&m.img?{html:`<img src="${m.img}" alt="${m.alt||''}" style="display:block;height:38mm;width:auto;max-width:100%;border-radius:2mm">`}:m;
 /* quiz-kit の 1つ選ぶ 問題（写真・図つき）を そのまま 紙に（v0.35.0） */
-/* 班 t6_：手作りの M（ぜんぶ 選ぶ）を 紙に。解説は コースの 解説（G19HQ） */
-function t6_mPaper(p){const k=p.qk;let ex='';try{ex=String(SKILLS[p.skill].reveal(p)||'');}catch(e){}return {id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:k.prompt,media:paperMedia(k.media)||undefined,kind:'multi',options:k.options.slice(),answer:k.answer.slice(),explain:ex?qkT(ex,GRADE):''};}
-function qkPaper(p){if(p&&p.g19&&p.qk&&p.qk.kind==='multi')return t6_mPaper(p);const k=p&&p.qk;if(!k||k.kind!=='choice'||!Array.isArray(k.options))return null;
+/* 班 t6_：手作りの M（ぜんぶ 選ぶ）を 紙に。解説は コースの 解説（G19HQ）。v0.66.1 から ひな形の multi も（解説は 問題の exp） */
+function t6_mPaper(p){const k=p.qk;let ex='';try{ex=String(SKILLS[p.skill].reveal(p)||'');}catch(e){}return {id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:k.prompt,media:paperMedia(k.media)||undefined,kind:'multi',options:k.options.map(o=>o&&typeof o==='object'&&o.img&&/^[ア-ン]$/.test(String(o.label||'').trim())?{img:o.img,alt:o.alt||o.label}:o),answer:k.answer.slice(),explain:ex?qkT(ex,GRADE):''};}   /* 図の 選択肢に「ア」の 名前が あると、紙では「ア 図 ア」に なるので 名前を はずす（v0.66.1） */
+function qkPaper(p){if(p&&p.qk&&p.qk.kind==='multi'&&Array.isArray(p.qk.options)&&Array.isArray(p.qk.answer))return t6_mPaper(p);   /* v0.66.1：ひな形の「ぜんぶ えらぶ」も 紙に（print-kit multi「ぜんぶ ○で かこもう」） */const k=p&&p.qk;if(!k||k.kind!=='choice'||!Array.isArray(k.options))return null;
   return {id:`${p.skill}/${p.key}`,no:probNo(p,p.skill),prompt:k.prompt,media:paperMedia(k.media)||undefined,kind:'choice',options:k.options.slice(),answer:[Number(k.answer)],explain:p.exp?qkT(String(p.exp),GRADE):''};}
 /* 図で 問う コースか（その コースの 問題の 半分 いじょうに 図）。プリントも 図の ある 問題から 作る（v0.45.0） */
 function figCourse(skill,tg){if(!/^g19_/.test(skill)||!/^kd\.c/.test(tg))return false;const kind=tg.slice(3),a=(SKILLS[skill].all()||[]).filter(p=>p.kind===kind&&!/^w\./.test(p.key));return a.length>0&&a.filter(p=>p.fig).length/a.length>=.5;}
@@ -12076,7 +12077,7 @@ const skelT=h=>String(h).split('<span class="box"')[0].replace(/<rt>.*?<\/rt>/g,
 function figSkel(skill,tg){if(!/^g19_/.test(skill)||!/^kd\.c/.test(tg))return new Set();const kind=tg.slice(3);return new Set((SKILLS[skill].all()||[]).filter(p=>p.kind===kind&&p.fig&&!/^w\./.test(p.key)).map(p=>skelT(p.html)));}
 function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.indexOf(':');skill=tag.slice(0,i);tg=tag.slice(i+1);}else{skill=tag.skill;tg=tag.tag;}
   if(!SKILLS[skill])return [];const used=new Set(),out=[];
-  {const R=(SKILLS[skill].retired||[]).filter(p=>/^kd\.c/.test(tg)&&p.kind===tg.slice(3)).sort(()=>Math.random()-.5).slice(0,Math.ceil(n/2));for(const p of R){const q=genericPaper({...p,skill});if(q){out.push(q);used.add(p.key);}}}   // コースから はずした 問題は 復習プリントに
+  {const R=(SKILLS[skill].retired||[]).filter(p=>/^kd\.c/.test(tg)&&p.kind===tg.slice(3)).sort(()=>Math.random()-.5).slice(0,Math.ceil(n/2));for(const p of R){const q=genericPaper({...p,skill})||qkPaper({...p,skill});if(q){out.push(q);used.add(p.key);}}}   // コースから はずした 問題は 復習プリントに
   const fm=FIG_MAP[skill];if(fm&&(!fm.only||fm.only===tg)){const type=(fm.t&&fm.t[tg])||fm.d;
     for(let t=0;out.length<n&&t<n*6;t++){const q=FIGQ.make(fm.gen,fm.g,type);if(!q||used.has(q.key))continue;used.add(q.key);out.push(figToQK(q,skill));}return out;}
   if(WORDQ.W[`${skill}:${tg.replace(/^kd\./,'')}`]&&!figCourse(skill,tg)){const k=`${skill}:${tg.replace(/^kd\./,'')}`;const fs=figSkel(skill,tg);for(let t=0;out.length<n&&t<n*6;t++){const o=WORDQ.make(k);if(!o||used.has(o.key))continue;used.add(o.key);if(!o.media&&fs.has(skelT(o.prompt)))continue;out.push(wordToQK(o,skill));}if(out.length>=n||!fs.size)return out;}
@@ -12084,12 +12085,16 @@ function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.ind
   for(const p of gen){if(out.length>=n)break;const q=genericPaper(p)||qkPaper(p);if(q)out.push(q);} // ひな形の ない 問題は そのまま
   return out;}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
+/* 紙の 図（選択肢・図の img）を 先に 読みこむ。print-kit は ページわりを すぐ 計算するので、読みこむ 前の 図は 高さ 0 に なり、ページの 下の 問題が 切れて いた（v0.66.1） */
+const PAPER_IMGS=[];async function preImgs(qs){const srcs=new Set();for(const q of qs||[]){for(const o of [...(q.options||[]),...(q.items||[])])if(o&&typeof o==='object'&&o.img)srcs.add(o.img);const m=q.media;if(m&&m.img)srcs.add(m.img);if(m&&m.html)for(const x of String(m.html).matchAll(/<img[^>]+src="([^"]+)"/g))srcs.add(x[1].replace(/&amp;/g,'&'));}
+  await Promise.race([Promise.all([...srcs].map(s=>{const im=new Image();im.src=s;PAPER_IMGS.push(im);if(PAPER_IMGS.length>200)PAPER_IMGS.shift();return im.decode().catch(()=>{});})),new Promise(r=>setTimeout(r,4000))]);}
 async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
   let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.3.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
   const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
   for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
   if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（じゅんびちゅう）');return;}
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
+  await preImgs(qs);
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 /* x2_BEGIN 班2 */
@@ -12319,8 +12324,48 @@ qkAdd('math.g1.A.sub10','しきに あう おはなし','x2_ss');
 /* 問題番号の 表（1年の 列の おわりに たす。ほかの 班と かさならない ように その場で たす） */
 for(const k of ['x2_as','x2_ss','x2_ae','x2_se','x2_a0','x2_s0','x2_three','x2_pm','x2_kt'])if(!NO_IDX[k]){NO_TABLE[1]+=','+k;NO_IDX[k]=['1',NO_TABLE[1].split(',').length];}
 /* x2_END 班2 */
-window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.66.0');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+/* v0.66.1：問題に 合わない ヒントを 直す・けす（先生 2026-12-19：出しにくい ときは ヒント 0で よい。おかしい ヒントは 出さない）。
+   M[kind]＝ヒントの 配列 か 問題から 作る 関数。[]＝ヒントなし。M に ない kind は 今までどおり */
+(()=>{const fix=(k,M)=>{const D=SKILLS[k];if(!D)return;const h0=D.hint,n0=D.hintN,get=p=>{const m=M[p.kind];return m==null?null:(typeof m==='function'?m(p):m);};
+  D.hint=(p,st)=>{const a=get(p);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=get(p);return a?a.length:(n0?n0(p):h0&&h0.hn?Math.min(3,h0.hn(p)):3);};};
+ const KS='くらいを そろえて、一の位から 計算しよう。';
+ fix('g2b',{c1:[KS,'十の位が 10を こえたら、百の位に 1 くりあげよう。'],c2:[KS,'くりあがりが 2回 あるよ。くりあげた 1を わすれずに たそう。'],h31:[KS],h31c:[KS,'一の位が 10を こえたら、十の位に 1 くりあげよう。'],
+   b1:[KS,'十の位が ひけない ときは、百の位から 1 くりさげよう。'],b2:[KS,'くりさがりが 2回 あるよ。くりさげた あとの 数に 気を つけよう。'],b0:[KS,'十の位が 0なので、百の位から くりさげて 考えよう。'],hs31:[KS],hs31b:[KS,'一の位が ひけない ときは、十の位から 1 くりさげよう。']});
+ fix('g2k3',{ov:['かける数が 1 ふえると、答えは かけられる数だけ ふえるよ。']});            /* 九九を こえた かけ算に「九九の ひょう」は 合わない */
+ fix('g2u',{pr:['（ ）の 中を さきに 計算しよう。たして 何十に なる 2つを さがそう。']});  /* 2つめ（26＋7 の 例）は この 問題と 関係ない */
+ fix('g2n',{hh:['100の まとまり、10の まとまりで 考えよう。']});                       /* 何百の 計算に「10が 10こで 100」は 合わない */
+ fix('g3x2',{x0:p=>[`${p.b}は ${p.b/10}×10。${p.a}×${p.b/10} の 答えを 10倍 しよう。`]});  /* 2けた×何十（教科書と 同じ 考え方） */
+ const f3=(p,sub)=>{const m=String(p.key).match(/^[as](\d+)[+-](\d+)\/(\d+)$/);if(!m)return ['分母が 同じ ときは、分子だけを 計算しよう。'];const A=+m[1],B=+m[2],d=+m[3];
+   return sub?(A===d?['分母が 同じ ときは、分子だけを 計算しよう。','1は 分母と 分子が 同じ 分数だよ。']:['分母が 同じ ときは、分子だけを 計算しよう。'])
+             :(A+B===d?['分母が 同じ ときは、分子だけを 計算しよう。','分母と 分子が 同じ 分数は 1だよ。']:['分母が 同じ ときは、分子だけを 計算しよう。']);};
+ fix('g3f',{ad:p=>f3(p,false),sb:p=>f3(p,true)});                                      /* 「1は …」は 1が 出る 問題だけ */
+ fix('g4sk',{kufu:['25 × 4 ＝ 100 だよ。先に 25 × 4 を 計算しよう。']});              /* 計算の くふうに「( )の 中を 先に」は 合わない */
+ /* 問題ごとに 合う ヒントだけに する（f(p)＝ヒントの 配列 か null〔今までどおり〕） */
+ const fixP=(k,f)=>{const D=SKILLS[k];if(!D)return;const h0=D.hint,n0=D.hintN,N0=p=>n0?n0(p):h0&&h0.hn?Math.min(3,h0.hn(p)):3;
+   D.hint=(p,st)=>{const a=f(p,h0,N0);return a?(a[Math.min(a.length,st)-1]||''):h0(p,st);};D.hintN=p=>{const a=f(p,h0,N0);return a?a.length:N0(p);};};
+ const first=(p,h0,N0,n)=>{const o=[];for(let k=1;k<=Math.min(n,N0(p));k++)o.push(h0(p,k));return o;};
+ /* 1年 おはなし：3つめの「1 ＋ 1 ＝ 2」は 答え そのもの。2つまで */
+ for(const k of ['wadd','wsub'])fixP(k,(p,h0,N0)=>N0(p)>2?first(p,h0,N0,2):null);
+ /* 1年 20までの かず：3つめの「こたえは 10。」は 出さない */
+ fixP('num20',(p,h0,N0)=>N0(p)>2?first(p,h0,N0,2):null);
+ /* 2年 九九の ×1：「1つ 前の 答え」「かける数が 1 ふえると」は 合わない */
+ for(const k of ['g2k1','g2k2'])fixP(k,p=>p.b===1&&p.a!=null?[`${p.a} × 1 は、${p.a}が 1つ分だよ。`]:null);
+ /* 3年 たし算と ひき算：くりあがり・くりさがりの ない 問題には その ヒントを 出さない */
+ const carryAS=(a,b,sub)=>{for(let i=0;10**i<=Math.max(a,b);i++){const x=Math.floor(a/10**i)%10,y=Math.floor(b/10**i)%10;if(sub?x<y:x+y>=10)return true;}return false;};   /* どこかの 位で くりあがる・くりさがるか */
+ fixP('g3a',(p,h0,N0)=>{if(p.a==null||p.b==null||N0(p)<2)return null;const sub=/-/.test(String(p.key));return carryAS(p.a,p.b,sub)?null:first(p,h0,N0,1);});
+ /* 3年 1けたを かける かけ算：とちゅうで くりあがりの ない 問題には その ヒントを 出さない */
+ const carryM=(a,b)=>{const d=String(a).split('').reverse().map(Number);let c=0;for(let i=0;i<d.length-1;i++){const t=d[i]*b+c;c=Math.floor(t/10);if(c>0)return true;}return false;};
+ fixP('g3x1',(p,h0,N0)=>p.a!=null&&p.b!=null&&N0(p)>=2&&/くりあが/.test(h0(p,2))&&!carryM(p.a,p.b)?first(p,h0,N0,1):null);
+ /* 4年 0の ある 大きな 数の わり算：問題と ちがう 数の 例（24000÷500）を、その 問題の 数に */
+ fix('g4dv',{big0:p=>p.a%100===0&&p.b%100===0?['わられる数と わる数を 同じ 数（100）で わっても 商は かわらないよ。',`${p.a}÷${p.b} は ${p.a/100}÷${p.b/100} と 同じ 商に なるよ。`]:['わられる数と わる数を 同じ 数で わっても 商は かわらないよ。']});
+ /* 1年：問題文を 言いかえた だけの 1つめの ヒントは けして、2つめ（考える 手がかり）だけに */
+ const strip1=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\{([^|}]*)\|[^}]*\}/g,'$1').replace(/\s+/g,' ').trim();
+ fixP('volume',(p,h0,N0)=>N0(p)>=2&&/^(おなじ コップに うつして いるね|みずの たかさは おなじだね)/.test(strip1(h0(p,1)))?[h0(p,2)]:null);
+ fixP('x2_s0',(p,h0,N0)=>N0(p)>=2&&/^ぜんぶ .*のこりは いくつかな/.test(strip1(h0(p,1)))?['はじめの かずと、へった かずを くらべよう。',h0(p,2)]:null);
+ fix('g4bn',{tad:['整数どうし、分数どうしを たそう。','分数の 答えが 仮分数に なったら、整数に くり上げよう。'],tsb:['整数どうし、分数どうしを ひこう。','分子が ひけない ときは、整数から 1 くり下げて 仮分数に しよう。']});
+})();
+window.__sq={preImgs,startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.66.1');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
