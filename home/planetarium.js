@@ -2,7 +2,7 @@
 // 日本（東京の あたり）から 見た よぞらを、きせつ・じこくを えらんで 見る。4年 理科「月と星」：星の 色・ならび方・時間と 位置
 // 「みつけよう」：きょうの よる 見える せいざを、せんなしで さがして タップ → せいざ ずかんに スタンプ（きせつが めぐると ふえる）
 // 星の データ：assets/sky/sky.json（d3-celestial 0.7.35 の データから つくった。BSD-3-Clause）
-import { SKY_STORIES } from './sky-stories.js?v=0.80.0'; // 0.77.0：せいざの おはなし
+import { SKY_STORIES } from './sky-stories.js?v=0.80.1'; // 0.77.0：せいざの おはなし
 export const SKY_VERSION = '0.35.0';
 const LAT = 35.7, LON = 139.7;             // 東京
 const rad = Math.PI / 180, deg = 180 / Math.PI;
@@ -69,7 +69,7 @@ export async function openPlanetarium(ctx) {
     const nameBtn = h('button', { class: 'btn small on', 'data-act': 'skynames', type: 'button', 'aria-pressed': 'true' }, '🔤 なまえ');
     const findBtn = h('button', { class: 'btn small go', 'data-act': 'skyfind', type: 'button' }, '🔍 みつけよう');
     const bookBtn = h('button', { class: 'btn small', 'data-act': 'skybook', type: 'button' }, '📖 せいざ ずかん');
-    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.80.0').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
+    const moonBtn = h('button', { class: 'btn small go', 'data-act': 'skymoon', type: 'button', onclick: () => import('./moon.js?v=0.80.1').then((x) => x.openMoon({ ...ctx, back: () => openPlanetarium(ctx) })) }, '🌙 つきの かたち'); // 0.41.0
     const findBar = h('div', { class: 'skyfindbar', hidden: '' });
     const wrap = h('div', { class: 'skywrap' }, cv,
       h('button', { class: 'skyturn l', 'data-act': 'left', type: 'button', 'aria-label': 'ひだりを むく' }, '◀'),

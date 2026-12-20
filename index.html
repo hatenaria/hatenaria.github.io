@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハテナリア">
 <title>ハテナリア</title>
-<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.80.0">
-<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.80.0">
-<link rel="manifest" href="manifest.json?v=0.80.0">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png?v=0.80.1">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png?v=0.80.1">
+<link rel="manifest" href="manifest.json?v=0.80.1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -571,7 +571,12 @@
     background:linear-gradient(#9ed8f5,#cdeefc 60%,#e9f8ff);padding:16px;box-sizing:border-box}
   .tscreen img.logo{width:min(760px,88vw,120vh);height:auto;user-select:none;-webkit-user-drag:none;animation:titlefloat 4s ease-in-out infinite}
   @keyframes titlefloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @media (prefers-reduced-motion:reduce){.tscreen img.logo{animation:none}}
+  .tscreen .tlogo{position:relative;display:flex;justify-content:center}
+  .tscreen img.tpen{position:absolute;left:-22%;top:6%;width:36%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none;z-index:1;animation:penfly 5s ease-in-out infinite}
+  @keyframes penfly{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(6px,-12px) rotate(1deg)}}
+  .modal.tut{overflow:visible;position:relative}.modal.tut .tutpen{position:absolute;left:-190px;bottom:-14px;width:220px;height:auto;pointer-events:none;user-select:none}
+  @media (max-width:1180px){.modal.tut .tutpen{display:none}}
+  @media (prefers-reduced-motion:reduce){.tscreen img.logo,.tscreen img.tpen{animation:none}}
   .tscreen .who{font-size:20px;color:#3a3226;min-height:1.4em;word-break:keep-all}
   .tscreen .tbtns{display:flex;flex-direction:column;align-items:center;gap:12px}
   .tscreen button{font-family:inherit;border:none;border-radius:18px;cursor:pointer;touch-action:manipulation;color:#3a3226}
@@ -643,8 +648,8 @@
 </div>
 <div id="hint"></div>
 <div id="layer"></div>
-<script type="module" src="home/main.js?v=0.80.0"></script>
+<script type="module" src="home/main.js?v=0.80.1"></script>
 <div id="rotate"><div>📱↻</div>よこむきに してね</div>
-<script src="home/rotate.js?v=0.80.0"></script>
+<script src="home/rotate.js?v=0.80.1"></script>
 </body>
 </html>
