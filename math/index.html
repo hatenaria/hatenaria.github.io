@@ -544,8 +544,9 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
 </style>
 <script>try{const q=new URLSearchParams(location.search);if(q.get('arrive')==='balloon'||q.get('start')||q.get('back')==='tokkun')document.documentElement.classList.add('skipT');}catch(e){}</script>
 <style>.skipT #sTitle{display:none!important}</style>
-<style>/* v0.66.2 m66side：図を 左、問題文・選択肢・こたえるを 右 */#qkBox .qk:has(.m66side){position:relative;padding-left:42%;box-sizing:border-box;min-height:430px}#qkBox .qk:has(.m66side)>.qk-media{position:absolute;left:0;top:0;bottom:0;width:40%;margin:0;display:flex;align-items:center;justify-content:center}#qkBox .qk:has(.m66side)>.qk-media .m66side,#qkBox .qk:has(.m66side)>.qk-media svg{width:100%;height:auto;max-height:430px}#qkBox .qk:has(.m66side) .qk-opts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;width:100%!important;column-gap:12px}#qkBox .qk:has(.m66side) .qk-opts>.qk-b{width:100%!important;min-width:0!important;margin:0!important;grid-column:auto!important}#qkBox .qk:has(.m66side) .qk-opts>.qk-b,#qkBox .qk:has(.m66side) .qk-opts>.qk-b *{white-space:nowrap}#qkBox .qk:has(.m66side) .qk-opts>.qk-b{padding-left:6px!important;padding-right:6px!important}</style>
-<style>/* y0_BEGIN 短い 選択肢の 列（v0.66.0） */.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(2):last-child){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(180px,max-content))}.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(3):last-child){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(180px,max-content))}.qk-island .qk-opts.qk-ch.qk-short:not(.qk-2x2):has(>.qk-b:nth-child(4):last-child){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(180px,max-content))}/* y0_END */</style>
+<style>/* v0.66.3 figside：メモらんを せまく、問題文 左・図 右 */#learn.figside .memobox{flex:.5}#learn.figside .hintbox{flex:.6}#learn.figside .qcard{flex-direction:row;align-items:center;justify-content:flex-start;gap:20px;padding-top:56px}#learn.figside #qText{flex:0 0 auto;max-width:36%;white-space:normal;font-size:clamp(28px,5vh,44px)}#learn.figside #qPic{flex:1 1 auto;justify-content:center;min-width:0}#learn.figside #qText.long::before{display:none}#learn.figside #qText.long{margin:0;max-width:38%}#learn.figside .mtool span{display:none}#learn.figside .mtool button{white-space:nowrap}</style>
+<style>/* v0.66.2 m66side：図を 左、問題文・選択肢・こたえるを 右 */#qkBox .qk:has(.m66side){position:relative;padding-left:42%;box-sizing:border-box;min-height:430px}#qkBox .qk:has(.m66side)>.qk-media{position:absolute;left:0;top:0;bottom:0;width:40%;margin:0;display:flex;align-items:center;justify-content:center}#qkBox .qk:has(.m66side)>.qk-media .m66side,#qkBox .qk:has(.m66side)>.qk-media svg{width:100%;height:auto;max-height:430px}#qkBox .qk:has(.m66side) .qk-opts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;grid-auto-flow:row!important;width:100%!important;column-gap:12px}#qkBox .qk:has(.m66side) .qk-opts>.qk-b{width:100%!important;min-width:0!important;margin:0!important;grid-column:auto!important}#qkBox .qk:has(.m66side) .qk-opts>.qk-b,#qkBox .qk:has(.m66side) .qk-opts>.qk-b *{white-space:nowrap}#qkBox .qk:has(.m66side) .qk-opts>.qk-b{padding-left:6px!important;padding-right:6px!important}</style>
+
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -555,7 +556,7 @@ body:has(#learn.on) [data-island=home],body:has(#tablet.on) [data-island=home],b
   <div id="coin" class="pill">🪙 0</div>
   <div id="timeLeft" class="pill"></div>
   <div id="tr"><button id="furi" class="pill" type="button">ふりがな</button><button id="tts" class="pill" type="button">🔊 よみあげ</button><button id="btnSet" class="pill" type="button">⚙ せってい</button></div>
-  <div id="proto">さんすう アイランド v0.66.2</div>
+  <div id="proto">さんすう アイランド v0.66.3</div>
   <button id="act" class="off" type="button">しらべる</button>
   <button id="guide" class="pill" type="button">🧭 つぎの いしへ</button>
   <button id="wide" class="pill" type="button">🔍 ぜんたいを みる</button>
@@ -1102,7 +1103,7 @@ let _wcache={};const G19_ATT={};   /* g19 の 単元を 計算などの 今の �
 /* ===== あたらしい 答え方（共通部品 quiz-kit：ならべかえ・なかま分け・図を タップ・線で むすぶ）=====
    quiz-kit が 読みこめない とき（ファイルで ひらいた ときなど）は、この ステージは 出さない */
 let QKIT=null;
-async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js?v=0.74.6',location.href).href);}catch(e){QKIT=null;}}
+async function loadQK(){try{QKIT=await import(new URL('../common/quiz-kit.js?v=0.79.1',location.href).href);}catch(e){QKIT=null;}}
 const QR=seed=>{let s=(Math.imul(seed>>>0||1,2654435761)>>>0)||1;const f=()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};for(let k=0;k<8;k++)f();return f;}; // たねを まぜて、はじめの 数が かたよらない ように
 const qri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const qshuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -1240,7 +1241,7 @@ function matGen(g,type,i){const r=QR(3001+g*1000+i*31+type.length*3);
 /* 校閲（先生の 採否）で コースから はずした quiz-kit の 問題（番号は 欠番。にがての れんしゅう・プリントに だけ 使う） */
 const QK_RETIRED=new Set(["qx.frac5.a.2.8.1.5", "qx.frac5.s.2.4.1.5", "qx.frac5.a.1.6.4.8", "qx.frac5.a.2.3.4.8", "qx.frac5.a.3.6.2.5", "qx.frac5.a.3.6.5.7", "qx.frac5.s.7.8.4.6", "qx.frac5.a.4.6.2.4", "qx.frac5.s.2.7.4.6", "qx.frac5.a.3.4.4.8", "qx.frac5.s.1.3.3.6", "qx.fdec5.4.0.5.1", "qx.fdec5.5.0.5.1", "im.rittai5.d07_tsumiki_cylinder", "im.rittai5.d02_tsumiki_cube.fn", "im.rittai5.d02_tsumiki_cube.vn", "im.rittai5.d02_tsumiki_cube.en", "qx.fint6.d.1.6.5", "qx.fint6.d.2.9.4", "qx.fint6.d.3.7.5", "qx.fint6.d.5.8.3", "qx.fint6.m.1.3.5", "qx.fint6.m.1.6.6", "qx.fint6.m.2.7.3", "qx.fint6.m.3.4.6", "qx.fint6.m.3.7.5", "qx.fint6.m.4.7.6", "qx.fint6.m.4.9.3", "qx.fint6.m.5.6.6", "qx.mix6.1.2.0.75", "qx.mix6.2.3.0.75", "qx.mix6.3.4.0.25", "qx.mix6.4.5.0.25", "qx.mix6.5.6.0.25", "im4.jougi.s.うえ", "mo.tri4.30", "mo.tri4.45", "mo.tri4.60", "qx.dec4.2.7.5.true", "qx.dec4.3.2.5.false", "qx.dec4.4.3.4.false", "qx.dec4.4.6.5.true", "qx.dec4.5.3.3.true", "qx.dec4.5.8.4.true", "qx.dec4.6.7.6.false", "qx.dec4.7.5.3.true", "qx.dec4.8.2.4.false", "qx.dec4.8.3.4.false", "qx.decmd4.d.11.5.5", "qx.decmd4.d.12.6", "qx.decmd4.d.14.4.6", "qx.decmd4.d.14.8.4", "qx.decmd4.d.27.3.7", "qx.decmd4.d.9.1.7", "qx.decmd4.m.1.8.3", "qx.decmd4.m.2.3", "qx.decmd4.m.3.3.3", "qx.decmd4.m.3.8.5", "qx.decmd4.m.3.8.6", "qx.decmd4.m.4.5.7", "qx.frac4.3", "qx.frac4.5", "qx.frac4.7", "th.round4.0", "fd.cir3b.12", "fd.cir3b.10", "fd.cir3b.4", "fd.cir3b.8", "fd.cir3b.6", "qx.add3d.st.a.353.318", "qx.add3d.st.a.251.199", "qx.add3d.st.a.278.305", "qx.add3d.st.a.407.299", "qx.add3d.st.a.383.200", "qx.add3d.st.a.315.218", "qx.add3d.st.a.311.385", "qx.kuku2.9.8.ふくろ", "qx.kuku2.8.2.さら", "qx.kuku2.7.8.人", "qx.kuku2.6.2.さら", "qx.kuku2.8.7.はこ", "qx.kuku2.7.3.ふくろ", "qx.kuku2.9.2.さら", "qx.kuku2.8.4.さら", "qx.kuku2.7.4.さら", "qx.kuku2.7.9.はこ"]);
 /* v0.66.2：図が たてに 長い「ぜんぶ えらぶ」は、図を 左、問題文と 選択肢を 右に ならべて 図を 大きく（残りの作業 5 の 案） */
-const M_SIDE=new Set(['5-19-6-02','5-19-6-05']);
+const M_SIDE=new Set(['5-19-6-02','5-19-6-05','5-2-3-01','5-2-3-05','5-2-3-09','5-2-3-10']);
 const QK_SK={};const qkSkill=(key,id,name,gen,n)=>{QK_SK[key]=1;SKILLS[key]={id,name,pad:null,qk:true,all(){const o=[],seen=new Set();for(let i=0;i<n*3&&o.length<n;i++){const p=gen(i);if(!p||seen.has(p.key))continue;seen.add(p.key);if(p.qk&&p.qk.kind==='multi'&&/ぜんぶ/.test(String(p.qk.prompt))&&p.qk.showCount==null)p.qk.showCount=false;o.push(p);}this.retired=o.filter(p=>QK_RETIRED.has(p.key));return o.filter(p=>!QK_RETIRED.has(p.key));},
   hint:(p,st)=>p.hints[Math.min(st,p.hints.length)-1]||p.hints[p.hints.length-1],hintN:p=>p.hintN!=null?p.hintN:Math.min(3,(p.hints||[]).length),reveal:p=>p.exp};};   /* p.hintN：ヒントの 数を 問題ごとに（校閲 4年）。ない ときは ヒントの 文の 数（3まで。同じ ヒントを くり返さない。校閲 4年 H3） */
 const QK_ADD={};const qkAdd=(wid,name,key)=>{(QK_ADD[wid]=QK_ADD[wid]||[]).push([name,key,()=>true]);};
@@ -3223,8 +3224,8 @@ function vx6(p){const S=p&&SKILLS[p.skill];if(!S||!/^math\.g6\./.test(S.id||''))
   for(const id of ['#qText','#pad','#qkBox']){const r=$(id);if(!r)continue;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode()){const n=w.currentNode,pe=n.parentElement;if(pe&&!pe.closest('svg,rt,.vx,script,style')){re.lastIndex=0;if(re.test(n.data))ns.push(n);}}
     for(const n of ns){const t=n.data,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;while((m=re.exec(t))){const st=m.index+m[1].length;if(st>last)f.appendChild(document.createTextNode(t.slice(last,st)));const e=document.createElement('i');e.className='vx';e.textContent=m[2];f.appendChild(e);last=st+1;re.lastIndex=last;}if(last<t.length)f.appendChild(document.createTextNode(t.slice(last)));n.replaceWith(f);}}}
 function showProblem(){
-  const p=L.set[L.i];Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
-  qkMount(p);u9_qkFix(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,p.skill||L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=boxUnit(kidHTML(p.html));$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);if(p.u9_nl)$('#qText').classList.remove('long');/* 班1 u9_：2年 しきの 字を ほかと 同じ 大きさに（校閲 2年 H3・S5） */{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
+  const p=L.set[L.i];$('#learn').classList.toggle('figside',!p.qk&&FIG_SIDE.test(String(p.key||'')));Object.assign(L,{stage:0,wrong:0,after3:0,reveal:false,lock:false,q0:performance.now(),h:null,buf:'',method:SKILLS[p.skill].defMethod?SKILLS[p.skill].defMethod(p):null,methodChanged:false});$('#hintMethod').innerHTML='';
+  qkMount(p);u9_qkFix(p);drawDots();$('#qNo').textContent='もんだい '+probNo(p,p.skill||L.skill);L.lastAns=undefined;L.qkVal=undefined;$('#qBug').hidden=!canReport();if(p.redo)setTimeout(()=>{if(L&&L.set[L.i]===p&&!L.lock)fb('🔁 さっきと にた もんだいで たしかめよう');},50);$('#qText').innerHTML=boxUnit(kidHTML(p.html));if(!p.qk&&FIG_SIDE.test(String(p.key||'')))$('#qText').innerHTML=$('#qText').innerHTML.replace(/。(?=[^<\s])/g,'。<wbr>');/* figside：せまいので「。」の あとでも 折り返す */$('#qText').classList.toggle('wk',GRADE<=2);$('#qText').classList.toggle('long',p.html.replace(/<[^>]+>/g,'').length>11);if(p.u9_nl)$('#qText').classList.remove('long');/* 班1 u9_：2年 しきの 字を ほかと 同じ 大きさに（校閲 2年 H3・S5） */{const qt=$('#qText');requestAnimationFrame(()=>{if(qt.scrollWidth>qt.parentElement.clientWidth-16)qt.classList.add('long');});}$('#qcard').classList.remove('ok','ng');
   let pic='';if(p.pic)pic=p.skill==='add'?`${apples(p.a)}<span>と</span>${apples(p.b)}`:`<div class="grp">${Array.from({length:p.a},(_,i)=>APPLE.replace('class="apple"',`class="apple ${i>=p.a-p.b?'gone':''}"`)).join('')}</div>`;
   if(p.fig)pic=p.fig;$('#qPic').innerHTML=pic;t7_memoLbl(p);u9_memoLbl(p);requestAnimationFrame(()=>{fitQText();fitFig();memoSize();memoClear();});buildPadFor(p);try{vx6(p);}catch(e){}$('#hintBox').classList.remove('on');$('#hintFrame').innerHTML='';updHintBtn();quitArm(false);setTimeout(()=>speak(p.read),250);
 }
@@ -3362,13 +3363,15 @@ function fitFig(){const sv=()=>{const q=$('#qPic');return q&&q.querySelector('sv
     const s0=sv();if(!s0)return;const h0=s0.getBoundingClientRect().height;if(!(h0>0))return;
     if(!g6FigX(true))return;const keep=s0.cloneNode(true);s0.replaceWith(raw);fitFig0();const s1=sv(),h1=s1?s1.getBoundingClientRect().height:0;   /* 図は 合わせる 前の 形から 合わせなおす */
     if(!(h1>=h0+6)){g6FigX(false);if(s1)s1.replaceWith(keep);}}catch(e){}}   /* 図が 大きく ならない ときは もとの 形（合わせた 図を そのまま もどす） */
+/* v0.66.3：図を 大きく したい 問題（分度器・折れ線グラフの 目もり・円と 三角形）は、メモらんを せまく して、カードの 中で 問題文を 左・図を 右に ならべる（残りの作業 5） */
+const FIG_SIDE=/^(4-4-[245]-|4-2-6-|3-13-8-)/;
 function fitFig0(){{const q0=$('#qPic'),tp=$('#kbTip');if(q0&&tp&&q0.innerHTML.trim()&&$('#learn').classList.contains('on'))tp.style.visibility='hidden';}   /* 図・表の ある 問題は キーボードの 案内を 出さない（表に 重なる。校閲 4年 S5） */
   const q=$('#qPic'),sv=q&&q.children.length===1&&q.firstElementChild.tagName.toLowerCase()==='svg'?q.firstElementChild:null;if(!sv||!$('#learn').classList.contains('on'))return;
   if(sv.dataset.tight==='1'){try{const b=sv.getBBox();if(b.width>0&&b.height>0){const pd=Math.max(b.width,b.height)*.04+8;sv.setAttribute('viewBox',`${b.x-pd} ${b.y-pd} ${b.width+2*pd} ${b.height+2*pd}`);}}catch(e){}sv.dataset.tight='2';}   /* 図の まわりの よはくを けずって 大きく（校閲 4年 S5。v0.47.1） */
   const vb=(sv.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);if(vb.length!==4||!(vb[2]>0&&vb[3]>0))return;
   sv.style.width=sv.style.height='';const card=$('#qcard').getBoundingClientRect(),tx=$('#qText').getBoundingClientRect().height+($('#qkBox').getBoundingClientRect().height||0);
   const tip=$('#kbTip');if(tip)tip.style.visibility='hidden';   /* 図の ある 問題は、下の キーボードの 案内を 出さずに 図を 大きく（v0.45.0） */
-  const aw=card.width-60,ah=card.height-56-48-tx;let k=Math.min(aw/vb[2],ah/vb[3],2.4);if(!(k>0))return;k=Math.max(k,0.6);
+  const fs=$('#learn').classList.contains('figside'),tw=fs?$('#qText').getBoundingClientRect().width:0,aw=fs?card.width-tw-70:card.width-60,ah=fs?card.height-56-40:card.height-56-48-tx;let k=Math.min(aw/vb[2],ah/vb[3],2.4);if(!(k>0))return;k=Math.max(k,0.6);
   sv.style.width=Math.round(vb[2]*k)+'px';sv.style.height=Math.round(vb[3]*k)+'px';sv.style.maxWidth='none';
   if(sv.dataset.tight){sv.querySelectorAll('text').forEach(t=>{const f0=+(t.dataset.fs0||(t.dataset.fs0=parseFloat(t.getAttribute('font-size'))||16));t.setAttribute('font-size',Math.max(f0,17/k));});if(!sv.dataset.unc){sv.dataset.unc='1';figUnclutter(sv);}
     try{const b=sv.getBBox(),v=(sv.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number),x0=Math.min(v[0],b.x-4),y0=Math.min(v[1],b.y-4),x1=Math.max(v[0]+v[2],b.x+b.width+4),y1=Math.max(v[1]+v[3],b.y+b.height+4);if(x0<v[0]-.5||y0<v[1]-.5||x1>v[0]+v[2]+.5||y1>v[1]+v[3]+.5){sv.setAttribute('viewBox',`${x0} ${y0} ${x1-x0} ${y1-y0}`);const k2=Math.min(aw/(x1-x0),ah/(y1-y0),2.4);sv.style.width=Math.round((x1-x0)*k2)+'px';sv.style.height=Math.round((y1-y0)*k2)+'px';}}catch(e){}}   /* 字を 大きく して はみ出した ときは 図の わくを ひろげる（字が 切れない。校閲 5年 S5） */   /* 図の 字は 17px より 小さく しない（校閲 4年 S5） */
@@ -7971,14 +7974,17 @@ R.y5_tri=function(f){const ts=arr(f.triangles).slice(0,4).map(t=>{const [a,b]=ar
  for(let it=0;it<3;it++){const gp=F*1.1;let x=0,g='';const B=ts.map(({t,P})=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y1=Math.max(...ys),Q=P.map(p=>[(p[0]-x0)*s,(y1-p[1])*s]),c=Q.reduce((a,p)=>add(a,mul(p,1/3)),[0,0]);
     const L=[[0,1,t.legs[0]],[0,2,t.legs[1]]].map(([i,j,v])=>{const m=mid(Q[i],Q[j]),e=norm(sub(Q[j],Q[i]));let u=[-e[1],e[0]];if((m[0]-c[0])*u[0]+(m[1]-c[1])*u[1]<0)u=mul(u,-1);const t=String(textLabel(v,f.unit)),hw=t.length*.3*F;return {p:add(m,[u[0]*(6+hw),u[1]*(6+F*.6)]),t,hw};});
     const w=(Math.max(...xs)-x0)*s,h=(y1-Math.min(...ys))*s;return {t,Q,w,h,L,lo:Math.min(0,...L.map(l=>l.p[0]-l.hw)),hi:Math.max(w,...L.map(l=>l.p[0]+l.hw)),top:Math.min(0,...L.map(l=>l.p[1]-F*.6)),bot:Math.max(h,...L.map(l=>l.p[1]+F*.6))};});
-  const top=Math.min(...B.map(q=>q.top)),H0=Math.max(...B.map(q=>q.h));
-  B.forEach(q=>{const ox=x-q.lo,oy=H0-q.h-top,Q=q.Q.map(p=>[p[0]+ox,p[1]+oy]);g+=polygon(Q)+rightMark(Q[0],Q[1],Q[2],10);
+  /* v0.66.3：f.cols＝2 なら 2だん（図を 左に おく 形で 大きく） */
+  const nc=f.cols===2?2:B.length,rows=[];for(let r=0;r<B.length;r+=nc)rows.push(B.slice(r,r+nc));let W=0,yo=0;
+  rows.forEach(R=>{x=0;const top=Math.min(...R.map(q=>q.top)),H0=Math.max(...R.map(q=>q.h)),ly=Math.max(...R.map(b=>H0-b.h+b.bot))-top+F*.95;
+  R.forEach(q=>{const ox=x-q.lo,oy=yo+H0-q.h-top,Q=q.Q.map(p=>[p[0]+ox,p[1]+oy]);g+=polygon(Q)+rightMark(Q[0],Q[1],Q[2],10);
    q.L.forEach(l=>g+=`<text x="${num(l.p[0]+ox)}" y="${num(l.p[1]+oy)}" text-anchor="middle" dominant-baseline="middle" font-size="${F}" fill="${INK}">${esc(l.t)}</text>`);
-   g+=`<text x="${num(ox+q.w/2)}" y="${num(Math.max(...B.map(b=>H0-b.h+b.bot))-top+F*.95)}" text-anchor="middle" dominant-baseline="middle" font-size="${F}" font-weight="bold" fill="${INK}">${esc(q.t.name)}</text>`;x+=q.hi-q.lo+gp;});
-  const W=x-gp,H=Math.max(...B.map(b=>H0-b.h+b.bot))-top+F*1.6,k=Math.min(TW/W,TH/H);F=19/k;
-  out=`<svg class="g19fig" viewBox="-4 -4 ${num(W+8)} ${num(H+8)}" style="width:440px;max-width:100%;height:auto;display:block;margin:6px auto;flex:0 1 auto" xmlns="${NS}" font-family="inherit">${g}</svg>`;}
+   g+=`<text x="${num(ox+q.w/2)}" y="${num(yo+ly)}" text-anchor="middle" dominant-baseline="middle" font-size="${F}" font-weight="bold" fill="${INK}">${esc(q.t.name)}</text>`;x+=q.hi-q.lo+gp*(nc<B.length?2:1);});
+  W=Math.max(W,x-gp*(nc<B.length?2:1));yo+=ly+F*1.6;});
+  const H=yo-F*.6+(nc<B.length?0:0),TW2=nc<B.length?520:TW,TH2=nc<B.length?420:TH,k=Math.min(TW2/W,TH2/H);F=19/k;
+  out=`<svg class="g19fig" viewBox="-4 -4 ${num(W+8)} ${num(H+8)}" style="width:${nc<B.length?'100%':'440px'};max-width:100%;height:auto;display:block;margin:6px auto;flex:0 1 auto" xmlns="${NS}" font-family="inherit">${g}</svg>`;}
  return out;};
-SUP.y5_tri=['triangles','all_right_triangles','unit','s','gap'];
+SUP.y5_tri=['triangles','all_right_triangles','unit','s','gap','cols'];
 /* y5_prisms：見取図 4つ。わくの 中の よはくを へらして 見取図を 大きく（記号は わくの 左上） */
 R.y5_prisms=function(f){const it=arr(f.items),cols=integer(f.cols,4,4),cw=num(f.cw,150),ch=num(f.ch,200),gap=10,rows=Math.ceil(it.length/cols),W=cols*cw+(cols-1)*gap,H=rows*ch+(rows-1)*gap;let g='';
  it.forEach((s,i)=>{const x=(i%cols)*(cw+gap),y=Math.floor(i/cols)*(ch+gap);g+=`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="${ch-2}" rx="10" fill="#fff" stroke="${GRID}" stroke-width="2"/>`;
@@ -9906,10 +9912,10 @@ const G19HQ={/* 班8 w6_ */"3-17-6-01":["ぜんぶの 数は、はじめの 数�
 "5-2-2-13":["100°の 角を 手がかりに、2つの 四角形の 向きを そろえよう。","角Eに 対応するのは 100°の 角B。となりの 頂点を じゅんに たどろう。","角Eと 角Bが 100°で 対応する。頂点Eは B、Fは C、Gは D、Hは A に 対応するので、角Fに 対応するのは 角C。合同な 図形の 対応する 角の 大きさは 等しいので 115°。"],
 "5-2-2-14":["うら返すと ぴったり かさなるね。85°の 角を 手がかりに しよう。","角Gに 対応するのは 85°の 角A。うら返した 形は、たどる 向きが 逆に なるよ。","角Gと 角Aが 85°で 対応する。うら返した 形なので、Fは B、Eは C、Hは D に 対応する。角Hに 対応するのは 角Dで 80°。"],
 "5-2-2-15":["いちばん 大きい 角や 小さい 角など、目立つ 角どうしを 合わせよう。","回すと かさなる 形だよ。角Cは いちばん 大きい 角だね。","四角形EFGHは 四角形ABCDを 回した 形。頂点Aは F、Bは G、Cは H、Dは E に 対応する。角Cに 対応するのは 角H。"],
-"5-2-3-01":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、うら返しても、ぴったり かさなれば 合同だよ。","DEFは 回した 形、GHIは うら返した 形で、どちらも 5cmと 4cmの 辺の 間が 直角。ぴったり かさなるので 合同。JKLは 6cmの 辺が ちがう。"],
-"5-2-3-05":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、ぴったり かさなれば 合同だよ。","GHIは 回した 形で、6cmと 7cmの 辺の 間が 直角。DEFは 8cm、JKLは 5cmの 辺が ちがう。"],
-"5-2-3-09":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、うら返しても、ぴったり かさなれば 合同だよ。","JKLは 回した 形、DEFは うら返した 形で、どちらも 3cmと 7cmの 辺の 間が 直角。GHIは 8cmの 辺が ちがう。"],
-"5-2-3-10":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、ぴったり かさなれば 合同だよ。","DEFは 回した 形で、4cmと 7cmの 辺の 間が 直角。GHIは 6cm、JKLは 8cmの 辺が ちがう。"],
+"5-2-3-01":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、うら返しても、ぴったり かさなれば 合同だよ。","三角形DEFは 回した 形、三角形GHIは うら返した 形で、どちらも 5cmと 4cmの 辺の 間が 直角。ぴったり かさなるので 合同。三角形JKLは 6cmの 辺が ちがう。"],
+"5-2-3-05":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、ぴったり かさなれば 合同だよ。","三角形GHIは 回した 形で、6cmと 7cmの 辺の 間が 直角。三角形DEFは 8cm、三角形JKLは 5cmの 辺が ちがう。"],
+"5-2-3-09":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、うら返しても、ぴったり かさなれば 合同だよ。","三角形JKLは 回した 形、三角形DEFは うら返した 形で、どちらも 3cmと 7cmの 辺の 間が 直角。三角形GHIは 8cmの 辺が ちがう。"],
+"5-2-3-10":["となりの 辺の 長さが 同じ 三角形を さがそう。","向きが ちがっても、ぴったり かさなれば 合同だよ。","三角形DEFは 回した 形で、4cmと 7cmの 辺の 間が 直角。三角形GHIは 6cm、三角形JKLは 8cmの 辺が ちがう。"],
 "5-2-3-13":["方眼の 目を 数えて、辺の 長さや 頂点の 場所を くらべよう。","回して 向きを そろえると、ぴったり かさなるかな。","イは あを 回した 形で、ぴったり かさなる。アは 上の 頂点の 場所が 1目 ちがい、ウは いちばん 長い 辺が 1目 長い。"],
 "5-2-3-14":["方眼の 目を 数えて、辺の 長さや 頂点の 場所を くらべよう。","うら返すと ぴったり かさなる ものも 合同だよ。","ウは あを うら返した 形で、ぴったり かさなる。アは 頂点の 場所が 1目 ちがい、イは 下の 辺が 1目 みじかい。"],
 "5-2-3-15":["方眼の 目を 数えて、辺の 長さや 頂点の 場所を くらべよう。","回したり うら返したり して、ぴったり かさなるか 考えよう。","アは あを うら返して 回した 形で、ぴったり かさなる。イは 頂点の 場所が 1目 ちがい、ウは 頂点の 場所が 1目 ちがう。"],
@@ -11080,7 +11086,7 @@ function skillNo(skill){const m=NO_IDX[skill];return m?`さ${m[0]}-${String(m[1]
 function probNo(p,skill){if(!p)return '';return `${skillNo(p.skill||skill)}（${noTag(p.key)}）`;}
 /* 番号の 一覧（番号・技能・ワールド・名前）と、番号から 問題を さがす（なおす ときに つかう。__sq.noList() / __sq.findNo('さ3-012（132+721）')） */
 /* 🐞 ほうこく（14-11）：Island.features.report の ときだけ。quiz-kit の 画面も 島の 答え方も、番号の よこの この ボタンから */
-const ISLAND_VERSION='0.66.2';
+const ISLAND_VERSION='0.66.3';
 const canReport=()=>!!(Island.features&&Island.features.report&&Island.askReport);
 function bugInfo(){if(!L)return null;const p=L.set[L.i];if(!p)return null;let a=L.lastAns;
   if(p.qk){a=L.qkVal;try{if(a!==undefined&&QKIT&&QKIT.answerText)a=QKIT.answerText(p.qk,a);}catch(e){}}
@@ -12092,16 +12098,12 @@ function similar(tag,n=5){let skill,tg;if(typeof tag==='string'){const i=tag.ind
   for(const p of gen){if(out.length>=n)break;const q=genericPaper(p)||qkPaper(p);if(q)out.push(q);} // ひな形の ない 問題は そのまま
   return out;}
 /* 🖨 チャレンジ ノートの プリント（10もんくらい。苦手ごとに じゅんばんに） */
-/* 紙の 図（選択肢・図の img）を 先に 読みこむ。print-kit は ページわりを すぐ 計算するので、読みこむ 前の 図は 高さ 0 に なり、ページの 下の 問題が 切れて いた（v0.66.1） */
-const PAPER_IMGS=[];async function preImgs(qs){const srcs=new Set();for(const q of qs||[]){for(const o of [...(q.options||[]),...(q.items||[])])if(o&&typeof o==='object'&&o.img)srcs.add(o.img);const m=q.media;if(m&&m.img)srcs.add(m.img);if(m&&m.html)for(const x of String(m.html).matchAll(/<img[^>]+src="([^"]+)"/g))srcs.add(x[1].replace(/&amp;/g,'&'));}
-  await Promise.race([Promise.all([...srcs].map(s=>{const im=new Image();im.src=s;PAPER_IMGS.push(im);if(PAPER_IMGS.length>200)PAPER_IMGS.shift();return im.decode().catch(()=>{});})),new Promise(r=>setTimeout(r,4000))]);}
 async function printNotes(){const ns=activeNotes();if(!ns.length){toast('チャレンジ ノートに もんだいが ないよ');return;}
-  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.3.0',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
+  let PK;try{PK=await import(new URL('../common/print-kit.js?v=0.79.1',location.href).href);}catch(e){toast('プリントは ホームから きた ときに つかえるよ');return;}
   const per=Math.max(2,Math.ceil(10/ns.length)),lists=ns.map(n=>similar(n,per)),qs=[];
   for(let i=0;qs.length<10&&lists.some(l=>l[i]);i++)for(const l of lists)if(l[i]&&qs.length<10)qs.push(l[i]);
   if(!qs.length){toast('いまの ノートの もんだいは、まだ プリントに できないよ（じゅんびちゅう）');return;}
   const lab=[...new Set(ns.filter((n,i)=>lists[i].length).map(n=>qkT(noteLabel(n),GRADE)))];
-  await preImgs(qs);
   PK.openPrint({title:'さんすう チャレンジ ノート プリント',sub:`${GRADE}{年|ねん}　${lab.slice(0,3).join('・')}${lab.length>3?' ほか':''}`,questions:qs});
   const skip=lists.filter(l=>!l.length).length;if(skip)setTimeout(()=>toast(`${skip}この にがては、まだ プリントに できないので はぶいたよ`),400);}
 /* x2_BEGIN 班2 */
@@ -12371,8 +12373,8 @@ for(const k of ['x2_as','x2_ss','x2_ae','x2_se','x2_a0','x2_s0','x2_three','x2_p
  fixP('x2_s0',(p,h0,N0)=>N0(p)>=2&&/^ぜんぶ .*のこりは いくつかな/.test(strip1(h0(p,1)))?['はじめの かずと、へった かずを くらべよう。',h0(p,2)]:null);
  fix('g4bn',{tad:['整数どうし、分数どうしを たそう。','分数の 答えが 仮分数に なったら、整数に くり上げよう。'],tsb:['整数どうし、分数どうしを ひこう。','分子が ひけない ときは、整数から 1 くり下げて 仮分数に しよう。']});
 })();
-window.__sq={preImgs,startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
-(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.66.2');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
+window.__sq={startFluById,flush,fluEnd,get F(){return F},bugInfo,openApps,closeApps,appsHere,testSet,startTest,kanten,Island,RQ,FIGQ,WORDQ,toPaper,similar,printNotes,probNo,noList,findNo,NO_TABLE,get AM(){return AM},get P(){return P},poolOf,lvOf,get mapId(){return map&&map.id},get g(){return GRADE},set g(v){GRADE=v},get L(){return L},openAreaMap,amGo,get S(){return S},goTo,floorId,get MAPS(){return MAPS},startLesson,worldsOf,genStageSet,roadNodes,unitNo,AREA_ORDER,openStadium,stTab,startFluency,fluWorlds,fluKey,get F(){return F},noteHomework,pickForTag,answer,kidText,kidHTML,SKILLS,openTablet,Rv,dueItems,advSet,memKey,startById,get S(){return S},setFuri:v=>{FURI=v},skillId,activeNotes,notesForRecord,errTag,noteLabelFor};
+(async()=>{await loadQK();try{const r=await fetch('data/g19.json?v=0.66.3');if(r.ok){window.G19=await r.json();window.__g19build();}}catch(e){console.warn('g19',e);}
   resize();requestAnimationFrame(loop);
   await Island.init({appId:APP_ID,subject:'math'});
   if(Island.connected){
