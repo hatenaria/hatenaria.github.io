@@ -4,7 +4,7 @@
 //  ・ほうい クイズ：「Aから 見て、Bは どの ほうい？」を 8つの ほういから えらぶ（8もん）
 //  ・ちずきごう クイズ：記号を 見て 名前を えらぶ（8もん）。記号は しゃかいの しまの data/kigo.js（教科書と 見くらべた 形）を つかう
 // ごほうびは ほかの 建物と おなじ：はじめて クリア 🪙10、2回目から 🪙2（6もん いじょう せいかいで クリア）
-export const TENBOU_VERSION = '0.49.0';
+export const TENBOU_VERSION = '0.50.0';
 const REWARD = { first: 10, again: 2, pass: 6, n: 8 };
 // 8ほうい（0＝きた、時計まわりに 45度ずつ）
 export const DIRS = ['きた', 'ほくとう', 'ひがし', 'なんとう', 'みなみ', 'なんせい', 'にし', 'ほくせい'];
@@ -40,8 +40,11 @@ export function makeHoiQuestions(places, n = REWARD.n) {
   }
   return out;
 }
-export function makeKigoQuestions(KIGO, n = REWARD.n) {
-  return shuffle([...KIGO]).slice(0, n).map((k) => {
+export function makeKigoQuestions(KIGO, n = REWARD.n, found = {}) {
+  // 0.81.0：ずかんに まだ のって いない 記号を 先に（5もんまで）。のこりは のって いる もの・ほかから
+  const fresh = shuffle(KIGO.filter((k) => !found[k.id])).slice(0, 5);
+  const rest = shuffle(KIGO.filter((k) => !fresh.includes(k)));
+  return shuffle([...fresh, ...rest].slice(0, n)).map((k) => {
     const same = shuffle(KIGO.filter((x) => x !== k && x.kind === k.kind)), other = shuffle(KIGO.filter((x) => x !== k && x.kind !== k.kind));
     const wrong = [...same, ...other].slice(0, 3); // まちがいは おなじ なかま（たてもの／土地の ようす）から
     return { k, opts: shuffle([k, ...wrong]) };
@@ -91,7 +94,8 @@ export async function openTenbou(ctx) {
       h('div', { class: 'tbmenu' },
         h('button', { class: 'btn', 'data-game': 'map', type: 'button', onclick: showMap }, '🗺 ちずを みる'),
         h('button', { class: 'btn go', 'data-game': 'hoi', type: 'button', onclick: () => quiz('hoi') }, '🧭 ほうい クイズ', h('small', {}, r1.clears ? `★ クリア　いちばん ${r1.best}/8` : '6もん せいかいで クリア')),
-        h('button', { class: 'btn go', 'data-game': 'kigo', type: 'button', onclick: () => quiz('kigo') }, '🏫 ちずきごう クイズ', h('small', {}, r2.clears ? `★ クリア　いちばん ${r2.best}/8` : '6もん せいかいで クリア'))),
+        h('button', { class: 'btn go', 'data-game': 'kigo', type: 'button', onclick: () => quiz('kigo') }, '🏫 ちずきごう クイズ', h('small', {}, r2.clears ? `★ クリア　いちばん ${r2.best}/8` : '6もん せいかいで クリア')),
+        h('button', { class: 'btn', 'data-game': 'kbook', type: 'button', onclick: () => kbook() }, '📖 ちずきごう ずかん', h('small', {}, `${Object.keys(rec.kfound || {}).length}こ のって いるよ`))),
       h('div', { class: 'row' }, h('button', { class: 'btn', 'data-act': 'close', type: 'button', onclick: ctx.closeModal }, 'とじる')));
     ctx.lobby?.(m); // 0.78.0：入口を ロビーに（なかまが 出むかえる）
   });
@@ -103,15 +107,45 @@ export async function openTenbou(ctx) {
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: menu }, 'もどる')));
   });
 
+  // 0.81.0：ちずきごう ずかん。クイズで せいかいした 記号が のる（rec.kfound＝{ id: せいかいの かず }）
+  const loadKigo = async () => { try { return (await import(ctx.kigoUrl || 'https://hatenaria.github.io/shakai/data/kigo.js')).KIGO; } catch { ctx.note('ちずきごうが よみこめなかったよ'); return null; } };
+  const kigoSrc = (k) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(k.svg);
+  const KINDS = [['tatemono', 'たてもの'], ['tochi', 'とちの ようす'], ['michi', 'みち']];
+  async function kbook(tab = 'tatemono', sel = null) {
+    const KIGO = await loadKigo(); if (!KIGO) return;
+    const found = rec.kfound || {}, nOf = (kind) => KIGO.filter((k) => k.kind === kind && found[k.id]).length, all = (kind) => KIGO.filter((k) => k.kind === kind).length;
+    openModal((m) => {
+      m.className = 'modal build tenbou kbook';
+      m.append(h('h2', {}, '📖 ちずきごう ずかん'),
+        h('div', { class: 'mtabs' }, ...KINDS.filter(([k]) => all(k)).map(([k, name]) =>
+          h('button', { class: 'btn small' + (tab === k ? ' on' : ''), type: 'button', 'data-tab': k, onclick: () => kbook(k) }, `${name}（${nOf(k)} / ${all(k)}）`))));
+      if (sel) {
+        const k = KIGO.find((x) => x.id === sel);
+        const title = h('h3', {}); title.innerHTML = rubyHtml(k.ruby || k.name);
+        const ex = h('p', { class: 'body' }); ex.innerHTML = rubyHtml(k.expl || '');
+        m.append(h('div', { class: 'fdetail kdetail' }, h('img', { class: 'tbkigo', src: kigoSrc(k), alt: k.name }),
+          h('div', {}, title, h('p', { class: 'fbest' }, `せいかい ${found[k.id]}かい`), ex)),
+        h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', type: 'button', onclick: () => kbook(tab) }, 'もどる')));
+        return;
+      }
+      m.append(h('p', { class: 'body small' }, 'クイズで せいかいすると のるよ。おすと、かたちの もとが わかるよ。'),
+        h('div', { class: 'fgrid kgrid', 'data-scroll': '1' }, ...KIGO.filter((k) => k.kind === tab).map((k) => {
+          const got = !!found[k.id], b = h('b', {});
+          if (got) b.innerHTML = rubyHtml(k.ruby || k.name); else b.textContent = '？？？';
+          return h('button', { class: 'fcard' + (got ? ' got' : ''), type: 'button', 'data-kigo': k.id, ...(got ? {} : { disabled: '' }), onclick: () => kbook(tab, k.id) }, h('img', { src: kigoSrc(k), alt: '' }), b);
+        })),
+        h('div', { class: 'row end' }, h('button', { class: 'btn', 'data-act': 'back', 'data-default': '', type: 'button', onclick: menu }, 'もどる')));
+    });
+  }
+
   async function quiz(kind) {
     let qs;
     if (kind === 'hoi') {
       qs = makeHoiQuestions(places);
       if (qs.length < 4) { ctx.note('たてものが すくなくて、もんだいが つくれないよ。たてものを ふやしてね。'); return; }
     } else {
-      let KIGO;
-      try { ({ KIGO } = await import(ctx.kigoUrl || 'https://hatenaria.github.io/shakai/data/kigo.js')); } catch { ctx.note('ちずきごうが よみこめなかったよ'); return; }
-      qs = makeKigoQuestions(KIGO);
+      const KIGO = await loadKigo(); if (!KIGO) return;
+      qs = makeKigoQuestions(KIGO, REWARD.n, rec.kfound || {});
     }
     const N = qs.length;
     let idx = 0, right = 0;
@@ -148,7 +182,11 @@ export async function openTenbou(ctx) {
         head.textContent = `${idx + 1} / ${N}もん・せいかい ${right}`;
         const msg = h('p', { class: 'body' });
         if (kind === 'hoi') msg.textContent = (ok ? '⭕ せいかい！ ' : `❌ こたえは「${DIRS[x.d]}」。`) + `${x.a.name}から 見ると、${x.b.name}は ${DIRS[x.d]}に あるね。`;
-        else msg.innerHTML = (ok ? '⭕ せいかい！ ' : `❌ こたえは「${rubyHtml(x.k.ruby || x.k.name)}」。`) + rubyHtml(x.k.expl || '');
+        else {
+          let isNew = false;
+          if (ok) { rec.kfound = rec.kfound || {}; isNew = !rec.kfound[x.k.id]; rec.kfound[x.k.id] = (rec.kfound[x.k.id] || 0) + 1; store.set(key, rec); }
+          msg.innerHTML = (ok ? '⭕ せいかい！ ' : `❌ こたえは「${rubyHtml(x.k.ruby || x.k.name)}」。`) + rubyHtml(x.k.expl || '') + (isNew ? ' <b>✨ ずかんに のったよ！</b>' : '');
+        }
         ans.hidden = false;
         ans.replaceChildren(msg, h('button', { class: 'btn go', 'data-act': 'next', type: 'button', onclick: next }, idx === N - 1 ? 'けっかを みる' : 'つぎへ'));
         ans.querySelector('[data-act=next]').focus();
